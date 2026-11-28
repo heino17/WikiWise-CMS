@@ -1,0 +1,32 @@
+<?php
+declare(strict_types=1);
+
+define('ROOT', __DIR__ . '/..');
+define('DATA_DIR', ROOT . '/data');
+define('APP_DIR', ROOT . '/app');
+
+if (!is_dir(DATA_DIR)) {
+    mkdir(DATA_DIR, 0755, true);
+}
+if (!is_dir(DATA_DIR . '/uploads')) {
+    mkdir(DATA_DIR . '/uploads', 0755, true);
+}
+
+// Session hardening
+if (session_status() === PHP_SESSION_NONE) {
+    $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => $secure,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_name('wwcms');
+    session_start();
+}
+
+require APP_DIR . '/helpers.php';
+require APP_DIR . '/storage.php';
+require APP_DIR . '/auth.php';
+require APP_DIR . '/router.php';

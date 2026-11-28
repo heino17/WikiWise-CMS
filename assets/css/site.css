@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; color: #222; background: #f7f7f9; }
+.container { max-width: 960px; margin: 0 auto; padding: 1rem; }
+.site-header { background: #fff; border-bottom: 1px solid #e5e5e5; }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; }
+.brand { font-weight: 700; text-decoration: none; color: #111; }
+.site-nav a { margin-left: 1rem; text-decoration: none; color: #444; }
+.site-nav .admin-link { color: #0066cc; }
+.site-footer { margin-top: 2rem; padding: 1rem; border-top: 1px solid #e5e5e5; color: #666; font-size: .9rem; }
+.site-footer a { margin-right: 1rem; color: #666; text-decoration: none; }
+.flash { padding: .75rem 1rem; border-radius: 6px; margin: 1rem 0; }
+.flash.success { background: #e6f4ea; color: #1e6b3a; }
+.flash.error { background: #fdecea; color: #a61b1b; }
+.page-content { line-height: 1.6; }
+.page-content img { max-width: 100%; height: auto; }
+.edit-link { font-size: .9rem; margin-top: 1rem; }

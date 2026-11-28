@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="<?= e($settings['default_lang'] ?? 'de') ?>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= e($settings['site_title'] ?? 'WikiWise CMS') ?><?= isset($page['title']) ? ' – ' . e($page['title']) : '' ?></title>
+    <link rel="stylesheet" href="<?= e(url('assets/css/site.css')) ?>">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="<?= e(url('/')) ?>"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></a>
+            <nav class="site-nav">
+                <?php foreach (($menus['header'] ?? []) as $item): ?>
+                    <?php $p = read_pages(); $pg = $p[$item['slug']] ?? null; ?>
+                    <?php if (is_array($pg) && (($pg['status'] ?? '') === 'published' || is_logged_in())): ?>
+                        <a href="<?= e(url($item['slug'])) ?>"><?= e($item['label']) ?></a>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+                <?php if (is_logged_in()): ?>
+                    <a href="<?= e(url('admin')) ?>" class="admin-link">Admin</a>
+                <?php endif; ?>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <?php if ($msg = flash('success')): ?>
+            <div class="flash success"><?= e($msg) ?></div>
+        <?php endif; ?>
+        <?php if ($msg = flash('error')): ?>
+            <div class="flash error"><?= e($msg) ?></div>
+        <?php endif; ?>
+        <?= $content ?>
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <?php foreach (($menus['footer'] ?? []) as $item): ?>
+                <a href="<?= e(url($item['slug'])) ?>"><?= e($item['label']) ?></a>
+            <?php endforeach; ?>
+            <span>© <?= date('Y') ?> <?= e($settings['site_title'] ?? '') ?></span>
+        </div>
+    </footer>
+</body>
+</html>

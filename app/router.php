@@ -1,0 +1,529 @@
+<?php
+declare(strict_types=1);
+
+$path = request_path();
+
+// Installer
+if (!users_exist()) {
+    if ($path === '/admin/install' || $path === '/admin') {
+        if (is_post() && $path === '/admin/install') {
+            require_csrf();
+            $username = trim((string)($_POST['username'] ?? ''));
+            $password = (string)($_POST['password'] ?? '');
+            $password2 = (string)($_POST['password2'] ?? '');
+            $email = trim((string)($_POST['email'] ?? ''));
+            $siteTitle = trim((string)($_POST['site_title'] ?? 'WikiWise CMS'));
+            $errors = [];
+            if ($username === '' || $password === '') {
+                $errors[] = 'Benutzername und Passwort sind Pflicht.';
+            }
+            if ($password !== $password2) {
+                $errors[] = 'Passwörter stimmen nicht überein.';
+            }
+            if (strlen($password) < 8) {
+                $errors[] = 'Passwort mindestens 8 Zeichen.';
+            }
+            if (empty($errors) && create_user($username, $password, 'admin', $email)) {
+                write_settings(['site_title' => $siteTitle !== '' ? $siteTitle : 'WikiWise CMS']);
+                // starter page
+                $pages = [];
+                $pages['home'] = [
+                    'title' => 'Startseite',
+                    'slug' => 'home',
+                    'content' => '<p>Willkommen bei WikiWise CMS. Diese Seite kannst du im Adminbereich bearbeiten.</p>',
+                    'status' => 'published',
+                    'in_menu' => true,
+                    'menu_label' => 'Start',
+                    'order' => 1,
+                    'parent' => null,
+                    'created' => now_iso(),
+                    'updated' => now_iso(),
+                ];
+                write_pages($pages);
+                write_menus(['header' => [['slug' => 'home', 'label' => 'Start', 'order' => 1, 'children' => []]], 'footer' => [], 'sidebar' => []]);
+                flash('success', 'Installation abgeschlossen. Bitte anmelden.');
+                redirect(url('admin/login'));
+                exit;
+            }
+            if (empty($errors)) {
+                $errors[] = 'Benutzer konnte nicht angelegt werden.';
+            }
+            render('themes/admin/install.php', ['errors' => $errors, 'old' => $_POST], 'themes/admin/layout.php');
+            exit;
+        }
+        render('themes/admin/install.php', ['errors' => [], 'old' => []], 'themes/admin/layout.php');
+        exit;
+    }
+    // Any other path while not installed -> installer
+    redirect(url('admin/install'));
+    exit;
+}
+
+// Public routes
+if ($path === '/' || $path === '') {
+    $settings = read_settings();
+    $slug = (string)($settings['home_slug'] ?? 'home');
+    show_page($slug);
+    exit;
+}
+
+if (preg_match('#^/([a-z0-9][a-z0-9-]*)$#', $path, $m)) {
+    $slug = $m[1];
+    // admin paths handled below; but /admin handled separately
+    if ($slug !== 'admin') {
+        show_page($slug);
+        exit;
+    }
+}
+
+// Admin routes
+if ($path === '/admin/login') {
+    if (is_logged_in()) {
+        redirect(url('admin'));
+        exit;
+    }
+    if (is_post()) {
+        require_csrf();
+        $username = trim((string)($_POST['username'] ?? ''));
+        $password = (string)($_POST['password'] ?? '');
+        $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+        if (!rate_limit_check('login:' . $ip, 5, 900)) {
+            flash('error', 'Zu viele Versuche. Bitte später erneut.');
+            redirect(url('admin/login'));
+            exit;
+        }
+        if (login_user($username, $password)) {
+            flash('success', 'Willkommen, ' . $username . '!');
+            redirect(url('admin'));
+            exit;
+        }
+        flash('error', 'Anmeldedaten ungültig.');
+        redirect(url('admin/login'));
+        exit;
+    }
+    render('themes/admin/login.php', [], 'themes/admin/layout.php');
+    exit;
+}
+
+if ($path === '/admin/logout') {
+    logout_user();
+    flash('success', 'Abgemeldet.');
+    redirect(url('/'));
+    exit;
+}
+
+if ($path === '/admin' || strpos($path, '/admin/') === 0) {
+    require_auth();
+    // dispatch admin subpaths
+    $sub = trim(substr($path, strlen('/admin')), '/');
+    if ($sub === '' ) {
+        render('themes/admin/dashboard.php', dashboard_data(), 'themes/admin/layout.php');
+        exit;
+    }
+    if ($sub === 'pages') {
+        handle_admin_pages_list();
+        exit;
+    }
+    if ($sub === 'pages/new' || $sub === 'pages/edit') {
+        handle_admin_page_form();
+        exit;
+    }
+    if ($sub === 'pages/save') {
+        handle_admin_page_save();
+        exit;
+    }
+    if ($sub === 'pages/delete') {
+        handle_admin_page_delete();
+        exit;
+    }
+    if ($sub === 'users') {
+        handle_admin_users();
+        exit;
+    }
+    if ($sub === 'users/save') {
+        handle_admin_user_save();
+        exit;
+    }
+    if ($sub === 'users/delete') {
+        handle_admin_user_delete();
+        exit;
+    }
+    if ($sub === 'menus') {
+        handle_admin_menus_get();
+        exit;
+    }
+    if ($sub === 'menus/save') {
+        handle_admin_menus_save();
+        exit;
+    }
+    if ($sub === 'settings') {
+        handle_admin_settings_get();
+        exit;
+    }
+    if ($sub === 'settings/save') {
+        handle_admin_settings_save();
+        exit;
+    }
+    if ($sub === 'upload') {
+        handle_upload();
+        exit;
+    }
+    http_response_code(404);
+    echo 'Seite nicht gefunden.';
+    exit;
+}
+
+http_response_code(404);
+render('themes/site/404.php', ['settings' => read_settings(), 'menus' => read_menus()], 'themes/site/layout.php');
+
+// ---------- helpers for public pages ----------
+function show_page(string $slug): void
+{
+    if (!valid_slug($slug) && $slug !== 'home') {
+        // allow home
+    }
+    $pages = read_pages();
+    $page = $pages[$slug] ?? null;
+    $settings = read_settings();
+    if (!is_array($page)) {
+        http_response_code(404);
+        render('themes/site/404.php', ['settings' => $settings], 'themes/site/layout.php');
+        return;
+    }
+    $status = (string)($page['status'] ?? 'draft');
+    if ($status !== 'published' && !is_logged_in()) {
+        http_response_code(404);
+        render('themes/site/404.php', ['settings' => $settings], 'themes/site/layout.php');
+        return;
+    }
+    $menus = read_menus();
+    render('themes/site/page.php', [
+        'page' => $page,
+        'settings' => $settings,
+        'menus' => $menus,
+    ], 'themes/site/layout.php');
+}
+
+function dashboard_data(): array
+{
+    $pages = read_pages();
+    $users = read_users();
+    return [
+        'page_count' => count($pages),
+        'user_count' => count($users),
+        'settings' => read_settings(),
+        'recent' => array_slice($pages, 0, 5, true),
+    ];
+}
+
+// ---------- admin handlers ----------
+function handle_admin_pages_list(): void
+{
+    $pages = read_pages();
+    render('themes/admin/pages.php', [
+        'pages' => $pages,
+        'settings' => read_settings(),
+        'menus' => read_menus(),
+    ], 'themes/admin/layout.php');
+}
+
+function handle_admin_page_form(): void
+{
+    $slug = trim((string)($_GET['slug'] ?? ''));
+    $pages = read_pages();
+    $page = null;
+    if ($slug !== '' && isset($pages[$slug])) {
+        $page = $pages[$slug];
+    }
+    render('themes/admin/page_form.php', [
+        'page' => $page,
+        'pages' => $pages,
+        'settings' => read_settings(),
+        'menus' => read_menus(),
+    ], 'themes/admin/layout.php');
+}
+
+function handle_admin_page_save(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/pages'));
+        return;
+    }
+    require_csrf();
+    $originalSlug = trim((string)($_POST['original_slug'] ?? ''));
+    $title = trim((string)($_POST['title'] ?? ''));
+    $slugInput = trim((string)($_POST['slug'] ?? ''));
+    $content = (string)($_POST['content'] ?? '');
+    $status = (string)($_POST['status'] ?? 'draft');
+    if (!in_array($status, ['draft', 'published'], true)) {
+        $status = 'draft';
+    }
+    $inMenu = isset($_POST['in_menu']);
+    $menuLabel = trim((string)($_POST['menu_label'] ?? ''));
+    $order = (int)($_POST['order'] ?? 0);
+    $parent = trim((string)($_POST['parent'] ?? ''));
+    if ($parent === '') {
+        $parent = null;
+    }
+
+    if ($title === '') {
+        flash('error', 'Titel ist Pflicht.');
+        redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : ''));
+        return;
+    }
+    $slug = $slugInput !== '' ? slugify($slugInput) : slugify($title);
+    if ($slug === '' || !valid_slug($slug)) {
+        flash('error', 'Ungültiger Slug.');
+        redirect(url('admin/pages'));
+        return;
+    }
+
+    $now = now_iso();
+    $pages = read_pages();
+    $created = $now;
+    if ($originalSlug !== '' && isset($pages[$originalSlug])) {
+        $created = (string)($pages[$originalSlug]['created'] ?? $now);
+    }
+    if ($originalSlug !== '' && $originalSlug !== $slug) {
+        unset($pages[$originalSlug]);
+    }
+    if (isset($pages[$slug]) && $originalSlug !== $slug) {
+        flash('error', 'Slug bereits vorhanden.');
+        redirect(url('admin/pages'));
+        return;
+    }
+
+    $pages[$slug] = [
+        'title' => $title,
+        'slug' => $slug,
+        'content' => $content,
+        'status' => $status,
+        'in_menu' => $inMenu,
+        'menu_label' => $menuLabel !== '' ? $menuLabel : $title,
+        'order' => $order,
+        'parent' => $parent,
+        'created' => $created,
+        'updated' => $now,
+    ];
+    if (write_pages($pages)) {
+        flash('success', 'Seite gespeichert.');
+    } else {
+        flash('error', 'Speichern fehlgeschlagen.');
+    }
+    redirect(url('admin/pages'));
+}
+
+function handle_admin_page_delete(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/pages'));
+        return;
+    }
+    require_csrf();
+    $slug = trim((string)($_POST['slug'] ?? ''));
+    $pages = read_pages();
+    if ($slug !== '' && isset($pages[$slug])) {
+        unset($pages[$slug]);
+        write_pages($pages);
+        flash('success', 'Seite gelöscht.');
+    } else {
+        flash('error', 'Seite nicht gefunden.');
+    }
+    redirect(url('admin/pages'));
+}
+
+function handle_admin_users(): void
+{
+    render('themes/admin/users.php', [
+        'users' => read_users(),
+        'settings' => read_settings(),
+        'menus' => read_menus(),
+    ], 'themes/admin/layout.php');
+}
+
+function handle_admin_user_save(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/users'));
+        return;
+    }
+    require_csrf();
+    $username = trim((string)($_POST['username'] ?? ''));
+    $password = (string)($_POST['password'] ?? '');
+    $role = (string)($_POST['role'] ?? 'editor');
+    $email = trim((string)($_POST['email'] ?? ''));
+    $original = trim((string)($_POST['original_username'] ?? ''));
+
+    if ($original !== '' && $original !== $username) {
+        // rename not supported; keep original
+        $username = $original;
+    }
+
+    if ($original === '') {
+        // create
+        if (create_user($username, $password, $role, $email)) {
+            flash('success', 'Benutzer angelegt.');
+        } else {
+            flash('error', 'Benutzer konnte nicht angelegt werden (existiert evtl. schon).');
+        }
+    } else {
+        $data = ['role' => $role, 'email' => $email];
+        if ($password !== '') {
+            $data['password'] = $password;
+        }
+        if (update_user($username, $data)) {
+            flash('success', 'Benutzer aktualisiert.');
+        } else {
+            flash('error', 'Aktualisierung fehlgeschlagen.');
+        }
+    }
+    redirect(url('admin/users'));
+}
+
+function handle_admin_user_delete(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/users'));
+        return;
+    }
+    require_csrf();
+    $username = trim((string)($_POST['username'] ?? ''));
+    if ($username === (current_user()['username'] ?? '')) {
+        flash('error', 'Eigenen Account nicht löschen.');
+        redirect(url('admin/users'));
+        return;
+    }
+    if (delete_user($username)) {
+        flash('success', 'Benutzer gelöscht.');
+    } else {
+        flash('error', 'Löschen fehlgeschlagen (letzter Admin?).');
+    }
+    redirect(url('admin/users'));
+}
+
+function handle_admin_menus_get(): void
+{
+    render('themes/admin/menus.php', [
+        'menus' => read_menus(),
+        'pages' => read_pages(),
+        'settings' => read_settings(),
+    ], 'themes/admin/layout.php');
+}
+
+function handle_admin_menus_save(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/menus'));
+        return;
+    }
+    require_csrf();
+    $pages = read_pages();
+    $menus = ['header' => [], 'footer' => [], 'sidebar' => []];
+    foreach (['header', 'footer', 'sidebar'] as $pos) {
+        $selected = $_POST['menu'][$pos] ?? [];
+        if (!is_array($selected)) {
+            $selected = [];
+        }
+        $items = [];
+        foreach ($selected as $slug) {
+            $slug = (string)$slug;
+            if (!isset($pages[$slug])) {
+                continue;
+            }
+            $order = (int)($_POST['order'][$pos][$slug] ?? 0);
+            $label = trim((string)($_POST['label'][$pos][$slug] ?? ''));
+            if ($label === '') {
+                $label = (string)($pages[$slug]['menu_label'] ?? $pages[$slug]['title']);
+            }
+            $items[] = ['slug' => $slug, 'label' => $label, 'order' => $order, 'children' => []];
+        }
+        usort($items, fn($a, $b) => $a['order'] <=> $b['order']);
+        $menus[$pos] = $items;
+    }
+    if (write_menus($menus)) {
+        flash('success', 'Menüs gespeichert.');
+    } else {
+        flash('error', 'Speichern fehlgeschlagen.');
+    }
+    redirect(url('admin/menus'));
+}
+
+function handle_admin_settings_get(): void
+{
+    render('themes/admin/settings.php', [
+        'settings' => read_settings(),
+        'menus' => read_menus(),
+    ], 'themes/admin/layout.php');
+}
+
+function handle_admin_settings_save(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/settings'));
+        return;
+    }
+    require_csrf();
+    $current = read_settings();
+    $settings = $current;
+    $settings['site_title'] = trim((string)($_POST['site_title'] ?? $current['site_title']));
+    $settings['home_slug'] = trim((string)($_POST['home_slug'] ?? $current['home_slug']));
+    if ($settings['home_slug'] === '' || !valid_slug($settings['home_slug'])) {
+        $settings['home_slug'] = $current['home_slug'];
+    }
+    if (write_settings($settings)) {
+        flash('success', 'Einstellungen gespeichert.');
+    } else {
+        flash('error', 'Speichern fehlgeschlagen.');
+    }
+    redirect(url('admin/settings'));
+}
+
+function handle_upload(): void
+{
+    if (!is_post()) {
+        redirect(url('admin'));
+        return;
+    }
+    require_csrf();
+    if (!isset($_FILES['file']) || !is_array($_FILES['file'])) {
+        flash('error', 'Keine Datei.');
+        redirect(url('admin'));
+        return;
+    }
+    $file = $_FILES['file'];
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+        flash('error', 'Upload-Fehler.');
+        redirect(url('admin'));
+        return;
+    }
+    $maxSize = 5 * 1024 * 1024;
+    if (($file['size'] ?? 0) > $maxSize) {
+        flash('error', 'Datei zu groß (max 5 MB).');
+        redirect(url('admin'));
+        return;
+    }
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $finfo->file($file['tmp_name']);
+    $allowed = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/gif' => 'gif',
+        'image/webp' => 'webp',
+        'application/pdf' => 'pdf',
+    ];
+    if (!isset($allowed[$mime])) {
+        flash('error', 'Dateityp nicht erlaubt.');
+        redirect(url('admin'));
+        return;
+    }
+    $ext = $allowed[$mime];
+    $name = bin2hex(random_bytes(8)) . '.' . $ext;
+    $dest = DATA_DIR . '/uploads/' . $name;
+    if (!move_uploaded_file($file['tmp_name'], $dest)) {
+        flash('error', 'Speichern fehlgeschlagen.');
+        redirect(url('admin'));
+        return;
+    }
+    flash('success', 'Upload OK: ' . $name);
+    redirect(url('admin'));
+}

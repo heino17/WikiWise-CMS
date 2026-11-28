@@ -1,0 +1,148 @@
+<?php
+declare(strict_types=1);
+
+function root_path(string $path = ''): string
+{
+    return ROOT . ($path === '' ? '' : '/' . ltrim($path, '/'));
+}
+
+function data_path(string $file): string
+{
+    return DATA_DIR . '/' . ltrim($file, '/');
+}
+
+function redirect(string $url): void
+{
+    header('Location: ' . $url);
+    exit;
+}
+
+function e(mixed $value): string
+{
+    return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function flash(string $key, ?string $message = null): ?string
+{
+    if ($message !== null) {
+        $_SESSION['flash'][$key] = $message;
+        return null;
+    }
+    $msg = $_SESSION['flash'][$key] ?? null;
+    unset($_SESSION['flash'][$key]);
+    return $msg;
+}
+
+function csrf_token(): string
+{
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf'];
+}
+
+function csrf_field(): string
+{
+    return '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '">';
+}
+
+function csrf_verify(): bool
+{
+    $token = (string)($_POST['csrf'] ?? '');
+    return isset($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $token);
+}
+
+function require_csrf(): void
+{
+    if (!csrf_verify()) {
+        http_response_code(419);
+        echo 'CSRF token mismatch.';
+        exit;
+    }
+}
+
+function slugify(string $text): string
+{
+    $text = trim($text);
+    if ($text === '') {
+        return '';
+    }
+    if (function_exists('iconv')) {
+        $converted = @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $text);
+        if ($converted !== false) {
+            $text = $converted;
+        }
+    }
+    $text = strtolower($text);
+    $text = preg_replace('/[^a-z0-9]+/', '-', $text) ?? '';
+    $text = trim($text, '-');
+    if ($text === '') {
+        $text = 'page-' . bin2hex(random_bytes(4));
+    }
+    return $text;
+}
+
+function valid_slug(string $slug): bool
+{
+    return (bool)preg_match('/^[a-z0-9][a-z0-9-]*[a-z0-9]$|^[a-z0-9]$/', $slug);
+}
+
+function now_iso(): string
+{
+    return (new DateTimeImmutable('now'))->format(DateTimeInterface::ATOM);
+}
+
+function render(string $template, array $data = [], string $layout = 'themes/site/layout.php'): void
+{
+    extract($data, EXTR_SKIP);
+    $templatePath = ROOT . '/' . ltrim($template, '/');
+    if (!is_file($templatePath)) {
+        http_response_code(500);
+        echo 'Template not found: ' . e($template);
+        exit;
+    }
+    ob_start();
+    require $templatePath;
+    $content = ob_get_clean();
+    $layoutPath = ROOT . '/' . ltrim($layout, '/');
+    if (!is_file($layoutPath)) {
+        echo $content;
+        return;
+    }
+    require $layoutPath;
+}
+
+function base_url(): string
+{
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    $script = $_SERVER['SCRIPT_NAME'] ?? '/index.php';
+    $base = rtrim(str_replace('\\', '/', dirname($script)), '/');
+    return $scheme . '://' . $host . $base;
+}
+
+function url(string $path = ''): string
+{
+    return base_url() . '/' . ltrim($path, '/');
+}
+
+function is_post(): bool
+{
+    return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+}
+
+function request_path(): string
+{
+    $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+    $uri = is_string($uri) ? $uri : '/';
+    $script = $_SERVER['SCRIPT_NAME'] ?? '/index.php';
+    $base = rtrim(str_replace('\\', '/', dirname($script)), '/');
+    if ($base !== '' && $base !== '/' && strpos($uri, $base) === 0) {
+        $uri = substr($uri, strlen($base));
+    }
+    $uri = '/' . trim($uri, '/');
+    if ($uri === '//') {
+        $uri = '/';
+    }
+    return $uri;
+}

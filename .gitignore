@@ -1,0 +1,14 @@
+# Runtime data (user content) – not committed
+/data/*.json
+/data/uploads/*
+!/data/uploads/.gitkeep
+!/data/uploads/.htaccess
+!/data/.gitkeep
+
+# Local config overrides
+/config.local.php
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin – <?= e($settings['site_title'] ?? 'WikiWise CMS') ?></title>
+    <link rel="stylesheet" href="<?= e(url('assets/css/admin.css')) ?>">
+</head>
+<body class="admin-body">
+    <?php if (is_logged_in()): ?>
+    <aside class="admin-sidebar">
+        <div class="brand"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></div>
+        <nav>
+            <a href="<?= e(url('admin')) ?>">Dashboard</a>
+            <a href="<?= e(url('admin/pages')) ?>">Seiten</a>
+            <a href="<?= e(url('admin/menus')) ?>">Menüs</a>
+            <a href="<?= e(url('admin/users')) ?>">Benutzer</a>
+            <a href="<?= e(url('admin/settings')) ?>">Einstellungen</a>
+            <a href="<?= e(url('/')) ?>" target="_blank">Seite ansehen</a>
+            <a href="<?= e(url('admin/logout')) ?>">Abmelden</a>
+        </nav>
+    </aside>
+    <?php endif; ?>
+    <main class="admin-main">
+        <?php if ($msg = flash('success')): ?>
+            <div class="flash success"><?= e($msg) ?></div>
+        <?php endif; ?>
+        <?php if ($msg = flash('error')): ?>
+            <div class="flash error"><?= e($msg) ?></div>
+        <?php endif; ?>
+        <?= $content ?>
+    </main>
+</body>
+</html>

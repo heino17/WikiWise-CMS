@@ -1,0 +1,114 @@
+<?php
+declare(strict_types=1);
+
+function read_json(string $file, mixed $default = []): mixed
+{
+    $path = data_path($file);
+    if (!is_file($path)) {
+        return $default;
+    }
+    $fp = @fopen($path, 'rb');
+    if ($fp === false) {
+        return $default;
+    }
+    flock($fp, LOCK_SH);
+    $raw = stream_get_contents($fp);
+    flock($fp, LOCK_UN);
+    fclose($fp);
+    if ($raw === false || $raw === '') {
+        return $default;
+    }
+    $data = json_decode($raw, true);
+    if (json_last_error() !== JSON_ERROR_NONE) {
+        return $default;
+    }
+    return $data;
+}
+
+function write_json(string $file, mixed $data): bool
+{
+    $path = data_path($file);
+    $dir = dirname($path);
+    if (!is_dir($dir)) {
+        mkdir($dir, 0755, true);
+    }
+    $tmp = $path . '.tmp.' . bin2hex(random_bytes(6));
+    $fp = @fopen($tmp, 'wb');
+    if ($fp === false) {
+        return false;
+    }
+    flock($fp, LOCK_EX);
+    $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($json === false) {
+        flock($fp, LOCK_UN);
+        fclose($fp);
+        @unlink($tmp);
+        return false;
+    }
+    fwrite($fp, $json);
+    fflush($fp);
+    flock($fp, LOCK_UN);
+    fclose($fp);
+    return rename($tmp, $path);
+}
+
+function read_users(): array
+{
+    $data = read_json('users.json', []);
+    return is_array($data) ? $data : [];
+}
+
+function write_users(array $users): bool
+{
+    return write_json('users.json', $users);
+}
+
+function read_pages(): array
+{
+    $data = read_json('pages.json', []);
+    return is_array($data) ? $data : [];
+}
+
+function write_pages(array $pages): bool
+{
+    return write_json('pages.json', $pages);
+}
+
+function read_menus(): array
+{
+    $data = read_json('menus.json', ['header' => [], 'footer' => [], 'sidebar' => []]);
+    if (!is_array($data)) {
+        $data = [];
+    }
+    foreach (['header', 'footer', 'sidebar'] as $pos) {
+        if (!isset($data[$pos]) || !is_array($data[$pos])) {
+            $data[$pos] = [];
+        }
+    }
+    return $data;
+}
+
+function write_menus(array $menus): bool
+{
+    return write_json('menus.json', $menus);
+}
+
+function read_settings(): array
+{
+    $data = read_json('settings.json', []);
+    if (!is_array($data)) {
+        $data = [];
+    }
+    $defaults = [
+        'site_title' => 'WikiWise CMS',
+        'home_slug' => 'home',
+        'default_lang' => 'de',
+        'languages' => ['de', 'en'],
+    ];
+    return array_merge($defaults, $data);
+}
+
+function write_settings(array $settings): bool
+{
+    return write_json('settings.json', $settings);
+}
