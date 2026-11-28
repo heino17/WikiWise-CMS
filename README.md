@@ -18,5 +18,8 @@ Den Ordner `data/` kopieren (oder zippen). Das ist die gesamte Datenbank.
 ## Struktur
 Siehe `app/`, `themes/`, `assets/`, `data/`.
 
+## nginx (optional)
+Falls nginx statt Apache: `data/` und `app/` blockieren und alles an `index.php` routen. Siehe Kirby/nginx-Beispiele.
+
 ## Lizenz
 MIT
