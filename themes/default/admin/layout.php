@@ -19,7 +19,7 @@
                 <a href="<?= e(url('admin/settings')) ?>"><?= e(t('settings')) ?></a>
                 <a href="<?= e(url('admin/backup')) ?>"><?= e(t('backup')) ?></a>
             <?php endif; ?>
-            <a href="<?= e(url('/')) ?>" target="_blank">Seite ansehen</a>
+            <a href="<?= e(url('/')) ?>">Seite ansehen</a>
             <a href="<?= e(url('admin/logout')) ?>">Abmelden</a>
         </nav>
     </aside>
