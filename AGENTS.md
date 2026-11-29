@@ -1,0 +1,68 @@
+# AGENTS.md — WikiWise CMS
+
+## Projekt
+Leichtgewichtiges, dateibasiertes CMS in purem PHP (keine Datenbank).  
+Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
+
+- **Name:** WikiWise CMS
+- **Repo:** /home/r2d2/Documents/AI_Master/CMS-wikiwise (branch `main`)
+- **Live:** https://heino.publicvm.de/cms-wikiwise/
+- **SSH-Deploy:** `ssh -p 31259 heino17@192.168.1.47`, Zielpfad `/home/heino.publicvm.de/public_html/cms-wikiwise`, sudo mit Passwort aus Nutzerkontext.
+
+## Tech-Stack
+- PHP 8.1+ (7.4+ möglich)
+- Apache mit mod_rewrite / FallbackResource
+- JSON-Dateien in `data/` (keine DB)
+- TinyMCE 6.8.5 (self-hosted, `assets/tinymce/`)
+- Kein Composer/Framework
+
+## Struktur
+```
+index.php              Front Controller
+app/                   bootstrap, router, auth, storage, helpers, hooks, i18n
+data/                  settings.json, users.json, pages.json, menus.json, uploads/, ratelimit.json
+themes/<name>/site     öffentliche Templates (layout, page, 404)
+themes/<name>/admin    Admin-Templates
+assets/                CSS, TinyMCE
+lang/                  de.php, en.php
+plugins/               Unterordner mit plugin.php
+```
+
+## Routing
+Alle Requests → `index.php` (via .htaccess). `request_path()` ermittelt Pfad relativ zum Installationsordner (unterstützt Unterordner). Admin unter `/admin/...`.
+
+## Sicherheit
+- `data/` (außer `uploads/`) per .htaccess gesperrt
+- Passwörter via `password_hash()` (PASSWORD_DEFAULT)
+- CSRF-Token in allen Admin-Formularen
+- Ausgabe mit `htmlspecialchars()` (Helper `e()`)
+- Atomare JSON-Schreibvorgänge mit `flock`
+- Rate-Limiting für Login (dateibasiert)
+- Upload-Validierung (MIME, Größe, zufälliger Dateiname)
+
+## Rollen
+- `admin`: alles
+- `editor`: Seiten bearbeiten
+
+## Phasen
+- Phase 1: MVP (Install, Login, Seiten, Benutzer, Menüs, Einstellungen) ✅
+- Phase 2: Bild-Upload im Editor, Rollen, Backup (ZIP), Vorschau, i18n-Vorbereitung ✅
+- Phase 3: Theme-Switcher, Plugins/Hooks, vollständige Mehrsprachigkeit, Sprachumschalter ✅
+
+## Konventionen
+- Keine externen Abhängigkeiten hinzufügen (alles self-contained)
+- Neue Templates über `theme_path('site'|'admin', 'name')` einbinden
+- Hooks/Filter für Erweiterungen nutzen statt Core zu ändern
+- Nach Änderungen: Syntax-Check (php-parser), committen, deployen
+- `data/*.json` niemals committen (.gitignore)
+
+## Deploy
+1. Änderungen committen
+2. Tarball erstellen: `tar --exclude='./.git' --exclude='./data/*.json' --exclude='./data/uploads/*' -czf /tmp/opencode/cms-wikiwise.tar.gz .`
+3. `scp -P 31259 /tmp/opencode/cms-wikiwise.tar.gz heino17@192.168.1.47:/home/heino17/`
+4. Auf Server: `sudo tar -xzf ... -C /home/heino.publicvm.de/public_html/cms-wikiwise && sudo chown -R www-data:www-data ...`
+
+## Hinweise
+- PHP-Binary lokal nicht verfügbar; Syntax-Check via node/php-parser (`/tmp/opencode/check.php.js`)
+- Hinter Reverse-Proxy: HTTPS-Erkennung über `X-Forwarded-Proto`
+EOF

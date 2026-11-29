@@ -1,25 +1,39 @@
 # WikiWise CMS
 
-Leichtgewichtiges, dateibasiertes CMS in PHP (keine Datenbank).
+Leichtgewichtiges, dateibasiertes CMS in PHP — **keine Datenbank**.  
+Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
+
+## Features (Phase 1–3)
+- Installer beim ersten Aufruf (erster Admin)
+- Login/Logout, Session-Sicherheit, Rollen (Admin/Editor)
+- Seiten erstellen/bearbeiten mit **TinyMCE 6** (WYSIWYG, lokal gebündelt)
+- Bild-Upload direkt im Editor
+- Entwurf/Veröffentlicht, Vorschau
+- Benutzerverwaltung (nur Admin)
+- Menüs (Header/Footer/Sidebar, verschachtelbar)
+- Einstellungen (Seitentitel, Startseite, Sprache, Theme)
+- Theme-Switcher (`themes/<name>/`)
+- Plugins/Hooks (Actions & Filter)
+- Mehrsprachigkeit (Seiten pro Sprache, Übersetzungs-Links, Sprachumschalter)
+- Backup als ZIP-Download von `data/`
 
 ## Anforderungen
 - PHP 8.1+ (7.4+ möglich)
-- Apache mit mod_rewrite (oder nginx mit angepasster Config)
+- Apache mit mod_rewrite oder FallbackResource
 - Schreibrechte auf `data/`
 
 ## Installation
-1. Dateien in den Webroot kopieren.
-2. Im Browser die URL öffnen – der Installer legt den ersten Admin an.
+1. Dateien in den Webroot kopieren (z. B. `/cms-wikiwise/`).
+2. URL öffnen → Installer legt den ersten Admin an.
 3. Anmelden unter `/admin/login`.
 
 ## Backup
-Den Ordner `data/` kopieren (oder zippen). Das ist die gesamte Datenbank.
+Den Ordner `data/` kopieren/zippen — das ist die gesamte Datenbank (Inhalte, Benutzer, Einstellungen, Uploads).
 
-## Struktur
-Siehe `app/`, `themes/`, `assets/`, `data/`.
-
-## nginx (optional)
-Falls nginx statt Apache: `data/` und `app/` blockieren und alles an `index.php` routen. Siehe Kirby/nginx-Beispiele.
+## Erweiterungen
+- **Themes:** neuer Ordner unter `themes/<name>/site` und `themes/<name>/admin`.
+- **Plugins:** Unterordner in `plugins/` mit `plugin.php`. Hooks: `page_saved`, `page_deleted`, `user_saved`, `user_deleted`, `menus_saved`, `settings_saved`; Filter: `site_footer_text`.
 
 ## Lizenz
 MIT
+EOF
