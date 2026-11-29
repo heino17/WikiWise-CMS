@@ -4,15 +4,15 @@
     <input type="hidden" name="original_slug" value="<?= e($page['slug'] ?? '') ?>">
 
     <div class="form-row">
-        <label>Titel
+        <label><?= e(t('title')) ?>
             <input type="text" name="title" value="<?= e($page['title'] ?? '') ?>" required id="title">
         </label>
 
-        <label>Slug (URL), leer = aus Titel
+        <label><?= e(t('slug')) ?>, leer = aus Titel
             <input type="text" name="slug" value="<?= e($page['slug'] ?? '') ?>">
         </label>
 
-        <label>Übergeordnete Seite (Slug, optional)
+        <label><?= e(t('parent_page')) ?>
             <input type="text" name="parent" value="<?= e($page['parent'] ?? '') ?>" list="parent-slugs" autocomplete="off">
             <datalist id="parent-slugs">
                 <?php foreach (($pages ?? []) as $s => $pp): ?>
@@ -24,14 +24,14 @@
     </div>
 
     <div class="form-row">
-        <label>Status
+        <label><?= e(t('status')) ?>
             <select name="status">
-                <option value="draft" <?= (($page['status'] ?? '') === 'draft') ? 'selected' : '' ?>>Entwurf</option>
-                <option value="published" <?= (($page['status'] ?? '') === 'published') ? 'selected' : '' ?>>Veröffentlicht</option>
+                <option value="draft" <?= (($page['status'] ?? '') === 'draft') ? 'selected' : '' ?>><?= e(t('draft')) ?></option>
+                <option value="published" <?= (($page['status'] ?? '') === 'published') ? 'selected' : '' ?>><?= e(t('published')) ?></option>
             </select>
         </label>
 
-        <label>Sprache
+        <label><?= e(t('language')) ?>
             <select name="lang">
                 <?php
                 $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
@@ -79,8 +79,8 @@
         <input type="hidden" name="order" value="<?= (int)($page['order'] ?? 0) ?>">
     </fieldset>
 
-    <button type="submit">Speichern</button>
-    <a href="<?= e(url('admin/pages')) ?>">Abbrechen</a>
+    <button type="submit"><?= e(t('save')) ?></button>
+    <a href="<?= e(url('admin/pages')) ?>"><?= e(t('cancel')) ?></a>
 </form>
 
 <script src="<?= e(url('assets/tinymce/tinymce.min.js')) ?>"></script>
