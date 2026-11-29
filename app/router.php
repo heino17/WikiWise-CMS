@@ -61,10 +61,47 @@ if (!users_exist()) {
     exit;
 }
 
+// Language switch
+if ($path === '/lang/switch') {
+    $to = (string)($_GET['to'] ?? '');
+    $from = (string)($_GET['from'] ?? '');
+    if (in_array($to, available_langs(), true)) {
+        $_SESSION['lang'] = $to;
+        setcookie('ww_lang', $to, time() + 365 * 24 * 3600, '/');
+        $pages = read_pages();
+        $redirectSlug = null;
+        if ($from !== '' && isset($pages[$from])) {
+            $translation = $pages[$from]['translations'][$to] ?? null;
+            if (is_string($translation) && $translation !== '' && isset($pages[$translation])) {
+                $redirectSlug = $translation;
+            }
+        }
+        if ($redirectSlug === null) {
+            $redirectSlug = home_slug_for_lang($to);
+        }
+        if (is_string($redirectSlug) && $redirectSlug !== '' && isset($pages[$redirectSlug])) {
+            redirect(url($redirectSlug));
+        } elseif (isset($_GET['redirect']) && $_GET['redirect'] === 'admin') {
+            redirect(url('admin'));
+        } elseif (is_logged_in()) {
+            redirect(url('admin'));
+        } else {
+            redirect(url('/'));
+        }
+    } else {
+        redirect(url('/'));
+    }
+    exit;
+}
+
 // Public routes
 if ($path === '/' || $path === '') {
-    $settings = read_settings();
-    $slug = (string)($settings['home_slug'] ?? 'home');
+    $lang = current_lang();
+    $slug = home_slug_for_lang($lang);
+    if ($slug === null) {
+        render(theme_path('site', 'no_content'), ['settings' => read_settings(), 'menus' => []], theme_path('site', 'layout'));
+        exit;
+    }
     show_page($slug);
     exit;
 }

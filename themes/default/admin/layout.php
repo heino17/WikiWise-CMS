@@ -21,6 +21,18 @@
             <a href="<?= e(url('/')) ?>">Seite ansehen</a>
             <a href="<?= e(url('admin/logout')) ?>">Abmelden</a>
         </nav>
+        <?php
+        $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
+        ?>
+        <form method="get" action="<?= e(url('lang/switch')) ?>" class="admin-lang">
+            <input type="hidden" name="from" value="">
+            <input type="hidden" name="redirect" value="admin">
+            <select name="to" onchange="this.form.submit()">
+                <?php foreach (available_langs() as $l): ?>
+                    <option value="<?= e($l) ?>" <?= (current_lang() === $l) ? 'selected' : '' ?>><?= e($langLabels[$l] ?? $l) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </form>
     </aside>
     <?php endif; ?>
     <main class="admin-main">

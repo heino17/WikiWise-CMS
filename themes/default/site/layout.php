@@ -28,16 +28,9 @@
                     <select class="lang-dropdown" onchange="if (this.value) { window.location.href = this.value; }">
                         <?php foreach ($langs as $l): ?>
                             <?php
-                            if ($currentPage && ($currentPage['lang'] ?? '') === $l) {
-                                $href = $currentUrl;
-                                $selected = true;
-                            } elseif ($currentPage && isset($currentPage['translations'][$l]) && $currentPage['translations'][$l] !== '') {
-                                $href = url($currentPage['translations'][$l]);
-                                $selected = false;
-                            } else {
-                                $href = '';
-                                $selected = false;
-                            }
+                            $fromSlug = ($currentPage && isset($currentPage['slug'])) ? (string)$currentPage['slug'] : '';
+                            $href = url('lang/switch?to=' . urlencode($l) . '&from=' . urlencode($fromSlug));
+                            $selected = ($currentPage && ($currentPage['lang'] ?? '') === $l);
                             ?>
                             <option value="<?= e($href) ?>" <?= $selected ? 'selected' : '' ?> <?= $href === '' ? 'disabled' : '' ?>><?= e($langLabels[$l] ?? $l) ?></option>
                         <?php endforeach; ?>

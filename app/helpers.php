@@ -259,3 +259,26 @@ function render_menu_tree(array $pages, ?string $parent, bool $admin = false, st
     $html .= '</ul>';
     return $html;
 }
+
+function available_langs(): array
+{
+    $settings = function_exists('read_settings') ? read_settings() : [];
+    $langs = $settings['languages'] ?? ['de', 'en'];
+    return is_array($langs) ? array_values($langs) : ['de', 'en'];
+}
+
+function home_slug_for_lang(string $lang): ?string
+{
+    $settings = function_exists('read_settings') ? read_settings() : [];
+    $home = (string)($settings['home_slug'] ?? 'home');
+    $pages = read_pages();
+    if (isset($pages[$home]) && (string)($pages[$home]['lang'] ?? 'de') === $lang && ($pages[$home]['status'] ?? '') === 'published') {
+        return $home;
+    }
+    foreach ($pages as $slug => $p) {
+        if (($p['status'] ?? '') === 'published' && (string)($p['lang'] ?? 'de') === $lang) {
+            return (string)$slug;
+        }
+    }
+    return null;
+}
