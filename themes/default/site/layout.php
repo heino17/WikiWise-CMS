@@ -48,15 +48,29 @@
             </nav>
         </div>
     </header>
-    <main class="container">
-        <?php if ($msg = flash('success')): ?>
-            <div class="flash success"><?= e($msg) ?></div>
+    <div class="site-layout">
+        <?php if (!empty($menus['sidebar'])): ?>
+        <aside class="site-sidebar">
+            <nav>
+                <?php foreach (($menus['sidebar'] ?? []) as $item): ?>
+                    <?php $p = read_pages(); $pg = $p[$item['slug']] ?? null; ?>
+                    <?php if (is_array($pg) && (($pg['status'] ?? '') === 'published' || is_logged_in())): ?>
+                        <a href="<?= e(url($item['slug'])) ?>"><?= e($item['label']) ?></a>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </nav>
+        </aside>
         <?php endif; ?>
-        <?php if ($msg = flash('error')): ?>
-            <div class="flash error"><?= e($msg) ?></div>
-        <?php endif; ?>
-        <?= $content ?>
-    </main>
+        <main class="site-content">
+            <?php if ($msg = flash('success')): ?>
+                <div class="flash success"><?= e($msg) ?></div>
+            <?php endif; ?>
+            <?php if ($msg = flash('error')): ?>
+                <div class="flash error"><?= e($msg) ?></div>
+            <?php endif; ?>
+            <?= $content ?>
+        </main>
+    </div>
     <footer class="site-footer">
         <div class="container">
             <div class="footer-line footer-menu">
