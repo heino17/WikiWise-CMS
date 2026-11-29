@@ -14,9 +14,22 @@ $dark = !empty($settings['dark_mode']);
 $bgImage = $dark ? (string)($settings['bg_dark'] ?? '') : (string)($settings['bg_light'] ?? '');
 $bgOpacity = $dark ? (int)($settings['bg_dark_opacity'] ?? 100) : (int)($settings['bg_light_opacity'] ?? 100);
 $hasBg = $bgImage !== '';
-$bodyClass = trim(($palette !== 'pergament' ? 'pal-' . $palette : '') . ' ' . ($dark ? 'dark-mode' : '') . ' ' . ($hasBg ? 'hat-hintergrund' : ''));
+$customStyle = '';
+if ($palette === 'eigene') {
+    $group = $dark ? 'custom_dark' : 'custom_light';
+    $vars = (array)($settings[$group] ?? []);
+    $parts = [];
+    foreach ($vars as $k => $v) {
+        $cssVar = '--' . str_replace('_', '-', (string)$k);
+        $parts[] = $cssVar . ': ' . (string)$v;
+    }
+    if (!empty($parts)) {
+        $customStyle = implode('; ', $parts) . ';';
+    }
+}
+$bodyClass = trim(($palette !== 'pergament' && $palette !== 'eigene' ? 'pal-' . $palette : '') . ' ' . ($dark ? 'dark-mode' : '') . ' ' . ($hasBg ? 'hat-hintergrund' : ''));
 ?>
-<body class="<?= e($bodyClass) ?>">
+<body class="<?= e($bodyClass) ?>" style="<?= e($customStyle) ?>">
 <?php if ($hasBg): ?>
 <div class="sw-bg-bild" style="background-image: url('<?= e(url('data/uploads/' . $bgImage)) ?>');"></div>
 <div class="sw-bg-schleier" style="opacity: <?= e((string)((100 - $bgOpacity) / 100)) ?>;"></div>
