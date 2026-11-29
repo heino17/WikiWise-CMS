@@ -90,9 +90,13 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
     var btn = document.querySelector('.sidebar-toggle');
     if (sidebar && btn) {
         var key = 'ww-sidebar-collapsed';
-        if (localStorage.getItem(key) === '1') sidebar.classList.add('collapsed');
+        if (localStorage.getItem(key) === '1') {
+            sidebar.classList.add('collapsed');
+            document.body.classList.add('sidebar-collapsed');
+        }
         btn.addEventListener('click', function () {
             sidebar.classList.toggle('collapsed');
+            document.body.classList.toggle('sidebar-collapsed');
             localStorage.setItem(key, sidebar.classList.contains('collapsed') ? '1' : '0');
         });
     }
