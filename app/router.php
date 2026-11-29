@@ -738,9 +738,7 @@ function handle_admin_backup_full(): void
     $stamp = date('Y-m-d-His');
     $zipPath = sys_get_temp_dir() . '/wikiwise-full-backup-' . $stamp . '.zip';
     $zip = new ZipArchive();
-    $openRes = $zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE);
-    if ($openRes !== true) {
-        error_log('backup-full open failed: ' . $openRes);
+    if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
         flash('error', t('backup_failed_create'));
         redirect(url('admin'));
         return;
@@ -755,18 +753,14 @@ function handle_admin_backup_full(): void
             if ($file->isFile()) {
                 $relative = substr($file->getPathname(), strlen($root) + 1);
                 $relative = str_replace(DIRECTORY_SEPARATOR, '/', $relative);
-                if (!$zip->addFile($file->getPathname(), $relative)) {
-                    error_log('backup-full addFile failed: ' . $file->getPathname());
-                }
+                $zip->addFile($file->getPathname(), $relative);
                 $count++;
             }
         }
     } catch (Throwable $e) {
-        error_log('backup-full exception: ' . $e->getMessage());
+        // ignore
     }
-    $closeRes = $zip->close();
-    $dbg = 'open ok; files=' . $count . '; close=' . var_export($closeRes, true) . '; exists=' . (is_file($zipPath) ? filesize($zipPath) : 'no') . "\n";
-    file_put_contents('/tmp/backup-debug.txt', $dbg, FILE_APPEND);
+    $zip->close();
     if (!is_file($zipPath)) {
         flash('error', t('backup_failed'));
         redirect(url('admin'));
@@ -775,7 +769,6 @@ function handle_admin_backup_full(): void
     header('Content-Type: application/zip');
     header('Content-Disposition: attachment; filename="wikiwise-full-backup-' . $stamp . '.zip"');
     header('Content-Length: ' . filesize($zipPath));
-    error_log('backup-full sending: ' . filesize($zipPath));
     readfile($zipPath);
     flush();
     @unlink($zipPath);
