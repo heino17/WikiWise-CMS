@@ -42,16 +42,33 @@
     </label>
 
     <fieldset>
-        <legend>Menüs</legend>
-        <label><input type="checkbox" name="show_in_header" value="1" <?= !empty($page['show_in_header']) ? 'checked' : '' ?>> Im Header-Menü anzeigen</label>
-        <label><input type="checkbox" name="show_in_sidebar" value="1" <?= !empty($page['show_in_sidebar']) ? 'checked' : '' ?>> In der Sidebar anzeigen</label>
-        <label><input type="checkbox" name="show_in_footer" value="1" <?= !empty($page['show_in_footer']) ? 'checked' : '' ?>> Im Footer-Menü anzeigen</label>
-        <label>Reihenfolge (Sortierung)
-            <input type="number" name="order" value="<?= (int)($page['order'] ?? 0) ?>">
-        </label>
-        <label>Übergeordnete Seite (Slug, optional)
-            <input type="text" name="parent" value="<?= e($page['parent'] ?? '') ?>">
-        </label>
+        <legend>In Menü anzeigen</legend>
+        <div class="form-row menu-switches">
+            <label class="switch-label">Header
+                <span class="switch">
+                    <input type="checkbox" name="show_in_header" value="1" <?= !empty($page['show_in_header']) ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
+            <label class="switch-label">Sidebar
+                <span class="switch">
+                    <input type="checkbox" name="show_in_sidebar" value="1" <?= !empty($page['show_in_sidebar']) ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
+            <label class="switch-label">Footer
+                <span class="switch">
+                    <input type="checkbox" name="show_in_footer" value="1" <?= !empty($page['show_in_footer']) ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
+        </div>
+        <input type="hidden" name="order" value="<?= (int)($page['order'] ?? 0) ?>">
+        <div class="form-row">
+            <label>Übergeordnete Seite (Slug, optional)
+                <input type="text" name="parent" value="<?= e($page['parent'] ?? '') ?>">
+            </label>
+        </div>
     </fieldset>
 
     <button type="submit">Speichern</button>
