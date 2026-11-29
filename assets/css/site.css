@@ -5,6 +5,7 @@ body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; marg
 .site-header .container { display: flex; align-items: center; justify-content: space-between; }
 .brand { font-weight: 700; text-decoration: none; color: #111; }
 .site-nav a { margin-left: 1rem; text-decoration: none; color: #444; }
+.site-nav .lang-dropdown { margin-left: 1rem; padding: .3rem .5rem; border: 1px solid #ccc; border-radius: 6px; }
 .site-nav .admin-link { color: #0066cc; }
 .site-footer { margin-top: 2rem; padding: 1rem; border-top: 1px solid #e5e5e5; color: #666; font-size: .9rem; }
 .site-footer a { margin-right: 1rem; color: #666; text-decoration: none; }

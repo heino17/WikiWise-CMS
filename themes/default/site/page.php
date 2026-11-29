@@ -1,16 +1,4 @@
 <article class="page">
-    <?php $langs = $settings['languages'] ?? ['de','en']; ?>
-    <?php if (count($langs) > 1): ?>
-    <nav class="lang-switch">
-        <?php foreach ($langs as $l): ?>
-            <?php if ($l === ($page['lang'] ?? '')): ?>
-                <span class="active"><?= e($l) ?></span>
-            <?php elseif (isset($page['translations'][$l]) && $page['translations'][$l] !== ''): ?>
-                <a href="<?= e(url($page['translations'][$l])) ?>"><?= e($l) ?></a>
-            <?php endif; ?>
-        <?php endforeach; ?>
-    </nav>
-    <?php endif; ?>
     <h1><?= e($page['title'] ?? '') ?></h1>
     <div class="page-content">
         <?php

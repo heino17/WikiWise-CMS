@@ -20,6 +20,31 @@
                 <?php if (is_logged_in()): ?>
                     <a href="<?= e(url('admin')) ?>" class="admin-link">Admin</a>
                 <?php endif; ?>
+                <?php
+                $langs = $settings['languages'] ?? ['de', 'en'];
+                $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
+                $currentPage = (isset($page) && is_array($page)) ? $page : null;
+                $currentUrl = url(ltrim(request_path(), '/'));
+                ?>
+                <?php if (count($langs) > 1): ?>
+                <select class="lang-dropdown" onchange="if (this.value) { window.location.href = this.value; }">
+                    <?php foreach ($langs as $l): ?>
+                        <?php
+                        if ($currentPage && ($currentPage['lang'] ?? '') === $l) {
+                            $href = $currentUrl;
+                            $selected = true;
+                        } elseif ($currentPage && isset($currentPage['translations'][$l]) && $currentPage['translations'][$l] !== '') {
+                            $href = url($currentPage['translations'][$l]);
+                            $selected = false;
+                        } else {
+                            $href = '';
+                            $selected = false;
+                        }
+                        ?>
+                        <option value="<?= e($href) ?>" <?= $selected ? 'selected' : '' ?> <?= $href === '' ? 'disabled' : '' ?>><?= e($langLabels[$l] ?? $l) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <?php endif; ?>
             </nav>
         </div>
     </header>
