@@ -15,7 +15,8 @@ Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
 - Theme-Switcher (`themes/<name>/`)
 - Plugins/Hooks (Actions & Filter)
 - Mehrsprachigkeit (Seiten pro Sprache, Übersetzungs-Links, Sprachumschalter)
-- Backup als ZIP-Download von `data/`
+- Backup als ZIP-Download von `data/` oder als Komplett-Backup (gesamter Ordner)
+- Mehrsprachigkeit mit Sprachumschalter (Frontend + Backend)
 
 ## Anforderungen
 - PHP 8.1+ (7.4+ möglich)
