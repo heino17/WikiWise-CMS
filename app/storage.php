@@ -105,6 +105,7 @@ function read_settings(): array
         'default_lang' => 'de',
         'languages' => ['de', 'en'],
         'theme' => 'default',
+        'sticky_header' => false,
     ];
     return array_merge($defaults, $data);
 }

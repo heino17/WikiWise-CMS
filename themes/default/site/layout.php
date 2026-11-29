@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="<?= e(url('assets/css/site.css')) ?>">
 </head>
 <body>
-    <header class="site-header">
+    <header class="site-header <?= !empty($settings['sticky_header']) ? 'sticky' : '' ?>">
         <div class="container">
             <a class="brand" href="<?= e(url('/')) ?>"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></a>
             <nav class="site-nav">
@@ -51,14 +51,17 @@
     <div class="site-layout">
         <?php if (!empty($menus['sidebar'])): ?>
         <aside class="site-sidebar">
-            <nav>
-                <?php foreach (($menus['sidebar'] ?? []) as $item): ?>
-                    <?php $p = read_pages(); $pg = $p[$item['slug']] ?? null; ?>
-                    <?php if (is_array($pg) && (($pg['status'] ?? '') === 'published' || is_logged_in())): ?>
-                        <a href="<?= e(url($item['slug'])) ?>"><?= e($item['label']) ?></a>
-                    <?php endif; ?>
-                <?php endforeach; ?>
-            </nav>
+            <button type="button" class="sidebar-toggle" aria-label="Sidebar umschalten">🚩</button>
+            <div class="sidebar-content">
+                <nav>
+                    <?php foreach (($menus['sidebar'] ?? []) as $item): ?>
+                        <?php $p = read_pages(); $pg = $p[$item['slug']] ?? null; ?>
+                        <?php if (is_array($pg) && (($pg['status'] ?? '') === 'published' || is_logged_in())): ?>
+                            <a href="<?= e(url($item['slug'])) ?>"><?= e($item['label']) ?></a>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </nav>
+            </div>
         </aside>
         <?php endif; ?>
         <main class="site-content">
@@ -83,5 +86,18 @@
             </div>
         </div>
     </footer>
+<script>
+(function () {
+    var sidebar = document.querySelector('.site-sidebar');
+    var btn = document.querySelector('.sidebar-toggle');
+    if (!sidebar || !btn) return;
+    var key = 'ww-sidebar-collapsed';
+    if (localStorage.getItem(key) === '1') sidebar.classList.add('collapsed');
+    btn.addEventListener('click', function () {
+        sidebar.classList.toggle('collapsed');
+        localStorage.setItem(key, sidebar.classList.contains('collapsed') ? '1' : '0');
+    });
+})();
+</script>
 </body>
 </html>

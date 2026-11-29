@@ -509,6 +509,7 @@ function handle_admin_settings_save(): void
     if ($theme !== '' && is_dir(ROOT . '/themes/' . $theme)) {
         $settings['theme'] = $theme;
     }
+    $settings['sticky_header'] = isset($_POST['sticky_header']);
     if ($settings['home_slug'] === '' || !valid_slug($settings['home_slug'])) {
         $settings['home_slug'] = $current['home_slug'];
     }
