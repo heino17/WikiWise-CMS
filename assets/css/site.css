@@ -51,7 +51,7 @@ main.container { flex: 1 0 auto; }
 .site-nav.header-nav .menu-start { display: none; }
 .site-nav.header-nav .menu-grip { display: none; }
 .site-nav.header-nav .menu-toggle { display: none; }
-.site-nav.header-nav .menu-children { position: absolute; top: 100%; left: 0; min-width: 180px; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: .5rem 0; box-shadow: 0 8px 24px rgba(0,0,0,.08); opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .15s ease, transform .15s ease; z-index: 200; }
+.site-nav.header-nav .menu-children { position: absolute; top: 100%; left: 0; min-width: max-content; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: .5rem 0; box-shadow: 0 8px 24px rgba(0,0,0,.08); opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .15s ease, transform .15s ease; z-index: 200; }
 .site-nav.header-nav .menu-children .menu-list { flex-direction: column; gap: 0; padding: 0; }
 .site-nav.header-nav .menu-children .menu-item { padding: .35rem .75rem; border-radius: 0; }
 .site-nav.header-nav .menu-item:hover > .menu-children { opacity: 1; transform: translateY(0); pointer-events: auto; }
