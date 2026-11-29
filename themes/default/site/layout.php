@@ -1,5 +1,6 @@
+<?php $GLOBALS['WW_CURRENT_LANG'] = (isset($page) && is_array($page)) ? (string)($page['lang'] ?? ($settings['default_lang'] ?? 'de')) : (string)($settings['default_lang'] ?? 'de'); ?>
 <!DOCTYPE html>
-<html lang="<?= e($page['lang'] ?? ($settings['default_lang'] ?? 'de')) ?>">
+<html lang="<?= e($GLOBALS['WW_CURRENT_LANG']) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
