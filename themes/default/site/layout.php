@@ -53,7 +53,8 @@
             <button type="button" class="sidebar-toggle" aria-label="Sidebar umschalten">🚩</button>
             <div class="sidebar-content">
                 <nav class="sidebar-nav" data-admin="<?= (is_logged_in() && (current_user()['role'] ?? '') === 'admin') ? '1' : '0' ?>">
-                    <?= render_menu_tree($sidebarPages, null, is_logged_in() && (current_user()['role'] ?? '') === 'admin') ?>
+                    <?php $activeSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
+                    <?= render_menu_tree($sidebarPages, null, is_logged_in() && (current_user()['role'] ?? '') === 'admin', $activeSlug) ?>
                 </nav>
             </div>
         </aside>
@@ -96,6 +97,16 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
             localStorage.setItem(key, sidebar.classList.contains('collapsed') ? '1' : '0');
         });
     }
+
+    // Collapsible menu items
+    document.querySelectorAll('.menu-toggle').forEach(function (t) {
+        t.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var li = t.closest('.menu-item');
+            if (li) li.classList.toggle('collapsed');
+        });
+    });
 
     var nav = document.querySelector('.sidebar-nav');
     if (nav && nav.dataset.admin === '1') {
