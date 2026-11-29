@@ -655,13 +655,28 @@ function handle_admin_menu_order(): void
         $order = [];
     }
     $pages = read_pages();
+    // Build children map (all pages)
+    $children = [];
+    foreach ($pages as $slug => $p) {
+        $parent = $p['parent'] ?? null;
+        if ($parent !== null && $parent !== '') {
+            $children[$parent][] = $slug;
+        }
+    }
     $i = 0;
+    $assign = function ($slug) use (&$pages, &$children, &$i, &$assign) {
+        if (!isset($pages[$slug])) {
+            return;
+        }
+        $pages[$slug]['order'] = $i;
+        $i += 10;
+        foreach ($children[$slug] ?? [] as $child) {
+            $assign($child);
+        }
+    };
     foreach ($order as $slug) {
         $slug = (string)$slug;
-        if (isset($pages[$slug])) {
-            $pages[$slug]['order'] = $i;
-            $i += 10;
-        }
+        $assign($slug);
     }
     write_pages($pages);
     header('Content-Type: application/json');

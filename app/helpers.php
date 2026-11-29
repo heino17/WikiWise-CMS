@@ -198,8 +198,15 @@ function normalize_page(array $p): array
     return $p;
 }
 
-function menu_pages(string $area): array
+function menu_pages(string $area, ?string $lang = null): array
 {
+    if ($lang === null) {
+        $lang = $GLOBALS['WW_CURRENT_LANG'] ?? null;
+    }
+    if ($lang === null) {
+        $settings = function_exists('read_settings') ? read_settings() : [];
+        $lang = (string)($settings['default_lang'] ?? 'de');
+    }
     $key = 'show_in_' . $area;
     $items = [];
     foreach (read_pages() as $p) {
@@ -207,6 +214,9 @@ function menu_pages(string $area): array
             continue;
         }
         if (empty($p[$key])) {
+            continue;
+        }
+        if ((string)($p['lang'] ?? 'de') !== (string)$lang) {
             continue;
         }
         $items[] = $p;
