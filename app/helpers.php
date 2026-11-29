@@ -225,7 +225,7 @@ function menu_pages(string $area, ?string $lang = null): array
     return $items;
 }
 
-function render_menu_tree(array $pages, ?string $parent, bool $admin = false): string
+function render_menu_tree(array $pages, ?string $parent, bool $admin = false, string $activeSlug = '', int $depth = 0): string
 {
     $children = array_values(array_filter($pages, fn($p) => ($p['parent'] ?? null) === $parent));
     if (empty($children)) {
@@ -236,10 +236,24 @@ function render_menu_tree(array $pages, ?string $parent, bool $admin = false): s
         $slug = (string)($p['slug'] ?? '');
         $label = (string)($p['title'] ?? $slug);
         $href = url($slug);
+        $hasChildren = !empty(array_filter($pages, fn($c) => ($c['parent'] ?? null) === $slug));
+        $isActive = ($slug !== '' && $slug === $activeSlug);
         $drag = $admin ? ' draggable="true"' : '';
-        $html .= '<li data-slug="' . e($slug) . '"' . $drag . '>';
-        $html .= '<a href="' . e($href) . '">' . e($label) . '</a>';
-        $html .= render_menu_tree($pages, $slug, $admin);
+        $html .= '<li data-slug="' . e($slug) . '"' . $drag . ' class="menu-item' . ($isActive ? ' active' : '') . ($hasChildren ? ' has-children' : '') . '" style="--ebene: ' . (int)$depth . ';">';
+        if ($admin) {
+            $html .= '<span class="menu-grip">☰</span>';
+        }
+        if ($hasChildren) {
+            $html .= '<button type="button" class="menu-toggle" aria-label="Unterseiten ein- oder ausklappen">▾</button>';
+        } else {
+            $html .= '<span class="menu-toggle-placeholder"></span>';
+        }
+        $html .= '<span class="menu-start' . ($isActive ? '' : ' is-empty') . '">★</span>';
+        $html .= '<a class="menu-title" href="' . e($href) . '">' . e($label) . '</a>';
+        $nested = render_menu_tree($pages, $slug, $admin, $activeSlug, $depth + 1);
+        if ($nested !== '') {
+            $html .= '<div class="menu-children">' . $nested . '</div>';
+        }
         $html .= '</li>';
     }
     $html .= '</ul>';
