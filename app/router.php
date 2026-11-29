@@ -79,10 +79,10 @@ if ($path === '/lang/switch') {
         if ($redirectSlug === null) {
             $redirectSlug = home_slug_for_lang($to);
         }
-        if (is_string($redirectSlug) && $redirectSlug !== '' && isset($pages[$redirectSlug])) {
-            redirect(url($redirectSlug));
-        } elseif (isset($_GET['redirect']) && $_GET['redirect'] === 'admin') {
+        if (isset($_GET['redirect']) && $_GET['redirect'] === 'admin') {
             redirect(url('admin'));
+        } elseif (is_string($redirectSlug) && $redirectSlug !== '' && isset($pages[$redirectSlug])) {
+            redirect(url($redirectSlug));
         } elseif (is_logged_in()) {
             redirect(url('admin'));
         } else {
