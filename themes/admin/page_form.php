@@ -52,6 +52,9 @@ tinymce.init({
     toolbar: 'undo redo | styles | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image table | code fullscreen',
     branding: false,
     promotion: false,
+    relative_urls: false,
+    remove_script_host: false,
+    convert_urls: false,
     images_upload_handler: (blobInfo, progress) => new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open('POST', '<?= e(url('admin/upload')) ?>?ajax=1');
