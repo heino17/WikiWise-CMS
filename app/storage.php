@@ -114,6 +114,12 @@ function read_settings(): array
         'languages' => ['de', 'en'],
         'theme' => 'default',
         'sticky_header' => false,
+        'palette' => 'pergament',
+        'dark_mode' => false,
+        'bg_light' => '',
+        'bg_light_opacity' => 100,
+        'bg_dark' => '',
+        'bg_dark_opacity' => 100,
     ];
     return array_merge($defaults, $data);
 }

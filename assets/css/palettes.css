@@ -1,0 +1,392 @@
+        :root {
+            --bg-primary: #f7f2e9;
+            --bg-secondary: #fff;
+            --bg-hover: #f0ebe0;
+            --bg-active: #e8e0d0;
+            --text-primary: #3d2f1f;
+            --text-secondary: #6b5744;
+            --text-muted: #8b7355;
+            --border-color: #e0d8c8;
+            --accent-color: #b8860b;
+            --accent-hover: #9a7209;
+            --danger-color: #c0392b;
+            --danger-hover: #a93226;
+            --overlay-bg: rgba(0,0,0,0.5);
+            --shadow-color: rgba(0,0,0,0.1);
+            --code-bg: #f0ebe0;
+            --blockquote-border: #b8860b;
+            --table-header-bg: #f0ebe0;
+            /* Breite der Textspalte. Einmal hier, damit Seitenansicht
+               und Fluss nicht auseinanderlaufen koennen. */
+            --spaltenbreite: 860px;
+            /* Hoechstbreite des Inhaltsverzeichnisses links. Das Menue
+               ist nur so breit wie sein laengster Eintrag und waechst
+               bis hierhin. Das Faehnchen haengt an der Innenkante des
+               Menues und wandert von selbst mit; in einem schmalen
+               Fenster wird diese Grenze kleiner. */
+            --toc-breite: 360px;
+            /* Die Textur.
+
+               Zwei Muster: eine Schraffur fuer den Kopf und ein
+               Punktraster fuer den Textbereich und das Verzeichnis.
+               Beide sind so hell gesetzt, dass man sie nicht suchen
+               muss - man bemerkt sie erst, wenn sie fehlen. Wer sie
+               kraeftiger will, dreht an genau diesen beiden Werten.
+
+               Der Textbereich bekommt Punkte und keine Linien: schraeg
+               Linien hinter laufendem Text flimmern, Punkte nicht. Der
+               Kopf hat keine langen Zeilen und darf darum schraffiert
+               sein.
+
+               Beide stehen auf demselben Wert. Das war nicht gerechnet,
+               sondern gesetzt und angesehen: das Punktraster war zu
+               schwach und ist deshalb so stark wie die Schraffur. */
+            --textur-kopf: rgba(61, 47, 31, 0.045);
+            --textur-inhalt: rgba(61, 47, 31, 0.05);
+            --textur-weite: 14px 14px;
+        }
+
+        body.dark-mode {
+            --bg-primary: #6b4a1f;
+            --bg-secondary: #5a3d18;
+            --bg-hover: #7a5a28;
+            --bg-active: #8a6830;
+            --text-primary: #f5f0e1;
+            --text-secondary: #e8dcc0;
+            --text-muted: #d4c8a8;
+            --border-color: #8a6830;
+            --accent-color: #d4a017;
+            --accent-hover: #c49415;
+            --danger-color: #e74c3c;
+            --danger-hover: #c0392b;
+            --overlay-bg: rgba(0,0,0,0.7);
+            --shadow-color: rgba(0,0,0,0.3);
+            --code-bg: #5a3d18;
+            --blockquote-border: #d4a017;
+            --table-header-bg: #5a3d18;
+            /* Im Dunklen wird dasselbe Muster mit Licht gezeichnet statt
+               mit Tinte - ein heller Strich auf hellem Grund waere im
+               Hellen ein dunkler. */
+            --textur-kopf: rgba(245, 240, 225, 0.05);
+            --textur-inhalt: rgba(245, 240, 225, 0.05);
+        }
+
+        /* Farbwelten.
+
+           :root und body.dark-mode darueber sind die erste Welt
+           (Pergament) in beiden Modi. Wer eine andere Farbe will,
+           bekommt sie als Klasse am body: body.pal-<welt> ist die
+           helle, body.dark-mode.pal-<welt> die dunkle Auspraegung.
+           Beide zusammen stehen heisser als die Basis - deshalb
+           gewinnen sie im Dunkeln.
+
+           Die Textur ist je Welt neu gesetzt, damit die hellen Zahlen
+           von Pergament nicht in eine andere Welt hineingezeichnet
+           werden: eine Variable loest ihre Verweise dort auf, wo sie
+           deklariert ist (siehe der Kommentar am Punktraster). Das
+           alpha bleibt je Welt gleich, damit sich nur die Farbe
+           aendert und nicht die Staerke. */
+        body.pal-nord {
+            --bg-primary: #eceff4;
+            --bg-secondary: #f7f9fc;
+            --bg-hover: #e2e8f0;
+            --bg-active: #d8dee9;
+            --text-primary: #2e3440;
+            --text-secondary: #4c5866;
+            --text-muted: #77828f;
+            --border-color: #d3dbe6;
+            --accent-color: #5e81ac;
+            --accent-hover: #4c73a0;
+            --danger-color: #bf616a;
+            --danger-hover: #ac4c55;
+            --overlay-bg: rgba(0,0,0,0.5);
+            --shadow-color: rgba(0,0,0,0.1);
+            --code-bg: #e5ebf3;
+            --blockquote-border: #5e81ac;
+            --table-header-bg: #e5ebf3;
+            --textur-kopf: rgba(46, 52, 64, 0.045);
+            --textur-inhalt: rgba(46, 52, 64, 0.05);
+        }
+        body.dark-mode.pal-nord {
+            --bg-primary: #2e3440;
+            --bg-secondary: #3b4252;
+            --bg-hover: #434c5e;
+            --bg-active: #4c566a;
+            --text-primary: #eceff4;
+            --text-secondary: #d8dee9;
+            --text-muted: #a5b0bf;
+            --border-color: #4f5a6e;
+            --accent-color: #88c0d0;
+            --accent-hover: #6fb5c7;
+            --danger-color: #cf6d76;
+            --danger-hover: #bf616a;
+            --overlay-bg: rgba(0,0,0,0.7);
+            --shadow-color: rgba(0,0,0,0.3);
+            --code-bg: #3b4252;
+            --blockquote-border: #88c0d0;
+            --table-header-bg: #3b4252;
+            --textur-kopf: rgba(236, 239, 244, 0.05);
+            --textur-inhalt: rgba(236, 239, 244, 0.05);
+        }
+        body.pal-wacholder {
+            --bg-primary: #f5f2e7;
+            --bg-secondary: #fcfaf2;
+            --bg-hover: #ebe6d4;
+            --bg-active: #ddd6be;
+            --text-primary: #3b3420;
+            --text-secondary: #625940;
+            --text-muted: #857a5c;
+            --border-color: #dcd4b8;
+            --accent-color: #6f7d33;
+            --accent-hover: #5d6a2a;
+            --danger-color: #a6452f;
+            --danger-hover: #923a27;
+            --overlay-bg: rgba(0,0,0,0.5);
+            --shadow-color: rgba(0,0,0,0.1);
+            --code-bg: #eae5d2;
+            --blockquote-border: #6f7d33;
+            --table-header-bg: #eae5d2;
+            --textur-kopf: rgba(59, 52, 32, 0.045);
+            --textur-inhalt: rgba(59, 52, 32, 0.05);
+        }
+        body.dark-mode.pal-wacholder {
+            --bg-primary: #26251b;
+            --bg-secondary: #322f22;
+            --bg-hover: #3b3727;
+            --bg-active: #48422e;
+            --text-primary: #efecca;
+            --text-secondary: #c9c49f;
+            --text-muted: #a09876;
+            --border-color: #4b4530;
+            --accent-color: #a3ad4e;
+            --accent-hover: #919b41;
+            --danger-color: #d06a4c;
+            --danger-hover: #ba5a40;
+            --overlay-bg: rgba(0,0,0,0.7);
+            --shadow-color: rgba(0,0,0,0.3);
+            --code-bg: #322f22;
+            --blockquote-border: #a3ad4e;
+            --table-header-bg: #322f22;
+            --textur-kopf: rgba(239, 236, 202, 0.05);
+            --textur-inhalt: rgba(239, 236, 202, 0.05);
+        }
+        body.pal-sol {
+            --bg-primary: #f8f1dc;
+            --bg-secondary: #fdf6e3;
+            --bg-hover: #eee8d5;
+            --bg-active: #e2d9bd;
+            --text-primary: #586e75;
+            --text-secondary: #657b83;
+            --text-muted: #839496;
+            --border-color: #d9d2b9;
+            --accent-color: #268bd2;
+            --accent-hover: #1f77b8;
+            --danger-color: #dc322f;
+            --danger-hover: #c92c29;
+            --overlay-bg: rgba(0,0,0,0.5);
+            --shadow-color: rgba(0,0,0,0.1);
+            --code-bg: #eee8d5;
+            --blockquote-border: #268bd2;
+            --table-header-bg: #eee8d5;
+            --textur-kopf: rgba(88, 110, 117, 0.045);
+            --textur-inhalt: rgba(88, 110, 117, 0.05);
+        }
+        body.dark-mode.pal-sol {
+            --bg-primary: #002b36;
+            --bg-secondary: #073642;
+            --bg-hover: #0e4350;
+            --bg-active: #15505e;
+            --text-primary: #93a1a1;
+            --text-secondary: #839496;
+            --text-muted: #657b83;
+            --border-color: #134c59;
+            --accent-color: #268bd2;
+            --accent-hover: #3a9adf;
+            --danger-color: #e0524f;
+            --danger-hover: #dc322f;
+            --overlay-bg: rgba(0,0,0,0.7);
+            --shadow-color: rgba(0,0,0,0.3);
+            --code-bg: #073642;
+            --blockquote-border: #268bd2;
+            --table-header-bg: #073642;
+            --textur-kopf: rgba(147, 161, 161, 0.05);
+            --textur-inhalt: rgba(147, 161, 161, 0.05);
+        }
+
+        /* Aus TiddlyWiki uebernommene Farbwelten.
+
+           flexoki ist ein echtes Tag/Nacht-Paar aus FlexokiLight und
+           FlexokiDark. Vanille (Vanilla) und Wueste (DesertSand) sind
+           im Original nur hell, Daemmerung (Twilight) nur dunkel; die
+           jeweils fehlende Seite ist aus dem vorhandenen Ton abgeleitet,
+           damit jede Welt auch hier einen hellen und einen dunklen
+           Zweig hat. Die Farben der Originalseite stammen aus den
+           Palettentiddlern der Wikis auf dem MWS. */
+        body.pal-flexoki {
+            --bg-primary: #F2F0E5;
+            --bg-secondary: #FFFCF0;
+            --bg-hover: #F2F0E5;
+            --bg-active: #E6E4D9;
+            --text-primary: #100F0F;
+            --text-secondary: #4c4a48;
+            --text-muted: #878580;
+            --border-color: #CECDC3;
+            --accent-color: #24837B;
+            --accent-hover: #1f6f68;
+            --danger-color: #AF3029;
+            --danger-hover: #9a2a24;
+            --overlay-bg: rgba(0,0,0,0.5);
+            --shadow-color: rgba(0,0,0,0.1);
+            --code-bg: #F2F0E5;
+            --blockquote-border: #A02F6F;
+            --table-header-bg: #F2F0E5;
+            --textur-kopf: rgba(16, 15, 15, 0.045);
+            --textur-inhalt: rgba(16, 15, 15, 0.05);
+        }
+        body.dark-mode.pal-flexoki {
+            --bg-primary: #100F0F;
+            --bg-secondary: #1C1B1A;
+            --bg-hover: #242322;
+            --bg-active: #2C2B29;
+            --text-primary: #CECDC3;
+            --text-secondary: #aaa9a2;
+            --text-muted: #878580;
+            --border-color: #343331;
+            --accent-color: #3AA99F;
+            --accent-hover: #41bcb1;
+            --danger-color: #D14D41;
+            --danger-hover: #d66056;
+            --overlay-bg: rgba(0,0,0,0.7);
+            --shadow-color: rgba(0,0,0,0.3);
+            --code-bg: #100F0F;
+            --blockquote-border: #CE5D97;
+            --table-header-bg: #282726;
+            --textur-kopf: rgba(206, 205, 195, 0.045);
+            --textur-inhalt: rgba(206, 205, 195, 0.05);
+        }
+        body.pal-vanille {
+            --bg-primary: #f4f4f4;
+            --bg-secondary: #ffffff;
+            --bg-hover: #f2f2f2;
+            --bg-active: #e8e8e8;
+            --text-primary: #333333;
+            --text-secondary: #777777;
+            --text-muted: #bbbbbb;
+            --border-color: #e1e1e8;
+            --accent-color: #5778d8;
+            --accent-hover: #4267d3;
+            --danger-color: #c0392b;
+            --danger-hover: #ab3326;
+            --overlay-bg: rgba(0,0,0,0.5);
+            --shadow-color: rgba(0,0,0,0.1);
+            --code-bg: #f7f7f9;
+            --blockquote-border: #bbbbbb;
+            --table-header-bg: #f0f0f0;
+            --textur-kopf: rgba(51, 51, 51, 0.045);
+            --textur-inhalt: rgba(51, 51, 51, 0.05);
+        }
+        body.dark-mode.pal-vanille {
+            --bg-primary: #1a1b1e;
+            --bg-secondary: #24262a;
+            --bg-hover: #2c2f34;
+            --bg-active: #34383e;
+            --text-primary: #e6e6e6;
+            --text-secondary: #b8babf;
+            --text-muted: #8a8f98;
+            --border-color: #3a3d42;
+            --accent-color: #7aa2f7;
+            --accent-hover: #92b3f8;
+            --danger-color: #e35d5d;
+            --danger-hover: #e77373;
+            --overlay-bg: rgba(0,0,0,0.7);
+            --shadow-color: rgba(0,0,0,0.3);
+            --code-bg: #1f2125;
+            --blockquote-border: #7aa2f7;
+            --table-header-bg: #2c2e33;
+            --textur-kopf: rgba(230, 230, 230, 0.045);
+            --textur-inhalt: rgba(230, 230, 230, 0.05);
+        }
+        body.pal-wueste {
+            --bg-primary: #e0d3af;
+            --bg-secondary: #E9E0C7;
+            --bg-hover: #e4d9ba;
+            --bg-active: #ded1ac;
+            --text-primary: #2D2A23;
+            --text-secondary: #656258;
+            --text-muted: #9D998E;
+            --border-color: #C3BAA1;
+            --accent-color: #5B6F55;
+            --accent-hover: #4f614a;
+            --danger-color: #ad3434;
+            --danger-hover: #992e2e;
+            --overlay-bg: rgba(0,0,0,0.5);
+            --shadow-color: rgba(0,0,0,0.1);
+            --code-bg: #F3EDDF;
+            --blockquote-border: #9D998E;
+            --table-header-bg: #B0AA98;
+            --textur-kopf: rgba(45, 42, 35, 0.045);
+            --textur-inhalt: rgba(45, 42, 35, 0.05);
+        }
+        body.dark-mode.pal-wueste {
+            --bg-primary: #1d1a13;
+            --bg-secondary: #2a251b;
+            --bg-hover: #332d21;
+            --bg-active: #3c3527;
+            --text-primary: #e9e0c7;
+            --text-secondary: #c3bcaa;
+            --text-muted: #9d998e;
+            --border-color: #453f30;
+            --accent-color: #8aa07e;
+            --accent-hover: #97ab8d;
+            --danger-color: #d06a4c;
+            --danger-hover: #d57b60;
+            --overlay-bg: rgba(0,0,0,0.7);
+            --shadow-color: rgba(0,0,0,0.3);
+            --code-bg: #262117;
+            --blockquote-border: #9d998e;
+            --table-header-bg: #332e22;
+            --textur-kopf: rgba(233, 224, 199, 0.045);
+            --textur-inhalt: rgba(233, 224, 199, 0.05);
+        }
+        body.pal-daemmerung {
+            --bg-primary: #f3ede0;
+            --bg-secondary: #fdfaf3;
+            --bg-hover: #f4ecda;
+            --bg-active: #ece0c4;
+            --text-primary: #3a342a;
+            --text-secondary: #645c51;
+            --text-muted: #8d8578;
+            --border-color: #e3dac6;
+            --accent-color: #c9911a;
+            --accent-hover: #b28117;
+            --danger-color: #c0392b;
+            --danger-hover: #ab3326;
+            --overlay-bg: rgba(0,0,0,0.5);
+            --shadow-color: rgba(0,0,0,0.1);
+            --code-bg: #f5efe0;
+            --blockquote-border: #c9911a;
+            --table-header-bg: #efe7d6;
+            --textur-kopf: rgba(58, 52, 42, 0.045);
+            --textur-inhalt: rgba(58, 52, 42, 0.05);
+        }
+        body.dark-mode.pal-daemmerung {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #262626;
+            --bg-hover: #2e2e2e;
+            --bg-active: #383838;
+            --text-primary: #b3b3b3;
+            --text-secondary: #a0a0a0;
+            --text-muted: #8d8d8d;
+            --border-color: #3a3a3a;
+            --accent-color: #ffc966;
+            --accent-hover: #ffd280;
+            --danger-color: #ff5e5e;
+            --danger-hover: #ff7878;
+            --overlay-bg: rgba(0,0,0,0.7);
+            --shadow-color: rgba(0,0,0,0.3);
+            --code-bg: #1e1e1e;
+            --blockquote-border: #e0b45c;
+            --table-header-bg: #2e2e2e;
+            --textur-kopf: rgba(179, 179, 179, 0.045);
+            --textur-inhalt: rgba(179, 179, 179, 0.05);
+        }
