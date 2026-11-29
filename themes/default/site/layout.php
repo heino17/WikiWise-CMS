@@ -6,8 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($settings['site_title'] ?? 'WikiWise CMS') ?><?= isset($page['title']) ? ' – ' . e($page['title']) : '' ?></title>
     <link rel="stylesheet" href="<?= e(url('assets/css/site.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/palettes.css')) ?>">
 </head>
-<body>
+<?php
+$palette = (string)($settings['palette'] ?? 'pergament');
+$dark = !empty($settings['dark_mode']);
+$bgImage = $dark ? (string)($settings['bg_dark'] ?? '') : (string)($settings['bg_light'] ?? '');
+$bgOpacity = $dark ? (int)($settings['bg_dark_opacity'] ?? 100) : (int)($settings['bg_light_opacity'] ?? 100);
+$hasBg = $bgImage !== '';
+$bodyClass = trim(($palette !== 'pergament' ? 'pal-' . $palette : '') . ' ' . ($dark ? 'dark-mode' : '') . ' ' . ($hasBg ? 'hat-hintergrund' : ''));
+?>
+<body class="<?= e($bodyClass) ?>">
+<?php if ($hasBg): ?>
+<div class="sw-bg-bild" style="background-image: url('<?= e(url('data/uploads/' . $bgImage)) ?>');"></div>
+<div class="sw-bg-schleier" style="opacity: <?= e((string)((100 - $bgOpacity) / 100)) ?>;"></div>
+<?php endif; ?>
     <header class="site-header <?= !empty($settings['sticky_header']) ? 'sticky' : '' ?>">
         <div class="container">
             <a class="brand" href="<?= e(url('/')) ?>"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></a>

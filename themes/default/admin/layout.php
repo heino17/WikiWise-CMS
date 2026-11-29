@@ -5,8 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin – <?= e($settings['site_title'] ?? 'WikiWise CMS') ?></title>
     <link rel="stylesheet" href="<?= e(url('assets/css/admin.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/palettes.css')) ?>">
 </head>
-<body class="admin-body">
+<?php
+$palette = (string)($settings['palette'] ?? 'pergament');
+$dark = !empty($settings['dark_mode']);
+$adminBodyClass = trim('admin-body ' . ($palette !== 'pergament' ? 'pal-' . $palette : '') . ' ' . ($dark ? 'dark-mode' : ''));
+?>
+<body class="<?= e($adminBodyClass) ?>">
     <?php if (is_logged_in()): ?>
     <aside class="admin-sidebar">
         <div class="brand"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></div>

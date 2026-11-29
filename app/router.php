@@ -559,6 +559,16 @@ function handle_admin_settings_save(): void
         $settings['theme'] = $theme;
     }
     $settings['sticky_header'] = isset($_POST['sticky_header']);
+    $palette = trim((string)($_POST['palette'] ?? $current['palette'] ?? 'pergament'));
+    $allowedPalettes = ['pergament','nord','wacholder','sol','flexoki','vanille','wueste','daemmerung'];
+    if (in_array($palette, $allowedPalettes, true)) {
+        $settings['palette'] = $palette;
+    }
+    $settings['dark_mode'] = isset($_POST['dark_mode']);
+    $settings['bg_light'] = trim((string)($_POST['bg_light'] ?? $current['bg_light'] ?? ''));
+    $settings['bg_light_opacity'] = max(0, min(100, (int)($_POST['bg_light_opacity'] ?? $current['bg_light_opacity'] ?? 100)));
+    $settings['bg_dark'] = trim((string)($_POST['bg_dark'] ?? $current['bg_dark'] ?? ''));
+    $settings['bg_dark_opacity'] = max(0, min(100, (int)($_POST['bg_dark_opacity'] ?? $current['bg_dark_opacity'] ?? 100)));
     if ($settings['home_slug'] === '' || !valid_slug($settings['home_slug'])) {
         $settings['home_slug'] = $current['home_slug'];
     }
