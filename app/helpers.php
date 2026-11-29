@@ -171,3 +171,67 @@ function request_path(): string
     }
     return $uri;
 }
+
+function normalize_page(array $p): array
+{
+    if (!isset($p['show_in_header'])) {
+        $in = !empty($p['in_menu']);
+        $p['show_in_header'] = $in;
+        $p['show_in_sidebar'] = $in;
+        $p['show_in_footer'] = $in;
+    }
+    $p['show_in_header'] = !empty($p['show_in_header']);
+    $p['show_in_sidebar'] = !empty($p['show_in_sidebar']);
+    $p['show_in_footer'] = !empty($p['show_in_footer']);
+    if (!isset($p['order'])) {
+        $p['order'] = 0;
+    }
+    $p['order'] = (int)$p['order'];
+    if (!isset($p['lang'])) {
+        $p['lang'] = 'de';
+    }
+    if (!isset($p['translations']) || !is_array($p['translations'])) {
+        $p['translations'] = [];
+    }
+    $p['in_menu'] = $p['show_in_header'] || $p['show_in_sidebar'] || $p['show_in_footer'];
+    $p['menu_label'] = (string)($p['title'] ?? '');
+    return $p;
+}
+
+function menu_pages(string $area): array
+{
+    $key = 'show_in_' . $area;
+    $items = [];
+    foreach (read_pages() as $p) {
+        if (($p['status'] ?? '') !== 'published') {
+            continue;
+        }
+        if (empty($p[$key])) {
+            continue;
+        }
+        $items[] = $p;
+    }
+    usort($items, fn($a, $b) => ($a['order'] ?? 0) <=> ($b['order'] ?? 0));
+    return $items;
+}
+
+function render_menu_tree(array $pages, ?string $parent, bool $admin = false): string
+{
+    $children = array_values(array_filter($pages, fn($p) => ($p['parent'] ?? null) === $parent));
+    if (empty($children)) {
+        return '';
+    }
+    $html = '<ul class="menu-list">';
+    foreach ($children as $p) {
+        $slug = (string)($p['slug'] ?? '');
+        $label = (string)($p['title'] ?? $slug);
+        $href = url($slug);
+        $drag = $admin ? ' draggable="true"' : '';
+        $html .= '<li data-slug="' . e($slug) . '"' . $drag . '>';
+        $html .= '<a href="' . e($href) . '">' . e($label) . '</a>';
+        $html .= render_menu_tree($pages, $slug, $admin);
+        $html .= '</li>';
+    }
+    $html .= '</ul>';
+    return $html;
+}

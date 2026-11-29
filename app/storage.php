@@ -66,7 +66,15 @@ function write_users(array $users): bool
 function read_pages(): array
 {
     $data = read_json('pages.json', []);
-    return is_array($data) ? $data : [];
+    if (!is_array($data)) {
+        return [];
+    }
+    foreach ($data as $slug => $p) {
+        if (is_array($p)) {
+            $data[$slug] = normalize_page($p);
+        }
+    }
+    return $data;
 }
 
 function write_pages(array $pages): bool

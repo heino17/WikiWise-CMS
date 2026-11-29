@@ -150,14 +150,7 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_user_delete();
         exit;
     }
-    if ($sub === 'menus') {
-        handle_admin_menus_get();
-        exit;
-    }
-    if ($sub === 'menus/save') {
-        handle_admin_menus_save();
-        exit;
-    }
+
     if ($sub === 'settings') {
         handle_admin_settings_get();
         exit;
@@ -172,6 +165,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
     }
     if ($sub === 'upload') {
         handle_upload();
+        exit;
+    }
+    if ($sub === 'menu-order') {
+        handle_admin_menu_order();
         exit;
     }
     http_response_code(404);
@@ -280,8 +277,9 @@ function handle_admin_page_save(): void
             }
         }
     }
-    $inMenu = isset($_POST['in_menu']);
-    $menuLabel = trim((string)($_POST['menu_label'] ?? ''));
+    $showHeader = isset($_POST['show_in_header']);
+    $showSidebar = isset($_POST['show_in_sidebar']);
+    $showFooter = isset($_POST['show_in_footer']);
     $order = (int)($_POST['order'] ?? 0);
     $parent = trim((string)($_POST['parent'] ?? ''));
     if ($parent === '') {
@@ -301,6 +299,13 @@ function handle_admin_page_save(): void
     }
 
     $now = now_iso();
+    if ($originalSlug === '' && $order <= 0) {
+        $max = 0;
+        foreach (read_pages() as $pp) {
+            $max = max($max, (int)($pp['order'] ?? 0));
+        }
+        $order = $max + 10;
+    }
     $pages = read_pages();
     $created = $now;
     if ($originalSlug !== '' && isset($pages[$originalSlug])) {
@@ -323,8 +328,11 @@ function handle_admin_page_save(): void
         'translations' => $translations,
         'content' => $content,
         'status' => $status,
-        'in_menu' => $inMenu,
-        'menu_label' => $menuLabel !== '' ? $menuLabel : $title,
+        'show_in_header' => $showHeader,
+        'show_in_sidebar' => $showSidebar,
+        'show_in_footer' => $showFooter,
+        'in_menu' => $showHeader || $showSidebar || $showFooter,
+        'menu_label' => $title,
         'order' => $order,
         'parent' => $parent,
         'created' => $created,
@@ -629,5 +637,34 @@ function handle_admin_backup(): void
     header('Content-Length: ' . filesize($zipPath));
     readfile($zipPath);
     @unlink($zipPath);
+    exit;
+}
+
+function handle_admin_menu_order(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        header('Content-Type: application/json');
+        echo json_encode(['error' => 'Method not allowed']);
+        exit;
+    }
+    require_csrf();
+    $order = $_POST['order'] ?? [];
+    if (!is_array($order)) {
+        $order = [];
+    }
+    $pages = read_pages();
+    $i = 0;
+    foreach ($order as $slug) {
+        $slug = (string)$slug;
+        if (isset($pages[$slug])) {
+            $pages[$slug]['order'] = $i;
+            $i += 10;
+        }
+    }
+    write_pages($pages);
+    header('Content-Type: application/json');
+    echo json_encode(['ok' => true]);
     exit;
 }

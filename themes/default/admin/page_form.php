@@ -41,12 +41,11 @@
     </label>
 
     <fieldset>
-        <legend>Menü</legend>
-        <label><input type="checkbox" name="in_menu" <?= !empty($page['in_menu']) ? 'checked' : '' ?>> Im Menü anzeigen</label>
-        <label>Menü-Label
-            <input type="text" name="menu_label" value="<?= e($page['menu_label'] ?? '') ?>">
-        </label>
-        <label>Reihenfolge
+        <legend>Menüs</legend>
+        <label><input type="checkbox" name="show_in_header" value="1" <?= !empty($page['show_in_header']) ? 'checked' : '' ?>> Im Header-Menü anzeigen</label>
+        <label><input type="checkbox" name="show_in_sidebar" value="1" <?= !empty($page['show_in_sidebar']) ? 'checked' : '' ?>> In der Sidebar anzeigen</label>
+        <label><input type="checkbox" name="show_in_footer" value="1" <?= !empty($page['show_in_footer']) ? 'checked' : '' ?>> Im Footer-Menü anzeigen</label>
+        <label>Reihenfolge (Sortierung)
             <input type="number" name="order" value="<?= (int)($page['order'] ?? 0) ?>">
         </label>
         <label>Übergeordnete Seite (Slug, optional)

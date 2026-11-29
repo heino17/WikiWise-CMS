@@ -11,11 +11,8 @@
         <div class="container">
             <a class="brand" href="<?= e(url('/')) ?>"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></a>
             <nav class="site-nav">
-                <?php foreach (($menus['header'] ?? []) as $item): ?>
-                    <?php $p = read_pages(); $pg = $p[$item['slug']] ?? null; ?>
-                    <?php if (is_array($pg) && (($pg['status'] ?? '') === 'published' || is_logged_in())): ?>
-                        <a href="<?= e(url($item['slug'])) ?>"><?= e($item['label']) ?></a>
-                    <?php endif; ?>
+                <?php foreach (menu_pages('header') as $pg): ?>
+                    <a href="<?= e(url($pg['slug'])) ?>"><?= e($pg['title']) ?></a>
                 <?php endforeach; ?>
                 <?php if (is_logged_in()): ?>
                     <a href="<?= e(url('admin')) ?>" class="admin-link">Admin</a>
@@ -49,17 +46,13 @@
         </div>
     </header>
     <div class="site-layout">
-        <?php if (!empty($menus['sidebar'])): ?>
+        <?php $sidebarPages = menu_pages('sidebar'); ?>
+        <?php if (!empty($sidebarPages)): ?>
         <aside class="site-sidebar">
             <button type="button" class="sidebar-toggle" aria-label="Sidebar umschalten">🚩</button>
             <div class="sidebar-content">
-                <nav>
-                    <?php foreach (($menus['sidebar'] ?? []) as $item): ?>
-                        <?php $p = read_pages(); $pg = $p[$item['slug']] ?? null; ?>
-                        <?php if (is_array($pg) && (($pg['status'] ?? '') === 'published' || is_logged_in())): ?>
-                            <a href="<?= e(url($item['slug'])) ?>"><?= e($item['label']) ?></a>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
+                <nav class="sidebar-nav" data-admin="<?= (is_logged_in() && (current_user()['role'] ?? '') === 'admin') ? '1' : '0' ?>">
+                    <?= render_menu_tree($sidebarPages, null, is_logged_in() && (current_user()['role'] ?? '') === 'admin') ?>
                 </nav>
             </div>
         </aside>
@@ -77,8 +70,8 @@
     <footer class="site-footer">
         <div class="container">
             <div class="footer-line footer-menu">
-                <?php foreach (($menus['footer'] ?? []) as $item): ?>
-                    <a href="<?= e(url($item['slug'])) ?>"><?= e($item['label']) ?></a>
+                <?php foreach (menu_pages('footer') as $pg): ?>
+                    <a href="<?= e(url($pg['slug'])) ?>"><?= e($pg['title']) ?></a>
                 <?php endforeach; ?>
             </div>
             <div class="footer-line footer-copy">
@@ -87,16 +80,71 @@
         </div>
     </footer>
 <script>
+window.WW_CSRF = <?= json_encode(csrf_token()) ?>;
+window.WW_BASE = <?= json_encode(base_url()) ?>;
+</script>
+<script>
 (function () {
     var sidebar = document.querySelector('.site-sidebar');
     var btn = document.querySelector('.sidebar-toggle');
-    if (!sidebar || !btn) return;
-    var key = 'ww-sidebar-collapsed';
-    if (localStorage.getItem(key) === '1') sidebar.classList.add('collapsed');
-    btn.addEventListener('click', function () {
-        sidebar.classList.toggle('collapsed');
-        localStorage.setItem(key, sidebar.classList.contains('collapsed') ? '1' : '0');
-    });
+    if (sidebar && btn) {
+        var key = 'ww-sidebar-collapsed';
+        if (localStorage.getItem(key) === '1') sidebar.classList.add('collapsed');
+        btn.addEventListener('click', function () {
+            sidebar.classList.toggle('collapsed');
+            localStorage.setItem(key, sidebar.classList.contains('collapsed') ? '1' : '0');
+        });
+    }
+
+    var nav = document.querySelector('.sidebar-nav');
+    if (nav && nav.dataset.admin === '1') {
+        var list = nav.querySelector('ul.menu-list');
+        if (!list) return;
+        var dragged = null;
+        function getAfter(y) {
+            var items = [...list.querySelectorAll(':scope > li:not(.dragging)')];
+            return items.reduce(function (closest, child) {
+                var box = child.getBoundingClientRect();
+                var offset = y - box.top - box.height / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                }
+                return closest;
+            }, { offset: Number.NEGATIVE_INFINITY, element: null }).element;
+        }
+        list.querySelectorAll(':scope > li').forEach(function (li) {
+            li.setAttribute('draggable', 'true');
+            li.addEventListener('dragstart', function () {
+                dragged = li;
+                li.classList.add('dragging');
+            });
+            li.addEventListener('dragend', function () {
+                li.classList.remove('dragging');
+                dragged = null;
+            });
+            li.addEventListener('dragover', function (e) {
+                e.preventDefault();
+                var after = getAfter(e.clientY);
+                if (after === null) {
+                    list.appendChild(dragged);
+                } else {
+                    list.insertBefore(dragged, after);
+                }
+            });
+        });
+        list.addEventListener('drop', function (e) {
+            e.preventDefault();
+            var slugs = [...list.querySelectorAll(':scope > li')].map(function (li) { return li.dataset.slug; });
+            var formData = new FormData();
+            formData.append('csrf', window.WW_CSRF || '');
+            slugs.forEach(function (s) { formData.append('order[]', s); });
+            fetch(window.WW_BASE + '/admin/menu-order', {
+                method: 'POST',
+                body: formData,
+                credentials: 'same-origin'
+            }).then(function (r) { return r.json(); }).catch(function () {});
+        });
+    }
 })();
 </script>
 </body>
