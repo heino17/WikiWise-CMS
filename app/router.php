@@ -15,13 +15,13 @@ if (!users_exist()) {
             $siteTitle = trim((string)($_POST['site_title'] ?? 'WikiWise CMS'));
             $errors = [];
             if ($username === '' || $password === '') {
-                $errors[] = 'Benutzername und Passwort sind Pflicht.';
+                $errors[] = t('required_username_password');
             }
             if ($password !== $password2) {
-                $errors[] = 'Passwörter stimmen nicht überein.';
+                $errors[] = t('passwords_mismatch');
             }
             if (strlen($password) < 8) {
-                $errors[] = 'Passwort mindestens 8 Zeichen.';
+                $errors[] = t('password_min_length');
             }
             if (empty($errors) && create_user($username, $password, 'admin', $email)) {
                 write_settings(['site_title' => $siteTitle !== '' ? $siteTitle : 'WikiWise CMS']);
@@ -43,12 +43,12 @@ if (!users_exist()) {
                 ];
                 write_pages($pages);
                 write_menus(['header' => [['slug' => 'home', 'label' => 'Start', 'order' => 1, 'children' => []]], 'footer' => [], 'sidebar' => []]);
-                flash('success', 'Installation abgeschlossen. Bitte anmelden.');
+                flash('success', t('install_done'));
                 redirect(url('admin/login'));
                 exit;
             }
             if (empty($errors)) {
-                $errors[] = 'Benutzer konnte nicht angelegt werden.';
+                $errors[] = t('user_create_error');
             }
             render(theme_path('admin', 'install'), ['errors' => $errors, 'old' => $_POST], theme_path('admin', 'layout'));
             exit;
@@ -127,7 +127,7 @@ if ($path === '/admin/login') {
         $password = (string)($_POST['password'] ?? '');
         $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
         if (!rate_limit_check('login:' . $ip, 5, 900)) {
-            flash('error', 'Zu viele Versuche. Bitte später erneut.');
+            flash('error', t('too_many_attempts'));
             redirect(url('admin/login'));
             exit;
         }
@@ -136,7 +136,7 @@ if ($path === '/admin/login') {
             redirect(url('admin'));
             exit;
         }
-        flash('error', 'Anmeldedaten ungültig.');
+        flash('error', t('invalid_credentials'));
         redirect(url('admin/login'));
         exit;
     }
@@ -209,7 +209,7 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         exit;
     }
     http_response_code(404);
-    echo 'Seite nicht gefunden.';
+    echo t('page_not_found');
     exit;
 }
 
@@ -324,13 +324,13 @@ function handle_admin_page_save(): void
     }
 
     if ($title === '') {
-        flash('error', 'Titel ist Pflicht.');
+        flash('error', t('title_required'));
         redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : ''));
         return;
     }
     $slug = $slugInput !== '' ? slugify($slugInput) : slugify($title);
     if ($slug === '' || !valid_slug($slug)) {
-        flash('error', 'Ungültiger Slug.');
+        flash('error', t('invalid_slug'));
         redirect(url('admin/pages'));
         return;
     }
@@ -352,7 +352,7 @@ function handle_admin_page_save(): void
         unset($pages[$originalSlug]);
     }
     if (isset($pages[$slug]) && $originalSlug !== $slug) {
-        flash('error', 'Slug bereits vorhanden.');
+        flash('error', t('slug_exists'));
         redirect(url('admin/pages'));
         return;
     }
@@ -377,9 +377,9 @@ function handle_admin_page_save(): void
     ];
     if (write_pages($pages)) {
         do_action('page_saved', $slug, $pages[$slug] ?? []);
-        flash('success', 'Seite gespeichert.');
+        flash('success', t('page_saved'));
     } else {
-        flash('error', 'Speichern fehlgeschlagen.');
+        flash('error', t('save_failed'));
     }
     redirect(url('admin/pages'));
 }
@@ -397,9 +397,9 @@ function handle_admin_page_delete(): void
         unset($pages[$slug]);
         write_pages($pages);
         do_action('page_deleted', $slug);
-        flash('success', 'Seite gelöscht.');
+        flash('success', t('page_deleted'));
     } else {
-        flash('error', 'Seite nicht gefunden.');
+        flash('error', t('page_not_found'));
     }
     redirect(url('admin/pages'));
 }
@@ -437,9 +437,9 @@ function handle_admin_user_save(): void
         // create
         if (create_user($username, $password, $role, $email)) {
             do_action('user_saved', $username);
-            flash('success', 'Benutzer angelegt.');
+            flash('success', t('user_created'));
         } else {
-            flash('error', 'Benutzer konnte nicht angelegt werden (existiert evtl. schon).');
+            flash('error', t('user_create_failed'));
         }
     } else {
         $data = ['role' => $role, 'email' => $email];
@@ -448,9 +448,9 @@ function handle_admin_user_save(): void
         }
         if (update_user($username, $data)) {
             do_action('user_saved', $username);
-            flash('success', 'Benutzer aktualisiert.');
+            flash('success', t('user_updated'));
         } else {
-            flash('error', 'Aktualisierung fehlgeschlagen.');
+            flash('error', t('update_failed'));
         }
     }
     redirect(url('admin/users'));
@@ -466,15 +466,15 @@ function handle_admin_user_delete(): void
     require_csrf();
     $username = trim((string)($_POST['username'] ?? ''));
     if ($username === (current_user()['username'] ?? '')) {
-        flash('error', 'Eigenen Account nicht löschen.');
+        flash('error', t('cannot_delete_self'));
         redirect(url('admin/users'));
         return;
     }
     if (delete_user($username)) {
         do_action('user_deleted', $username);
-        flash('success', 'Benutzer gelöscht.');
+        flash('success', t('user_deleted'));
     } else {
-        flash('error', 'Löschen fehlgeschlagen (letzter Admin?).');
+        flash('error', t('delete_failed_last_admin'));
     }
     redirect(url('admin/users'));
 }
@@ -522,9 +522,9 @@ function handle_admin_menus_save(): void
     }
     if (write_menus($menus)) {
         do_action('menus_saved', $menus);
-        flash('success', 'Menüs gespeichert.');
+        flash('success', t('menus_saved'));
     } else {
-        flash('error', 'Speichern fehlgeschlagen.');
+        flash('error', t('save_failed'));
     }
     redirect(url('admin/menus'));
 }
@@ -560,9 +560,9 @@ function handle_admin_settings_save(): void
     }
     if (write_settings($settings)) {
         do_action('settings_saved', $settings);
-        flash('success', 'Einstellungen gespeichert.');
+        flash('success', t('settings_saved'));
     } else {
-        flash('error', 'Speichern fehlgeschlagen.');
+        flash('error', t('save_failed'));
     }
     redirect(url('admin/settings'));
 }
@@ -586,21 +586,21 @@ function handle_upload(): void
             echo json_encode(['error' => 'Keine Datei.']);
             exit;
         }
-        flash('error', 'Keine Datei.');
+        flash('error', t('no_file'));
         redirect(url('admin'));
         return;
     }
     $file = $_FILES['file'];
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
         if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => 'Upload-Fehler.']); exit; }
-        flash('error', 'Upload-Fehler.');
+        flash('error', t('upload_error'));
         redirect(url('admin'));
         return;
     }
     $maxSize = 5 * 1024 * 1024;
     if (($file['size'] ?? 0) > $maxSize) {
         if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => 'Datei zu groß (max 5 MB).']); exit; }
-        flash('error', 'Datei zu groß (max 5 MB).');
+        flash('error', t('file_too_large'));
         redirect(url('admin'));
         return;
     }
@@ -615,7 +615,7 @@ function handle_upload(): void
     ];
     if (!isset($allowed[$mime])) {
         if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => 'Dateityp nicht erlaubt.']); exit; }
-        flash('error', 'Dateityp nicht erlaubt.');
+        flash('error', t('file_type_not_allowed'));
         redirect(url('admin'));
         return;
     }
@@ -623,8 +623,8 @@ function handle_upload(): void
     $name = bin2hex(random_bytes(8)) . '.' . $ext;
     $dest = DATA_DIR . '/uploads/' . $name;
     if (!move_uploaded_file($file['tmp_name'], $dest)) {
-        if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => 'Speichern fehlgeschlagen.']); exit; }
-        flash('error', 'Speichern fehlgeschlagen.');
+        if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => t('save_failed')]); exit; }
+        flash('error', t('save_failed'));
         redirect(url('admin'));
         return;
     }
@@ -633,7 +633,7 @@ function handle_upload(): void
         echo json_encode(['location' => url('data/uploads/' . $name)]);
         exit;
     }
-    flash('success', 'Upload OK: ' . $name);
+    flash('success', t('upload_ok') . ' ' . $name);
     redirect(url('admin'));
 }
 
@@ -641,7 +641,7 @@ function handle_admin_backup(): void
 {
     require_role('admin');
     if (!class_exists('ZipArchive')) {
-        flash('error', 'ZipArchive nicht verfügbar – Backup nicht möglich.');
+        flash('error', t('zip_unavailable'));
         redirect(url('admin'));
         return;
     }
@@ -649,7 +649,7 @@ function handle_admin_backup(): void
     $zipPath = sys_get_temp_dir() . '/wikiwise-backup-' . $stamp . '.zip';
     $zip = new ZipArchive();
     if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
-        flash('error', 'Backup konnte nicht erstellt werden.');
+        flash('error', t('backup_failed_create'));
         redirect(url('admin'));
         return;
     }
@@ -665,7 +665,7 @@ function handle_admin_backup(): void
     }
     $zip->close();
     if (!is_file($zipPath)) {
-        flash('error', 'Backup fehlgeschlagen.');
+        flash('error', t('backup_failed'));
         redirect(url('admin'));
         return;
     }

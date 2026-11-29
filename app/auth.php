@@ -14,7 +14,7 @@ function is_logged_in(): bool
 function require_auth(): void
 {
     if (!is_logged_in()) {
-        flash('error', 'Bitte melde dich an.');
+        flash('error', t('login_required'));
         redirect(url('admin/login'));
         exit;
     }
@@ -26,7 +26,7 @@ function require_role(string $role): void
     $user = current_user();
     if (($user['role'] ?? '') !== $role && ($user['role'] ?? '') !== 'admin') {
         http_response_code(403);
-        echo 'Zugriff verweigert.';
+        echo t('access_denied');
         exit;
     }
 }
