@@ -6,7 +6,7 @@ main.container { flex: 1 0 auto; }
 .site-layout { display: flex; gap: 0; max-width: none; width: 100%; margin: 0; padding: 1rem 2rem 1rem 0; align-items: flex-start; flex: 1 0 auto; min-height: 0; }
 .site-content { flex: 1; min-width: 0; padding-left: 2rem; margin-left: 260px; transition: margin-left .2s ease; }
 .site-sidebar.collapsed + .site-content { margin-left: 0; }
-.site-sidebar { width: auto; max-width: 250px; min-width: 0; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: .75rem; position: fixed; left: 0; top: 0; height: 100vh; max-height: 100vh; transition: width .2s ease; overflow: visible; z-index: 90; }
+.site-sidebar { width: auto; max-width: 250px; min-width: 0; background: transparent; border: 1px solid #e5e5e5; border-radius: 8px; padding: .75rem; position: fixed; left: 0; top: 0; height: 100vh; max-height: 100vh; transition: width .2s ease; overflow: visible; z-index: 90; }
 .site-sidebar.collapsed {
   width: 0;
   padding: 0;
@@ -44,7 +44,7 @@ main.container { flex: 1 0 auto; }
 /* Header menu */
 .site-nav.header-nav { display: flex; align-items: center; gap: 1rem; flex: 1; justify-content: flex-start; }
 .site-nav.header-nav .menu-list { margin-left: 1.5rem; }
-.site-nav.header-nav .admin-link { margin-left: auto; }
+.site-nav.header-nav .nav-right { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
 .site-nav.header-nav .menu-list { display: flex; list-style: none; margin: 0; gap: .5rem; align-items: center; }
 .site-nav.header-nav .menu-item { position: relative; padding: .35rem .6rem; border-radius: 6px; }
 .site-nav.header-nav .menu-item:hover { background: var(--bg-hover, #f1f3f5); }
