@@ -3,7 +3,7 @@
     <div class="page-content">
         <?php
         $pageContent = (string)($page['content'] ?? '');
-        $pageContent = preg_replace('#src="(?:\.\./)+data/uploads/#', 'src="' . e(url('data/uploads/')) . '#', $pageContent) ?? $pageContent;
+        $pageContent = preg_replace('#src="(?:\.\./)+data/uploads/#', 'src="' . e(url('data/uploads/')), $pageContent) ?? $pageContent;
         echo $pageContent;
         ?>
     </div>
