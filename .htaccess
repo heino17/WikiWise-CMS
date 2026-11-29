@@ -1,6 +1,8 @@
 # WikiWise CMS
 RewriteEngine On
-RewriteBase /
+
+# Fallback for hosts without mod_rewrite
+FallbackResource index.php
 
 # Block direct access to data, app
 RewriteRule ^(data|app)(/|$) - [F,L]
