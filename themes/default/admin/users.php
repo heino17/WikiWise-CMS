@@ -1,25 +1,27 @@
 <h1><?= e(t('users')) ?></h1>
-<h2>Neuer Benutzer</h2>
-<form method="post" action="<?= e(url('admin/users/save')) ?>">
-    <?= csrf_field() ?>
-    <input type="hidden" name="original_username" value="">
-    <label><?= e(t('username')) ?>
-        <input type="text" name="username" required>
-    </label>
-    <label><?= e(t('email')) ?>
-        <input type="email" name="email">
-    </label>
-    <label><?= e(t('role')) ?>
-        <select name="role">
-            <option value="editor"><?= e(t('editor')) ?></option>
-            <option value="admin"><?= e(t('admin')) ?></option>
-        </select>
-    </label>
-    <label><?= e(t('password')) ?>
-        <input type="password" name="password" required minlength="8">
-    </label>
-    <button type="submit"><?= e(t('new')) ?></button>
-</form>
+<details class="new-user-details">
+    <summary><?= e(t('new')) ?> <?= e(t('users')) ?></summary>
+    <form method="post" action="<?= e(url('admin/users/save')) ?>">
+        <?= csrf_field() ?>
+        <input type="hidden" name="original_username" value="">
+        <label><?= e(t('username')) ?>
+            <input type="text" name="username" required>
+        </label>
+        <label><?= e(t('email')) ?>
+            <input type="email" name="email">
+        </label>
+        <label><?= e(t('role')) ?>
+            <select name="role">
+                <option value="editor"><?= e(t('editor')) ?></option>
+                <option value="admin"><?= e(t('admin')) ?></option>
+            </select>
+        </label>
+        <label><?= e(t('password')) ?>
+            <input type="password" name="password" required minlength="8">
+        </label>
+        <button type="submit"><?= e(t('new')) ?></button>
+    </form>
+</details>
 
 <h2>Vorhandene Benutzer</h2>
 <table class="table">
