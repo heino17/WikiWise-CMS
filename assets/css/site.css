@@ -19,10 +19,7 @@ main.container { flex: 1 0 auto; }
 .site-sidebar nav a { color: #444; text-decoration: none; padding: .35rem .5rem; border-radius: 6px; }
 .site-sidebar nav a:hover { background: #f1f3f5; }
 .site-content { flex: 1; min-width: 0; }
-@media (max-width: 768px) {
-    .site-layout { flex-direction: column; }
-    .site-sidebar { width: auto; }
-}
+
 .site-header { background: #fff; border-bottom: 1px solid #e5e5e5; }
 .site-header.sticky { position: sticky; top: 0; z-index: 100; }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; }
