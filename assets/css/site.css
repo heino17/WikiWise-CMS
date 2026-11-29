@@ -2,11 +2,15 @@
 body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; color: #222; background: #f7f7f9; display: flex; flex-direction: column; min-height: 100vh; }
 main.container { flex: 1 0 auto; }
 .container { max-width: none; width: 100%; margin: 0; padding: 1rem 2rem; }
-.site-layout { display: flex; gap: 0; max-width: none; width: 100%; margin: 0; padding: 1rem 2rem 1rem 0; align-items: flex-start; }
+.site-layout { display: flex; gap: 0; max-width: none; width: 100%; margin: 0; padding: 1rem 2rem 1rem 0; align-items: flex-start; flex: 1 0 auto; min-height: 0; }
 .site-content { flex: 1; min-width: 0; padding-left: 2rem; margin-left: 200px; transition: margin-left .2s ease; }
 .site-sidebar.collapsed + .site-content { margin-left: 0; }
 .site-sidebar { width: 200px; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: .75rem; position: fixed; left: 0; top: 0; height: 100vh; max-height: 100vh; transition: width .2s ease; overflow: hidden; z-index: 90; }
-.site-sidebar.collapsed { width: 0; padding: 0; border: none; }
+.site-sidebar.collapsed {
+  width: 0;
+  padding: 0;
+  border: none;
+}
 .site-header.sticky ~ .site-layout .site-sidebar { top: 4rem; height: calc(100vh - 4rem); max-height: calc(100vh - 4rem); }
 .site-sidebar.collapsed { width: 2.5rem; padding: .5rem .25rem; }
 .site-sidebar.collapsed .sidebar-content { display: none; }
