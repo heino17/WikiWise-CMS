@@ -3,7 +3,10 @@ body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; marg
 main.container { flex: 1 0 auto; }
 .container { max-width: none; width: 100%; margin: 0; padding: 1rem 2rem; }
 .site-layout { display: flex; gap: 2rem; max-width: none; width: 100%; margin: 0; padding: 1rem 2rem; align-items: flex-start; }
-.site-sidebar { width: 200px; flex-shrink: 0; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: .75rem; }
+.site-sidebar { width: 200px; flex-shrink: 0; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: .75rem; position: relative; transition: width .2s ease; overflow: hidden; }
+.site-sidebar.collapsed { width: 2.5rem; padding: .5rem .25rem; }
+.site-sidebar.collapsed .sidebar-content { display: none; }
+.sidebar-toggle { position: absolute; top: 50%; right: .25rem; transform: translateY(-50%); width: 2rem; height: 2rem; border: none; background: #f1f3f5; border-radius: 50%; cursor: pointer; font-size: 1rem; line-height: 1; padding: 0; }
 .site-sidebar nav { display: flex; flex-direction: column; gap: .25rem; }
 .site-sidebar nav a { color: #444; text-decoration: none; padding: .35rem .5rem; border-radius: 6px; }
 .site-sidebar nav a:hover { background: #f1f3f5; }
@@ -13,6 +16,7 @@ main.container { flex: 1 0 auto; }
     .site-sidebar { width: auto; }
 }
 .site-header { background: #fff; border-bottom: 1px solid #e5e5e5; }
+.site-header.sticky { position: sticky; top: 0; z-index: 100; }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; }
 .brand { font-weight: 700; text-decoration: none; color: #111; }
 .site-nav a { margin-left: 1rem; text-decoration: none; color: #444; }

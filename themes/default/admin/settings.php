@@ -7,6 +7,11 @@
     <label>Startseiten-Slug
         <input type="text" name="home_slug" value="<?= e($settings['home_slug'] ?? 'home') ?>">
     </label>
+    <label>
+        <input type="checkbox" name="sticky_header" value="1" <?= !empty($settings['sticky_header']) ? 'checked' : '' ?>>
+        Header sticky (Frontend)
+    </label>
+
     <label>Theme
         <select name="theme">
             <?php foreach (glob(ROOT . '/themes/*', GLOB_ONLYDIR) ?: [] as $dir): ?>
