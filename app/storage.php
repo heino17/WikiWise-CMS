@@ -116,6 +116,8 @@ function read_settings(): array
         'sticky_header' => false,
         'palette' => 'pergament',
         'dark_mode' => false,
+        'custom_light' => [],
+        'custom_dark' => [],
         'bg_light' => '',
         'bg_light_opacity' => 100,
         'bg_dark' => '',

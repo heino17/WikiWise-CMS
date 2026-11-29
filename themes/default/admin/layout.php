@@ -10,9 +10,21 @@
 <?php
 $palette = (string)($settings['palette'] ?? 'pergament');
 $dark = !empty($settings['dark_mode']);
-$adminBodyClass = trim('admin-body ' . ($palette !== 'pergament' ? 'pal-' . $palette : '') . ' ' . ($dark ? 'dark-mode' : ''));
+$adminBodyClass = trim('admin-body ' . ($palette !== 'pergament' && $palette !== 'eigene' ? 'pal-' . $palette : '') . ' ' . ($dark ? 'dark-mode' : ''));
+$adminCustomStyle = '';
+if ($palette === 'eigene') {
+    $group = $dark ? 'custom_dark' : 'custom_light';
+    $vars = (array)($settings[$group] ?? []);
+    $parts = [];
+    foreach ($vars as $k => $v) {
+        $parts[] = '--' . str_replace('_', '-', (string)$k) . ': ' . (string)$v;
+    }
+    if (!empty($parts)) {
+        $adminCustomStyle = implode('; ', $parts) . ';';
+    }
+}
 ?>
-<body class="<?= e($adminBodyClass) ?>">
+<body class="<?= e($adminBodyClass) ?>" style="<?= e($adminCustomStyle) ?>">
     <?php if (is_logged_in()): ?>
     <aside class="admin-sidebar">
         <div class="brand"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></div>

@@ -28,6 +28,7 @@
                 'vanille' => 'Vanille',
                 'wueste' => 'Wüste',
                 'daemmerung' => 'Dämmerung',
+                'eigene' => 'Eigene',
             ];
             foreach ($palettes as $id => $label):
             ?>
@@ -51,6 +52,29 @@
             <input type="number" name="bg_dark_opacity" min="0" max="100" value="<?= (int)($settings['bg_dark_opacity'] ?? 100) ?>">
         </label>
     </fieldset>
+
+    <details class="custom-colors">
+        <summary>Eigene Farben</summary>
+        <?php
+        $colorKeys = [
+            'bg_primary' => 'Hintergrund',
+            'bg_secondary' => 'Sekundär',
+            'text_primary' => 'Text',
+            'accent_color' => 'Akzent',
+            'border_color' => 'Rahmen',
+        ];
+        foreach (['custom_light' => 'Hell', 'custom_dark' => 'Dunkel'] as $group => $label):
+        ?>
+            <fieldset>
+                <legend><?= e($label) ?></legend>
+                <?php foreach ($colorKeys as $key => $name): ?>
+                    <label><?= e($name) ?>
+                        <input type="color" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($settings[$group][$key] ?? '#888888') ?>">
+                    </label>
+                <?php endforeach; ?>
+            </fieldset>
+        <?php endforeach; ?>
+    </details>
 
     <label><?= e(t('theme')) ?>
         <select name="theme">
