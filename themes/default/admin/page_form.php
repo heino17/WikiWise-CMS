@@ -13,7 +13,13 @@
         </label>
 
         <label>Übergeordnete Seite (Slug, optional)
-            <input type="text" name="parent" value="<?= e($page['parent'] ?? '') ?>">
+            <input type="text" name="parent" value="<?= e($page['parent'] ?? '') ?>" list="parent-slugs" autocomplete="off">
+            <datalist id="parent-slugs">
+                <?php foreach (($pages ?? []) as $s => $pp): ?>
+                    <?php if ($s === ($page['slug'] ?? '')) continue; ?>
+                    <option value="<?= e($s) ?>"><?= e($pp['title'] ?? $s) ?></option>
+                <?php endforeach; ?>
+            </datalist>
         </label>
     </div>
 
