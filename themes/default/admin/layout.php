@@ -16,8 +16,8 @@
             <?php if ((current_user()['role'] ?? '') === 'admin'): ?>
                 <a href="<?= e(url('admin/users')) ?>"><?= e(t('users')) ?></a>
                 <a href="<?= e(url('admin/settings')) ?>"><?= e(t('settings')) ?></a>
-                <a href="<?= e(url('admin/backup')) ?>"><?= e(t('backup')) ?> (Daten)</a>
-                <a href="<?= e(url('admin/backup-full')) ?>"><?= e(t('backup')) ?> (komplett)</a>
+                <a href="<?= e(url('admin/backup')) ?>"><?= e(t('backup_data')) ?></a>
+                <a href="<?= e(url('admin/backup-full')) ?>"><?= e(t('backup_full')) ?></a>
             <?php endif; ?>
             <a href="<?= e(url('/')) ?>">Seite ansehen</a>
             <a href="<?= e(url('admin/logout')) ?>">Abmelden</a>

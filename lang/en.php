@@ -89,4 +89,6 @@ return [
     'translation' => 'Translation',
     'translations' => 'Translations (slug of translated page)',
     'in_menu_show' => 'Show in menu',
+    'backup_data' => 'Backup (data)',
+    'backup_full' => 'Backup (full)',
 ];

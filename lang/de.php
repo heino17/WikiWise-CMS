@@ -99,4 +99,6 @@ return [
     'translation' => 'Übersetzung',
     'translations' => 'Übersetzungen (Slug der übersetzten Seite)',
     'in_menu_show' => 'In Menü anzeigen',
+    'backup_data' => 'Backup (Daten)',
+    'backup_full' => 'Backup (komplett)',
 ];
