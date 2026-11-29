@@ -40,6 +40,22 @@ main.container { flex: 1 0 auto; }
 .brand { font-weight: 700; text-decoration: none; color: #111; }
 .site-nav a { margin-left: 1rem; text-decoration: none; color: #444; }
 .site-nav .lang-dropdown { margin-left: 1rem; padding: .3rem .5rem; border: 1px solid #ccc; border-radius: 6px; }
+
+/* Header menu */
+.site-nav.header-nav { display: flex; align-items: center; gap: 1rem; }
+.site-nav.header-nav .menu-list { display: flex; list-style: none; margin: 0; padding: 0; gap: .5rem; align-items: center; }
+.site-nav.header-nav .menu-item { position: relative; padding: .35rem .6rem; border-radius: 6px; }
+.site-nav.header-nav .menu-item:hover { background: var(--bg-hover, #f1f3f5); }
+.site-nav.header-nav .menu-item.active { background: var(--bg-active, #e8f0fe); color: var(--accent-color, #2563eb); }
+.site-nav.header-nav .menu-title { text-decoration: none; color: inherit; }
+.site-nav.header-nav .menu-start { display: none; }
+.site-nav.header-nav .menu-grip { display: none; }
+.site-nav.header-nav .menu-toggle { display: none; }
+.site-nav.header-nav .menu-children { position: absolute; top: 100%; left: 0; min-width: 180px; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: .5rem 0; box-shadow: 0 8px 24px rgba(0,0,0,.08); opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .15s ease, transform .15s ease; z-index: 200; }
+.site-nav.header-nav .menu-children .menu-list { flex-direction: column; gap: 0; padding: 0; }
+.site-nav.header-nav .menu-children .menu-item { padding: .35rem .75rem; border-radius: 0; }
+.site-nav.header-nav .menu-item:hover > .menu-children { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.site-nav.header-nav .menu-item.has-children > .menu-title::after { content: ' ▾'; font-size: .8em; opacity: .7; }
 .site-nav .admin-link { color: #0066cc; }
 .site-footer { margin-top: 2rem; padding: 1rem 2rem; border-top: 1px solid #e5e5e5; color: #666; font-size: .9rem; flex-shrink: 0; min-height: 4.5rem; box-sizing: border-box; }
 .site-footer .footer-line { text-align: center; white-space: nowrap; overflow-x: auto; }

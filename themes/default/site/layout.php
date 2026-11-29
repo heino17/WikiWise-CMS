@@ -11,10 +11,9 @@
     <header class="site-header <?= !empty($settings['sticky_header']) ? 'sticky' : '' ?>">
         <div class="container">
             <a class="brand" href="<?= e(url('/')) ?>"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></a>
-            <nav class="site-nav">
-                <?php foreach (menu_pages('header') as $pg): ?>
-                    <a href="<?= e(url($pg['slug'])) ?>"><?= e($pg['title']) ?></a>
-                <?php endforeach; ?>
+            <nav class="site-nav header-nav">
+                <?php $activeSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
+                <?= render_menu_tree(menu_pages('header'), null, false, $activeSlug) ?>
                 <?php if (is_logged_in()): ?>
                     <a href="<?= e(url('admin')) ?>" class="admin-link">Admin</a>
                 <?php endif; ?>
