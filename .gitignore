@@ -12,3 +12,6 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Reference example (not part of CMS)
+/SimpleWiki - Bedienungsanleitung.html
