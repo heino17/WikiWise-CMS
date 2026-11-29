@@ -33,8 +33,11 @@
 
         <label>Sprache
             <select name="lang">
-                <?php foreach (($settings['languages'] ?? ['de','en']) as $l): ?>
-                    <option value="<?= e($l) ?>" <?= (($page['lang'] ?? ($settings['default_lang'] ?? 'de')) === $l) ? 'selected' : '' ?>><?= e($l) ?></option>
+                <?php
+                $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
+                foreach (($settings['languages'] ?? ['de','en']) as $l):
+                ?>
+                    <option value="<?= e($l) ?>" <?= (($page['lang'] ?? ($settings['default_lang'] ?? 'de')) === $l) ? 'selected' : '' ?>><?= e($langLabels[$l] ?? $l) ?></option>
                 <?php endforeach; ?>
             </select>
         </label>
@@ -86,7 +89,7 @@ tinymce.init({
     selector: '#content',
     base_url: '<?= e(url('assets/tinymce')) ?>',
     suffix: '.min',
-    height: 420,
+    height: 600,
     menubar: true,
     plugins: 'lists link image table code fullscreen help wordcount',
     toolbar: 'undo redo | styles | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image table | code fullscreen',
