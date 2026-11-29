@@ -59,10 +59,14 @@
     </main>
     <footer class="site-footer">
         <div class="container">
-            <?php foreach (($menus['footer'] ?? []) as $item): ?>
-                <a href="<?= e(url($item['slug'])) ?>"><?= e($item['label']) ?></a>
-            <?php endforeach; ?>
-            <span><?= apply_filters('site_footer_text', '© ' . date('Y') . ' ' . (string)($settings['site_title'] ?? '')) ?></span>
+            <div class="footer-line footer-menu">
+                <?php foreach (($menus['footer'] ?? []) as $item): ?>
+                    <a href="<?= e(url($item['slug'])) ?>"><?= e($item['label']) ?></a>
+                <?php endforeach; ?>
+            </div>
+            <div class="footer-line footer-copy">
+                <span><?= apply_filters('site_footer_text', '© ' . date('Y') . ' ' . (string)($settings['site_title'] ?? '')) ?></span>
+            </div>
         </div>
     </footer>
 </body>
