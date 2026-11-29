@@ -37,23 +37,8 @@
         </select>
     </label>
 
-    <fieldset>
-        <legend>Hintergrundbild (Dateiname aus data/uploads)</legend>
-        <label>Hell – Dateiname
-            <input type="text" name="bg_light" value="<?= e($settings['bg_light'] ?? '') ?>" placeholder="z. B. bild.jpg">
-        </label>
-        <label>Hell – Deckkraft (%)
-            <input type="number" name="bg_light_opacity" min="0" max="100" value="<?= (int)($settings['bg_light_opacity'] ?? 100) ?>">
-        </label>
-        <label>Dunkel – Dateiname
-            <input type="text" name="bg_dark" value="<?= e($settings['bg_dark'] ?? '') ?>" placeholder="z. B. bild.jpg">
-        </label>
-        <label>Dunkel – Deckkraft (%)
-            <input type="number" name="bg_dark_opacity" min="0" max="100" value="<?= (int)($settings['bg_dark_opacity'] ?? 100) ?>">
-        </label>
-    </fieldset>
-
-    <details class="custom-colors">
+    <?php if (($settings['palette'] ?? '') === 'eigene'): ?>
+    <details class="custom-colors" open>
         <summary>Eigene Farben</summary>
         <?php
         $colorKeys = [
@@ -75,6 +60,23 @@
             </fieldset>
         <?php endforeach; ?>
     </details>
+    <?php endif; ?>
+
+    <fieldset>
+        <legend>Hintergrundbild (Dateiname aus data/uploads)</legend>
+        <label>Hell – Dateiname
+            <input type="text" name="bg_light" value="<?= e($settings['bg_light'] ?? '') ?>" placeholder="z. B. bild.jpg">
+        </label>
+        <label>Hell – Deckkraft (%)
+            <input type="number" name="bg_light_opacity" min="0" max="100" value="<?= (int)($settings['bg_light_opacity'] ?? 100) ?>">
+        </label>
+        <label>Dunkel – Dateiname
+            <input type="text" name="bg_dark" value="<?= e($settings['bg_dark'] ?? '') ?>" placeholder="z. B. bild.jpg">
+        </label>
+        <label>Dunkel – Deckkraft (%)
+            <input type="number" name="bg_dark_opacity" min="0" max="100" value="<?= (int)($settings['bg_dark_opacity'] ?? 100) ?>">
+        </label>
+    </fieldset>
 
     <label><?= e(t('theme')) ?>
         <select name="theme">
