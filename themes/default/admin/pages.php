@@ -1,8 +1,8 @@
-<h1>Seiten</h1>
-<p><a class="btn" href="<?= e(url('admin/pages/new')) ?>">Neue Seite</a></p>
+<h1><?= e(t('pages')) ?></h1>
+<p><a class="btn" href="<?= e(url('admin/pages/new')) ?>"><?= e(t('new_page')) ?></a></p>
 <table class="table">
     <thead>
-        <tr><th>Titel</th><th>Slug</th><th>Status</th><th>Menü</th><th>Aktionen</th></tr>
+        <tr><th><?= e(t('title')) ?></th><th><?= e(t('slug')) ?></th><th><?= e(t('status')) ?></th><th><?= e(t('menu')) ?></th><th><?= e(t('actions')) ?></th></tr>
     </thead>
     <tbody>
         <?php foreach (($pages ?? []) as $slug => $p): ?>
@@ -12,18 +12,18 @@
             <td><?= e($p['status'] ?? '') ?></td>
             <td><?= !empty($p['in_menu']) ? 'ja' : 'nein' ?></td>
             <td>
-                <a href="<?= e(url($slug)) ?>" target="_blank">Ansehen</a>
-                <a href="<?= e(url('admin/pages/edit?slug=' . urlencode($slug))) ?>">Bearbeiten</a>
+                <a href="<?= e(url($slug)) ?>" target="_blank"><?= e(t('view')) ?></a>
+                <a href="<?= e(url('admin/pages/edit?slug=' . urlencode($slug))) ?>"><?= e(t('edit')) ?></a>
                 <form method="post" action="<?= e(url('admin/pages/delete')) ?>" style="display:inline" onsubmit="return confirm('Seite löschen?');">
                     <?= csrf_field() ?>
                     <input type="hidden" name="slug" value="<?= e($slug) ?>">
-                    <button type="submit" class="link-btn">Löschen</button>
+                    <button type="submit" class="link-btn"><?= e(t('delete')) ?></button>
                 </form>
             </td>
         </tr>
         <?php endforeach; ?>
         <?php if (empty($pages)): ?>
-        <tr><td colspan="5">Keine Seiten vorhanden.</td></tr>
+        <tr><td colspan="5"><?= e(t('no_pages')) ?></td></tr>
         <?php endif; ?>
     </tbody>
 </table>

@@ -56,7 +56,7 @@ function require_csrf(): void
 {
     if (!csrf_verify()) {
         http_response_code(419);
-        echo 'CSRF token mismatch.';
+        echo t('csrf_mismatch');
         exit;
     }
 }

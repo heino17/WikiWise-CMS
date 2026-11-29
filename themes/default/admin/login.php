@@ -1,13 +1,13 @@
 <div class="auth-box">
-    <h1>Anmelden</h1>
+    <h1><?= e(t('login_title')) ?></h1>
     <form method="post" action="<?= e(url('admin/login')) ?>">
         <?= csrf_field() ?>
-        <label>Benutzername
+        <label><?= e(t('username')) ?>
             <input type="text" name="username" required autofocus>
         </label>
-        <label>Passwort
+        <label><?= e(t('password')) ?>
             <input type="password" name="password" required>
         </label>
-        <button type="submit">Anmelden</button>
+        <button type="submit"><?= e(t('login_title')) ?></button>
     </form>
 </div>

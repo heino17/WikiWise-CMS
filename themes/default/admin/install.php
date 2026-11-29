@@ -1,26 +1,26 @@
 <div class="auth-box">
-    <h1>Installation</h1>
-    <p>Erster Start – bitte Admin-Account anlegen.</p>
+    <h1><?= e(t('install')) ?></h1>
+    <p><?= e(t('install_intro')) ?></p>
     <?php foreach (($errors ?? []) as $err): ?>
         <div class="flash error"><?= e($err) ?></div>
     <?php endforeach; ?>
     <form method="post" action="<?= e(url('admin/install')) ?>">
         <?= csrf_field() ?>
-        <label>Seitentitel
+        <label><?= e(t('site_title_label')) ?>
             <input type="text" name="site_title" value="<?= e($old['site_title'] ?? 'WikiWise CMS') ?>">
         </label>
-        <label>Benutzername
+        <label><?= e(t('username')) ?>
             <input type="text" name="username" value="<?= e($old['username'] ?? '') ?>" required>
         </label>
-        <label>E-Mail (optional)
+        <label><?= e(t('email')) ?> (optional)
             <input type="email" name="email" value="<?= e($old['email'] ?? '') ?>">
         </label>
-        <label>Passwort
+        <label><?= e(t('password')) ?>
             <input type="password" name="password" required minlength="8">
         </label>
-        <label>Passwort wiederholen
+        <label><?= e(t('password_repeat')) ?>
             <input type="password" name="password2" required minlength="8">
         </label>
-        <button type="submit">Installieren</button>
+        <button type="submit"><?= e(t('install_button')) ?></button>
     </form>
 </div>
