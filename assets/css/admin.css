@@ -8,6 +8,8 @@ body.admin-body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-
 .new-user-details { margin: 1rem 0; border: 1px solid #ddd; border-radius: 8px; padding: .75rem 1rem; background: #fff; }
 .new-user-details summary { cursor: pointer; font-weight: 600; }
 .new-user-details[open] summary { margin-bottom: .75rem; }
+.bg-upload-row { display: flex; align-items: center; gap: .75rem; margin: .5rem 0 1rem; }
+.bg-preview { max-width: 120px; max-height: 80px; border-radius: 6px; border: 1px solid #ddd; object-fit: cover; }
 .admin-sidebar nav a { color: #cbd5e1; text-decoration: none; padding: .5rem .75rem; border-radius: 6px; }
 .admin-sidebar nav a:hover { background: #374151; color: #fff; }
 .admin-main { flex: 1; padding: 0 2rem 2rem; max-width: 100%; overflow-x: auto; }
