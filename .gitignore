@@ -15,3 +15,8 @@ Thumbs.db
 
 # Reference example (not part of CMS)
 /SimpleWiki - Bedienungsanleitung.html
+
+# Editor swap files
+*.swp
+*.swo
+*~
