@@ -6,7 +6,7 @@ main.container { flex: 1 0 auto; }
 .site-layout { display: flex; gap: 0; max-width: none; width: 100%; margin: 0; padding: 1rem 2rem 1rem 0; align-items: flex-start; flex: 1 0 auto; min-height: 0; }
 .site-content { flex: 1; min-width: 0; padding-left: 2rem; margin-left: 260px; transition: margin-left .2s ease; }
 .site-sidebar.collapsed + .site-content { margin-left: 0; }
-.site-sidebar { width: auto; max-width: 250px; min-width: 120px; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: .75rem; position: fixed; left: 0; top: 0; height: 100vh; max-height: 100vh; transition: width .2s ease; overflow: visible; z-index: 90; }
+.site-sidebar { width: auto; max-width: 250px; min-width: 0; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: .75rem; position: fixed; left: 0; top: 0; height: 100vh; max-height: 100vh; transition: width .2s ease; overflow: visible; z-index: 90; }
 .site-sidebar.collapsed {
   width: 0;
   padding: 0;
