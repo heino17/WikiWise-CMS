@@ -749,6 +749,7 @@ function handle_admin_backup_full(): void
     $iterator = new RecursiveIteratorIterator(
         new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
     );
+    $count = 0;
     try {
         foreach ($iterator as $file) {
             if ($file->isFile()) {
@@ -757,13 +758,15 @@ function handle_admin_backup_full(): void
                 if (!$zip->addFile($file->getPathname(), $relative)) {
                     error_log('backup-full addFile failed: ' . $file->getPathname());
                 }
+                $count++;
             }
         }
     } catch (Throwable $e) {
         error_log('backup-full exception: ' . $e->getMessage());
     }
     $closeRes = $zip->close();
-    error_log('backup-full close: ' . var_export($closeRes, true) . ' exists=' . (is_file($zipPath) ? filesize($zipPath) : 'no'));
+    $dbg = 'open ok; files=' . $count . '; close=' . var_export($closeRes, true) . '; exists=' . (is_file($zipPath) ? filesize($zipPath) : 'no') . "\n";
+    file_put_contents('/tmp/backup-debug.txt', $dbg, FILE_APPEND);
     if (!is_file($zipPath)) {
         flash('error', t('backup_failed'));
         redirect(url('admin'));
