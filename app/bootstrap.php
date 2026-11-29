@@ -30,4 +30,14 @@ require APP_DIR . '/helpers.php';
 require APP_DIR . '/storage.php';
 require APP_DIR . '/auth.php';
 require APP_DIR . '/i18n.php';
+require APP_DIR . '/hooks.php';
+
+// Load plugins
+$pluginDir = ROOT . '/plugins';
+if (is_dir($pluginDir)) {
+    foreach (glob($pluginDir . '/*/plugin.php') ?: [] as $pluginFile) {
+        require $pluginFile;
+    }
+}
+
 require APP_DIR . '/router.php';

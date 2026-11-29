@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<?= e($settings['default_lang'] ?? 'de') ?>">
+<html lang="<?= e($page['lang'] ?? ($settings['default_lang'] ?? 'de')) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,7 +37,7 @@
             <?php foreach (($menus['footer'] ?? []) as $item): ?>
                 <a href="<?= e(url($item['slug'])) ?>"><?= e($item['label']) ?></a>
             <?php endforeach; ?>
-            <span>© <?= date('Y') ?> <?= e($settings['site_title'] ?? '') ?></span>
+            <span><?= apply_filters('site_footer_text', '© ' . date('Y') . ' ' . (string)($settings['site_title'] ?? '')) ?></span>
         </div>
     </footer>
 </body>

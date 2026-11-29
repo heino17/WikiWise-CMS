@@ -7,5 +7,13 @@
     <label>Startseiten-Slug
         <input type="text" name="home_slug" value="<?= e($settings['home_slug'] ?? 'home') ?>">
     </label>
+    <label>Theme
+        <select name="theme">
+            <?php foreach (glob(ROOT . '/themes/*', GLOB_ONLYDIR) ?: [] as $dir): ?>
+                <?php $name = basename($dir); ?>
+                <option value="<?= e($name) ?>" <?= (($settings['theme'] ?? 'default') === $name) ? 'selected' : '' ?>><?= e($name) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </label>
     <button type="submit">Speichern</button>
 </form>

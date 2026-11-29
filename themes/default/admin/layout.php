@@ -11,13 +11,13 @@
     <aside class="admin-sidebar">
         <div class="brand"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></div>
         <nav>
-            <a href="<?= e(url('admin')) ?>">Dashboard</a>
-            <a href="<?= e(url('admin/pages')) ?>">Seiten</a>
+            <a href="<?= e(url('admin')) ?>"><?= e(t('dashboard')) ?></a>
+            <a href="<?= e(url('admin/pages')) ?>"><?= e(t('pages')) ?></a>
             <?php if ((current_user()['role'] ?? '') === 'admin'): ?>
-                <a href="<?= e(url('admin/menus')) ?>">Menüs</a>
-                <a href="<?= e(url('admin/users')) ?>">Benutzer</a>
-                <a href="<?= e(url('admin/settings')) ?>">Einstellungen</a>
-                <a href="<?= e(url('admin/backup')) ?>">Backup</a>
+                <a href="<?= e(url('admin/menus')) ?>"><?= e(t('menus')) ?></a>
+                <a href="<?= e(url('admin/users')) ?>"><?= e(t('users')) ?></a>
+                <a href="<?= e(url('admin/settings')) ?>"><?= e(t('settings')) ?></a>
+                <a href="<?= e(url('admin/backup')) ?>"><?= e(t('backup')) ?></a>
             <?php endif; ?>
             <a href="<?= e(url('/')) ?>" target="_blank">Seite ansehen</a>
             <a href="<?= e(url('admin/logout')) ?>">Abmelden</a>

@@ -14,3 +14,6 @@ body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; marg
 .page-content { line-height: 1.6; }
 .page-content img { max-width: 100%; height: auto; }
 .edit-link { font-size: .9rem; margin-top: 1rem; }
+.lang-switch { margin-bottom: 1rem; }
+.lang-switch a, .lang-switch span { margin-right: .5rem; padding: .2rem .5rem; border: 1px solid #ddd; border-radius: 4px; text-decoration: none; color: #444; }
+.lang-switch span.active { background: #2563eb; color: #fff; border-color: #2563eb; }

@@ -104,6 +104,7 @@ function read_settings(): array
         'home_slug' => 'home',
         'default_lang' => 'de',
         'languages' => ['de', 'en'],
+        'theme' => 'default',
     ];
     return array_merge($defaults, $data);
 }

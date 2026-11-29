@@ -50,10 +50,10 @@ if (!users_exist()) {
             if (empty($errors)) {
                 $errors[] = 'Benutzer konnte nicht angelegt werden.';
             }
-            render('themes/admin/install.php', ['errors' => $errors, 'old' => $_POST], 'themes/admin/layout.php');
+            render(theme_path('admin', 'install'), ['errors' => $errors, 'old' => $_POST], theme_path('admin', 'layout'));
             exit;
         }
-        render('themes/admin/install.php', ['errors' => [], 'old' => []], 'themes/admin/layout.php');
+        render(theme_path('admin', 'install'), ['errors' => [], 'old' => []], theme_path('admin', 'layout'));
         exit;
     }
     // Any other path while not installed -> installer
@@ -103,7 +103,7 @@ if ($path === '/admin/login') {
         redirect(url('admin/login'));
         exit;
     }
-    render('themes/admin/login.php', [], 'themes/admin/layout.php');
+    render(theme_path('admin', 'login'), [], theme_path('admin', 'layout'));
     exit;
 }
 
@@ -119,7 +119,7 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
     // dispatch admin subpaths
     $sub = trim(substr($path, strlen('/admin')), '/');
     if ($sub === '' ) {
-        render('themes/admin/dashboard.php', dashboard_data(), 'themes/admin/layout.php');
+        render(theme_path('admin', 'dashboard'), dashboard_data(), theme_path('admin', 'layout'));
         exit;
     }
     if ($sub === 'pages') {
@@ -180,7 +180,7 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
 }
 
 http_response_code(404);
-render('themes/site/404.php', ['settings' => read_settings(), 'menus' => read_menus()], 'themes/site/layout.php');
+render(theme_path('site', '404'), ['settings' => read_settings(), 'menus' => read_menus()], theme_path('site', 'layout'));
 
 // ---------- helpers for public pages ----------
 function show_page(string $slug): void
@@ -193,21 +193,21 @@ function show_page(string $slug): void
     $settings = read_settings();
     if (!is_array($page)) {
         http_response_code(404);
-        render('themes/site/404.php', ['settings' => $settings], 'themes/site/layout.php');
+        render(theme_path('site', '404'), ['settings' => $settings], theme_path('site', 'layout'));
         return;
     }
     $status = (string)($page['status'] ?? 'draft');
     if ($status !== 'published' && !is_logged_in()) {
         http_response_code(404);
-        render('themes/site/404.php', ['settings' => $settings], 'themes/site/layout.php');
+        render(theme_path('site', '404'), ['settings' => $settings], theme_path('site', 'layout'));
         return;
     }
     $menus = read_menus();
-    render('themes/site/page.php', [
+    render(theme_path('site', 'page'), [
         'page' => $page,
         'settings' => $settings,
         'menus' => $menus,
-    ], 'themes/site/layout.php');
+    ], theme_path('site', 'layout'));
 }
 
 function dashboard_data(): array
@@ -226,11 +226,11 @@ function dashboard_data(): array
 function handle_admin_pages_list(): void
 {
     $pages = read_pages();
-    render('themes/admin/pages.php', [
+    render(theme_path('admin', 'pages'), [
         'pages' => $pages,
         'settings' => read_settings(),
         'menus' => read_menus(),
-    ], 'themes/admin/layout.php');
+    ], theme_path('admin', 'layout'));
 }
 
 function handle_admin_page_form(): void
@@ -241,12 +241,12 @@ function handle_admin_page_form(): void
     if ($slug !== '' && isset($pages[$slug])) {
         $page = $pages[$slug];
     }
-    render('themes/admin/page_form.php', [
+    render(theme_path('admin', 'page_form'), [
         'page' => $page,
         'pages' => $pages,
         'settings' => read_settings(),
         'menus' => read_menus(),
-    ], 'themes/admin/layout.php');
+    ], theme_path('admin', 'layout'));
 }
 
 function handle_admin_page_save(): void
@@ -263,6 +263,22 @@ function handle_admin_page_save(): void
     $status = (string)($_POST['status'] ?? 'draft');
     if (!in_array($status, ['draft', 'published'], true)) {
         $status = 'draft';
+    }
+    $settings = read_settings();
+    $lang = trim((string)($_POST['lang'] ?? ($settings['default_lang'] ?? 'de')));
+    if (!in_array($lang, (array)($settings['languages'] ?? ['de', 'en']), true)) {
+        $lang = (string)($settings['default_lang'] ?? 'de');
+    }
+    $translations = [];
+    $postedTranslations = $_POST['translations'] ?? [];
+    if (is_array($postedTranslations)) {
+        foreach ($postedTranslations as $tlang => $tslug) {
+            $tlang = (string)$tlang;
+            $tslug = trim((string)$tslug);
+            if ($tslug !== '' && valid_slug($tslug)) {
+                $translations[$tlang] = $tslug;
+            }
+        }
     }
     $inMenu = isset($_POST['in_menu']);
     $menuLabel = trim((string)($_POST['menu_label'] ?? ''));
@@ -303,8 +319,8 @@ function handle_admin_page_save(): void
     $pages[$slug] = [
         'title' => $title,
         'slug' => $slug,
-        'lang' => (string)($settings['default_lang'] ?? 'de'),
-        'translations' => [],
+        'lang' => $lang,
+        'translations' => $translations,
         'content' => $content,
         'status' => $status,
         'in_menu' => $inMenu,
@@ -315,6 +331,7 @@ function handle_admin_page_save(): void
         'updated' => $now,
     ];
     if (write_pages($pages)) {
+        do_action('page_saved', $slug, $pages[$slug] ?? []);
         flash('success', 'Seite gespeichert.');
     } else {
         flash('error', 'Speichern fehlgeschlagen.');
@@ -334,6 +351,7 @@ function handle_admin_page_delete(): void
     if ($slug !== '' && isset($pages[$slug])) {
         unset($pages[$slug]);
         write_pages($pages);
+        do_action('page_deleted', $slug);
         flash('success', 'Seite gelöscht.');
     } else {
         flash('error', 'Seite nicht gefunden.');
@@ -344,11 +362,11 @@ function handle_admin_page_delete(): void
 function handle_admin_users(): void
 {
     require_role('admin');
-    render('themes/admin/users.php', [
+    render(theme_path('admin', 'users'), [
         'users' => read_users(),
         'settings' => read_settings(),
         'menus' => read_menus(),
-    ], 'themes/admin/layout.php');
+    ], theme_path('admin', 'layout'));
 }
 
 function handle_admin_user_save(): void
@@ -373,6 +391,7 @@ function handle_admin_user_save(): void
     if ($original === '') {
         // create
         if (create_user($username, $password, $role, $email)) {
+            do_action('user_saved', $username);
             flash('success', 'Benutzer angelegt.');
         } else {
             flash('error', 'Benutzer konnte nicht angelegt werden (existiert evtl. schon).');
@@ -383,6 +402,7 @@ function handle_admin_user_save(): void
             $data['password'] = $password;
         }
         if (update_user($username, $data)) {
+            do_action('user_saved', $username);
             flash('success', 'Benutzer aktualisiert.');
         } else {
             flash('error', 'Aktualisierung fehlgeschlagen.');
@@ -406,6 +426,7 @@ function handle_admin_user_delete(): void
         return;
     }
     if (delete_user($username)) {
+        do_action('user_deleted', $username);
         flash('success', 'Benutzer gelöscht.');
     } else {
         flash('error', 'Löschen fehlgeschlagen (letzter Admin?).');
@@ -416,11 +437,11 @@ function handle_admin_user_delete(): void
 function handle_admin_menus_get(): void
 {
     require_role('admin');
-    render('themes/admin/menus.php', [
+    render(theme_path('admin', 'menus'), [
         'menus' => read_menus(),
         'pages' => read_pages(),
         'settings' => read_settings(),
-    ], 'themes/admin/layout.php');
+    ], theme_path('admin', 'layout'));
 }
 
 function handle_admin_menus_save(): void
@@ -455,6 +476,7 @@ function handle_admin_menus_save(): void
         $menus[$pos] = $items;
     }
     if (write_menus($menus)) {
+        do_action('menus_saved', $menus);
         flash('success', 'Menüs gespeichert.');
     } else {
         flash('error', 'Speichern fehlgeschlagen.');
@@ -465,10 +487,10 @@ function handle_admin_menus_save(): void
 function handle_admin_settings_get(): void
 {
     require_role('admin');
-    render('themes/admin/settings.php', [
+    render(theme_path('admin', 'settings'), [
         'settings' => read_settings(),
         'menus' => read_menus(),
-    ], 'themes/admin/layout.php');
+    ], theme_path('admin', 'layout'));
 }
 
 function handle_admin_settings_save(): void
@@ -483,10 +505,15 @@ function handle_admin_settings_save(): void
     $settings = $current;
     $settings['site_title'] = trim((string)($_POST['site_title'] ?? $current['site_title']));
     $settings['home_slug'] = trim((string)($_POST['home_slug'] ?? $current['home_slug']));
+    $theme = trim((string)($_POST['theme'] ?? $current['theme'] ?? 'default'));
+    if ($theme !== '' && is_dir(ROOT . '/themes/' . $theme)) {
+        $settings['theme'] = $theme;
+    }
     if ($settings['home_slug'] === '' || !valid_slug($settings['home_slug'])) {
         $settings['home_slug'] = $current['home_slug'];
     }
     if (write_settings($settings)) {
+        do_action('settings_saved', $settings);
         flash('success', 'Einstellungen gespeichert.');
     } else {
         flash('error', 'Speichern fehlgeschlagen.');

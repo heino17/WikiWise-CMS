@@ -141,6 +141,21 @@ function is_post(): bool
     return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
 }
 
+function active_theme(): string
+{
+    $settings = function_exists('read_settings') ? read_settings() : [];
+    $theme = (string)($settings['theme'] ?? 'default');
+    if ($theme === '' || !is_dir(ROOT . '/themes/' . $theme)) {
+        $theme = 'default';
+    }
+    return $theme;
+}
+
+function theme_path(string $area, string $template): string
+{
+    return 'themes/' . active_theme() . '/' . trim($area, '/') . '/' . ltrim($template, '/') . '.php';
+}
+
 function request_path(): string
 {
     $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);

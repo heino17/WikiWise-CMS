@@ -18,6 +18,24 @@
         </select>
     </label>
 
+    <label>Sprache
+        <select name="lang">
+            <?php foreach (($settings['languages'] ?? ['de','en']) as $l): ?>
+                <option value="<?= e($l) ?>" <?= (($page['lang'] ?? ($settings['default_lang'] ?? 'de')) === $l) ? 'selected' : '' ?>><?= e($l) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </label>
+
+    <fieldset>
+        <legend>Übersetzungen (Slug der übersetzten Seite)</legend>
+        <?php foreach (($settings['languages'] ?? ['de','en']) as $l): ?>
+            <?php if ($l === ($page['lang'] ?? ($settings['default_lang'] ?? 'de'))) continue; ?>
+            <label><?= e($l) ?>
+                <input type="text" name="translations[<?= e($l) ?>]" value="<?= e($page['translations'][$l] ?? '') ?>">
+            </label>
+        <?php endforeach; ?>
+    </fieldset>
+
     <label>Inhalt
         <textarea name="content" id="content" rows="18"><?= e($page['content'] ?? '') ?></textarea>
     </label>
