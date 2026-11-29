@@ -11,6 +11,10 @@
         <label>Slug (URL), leer = aus Titel
             <input type="text" name="slug" value="<?= e($page['slug'] ?? '') ?>">
         </label>
+
+        <label>Übergeordnete Seite (Slug, optional)
+            <input type="text" name="parent" value="<?= e($page['parent'] ?? '') ?>">
+        </label>
     </div>
 
     <div class="form-row">
@@ -64,11 +68,6 @@
             </label>
         </div>
         <input type="hidden" name="order" value="<?= (int)($page['order'] ?? 0) ?>">
-        <div class="form-row">
-            <label>Übergeordnete Seite (Slug, optional)
-                <input type="text" name="parent" value="<?= e($page['parent'] ?? '') ?>">
-            </label>
-        </div>
     </fieldset>
 
     <button type="submit">Speichern</button>
