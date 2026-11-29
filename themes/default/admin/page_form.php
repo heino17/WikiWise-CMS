@@ -3,38 +3,39 @@
     <?= csrf_field() ?>
     <input type="hidden" name="original_slug" value="<?= e($page['slug'] ?? '') ?>">
 
-    <label>Titel
-        <input type="text" name="title" value="<?= e($page['title'] ?? '') ?>" required id="title">
-    </label>
+    <div class="form-row">
+        <label>Titel
+            <input type="text" name="title" value="<?= e($page['title'] ?? '') ?>" required id="title">
+        </label>
 
-    <label>Slug (URL), leer = aus Titel
-        <input type="text" name="slug" value="<?= e($page['slug'] ?? '') ?>">
-    </label>
+        <label>Slug (URL), leer = aus Titel
+            <input type="text" name="slug" value="<?= e($page['slug'] ?? '') ?>">
+        </label>
+    </div>
 
-    <label>Status
-        <select name="status">
-            <option value="draft" <?= (($page['status'] ?? '') === 'draft') ? 'selected' : '' ?>>Entwurf</option>
-            <option value="published" <?= (($page['status'] ?? '') === 'published') ? 'selected' : '' ?>>Veröffentlicht</option>
-        </select>
-    </label>
+    <div class="form-row">
+        <label>Status
+            <select name="status">
+                <option value="draft" <?= (($page['status'] ?? '') === 'draft') ? 'selected' : '' ?>>Entwurf</option>
+                <option value="published" <?= (($page['status'] ?? '') === 'published') ? 'selected' : '' ?>>Veröffentlicht</option>
+            </select>
+        </label>
 
-    <label>Sprache
-        <select name="lang">
-            <?php foreach (($settings['languages'] ?? ['de','en']) as $l): ?>
-                <option value="<?= e($l) ?>" <?= (($page['lang'] ?? ($settings['default_lang'] ?? 'de')) === $l) ? 'selected' : '' ?>><?= e($l) ?></option>
-            <?php endforeach; ?>
-        </select>
-    </label>
+        <label>Sprache
+            <select name="lang">
+                <?php foreach (($settings['languages'] ?? ['de','en']) as $l): ?>
+                    <option value="<?= e($l) ?>" <?= (($page['lang'] ?? ($settings['default_lang'] ?? 'de')) === $l) ? 'selected' : '' ?>><?= e($l) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
 
-    <fieldset>
-        <legend>Übersetzungen (Slug der übersetzten Seite)</legend>
         <?php foreach (($settings['languages'] ?? ['de','en']) as $l): ?>
             <?php if ($l === ($page['lang'] ?? ($settings['default_lang'] ?? 'de'))) continue; ?>
-            <label><?= e($l) ?>
+            <label>Übersetzung (<?= e($l) ?>)
                 <input type="text" name="translations[<?= e($l) ?>]" value="<?= e($page['translations'][$l] ?? '') ?>">
             </label>
         <?php endforeach; ?>
-    </fieldset>
+    </div>
 
     <label>Inhalt
         <textarea name="content" id="content" rows="18"><?= e($page['content'] ?? '') ?></textarea>
