@@ -200,6 +200,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_backup();
         exit;
     }
+    if ($sub === 'backup-full') {
+        handle_admin_backup_full();
+        exit;
+    }
     if ($sub === 'upload') {
         handle_upload();
         exit;
@@ -718,5 +722,47 @@ function handle_admin_menu_order(): void
     write_pages($pages);
     header('Content-Type: application/json');
     echo json_encode(['ok' => true]);
+    exit;
+}
+
+function handle_admin_backup_full(): void
+{
+    require_role('admin');
+    if (!class_exists('ZipArchive')) {
+        flash('error', t('zip_unavailable'));
+        redirect(url('admin'));
+        return;
+    }
+    $stamp = date('Y-m-d-His');
+    $zipPath = sys_get_temp_dir() . '/wikiwise-full-backup-' . $stamp . '.zip';
+    $zip = new ZipArchive();
+    if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+        flash('error', t('backup_failed_create'));
+        redirect(url('admin'));
+        return;
+    }
+    $root = ROOT;
+    $iterator = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
+    );
+    foreach ($iterator as $file) {
+        if ($file->isFile()) {
+            $relative = substr($file->getPathname(), strlen($root) + 1);
+            // normalize separators
+            $relative = str_replace(DIRECTORY_SEPARATOR, '/', $relative);
+            $zip->addFile($file->getPathname(), $relative);
+        }
+    }
+    $zip->close();
+    if (!is_file($zipPath)) {
+        flash('error', t('backup_failed'));
+        redirect(url('admin'));
+        return;
+    }
+    header('Content-Type: application/zip');
+    header('Content-Disposition: attachment; filename="wikiwise-full-backup-' . $stamp . '.zip"');
+    header('Content-Length: ' . filesize($zipPath));
+    readfile($zipPath);
+    @unlink($zipPath);
     exit;
 }
