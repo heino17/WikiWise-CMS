@@ -30,6 +30,8 @@ if (!users_exist()) {
                 $pages['home'] = [
                     'title' => 'Startseite',
                     'slug' => 'home',
+                    'lang' => 'de',
+                    'translations' => [],
                     'content' => '<p>Willkommen bei WikiWise CMS. Diese Seite kannst du im Adminbereich bearbeiten.</p>',
                     'status' => 'published',
                     'in_menu' => true,
@@ -164,6 +166,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_settings_save();
         exit;
     }
+    if ($sub === 'backup') {
+        handle_admin_backup();
+        exit;
+    }
     if ($sub === 'upload') {
         handle_upload();
         exit;
@@ -293,9 +299,12 @@ function handle_admin_page_save(): void
         return;
     }
 
+    $settings = read_settings();
     $pages[$slug] = [
         'title' => $title,
         'slug' => $slug,
+        'lang' => (string)($settings['default_lang'] ?? 'de'),
+        'translations' => [],
         'content' => $content,
         'status' => $status,
         'in_menu' => $inMenu,
@@ -334,6 +343,7 @@ function handle_admin_page_delete(): void
 
 function handle_admin_users(): void
 {
+    require_role('admin');
     render('themes/admin/users.php', [
         'users' => read_users(),
         'settings' => read_settings(),
@@ -343,6 +353,7 @@ function handle_admin_users(): void
 
 function handle_admin_user_save(): void
 {
+    require_role('admin');
     if (!is_post()) {
         redirect(url('admin/users'));
         return;
@@ -382,6 +393,7 @@ function handle_admin_user_save(): void
 
 function handle_admin_user_delete(): void
 {
+    require_role('admin');
     if (!is_post()) {
         redirect(url('admin/users'));
         return;
@@ -403,6 +415,7 @@ function handle_admin_user_delete(): void
 
 function handle_admin_menus_get(): void
 {
+    require_role('admin');
     render('themes/admin/menus.php', [
         'menus' => read_menus(),
         'pages' => read_pages(),
@@ -412,6 +425,7 @@ function handle_admin_menus_get(): void
 
 function handle_admin_menus_save(): void
 {
+    require_role('admin');
     if (!is_post()) {
         redirect(url('admin/menus'));
         return;
@@ -450,6 +464,7 @@ function handle_admin_menus_save(): void
 
 function handle_admin_settings_get(): void
 {
+    require_role('admin');
     render('themes/admin/settings.php', [
         'settings' => read_settings(),
         'menus' => read_menus(),
@@ -458,6 +473,7 @@ function handle_admin_settings_get(): void
 
 function handle_admin_settings_save(): void
 {
+    require_role('admin');
     if (!is_post()) {
         redirect(url('admin/settings'));
         return;
@@ -480,24 +496,37 @@ function handle_admin_settings_save(): void
 
 function handle_upload(): void
 {
+    $ajax = !empty($_GET['ajax']) || !empty($_POST['ajax']);
     if (!is_post()) {
+        if ($ajax) {
+            header('Content-Type: application/json');
+            echo json_encode(['error' => 'Method not allowed']);
+            exit;
+        }
         redirect(url('admin'));
         return;
     }
     require_csrf();
     if (!isset($_FILES['file']) || !is_array($_FILES['file'])) {
+        if ($ajax) {
+            header('Content-Type: application/json');
+            echo json_encode(['error' => 'Keine Datei.']);
+            exit;
+        }
         flash('error', 'Keine Datei.');
         redirect(url('admin'));
         return;
     }
     $file = $_FILES['file'];
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+        if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => 'Upload-Fehler.']); exit; }
         flash('error', 'Upload-Fehler.');
         redirect(url('admin'));
         return;
     }
     $maxSize = 5 * 1024 * 1024;
     if (($file['size'] ?? 0) > $maxSize) {
+        if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => 'Datei zu groß (max 5 MB).']); exit; }
         flash('error', 'Datei zu groß (max 5 MB).');
         redirect(url('admin'));
         return;
@@ -512,6 +541,7 @@ function handle_upload(): void
         'application/pdf' => 'pdf',
     ];
     if (!isset($allowed[$mime])) {
+        if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => 'Dateityp nicht erlaubt.']); exit; }
         flash('error', 'Dateityp nicht erlaubt.');
         redirect(url('admin'));
         return;
@@ -520,10 +550,56 @@ function handle_upload(): void
     $name = bin2hex(random_bytes(8)) . '.' . $ext;
     $dest = DATA_DIR . '/uploads/' . $name;
     if (!move_uploaded_file($file['tmp_name'], $dest)) {
+        if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => 'Speichern fehlgeschlagen.']); exit; }
         flash('error', 'Speichern fehlgeschlagen.');
         redirect(url('admin'));
         return;
     }
+    if ($ajax) {
+        header('Content-Type: application/json');
+        echo json_encode(['location' => url('data/uploads/' . $name)]);
+        exit;
+    }
     flash('success', 'Upload OK: ' . $name);
     redirect(url('admin'));
+}
+
+function handle_admin_backup(): void
+{
+    require_role('admin');
+    if (!class_exists('ZipArchive')) {
+        flash('error', 'ZipArchive nicht verfügbar – Backup nicht möglich.');
+        redirect(url('admin'));
+        return;
+    }
+    $stamp = date('Y-m-d-His');
+    $zipPath = sys_get_temp_dir() . '/wikiwise-backup-' . $stamp . '.zip';
+    $zip = new ZipArchive();
+    if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+        flash('error', 'Backup konnte nicht erstellt werden.');
+        redirect(url('admin'));
+        return;
+    }
+    $root = DATA_DIR;
+    $iterator = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
+    );
+    foreach ($iterator as $file) {
+        if ($file->isFile()) {
+            $relative = substr($file->getPathname(), strlen($root) + 1);
+            $zip->addFile($file->getPathname(), 'data/' . $relative);
+        }
+    }
+    $zip->close();
+    if (!is_file($zipPath)) {
+        flash('error', 'Backup fehlgeschlagen.');
+        redirect(url('admin'));
+        return;
+    }
+    header('Content-Type: application/zip');
+    header('Content-Disposition: attachment; filename="wikiwise-backup-' . $stamp . '.zip"');
+    header('Content-Length: ' . filesize($zipPath));
+    readfile($zipPath);
+    @unlink($zipPath);
+    exit;
 }

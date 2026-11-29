@@ -51,6 +51,22 @@ tinymce.init({
     plugins: 'lists link image table code fullscreen help wordcount',
     toolbar: 'undo redo | styles | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image table | code fullscreen',
     branding: false,
-    promotion: false
+    promotion: false,
+    images_upload_handler: (blobInfo, progress) => new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '<?= e(url('admin/upload')) ?>?ajax=1');
+        xhr.onload = () => {
+            if (xhr.status < 200 || xhr.status >= 300) { reject('HTTP ' + xhr.status); return; }
+            let json;
+            try { json = JSON.parse(xhr.responseText); } catch (e) { reject('Invalid JSON'); return; }
+            if (!json || typeof json.location !== 'string') { reject(json && json.error ? json.error : 'Upload fehlgeschlagen'); return; }
+            resolve(json.location);
+        };
+        xhr.onerror = () => reject('Netzwerkfehler');
+        const formData = new FormData();
+        formData.append('file', blobInfo.blob(), blobInfo.filename());
+        formData.append('csrf', '<?= e(csrf_token()) ?>');
+        xhr.send(formData);
+    })
 });
 </script>

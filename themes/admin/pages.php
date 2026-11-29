@@ -12,6 +12,7 @@
             <td><?= e($p['status'] ?? '') ?></td>
             <td><?= !empty($p['in_menu']) ? 'ja' : 'nein' ?></td>
             <td>
+                <a href="<?= e(url($slug)) ?>" target="_blank">Ansehen</a>
                 <a href="<?= e(url('admin/pages/edit?slug=' . urlencode($slug))) ?>">Bearbeiten</a>
                 <form method="post" action="<?= e(url('admin/pages/delete')) ?>" style="display:inline" onsubmit="return confirm('Seite löschen?');">
                     <?= csrf_field() ?>

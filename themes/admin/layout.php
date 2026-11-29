@@ -13,9 +13,12 @@
         <nav>
             <a href="<?= e(url('admin')) ?>">Dashboard</a>
             <a href="<?= e(url('admin/pages')) ?>">Seiten</a>
-            <a href="<?= e(url('admin/menus')) ?>">Menüs</a>
-            <a href="<?= e(url('admin/users')) ?>">Benutzer</a>
-            <a href="<?= e(url('admin/settings')) ?>">Einstellungen</a>
+            <?php if ((current_user()['role'] ?? '') === 'admin'): ?>
+                <a href="<?= e(url('admin/menus')) ?>">Menüs</a>
+                <a href="<?= e(url('admin/users')) ?>">Benutzer</a>
+                <a href="<?= e(url('admin/settings')) ?>">Einstellungen</a>
+                <a href="<?= e(url('admin/backup')) ?>">Backup</a>
+            <?php endif; ?>
             <a href="<?= e(url('/')) ?>" target="_blank">Seite ansehen</a>
             <a href="<?= e(url('admin/logout')) ?>">Abmelden</a>
         </nav>

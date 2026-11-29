@@ -4,8 +4,9 @@ RewriteEngine On
 # Fallback for hosts without mod_rewrite
 FallbackResource index.php
 
-# Block direct access to data, app
-RewriteRule ^(data|app)(/|$) - [F,L]
+# Block direct access to data, except uploads
+RewriteRule ^data/(?!uploads/) - [F,L]
+RewriteRule ^app(/|$) - [F,L]
 
 # Route everything to index.php
 RewriteCond %{REQUEST_FILENAME} !-f
