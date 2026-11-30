@@ -110,6 +110,14 @@ label { display: block; margin: .5rem 0; }
     .settings-row,
     .bg-row { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
     .settings-row .settings-sticky { padding-bottom: 0; }
+    /* In der Spalte duerfen die Desktop-flex-basics keine Hoehen werden. */
+    .settings-row .settings-title,
+    .settings-row .settings-slug,
+    .settings-row .settings-sticky,
+    .settings-row-palette .settings-palette,
+    .settings-row-palette .custom-colors,
+    .bg-row .bg-name,
+    .bg-row .bg-upload-row,
     .bg-row .bg-opacity { flex: 0 0 auto; }
     .bg-upload-row { flex-wrap: nowrap; width: 100%; }
     .bg-file { width: auto; flex: 1 1 0; }
