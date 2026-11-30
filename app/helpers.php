@@ -260,6 +260,131 @@ function render_menu_tree(array $pages, ?string $parent, bool $admin = false, st
     return $html;
 }
 
+function page_tree_items(array $pages): array
+{
+    $bySlug = [];
+    foreach ($pages as $slug => $p) {
+        if (is_array($p)) {
+            $p['slug'] = (string)$slug;
+            $bySlug[(string)$slug] = $p;
+        }
+    }
+    $children = [];
+    $roots = [];
+    foreach ($bySlug as $slug => $p) {
+        $parent = (string)($p['parent'] ?? '');
+        if ($parent !== '' && isset($bySlug[$parent])) {
+            $children[$parent][] = $slug;
+        } else {
+            $roots[] = $slug;
+        }
+    }
+    $sortSlugs = function (array $slugs) use ($bySlug): array {
+        usort($slugs, function ($a, $b) use ($bySlug) {
+            $order = ((int)($bySlug[$a]['order'] ?? 0)) <=> ((int)($bySlug[$b]['order'] ?? 0));
+            return $order !== 0 ? $order : strcmp((string)$a, (string)$b);
+        });
+        return $slugs;
+    };
+    $out = [];
+    $seen = [];
+    $walk = function (string $parent) use (&$walk, &$out, &$seen, $children, $bySlug, $sortSlugs): void {
+        foreach ($sortSlugs($parent === '' ? $roots : ($children[$parent] ?? [])) as $slug) {
+            if (isset($seen[$slug])) {
+                continue;
+            }
+            $seen[$slug] = true;
+            $out[] = $bySlug[$slug];
+            $walk($slug);
+        }
+    };
+    $walk('');
+    // Kaputte Elternverweise oder Kreise duerfen keine Seite verschlucken.
+    foreach ($bySlug as $slug => $p) {
+        if (!isset($seen[$slug])) {
+            $out[] = $p;
+        }
+    }
+    return $out;
+}
+
+function page_tree_depth_map(array $items): array
+{
+    $bySlug = [];
+    foreach ($items as $p) {
+        $bySlug[(string)($p['slug'] ?? '')] = $p;
+    }
+    $depths = [];
+    foreach ($items as $p) {
+        $slug = (string)($p['slug'] ?? '');
+        $depth = 0;
+        $seen = [];
+        $parent = (string)($p['parent'] ?? '');
+        while ($parent !== '' && isset($bySlug[$parent]) && !isset($seen[$parent])) {
+            $seen[$parent] = true;
+            $depth++;
+            $parent = (string)($bySlug[$parent]['parent'] ?? '');
+        }
+        $depths[$slug] = $depth;
+    }
+    return $depths;
+}
+
+function render_page_tree(array $items, string $mode = 'admin', string $activeSlug = '', bool $editable = false): string
+{
+    $depths = page_tree_depth_map($items);
+    $childCount = [];
+    foreach ($items as $p) {
+        $parent = (string)($p['parent'] ?? '');
+        if ($parent !== '') {
+            $childCount[$parent] = ($childCount[$parent] ?? 0) + 1;
+        }
+    }
+    $admin = ($mode === 'admin' || $editable) ? '1' : '0';
+    $html = '<ul class="tree-list" data-page-tree="' . e($mode) . '" data-admin="' . $admin
+        . '" data-saved-text="' . e(t('tree_saved')) . '" data-failed-text="' . e(t('tree_failed')) . '">';
+    foreach ($items as $p) {
+        $slug = (string)($p['slug'] ?? '');
+        if ($slug === '') {
+            continue;
+        }
+        $parent = (string)($p['parent'] ?? '');
+        $hasChildren = ($childCount[$slug] ?? 0) > 0;
+        $isActive = ($slug === $activeSlug);
+        $title = (string)($p['title'] ?? $slug);
+        $href = $mode === 'admin'
+            ? url('admin/pages/edit') . '?slug=' . urlencode($slug)
+            : url($slug === 'home' ? '/' : $slug);
+        $classes = ['tree-row'];
+        if ($mode === 'sidebar') {
+            $classes[] = 'menu-item';
+        }
+        if ($isActive) {
+            $classes[] = 'active';
+        }
+        if ($hasChildren) {
+            $classes[] = 'has-children';
+        }
+        $html .= '<li class="' . e(implode(' ', $classes)) . '" data-slug="' . e($slug) . '" data-parent="' . e($parent) . '" style="--ebene: ' . (int)($depths[$slug] ?? 0) . '" tabindex="0" title="' . e(t('tree_hint')) . '">';
+        $html .= $admin === '1'
+            ? '<span class="tree-grip" draggable="true" title="' . e(t('tree_hint')) . '">⠿</span>'
+            : '<span class="tree-grip-placeholder"></span>';
+        $html .= $hasChildren
+            ? '<button type="button" class="tree-toggle" aria-label="Unterseiten ein- oder ausklappen">▾</button>'
+            : '<span class="tree-toggle-placeholder"></span>';
+        $inMenu = !empty($p['in_menu']);
+        $html .= '<span class="menu-start' . ($inMenu ? '' : ' is-empty') . ($isActive ? ' active' : '')
+            . '" title="' . e(t('in_menu_show')) . '">★</span>';
+        $html .= '<span class="tree-title"><a href="' . e($href) . '">' . e($title) . '</a></span>';
+        if ($mode === 'admin') {
+            $html .= '<span class="tree-meta">' . e((string)($p['status'] ?? '')) . ' · ' . e((string)($p['lang'] ?? '')) . '</span>';
+        }
+        $html .= '</li>';
+    }
+    $html .= '</ul>';
+    return $html;
+}
+
 function available_langs(): array
 {
     $settings = function_exists('read_settings') ? read_settings() : [];

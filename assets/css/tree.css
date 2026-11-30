@@ -1,0 +1,61 @@
+/* Gemeinsame Seitenstruktur: Admin-Seite „Menüs“ und Admin-Sidebar im
+   Frontend nutzen dieselbe flache Baumliste. Farben kommen aus palettes.css. */
+.tree-list { list-style: none; margin: 0; padding: 0; }
+.tree-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    min-width: 0;
+    padding: .35rem .5rem .35rem calc(.5rem + (var(--ebene, 0) * 18px));
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--text-primary, #3d2f1f);
+    transition: background .15s ease, box-shadow .15s ease;
+}
+.tree-row:hover { background: var(--bg-hover, #f0ebe0); }
+.tree-row.active { background: var(--bg-active, #e8e0d0); color: var(--accent-color, #b8860b); }
+.tree-row:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 1px; }
+.tree-row.versteckt { display: none; }
+.tree-row.wird-gezogen { opacity: .45; }
+.tree-row.einfuegen-oben { box-shadow: inset 0 2px 0 var(--accent-color, #b8860b); }
+.tree-row.einfuegen-unten { box-shadow: inset 0 -2px 0 var(--accent-color, #b8860b); }
+.tree-row.einfuegen-kind { box-shadow: inset 3px 0 0 var(--accent-color, #b8860b); background: var(--bg-hover, #f0ebe0); }
+
+.tree-grip,
+.tree-grip-placeholder { flex: none; width: 1.1em; text-align: center; }
+.tree-grip { color: var(--text-muted, #8b7355); cursor: grab; opacity: .6; user-select: none; }
+.tree-grip:hover { opacity: 1; color: var(--accent-color, #b8860b); }
+.tree-grip:active { cursor: grabbing; }
+
+.tree-toggle,
+.tree-toggle-placeholder { flex: none; width: 1.3em; text-align: center; }
+.tree-toggle {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--accent-color, #b8860b);
+    cursor: pointer;
+    font-size: .85em;
+    line-height: 1;
+    opacity: .8;
+    transition: transform .15s ease, opacity .15s ease;
+}
+.tree-toggle:hover { opacity: 1; }
+.tree-row.zugeklappt > .tree-toggle { transform: rotate(-90deg); }
+
+.menu-start { flex: none; width: 1.1em; color: var(--accent-color, #b8860b); }
+.menu-start.is-empty { visibility: hidden; }
+.menu-start.active { filter: drop-shadow(0 0 2px var(--accent-color, #b8860b)); }
+.tree-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree-title a { color: inherit; text-decoration: none; }
+.tree-title a:hover { text-decoration: underline; }
+.tree-meta { flex: none; font-size: .72rem; color: var(--text-muted, #8b7355); }
+
+.tree-status { min-height: 1.1em; margin: .35rem 0 0; font-size: .78rem; color: var(--text-muted, #8b7355); }
+.tree-status.ok { color: var(--success-color, #1e6b3a); }
+.tree-status.error { color: var(--danger-color, #c0392b); }
+
+@media (max-width: 670px) {
+    .tree-meta { display: none; }
+}

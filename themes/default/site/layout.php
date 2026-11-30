@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="<?= e(url('assets/css/site.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/palettes.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/background.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/tree.css')) ?>">
 </head>
 <?php
 $palette = current_palette();
@@ -64,14 +65,22 @@ $bodyClass = palette_body_class($palette, $dark, $hasBg ? 'hat-hintergrund' : ''
         </div>
     </header>
     <div class="site-layout">
-        <?php $sidebarPages = menu_pages('sidebar'); ?>
-        <?php if (!empty($sidebarPages)): ?>
+        <?php
+        $sidebarPages = menu_pages('sidebar');
+        $sidebarAdmin = is_logged_in() && (current_user()['role'] ?? '') === 'admin';
+        $activeSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : '';
+        ?>
+        <?php if ($sidebarAdmin || !empty($sidebarPages)): ?>
         <aside class="site-sidebar">
             <button type="button" class="sidebar-toggle" aria-label="Sidebar umschalten">🚩</button>
             <div class="sidebar-content">
-                <nav class="sidebar-nav" data-admin="<?= (is_logged_in() && (current_user()['role'] ?? '') === 'admin') ? '1' : '0' ?>">
-                    <?php $activeSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
-                    <?= render_menu_tree($sidebarPages, null, is_logged_in() && (current_user()['role'] ?? '') === 'admin', $activeSlug) ?>
+                <nav class="sidebar-nav" data-admin="<?= $sidebarAdmin ? '1' : '0' ?>">
+                    <?php if ($sidebarAdmin): ?>
+                        <?= render_page_tree(page_tree_items(read_pages()), 'sidebar', $activeSlug, true) ?>
+                        <div class="tree-status" data-tree-status></div>
+                    <?php else: ?>
+                        <?= render_menu_tree($sidebarPages, null, false, $activeSlug) ?>
+                    <?php endif; ?>
                 </nav>
             </div>
         </aside>
@@ -119,8 +128,8 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         });
     }
 
-    // Collapsible menu items
-    document.querySelectorAll('.menu-toggle').forEach(function (t) {
+    // Einfaches Ein-/Ausklappen der klassischen (nicht bearbeitbaren) Menüseiten.
+    document.querySelectorAll('.sidebar-nav ul.menu-list .menu-toggle').forEach(function (t) {
         t.addEventListener('click', function (e) {
             e.preventDefault();
             e.stopPropagation();
@@ -128,57 +137,8 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
             if (li) li.classList.toggle('collapsed');
         });
     });
-
-    var nav = document.querySelector('.sidebar-nav');
-    if (nav && nav.dataset.admin === '1') {
-        var list = nav.querySelector('ul.menu-list');
-        if (!list) return;
-        var dragged = null;
-        function getAfter(y) {
-            var items = [...list.querySelectorAll(':scope > li:not(.dragging)')];
-            return items.reduce(function (closest, child) {
-                var box = child.getBoundingClientRect();
-                var offset = y - box.top - box.height / 2;
-                if (offset < 0 && offset > closest.offset) {
-                    return { offset: offset, element: child };
-                }
-                return closest;
-            }, { offset: Number.NEGATIVE_INFINITY, element: null }).element;
-        }
-        list.querySelectorAll(':scope > li').forEach(function (li) {
-            li.setAttribute('draggable', 'true');
-            li.addEventListener('dragstart', function () {
-                dragged = li;
-                li.classList.add('dragging');
-            });
-            li.addEventListener('dragend', function () {
-                li.classList.remove('dragging');
-                dragged = null;
-            });
-            li.addEventListener('dragover', function (e) {
-                e.preventDefault();
-                var after = getAfter(e.clientY);
-                if (after === null) {
-                    list.appendChild(dragged);
-                } else {
-                    list.insertBefore(dragged, after);
-                }
-            });
-        });
-        list.addEventListener('drop', function (e) {
-            e.preventDefault();
-            var slugs = [...list.querySelectorAll(':scope > li')].map(function (li) { return li.dataset.slug; });
-            var formData = new FormData();
-            formData.append('csrf', window.WW_CSRF || '');
-            slugs.forEach(function (s) { formData.append('order[]', s); });
-            fetch(window.WW_BASE + '/admin/menu-order', {
-                method: 'POST',
-                body: formData,
-                credentials: 'same-origin'
-            }).then(function (r) { return r.json(); }).catch(function () {});
-        });
-    }
 })();
 </script>
+<script src="<?= e(url('assets/js/page-tree.js')) ?>"></script>
 </body>
 </html>
