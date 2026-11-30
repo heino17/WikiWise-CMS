@@ -112,6 +112,7 @@ label { display: block; margin: .5rem 0; }
     .settings-row .settings-sticky { padding-bottom: 0; }
     .bg-row .bg-opacity { flex: 0 0 auto; }
     .bg-upload-row { flex-wrap: wrap; }
+    .bg-preview { max-width: 72px; max-height: 48px; }
 }
 
 /* Toggle switches */
