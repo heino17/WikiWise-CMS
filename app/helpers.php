@@ -351,6 +351,13 @@ function custom_color_keys(): array
     ];
 }
 
+function custom_color_value(array $settings, string $group, string $key): string
+{
+    $value = strtolower(trim((string)($settings[$group][$key] ?? '')));
+    // #888888 war der Platzhalter der alten Farbfelder und gilt als nicht gesetzt.
+    return ($value === '' || $value === '#888888') ? '' : $value;
+}
+
 function palette_body_class(string $palette, bool $dark, string $extra = '', array $settings = []): string
 {
     $classes = [];
@@ -383,11 +390,13 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
         return '';
     }
     $group = $dark ? 'custom_dark' : 'custom_light';
-    $vars = (array)($settings[$group] ?? []);
     $parts = [];
-    foreach ($vars as $key => $value) {
-        $name = '--' . str_replace('_', '-', (string)$key);
-        $parts[] = $name . ': ' . (string)$value . ($important ? ' !important' : '');
+    foreach (array_keys(custom_color_keys()) as $key) {
+        $value = custom_color_value($settings, $group, $key);
+        if ($value === '') {
+            continue;
+        }
+        $parts[] = '--' . str_replace('_', '-', $key) . ': ' . $value . ($important ? ' !important' : '');
     }
     return implode('; ', $parts);
 }
