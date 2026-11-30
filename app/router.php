@@ -61,6 +61,30 @@ if (!users_exist()) {
     exit;
 }
 
+// Dark mode toggle
+if ($path === '/theme/mode') {
+    $toDark = (($_GET['to'] ?? '') === 'dark');
+    $_SESSION['dark_mode'] = $toDark;
+    setcookie('ww_dark', $toDark ? '1' : '0', time() + 365 * 24 * 3600, '/');
+    $from = (string)($_GET['from'] ?? '');
+    $pages = read_pages();
+    if ($from !== '' && isset($pages[$from])) {
+        redirect(url($from));
+    } elseif (isset($_GET['redirect']) && $_GET['redirect'] === 'admin') {
+        redirect(url('admin'));
+    } elseif (is_logged_in()) {
+        redirect(url('admin'));
+    } else {
+        $slug = home_slug_for_lang(current_lang());
+        if (is_string($slug) && $slug !== '') {
+            redirect(url($slug));
+        } else {
+            redirect(url('/'));
+        }
+    }
+    exit;
+}
+
 // Language switch
 if ($path === '/lang/switch') {
     $to = (string)($_GET['to'] ?? '');

@@ -4,6 +4,7 @@ body.admin-body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-
 .admin-sidebar .brand { display: block; font-weight: 700; margin-bottom: 1rem; color: #fff; }
 .admin-sidebar nav { display: flex; flex-direction: column; gap: .25rem; }
 .admin-lang { margin-top: auto; padding-top: 1rem; }
+.admin-theme-toggle { display: block; text-align: center; font-size: 1.4rem; margin-bottom: .5rem; text-decoration: none; }
 .admin-lang select { width: 100%; padding: .4rem; border-radius: 6px; border: 1px solid #4b5563; background: #374151; color: #fff; }
 .new-user-details { margin: 1rem 0; border: 1px solid #ddd; border-radius: 8px; padding: .75rem 1rem; background: #fff; }
 .new-user-details summary { cursor: pointer; font-weight: 600; }
