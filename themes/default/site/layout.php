@@ -10,7 +10,7 @@
 </head>
 <?php
 $palette = (string)($settings['palette'] ?? 'pergament');
-$dark = !empty($settings['dark_mode']);
+$dark = current_dark_mode();
 $bgImage = $dark ? (string)($settings['bg_dark'] ?? '') : (string)($settings['bg_light'] ?? '');
 $bgOpacity = $dark ? (int)($settings['bg_dark_opacity'] ?? 100) : (int)($settings['bg_light_opacity'] ?? 100);
 $hasBg = $bgImage !== '';
@@ -41,6 +41,10 @@ $bodyClass = trim(($palette !== 'pergament' && $palette !== 'eigene' ? 'pal-' . 
                 <?php $activeSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
                 <?= render_menu_tree(menu_pages('header'), null, false, $activeSlug) ?>
                 <div class="nav-right">
+                    <?php $isDark = current_dark_mode(); $fromSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
+                    <a class="theme-toggle" href="<?= e(url('theme/mode?to=' . ($isDark ? 'light' : 'dark') . '&from=' . urlencode($fromSlug))) ?>" title="Hell/Dunkel umschalten">
+                        <?= $isDark ? '🌙' : '☀️' ?>
+                    </a>
                     <?php if (is_logged_in()): ?>
                         <a href="<?= e(url('admin')) ?>" class="admin-link">Admin</a>
                     <?php endif; ?>

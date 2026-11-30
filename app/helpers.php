@@ -282,3 +282,15 @@ function home_slug_for_lang(string $lang): ?string
     }
     return null;
 }
+
+function current_dark_mode(): bool
+{
+    if (isset($_SESSION['dark_mode'])) {
+        return (bool)$_SESSION['dark_mode'];
+    }
+    if (isset($_COOKIE['ww_dark'])) {
+        return $_COOKIE['ww_dark'] === '1';
+    }
+    $settings = function_exists('read_settings') ? read_settings() : [];
+    return !empty($settings['dark_mode']);
+}

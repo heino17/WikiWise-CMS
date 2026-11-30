@@ -9,7 +9,7 @@
 </head>
 <?php
 $palette = (string)($settings['palette'] ?? 'pergament');
-$dark = !empty($settings['dark_mode']);
+$dark = current_dark_mode();
 $adminBodyClass = trim('admin-body ' . ($palette !== 'pergament' && $palette !== 'eigene' ? 'pal-' . $palette : '') . ' ' . ($dark ? 'dark-mode' : ''));
 $adminCustomStyle = '';
 if ($palette === 'eigene') {
@@ -43,6 +43,10 @@ if ($palette === 'eigene') {
         <?php
         $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
         ?>
+        <?php $isDarkAdmin = current_dark_mode(); ?>
+        <a class="theme-toggle admin-theme-toggle" href="<?= e(url('theme/mode?to=' . ($isDarkAdmin ? 'light' : 'dark') . '&redirect=admin')) ?>" title="Hell/Dunkel umschalten">
+            <?= $isDarkAdmin ? '🌙' : '☀️' ?>
+        </a>
         <form method="get" action="<?= e(url('lang/switch')) ?>" class="admin-lang">
             <input type="hidden" name="from" value="">
             <input type="hidden" name="redirect" value="admin">

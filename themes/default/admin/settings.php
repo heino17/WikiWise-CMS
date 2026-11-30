@@ -11,11 +11,6 @@
         <input type="checkbox" name="sticky_header" value="1" <?= !empty($settings['sticky_header']) ? 'checked' : '' ?>>
         <?= e(t('sticky_header')) ?>
     </label>
-    <label>
-        <input type="checkbox" name="dark_mode" value="1" <?= !empty($settings['dark_mode']) ? 'checked' : '' ?>>
-        Dunkelmodus
-    </label>
-
     <label>Farbwelt
         <select name="palette">
             <?php
