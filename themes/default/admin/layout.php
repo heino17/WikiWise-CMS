@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<?= e(current_lang()) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,23 +10,17 @@
 <?php
 $palette = (string)($settings['palette'] ?? 'pergament');
 $dark = current_dark_mode();
-$adminBodyClass = trim('admin-body ' . ($palette !== 'pergament' && $palette !== 'eigene' ? 'pal-' . $palette : '') . ' ' . ($dark ? 'dark-mode' : ''));
-$adminCustomStyle = '';
-if ($palette === 'eigene') {
-    $group = $dark ? 'custom_dark' : 'custom_light';
-    $vars = (array)($settings[$group] ?? []);
-    $parts = [];
-    foreach ($vars as $k => $v) {
-        $parts[] = '--' . str_replace('_', '-', (string)$k) . ': ' . (string)$v;
-    }
-    if (!empty($parts)) {
-        $adminCustomStyle = implode('; ', $parts) . ';';
-    }
-}
+$adminBodyClass = palette_body_class($palette, $dark, 'admin-body');
+$adminCustomStyle = palette_css_vars($settings, $dark);
+$paletteLabel = available_palettes()[$palette] ?? $palette;
+// Der Umschalter soll auf Login/Installation auf derselben Seite landen.
+$adminBack = request_path();
+$adminBack = (strpos($adminBack, '/admin') === 0) ? ltrim($adminBack, '/') : 'admin';
+$themeHref = url('theme/mode?to=' . ($dark ? 'light' : 'dark') . '&redirect=' . urlencode($adminBack));
 ?>
 <body class="<?= e($adminBodyClass) ?>" style="<?= e($adminCustomStyle) ?>">
-    <?php if (is_logged_in()): ?>
     <aside class="admin-sidebar">
+        <?php if (is_logged_in()): ?>
         <div class="brand"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></div>
         <nav>
             <a href="<?= e(url('admin')) ?>"><?= e(t('dashboard')) ?></a>
@@ -38,15 +32,24 @@ if ($palette === 'eigene') {
                 <a href="<?= e(url('admin/backup-full')) ?>"><?= e(t('backup_full')) ?></a>
             <?php endif; ?>
             <a href="<?= e(url('/')) ?>">Seite ansehen</a>
-            <a href="<?= e(url('admin/logout')) ?>">Abmelden</a>
+            <a href="<?= e(url('admin/logout')) ?>"><?= e(t('logout')) ?></a>
         </nav>
+        <?php else: ?>
+        <div class="brand"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></div>
+        <?php endif; ?>
+        <div class="admin-theme">
+            <div class="admin-theme-info">
+                <?= e(t('palette')) ?>: <?= e($paletteLabel) ?> · <?= e($dark ? t('dark') : t('light')) ?>
+            </div>
+            <a class="theme-toggle admin-theme-toggle" href="<?= e($themeHref) ?>" title="<?= e($dark ? t('switch_to_light') : t('switch_to_dark')) ?>">
+                <span aria-hidden="true"><?= $dark ? '☀️' : '🌙' ?></span>
+                <span><?= e($dark ? t('light') : t('dark')) ?></span>
+            </a>
+        </div>
+        <?php if (is_logged_in()): ?>
         <?php
         $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
         ?>
-        <?php $isDarkAdmin = current_dark_mode(); ?>
-        <a class="theme-toggle admin-theme-toggle" href="<?= e(url('theme/mode?to=' . ($isDarkAdmin ? 'light' : 'dark') . '&redirect=admin')) ?>" title="Hell/Dunkel umschalten">
-            <?= $isDarkAdmin ? '🌙' : '☀️' ?>
-        </a>
         <form method="get" action="<?= e(url('lang/switch')) ?>" class="admin-lang">
             <input type="hidden" name="from" value="">
             <input type="hidden" name="redirect" value="admin">
@@ -56,8 +59,8 @@ if ($palette === 'eigene') {
                 <?php endforeach; ?>
             </select>
         </form>
+        <?php endif; ?>
     </aside>
-    <?php endif; ?>
     <main class="admin-main">
         <?php if ($msg = flash('success')): ?>
             <div class="flash success"><?= e($msg) ?></div>

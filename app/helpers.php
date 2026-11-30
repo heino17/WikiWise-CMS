@@ -267,6 +267,68 @@ function available_langs(): array
     return is_array($langs) ? array_values($langs) : ['de', 'en'];
 }
 
+function available_palettes(): array
+{
+    return [
+        'pergament' => 'Pergament',
+        'nord' => 'Nord',
+        'wacholder' => 'Wacholder',
+        'sol' => 'Sol',
+        'flexoki' => 'Flexoki',
+        'vanille' => 'Vanille',
+        'wueste' => 'Wüste',
+        'daemmerung' => 'Dämmerung',
+        'eigene' => 'Eigene',
+    ];
+}
+
+function custom_color_keys(): array
+{
+    return [
+        'bg_primary' => 'Hintergrund',
+        'bg_secondary' => 'Sekundär',
+        'text_primary' => 'Text',
+        'accent_color' => 'Akzent',
+        'on_accent' => 'Akzent-Text',
+        'border_color' => 'Rahmen',
+        'danger_color' => 'Gefahr',
+        'success_color' => 'Erfolg',
+    ];
+}
+
+function palette_body_class(string $palette, bool $dark, string $extra = ''): string
+{
+    $classes = [];
+    if ($palette !== '' && $palette !== 'pergament' && $palette !== 'eigene') {
+        $classes[] = 'pal-' . $palette;
+    }
+    if ($palette === 'eigene') {
+        $classes[] = 'custom-palette';
+    }
+    if ($dark) {
+        $classes[] = 'dark-mode';
+    }
+    if ($extra !== '') {
+        $classes[] = $extra;
+    }
+    return trim(implode(' ', $classes));
+}
+
+function palette_css_vars(array $settings, bool $dark, bool $important = false): string
+{
+    if ((string)($settings['palette'] ?? '') !== 'eigene') {
+        return '';
+    }
+    $group = $dark ? 'custom_dark' : 'custom_light';
+    $vars = (array)($settings[$group] ?? []);
+    $parts = [];
+    foreach ($vars as $key => $value) {
+        $name = '--' . str_replace('_', '-', (string)$key);
+        $parts[] = $name . ': ' . (string)$value . ($important ? ' !important' : '');
+    }
+    return implode('; ', $parts);
+}
+
 function home_slug_for_lang(string $lang): ?string
 {
     $settings = function_exists('read_settings') ? read_settings() : [];

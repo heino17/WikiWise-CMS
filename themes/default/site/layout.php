@@ -14,20 +14,8 @@ $dark = current_dark_mode();
 $bgImage = $dark ? (string)($settings['bg_dark'] ?? '') : (string)($settings['bg_light'] ?? '');
 $bgOpacity = $dark ? (int)($settings['bg_dark_opacity'] ?? 100) : (int)($settings['bg_light_opacity'] ?? 100);
 $hasBg = $bgImage !== '';
-$customStyle = '';
-if ($palette === 'eigene') {
-    $group = $dark ? 'custom_dark' : 'custom_light';
-    $vars = (array)($settings[$group] ?? []);
-    $parts = [];
-    foreach ($vars as $k => $v) {
-        $cssVar = '--' . str_replace('_', '-', (string)$k);
-        $parts[] = $cssVar . ': ' . (string)$v;
-    }
-    if (!empty($parts)) {
-        $customStyle = implode('; ', $parts) . ';';
-    }
-}
-$bodyClass = trim(($palette !== 'pergament' && $palette !== 'eigene' ? 'pal-' . $palette : '') . ' ' . ($dark ? 'dark-mode' : '') . ' ' . ($hasBg ? 'hat-hintergrund' : ''));
+$customStyle = palette_css_vars($settings, $dark);
+$bodyClass = palette_body_class($palette, $dark, $hasBg ? 'hat-hintergrund' : '');
 ?>
 <body class="<?= e($bodyClass) ?>" style="<?= e($customStyle) ?>">
 <?php if ($hasBg): ?>

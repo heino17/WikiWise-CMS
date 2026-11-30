@@ -3,6 +3,35 @@ declare(strict_types=1);
 
 $path = request_path();
 
+// Dark mode toggle (auch vor der Installation erreichbar)
+if ($path === '/theme/mode') {
+    $toDark = (($_GET['to'] ?? '') === 'dark');
+    $_SESSION['dark_mode'] = $toDark;
+    setcookie('ww_dark', $toDark ? '1' : '0', time() + 365 * 24 * 3600, '/');
+    $from = (string)($_GET['from'] ?? '');
+    $pages = read_pages();
+    if ($from !== '' && isset($pages[$from])) {
+        redirect(url($from));
+    } elseif (isset($_GET['redirect'])) {
+        // Nur interne Admin-Pfade erlauben (kein offenes Redirect).
+        $back = ltrim((string)$_GET['redirect'], '/');
+        if ($back === 'admin' || (strpos($back, 'admin') === 0 && !preg_match('~[\\\\:]~', $back))) {
+            redirect(url($back));
+        }
+        redirect(url('admin'));
+    } elseif (is_logged_in()) {
+        redirect(url('admin'));
+    } else {
+        $slug = home_slug_for_lang(current_lang());
+        if (is_string($slug) && $slug !== '') {
+            redirect(url($slug));
+        } else {
+            redirect(url('/'));
+        }
+    }
+    exit;
+}
+
 // Installer
 if (!users_exist()) {
     if ($path === '/admin/install' || $path === '/admin') {
@@ -50,38 +79,14 @@ if (!users_exist()) {
             if (empty($errors)) {
                 $errors[] = t('user_create_error');
             }
-            render(theme_path('admin', 'install'), ['errors' => $errors, 'old' => $_POST], theme_path('admin', 'layout'));
+            render(theme_path('admin', 'install'), ['errors' => $errors, 'old' => $_POST, 'settings' => read_settings()], theme_path('admin', 'layout'));
             exit;
         }
-        render(theme_path('admin', 'install'), ['errors' => [], 'old' => []], theme_path('admin', 'layout'));
+        render(theme_path('admin', 'install'), ['errors' => [], 'old' => [], 'settings' => read_settings()], theme_path('admin', 'layout'));
         exit;
     }
     // Any other path while not installed -> installer
     redirect(url('admin/install'));
-    exit;
-}
-
-// Dark mode toggle
-if ($path === '/theme/mode') {
-    $toDark = (($_GET['to'] ?? '') === 'dark');
-    $_SESSION['dark_mode'] = $toDark;
-    setcookie('ww_dark', $toDark ? '1' : '0', time() + 365 * 24 * 3600, '/');
-    $from = (string)($_GET['from'] ?? '');
-    $pages = read_pages();
-    if ($from !== '' && isset($pages[$from])) {
-        redirect(url($from));
-    } elseif (isset($_GET['redirect']) && $_GET['redirect'] === 'admin') {
-        redirect(url('admin'));
-    } elseif (is_logged_in()) {
-        redirect(url('admin'));
-    } else {
-        $slug = home_slug_for_lang(current_lang());
-        if (is_string($slug) && $slug !== '') {
-            redirect(url($slug));
-        } else {
-            redirect(url('/'));
-        }
-    }
     exit;
 }
 
@@ -164,7 +169,7 @@ if ($path === '/admin/login') {
         redirect(url('admin/login'));
         exit;
     }
-    render(theme_path('admin', 'login'), [], theme_path('admin', 'layout'));
+    render(theme_path('admin', 'login'), ['settings' => read_settings()], theme_path('admin', 'layout'));
     exit;
 }
 
@@ -584,11 +589,12 @@ function handle_admin_settings_save(): void
     }
     $settings['sticky_header'] = isset($_POST['sticky_header']);
     $palette = trim((string)($_POST['palette'] ?? $current['palette'] ?? 'pergament'));
-    $allowedPalettes = ['pergament','nord','wacholder','sol','flexoki','vanille','wueste','daemmerung','eigene'];
-    if (in_array($palette, $allowedPalettes, true)) {
+    if (array_key_exists($palette, available_palettes())) {
         $settings['palette'] = $palette;
     }
-    $settings['dark_mode'] = isset($_POST['dark_mode']);
+    // Der Modus wird ueber Session/Cookie geschaltet; der gespeicherte Wert
+    // bleibt der Default und darf hier nicht durch ein fehlendes Feld
+    // zurueckgesetzt werden.
     foreach (['custom_light', 'custom_dark'] as $group) {
         $out = [];
         $posted = $_POST[$group] ?? [];
@@ -596,7 +602,7 @@ function handle_admin_settings_save(): void
             foreach ($posted as $key => $val) {
                 $key = (string)$key;
                 $val = trim((string)$val);
-                if (preg_match('/^#[0-9a-fA-F]{6}$/', $val)) {
+                if (array_key_exists($key, custom_color_keys()) && preg_match('/^#[0-9a-fA-F]{6}$/', $val)) {
                     $out[$key] = $val;
                 }
             }

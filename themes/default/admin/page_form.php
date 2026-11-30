@@ -1,3 +1,10 @@
+<?php
+$editorDark = current_dark_mode();
+$editorPalette = (string)($settings['palette'] ?? 'pergament');
+$editorBodyClass = palette_body_class($editorPalette, $editorDark);
+$editorCustom = palette_css_vars($settings, $editorDark, true);
+$editorStyle = $editorCustom !== '' ? 'body.custom-palette { ' . $editorCustom . ' }' : '';
+?>
 <h1><?= $page ? 'Seite bearbeiten' : 'Neue Seite' ?></h1>
 <form method="post" action="<?= e(url('admin/pages/save')) ?>">
     <?= csrf_field() ?>
@@ -89,6 +96,10 @@ tinymce.init({
     selector: '#content',
     base_url: '<?= e(url('assets/tinymce')) ?>',
     suffix: '.min',
+    skin: <?= json_encode($editorDark ? 'oxide-dark' : 'oxide') ?>,
+    content_css: [<?= json_encode(url('assets/css/palettes.css')) ?>, <?= json_encode(url('assets/css/editor.css')) ?>],
+    body_class: <?= json_encode($editorBodyClass) ?>,
+    content_style: <?= json_encode($editorStyle) ?>,
     height: 600,
     menubar: true,
     plugins: 'lists link image table code fullscreen help wordcount',
