@@ -7,6 +7,7 @@
     <title><?= e($settings['site_title'] ?? 'WikiWise CMS') ?><?= isset($page['title']) ? ' – ' . e($page['title']) : '' ?></title>
     <link rel="stylesheet" href="<?= e(url('assets/css/site.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/palettes.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/background.css')) ?>">
 </head>
 <?php
 $palette = (string)($settings['palette'] ?? 'pergament');

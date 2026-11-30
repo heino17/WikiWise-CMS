@@ -74,12 +74,3 @@ body.sidebar-collapsed .site-footer { margin-left: 0; }
 .lang-switch { margin-bottom: 1rem; }
 .lang-switch a, .lang-switch span { margin-right: .5rem; padding: .2rem .5rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 4px; text-decoration: none; color: var(--text-secondary, #6b5744); }
 .lang-switch span.active { background: var(--accent-color, #b8860b); color: var(--on-accent, #fff); border-color: var(--accent-color, #b8860b); }
-
-/* Background layers */
-.sw-bg-bild, .sw-bg-schleier { position: fixed; inset: 0; pointer-events: none; }
-.sw-bg-bild { z-index: -2; background-position: center; background-repeat: no-repeat; background-size: cover; background-image: none; }
-.sw-bg-schleier { z-index: -1; background: var(--bg-primary); opacity: 0; }
-body.hat-hintergrund .site-header,
-body.hat-hintergrund .site-footer,
-body.hat-hintergrund .site-sidebar,
-body.hat-hintergrund .site-content { background-color: transparent; }

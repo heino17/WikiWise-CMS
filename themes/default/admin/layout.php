@@ -6,11 +6,15 @@
     <title>Admin – <?= e($settings['site_title'] ?? 'WikiWise CMS') ?></title>
     <link rel="stylesheet" href="<?= e(url('assets/css/admin.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/palettes.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/background.css')) ?>">
 </head>
 <?php
 $palette = (string)($settings['palette'] ?? 'pergament');
 $dark = current_dark_mode();
-$adminBodyClass = palette_body_class($palette, $dark, 'admin-body');
+$bgImage = $dark ? (string)($settings['bg_dark'] ?? '') : (string)($settings['bg_light'] ?? '');
+$bgOpacity = $dark ? (int)($settings['bg_dark_opacity'] ?? 100) : (int)($settings['bg_light_opacity'] ?? 100);
+$hasBg = $bgImage !== '';
+$adminBodyClass = palette_body_class($palette, $dark, trim('admin-body ' . ($hasBg ? 'hat-hintergrund' : '')));
 $adminCustomStyle = palette_css_vars($settings, $dark);
 $paletteLabel = available_palettes()[$palette] ?? $palette;
 // Der Umschalter soll auf Login/Installation auf derselben Seite landen.
@@ -19,6 +23,10 @@ $adminBack = (strpos($adminBack, '/admin') === 0) ? ltrim($adminBack, '/') : 'ad
 $themeHref = url('theme/mode?to=' . ($dark ? 'light' : 'dark') . '&redirect=' . urlencode($adminBack));
 ?>
 <body class="<?= e($adminBodyClass) ?>" style="<?= e($adminCustomStyle) ?>">
+<?php if ($hasBg): ?>
+    <div class="sw-bg-bild" style="background-image: url('<?= e(url('data/uploads/' . $bgImage)) ?>');"></div>
+    <div class="sw-bg-schleier" style="opacity: <?= e((string)((100 - $bgOpacity) / 100)) ?>;"></div>
+<?php endif; ?>
     <aside class="admin-sidebar">
         <?php if (is_logged_in()): ?>
         <div class="brand"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></div>
