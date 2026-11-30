@@ -14,90 +14,99 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
 <h1><?= e(t('settings')) ?></h1>
 <form method="post" action="<?= e(url('admin/settings/save')) ?>">
     <?= csrf_field() ?>
-    <label><?= e(t('site_title')) ?>
-        <input type="text" name="site_title" value="<?= e($settings['site_title'] ?? '') ?>">
-    </label>
-    <label><?= e(t('home_slug')) ?>
-        <input type="text" name="home_slug" value="<?= e($settings['home_slug'] ?? 'home') ?>" list="home-slugs" autocomplete="off">
-        <datalist id="home-slugs">
-            <?php foreach ($allPages as $slug => $p): ?>
-                <option value="<?= e($slug) ?>"><?= e($p['title'] ?? $slug) ?></option>
-            <?php endforeach; ?>
-        </datalist>
-    </label>
-    <label class="switch-label"><?= e(t('sticky_header')) ?>
-        <span class="switch">
-            <input type="checkbox" name="sticky_header" value="1" <?= !empty($settings['sticky_header']) ? 'checked' : '' ?>>
-            <span class="slider"></span>
-        </span>
-    </label>
-    <label><?= e(t('palette')) ?>
-        <select name="palette">
-            <?php foreach (available_palettes() as $id => $label): ?>
-                <option value="<?= e($id) ?>" <?= (($settings['palette'] ?? 'pergament') === $id) ? 'selected' : '' ?>><?= e($label) ?></option>
-            <?php endforeach; ?>
-        </select>
-    </label>
-    <p class="hint">Die Auswahl wird sofort als Vorschau angezeigt; mit „Speichern“ dauerhaft übernehmen. Sie ist der Standard für neue Besucher; der 🎨-Umschalter im Frontend wechselt nur lokal in diesem Browser. Der Hell-/Dunkel-Umschalter steht unten in der Admin-Sidebar.</p>
-
-    <details class="custom-colors" id="custom-colors" <?= (($settings['palette'] ?? '') === 'eigene') ? 'open' : 'hidden' ?>>
-        <summary><?= e(t('custom_colors')) ?></summary>
-        <div class="custom-base-row">
-            <label><?= e(t('palette_template')) ?>
-                <select name="custom_base" id="custom_base">
-                    <?php foreach (built_in_palettes() as $id => $label): ?>
-                        <option value="<?= e($id) ?>" <?= custom_base_palette($settings) === $id ? 'selected' : '' ?>><?= e($label) ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </label>
-            <button type="button" id="copy_palette"><?= e(t('copy_from_palette')) ?></button>
-            <button type="button" id="reset_custom"><?= e(t('reset_custom')) ?></button>
-        </div>
-        <p class="hint"><?= e(t('custom_palette_hint')) ?></p>
-        <?php foreach (['custom_light' => t('light'), 'custom_dark' => t('dark')] as $group => $label): ?>
-            <fieldset>
-                <legend><?= e($label) ?></legend>
-                <?php foreach (custom_color_keys() as $key => $name): ?>
-                    <?php $value = custom_color_value($settings, $group, $key); ?>
-                    <label><?= e($name) ?>
-                        <input type="color" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($value !== '' ? $value : '#888888') ?>" data-override="<?= $value !== '' ? '1' : '0' ?>">
-                    </label>
+    <div class="settings-row">
+        <label class="settings-title"><?= e(t('site_title')) ?>
+            <input type="text" name="site_title" value="<?= e($settings['site_title'] ?? '') ?>">
+        </label>
+        <label class="settings-slug"><?= e(t('home_slug')) ?>
+            <input type="text" name="home_slug" value="<?= e($settings['home_slug'] ?? 'home') ?>" list="home-slugs" autocomplete="off">
+            <datalist id="home-slugs">
+                <?php foreach ($allPages as $slug => $p): ?>
+                    <option value="<?= e($slug) ?>"><?= e($p['title'] ?? $slug) ?></option>
                 <?php endforeach; ?>
-            </fieldset>
-        <?php endforeach; ?>
-    </details>
+            </datalist>
+        </label>
+        <label class="switch-label settings-sticky"><?= e(t('sticky_header')) ?>
+            <span class="switch">
+                <input type="checkbox" name="sticky_header" value="1" <?= !empty($settings['sticky_header']) ? 'checked' : '' ?>>
+                <span class="slider"></span>
+            </span>
+        </label>
+    </div>
+
+    <div class="settings-row settings-row-palette">
+        <label class="settings-palette"><?= e(t('palette')) ?>
+            <select name="palette">
+                <?php foreach (available_palettes() as $id => $label): ?>
+                    <option value="<?= e($id) ?>" <?= (($settings['palette'] ?? 'pergament') === $id) ? 'selected' : '' ?>><?= e($label) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+
+        <details class="custom-colors" id="custom-colors" <?= (($settings['palette'] ?? '') === 'eigene') ? 'open' : 'hidden' ?>>
+            <summary><?= e(t('custom_colors')) ?></summary>
+            <div class="custom-base-row">
+                <label><?= e(t('palette_template')) ?>
+                    <select name="custom_base" id="custom_base">
+                        <?php foreach (built_in_palettes() as $id => $label): ?>
+                            <option value="<?= e($id) ?>" <?= custom_base_palette($settings) === $id ? 'selected' : '' ?>><?= e($label) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <button type="button" id="copy_palette"><?= e(t('copy_from_palette')) ?></button>
+                <button type="button" id="reset_custom"><?= e(t('reset_custom')) ?></button>
+            </div>
+            <p class="hint"><?= e(t('custom_palette_hint')) ?></p>
+            <?php foreach (['custom_light' => t('light'), 'custom_dark' => t('dark')] as $group => $label): ?>
+                <fieldset>
+                    <legend><?= e($label) ?></legend>
+                    <?php foreach (custom_color_keys() as $key => $name): ?>
+                        <?php $value = custom_color_value($settings, $group, $key); ?>
+                        <label><?= e($name) ?>
+                            <input type="color" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($value !== '' ? $value : '#888888') ?>" data-override="<?= $value !== '' ? '1' : '0' ?>">
+                        </label>
+                    <?php endforeach; ?>
+                </fieldset>
+            <?php endforeach; ?>
+        </details>
+    </div>
+    <p class="hint">Die Auswahl wird sofort als Vorschau angezeigt; mit „Speichern“ dauerhaft übernehmen. Sie ist der Standard für neue Besucher; der 🎨-Umschalter im Frontend wechselt nur lokal in diesem Browser. Der Hell-/Dunkel-Umschalter steht unten in der Admin-Sidebar.</p>
 
     <fieldset>
         <legend>Hintergrundbild (Dateiname aus data/uploads)</legend>
-        <label>Hell – Dateiname
-            <input type="text" name="bg_light" id="bg_light" value="<?= e($settings['bg_light'] ?? '') ?>" placeholder="z. B. bild.jpg">
-        </label>
-        <div class="bg-upload-row">
-            <input type="file" class="bg-file" data-target="bg_light" accept="image/*">
-            <?php if (!empty($settings['bg_light'])): ?>
-                <img class="bg-preview" data-target="bg_light" src="<?= e(url('data/uploads/' . $settings['bg_light'])) ?>" alt="">
-            <?php else: ?>
-                <img class="bg-preview" data-target="bg_light" src="" alt="" style="display:none">
-            <?php endif; ?>
+        <div class="bg-row">
+            <label class="bg-name">Hell – Dateiname
+                <input type="text" name="bg_light" id="bg_light" value="<?= e($settings['bg_light'] ?? '') ?>" placeholder="z. B. bild.jpg">
+            </label>
+            <div class="bg-upload-row">
+                <input type="file" class="bg-file" data-target="bg_light" accept="image/*">
+                <?php if (!empty($settings['bg_light'])): ?>
+                    <img class="bg-preview" data-target="bg_light" src="<?= e(url('data/uploads/' . $settings['bg_light'])) ?>" alt="">
+                <?php else: ?>
+                    <img class="bg-preview" data-target="bg_light" src="" alt="" style="display:none">
+                <?php endif; ?>
+            </div>
+            <label class="bg-opacity">Hell – Deckkraft (%)
+                <input type="number" name="bg_light_opacity" min="0" max="100" value="<?= (int)($settings['bg_light_opacity'] ?? 100) ?>">
+            </label>
         </div>
-        <label>Hell – Deckkraft (%)
-            <input type="number" name="bg_light_opacity" min="0" max="100" value="<?= (int)($settings['bg_light_opacity'] ?? 100) ?>">
-        </label>
 
-        <label>Dunkel – Dateiname
-            <input type="text" name="bg_dark" id="bg_dark" value="<?= e($settings['bg_dark'] ?? '') ?>" placeholder="z. B. bild.jpg">
-        </label>
-        <div class="bg-upload-row">
-            <input type="file" class="bg-file" data-target="bg_dark" accept="image/*">
-            <?php if (!empty($settings['bg_dark'])): ?>
-                <img class="bg-preview" data-target="bg_dark" src="<?= e(url('data/uploads/' . $settings['bg_dark'])) ?>" alt="">
-            <?php else: ?>
-                <img class="bg-preview" data-target="bg_dark" src="" alt="" style="display:none">
-            <?php endif; ?>
+        <div class="bg-row">
+            <label class="bg-name">Dunkel – Dateiname
+                <input type="text" name="bg_dark" id="bg_dark" value="<?= e($settings['bg_dark'] ?? '') ?>" placeholder="z. B. bild.jpg">
+            </label>
+            <div class="bg-upload-row">
+                <input type="file" class="bg-file" data-target="bg_dark" accept="image/*">
+                <?php if (!empty($settings['bg_dark'])): ?>
+                    <img class="bg-preview" data-target="bg_dark" src="<?= e(url('data/uploads/' . $settings['bg_dark'])) ?>" alt="">
+                <?php else: ?>
+                    <img class="bg-preview" data-target="bg_dark" src="" alt="" style="display:none">
+                <?php endif; ?>
+            </div>
+            <label class="bg-opacity">Dunkel – Deckkraft (%)
+                <input type="number" name="bg_dark_opacity" min="0" max="100" value="<?= (int)($settings['bg_dark_opacity'] ?? 100) ?>">
+            </label>
         </div>
-        <label>Dunkel – Deckkraft (%)
-            <input type="number" name="bg_dark_opacity" min="0" max="100" value="<?= (int)($settings['bg_dark_opacity'] ?? 100) ?>">
-        </label>
     </fieldset>
 
     <script>
@@ -139,6 +148,17 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         if (!select) return;
         var baseSelect = document.getElementById('custom_base');
         var details = document.getElementById('custom-colors');
+        var detailsKey = 'ww-custom-colors-open';
+        var detailsStored = null;
+        try { detailsStored = localStorage.getItem(detailsKey); } catch (e) {}
+        if (details) {
+            // Zuletzt gewaehlten Auf-/Zuklapp-Zustand im Browser merken.
+            if (detailsStored !== null) details.open = detailsStored === '1';
+            details.addEventListener('toggle', function () {
+                detailsStored = details.open ? '1' : '0';
+                try { localStorage.setItem(detailsKey, detailsStored); } catch (e) {}
+            });
+        }
         var copyButton = document.getElementById('copy_palette');
         var resetButton = document.getElementById('reset_custom');
         var labels = <?= json_encode(available_palettes(), $jsonFlags) ?>;
@@ -228,7 +248,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
 
             if (details) {
                 details.hidden = (palette !== 'eigene');
-                if (palette === 'eigene') details.open = true;
+                // Gespeicherten Zustand respektieren, sonst beim Wechsel oeffnen.
+                if (palette === 'eigene' && detailsStored !== '0') details.open = true;
             }
             if (info) {
                 var name = labels[palette] || palette;

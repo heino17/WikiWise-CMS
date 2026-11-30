@@ -75,8 +75,26 @@ label { display: block; margin: .5rem 0; }
 .custom-base-row { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; }
 .custom-base-row label { flex: 1 1 12rem; margin: 0; }
 .custom-base-row button { margin: 0; }
+/* Einstellungen: verwandte Felder in einer Zeile statt untereinander. */
+.settings-row { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; margin: .75rem 0; }
+.settings-row > label { margin: 0; }
+.settings-row .settings-title { flex: 1 1 20rem; min-width: 0; }
+.settings-row .settings-slug { flex: 0 1 16rem; min-width: 0; }
+.settings-row .settings-sticky { flex: 0 0 auto; padding-bottom: .55rem; }
+.settings-row-palette { align-items: flex-start; }
+.settings-row-palette .settings-palette { flex: 0 1 18rem; min-width: 0; }
+.settings-row-palette .custom-colors { flex: 1 1 26rem; min-width: 0; }
+.bg-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin: .5rem 0; }
+.bg-row > label { margin: 0; }
+.bg-row .bg-name { flex: 1 1 18rem; min-width: 0; }
+.bg-row .bg-opacity { flex: 0 0 10rem; }
+.bg-row .bg-upload-row { margin: 0; flex: 0 0 auto; }
 @media (max-width: 670px) {
-    .form-row { flex-direction: column; }
+    .form-row,
+    .settings-row,
+    .bg-row { flex-direction: column; align-items: stretch; }
+    .settings-row .settings-sticky { padding-bottom: 0; }
+    .bg-row .bg-opacity { flex: 0 0 auto; }
 }
 
 /* Toggle switches */
