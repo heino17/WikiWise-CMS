@@ -19,7 +19,7 @@
             <?php endforeach; ?>
         </select>
     </label>
-    <p class="hint">Die Auswahl wird sofort als Vorschau angezeigt; mit „Speichern“ dauerhaft übernehmen. Gilt für Frontend und Backend. Der Hell-/Dunkel-Umschalter steht unten in der Admin-Sidebar.</p>
+    <p class="hint">Die Auswahl wird sofort als Vorschau angezeigt; mit „Speichern“ dauerhaft übernehmen. Sie ist der Standard für neue Besucher; der 🎨-Umschalter im Frontend wechselt nur lokal in diesem Browser. Der Hell-/Dunkel-Umschalter steht unten in der Admin-Sidebar.</p>
 
     <?php if (($settings['palette'] ?? '') === 'eigene'): ?>
     <details class="custom-colors" open>

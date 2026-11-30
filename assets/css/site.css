@@ -41,6 +41,8 @@ main.container { flex: 1 0 auto; }
 .site-nav a { margin-left: 1rem; text-decoration: none; color: var(--text-secondary, #6b5744); }
 .site-nav .lang-dropdown { margin-left: 1rem; padding: .3rem .5rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 6px; background: var(--bg-secondary, #fff); color: var(--text-primary, #3d2f1f); }
 .theme-toggle { text-decoration: none; font-size: 1.2rem; margin-left: .5rem; }
+.palette-toggle { opacity: .9; }
+.palette-toggle:hover { opacity: 1; filter: drop-shadow(0 0 3px var(--accent-color)); }
 
 /* Header menu */
 .site-nav.header-nav { display: flex; align-items: center; gap: 1rem; flex: 1; justify-content: flex-start; }

@@ -8,27 +8,18 @@ if ($path === '/theme/mode') {
     $toDark = (($_GET['to'] ?? '') === 'dark');
     $_SESSION['dark_mode'] = $toDark;
     setcookie('ww_dark', $toDark ? '1' : '0', time() + 365 * 24 * 3600, '/');
-    $from = (string)($_GET['from'] ?? '');
-    $pages = read_pages();
-    if ($from !== '' && isset($pages[$from])) {
-        redirect(url($from));
-    } elseif (isset($_GET['redirect'])) {
-        // Nur interne Admin-Pfade erlauben (kein offenes Redirect).
-        $back = ltrim((string)$_GET['redirect'], '/');
-        if ($back === 'admin' || (strpos($back, 'admin') === 0 && !preg_match('~[\\\\:]~', $back))) {
-            redirect(url($back));
-        }
-        redirect(url('admin'));
-    } elseif (is_logged_in()) {
-        redirect(url('admin'));
-    } else {
-        $slug = home_slug_for_lang(current_lang());
-        if (is_string($slug) && $slug !== '') {
-            redirect(url($slug));
-        } else {
-            redirect(url('/'));
-        }
-    }
+    redirect_after_theme_switch();
+    exit;
+}
+
+// Farbwelt-Zyklus: naechste Palette aus der Liste, wie der Modus-Umschalter.
+if ($path === '/theme/palette') {
+    $palettes = array_keys(available_palettes());
+    $index = array_search(current_palette(), $palettes, true);
+    $next = $palettes[($index === false ? 0 : ($index + 1) % count($palettes))];
+    $_SESSION['palette'] = $next;
+    setcookie('ww_palette', $next, time() + 365 * 24 * 3600, '/');
+    redirect_after_theme_switch();
     exit;
 }
 
