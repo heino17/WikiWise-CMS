@@ -288,7 +288,7 @@ function page_tree_items(array $pages): array
     };
     $out = [];
     $seen = [];
-    $walk = function (string $parent) use (&$walk, &$out, &$seen, $children, $bySlug, $sortSlugs): void {
+    $walk = function (string $parent) use (&$walk, &$out, &$seen, $roots, $children, $bySlug, $sortSlugs): void {
         foreach ($sortSlugs($parent === '' ? $roots : ($children[$parent] ?? [])) as $slug) {
             if (isset($seen[$slug])) {
                 continue;
