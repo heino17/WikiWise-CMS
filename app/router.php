@@ -593,6 +593,9 @@ function handle_admin_settings_save(): void
         $settings['theme'] = $theme;
     }
     $settings['sticky_header'] = isset($_POST['sticky_header']);
+    // Breite der Frontend-Seitenleiste; begrenzt, damit das Layout nicht kippt.
+    $sidebarWidth = (int)($_POST['sidebar_width'] ?? $current['sidebar_width'] ?? 250);
+    $settings['sidebar_width'] = max(160, min(480, $sidebarWidth));
     $palette = trim((string)($_POST['palette'] ?? $current['palette'] ?? 'pergament'));
     if (array_key_exists($palette, available_palettes())) {
         $settings['palette'] = $palette;

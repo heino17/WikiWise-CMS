@@ -26,6 +26,9 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 <?php endforeach; ?>
             </datalist>
         </label>
+        <label class="settings-sidebar" title="Breite der Seitenleiste im Frontend in Pixeln (160–480)"><?= e(t('sidebar_width')) ?>
+            <input type="number" name="sidebar_width" min="160" max="480" step="10" inputmode="numeric" value="<?= (int)($settings['sidebar_width'] ?? 250) ?>">
+        </label>
         <label class="switch-label settings-sticky"><?= e(t('sticky_header')) ?>
             <span class="switch">
                 <input type="checkbox" name="sticky_header" value="1" <?= !empty($settings['sticky_header']) ? 'checked' : '' ?>>

@@ -18,8 +18,15 @@ $bgOpacity = $dark ? (int)($settings['bg_dark_opacity'] ?? 100) : (int)($setting
 $hasBg = $bgImage !== '';
 $customStyle = palette_css_vars($settings, $dark, false, $palette);
 $bodyClass = palette_body_class($palette, $dark, $hasBg ? 'hat-hintergrund' : '', $settings);
+// Breite der Frontend-Seitenleiste; der Wert kommt aus den Einstellungen.
+$sidebarWidth = (int)($settings['sidebar_width'] ?? 250);
+if ($sidebarWidth < 160 || $sidebarWidth > 480) {
+    $sidebarWidth = 250;
+}
+$bodyStyle = trim($customStyle, " ;");
+$bodyStyle .= ($bodyStyle !== '' ? '; ' : '') . '--sidebar-width: ' . $sidebarWidth . 'px';
 ?>
-<body class="<?= e($bodyClass) ?>" style="<?= e($customStyle) ?>">
+<body class="<?= e($bodyClass) ?>" style="<?= e($bodyStyle) ?>">
 <?php if ($hasBg): ?>
 <div class="sw-bg-bild" style="background-image: url('<?= e(url('data/uploads/' . $bgImage)) ?>');"></div>
 <div class="sw-bg-schleier" style="opacity: <?= e((string)((100 - $bgOpacity) / 100)) ?>;"></div>

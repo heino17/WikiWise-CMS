@@ -114,6 +114,7 @@ function read_settings(): array
         'languages' => ['de', 'en'],
         'theme' => 'default',
         'sticky_header' => false,
+        'sidebar_width' => 250,
         'palette' => 'pergament',
         'dark_mode' => false,
         'custom_light' => [],
