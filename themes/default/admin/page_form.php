@@ -1,6 +1,6 @@
 <?php
 $editorDark = current_dark_mode();
-$editorPalette = (string)($settings['palette'] ?? 'pergament');
+$editorPalette = current_palette();
 $editorBodyClass = palette_body_class($editorPalette, $editorDark);
 $editorCustom = palette_css_vars($settings, $editorDark, true);
 $editorStyle = $editorCustom !== '' ? 'body.custom-palette { ' . $editorCustom . ' }' : '';

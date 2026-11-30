@@ -107,4 +107,5 @@ return [
     'switch_to_light' => 'Zum hellen Modus wechseln',
     'switch_to_dark' => 'Zum dunklen Modus wechseln',
     'on_accent' => 'Akzent-Text',
+    'switch_palette' => 'Farbwelt wechseln',
 ];

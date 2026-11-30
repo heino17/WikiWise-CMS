@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="<?= e(url('assets/css/background.css')) ?>">
 </head>
 <?php
-$palette = (string)($settings['palette'] ?? 'pergament');
+$palette = current_palette();
 $dark = current_dark_mode();
 $bgImage = $dark ? (string)($settings['bg_dark'] ?? '') : (string)($settings['bg_light'] ?? '');
 $bgOpacity = $dark ? (int)($settings['bg_dark_opacity'] ?? 100) : (int)($settings['bg_light_opacity'] ?? 100);
@@ -33,6 +33,10 @@ $bodyClass = palette_body_class($palette, $dark, $hasBg ? 'hat-hintergrund' : ''
                     <?php $isDark = current_dark_mode(); $fromSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
                     <a class="theme-toggle" href="<?= e(url('theme/mode?to=' . ($isDark ? 'light' : 'dark') . '&from=' . urlencode($fromSlug))) ?>" title="Hell/Dunkel umschalten">
                         <?= $isDark ? '🌙' : '☀️' ?>
+                    </a>
+                    <?php $paletteLabel = available_palettes()[$palette] ?? $palette; ?>
+                    <a class="theme-toggle palette-toggle" href="<?= e(url('theme/palette?from=' . urlencode($fromSlug))) ?>" title="<?= e(t('switch_palette')) ?> (<?= e($paletteLabel) ?>)">
+                        🎨
                     </a>
                     <?php if (is_logged_in()): ?>
                         <a href="<?= e(url('admin')) ?>" class="admin-link">Admin</a>

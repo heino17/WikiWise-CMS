@@ -97,4 +97,5 @@ return [
     'switch_to_light' => 'Switch to light mode',
     'switch_to_dark' => 'Switch to dark mode',
     'on_accent' => 'Accent text',
+    'switch_palette' => 'Switch color palette',
 ];

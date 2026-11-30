@@ -282,6 +282,48 @@ function available_palettes(): array
     ];
 }
 
+function current_palette(): string
+{
+    $palettes = available_palettes();
+    if (isset($_SESSION['palette'])) {
+        $palette = (string)$_SESSION['palette'];
+        if (array_key_exists($palette, $palettes)) {
+            return $palette;
+        }
+    }
+    if (isset($_COOKIE['ww_palette'])) {
+        $palette = (string)$_COOKIE['ww_palette'];
+        if (array_key_exists($palette, $palettes)) {
+            return $palette;
+        }
+    }
+    $settings = function_exists('read_settings') ? read_settings() : [];
+    $palette = (string)($settings['palette'] ?? 'pergament');
+    return array_key_exists($palette, $palettes) ? $palette : 'pergament';
+}
+
+function redirect_after_theme_switch(): void
+{
+    $from = (string)($_GET['from'] ?? '');
+    $pages = read_pages();
+    if ($from !== '' && isset($pages[$from])) {
+        redirect(url($from));
+    }
+    if (isset($_GET['redirect'])) {
+        // Nur interne Admin-Pfade erlauben (kein offenes Redirect).
+        $back = ltrim((string)$_GET['redirect'], '/');
+        if ($back === 'admin' || (strpos($back, 'admin') === 0 && !preg_match('~[\\\\:]~', $back))) {
+            redirect(url($back));
+        }
+        redirect(url('admin'));
+    }
+    if (is_logged_in()) {
+        redirect(url('admin'));
+    }
+    $slug = home_slug_for_lang(current_lang());
+    redirect(is_string($slug) && $slug !== '' ? url($slug) : url('/'));
+}
+
 function custom_color_keys(): array
 {
     return [

@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="<?= e(url('assets/css/background.css')) ?>">
 </head>
 <?php
-$palette = (string)($settings['palette'] ?? 'pergament');
+$palette = current_palette();
 $dark = current_dark_mode();
 $bgImage = $dark ? (string)($settings['bg_dark'] ?? '') : (string)($settings['bg_light'] ?? '');
 $bgOpacity = $dark ? (int)($settings['bg_dark_opacity'] ?? 100) : (int)($settings['bg_light_opacity'] ?? 100);

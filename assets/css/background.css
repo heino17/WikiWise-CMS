@@ -10,19 +10,15 @@
 }
 .sw-bg-schleier { z-index: -1; background: var(--bg-primary); opacity: 0; }
 
-/* Flächen, die das Bild durchscheinen lassen. Karten und Formularflächen
-   bleiben leicht deckend, damit Text lesbar bleibt. */
+/* Flächen, die das Bild durchscheinen lassen. */
 body.hat-hintergrund .site-header,
 body.hat-hintergrund .site-footer,
 body.hat-hintergrund .site-sidebar,
 body.hat-hintergrund .site-content,
 body.hat-hintergrund.admin-body .admin-sidebar,
-body.hat-hintergrund.admin-body .admin-main { background-color: transparent; }
-
+body.hat-hintergrund.admin-body .admin-main,
 body.hat-hintergrund.admin-body .auth-box,
 body.hat-hintergrund.admin-body .card,
 body.hat-hintergrund.admin-body .table,
 body.hat-hintergrund.admin-body .new-user-details,
-body.hat-hintergrund.admin-body fieldset {
-    background-color: color-mix(in srgb, var(--bg-secondary) 88%, transparent);
-}
+body.hat-hintergrund.admin-body fieldset { background: transparent; }
