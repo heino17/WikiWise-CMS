@@ -248,7 +248,6 @@ function render_menu_tree(array $pages, ?string $parent, bool $admin = false, st
         } else {
             $html .= '<span class="menu-toggle-placeholder"></span>';
         }
-        $html .= '<span class="menu-start' . ($isActive ? '' : ' is-empty') . '">★</span>';
         $html .= '<a class="menu-title" href="' . e($href) . '">' . e($label) . '</a>';
         $nested = render_menu_tree($pages, $slug, $admin, $activeSlug, $depth + 1);
         if ($nested !== '') {
@@ -372,9 +371,6 @@ function render_page_tree(array $items, string $mode = 'admin', string $activeSl
         $html .= $hasChildren
             ? '<button type="button" class="tree-toggle" aria-label="Unterseiten ein- oder ausklappen">▾</button>'
             : '<span class="tree-toggle-placeholder"></span>';
-        $inMenu = !empty($p['in_menu']);
-        $html .= '<span class="menu-start' . ($inMenu ? '' : ' is-empty') . ($isActive ? ' active' : '')
-            . '" title="' . e(t('in_menu_show')) . '">★</span>';
         $html .= '<span class="tree-title"><a href="' . e($href) . '">' . e($title) . '</a></span>';
         if ($mode === 'admin') {
             $html .= '<span class="tree-meta">' . e((string)($p['status'] ?? '')) . ' · ' . e((string)($p['lang'] ?? '')) . '</span>';

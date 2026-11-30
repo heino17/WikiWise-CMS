@@ -1,7 +1,7 @@
 <?php
 $pages = $pages ?? [];
 $menus = $menus ?? [];
-$positions = ['header' => 'Header', 'footer' => 'Footer', 'sidebar' => 'Sidebar'];
+$positions = ['header' => 'Header', 'sidebar' => 'Sidebar', 'footer' => 'Footer'];
 ?>
 <h1><?= e(t('menus')) ?></h1>
 
