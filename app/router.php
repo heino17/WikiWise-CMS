@@ -195,6 +195,14 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_page_delete();
         exit;
     }
+    if ($sub === 'menus') {
+        handle_admin_menus_get();
+        exit;
+    }
+    if ($sub === 'menus/save') {
+        handle_admin_menus_save();
+        exit;
+    }
     if ($sub === 'users') {
         handle_admin_users();
         exit;
