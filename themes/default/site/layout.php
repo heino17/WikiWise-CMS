@@ -72,7 +72,7 @@ $bodyClass = palette_body_class($palette, $dark, $hasBg ? 'hat-hintergrund' : ''
         ?>
         <?php if ($sidebarAdmin || !empty($sidebarPages)): ?>
         <aside class="site-sidebar">
-            <button type="button" class="sidebar-toggle" aria-label="Sidebar umschalten">🚩</button>
+            <button type="button" class="sidebar-toggle" aria-label="Seitenleiste einklappen" title="Seitenleiste einklappen" aria-expanded="true"><span aria-hidden="true">‹</span></button>
             <div class="sidebar-content">
                 <nav class="sidebar-nav" data-admin="<?= $sidebarAdmin ? '1' : '0' ?>">
                     <?php if ($sidebarAdmin): ?>
@@ -118,19 +118,29 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
     if (sidebar && btn) {
         var key = 'ww-sidebar-collapsed';
         var hasTree = !!document.querySelector('[data-page-tree][data-admin="1"]');
+        var baseLabel = hasTree ? 'Seitenstruktur' : 'Inhaltsverzeichnis';
         if (hasTree) {
             // Der Baum-Editor soll beim Oeffnen einer Admin-Seite sofort sichtbar sein.
             localStorage.setItem(key, '0');
-            btn.setAttribute('aria-label', 'Seitenstruktur ein- oder ausklappen');
-            btn.title = 'Seitenstruktur ein- oder ausklappen';
         } else if (localStorage.getItem(key) === '1') {
             sidebar.classList.add('collapsed');
             document.body.classList.add('sidebar-collapsed');
         }
+        function updateToggle() {
+            var collapsed = sidebar.classList.contains('collapsed');
+            var label = baseLabel + (collapsed ? ' ausklappen' : ' einklappen');
+            btn.setAttribute('aria-label', label);
+            btn.title = label;
+            btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            var icon = btn.querySelector('[aria-hidden="true"]');
+            if (icon) icon.textContent = collapsed ? '›' : '‹';
+        }
+        updateToggle();
         btn.addEventListener('click', function () {
             sidebar.classList.toggle('collapsed');
             document.body.classList.toggle('sidebar-collapsed');
             localStorage.setItem(key, sidebar.classList.contains('collapsed') ? '1' : '0');
+            updateToggle();
         });
     }
 
