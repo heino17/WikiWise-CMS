@@ -1,6 +1,7 @@
 <?php
 $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
 $customForJs = ['light' => [], 'dark' => []];
+$allPages = read_pages();
 foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group) {
     foreach (custom_color_keys() as $key => $name) {
         $value = custom_color_value($settings, $group, $key);
@@ -17,11 +18,18 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         <input type="text" name="site_title" value="<?= e($settings['site_title'] ?? '') ?>">
     </label>
     <label><?= e(t('home_slug')) ?>
-        <input type="text" name="home_slug" value="<?= e($settings['home_slug'] ?? 'home') ?>">
+        <input type="text" name="home_slug" value="<?= e($settings['home_slug'] ?? 'home') ?>" list="home-slugs" autocomplete="off">
+        <datalist id="home-slugs">
+            <?php foreach ($allPages as $slug => $p): ?>
+                <option value="<?= e($slug) ?>"><?= e($p['title'] ?? $slug) ?></option>
+            <?php endforeach; ?>
+        </datalist>
     </label>
-    <label>
-        <input type="checkbox" name="sticky_header" value="1" <?= !empty($settings['sticky_header']) ? 'checked' : '' ?>>
-        <?= e(t('sticky_header')) ?>
+    <label class="switch-label"><?= e(t('sticky_header')) ?>
+        <span class="switch">
+            <input type="checkbox" name="sticky_header" value="1" <?= !empty($settings['sticky_header']) ? 'checked' : '' ?>>
+            <span class="slider"></span>
+        </span>
     </label>
     <label><?= e(t('palette')) ?>
         <select name="palette">

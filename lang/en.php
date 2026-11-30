@@ -108,4 +108,5 @@ return [
     'tree_saved' => 'Page structure saved.',
     'tree_failed' => 'Page structure could not be saved.',
     'tree_autosave_hint' => 'Dragging or Alt + arrow keys save the structure immediately. “Save” below only applies menu selection and labels.',
+    'upload_duplicate' => 'Image already existed:',
 ];

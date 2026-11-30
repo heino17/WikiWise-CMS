@@ -688,20 +688,45 @@ function handle_upload(): void
         return;
     }
     $ext = $allowed[$mime];
-    $name = bin2hex(random_bytes(8)) . '.' . $ext;
-    $dest = DATA_DIR . '/uploads/' . $name;
-    if (!move_uploaded_file($file['tmp_name'], $dest)) {
-        if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => t('save_failed')]); exit; }
-        flash('error', t('save_failed'));
-        redirect(url('admin'));
-        return;
+    $uploadDir = DATA_DIR . '/uploads';
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0755, true);
     }
+
+    // Gleiche Bilder nicht doppelt ablegen: Hash mit vorhandenen Uploads
+    // vergleichen und bei Treffer deren Dateinamen weiterverwenden.
+    $hash = hash_file('sha256', $file['tmp_name']);
+    $name = '';
+    $reused = false;
+    if ($hash !== false) {
+        foreach (glob($uploadDir . '/*') ?: [] as $existing) {
+            if (!is_file($existing) || filesize($existing) !== ($file['size'] ?? 0)) {
+                continue;
+            }
+            if (hash_file('sha256', $existing) === $hash) {
+                $name = basename($existing);
+                $reused = true;
+                break;
+            }
+        }
+    }
+    if (!$reused) {
+        $name = bin2hex(random_bytes(8)) . '.' . $ext;
+        if (!move_uploaded_file($file['tmp_name'], $uploadDir . '/' . $name)) {
+            if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => t('save_failed')]); exit; }
+            flash('error', t('save_failed'));
+            redirect(url('admin'));
+            return;
+        }
+    }
+
+    $location = url('data/uploads/' . $name);
     if ($ajax) {
         header('Content-Type: application/json');
-        echo json_encode(['location' => url('data/uploads/' . $name)]);
+        echo json_encode(['location' => $location]);
         exit;
     }
-    flash('success', t('upload_ok') . ' ' . $name);
+    flash('success', ($reused ? t('upload_duplicate') : t('upload_ok')) . ' ' . $name);
     redirect(url('admin'));
 }
 
