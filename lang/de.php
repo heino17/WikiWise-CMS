@@ -118,4 +118,5 @@ return [
     'tree_saved' => 'Seitenstruktur gespeichert.',
     'tree_failed' => 'Seitenstruktur konnte nicht gespeichert werden.',
     'tree_autosave_hint' => 'Ziehen oder Alt + Pfeiltasten speichern die Struktur sofort. „Speichern“ unten übernimmt nur Menü-Auswahl und Beschriftungen.',
+    'upload_duplicate' => 'Bild war bereits vorhanden:',
 ];
