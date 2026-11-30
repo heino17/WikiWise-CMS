@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="<?= e(url('assets/css/admin.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/palettes.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/background.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/tree.css')) ?>">
 </head>
 <?php
 $palette = current_palette();
@@ -82,5 +83,10 @@ $themeHref = url('theme/mode?to=' . ($dark ? 'light' : 'dark') . '&redirect=' . 
         <?php endif; ?>
         <?= $content ?>
     </main>
+<script>
+window.WW_CSRF = <?= json_encode(csrf_token()) ?>;
+window.WW_BASE = <?= json_encode(base_url()) ?>;
+</script>
+<script src="<?= e(url('assets/js/page-tree.js')) ?>"></script>
 </body>
 </html>

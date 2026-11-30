@@ -232,6 +232,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_menu_order();
         exit;
     }
+    if ($sub === 'page-tree') {
+        handle_admin_page_tree();
+        exit;
+    }
     http_response_code(404);
     echo t('page_not_found');
     exit;
@@ -534,7 +538,9 @@ function handle_admin_menus_save(): void
             if (!isset($pages[$slug])) {
                 continue;
             }
-            $order = (int)($_POST['order'][$pos][$slug] ?? 0);
+            // Die Reihenfolge kommt aus der Seitenstruktur, nicht aus einem
+            // zusaetzlichen Zahlenfeld in dieser Tabelle.
+            $order = (int)($pages[$slug]['order'] ?? 0);
             $label = trim((string)($_POST['label'][$pos][$slug] ?? ''));
             if ($label === '') {
                 $label = (string)($pages[$slug]['menu_label'] ?? $pages[$slug]['title']);
@@ -772,6 +778,89 @@ function handle_admin_menu_order(): void
     write_pages($pages);
     header('Content-Type: application/json');
     echo json_encode(['ok' => true]);
+    exit;
+}
+
+function handle_admin_page_tree(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        header('Content-Type: application/json');
+        echo json_encode(['error' => 'Method not allowed']);
+        exit;
+    }
+    require_csrf();
+    $pages = read_pages();
+    $order = $_POST['order'] ?? [];
+    $parents = $_POST['parent'] ?? [];
+    if (!is_array($order)) {
+        $order = [];
+    }
+    if (!is_array($parents)) {
+        $parents = [];
+    }
+
+    // Elternverweise aus dem Formular uebernehmen, aber nur gueltige Ziele.
+    $newParents = [];
+    foreach ($pages as $slug => $p) {
+        $newParents[$slug] = (string)($p['parent'] ?? '');
+    }
+    foreach ($parents as $slug => $parent) {
+        $slug = (string)$slug;
+        $parent = trim((string)$parent);
+        if (!isset($pages[$slug])) {
+            continue;
+        }
+        if ($parent !== '' && !isset($pages[$parent])) {
+            continue;
+        }
+        if ($parent === $slug) {
+            continue;
+        }
+        $newParents[$slug] = $parent;
+    }
+
+    // Ein Kreis wuerde die Baumansicht unendlich tief machen - lieber
+    // garnichts schreiben als eine kaputte Hierarchie.
+    foreach ($newParents as $slug => $parent) {
+        $seen = [$slug => true];
+        while ($parent !== '') {
+            if (isset($seen[$parent])) {
+                header('Content-Type: application/json');
+                echo json_encode(['ok' => false, 'error' => 'cycle']);
+                exit;
+            }
+            $seen[$parent] = true;
+            $parent = $newParents[$parent] ?? '';
+        }
+    }
+
+    $sequence = [];
+    $used = [];
+    foreach ($order as $slug) {
+        $slug = (string)$slug;
+        if (isset($pages[$slug]) && !isset($used[$slug])) {
+            $sequence[] = $slug;
+            $used[$slug] = true;
+        }
+    }
+    // Seiten, die das Formular nicht geschickt hat, hinten anhaengen.
+    foreach ($pages as $slug => $p) {
+        if (!isset($used[$slug])) {
+            $sequence[] = (string)$slug;
+        }
+    }
+    foreach ($sequence as $i => $slug) {
+        $pages[$slug]['parent'] = $newParents[$slug] === '' ? null : $newParents[$slug];
+        $pages[$slug]['order'] = $i;
+    }
+    $ok = write_pages($pages);
+    if ($ok) {
+        do_action('pages_reordered', $pages);
+    }
+    header('Content-Type: application/json');
+    echo json_encode(['ok' => $ok]);
     exit;
 }
 

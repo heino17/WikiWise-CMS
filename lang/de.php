@@ -113,4 +113,9 @@ return [
     'copy_from_palette' => 'Aus Welt übernehmen',
     'reset_custom' => 'Zurücksetzen',
     'custom_palette_hint' => 'Die eigene Welt startet mit der gewählten Vorlage. „Aus Welt übernehmen“ kopiert alle Farben beider Modi in die Felder; danach kannst du sie einzeln anpassen. Mit „Speichern“ dauerhaft übernehmen.',
+    'page_tree' => 'Seitenstruktur',
+    'tree_hint' => 'Reihenfolge: Zeile am ⠿ ziehen (Linie davor/danach = gleiche Ebene, Balken = als Unterseite) oder Alt + ↑/↓ verschieben und Alt + →/← ein-/ausrücken',
+    'tree_saved' => 'Seitenstruktur gespeichert.',
+    'tree_failed' => 'Seitenstruktur konnte nicht gespeichert werden.',
+    'tree_autosave_hint' => 'Ziehen oder Alt + Pfeiltasten speichern die Struktur sofort. „Speichern“ unten übernimmt nur Menü-Auswahl und Beschriftungen.',
 ];
