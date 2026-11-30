@@ -101,4 +101,10 @@ return [
     'in_menu_show' => 'In Menü anzeigen',
     'backup_data' => 'Backup (Daten)',
     'backup_full' => 'Backup (komplett)',
+    'palette' => 'Farbwelt',
+    'light' => 'Hell',
+    'dark' => 'Dunkel',
+    'switch_to_light' => 'Zum hellen Modus wechseln',
+    'switch_to_dark' => 'Zum dunklen Modus wechseln',
+    'on_accent' => 'Akzent-Text',
 ];

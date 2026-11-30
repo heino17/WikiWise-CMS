@@ -9,8 +9,11 @@
             --border-color: #e0d8c8;
             --accent-color: #b8860b;
             --accent-hover: #9a7209;
+            /* Textfarbe auf Akzentflaechen (Buttons, aktive Zustaende). */
+            --on-accent: #1a1205;
             --danger-color: #c0392b;
             --danger-hover: #a93226;
+            --success-color: #1e6b3a;
             --overlay-bg: rgba(0,0,0,0.5);
             --shadow-color: rgba(0,0,0,0.1);
             --code-bg: #f0ebe0;
@@ -57,8 +60,10 @@
             --border-color: #8a6830;
             --accent-color: #d4a017;
             --accent-hover: #c49415;
+            --on-accent: #2b1c05;
             --danger-color: #e74c3c;
             --danger-hover: #c0392b;
+            --success-color: #7dd3a0;
             --overlay-bg: rgba(0,0,0,0.7);
             --shadow-color: rgba(0,0,0,0.3);
             --code-bg: #5a3d18;
@@ -97,6 +102,7 @@
             --border-color: #d3dbe6;
             --accent-color: #5e81ac;
             --accent-hover: #4c73a0;
+            --on-accent: #0b1018;
             --danger-color: #bf616a;
             --danger-hover: #ac4c55;
             --overlay-bg: rgba(0,0,0,0.5);
@@ -118,6 +124,7 @@
             --border-color: #4f5a6e;
             --accent-color: #88c0d0;
             --accent-hover: #6fb5c7;
+            --on-accent: #16202b;
             --danger-color: #cf6d76;
             --danger-hover: #bf616a;
             --overlay-bg: rgba(0,0,0,0.7);
@@ -139,6 +146,7 @@
             --border-color: #dcd4b8;
             --accent-color: #6f7d33;
             --accent-hover: #5d6a2a;
+            --on-accent: #fff;
             --danger-color: #a6452f;
             --danger-hover: #923a27;
             --overlay-bg: rgba(0,0,0,0.5);
@@ -160,6 +168,7 @@
             --border-color: #4b4530;
             --accent-color: #a3ad4e;
             --accent-hover: #919b41;
+            --on-accent: #1f2410;
             --danger-color: #d06a4c;
             --danger-hover: #ba5a40;
             --overlay-bg: rgba(0,0,0,0.7);
@@ -181,6 +190,7 @@
             --border-color: #d9d2b9;
             --accent-color: #268bd2;
             --accent-hover: #1f77b8;
+            --on-accent: #04212c;
             --danger-color: #dc322f;
             --danger-hover: #c92c29;
             --overlay-bg: rgba(0,0,0,0.5);
@@ -202,6 +212,7 @@
             --border-color: #134c59;
             --accent-color: #268bd2;
             --accent-hover: #3a9adf;
+            --on-accent: #04212c;
             --danger-color: #e0524f;
             --danger-hover: #dc322f;
             --overlay-bg: rgba(0,0,0,0.7);
@@ -233,6 +244,7 @@
             --border-color: #CECDC3;
             --accent-color: #24837B;
             --accent-hover: #1f6f68;
+            --on-accent: #fff;
             --danger-color: #AF3029;
             --danger-hover: #9a2a24;
             --overlay-bg: rgba(0,0,0,0.5);
@@ -254,6 +266,7 @@
             --border-color: #343331;
             --accent-color: #3AA99F;
             --accent-hover: #41bcb1;
+            --on-accent: #0b1a18;
             --danger-color: #D14D41;
             --danger-hover: #d66056;
             --overlay-bg: rgba(0,0,0,0.7);
@@ -275,6 +288,7 @@
             --border-color: #e1e1e8;
             --accent-color: #5778d8;
             --accent-hover: #4267d3;
+            --on-accent: #0a0e18;
             --danger-color: #c0392b;
             --danger-hover: #ab3326;
             --overlay-bg: rgba(0,0,0,0.5);
@@ -296,6 +310,7 @@
             --border-color: #3a3d42;
             --accent-color: #7aa2f7;
             --accent-hover: #92b3f8;
+            --on-accent: #111827;
             --danger-color: #e35d5d;
             --danger-hover: #e77373;
             --overlay-bg: rgba(0,0,0,0.7);
@@ -317,6 +332,7 @@
             --border-color: #C3BAA1;
             --accent-color: #5B6F55;
             --accent-hover: #4f614a;
+            --on-accent: #fff;
             --danger-color: #ad3434;
             --danger-hover: #992e2e;
             --overlay-bg: rgba(0,0,0,0.5);
@@ -338,6 +354,7 @@
             --border-color: #453f30;
             --accent-color: #8aa07e;
             --accent-hover: #97ab8d;
+            --on-accent: #1b2017;
             --danger-color: #d06a4c;
             --danger-hover: #d57b60;
             --overlay-bg: rgba(0,0,0,0.7);
@@ -359,6 +376,7 @@
             --border-color: #e3dac6;
             --accent-color: #c9911a;
             --accent-hover: #b28117;
+            --on-accent: #2b1e05;
             --danger-color: #c0392b;
             --danger-hover: #ab3326;
             --overlay-bg: rgba(0,0,0,0.5);
@@ -380,6 +398,7 @@
             --border-color: #3a3a3a;
             --accent-color: #ffc966;
             --accent-hover: #ffd280;
+            --on-accent: #241a05;
             --danger-color: #ff5e5e;
             --danger-hover: #ff7878;
             --overlay-bg: rgba(0,0,0,0.7);

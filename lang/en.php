@@ -91,4 +91,10 @@ return [
     'in_menu_show' => 'Show in menu',
     'backup_data' => 'Backup (data)',
     'backup_full' => 'Backup (full)',
+    'palette' => 'Color palette',
+    'light' => 'Light',
+    'dark' => 'Dark',
+    'switch_to_light' => 'Switch to light mode',
+    'switch_to_dark' => 'Switch to dark mode',
+    'on_accent' => 'Accent text',
 ];

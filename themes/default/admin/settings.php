@@ -11,43 +11,22 @@
         <input type="checkbox" name="sticky_header" value="1" <?= !empty($settings['sticky_header']) ? 'checked' : '' ?>>
         <?= e(t('sticky_header')) ?>
     </label>
-    <label>Farbwelt
+    <label><?= e(t('palette')) ?>
         <select name="palette">
-            <?php
-            $palettes = [
-                'pergament' => 'Pergament',
-                'nord' => 'Nord',
-                'wacholder' => 'Wacholder',
-                'sol' => 'Sol',
-                'flexoki' => 'Flexoki',
-                'vanille' => 'Vanille',
-                'wueste' => 'Wüste',
-                'daemmerung' => 'Dämmerung',
-                'eigene' => 'Eigene',
-            ];
-            foreach ($palettes as $id => $label):
-            ?>
+            <?php foreach (available_palettes() as $id => $label): ?>
                 <option value="<?= e($id) ?>" <?= (($settings['palette'] ?? 'pergament') === $id) ? 'selected' : '' ?>><?= e($label) ?></option>
             <?php endforeach; ?>
         </select>
     </label>
+    <p class="hint">Gilt für Frontend und Backend. Der Hell-/Dunkel-Umschalter steht unten in der Admin-Sidebar.</p>
 
     <?php if (($settings['palette'] ?? '') === 'eigene'): ?>
     <details class="custom-colors" open>
         <summary>Eigene Farben</summary>
-        <?php
-        $colorKeys = [
-            'bg_primary' => 'Hintergrund',
-            'bg_secondary' => 'Sekundär',
-            'text_primary' => 'Text',
-            'accent_color' => 'Akzent',
-            'border_color' => 'Rahmen',
-        ];
-        foreach (['custom_light' => 'Hell', 'custom_dark' => 'Dunkel'] as $group => $label):
-        ?>
+        <?php foreach (['custom_light' => t('light'), 'custom_dark' => t('dark')] as $group => $label): ?>
             <fieldset>
                 <legend><?= e($label) ?></legend>
-                <?php foreach ($colorKeys as $key => $name): ?>
+                <?php foreach (custom_color_keys() as $key => $name): ?>
                     <label><?= e($name) ?>
                         <input type="color" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($settings[$group][$key] ?? '#888888') ?>">
                     </label>
