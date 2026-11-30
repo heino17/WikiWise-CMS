@@ -47,7 +47,7 @@ return [
     'home_slug' => 'Startseiten-Slug',
     'theme' => 'Theme',
     'sticky_header' => 'Header sticky (Frontend)',
-    'sidebar_width' => 'Breite der Seitenleiste (px)',
+    'sidebar_width' => 'Breite Seitenleiste (px)',
     'install' => 'Installation',
     'install_intro' => 'Erster Start – bitte Admin-Account anlegen.',
     'site_title_label' => 'Seitentitel',
