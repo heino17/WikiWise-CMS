@@ -15,8 +15,8 @@ $dark = current_dark_mode();
 $bgImage = $dark ? (string)($settings['bg_dark'] ?? '') : (string)($settings['bg_light'] ?? '');
 $bgOpacity = $dark ? (int)($settings['bg_dark_opacity'] ?? 100) : (int)($settings['bg_light_opacity'] ?? 100);
 $hasBg = $bgImage !== '';
-$customStyle = palette_css_vars($settings, $dark);
-$bodyClass = palette_body_class($palette, $dark, $hasBg ? 'hat-hintergrund' : '');
+$customStyle = palette_css_vars($settings, $dark, false, $palette);
+$bodyClass = palette_body_class($palette, $dark, $hasBg ? 'hat-hintergrund' : '', $settings);
 ?>
 <body class="<?= e($bodyClass) ?>" style="<?= e($customStyle) ?>">
 <?php if ($hasBg): ?>

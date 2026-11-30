@@ -108,4 +108,9 @@ return [
     'switch_to_dark' => 'Zum dunklen Modus wechseln',
     'on_accent' => 'Akzent-Text',
     'switch_palette' => 'Farbwelt wechseln',
+    'custom_colors' => 'Eigene Farben',
+    'palette_template' => 'Vorlage',
+    'copy_from_palette' => 'Aus Welt übernehmen',
+    'reset_custom' => 'Zurücksetzen',
+    'custom_palette_hint' => 'Die eigene Welt startet mit der gewählten Vorlage. „Aus Welt übernehmen“ kopiert alle Farben beider Modi in die Felder; danach kannst du sie einzeln anpassen. Mit „Speichern“ dauerhaft übernehmen.',
 ];

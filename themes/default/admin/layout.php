@@ -14,9 +14,13 @@ $dark = current_dark_mode();
 $bgImage = $dark ? (string)($settings['bg_dark'] ?? '') : (string)($settings['bg_light'] ?? '');
 $bgOpacity = $dark ? (int)($settings['bg_dark_opacity'] ?? 100) : (int)($settings['bg_light_opacity'] ?? 100);
 $hasBg = $bgImage !== '';
-$adminBodyClass = palette_body_class($palette, $dark, trim('admin-body ' . ($hasBg ? 'hat-hintergrund' : '')));
-$adminCustomStyle = palette_css_vars($settings, $dark);
+$adminBodyClass = palette_body_class($palette, $dark, trim('admin-body ' . ($hasBg ? 'hat-hintergrund' : '')), $settings);
+$adminCustomStyle = palette_css_vars($settings, $dark, false, $palette);
 $paletteLabel = available_palettes()[$palette] ?? $palette;
+if ($palette === 'eigene') {
+    $base = custom_base_palette($settings);
+    $paletteLabel .= ' (' . (available_palettes()[$base] ?? $base) . ')';
+}
 // Der Umschalter soll auf Login/Installation auf derselben Seite landen.
 $adminBack = request_path();
 $adminBack = (strpos($adminBack, '/admin') === 0) ? ltrim($adminBack, '/') : 'admin';

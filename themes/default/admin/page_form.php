@@ -1,8 +1,8 @@
 <?php
 $editorDark = current_dark_mode();
 $editorPalette = current_palette();
-$editorBodyClass = palette_body_class($editorPalette, $editorDark);
-$editorCustom = palette_css_vars($settings, $editorDark, true);
+$editorBodyClass = palette_body_class($editorPalette, $editorDark, '', $settings);
+$editorCustom = palette_css_vars($settings, $editorDark, true, $editorPalette);
 $editorStyle = $editorCustom !== '' ? 'body.custom-palette { ' . $editorCustom . ' }' : '';
 ?>
 <h1><?= $page ? 'Seite bearbeiten' : 'Neue Seite' ?></h1>

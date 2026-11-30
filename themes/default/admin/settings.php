@@ -21,21 +21,32 @@
     </label>
     <p class="hint">Die Auswahl wird sofort als Vorschau angezeigt; mit „Speichern“ dauerhaft übernehmen. Sie ist der Standard für neue Besucher; der 🎨-Umschalter im Frontend wechselt nur lokal in diesem Browser. Der Hell-/Dunkel-Umschalter steht unten in der Admin-Sidebar.</p>
 
-    <?php if (($settings['palette'] ?? '') === 'eigene'): ?>
-    <details class="custom-colors" open>
-        <summary>Eigene Farben</summary>
+    <details class="custom-colors" id="custom-colors" <?= (($settings['palette'] ?? '') === 'eigene') ? 'open' : 'hidden' ?>>
+        <summary><?= e(t('custom_colors')) ?></summary>
+        <div class="custom-base-row">
+            <label><?= e(t('palette_template')) ?>
+                <select name="custom_base" id="custom_base">
+                    <?php foreach (built_in_palettes() as $id => $label): ?>
+                        <option value="<?= e($id) ?>" <?= custom_base_palette($settings) === $id ? 'selected' : '' ?>><?= e($label) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <button type="button" id="copy_palette"><?= e(t('copy_from_palette')) ?></button>
+            <button type="button" id="reset_custom"><?= e(t('reset_custom')) ?></button>
+        </div>
+        <p class="hint"><?= e(t('custom_palette_hint')) ?></p>
         <?php foreach (['custom_light' => t('light'), 'custom_dark' => t('dark')] as $group => $label): ?>
             <fieldset>
                 <legend><?= e($label) ?></legend>
                 <?php foreach (custom_color_keys() as $key => $name): ?>
+                    <?php $hasOverride = isset($settings[$group][$key]); ?>
                     <label><?= e($name) ?>
-                        <input type="color" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($settings[$group][$key] ?? '#888888') ?>">
+                        <input type="color" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($settings[$group][$key] ?? '#888888') ?>" data-override="<?= $hasOverride ? '1' : '0' ?>">
                     </label>
                 <?php endforeach; ?>
             </fieldset>
         <?php endforeach; ?>
     </details>
-    <?php endif; ?>
 
     <fieldset>
         <legend>Hintergrundbild (Dateiname aus data/uploads)</legend>
@@ -107,55 +118,184 @@
     (function () {
         var select = document.querySelector('select[name="palette"]');
         if (!select) return;
+        var baseSelect = document.getElementById('custom_base');
+        var details = document.getElementById('custom-colors');
+        var copyButton = document.getElementById('copy_palette');
+        var resetButton = document.getElementById('reset_custom');
         var labels = <?= json_encode(available_palettes(), $jsonFlags) ?>;
+        var keys = <?= json_encode(array_keys(custom_color_keys()), $jsonFlags) ?>;
         var custom = <?= json_encode(['light' => (array)($settings['custom_light'] ?? []), 'dark' => (array)($settings['custom_dark'] ?? [])], $jsonFlags) ?>;
         var dark = <?= json_encode(current_dark_mode()) ?>;
         var paletteText = <?= json_encode(t('palette'), $jsonFlags) ?>;
         var lightText = <?= json_encode(t('light'), $jsonFlags) ?>;
         var darkText = <?= json_encode(t('dark'), $jsonFlags) ?>;
         var info = document.querySelector('.admin-theme-info');
+        var inputs = Array.prototype.slice.call(document.querySelectorAll('input[type="color"][name^="custom_"]'));
         var baseClasses = document.body.className.split(/\s+/).filter(function (c) {
             return c && c.indexOf('pal-') !== 0 && c !== 'custom-palette';
         });
 
+        function varName(key) { return '--' + key.replace(/_/g, '-'); }
+
+        function palClass(name) {
+            return (name && name !== 'pergament' && name !== 'eigene') ? 'pal-' + name : '';
+        }
+
+        function base() { return baseSelect ? baseSelect.value : 'pergament'; }
+
+        function clearCustomVars() {
+            keys.forEach(function (key) {
+                document.body.style.removeProperty(varName(key));
+            });
+        }
+
+        function cssHex(value) {
+            value = (value || '').trim().toLowerCase();
+            if (/^#[0-9a-f]{6}$/.test(value)) return value;
+            if (/^#[0-9a-f]{3}$/.test(value)) {
+                return '#' + value[1] + value[1] + value[2] + value[2] + value[3] + value[3];
+            }
+            var rgb = value.match(/rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/);
+            if (rgb) {
+                return '#' + [rgb[1], rgb[2], rgb[3]].map(function (n) {
+                    return ('0' + Number(n).toString(16)).slice(-2);
+                }).join('');
+            }
+            return '';
+        }
+
+        function computedHex(key) {
+            return cssHex(getComputedStyle(document.body).getPropertyValue(varName(key)));
+        }
+
+        // Felder ohne eigene Farbe zeigen den Wert der gerade aktiven Vorlage.
+        function syncInputsFromBase() {
+            inputs.forEach(function (input) {
+                if (input.getAttribute('data-override') === '1') return;
+                var match = input.name.match(/^custom_(light|dark)\[([a-z_]+)\]$/);
+                if (!match) return;
+                var storedClass = document.body.className;
+                var wantedDark = match[1] === 'dark';
+                if (wantedDark !== dark) {
+                    document.body.classList.toggle('dark-mode', wantedDark);
+                }
+                var value = computedHex(match[2]);
+                if (wantedDark !== dark) {
+                    document.body.className = storedClass;
+                }
+                if (value) input.value = value;
+            });
+        }
+
         function apply(palette) {
             var classes = baseClasses.slice();
-            if (/^[a-z]+$/.test(palette) && palette !== 'pergament' && palette !== 'eigene') {
-                classes.push('pal-' + palette);
-            }
+            var pc = palClass(palette);
             if (palette === 'eigene') {
+                var bc = palClass(base());
+                if (bc) classes.push(bc);
                 classes.push('custom-palette');
+            } else if (pc) {
+                classes.push(pc);
             }
             document.body.className = classes.join(' ');
+            clearCustomVars();
 
-            // Eigene Farben aus den gespeicherten Feldern in die Vorschau übernehmen.
-            var vars = '';
             if (palette === 'eigene') {
                 var group = dark ? (custom.dark || {}) : (custom.light || {});
                 Object.keys(group).forEach(function (key) {
-                    vars += '--' + key.replace(/_/g, '-') + ': ' + group[key] + '; ';
+                    document.body.style.setProperty(varName(key), group[key]);
                 });
             }
-            document.body.setAttribute('style', vars);
 
-            if (info) {
-                info.textContent = paletteText + ': ' + (labels[palette] || palette) + ' · ' + (dark ? darkText : lightText);
+            if (details) {
+                details.hidden = (palette !== 'eigene');
+                if (palette === 'eigene') details.open = true;
             }
+            if (info) {
+                var name = labels[palette] || palette;
+                if (palette === 'eigene') {
+                    name += ' (' + (labels[base()] || base()) + ')';
+                }
+                info.textContent = paletteText + ': ' + name + ' · ' + (dark ? darkText : lightText);
+            }
+            if (palette === 'eigene') syncInputsFromBase();
+        }
+
+        // Die berechneten Farben einer Welt in beiden Modi lesen. Dafür wird
+        // der Body kurz auf die Quellklasse umgestellt und danach wieder
+        // restored - wie im simplewiki-Vorbild.
+        function readWorld(source) {
+            var storedClass = document.body.className;
+            var storedStyle = document.body.getAttribute('style') || '';
+            var result = { light: {}, dark: {} };
+            [['light', false], ['dark', true]].forEach(function (mode) {
+                var classes = baseClasses.slice();
+                var pc = palClass(source);
+                if (pc) classes.push(pc);
+                document.body.className = classes.join(' ');
+                document.body.classList.toggle('dark-mode', mode[1]);
+                clearCustomVars();
+                keys.forEach(function (key) {
+                    var value = computedHex(key);
+                    if (value) result[mode[0]][key] = value;
+                });
+            });
+            document.body.className = storedClass;
+            document.body.setAttribute('style', storedStyle);
+            return result;
+        }
+
+        function fillInputs(values) {
+            inputs.forEach(function (input) {
+                var match = input.name.match(/^custom_(light|dark)\[([a-z_]+)\]$/);
+                if (!match || !values[match[1]] || !values[match[1]][match[2]]) return;
+                input.value = values[match[1]][match[2]];
+                input.setAttribute('data-override', '1');
+            });
+        }
+
+        if (copyButton) {
+            copyButton.addEventListener('click', function () {
+                var copied = readWorld(base());
+                custom.light = copied.light;
+                custom.dark = copied.dark;
+                fillInputs(copied);
+                select.value = 'eigene';
+                apply('eigene');
+            });
+        }
+
+        if (resetButton) {
+            resetButton.addEventListener('click', function () {
+                custom = { light: {}, dark: {} };
+                inputs.forEach(function (input) { input.setAttribute('data-override', '0'); });
+                apply('eigene');
+            });
+        }
+
+        if (baseSelect) {
+            baseSelect.addEventListener('change', function () {
+                if (select.value === 'eigene') apply('eigene');
+            });
         }
 
         select.addEventListener('change', function () {
             apply(select.value);
         });
 
-        // Auch Farb-Aenderungen in "Eigene" sofort anzeigen.
-        document.querySelectorAll('input[type="color"][name^="custom_"]').forEach(function (input) {
+        // Farb-Aenderungen in "Eigene" sofort anzeigen.
+        inputs.forEach(function (input) {
             input.addEventListener('input', function () {
-                if (!document.body.classList.contains('custom-palette')) return;
+                if (select.value !== 'eigene') return;
                 var match = input.name.match(/^custom_(light|dark)\[([a-z_]+)\]$/);
                 if (!match || (match[1] === 'dark') !== dark) return;
-                document.body.style.setProperty('--' + match[2].replace(/_/g, '-'), input.value);
+                custom[match[1]][match[2]] = input.value;
+                input.setAttribute('data-override', '1');
+                document.body.style.setProperty(varName(match[2]), input.value);
             });
         });
+
+        apply(select.value);
     })();
     </script>
 
