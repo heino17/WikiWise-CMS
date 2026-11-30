@@ -38,6 +38,7 @@ return [
     'home_slug' => 'Home slug',
     'theme' => 'Theme',
     'sticky_header' => 'Sticky header (frontend)',
+    'sidebar_width' => 'Sidebar width (px)',
     'install' => 'Installation',
     'install_intro' => 'First start – please create an admin account.',
     'site_title_label' => 'Site title',

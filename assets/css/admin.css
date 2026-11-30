@@ -81,6 +81,7 @@ label { display: block; margin: .5rem 0; }
 .settings-row > label { margin: 0; }
 .settings-row .settings-title { flex: 1 1 20rem; min-width: 0; }
 .settings-row .settings-slug { flex: 0 1 16rem; min-width: 0; }
+.settings-row .settings-sidebar { flex: 0 0 9rem; min-width: 0; }
 .settings-row .settings-sticky { flex: 0 0 auto; padding-bottom: .55rem; }
 .settings-row-palette { align-items: flex-start; }
 .settings-row-palette .settings-palette { flex: 0 1 18rem; min-width: 0; }
@@ -113,6 +114,7 @@ label { display: block; margin: .5rem 0; }
     /* In der Spalte duerfen die Desktop-flex-basics keine Hoehen werden. */
     .settings-row .settings-title,
     .settings-row .settings-slug,
+    .settings-row .settings-sidebar,
     .settings-row .settings-sticky,
     .settings-row-palette .settings-palette,
     .settings-row-palette .custom-colors,
