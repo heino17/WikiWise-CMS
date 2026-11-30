@@ -596,7 +596,9 @@ function handle_admin_settings_save(): void
             foreach ($posted as $key => $val) {
                 $key = (string)$key;
                 $val = trim((string)$val);
-                if (array_key_exists($key, custom_color_keys()) && preg_match('/^#[0-9a-fA-F]{6}$/', $val)) {
+                if (array_key_exists($key, custom_color_keys())
+                    && preg_match('/^#[0-9a-fA-F]{6}$/', $val)
+                    && strtolower($val) !== '#888888') {
                     $out[$key] = $val;
                 }
             }

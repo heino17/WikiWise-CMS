@@ -1,4 +1,15 @@
-<?php $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT; ?>
+<?php
+$jsonFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+$customForJs = ['light' => [], 'dark' => []];
+foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group) {
+    foreach (custom_color_keys() as $key => $name) {
+        $value = custom_color_value($settings, $group, $key);
+        if ($value !== '') {
+            $customForJs[$mode][$key] = $value;
+        }
+    }
+}
+?>
 <h1><?= e(t('settings')) ?></h1>
 <form method="post" action="<?= e(url('admin/settings/save')) ?>">
     <?= csrf_field() ?>
@@ -39,9 +50,9 @@
             <fieldset>
                 <legend><?= e($label) ?></legend>
                 <?php foreach (custom_color_keys() as $key => $name): ?>
-                    <?php $hasOverride = isset($settings[$group][$key]); ?>
+                    <?php $value = custom_color_value($settings, $group, $key); ?>
                     <label><?= e($name) ?>
-                        <input type="color" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($settings[$group][$key] ?? '#888888') ?>" data-override="<?= $hasOverride ? '1' : '0' ?>">
+                        <input type="color" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($value !== '' ? $value : '#888888') ?>" data-override="<?= $value !== '' ? '1' : '0' ?>">
                     </label>
                 <?php endforeach; ?>
             </fieldset>
@@ -124,7 +135,7 @@
         var resetButton = document.getElementById('reset_custom');
         var labels = <?= json_encode(available_palettes(), $jsonFlags) ?>;
         var keys = <?= json_encode(array_keys(custom_color_keys()), $jsonFlags) ?>;
-        var custom = <?= json_encode(['light' => (array)($settings['custom_light'] ?? []), 'dark' => (array)($settings['custom_dark'] ?? [])], $jsonFlags) ?>;
+        var custom = <?= json_encode($customForJs, $jsonFlags) ?>;
         var dark = <?= json_encode(current_dark_mode()) ?>;
         var paletteText = <?= json_encode(t('palette'), $jsonFlags) ?>;
         var lightText = <?= json_encode(t('light'), $jsonFlags) ?>;
