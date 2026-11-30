@@ -1,0 +1,28 @@
+/* Hintergrundbild und Deckschleier – gemeinsam für Frontend und Backend.
+   palettes.css und die Modus-Klasse bestimmen die Farbe des Schleiers. */
+.sw-bg-bild, .sw-bg-schleier { position: fixed; inset: 0; pointer-events: none; }
+.sw-bg-bild {
+    z-index: -2;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-image: none;
+}
+.sw-bg-schleier { z-index: -1; background: var(--bg-primary); opacity: 0; }
+
+/* Flächen, die das Bild durchscheinen lassen. Karten und Formularflächen
+   bleiben leicht deckend, damit Text lesbar bleibt. */
+body.hat-hintergrund .site-header,
+body.hat-hintergrund .site-footer,
+body.hat-hintergrund .site-sidebar,
+body.hat-hintergrund .site-content,
+body.hat-hintergrund.admin-body .admin-sidebar,
+body.hat-hintergrund.admin-body .admin-main { background-color: transparent; }
+
+body.hat-hintergrund.admin-body .auth-box,
+body.hat-hintergrund.admin-body .card,
+body.hat-hintergrund.admin-body .table,
+body.hat-hintergrund.admin-body .new-user-details,
+body.hat-hintergrund.admin-body fieldset {
+    background-color: color-mix(in srgb, var(--bg-secondary) 88%, transparent);
+}

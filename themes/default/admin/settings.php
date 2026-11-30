@@ -1,3 +1,4 @@
+<?php $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT; ?>
 <h1><?= e(t('settings')) ?></h1>
 <form method="post" action="<?= e(url('admin/settings/save')) ?>">
     <?= csrf_field() ?>
@@ -18,7 +19,7 @@
             <?php endforeach; ?>
         </select>
     </label>
-    <p class="hint">Gilt für Frontend und Backend. Der Hell-/Dunkel-Umschalter steht unten in der Admin-Sidebar.</p>
+    <p class="hint">Die Auswahl wird sofort als Vorschau angezeigt; mit „Speichern“ dauerhaft übernehmen. Gilt für Frontend und Backend. Der Hell-/Dunkel-Umschalter steht unten in der Admin-Sidebar.</p>
 
     <?php if (($settings['palette'] ?? '') === 'eigene'): ?>
     <details class="custom-colors" open>
@@ -97,6 +98,62 @@
                 formData.append('file', input.files[0]);
                 formData.append('csrf', csrf);
                 xhr.send(formData);
+            });
+        });
+    })();
+    </script>
+
+    <script>
+    (function () {
+        var select = document.querySelector('select[name="palette"]');
+        if (!select) return;
+        var labels = <?= json_encode(available_palettes(), $jsonFlags) ?>;
+        var custom = <?= json_encode(['light' => (array)($settings['custom_light'] ?? []), 'dark' => (array)($settings['custom_dark'] ?? [])], $jsonFlags) ?>;
+        var dark = <?= json_encode(current_dark_mode()) ?>;
+        var paletteText = <?= json_encode(t('palette'), $jsonFlags) ?>;
+        var lightText = <?= json_encode(t('light'), $jsonFlags) ?>;
+        var darkText = <?= json_encode(t('dark'), $jsonFlags) ?>;
+        var info = document.querySelector('.admin-theme-info');
+        var baseClasses = document.body.className.split(/\s+/).filter(function (c) {
+            return c && c.indexOf('pal-') !== 0 && c !== 'custom-palette';
+        });
+
+        function apply(palette) {
+            var classes = baseClasses.slice();
+            if (/^[a-z]+$/.test(palette) && palette !== 'pergament' && palette !== 'eigene') {
+                classes.push('pal-' + palette);
+            }
+            if (palette === 'eigene') {
+                classes.push('custom-palette');
+            }
+            document.body.className = classes.join(' ');
+
+            // Eigene Farben aus den gespeicherten Feldern in die Vorschau übernehmen.
+            var vars = '';
+            if (palette === 'eigene') {
+                var group = dark ? (custom.dark || {}) : (custom.light || {});
+                Object.keys(group).forEach(function (key) {
+                    vars += '--' + key.replace(/_/g, '-') + ': ' + group[key] + '; ';
+                });
+            }
+            document.body.setAttribute('style', vars);
+
+            if (info) {
+                info.textContent = paletteText + ': ' + (labels[palette] || palette) + ' · ' + (dark ? darkText : lightText);
+            }
+        }
+
+        select.addEventListener('change', function () {
+            apply(select.value);
+        });
+
+        // Auch Farb-Aenderungen in "Eigene" sofort anzeigen.
+        document.querySelectorAll('input[type="color"][name^="custom_"]').forEach(function (input) {
+            input.addEventListener('input', function () {
+                if (!document.body.classList.contains('custom-palette')) return;
+                var match = input.name.match(/^custom_(light|dark)\[([a-z_]+)\]$/);
+                if (!match || (match[1] === 'dark') !== dark) return;
+                document.body.style.setProperty('--' + match[2].replace(/_/g, '-'), input.value);
             });
         });
     })();
