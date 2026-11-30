@@ -23,3 +23,6 @@ Thumbs.db
 
 # Reference example
 /simplewiki-leer.html
+
+# Lokale Screenshots (Debugging, nicht ins Repo)
+/Bildschirmfoto_*.png
