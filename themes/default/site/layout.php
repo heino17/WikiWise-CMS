@@ -117,7 +117,13 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
     var btn = document.querySelector('.sidebar-toggle');
     if (sidebar && btn) {
         var key = 'ww-sidebar-collapsed';
-        if (localStorage.getItem(key) === '1') {
+        var hasTree = !!document.querySelector('[data-page-tree][data-admin="1"]');
+        if (hasTree) {
+            // Der Baum-Editor soll beim Oeffnen einer Admin-Seite sofort sichtbar sein.
+            localStorage.setItem(key, '0');
+            btn.setAttribute('aria-label', 'Seitenstruktur ein- oder ausklappen');
+            btn.title = 'Seitenstruktur ein- oder ausklappen';
+        } else if (localStorage.getItem(key) === '1') {
             sidebar.classList.add('collapsed');
             document.body.classList.add('sidebar-collapsed');
         }
