@@ -98,4 +98,9 @@ return [
     'switch_to_dark' => 'Switch to dark mode',
     'on_accent' => 'Accent text',
     'switch_palette' => 'Switch color palette',
+    'custom_colors' => 'Custom colors',
+    'palette_template' => 'Template',
+    'copy_from_palette' => 'Copy from a world',
+    'reset_custom' => 'Reset',
+    'custom_palette_hint' => 'The custom world starts with the selected template. “Copy from a world” fills in all colors for both modes; you can then adjust them individually. Use “Save” to keep them.',
 ];

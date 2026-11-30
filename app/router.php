@@ -583,6 +583,9 @@ function handle_admin_settings_save(): void
     if (array_key_exists($palette, available_palettes())) {
         $settings['palette'] = $palette;
     }
+    // Vorlage der eigenen Welt (nie "eigene" selbst, sonst gibt es keine Basis).
+    $base = trim((string)($_POST['custom_base'] ?? $current['custom_base'] ?? 'pergament'));
+    $settings['custom_base'] = array_key_exists($base, built_in_palettes()) ? $base : 'pergament';
     // Der Modus wird ueber Session/Cookie geschaltet; der gespeicherte Wert
     // bleibt der Default und darf hier nicht durch ein fehlendes Feld
     // zurueckgesetzt werden.

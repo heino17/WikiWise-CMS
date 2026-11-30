@@ -282,6 +282,19 @@ function available_palettes(): array
     ];
 }
 
+function built_in_palettes(): array
+{
+    $palettes = available_palettes();
+    unset($palettes['eigene']);
+    return $palettes;
+}
+
+function custom_base_palette(array $settings): string
+{
+    $base = (string)($settings['custom_base'] ?? 'pergament');
+    return array_key_exists($base, built_in_palettes()) ? $base : 'pergament';
+}
+
 function current_palette(): string
 {
     $palettes = available_palettes();
@@ -338,13 +351,19 @@ function custom_color_keys(): array
     ];
 }
 
-function palette_body_class(string $palette, bool $dark, string $extra = ''): string
+function palette_body_class(string $palette, bool $dark, string $extra = '', array $settings = []): string
 {
     $classes = [];
     if ($palette !== '' && $palette !== 'pergament' && $palette !== 'eigene') {
         $classes[] = 'pal-' . $palette;
     }
     if ($palette === 'eigene') {
+        // Die eigene Welt beginnt mit einer festen Vorlage. Ohne gesetzte
+        // Farben bleibt sie dadurch lesbar statt grau.
+        $base = custom_base_palette($settings);
+        if ($base !== 'pergament') {
+            $classes[] = 'pal-' . $base;
+        }
         $classes[] = 'custom-palette';
     }
     if ($dark) {
@@ -356,9 +375,11 @@ function palette_body_class(string $palette, bool $dark, string $extra = ''): st
     return trim(implode(' ', $classes));
 }
 
-function palette_css_vars(array $settings, bool $dark, bool $important = false): string
+function palette_css_vars(array $settings, bool $dark, bool $important = false, ?string $palette = null): string
 {
-    if ((string)($settings['palette'] ?? '') !== 'eigene') {
+    // Die aktive Welt kann per Cookie/Session von der gespeicherten abweichen.
+    $palette = $palette ?? current_palette();
+    if ($palette !== 'eigene') {
         return '';
     }
     $group = $dark ? 'custom_dark' : 'custom_light';
