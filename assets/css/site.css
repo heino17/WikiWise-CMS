@@ -62,10 +62,10 @@ main.container { flex: 1 0 auto; }
 .site-nav.header-nav .menu-title { text-decoration: none; color: inherit; white-space: nowrap; }
 .site-nav.header-nav .menu-grip { display: none; }
 .site-nav.header-nav .menu-toggle { display: none; }
-.site-nav.header-nav .menu-children { position: absolute; top: 100%; left: 0; min-width: max-content; background: var(--bg-secondary, #fff); border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .5rem 0; box-shadow: 0 8px 24px var(--shadow-color, rgba(0,0,0,.1)); opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .15s ease, transform .15s ease; z-index: 200; }
+.site-nav.header-nav .menu-children { position: absolute; top: 100%; left: 0; min-width: max-content; background: var(--bg-secondary, #fff); border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .5rem 0; box-shadow: 0 8px 24px var(--shadow-color, rgba(0,0,0,.1)); opacity: 0; transform: translateY(6px) translateX(var(--dd-shift, 0px)); pointer-events: none; transition: opacity .15s ease, transform .15s ease; z-index: 200; }
 .site-nav.header-nav .menu-children .menu-list { flex-direction: column; gap: 0; padding: 0; }
 .site-nav.header-nav .menu-children .menu-item { padding: .35rem .75rem; border-radius: 0; }
-.site-nav.header-nav .menu-item:hover > .menu-children { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.site-nav.header-nav .menu-item:hover > .menu-children { opacity: 1; transform: translateY(0) translateX(var(--dd-shift, 0px)); pointer-events: auto; }
 .site-nav.header-nav .menu-item.has-children > .menu-title::after { content: ' ▾'; font-size: .8em; opacity: .7; }
 .site-nav .admin-link { color: var(--accent-color, #b8860b); }
 
@@ -76,7 +76,7 @@ main.container { flex: 1 0 auto; }
   .site-header .container { flex-wrap: wrap; row-gap: .25rem; padding-left: 1rem; padding-right: 1rem; }
   .brand { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; }
   .site-nav.header-nav { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; justify-content: flex-start; gap: .5rem; }
-  .site-nav.header-nav .menu-list { margin-left: 0; flex: 1 1 auto; flex-wrap: wrap; gap: .25rem; min-width: 0; }
+  .site-nav.header-nav .menu-list { margin-left: 0; padding-left: 0; flex: 1 1 auto; flex-wrap: wrap; gap: .25rem; min-width: 0; }
   .site-nav.header-nav .menu-title { white-space: normal; }
   .site-nav.header-nav .nav-right { margin-left: auto; flex-wrap: wrap; gap: .5rem; }
   .site-nav.header-nav .menu-children { left: auto; right: 0; min-width: 0; width: max-content; max-width: calc(100vw - 1rem); }
