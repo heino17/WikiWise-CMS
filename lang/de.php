@@ -50,7 +50,7 @@ return [
     'sidebar_width' => 'Breite Seitenleiste (px)',
     'sidebar_enabled' => 'Seitenleiste anzeigen',
     'sidebar_auto_open' => 'Beim ersten Besuch geöffnet',
-    'sidebar_menu_count' => 'Aktuell: %d Seite(n) im Sidebar-Menü.',
+    'sidebar_menu_count' => 'Im Sidebar-Menü: %d Einträge.',
     'sidebar_hint' => 'Auf schmalen Fenstern (bis 720 px) startet die Seitenleiste immer eingeklappt. „Beim ersten Besuch geöffnet“ gilt für Besucher ohne gespeicherte Wahl; eine eigene Wahl im Browser bleibt bestehen.',
     'install' => 'Installation',
     'install_intro' => 'Erster Start – bitte Admin-Account anlegen.',
