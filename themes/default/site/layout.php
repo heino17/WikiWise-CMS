@@ -282,6 +282,11 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         item.addEventListener('mouseenter', place);
         item.addEventListener('focusin', place);
         window.addEventListener('resize', place);
+        window.addEventListener('load', place);
+        // Auch im zugeklappten Zustand einmal messen: Das unsichtbare
+        // Untermenue ragt sonst rechts heraus und erzeugt einen
+        // waagerechten Scrollbalken, obwohl es gar nicht offen ist.
+        place();
     });
 
     // Einfaches Ein-/Ausklappen der klassischen (nicht bearbeitbaren) Menüseiten.

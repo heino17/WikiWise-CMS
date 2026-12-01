@@ -135,6 +135,9 @@ body.no-sidebar .site-footer { margin-left: 0; }
     transition: transform .25s ease;
   }
   html.sb-collapsed .site-sidebar { transform: translateX(-100%); }
+  /* Der 1px-Rahmen der Sidebar verschiebt das Faehnchen sonst um 1px aus
+     dem Fenster; im zugeklappten Zustand genau an die Kante setzen. */
+  html.sb-collapsed .sidebar-toggle { left: calc(100% + 1px); }
   /* Off-canvas auch aus der Tab-Reihenfolge nehmen; das Faehnchen selbst
      bleibt sichtbar, weil es ausserhalb des Inhalts liegt. */
   html.sb-collapsed .site-sidebar .sidebar-content { visibility: hidden; }
