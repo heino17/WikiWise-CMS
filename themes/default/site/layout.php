@@ -166,6 +166,25 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         window.addEventListener('resize', syncSidebarTop);
     }
 
+    // Breite Untermenues im Header so verschieben, dass sie im Fenster bleiben.
+    // Auf schmalen Fenstern wuerden sie sonst links oder rechts herausragen.
+    document.querySelectorAll('.site-nav.header-nav .menu-item.has-children').forEach(function (item) {
+        var dd = item.querySelector(':scope > .menu-children');
+        if (!dd) return;
+        var place = function () {
+            dd.style.setProperty('--dd-shift', '0px');
+            var rect = dd.getBoundingClientRect();
+            var pad = 8;
+            var shift = 0;
+            if (rect.right > window.innerWidth - pad) shift = window.innerWidth - pad - rect.right;
+            if (rect.left + shift < pad) shift = pad - rect.left;
+            dd.style.setProperty('--dd-shift', Math.round(shift) + 'px');
+        };
+        item.addEventListener('mouseenter', place);
+        item.addEventListener('focusin', place);
+        window.addEventListener('resize', place);
+    });
+
     // Einfaches Ein-/Ausklappen der klassischen (nicht bearbeitbaren) Menüseiten.
     document.querySelectorAll('.sidebar-nav ul.menu-list .menu-toggle').forEach(function (t) {
         t.addEventListener('click', function (e) {
