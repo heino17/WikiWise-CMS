@@ -5,17 +5,24 @@ main.container { flex: 1 0 auto; }
 .container { max-width: none; width: 100%; margin: 0; padding: 1rem 2rem; }
 .site-layout { display: flex; gap: 0; max-width: none; width: 100%; margin: 0; padding: 1rem 2rem 1rem 0; align-items: flex-start; flex: 1 0 auto; min-height: 0; }
 .site-content { flex: 1; min-width: 0; padding-left: 2rem; margin-left: calc(var(--sidebar-width, 250px) + 10px); transition: margin-left .2s ease; }
-.site-sidebar.collapsed + .site-content { margin-left: 0; }
+html.sb-collapsed .site-content { margin-left: 0; }
+/* Ohne Seitenleiste (Admin-Schalter) gibt es keinen Platz zu reservieren. */
+body.no-sidebar .site-content { margin-left: 0; }
 /* --sidebar-top setzt das Skript auf die gemessene Header-Hoehe. Damit
    beginnt die Sidebar unter dem Header - egal ob er sticky ist, umbricht
    oder beim Scrollen verschwindet. Ohne Skript bleibt der alte 4rem-Wert. */
 .site-sidebar { width: var(--sidebar-width, 250px); max-width: 100%; min-width: 0; background: transparent; border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .75rem; position: fixed; left: 0; top: var(--sidebar-top, 4rem); height: calc(100vh - var(--sidebar-top, 4rem)); max-height: calc(100vh - var(--sidebar-top, 4rem)); transition: width .2s ease; overflow: visible; z-index: 90; }
-.site-sidebar.collapsed {
-  width: 0;
-  padding: 0;
-  border: none;
+/* Eingeklappt ist am Desktop eine schmale Kante; auf dem Phone wird daraus
+   ein Drawer, der seitlich herausfaehrt (siehe Media Query unten). */
+@media (min-width: 721px) {
+  html.sb-collapsed .site-sidebar { width: 0; padding: 0; border: none; }
+  html.sb-collapsed .site-sidebar .sidebar-content { display: none; }
+  html.sb-collapsed .sidebar-toggle { left: 0; }
 }
-.site-sidebar.collapsed .sidebar-content { display: none; }
+/* Abdunkelung fuer den Drawer auf schmalen Fenstern. Am Desktop bleibt sie
+   unsichtbar und nimmt keine Klicks an. */
+.sidebar-backdrop { position: fixed; inset: 0; z-index: 89; background: rgba(0, 0, 0, .45); opacity: 0; visibility: hidden; transition: opacity .2s ease; }
+body.sidebar-drawer-open { overflow: hidden; }
 /* Fähnchen an der Innenkante der Sidebar: left:100% heisst "an ihrem
    rechten Rand". Dadurch wandert es beim Ein- und Ausklappen mit und
    sitzt am Fensterrand, sobald die Sidebar zu ist und keine Breite
@@ -23,7 +30,6 @@ main.container { flex: 1 0 auto; }
 .sidebar-toggle { position: absolute; top: 50%; right: auto; left: 100%; transform: translateY(-50%); width: 20px; min-height: 84px; padding: 10px 0; border: 1px solid var(--border-color, #e0d8c8); border-left: none; border-radius: 0 8px 8px 0; background: var(--accent-color, #b8860b); color: var(--on-accent, #fff); font-size: 1.2rem; line-height: 1; cursor: pointer; z-index: 95; transition: left .25s ease, background .2s; }
 .sidebar-toggle:hover { background: var(--accent-hover, #9a7209); }
 .sidebar-toggle:focus-visible { outline: 2px solid var(--text-primary, #3d2f1f); outline-offset: 2px; }
-.site-sidebar.collapsed .sidebar-toggle { left: 0; }
 @media print { .sidebar-toggle { display: none !important; } }
 .site-sidebar .menu-list { list-style: none; margin: 0; padding: 0; }
 .site-sidebar .menu-item { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; padding: .35rem .5rem .35rem calc(12px + (var(--ebene, 0) * 18px)); border-radius: 6px; cursor: pointer; transition: background .2s; margin-bottom: 2px; }
@@ -95,7 +101,8 @@ main.container { flex: 1 0 auto; }
   .site-nav.header-nav .menu-children { left: auto; right: 0; min-width: 0; width: max-content; max-width: calc(100vw - 1rem); }
 }
 .site-footer { margin-top: 2rem; padding: 1rem 2rem; border-top: 1px solid var(--border-color, #e5e5e5); color: var(--text-muted, #666); font-size: .9rem; flex-shrink: 0; min-height: 4.5rem; box-sizing: border-box; margin-left: calc(var(--sidebar-width, 250px) + 10px); transition: margin-left .2s ease; background: var(--bg-secondary, #fff); }
-body.sidebar-collapsed .site-footer { margin-left: 0; }
+html.sb-collapsed .site-footer { margin-left: 0; }
+body.no-sidebar .site-footer { margin-left: 0; }
 .site-footer .footer-line { text-align: center; white-space: nowrap; overflow-x: auto; }
 .site-footer .footer-line + .footer-line { margin-top: .25rem; }
 .site-footer a { margin: 0 .5rem; color: var(--text-muted, #8b7355); text-decoration: none; }
@@ -108,3 +115,29 @@ body.sidebar-collapsed .site-footer { margin-left: 0; }
 .lang-switch { margin-bottom: 1rem; }
 .lang-switch a, .lang-switch span { margin-right: .5rem; padding: .2rem .5rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 4px; text-decoration: none; color: var(--text-secondary, #6b5744); }
 .lang-switch span.active { background: var(--accent-color, #b8860b); color: var(--on-accent, #fff); border-color: var(--accent-color, #b8860b); }
+
+/* Schmale Fenster/Phones: Die Seitenleiste wird zum Drawer. Sie legt sich
+   ueber den Inhalt, statt ihn auf wenige Pixel zusammenzudruecken; der
+   Inhalt behaelt immer die volle Breite. Zugeklappt faehrt sie nach links
+   heraus, das Faehnchen bleibt am Fensterrand erreichbar. */
+@media (max-width: 720px) {
+  .site-content { margin-left: 0; }
+  .site-footer { margin-left: 0; }
+  .site-sidebar {
+    width: min(var(--sidebar-width, 250px), 86vw);
+    max-width: 86vw;
+    height: calc(100vh - var(--sidebar-top, 4rem));
+    max-height: calc(100vh - var(--sidebar-top, 4rem));
+    height: calc(100dvh - var(--sidebar-top, 4rem));
+    max-height: calc(100dvh - var(--sidebar-top, 4rem));
+    border-radius: 0 8px 8px 0;
+    box-shadow: 4px 0 18px rgba(0, 0, 0, .18);
+    transition: transform .25s ease;
+  }
+  html.sb-collapsed .site-sidebar { transform: translateX(-100%); }
+  /* Off-canvas auch aus der Tab-Reihenfolge nehmen; das Faehnchen selbst
+     bleibt sichtbar, weil es ausserhalb des Inhalts liegt. */
+  html.sb-collapsed .site-sidebar .sidebar-content { visibility: hidden; }
+  .site-sidebar .sidebar-content { max-height: 100%; overflow-y: auto; overflow-x: hidden; }
+  html:not(.sb-collapsed) .sidebar-backdrop { opacity: 1; visibility: visible; }
+}

@@ -83,6 +83,9 @@ label { display: block; margin: .5rem 0; }
 .settings-row .settings-slug { flex: 0 1 14rem; min-width: 0; }
 .settings-row .settings-sidebar { flex: 0 0 10rem; min-width: 0; }
 .settings-row .settings-sticky { flex: 0 0 auto; padding-bottom: .55rem; }
+.settings-row .settings-sidebar-on,
+.settings-row .settings-sidebar-auto { flex: 0 0 auto; padding-bottom: .55rem; }
+.settings-row .settings-sidebar-hint { flex: 1 1 16rem; margin: 0 0 .55rem; }
 .settings-row-palette { align-items: flex-start; }
 .settings-row-palette .settings-palette { flex: 0 1 18rem; min-width: 0; }
 .settings-row-palette .custom-colors { flex: 1 1 26rem; min-width: 0; }
@@ -111,11 +114,16 @@ label { display: block; margin: .5rem 0; }
     .settings-row,
     .bg-row { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
     .settings-row .settings-sticky { padding-bottom: 0; }
+    .settings-row .settings-sidebar-on,
+    .settings-row .settings-sidebar-auto { padding-bottom: 0; }
+    .settings-row .settings-sidebar-hint { flex: 1 1 auto; margin-top: .25rem; }
     /* In der Spalte duerfen die Desktop-flex-basics keine Hoehen werden. */
     .settings-row .settings-title,
     .settings-row .settings-slug,
     .settings-row .settings-sidebar,
     .settings-row .settings-sticky,
+    .settings-row .settings-sidebar-on,
+    .settings-row .settings-sidebar-auto,
     .settings-row-palette .settings-palette,
     .settings-row-palette .custom-colors,
     .bg-row .bg-name,
@@ -160,6 +168,8 @@ label { display: block; margin: .5rem 0; }
 .slider:before { content: ''; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px; background: var(--bg-secondary, #fff); transition: .2s; border-radius: 50%; }
 .switch input:checked + .slider { background: var(--accent-color, #b8860b); }
 .switch input:checked + .slider:before { transform: translateX(18px); }
+.switch-label.is-disabled { opacity: .5; }
+.switch input:disabled + .slider { cursor: not-allowed; }
 
 input, select, textarea {
     width: 100%;

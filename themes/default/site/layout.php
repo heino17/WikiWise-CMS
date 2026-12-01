@@ -1,6 +1,19 @@
-<?php $GLOBALS['WW_CURRENT_LANG'] = (isset($page) && is_array($page)) ? (string)($page['lang'] ?? ($settings['default_lang'] ?? 'de')) : (string)($settings['default_lang'] ?? 'de'); ?>
+<?php
+$GLOBALS['WW_CURRENT_LANG'] = (isset($page) && is_array($page)) ? (string)($page['lang'] ?? ($settings['default_lang'] ?? 'de')) : (string)($settings['default_lang'] ?? 'de');
+
+// Frontend-Seitenleiste: global an/aus und Standard beim ersten Besuch.
+// Der Admin-Baum bleibt immer offen, das Phone startet immer eingeklappt
+// (das erledigt das kleine Skript im Kopf, noch bevor etwas gezeichnet wird).
+$sidebarEnabled = !empty($settings['sidebar_enabled']);
+$sidebarPages = menu_pages('sidebar');
+$sidebarAdmin = is_logged_in() && (current_user()['role'] ?? '') === 'admin';
+$sidebarShown = $sidebarEnabled && ($sidebarAdmin || !empty($sidebarPages));
+$sidebarTree = $sidebarShown && $sidebarAdmin;
+$sidebarDefaultOpen = $sidebarTree || !empty($settings['sidebar_auto_open']);
+$sidebarCollapsed = $sidebarShown && !$sidebarDefaultOpen;
+?>
 <!DOCTYPE html>
-<html lang="<?= e($GLOBALS['WW_CURRENT_LANG']) ?>">
+<html lang="<?= e($GLOBALS['WW_CURRENT_LANG']) ?>"<?= $sidebarCollapsed ? ' class="sb-collapsed"' : '' ?><?= $sidebarTree ? ' data-sidebar-tree="1"' : '' ?>>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +22,34 @@
     <link rel="stylesheet" href="<?= e(url('assets/css/palettes.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/background.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/tree.css')) ?>">
+    <?php if ($sidebarShown): ?>
+    <script>
+    // Zuklapp-Zustand vor dem ersten Zeichnen setzen: Desktop folgt dem
+    // gespeicherten Zustand bzw. dem Admin-Standard, das Phone startet immer
+    // eingeklappt. Der Admin-Baum bleibt ausgenommen (immer offen).
+    (function () {
+        var root = document.documentElement;
+        if (root.getAttribute('data-sidebar-tree') === '1') {
+            root.classList.remove('sb-collapsed');
+            return;
+        }
+        var narrow = false;
+        try { narrow = window.matchMedia('(max-width: 720px)').matches; } catch (e) {}
+        var stored = null;
+        try {
+            stored = localStorage.getItem(narrow ? 'ww-sidebar-collapsed-narrow' : 'ww-sidebar-collapsed');
+        } catch (e) {}
+        if (narrow) {
+            if (stored !== '0') root.classList.add('sb-collapsed');
+            else root.classList.remove('sb-collapsed');
+        } else if (stored === '1') {
+            root.classList.add('sb-collapsed');
+        } else if (stored === '0') {
+            root.classList.remove('sb-collapsed');
+        }
+    })();
+    </script>
+    <?php endif; ?>
 </head>
 <?php
 $palette = current_palette();
@@ -18,6 +59,9 @@ $bgOpacity = $dark ? (int)($settings['bg_dark_opacity'] ?? 100) : (int)($setting
 $hasBg = $bgImage !== '';
 $customStyle = palette_css_vars($settings, $dark, false, $palette);
 $bodyClass = palette_body_class($palette, $dark, $hasBg ? 'hat-hintergrund' : '', $settings);
+if (!$sidebarShown) {
+    $bodyClass .= ' no-sidebar';
+}
 // Breite der Frontend-Seitenleiste; der Wert kommt aus den Einstellungen.
 $sidebarWidth = (int)($settings['sidebar_width'] ?? 250);
 if ($sidebarWidth < 160 || $sidebarWidth > 480) {
@@ -72,14 +116,11 @@ $bodyStyle .= ($bodyStyle !== '' ? '; ' : '') . '--sidebar-width: ' . $sidebarWi
         </div>
     </header>
     <div class="site-layout">
-        <?php
-        $sidebarPages = menu_pages('sidebar');
-        $sidebarAdmin = is_logged_in() && (current_user()['role'] ?? '') === 'admin';
-        $activeSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : '';
-        ?>
-        <?php if ($sidebarAdmin || !empty($sidebarPages)): ?>
+        <?php $activeSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
+        <?php if ($sidebarShown): ?>
+        <?php $sidebarToggleLabel = ($sidebarTree ? 'Seitenstruktur' : 'Inhaltsverzeichnis') . ($sidebarCollapsed ? ' ausklappen' : ' einklappen'); ?>
         <aside class="site-sidebar">
-            <button type="button" class="sidebar-toggle" aria-label="Seitenleiste einklappen" title="Seitenleiste einklappen" aria-expanded="true"><span aria-hidden="true">‹</span></button>
+            <button type="button" class="sidebar-toggle" aria-label="<?= e($sidebarToggleLabel) ?>" title="<?= e($sidebarToggleLabel) ?>" aria-expanded="<?= $sidebarCollapsed ? 'false' : 'true' ?>"><span aria-hidden="true"><?= $sidebarCollapsed ? '›' : '‹' ?></span></button>
             <div class="sidebar-content">
                 <nav class="sidebar-nav" data-admin="<?= $sidebarAdmin ? '1' : '0' ?>">
                     <?php if ($sidebarAdmin): ?>
@@ -91,6 +132,7 @@ $bodyStyle .= ($bodyStyle !== '' ? '; ' : '') . '--sidebar-width: ' . $sidebarWi
                 </nav>
             </div>
         </aside>
+        <div class="sidebar-backdrop" aria-hidden="true"></div>
         <?php endif; ?>
         <main class="site-content">
             <?php if ($msg = flash('success')): ?>
@@ -122,33 +164,79 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
 (function () {
     var sidebar = document.querySelector('.site-sidebar');
     var btn = document.querySelector('.sidebar-toggle');
+    var backdrop = document.querySelector('.sidebar-backdrop');
     if (sidebar && btn) {
-        var key = 'ww-sidebar-collapsed';
-        var hasTree = !!document.querySelector('[data-page-tree][data-admin="1"]');
+        var root = document.documentElement;
+        var narrowMq = window.matchMedia('(max-width: 720px)');
+        // Getrennte Speicher-Tasten: eine eigene Wahl auf dem Phone soll den
+        // Desktop nicht mitziehen (und umgekehrt).
+        var keys = { wide: 'ww-sidebar-collapsed', narrow: 'ww-sidebar-collapsed-narrow' };
+        // Standard aus dem Admin-Schalter; das Phone startet immer zu.
+        var serverCollapsed = <?= $sidebarCollapsed ? 'true' : 'false' ?>;
+        var hasTree = root.getAttribute('data-sidebar-tree') === '1';
         var baseLabel = hasTree ? 'Seitenstruktur' : 'Inhaltsverzeichnis';
-        if (hasTree) {
-            // Der Baum-Editor soll beim Oeffnen einer Admin-Seite sofort sichtbar sein.
-            localStorage.setItem(key, '0');
-        } else if (localStorage.getItem(key) === '1') {
-            sidebar.classList.add('collapsed');
-            document.body.classList.add('sidebar-collapsed');
+        var keyFor = function (narrow) { return narrow ? keys.narrow : keys.wide; };
+        var isCollapsed = function () { return root.classList.contains('sb-collapsed'); };
+        function readKey(narrow) {
+            try { return localStorage.getItem(keyFor(narrow)); } catch (e) { return null; }
+        }
+        function writeKey(narrow, collapsed) {
+            try { localStorage.setItem(keyFor(narrow), collapsed ? '1' : '0'); } catch (e) {}
         }
         function updateToggle() {
-            var collapsed = sidebar.classList.contains('collapsed');
+            var collapsed = isCollapsed();
             var label = baseLabel + (collapsed ? ' ausklappen' : ' einklappen');
             btn.setAttribute('aria-label', label);
             btn.title = label;
             btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
             var icon = btn.querySelector('[aria-hidden="true"]');
             if (icon) icon.textContent = collapsed ? '›' : '‹';
+            // Drawer auf dem Phone: Hintergrund fixieren, solange er offen ist.
+            document.body.classList.toggle('sidebar-drawer-open', !collapsed && narrowMq.matches);
+        }
+        function apply(collapsed) {
+            root.classList.toggle('sb-collapsed', collapsed);
+            updateToggle();
         }
         updateToggle();
         btn.addEventListener('click', function () {
-            sidebar.classList.toggle('collapsed');
-            document.body.classList.toggle('sidebar-collapsed');
-            localStorage.setItem(key, sidebar.classList.contains('collapsed') ? '1' : '0');
-            updateToggle();
+            var collapsed = !isCollapsed();
+            apply(collapsed);
+            writeKey(narrowMq.matches, collapsed);
+            if (collapsed) {
+                btn.focus();
+            } else if (narrowMq.matches) {
+                var first = sidebar.querySelector('.sidebar-content a, .sidebar-content button');
+                if (first) first.focus();
+            }
         });
+        if (backdrop) {
+            backdrop.addEventListener('click', function () { apply(true); });
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && narrowMq.matches && !isCollapsed()) {
+                apply(true);
+                btn.focus();
+            }
+        });
+        // Beim Wechsel der Fensterbreite gilt der Zustand der neuen Breite.
+        var onBreakpoint = function () {
+            var narrow = narrowMq.matches;
+            var stored = readKey(narrow);
+            if (hasTree) {
+                apply(false);
+            } else if (narrow) {
+                apply(stored !== '0');
+            } else if (stored === '1') {
+                apply(true);
+            } else if (stored === '0') {
+                apply(false);
+            } else {
+                apply(serverCollapsed);
+            }
+        };
+        if (narrowMq.addEventListener) narrowMq.addEventListener('change', onBreakpoint);
+        else if (narrowMq.addListener) narrowMq.addListener(onBreakpoint);
     }
 
     // Sidebar unter dem Header halten. Die Hoehe wird gemessen, weil der
