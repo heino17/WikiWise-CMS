@@ -115,6 +115,8 @@ function read_settings(): array
         'theme' => 'default',
         'sticky_header' => false,
         'sidebar_width' => 250,
+        'sidebar_enabled' => true,
+        'sidebar_auto_open' => true,
         'palette' => 'pergament',
         'dark_mode' => false,
         'custom_light' => [],

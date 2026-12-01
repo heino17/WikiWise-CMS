@@ -2,6 +2,14 @@
 $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
 $customForJs = ['light' => [], 'dark' => []];
 $allPages = read_pages();
+$sidebarEnabled = !empty($settings['sidebar_enabled']);
+$sidebarAutoOpen = !empty($settings['sidebar_auto_open']);
+$sidebarMenuCount = 0;
+foreach ($allPages as $p) {
+    if (($p['status'] ?? '') === 'published' && !empty($p['show_in_sidebar'])) {
+        $sidebarMenuCount++;
+    }
+}
 foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group) {
     foreach (custom_color_keys() as $key => $name) {
         $value = custom_color_value($settings, $group, $key);
@@ -35,6 +43,25 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 <span class="slider"></span>
             </span>
         </label>
+    </div>
+
+    <div class="settings-row settings-row-sidebar">
+        <label class="switch-label settings-sidebar-on"><?= e(t('sidebar_enabled')) ?>
+            <span class="switch">
+                <input type="checkbox" name="sidebar_enabled" id="sidebar_enabled" value="1" <?= $sidebarEnabled ? 'checked' : '' ?>>
+                <span class="slider"></span>
+            </span>
+        </label>
+        <label class="switch-label settings-sidebar-auto" id="sidebar_auto_label"><?= e(t('sidebar_auto_open')) ?>
+            <span class="switch">
+                <input type="checkbox" name="sidebar_auto_open" id="sidebar_auto_open" value="1" <?= $sidebarAutoOpen ? 'checked' : '' ?>>
+                <span class="slider"></span>
+            </span>
+        </label>
+        <p class="hint settings-sidebar-hint">
+            <?= e(sprintf(t('sidebar_menu_count'), $sidebarMenuCount)) ?>
+            <?= e(t('sidebar_hint')) ?>
+        </p>
     </div>
 
     <div class="settings-row settings-row-palette">
@@ -339,6 +366,21 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         });
 
         apply(select.value);
+    })();
+    </script>
+
+    <script>
+    (function () {
+        var on = document.getElementById('sidebar_enabled');
+        var auto = document.getElementById('sidebar_auto_open');
+        if (!on || !auto) return;
+        var label = auto.closest('.switch-label');
+        var sync = function () {
+            auto.disabled = !on.checked;
+            if (label) label.classList.toggle('is-disabled', !on.checked);
+        };
+        on.addEventListener('change', sync);
+        sync();
     })();
     </script>
 

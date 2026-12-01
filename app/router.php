@@ -593,6 +593,10 @@ function handle_admin_settings_save(): void
         $settings['theme'] = $theme;
     }
     $settings['sticky_header'] = isset($_POST['sticky_header']);
+    // Seitenleiste im Frontend: global an/aus und Verhalten beim ersten Besuch.
+    // Checkboxen ohne verstecktes Feld: fehlt der Wert, ist der Schalter aus.
+    $settings['sidebar_enabled'] = isset($_POST['sidebar_enabled']);
+    $settings['sidebar_auto_open'] = isset($_POST['sidebar_auto_open']);
     // Breite der Frontend-Seitenleiste; begrenzt, damit das Layout nicht kippt.
     $sidebarWidth = (int)($_POST['sidebar_width'] ?? $current['sidebar_width'] ?? 250);
     $settings['sidebar_width'] = max(160, min(480, $sidebarWidth));
