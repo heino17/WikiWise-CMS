@@ -138,7 +138,7 @@ label { display: block; margin: .5rem 0; }
     }
     .users-table tbody td {
         display: flex; align-items: baseline; gap: .5rem;
-        width: 100%; padding: .3rem 0; border: none;
+        width: 100%; padding: .3rem 0; border: none; overflow-wrap: anywhere;
     }
     .users-table tbody td::before {
         content: attr(data-label); flex: 0 0 5.5rem;
