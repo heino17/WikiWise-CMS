@@ -142,5 +142,9 @@ body.no-sidebar .site-footer { margin-left: 0; }
      bleibt sichtbar, weil es ausserhalb des Inhalts liegt. */
   html.sb-collapsed .site-sidebar .sidebar-content { visibility: hidden; }
   .site-sidebar .sidebar-content { max-height: 100%; overflow-y: auto; overflow-x: hidden; }
-  html:not(.sb-collapsed) .sidebar-backdrop { opacity: 1; visibility: visible; }
+  html.sb-js:not(.sb-collapsed) .sidebar-backdrop { opacity: 1; visibility: visible; }
+  /* Ohne JavaScript laesst sich der Drawer nicht schliessen; dann bleibt er
+     gleich verborgen, damit der Inhalt lesbar ist. */
+  html:not(.sb-js) .site-sidebar { transform: translateX(-100%); }
+  html:not(.sb-js) .sidebar-toggle { display: none; }
 }

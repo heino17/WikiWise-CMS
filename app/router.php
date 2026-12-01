@@ -596,7 +596,11 @@ function handle_admin_settings_save(): void
     // Seitenleiste im Frontend: global an/aus und Verhalten beim ersten Besuch.
     // Checkboxen ohne verstecktes Feld: fehlt der Wert, ist der Schalter aus.
     $settings['sidebar_enabled'] = isset($_POST['sidebar_enabled']);
-    $settings['sidebar_auto_open'] = isset($_POST['sidebar_auto_open']);
+    // Solange die Seitenleiste aus ist, ist der zweite Schalter ausgegraut und
+    // wird nicht mitgeschickt; sein Wert bleibt dann erhalten.
+    $settings['sidebar_auto_open'] = $settings['sidebar_enabled']
+        ? isset($_POST['sidebar_auto_open'])
+        : !empty($current['sidebar_auto_open']);
     // Breite der Frontend-Seitenleiste; begrenzt, damit das Layout nicht kippt.
     $sidebarWidth = (int)($_POST['sidebar_width'] ?? $current['sidebar_width'] ?? 250);
     $settings['sidebar_width'] = max(160, min(480, $sidebarWidth));
