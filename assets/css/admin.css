@@ -126,6 +126,32 @@ label { display: block; margin: .5rem 0; }
     .bg-preview { max-width: 72px; max-height: 48px; }
 }
 
+/* Benutzerliste auf schmalen Fenstern: Zeilen werden zu Karten. Die Tabelle
+   mit vier Spalten war sonst fest 537px breit und schob die Seite zur Seite. */
+@media (max-width: 800px) {
+    .users-table { display: block; width: 100%; background: transparent; border-radius: 0; overflow: visible; }
+    .users-table thead { display: none; }
+    .users-table tbody { display: block; width: 100%; }
+    .users-table tbody tr {
+        display: block; width: 100%; margin: .75rem 0; padding: .6rem .75rem;
+        background: var(--bg-secondary, #fff); border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px;
+    }
+    .users-table tbody td {
+        display: flex; align-items: baseline; gap: .5rem;
+        width: 100%; padding: .3rem 0; border: none;
+    }
+    .users-table tbody td::before {
+        content: attr(data-label); flex: 0 0 5.5rem;
+        font-weight: 600; font-size: .85rem; color: var(--text-muted, #8b7355);
+    }
+    .users-table tbody td:first-child { font-weight: 700; }
+    .users-table tbody td:last-child { display: block; margin-top: .4rem; padding-top: .6rem; border-top: 1px solid var(--border-color, #e0d8c8); }
+    .users-table tbody td:last-child::before { display: block; margin-bottom: .4rem; }
+    .users-table tbody td:last-child form { display: flex; flex-direction: column; align-items: stretch; gap: .4rem; margin: .4rem 0; }
+    .users-table tbody td:last-child form button { width: 100%; }
+    .users-table tbody td:last-child form .link-btn { width: auto; align-self: flex-start; padding: .2rem 0; }
+}
+
 /* Toggle switches */
 .switch-label { display: flex; align-items: center; gap: .5rem; margin: 0; }
 .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
