@@ -62,16 +62,25 @@ main.container { flex: 1 0 auto; }
 .site-nav.header-nav .menu-title { text-decoration: none; color: inherit; white-space: nowrap; }
 .site-nav.header-nav .menu-grip { display: none; }
 .site-nav.header-nav .menu-toggle { display: none; }
-/* Das Menue liegt auf der Seitenflaeche (--bg-primary), nicht auf der
-   Kartenflaeche (--bg-secondary). In Pergament ist letztere bewusst #fff;
-   ein weisses Menue auf dem Pergamentgrund wirkte wie ein Fremdkoerper. */
-.site-nav.header-nav .menu-children { position: absolute; top: 100%; left: 0; min-width: max-content; background: color-mix(in srgb, var(--bg-primary) 96%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .5rem 0; box-shadow: 0 8px 24px var(--shadow-color, rgba(0,0,0,.1)); opacity: 0; transform: translateY(6px) translateX(var(--dd-shift, 0px)); pointer-events: none; transition: opacity .15s ease, transform .15s ease; z-index: 200; }
+/* Das Menue liegt auf der Hover-Flaeche der Farbwelt (--bg-hover) und nicht
+   auf der Kartenflaeche (--bg-secondary). In Pergament ist letztere bewusst
+   #fff; ein weisses Menue auf dem Pergamentgrund wirkte wie ein
+   Fremdkoerper. Die Flaeche schliesst direkt an den gehoverten Menuepunkt
+   an, deshalb dieselbe Farbe. */
+.site-nav.header-nav .menu-children { position: absolute; top: 100%; left: 0; min-width: max-content; background: var(--bg-hover, #f0ebe0); border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .5rem 0; box-shadow: 0 8px 24px var(--shadow-color, rgba(0,0,0,.1)); opacity: 0; transform: translateY(6px) translateX(var(--dd-shift, 0px)); pointer-events: none; transition: opacity .15s ease, transform .15s ease; z-index: 200; }
 .site-nav.header-nav .menu-children .menu-list { flex-direction: column; gap: 0; padding: 0; align-items: stretch; }
 .site-nav.header-nav .menu-children .menu-item { width: 100%; padding: .35rem .75rem; border-radius: 0; }
+.site-nav.header-nav .menu-children .menu-item:hover { background: var(--bg-active, #e8e0d0); }
 .site-nav.header-nav .menu-children .menu-children { top: 0; left: 100%; right: auto; margin-top: -1px; }
 /* Unsichtbare Bruecke ueber die Kante: Wer langsam vom Eltern- zum
    Kindpunkt wandert, verliert den Hover nicht mehr. */
 .site-nav.header-nav .menu-children .menu-children::before { content: ''; position: absolute; top: 0; left: -10px; width: 10px; height: 100%; }
+/* Passt das Flyout rechts nicht mehr ins Fenster, klappt es nach links auf.
+   Die Klasse setzt das Skript, sobald es die Breite gemessen hat. */
+@media (min-width: 721px) {
+  .site-nav.header-nav .menu-children .menu-item.dd-flip > .menu-children { left: auto; right: 100%; }
+  .site-nav.header-nav .menu-children .menu-item.dd-flip > .menu-children::before { left: auto; right: -10px; }
+}
 .site-nav.header-nav .menu-item:hover > .menu-children { opacity: 1; transform: translateY(0) translateX(var(--dd-shift, 0px)); pointer-events: auto; }
 .site-nav.header-nav .menu-item.has-children > .menu-title::after { content: ' ▾'; font-size: .8em; opacity: .7; }
 .site-nav .admin-link { color: var(--accent-color, #b8860b); }
