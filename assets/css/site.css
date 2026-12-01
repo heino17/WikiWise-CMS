@@ -71,16 +71,13 @@ main.container { flex: 1 0 auto; }
 .site-nav.header-nav .menu-children .menu-list { flex-direction: column; gap: 0; padding: 0; align-items: stretch; }
 .site-nav.header-nav .menu-children .menu-item { width: 100%; padding: .35rem .75rem; border-radius: 0; }
 .site-nav.header-nav .menu-children .menu-item:hover { background: var(--bg-active, #e8e0d0); }
-.site-nav.header-nav .menu-children .menu-children { top: 0; left: 100%; right: auto; margin-top: -1px; }
+/* Jede tiefere Ebene oeffnet nach rechts an der Kante ihres Elternpunkts,
+   auch auf schmalen Fenstern. Die Verschiebung der obersten Ebene darf
+   nicht doppelt wirken, deshalb hier immer 0. */
+.site-nav.header-nav .menu-children .menu-children { top: 0; left: 100%; right: auto; margin-top: -1px; --dd-shift: 0px; }
 /* Unsichtbare Bruecke ueber die Kante: Wer langsam vom Eltern- zum
    Kindpunkt wandert, verliert den Hover nicht mehr. */
 .site-nav.header-nav .menu-children .menu-children::before { content: ''; position: absolute; top: 0; left: -10px; width: 10px; height: 100%; }
-/* Passt das Flyout rechts nicht mehr ins Fenster, klappt es nach links auf.
-   Die Klasse setzt das Skript, sobald es die Breite gemessen hat. */
-@media (min-width: 721px) {
-  .site-nav.header-nav .menu-children .menu-item.dd-flip > .menu-children { left: auto; right: 100%; }
-  .site-nav.header-nav .menu-children .menu-item.dd-flip > .menu-children::before { left: auto; right: -10px; }
-}
 .site-nav.header-nav .menu-item:hover > .menu-children { opacity: 1; transform: translateY(0) translateX(var(--dd-shift, 0px)); pointer-events: auto; }
 .site-nav.header-nav .menu-item.has-children > .menu-title::after { content: ' ▾'; font-size: .8em; opacity: .7; }
 .site-nav .admin-link { color: var(--accent-color, #b8860b); }
@@ -96,11 +93,6 @@ main.container { flex: 1 0 auto; }
   .site-nav.header-nav .menu-title { white-space: normal; }
   .site-nav.header-nav .nav-right { margin-left: auto; flex-wrap: wrap; gap: .5rem; }
   .site-nav.header-nav .menu-children { left: auto; right: 0; min-width: 0; width: max-content; max-width: calc(100vw - 1rem); }
-  /* Auf schmalen Fenstern ist rechts kein Platz fuer ein Flyout. Das
-     Untermenue oeffnet deshalb unterhalb des gesamten Elternmenues und
-     nicht ueber dem naechsten Menuepunkt. */
-  .site-nav.header-nav .menu-children .menu-item.has-children { position: static; }
-  .site-nav.header-nav .menu-children .menu-children { left: 0; right: auto; top: 100%; margin-top: 0; }
 }
 .site-footer { margin-top: 2rem; padding: 1rem 2rem; border-top: 1px solid var(--border-color, #e5e5e5); color: var(--text-muted, #666); font-size: .9rem; flex-shrink: 0; min-height: 4.5rem; box-sizing: border-box; margin-left: calc(var(--sidebar-width, 250px) + 10px); transition: margin-left .2s ease; background: var(--bg-secondary, #fff); }
 body.sidebar-collapsed .site-footer { margin-left: 0; }
