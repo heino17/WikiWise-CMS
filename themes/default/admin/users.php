@@ -24,25 +24,25 @@
 </details>
 
 <h2>Vorhandene Benutzer</h2>
-<table class="table">
+<table class="table users-table">
     <thead><tr><th><?= e(t('username')) ?></th><th><?= e(t('role')) ?></th><th><?= e(t('email')) ?></th><th><?= e(t('actions')) ?></th></tr></thead>
     <tbody>
     <?php foreach (($users ?? []) as $uname => $u): ?>
         <tr>
-            <td><?= e($uname) ?></td>
-            <td><?= e($u['role'] ?? '') ?></td>
-            <td><?= e($u['email'] ?? '') ?></td>
-            <td>
+            <td data-label="<?= e(t('username')) ?>"><?= e($uname) ?></td>
+            <td data-label="<?= e(t('role')) ?>"><?= e($u['role'] ?? '') ?></td>
+            <td data-label="<?= e(t('email')) ?>"><?= e($u['email'] ?? '') ?></td>
+            <td data-label="<?= e(t('actions')) ?>">
                 <form method="post" action="<?= e(url('admin/users/save')) ?>" style="display:inline">
                     <?= csrf_field() ?>
                     <input type="hidden" name="original_username" value="<?= e($uname) ?>">
                     <input type="hidden" name="username" value="<?= e($uname) ?>">
-                    <select name="role">
+                    <select name="role" aria-label="<?= e(t('role')) ?>">
                         <option value="editor" <?= (($u['role'] ?? '') === 'editor') ? 'selected' : '' ?>><?= e(t('editor')) ?></option>
                         <option value="admin" <?= (($u['role'] ?? '') === 'admin') ? 'selected' : '' ?>><?= e(t('admin')) ?></option>
                     </select>
                     <input type="email" name="email" value="<?= e($u['email'] ?? '') ?>" placeholder="<?= e(t('email')) ?>">
-                    <input type="password" name="password" placeholder="<?= e(t('password')) ?> (optional)">
+                    <input type="password" name="password" aria-label="<?= e(t('password')) ?>" placeholder="<?= e(t('password')) ?> (optional)">
                     <button type="submit"><?= e(t('save')) ?></button>
                 </form>
                 <?php if ($uname !== (current_user()['username'] ?? '')): ?>
