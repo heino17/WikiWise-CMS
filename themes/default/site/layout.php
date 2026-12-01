@@ -177,8 +177,6 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         if (item.closest('.menu-children')) return;
         var dd = item.querySelector(':scope > .menu-children');
         if (!dd) return;
-        var kinder = dd.querySelectorAll('.menu-children');
-        kinder.forEach(function (k) { k.style.setProperty('--dd-shift', '0px'); });
         var place = function () {
             dd.style.setProperty('--dd-shift', '0px');
             var rect = dd.getBoundingClientRect();
@@ -190,25 +188,6 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         item.addEventListener('mouseenter', place);
         item.addEventListener('focusin', place);
         window.addEventListener('resize', place);
-    });
-
-    // Ein Flyout, das rechts aus dem Fenster laufen wuerde, klappt nach
-    // links auf. Sonst verdeckt eine Verschiebung den naechsten Menuepunkt.
-    document.querySelectorAll('.site-nav.header-nav .menu-children .menu-item.has-children').forEach(function (item) {
-        var dd = item.querySelector(':scope > .menu-children');
-        if (!dd) return;
-        var placeChild = function () {
-            item.classList.remove('dd-flip');
-            dd.style.setProperty('--dd-shift', '0px');
-            var rect = dd.getBoundingClientRect();
-            var platzLinks = item.getBoundingClientRect().left - PAD;
-            if (rect.right > sichtbareBreite() - PAD && platzLinks >= rect.width) {
-                item.classList.add('dd-flip');
-            }
-        };
-        item.addEventListener('mouseenter', placeChild);
-        item.addEventListener('focusin', placeChild);
-        window.addEventListener('resize', placeChild);
     });
 
     // Einfaches Ein-/Ausklappen der klassischen (nicht bearbeitbaren) Menüseiten.
