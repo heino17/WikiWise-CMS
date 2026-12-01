@@ -166,23 +166,49 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         window.addEventListener('resize', syncSidebarTop);
     }
 
-    // Breite Untermenues im Header so verschieben, dass sie im Fenster bleiben.
+    // Untermenues im Header so verschieben, dass sie im Fenster bleiben.
     // Auf schmalen Fenstern wuerden sie sonst links oder rechts herausragen.
+    // Gemessen wird die sichtbare Breite (clientWidth) ohne Scrollleiste.
+    var sichtbareBreite = function () { return document.documentElement.clientWidth; };
+    var PAD = 8;
     document.querySelectorAll('.site-nav.header-nav .menu-item.has-children').forEach(function (item) {
+        // Nur die oberste Ebene verschiebt sich; tiefere Ebenen bleiben an
+        // der Kante ihres Elternmenues und erben die Verschiebung nicht.
+        if (item.closest('.menu-children')) return;
         var dd = item.querySelector(':scope > .menu-children');
         if (!dd) return;
+        var kinder = dd.querySelectorAll('.menu-children');
+        kinder.forEach(function (k) { k.style.setProperty('--dd-shift', '0px'); });
         var place = function () {
             dd.style.setProperty('--dd-shift', '0px');
             var rect = dd.getBoundingClientRect();
-            var pad = 8;
             var shift = 0;
-            if (rect.right > window.innerWidth - pad) shift = window.innerWidth - pad - rect.right;
-            if (rect.left + shift < pad) shift = pad - rect.left;
+            if (rect.right > sichtbareBreite() - PAD) shift = sichtbareBreite() - PAD - rect.right;
+            if (rect.left + shift < PAD) shift = PAD - rect.left;
             dd.style.setProperty('--dd-shift', Math.round(shift) + 'px');
         };
         item.addEventListener('mouseenter', place);
         item.addEventListener('focusin', place);
         window.addEventListener('resize', place);
+    });
+
+    // Ein Flyout, das rechts aus dem Fenster laufen wuerde, klappt nach
+    // links auf. Sonst verdeckt eine Verschiebung den naechsten Menuepunkt.
+    document.querySelectorAll('.site-nav.header-nav .menu-children .menu-item.has-children').forEach(function (item) {
+        var dd = item.querySelector(':scope > .menu-children');
+        if (!dd) return;
+        var placeChild = function () {
+            item.classList.remove('dd-flip');
+            dd.style.setProperty('--dd-shift', '0px');
+            var rect = dd.getBoundingClientRect();
+            var platzLinks = item.getBoundingClientRect().left - PAD;
+            if (rect.right > sichtbareBreite() - PAD && platzLinks >= rect.width) {
+                item.classList.add('dd-flip');
+            }
+        };
+        item.addEventListener('mouseenter', placeChild);
+        item.addEventListener('focusin', placeChild);
+        window.addEventListener('resize', placeChild);
     });
 
     // Einfaches Ein-/Ausklappen der klassischen (nicht bearbeitbaren) Menüseiten.
