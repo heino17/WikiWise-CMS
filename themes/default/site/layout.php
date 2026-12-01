@@ -166,9 +166,10 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         window.addEventListener('resize', syncSidebarTop);
     }
 
-    // Untermenues im Header so verschieben, dass sie im Fenster bleiben.
-    // Auf schmalen Fenstern wuerden sie sonst links oder rechts herausragen.
-    // Gemessen wird die sichtbare Breite (clientWidth) ohne Scrollleiste.
+    // Das aufgeklappte Menue samt seiner Untermenues so verschieben, dass
+    // alles im Fenster bleibt. Auf schmalen Fenstern wuerde sonst der
+    // rechts aufgehende Fluegel herausragen. Gemessen wird die sichtbare
+    // Breite (clientWidth) ohne Scrollleiste.
     var sichtbareBreite = function () { return document.documentElement.clientWidth; };
     var PAD = 8;
     document.querySelectorAll('.site-nav.header-nav .menu-item.has-children').forEach(function (item) {
@@ -177,11 +178,16 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         if (item.closest('.menu-children')) return;
         var dd = item.querySelector(':scope > .menu-children');
         if (!dd) return;
+        var fluegel = dd.querySelectorAll('.menu-children');
         var place = function () {
             dd.style.setProperty('--dd-shift', '0px');
             var rect = dd.getBoundingClientRect();
+            var rechts = rect.right;
+            fluegel.forEach(function (f) {
+                rechts = Math.max(rechts, f.getBoundingClientRect().right);
+            });
             var shift = 0;
-            if (rect.right > sichtbareBreite() - PAD) shift = sichtbareBreite() - PAD - rect.right;
+            if (rechts > sichtbareBreite() - PAD) shift = sichtbareBreite() - PAD - rechts;
             if (rect.left + shift < PAD) shift = PAD - rect.left;
             dd.style.setProperty('--dd-shift', Math.round(shift) + 'px');
         };
