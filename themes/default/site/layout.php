@@ -151,6 +151,21 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         });
     }
 
+    // Sidebar unter dem Header halten. Die Hoehe wird gemessen, weil der
+    // Header je nach Menue umbrechen kann; ist er nicht sticky, wandert die
+    // Sidebar beim Scrollen nach oben, sobald der Header aus dem Bild ist.
+    var header = document.querySelector('.site-header');
+    if (sidebar && header) {
+        var rootStyle = document.documentElement.style;
+        var syncSidebarTop = function () {
+            var top = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+            rootStyle.setProperty('--sidebar-top', top + 'px');
+        };
+        syncSidebarTop();
+        window.addEventListener('scroll', syncSidebarTop, { passive: true });
+        window.addEventListener('resize', syncSidebarTop);
+    }
+
     // Einfaches Ein-/Ausklappen der klassischen (nicht bearbeitbaren) Menüseiten.
     document.querySelectorAll('.sidebar-nav ul.menu-list .menu-toggle').forEach(function (t) {
         t.addEventListener('click', function (e) {

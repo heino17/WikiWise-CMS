@@ -6,13 +6,15 @@ main.container { flex: 1 0 auto; }
 .site-layout { display: flex; gap: 0; max-width: none; width: 100%; margin: 0; padding: 1rem 2rem 1rem 0; align-items: flex-start; flex: 1 0 auto; min-height: 0; }
 .site-content { flex: 1; min-width: 0; padding-left: 2rem; margin-left: calc(var(--sidebar-width, 250px) + 10px); transition: margin-left .2s ease; }
 .site-sidebar.collapsed + .site-content { margin-left: 0; }
-.site-sidebar { width: var(--sidebar-width, 250px); max-width: 100%; min-width: 0; background: transparent; border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .75rem; position: fixed; left: 0; top: 0; height: 100vh; max-height: 100vh; transition: width .2s ease; overflow: visible; z-index: 90; }
+/* --sidebar-top setzt das Skript auf die gemessene Header-Hoehe. Damit
+   beginnt die Sidebar unter dem Header - egal ob er sticky ist, umbricht
+   oder beim Scrollen verschwindet. Ohne Skript bleibt der alte 4rem-Wert. */
+.site-sidebar { width: var(--sidebar-width, 250px); max-width: 100%; min-width: 0; background: transparent; border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .75rem; position: fixed; left: 0; top: var(--sidebar-top, 4rem); height: calc(100vh - var(--sidebar-top, 4rem)); max-height: calc(100vh - var(--sidebar-top, 4rem)); transition: width .2s ease; overflow: visible; z-index: 90; }
 .site-sidebar.collapsed {
   width: 0;
   padding: 0;
   border: none;
 }
-.site-header.sticky ~ .site-layout .site-sidebar { top: 4rem; height: calc(100vh - 4rem); max-height: calc(100vh - 4rem); }
 .site-sidebar.collapsed .sidebar-content { display: none; }
 /* Fähnchen an der Innenkante der Sidebar: left:100% heisst "an ihrem
    rechten Rand". Dadurch wandert es beim Ein- und Ausklappen mit und
