@@ -4,6 +4,19 @@ $editorPalette = current_palette();
 $editorBodyClass = palette_body_class($editorPalette, $editorDark, '', $settings);
 $editorCustom = palette_css_vars($settings, $editorDark, true, $editorPalette);
 $editorStyle = $editorCustom !== '' ? 'body.custom-palette { ' . $editorCustom . ' }' : '';
+
+// Schlagworte dieser Seite und die Vorschlaege aus derselben Sprache.
+$pageTags = normalize_tags($page['tags'] ?? []);
+$tagLang = (string)($page['lang'] ?? ($settings['default_lang'] ?? 'de'));
+$allTags = all_page_tags($pages ?? [], $tagLang);
+$tagJson = json_encode(array_values($allTags), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);
+if ($tagJson === false) {
+    $tagJson = '[]';
+}
+$tagRemoveJson = json_encode(t('tag_remove'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+if ($tagRemoveJson === false) {
+    $tagRemoveJson = '"×"';
+}
 ?>
 <h1><?= $page ? 'Seite bearbeiten' : 'Neue Seite' ?></h1>
 <form method="post" action="<?= e(url('admin/pages/save')) ?>">
@@ -55,6 +68,17 @@ $editorStyle = $editorCustom !== '' ? 'body.custom-palette { ' . $editorCustom .
                 <input type="text" name="translations[<?= e($l) ?>]" value="<?= e($page['translations'][$l] ?? '') ?>">
             </label>
         <?php endforeach; ?>
+    </div>
+
+    <div class="tag-field-row">
+        <label class="tag-field-label" for="tag-input"><?= e(t('tags')) ?></label>
+        <div class="tags-editor" data-tags-editor>
+            <span class="tag-feld">
+                <input type="text" class="tag-input" id="tag-input" name="tags" value="<?= e(implode(', ', $pageTags)) ?>" placeholder="<?= e(t('tags_placeholder')) ?>" aria-label="<?= e(t('tags')) ?>" aria-autocomplete="list" aria-expanded="false" aria-controls="tag-suggestions" autocomplete="off">
+                <ul class="tag-vorschlaege" id="tag-suggestions" role="listbox" aria-label="<?= e(t('tag_suggestions')) ?>" hidden></ul>
+            </span>
+        </div>
+        <p class="form-hint"><?= e(t('tags_hint')) ?></p>
     </div>
 
     <label>Inhalt
@@ -126,4 +150,185 @@ tinymce.init({
         xhr.send(formData);
     })
 });
+</script>
+<script>
+// Schlagwort-Feld: Die vorhandenen Schlagworte aus dem kommagetrennten Feld
+// werden zu Pillen. Das Feld selbst bleibt das Eingabefeld fuer neue; beim
+// Absenden wird der Pillen-Stand wieder hineingeschrieben. Ohne JavaScript
+// bleibt es ein normales, kommagetrenntes Textfeld.
+(function () {
+    var editor = document.querySelector('[data-tags-editor]');
+    if (!editor) return;
+    var input = editor.querySelector('.tag-input');
+    var field = editor.querySelector('.tag-feld');
+    var list = editor.querySelector('.tag-vorschlaege');
+    if (!input || !field || !list) return;
+
+    var allTags = <?= $tagJson ?>;
+    var removeLabel = <?= $tagRemoveJson ?>;
+    var active = -1;
+    var currentSuggestions = [];
+
+    function lower(s) { return String(s).toLocaleLowerCase('de'); }
+    function pillTags() {
+        return Array.prototype.slice.call(editor.querySelectorAll('.tag-pill')).map(function (p) {
+            return p.getAttribute('data-tag') || '';
+        });
+    }
+    function same(a, b) { return lower(a) === lower(b); }
+
+    function makePill(tag) {
+        var pill = document.createElement('span');
+        pill.className = 'tag-pill';
+        pill.setAttribute('data-tag', tag);
+        var text = document.createElement('span');
+        text.className = 'tag-pill-text';
+        text.textContent = tag;
+        var x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'tag-pill-x';
+        x.title = removeLabel;
+        x.setAttribute('aria-label', removeLabel);
+        x.textContent = '×';
+        pill.appendChild(text);
+        pill.appendChild(x);
+        editor.insertBefore(pill, field);
+    }
+
+    function add(raw, silent) {
+        String(raw == null ? '' : raw).split(',').forEach(function (part) {
+            var tag = part.replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50).trim();
+            if (!tag) return;
+            if (pillTags().some(function (t) { return same(t, tag); })) return;
+            makePill(tag);
+        });
+        if (!silent) {
+            input.value = '';
+            close();
+        }
+    }
+
+    function remove(pill) {
+        if (pill && pill.parentNode) pill.parentNode.removeChild(pill);
+        if (document.activeElement === input) {
+            render();
+            show();
+        } else {
+            close();
+        }
+    }
+
+    function render() {
+        var q = lower(input.value.trim());
+        var used = pillTags();
+        currentSuggestions = allTags.filter(function (tag) {
+            if (used.some(function (t) { return same(t, tag); })) return false;
+            return !q || lower(tag).indexOf(q) >= 0;
+        });
+        list.innerHTML = '';
+        currentSuggestions.forEach(function (tag, i) {
+            var li = document.createElement('li');
+            li.className = 'tag-vorschlag' + (i === active ? ' tag-vorschlag-aktiv' : '');
+            li.id = 'tag-option-' + i;
+            li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', i === active ? 'true' : 'false');
+            li.textContent = tag;
+            li.addEventListener('mousedown', function (e) {
+                e.preventDefault();
+                add(tag);
+                input.focus();
+            });
+            list.appendChild(li);
+        });
+        if (active >= 0) {
+            input.setAttribute('aria-activedescendant', 'tag-option-' + active);
+        } else {
+            input.removeAttribute('aria-activedescendant');
+        }
+    }
+
+    function show() {
+        var has = currentSuggestions.length > 0;
+        list.hidden = !has;
+        input.setAttribute('aria-expanded', has ? 'true' : 'false');
+    }
+
+    function close() {
+        list.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-activedescendant');
+        active = -1;
+    }
+
+    function open() {
+        render();
+        show();
+    }
+
+    input.addEventListener('focus', open);
+    input.addEventListener('input', function () {
+        active = -1;
+        render();
+        show();
+    });
+    input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            if (active >= 0 && currentSuggestions[active]) {
+                add(currentSuggestions[active]);
+                input.focus();
+            } else {
+                add(input.value);
+            }
+        } else if (e.key === ',' || e.key === ';') {
+            e.preventDefault();
+            add(input.value);
+        } else if (e.key === 'ArrowDown') {
+            if (list.hidden) { render(); show(); }
+            if (!currentSuggestions.length) return;
+            e.preventDefault();
+            active = Math.min(active + 1, currentSuggestions.length - 1);
+            render();
+            show();
+        } else if (e.key === 'ArrowUp') {
+            if (list.hidden) { render(); show(); }
+            if (!currentSuggestions.length) return;
+            e.preventDefault();
+            active = Math.max(active - 1, 0);
+            render();
+            show();
+        } else if (e.key === 'Escape') {
+            close();
+        }
+    });
+    input.addEventListener('blur', function () {
+        // Kurz warten, damit ein Klick auf einen Vorschlag noch ankommt.
+        window.setTimeout(function () {
+            if (document.activeElement === input) return;
+            close();
+            if (input.value.trim() !== '') add(input.value);
+        }, 120);
+    });
+
+    editor.addEventListener('click', function (e) {
+        var x = e.target.closest ? e.target.closest('.tag-pill-x') : null;
+        if (!x) return;
+        e.preventDefault();
+        remove(x.closest('.tag-pill'));
+    });
+
+    var form = input.form;
+    if (form) {
+        form.addEventListener('submit', function () {
+            if (input.value.trim() !== '') add(input.value, true);
+            input.value = pillTags().join(', ');
+        });
+    }
+
+    // Vorhandene Schlagworte in Pillen umwandeln; danach ist das Feld leer
+    // und nimmt das naechste Schlagwort auf.
+    if (input.value.trim() !== '') add(input.value, true);
+    input.value = '';
+    close();
+})();
 </script>

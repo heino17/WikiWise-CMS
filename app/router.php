@@ -431,6 +431,11 @@ function handle_admin_page_save(): void
     if ($originalSlug !== '' && isset($pages[$originalSlug])) {
         $created = (string)($pages[$originalSlug]['created'] ?? $now);
     }
+    // Schlagworte: Das Editorfeld schickt sie kommagetrennt. Fehlt das Feld
+    // ganz (z. B. altes Formular), bleiben die bisherigen erhalten.
+    $tags = array_key_exists('tags', $_POST)
+        ? normalize_tags($_POST['tags'])
+        : normalize_tags($pages[$originalSlug]['tags'] ?? []);
     if ($originalSlug !== '' && $originalSlug !== $slug) {
         unset($pages[$originalSlug]);
     }
@@ -447,6 +452,7 @@ function handle_admin_page_save(): void
         'lang' => $lang,
         'translations' => $translations,
         'content' => $content,
+        'tags' => $tags,
         'status' => $status,
         'show_in_header' => $showHeader,
         'show_in_sidebar' => $showSidebar,

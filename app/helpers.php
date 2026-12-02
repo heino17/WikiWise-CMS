@@ -172,6 +172,110 @@ function request_path(): string
     return $uri;
 }
 
+/**
+ * Schlagworte in eine saubere, eindeutige Liste bringen.
+ *
+ * Akzeptiert einen Text (getrennt durch Komma, Semikolon oder Zeilenumbruch)
+ * oder ein Array. Leere Werte fallen weg, doppelte Eintraege werden ohne
+ * Ruecksicht auf Gross-/Kleinschreibung entfernt; die Reihenfolge des ersten
+ * Vorkommens bleibt erhalten. Ein Schlagwort darf hoechstens 50 Zeichen lang
+ * sein, eine Seite hoechstens 30 Schlagworte tragen.
+ */
+function normalize_tags(mixed $raw): array
+{
+    $items = [];
+    $collect = function ($value) use (&$collect, &$items): void {
+        if (is_array($value)) {
+            foreach ($value as $item) {
+                $collect($item);
+            }
+            return;
+        }
+        if (!is_string($value) && !is_int($value) && !is_float($value)) {
+            return;
+        }
+        $parts = preg_split('/[,;\r\n]+/u', (string)$value);
+        if ($parts === false) {
+            $parts = [(string)$value];
+        }
+        foreach ($parts as $part) {
+            $items[] = $part;
+        }
+    };
+    $collect($raw);
+
+    $tags = [];
+    $seen = [];
+    foreach ($items as $item) {
+        $tag = trim((string)$item);
+        $tag = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $tag) ?? $tag;
+        $tag = preg_replace('/\s+/u', ' ', $tag) ?? $tag;
+        $tag = trim($tag);
+        if ($tag === '') {
+            continue;
+        }
+        $tag = function_exists('mb_substr') ? mb_substr($tag, 0, 50, 'UTF-8') : substr($tag, 0, 50);
+        $tag = trim($tag);
+        if ($tag === '') {
+            continue;
+        }
+        $key = function_exists('mb_strtolower') ? mb_strtolower($tag, 'UTF-8') : strtolower($tag);
+        if (isset($seen[$key])) {
+            continue;
+        }
+        $seen[$key] = true;
+        $tags[] = $tag;
+        if (count($tags) >= 30) {
+            break;
+        }
+    }
+    return $tags;
+}
+
+/**
+ * Sortierschluessel fuer Schlagworte: Kleinschreibung und Umlaute wie ihre
+ * Grundbuchstaben, damit „Ärger“ bei A einsortiert wird und nicht hinter Z.
+ */
+function tag_sort_key(string $tag): string
+{
+    $key = function_exists('mb_strtolower') ? mb_strtolower($tag, 'UTF-8') : strtolower($tag);
+    return strtr($key, [
+        'ä' => 'a', 'ö' => 'o', 'ü' => 'u', 'ß' => 'ss',
+        'á' => 'a', 'à' => 'a', 'â' => 'a', 'ã' => 'a', 'å' => 'a',
+        'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e',
+        'í' => 'i', 'ì' => 'i', 'î' => 'i', 'ï' => 'i',
+        'ó' => 'o', 'ò' => 'o', 'ô' => 'o', 'õ' => 'o', 'ø' => 'o',
+        'ú' => 'u', 'ù' => 'u', 'û' => 'u',
+        'ñ' => 'n', 'ç' => 'c',
+    ]);
+}
+
+/**
+ * Alle vergebenen Schlagworte, alphabetisch und ohne Doppelte.
+ * $lang leer = alle Sprachen; sonst nur Seiten dieser Sprache.
+ */
+function all_page_tags(array $pages, string $lang = ''): array
+{
+    $seen = [];
+    foreach ($pages as $p) {
+        if (!is_array($p)) {
+            continue;
+        }
+        if ($lang !== '' && (string)($p['lang'] ?? 'de') !== $lang) {
+            continue;
+        }
+        foreach (normalize_tags($p['tags'] ?? []) as $tag) {
+            $key = function_exists('mb_strtolower') ? mb_strtolower($tag, 'UTF-8') : strtolower($tag);
+            if (!isset($seen[$key])) {
+                $seen[$key] = $tag;
+            }
+        }
+    }
+    $tags = array_values($seen);
+    usort($tags, fn(string $a, string $b): int => tag_sort_key($a) <=> tag_sort_key($b));
+    return $tags;
+}
+
 function normalize_page(array $p): array
 {
     if (!isset($p['show_in_header'])) {
@@ -193,6 +297,7 @@ function normalize_page(array $p): array
     if (!isset($p['translations']) || !is_array($p['translations'])) {
         $p['translations'] = [];
     }
+    $p['tags'] = normalize_tags($p['tags'] ?? []);
     $p['in_menu'] = $p['show_in_header'] || $p['show_in_sidebar'] || $p['show_in_footer'];
     $p['menu_label'] = (string)($p['title'] ?? '');
     return $p;
