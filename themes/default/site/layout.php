@@ -30,9 +30,6 @@ $riverHomeSlug = home_slug_for_lang((string)$GLOBALS['WW_CURRENT_LANG']);
 if ($riverCurrentSlug !== '' && $riverCurrentSlug === $riverHomeSlug) {
     $riverCurrentSlug = '';
 }
-$riverHref = $riverActive
-    ? url($riverCurrentSlug !== '' ? $riverCurrentSlug : '/')
-    : url('fluss' . ($riverCurrentSlug !== '' ? '?from=' . urlencode($riverCurrentSlug) : ''));
 $riverCloseLabel = t('river_close');
 $riverOpenLabel = t('river_open');
 ?>
@@ -121,7 +118,16 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                 <?= render_menu_tree(menu_pages('header'), null, false, $activeSlug) ?>
                 <div class="nav-right">
                     <?php $isDark = current_dark_mode(); $fromSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
-                    <a class="river-toggle<?= $riverActive ? ' is-active' : '' ?>" href="<?= e($riverHref) ?>" title="<?= e($riverActive ? $riverCloseLabel : $riverOpenLabel) ?>" aria-label="<?= e($riverActive ? $riverCloseLabel : $riverOpenLabel) ?>"<?= $riverActive ? ' aria-current="page"' : '' ?>>🌊 <span class="river-text"><?= e(t('river_button')) ?></span></a>
+                    <?php // Fluss-Knopf wie im Muster: ein echter Button mit
+                          // aria-pressed. Das Formular drumherum macht ihn
+                          // auch ohne JavaScript bedienbar (GET auf /fluss bzw.
+                          // zurueck auf die Ausgangsseite). ?>
+                    <form class="kopf-fluss-form" method="get" action="<?= e($riverActive ? url($riverCurrentSlug !== '' ? $riverCurrentSlug : '/') : url('fluss')) ?>">
+                        <?php if (!$riverActive && $riverCurrentSlug !== ''): ?>
+                            <input type="hidden" name="from" value="<?= e($riverCurrentSlug) ?>">
+                        <?php endif; ?>
+                        <button type="submit" class="new-page-btn kopf-fluss" title="<?= e($riverActive ? $riverCloseLabel : $riverOpenLabel) ?>" aria-label="<?= e($riverActive ? $riverCloseLabel : $riverOpenLabel) ?>" aria-pressed="<?= $riverActive ? 'true' : 'false' ?>">🌊 <span class="kopf-text"><?= e(t('river_button')) ?></span></button>
+                    </form>
                     <a class="theme-toggle" href="<?= e(url('theme/mode?to=' . ($isDark ? 'light' : 'dark') . '&from=' . urlencode($fromSlug))) ?>" title="Hell/Dunkel umschalten">
                         <?= $isDark ? '🌙' : '☀️' ?>
                     </a>
