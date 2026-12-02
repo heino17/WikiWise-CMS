@@ -264,6 +264,7 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
     // Breite (clientWidth) ohne Scrollleiste.
     var sichtbareBreite = function () { return document.documentElement.clientWidth; };
     var PAD = 8;
+    var platzierer = [];
     document.querySelectorAll('.site-nav.header-nav .menu-item.has-children').forEach(function (item) {
         // Nur die oberste Ebene verschiebt sich; tiefere Ebenen bleiben an
         // der Kante ihres Elternmenues und erben die Verschiebung nicht.
@@ -287,11 +288,27 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         item.addEventListener('focusin', place);
         window.addEventListener('resize', place);
         window.addEventListener('load', place);
+        platzierer.push(place);
         // Auch im zugeklappten Zustand einmal messen: Das unsichtbare
         // Untermenue ragt sonst rechts heraus und erzeugt einen
         // waagerechten Scrollbalken, obwohl es gar nicht offen ist.
         place();
     });
+    // Bricht der Header erst nach dem Skript um (Schrift, Bild, spaete
+    // Breitaenderung), wird die Verschiebung noch einmal berechnet.
+    var neuMessen = function () {
+        platzierer.forEach(function (f) { f(); });
+    };
+    window.addEventListener('pageshow', neuMessen);
+    if (window.requestAnimationFrame) {
+        requestAnimationFrame(neuMessen);
+    }
+    if (window.ResizeObserver) {
+        var beobachter = new ResizeObserver(neuMessen);
+        document.querySelectorAll('.site-nav.header-nav .menu-item.has-children').forEach(function (i) {
+            beobachter.observe(i);
+        });
+    }
 
     // Einfaches Ein-/Ausklappen der klassischen (nicht bearbeitbaren) Menüseiten.
     document.querySelectorAll('.sidebar-nav ul.menu-list .menu-toggle').forEach(function (t) {
