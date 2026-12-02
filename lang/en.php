@@ -64,6 +64,7 @@ return [
     'river_tag_empty' => 'No page has this tag.',
     'river_filter_apply' => 'Filter',
     'tag_open' => 'Show pages with this tag',
+    'lang_unavailable' => 'There are no published pages in this language yet.',
     'slug_reserved' => 'This slug is reserved for a system page.',
     'install' => 'Installation',
     'install_intro' => 'First start – please create an admin account.',

@@ -154,7 +154,16 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                         <?php foreach ($langs as $l): ?>
                             <?php
                             $fromSlug = ($currentPage && isset($currentPage['slug'])) ? (string)$currentPage['slug'] : '';
-                            $href = url('lang/switch?to=' . urlencode($l) . '&from=' . urlencode($fromSlug));
+                            $langQuery = ['to' => $l, 'from' => $fromSlug];
+                            // Im Fluss bleibt die Sprachwahl in der Fluss-Ansicht
+                            // und nimmt den aktiven Schlagwort-Filter mit.
+                            if ($riverActive) {
+                                $langQuery['view'] = 'fluss';
+                                if (isset($riverTag) && (string)$riverTag !== '') {
+                                    $langQuery['tag'] = (string)$riverTag;
+                                }
+                            }
+                            $href = url('lang/switch?' . http_build_query($langQuery, '', '&', PHP_QUERY_RFC3986));
                             $selected = ($currentPage && ($currentPage['lang'] ?? '') === $l);
                             ?>
                             <option value="<?= e($href) ?>" <?= $selected ? 'selected' : '' ?> <?= $href === '' ? 'disabled' : '' ?>><?= e($langLabels[$l] ?? $l) ?></option>
