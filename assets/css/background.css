@@ -40,10 +40,36 @@ body.hat-hintergrund.admin-body fieldset { background: transparent; }
 /* Sticky-Kopf: am Seitenanfang durchsichtig, ab dem ersten Scrollen
    milchig. So bleibt das Hintergrundbild oben klar sichtbar, waehrend
    darunterlaufender Inhalt hinter dem Kopf verschwindet.
-   Die Deckkraft bestimmt, wie stark das Bild noch durchkommt. */
-body.hat-hintergrund .site-header.sticky.is-scrolled {
+   Der Frost liegt auf einer eigenen Schicht (::before), damit sich nur
+   ihre Deckkraft aendert. Die Deckkraft bestimmt, wie stark das Bild noch
+   durchkommt. */
+body.hat-hintergrund .site-header.sticky::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background: var(--bg-secondary, #fff);
     background: color-mix(in srgb, var(--bg-secondary, #fff) 78%, transparent);
     -webkit-backdrop-filter: blur(14px) saturate(1.05);
     backdrop-filter: blur(14px) saturate(1.05);
+    opacity: 0;
+}
+
+/* Mit JavaScript: die Scroll-Klasse blendet den Frost ein (Rueckfall fuer
+   Browser ohne Scroll-Animation). */
+body.hat-hintergrund .site-header.sticky.is-scrolled::before { opacity: 1; }
+
+/* Ohne JavaScript: der Scroll-Verlauf steuert die Deckkraft direkt in CSS.
+   Damit funktioniert der Frost auch bei abgeschaltetem Skript. */
+@keyframes kopf-frost {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@supports (animation-timeline: scroll()) {
+    body.hat-hintergrund .site-header.sticky::before {
+        animation: kopf-frost linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 60px;
+    }
 }
