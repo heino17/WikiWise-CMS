@@ -88,10 +88,12 @@ body.sidebar-drawer-open { overflow: hidden; }
 .site-nav.header-nav .menu-item.has-children > .menu-title::after { content: ' ▾'; font-size: .8em; opacity: .7; }
 .site-nav .admin-link { color: var(--accent-color, #b8860b); }
 
-/* Schmale Fenster/Phones: Der Header bricht in zwei Zeilen um (Titel oben,
+/* Schmale Fenster/Tablets: Der Header bricht in zwei Zeilen um (Titel oben,
    Menue und Schalter darunter). Ohne das quetscht der Titel auf wenige
-   Pixel zusammen und die nowrap-Navigation schiebt die Seite seitlich weg. */
-@media (max-width: 720px) {
+   Pixel zusammen und die nowrap-Navigation schiebt die Seite seitlich weg.
+   Die Grenze liegt ueber der Drawer-Grenze, weil die Kopfzeile schon ab
+   etwa 830 px nicht mehr in eine Zeile passt. */
+@media (max-width: 900px) {
   .site-header .container { flex-wrap: wrap; row-gap: .25rem; padding-left: 1rem; padding-right: 1rem; }
   .brand { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; }
   .site-nav.header-nav { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; justify-content: flex-start; gap: .5rem; }
