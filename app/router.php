@@ -307,6 +307,28 @@ function show_river(): void
     // Reihenfolge wie im Seitenbaum: Eltern vor Kindern, Geschwister nach
     // ihrem order-Wert. Das ist dieselbe Folge wie in der Seitenleiste.
     $riverPages = page_tree_items($published);
+    // Schlagwort-Filter: Die Auswahl kommt aus den Seiten dieser Sprache.
+    // Gross-/Kleinschreibung wird verglichen, ausgegeben wird die Schreibweise
+    // des ersten Vorkommens.
+    $riverAllTags = all_page_tags($published, $lang);
+    $riverTag = '';
+    $tagParam = trim((string)($_GET['tag'] ?? ''));
+    if ($tagParam !== '') {
+        foreach ($riverAllTags as $candidate) {
+            $a = function_exists('mb_strtolower') ? mb_strtolower($candidate, 'UTF-8') : strtolower($candidate);
+            $b = function_exists('mb_strtolower') ? mb_strtolower($tagParam, 'UTF-8') : strtolower($tagParam);
+            if ($a === $b) {
+                $riverTag = $candidate;
+                break;
+            }
+        }
+    }
+    if ($riverTag !== '') {
+        $riverPages = array_values(array_filter(
+            $riverPages,
+            fn(array $p): bool => page_has_tag($p, $riverTag)
+        ));
+    }
     // Ruecksprung-Link nur auf eine vorhandene, veroeffentlichte Seite legen.
     $from = trim((string)($_GET['from'] ?? ''));
     if ($from === '' || !isset($published[$from])) {
@@ -315,6 +337,8 @@ function show_river(): void
     render(theme_path('site', 'river'), [
         'settings' => $settings,
         'riverPages' => $riverPages,
+        'riverAllTags' => $riverAllTags,
+        'riverTag' => $riverTag,
         'riverFrom' => $from,
         'riverLang' => $lang,
     ], theme_path('site', 'layout'));
