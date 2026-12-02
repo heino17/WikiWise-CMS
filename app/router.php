@@ -85,32 +85,75 @@ if (!users_exist()) {
 if ($path === '/lang/switch') {
     $to = (string)($_GET['to'] ?? '');
     $from = (string)($_GET['from'] ?? '');
-    if (in_array($to, available_langs(), true)) {
+    $view = (string)($_GET['view'] ?? '');
+    if (!in_array($to, available_langs(), true)) {
+        redirect(url('/'));
+        exit;
+    }
+
+    // Im Admin wechselt nur die Oberflaechensprache; dort darf das auch
+    // funktionieren, wenn es fuer die Sprache noch keine Seiten gibt.
+    if (isset($_GET['redirect']) && $_GET['redirect'] === 'admin') {
         $_SESSION['lang'] = $to;
         setcookie('ww_lang', $to, time() + 365 * 24 * 3600, '/');
-        $pages = read_pages();
-        $redirectSlug = null;
-        if ($from !== '' && isset($pages[$from])) {
-            $translation = $pages[$from]['translations'][$to] ?? null;
-            if (is_string($translation) && $translation !== '' && isset($pages[$translation])) {
-                $redirectSlug = $translation;
+        redirect(url('admin'));
+        exit;
+    }
+
+    $pages = read_pages();
+    $redirectSlug = null;
+    if ($from !== '' && isset($pages[$from])) {
+        $translation = $pages[$from]['translations'][$to] ?? null;
+        // Nur auf eine Uebersetzung springen, die wirklich in der Zielsprache
+        // veroeffentlicht ist. Sonst landete man z. B. auf einer deutschen
+        // Seite, waehrend die Oberflaeche auf Englisch steht.
+        if (is_string($translation) && $translation !== ''
+            && isset($pages[$translation])
+            && (string)($pages[$translation]['lang'] ?? 'de') === $to
+            && ($pages[$translation]['status'] ?? '') === 'published') {
+            $redirectSlug = $translation;
+        }
+    }
+    if ($redirectSlug === null) {
+        $redirectSlug = home_slug_for_lang($to);
+    }
+
+    // Gibt es in der Zielsprache keine Seite, bleibt die Sprache unveraendert.
+    // Sonst waeren Oberflaeche und angezeigte Seite dauerhaft unterschiedlich.
+    if ($redirectSlug === null || !isset($pages[$redirectSlug])) {
+        flash('error', t('lang_unavailable'));
+        if ($view === 'fluss') {
+            redirect(url('fluss'));
+        } elseif ($from !== '' && isset($pages[$from])) {
+            redirect(url($from));
+        }
+        redirect(url('/'));
+        exit;
+    }
+
+    $_SESSION['lang'] = $to;
+    setcookie('ww_lang', $to, time() + 365 * 24 * 3600, '/');
+
+    // Aus dem Fluss heraus bleibt man im Fluss; ein Filter wird nur
+    // mitgenommen, wenn es das Schlagwort in der Zielsprache gibt.
+    if ($view === 'fluss') {
+        $tag = trim((string)($_GET['tag'] ?? ''));
+        $keep = '';
+        if ($tag !== '') {
+            $needle = function_exists('mb_strtolower') ? mb_strtolower($tag, 'UTF-8') : strtolower($tag);
+            foreach (all_page_tags($pages, $to) as $candidate) {
+                $key = function_exists('mb_strtolower') ? mb_strtolower($candidate, 'UTF-8') : strtolower($candidate);
+                if ($key === $needle) {
+                    $keep = $candidate;
+                    break;
+                }
             }
         }
-        if ($redirectSlug === null) {
-            $redirectSlug = home_slug_for_lang($to);
-        }
-        if (isset($_GET['redirect']) && $_GET['redirect'] === 'admin') {
-            redirect(url('admin'));
-        } elseif (is_string($redirectSlug) && $redirectSlug !== '' && isset($pages[$redirectSlug])) {
-            redirect(url($redirectSlug));
-        } elseif (is_logged_in()) {
-            redirect(url('admin'));
-        } else {
-            redirect(url('/'));
-        }
-    } else {
-        redirect(url('/'));
+        redirect(url('fluss' . ($keep !== '' ? '?tag=' . urlencode($keep) : '')));
+        exit;
     }
+
+    redirect(url($redirectSlug));
     exit;
 }
 
@@ -399,20 +442,31 @@ function handle_admin_page_save(): void
         $status = 'draft';
     }
     $settings = read_settings();
-    $lang = trim((string)($_POST['lang'] ?? ($settings['default_lang'] ?? 'de')));
+    $pages = read_pages();
+    $existingPage = ($originalSlug !== '' && isset($pages[$originalSlug]) && is_array($pages[$originalSlug]))
+        ? $pages[$originalSlug]
+        : null;
+    // Fehlt das Sprachfeld (z. B. bei einem alten/abgeschnittenen Formular),
+    // bleibt die Sprache der Seite erhalten statt auf Deutsch zurueckzufallen.
+    $langFallback = $existingPage !== null
+        ? (string)($existingPage['lang'] ?? ($settings['default_lang'] ?? 'de'))
+        : (string)($settings['default_lang'] ?? 'de');
+    $lang = trim((string)($_POST['lang'] ?? $langFallback));
     if (!in_array($lang, (array)($settings['languages'] ?? ['de', 'en']), true)) {
-        $lang = (string)($settings['default_lang'] ?? 'de');
+        $lang = $langFallback;
     }
     $translations = [];
-    $postedTranslations = $_POST['translations'] ?? [];
-    if (is_array($postedTranslations)) {
-        foreach ($postedTranslations as $tlang => $tslug) {
+    if (array_key_exists('translations', $_POST) && is_array($_POST['translations'])) {
+        foreach ($_POST['translations'] as $tlang => $tslug) {
             $tlang = (string)$tlang;
             $tslug = trim((string)$tslug);
             if ($tslug !== '' && valid_slug($tslug)) {
                 $translations[$tlang] = $tslug;
             }
         }
+    } elseif ($existingPage !== null && is_array($existingPage['translations'] ?? null)) {
+        // Kein Uebersetzungsfeld im Formular: bestehende Zuordnungen behalten.
+        $translations = $existingPage['translations'];
     }
     $showHeader = isset($_POST['show_in_header']);
     $showSidebar = isset($_POST['show_in_sidebar']);
@@ -442,24 +496,32 @@ function handle_admin_page_save(): void
         return;
     }
 
+    // Eine Seite kann nicht ihre eigene Uebersetzung sein, und die
+    // Uebersetzungsliste gilt nur fuer andere Sprachen.
+    unset($translations[$lang]);
+    foreach ($translations as $tlang => $tslug) {
+        if ($tslug === $slug) {
+            unset($translations[$tlang]);
+        }
+    }
+
     $now = now_iso();
     if ($originalSlug === '' && $order <= 0) {
         $max = 0;
-        foreach (read_pages() as $pp) {
+        foreach ($pages as $pp) {
             $max = max($max, (int)($pp['order'] ?? 0));
         }
         $order = $max + 10;
     }
-    $pages = read_pages();
     $created = $now;
-    if ($originalSlug !== '' && isset($pages[$originalSlug])) {
-        $created = (string)($pages[$originalSlug]['created'] ?? $now);
+    if ($existingPage !== null) {
+        $created = (string)($existingPage['created'] ?? $now);
     }
     // Schlagworte: Das Editorfeld schickt sie kommagetrennt. Fehlt das Feld
     // ganz (z. B. altes Formular), bleiben die bisherigen erhalten.
     $tags = array_key_exists('tags', $_POST)
         ? normalize_tags($_POST['tags'])
-        : normalize_tags($pages[$originalSlug]['tags'] ?? []);
+        : normalize_tags($existingPage['tags'] ?? []);
     if ($originalSlug !== '' && $originalSlug !== $slug) {
         unset($pages[$originalSlug]);
     }
@@ -469,7 +531,6 @@ function handle_admin_page_save(): void
         return;
     }
 
-    $settings = read_settings();
     $pages[$slug] = [
         'title' => $title,
         'slug' => $slug,

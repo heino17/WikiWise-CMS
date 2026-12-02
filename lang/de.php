@@ -73,6 +73,7 @@ return [
     'river_tag_empty' => 'Keine Seite trägt dieses Schlagwort.',
     'river_filter_apply' => 'Filtern',
     'tag_open' => 'Seiten mit diesem Schlagwort zeigen',
+    'lang_unavailable' => 'Für diese Sprache gibt es noch keine veröffentlichten Seiten.',
     'slug_reserved' => 'Dieser Slug ist für eine Systemseite reserviert.',
     'install' => 'Installation',
     'install_intro' => 'Erster Start – bitte Admin-Account anlegen.',
