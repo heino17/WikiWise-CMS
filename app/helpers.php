@@ -276,6 +276,19 @@ function all_page_tags(array $pages, string $lang = ''): array
     return $tags;
 }
 
+/** Traegt diese Seite das Schlagwort? Gross-/Kleinschreibung zaehlt nicht. */
+function page_has_tag(array $page, string $tag): bool
+{
+    $needle = function_exists('mb_strtolower') ? mb_strtolower($tag, 'UTF-8') : strtolower($tag);
+    foreach (normalize_tags($page['tags'] ?? []) as $candidate) {
+        $key = function_exists('mb_strtolower') ? mb_strtolower($candidate, 'UTF-8') : strtolower($candidate);
+        if ($key === $needle) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function normalize_page(array $p): array
 {
     if (!isset($p['show_in_header'])) {

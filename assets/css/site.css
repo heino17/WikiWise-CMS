@@ -52,6 +52,13 @@ body.sidebar-drawer-open { overflow: hidden; }
    einfach so breit wie der Platz es zulaesst. */
 .page { width: 100%; max-width: var(--page-width, 1169px); margin-left: auto; margin-right: auto; }
 
+/* Schlagworte einer Seite: kleine Pillen unter dem Titel. Ein Klick zeigt
+   im Fluss nur die Seiten mit demselben Schlagwort. */
+.page-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 1.1rem; }
+.page-tag { display: inline-flex; align-items: center; padding: .12rem .65rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 999px; background: var(--bg-secondary, #fff); color: var(--text-secondary, #6b5744); font-size: .8rem; line-height: 1.7; text-decoration: none; }
+.page-tag:hover { border-color: var(--accent-color, #b8860b); background: var(--bg-hover, #f0ebe0); color: var(--text-primary, #3d2f1f); }
+.page-tag:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
+
 /* Fluss: alle Seiten hintereinander, in derselben Lesebreite wie eine
    einzelne Seite. Der Kopf bleibt oben, die Eintraege sind durch eine
    feine Linie getrennt. */
@@ -60,9 +67,15 @@ body.sidebar-drawer-open { overflow: hidden; }
 .river-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding-bottom: 1rem; margin-bottom: .5rem; border-bottom: 1px solid var(--border-color, #e0d8c8); }
 .river-title { margin: 0; font-size: 1.45rem; }
 .river-count { margin: .25rem 0 0; font-size: .85rem; color: var(--text-muted, #8b7355); }
-.river-actions { display: flex; flex: none; align-items: center; gap: .5rem; }
-.river-print { padding: .35rem .7rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 6px; background: var(--bg-secondary, #fff); color: var(--text-secondary, #6b5744); font: inherit; font-size: .85rem; cursor: pointer; }
-.river-print:hover { background: var(--bg-hover, #f0ebe0); color: var(--text-primary, #3d2f1f); }
+.river-actions { display: flex; flex: none; align-items: center; flex-wrap: wrap; gap: .5rem; max-width: 100%; }
+.river-filter { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; min-width: 0; }
+.fluss-tag-filter { max-width: 200px; min-width: 0; padding: .3rem .55rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 6px; background: var(--bg-secondary, #fff); color: var(--text-primary, #3d2f1f); font: inherit; font-size: .85rem; cursor: pointer; }
+.fluss-tag-filter:hover { border-color: var(--accent-color, #b8860b); }
+.fluss-tag-filter:focus { outline: none; border-color: var(--accent-color, #b8860b); box-shadow: 0 0 0 3px var(--bg-hover, #f0ebe0); }
+.river-print,
+.river-filter-apply { padding: .35rem .7rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 6px; background: var(--bg-secondary, #fff); color: var(--text-secondary, #6b5744); font: inherit; font-size: .85rem; cursor: pointer; }
+.river-print:hover,
+.river-filter-apply:hover { background: var(--bg-hover, #f0ebe0); color: var(--text-primary, #3d2f1f); }
 .river-entry { padding: 1.5rem 0; border-bottom: 1px solid var(--border-color, #e0d8c8); }
 .river-entry:last-of-type { border-bottom: none; }
 .river-entry-title { margin: 0 0 .65rem; font-size: 1.35rem; line-height: 1.3; }

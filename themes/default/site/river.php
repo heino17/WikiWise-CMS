@@ -4,24 +4,47 @@
 $riverItems = isset($riverPages) && is_array($riverPages) ? $riverPages : [];
 $riverCount = count($riverItems);
 $riverHome = home_slug_for_lang((string)($riverLang ?? ($GLOBALS['WW_CURRENT_LANG'] ?? 'de')));
+$riverAllTags = isset($riverAllTags) && is_array($riverAllTags) ? $riverAllTags : [];
+$riverTag = isset($riverTag) ? (string)$riverTag : '';
+$riverFrom = isset($riverFrom) ? (string)$riverFrom : '';
 ?>
 <div class="river">
     <header class="river-head">
         <div>
             <h1 class="river-title">🌊 <?= e(t('river_title')) ?></h1>
             <p class="river-count">
-                <?= e($riverCount === 1 ? t('river_count_one') : sprintf(t('river_count'), $riverCount)) ?>
+                <?php if ($riverTag !== ''): ?>
+                    <?= e($riverCount === 1 ? sprintf(t('river_tag_count_one'), $riverTag) : sprintf(t('river_tag_count'), $riverCount, $riverTag)) ?>
+                <?php else: ?>
+                    <?= e($riverCount === 1 ? t('river_count_one') : sprintf(t('river_count'), $riverCount)) ?>
+                <?php endif; ?>
             </p>
         </div>
-        <?php if ($riverCount > 0): ?>
+        <?php if ($riverAllTags || $riverCount > 0): ?>
             <div class="river-actions">
-                <button type="button" class="river-print" onclick="window.print()">🖨 <?= e(t('river_print')) ?></button>
+                <?php if ($riverAllTags): ?>
+                    <form class="river-filter" method="get" action="<?= e(url('fluss')) ?>">
+                        <?php if ($riverFrom !== ''): ?>
+                            <input type="hidden" name="from" value="<?= e($riverFrom) ?>">
+                        <?php endif; ?>
+                        <select class="fluss-tag-filter" name="tag" title="<?= e(t('river_tag_filter')) ?>" aria-label="<?= e(t('river_tag_filter')) ?>" onchange="this.form.submit()">
+                            <option value=""><?= e(t('river_tag_all')) ?></option>
+                            <?php foreach ($riverAllTags as $tag): ?>
+                                <option value="<?= e($tag) ?>"<?= $tag === $riverTag ? ' selected' : '' ?>><?= e($tag) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <noscript><button type="submit" class="river-filter-apply"><?= e(t('river_filter_apply')) ?></button></noscript>
+                    </form>
+                <?php endif; ?>
+                <?php if ($riverCount > 0): ?>
+                    <button type="button" class="river-print" onclick="window.print()">🖨 <?= e(t('river_print')) ?></button>
+                <?php endif; ?>
             </div>
         <?php endif; ?>
     </header>
 
     <?php if ($riverCount === 0): ?>
-        <p class="river-empty"><?= e(t('river_empty')) ?></p>
+        <p class="river-empty"><?= e($riverTag !== '' ? t('river_tag_empty') : t('river_empty')) ?></p>
     <?php else: ?>
         <?php foreach ($riverItems as $riverPage): ?>
             <?php

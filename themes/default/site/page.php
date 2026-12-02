@@ -1,5 +1,13 @@
 <article class="page">
     <h1><?= e($page['title'] ?? '') ?></h1>
+    <?php $pageTags = normalize_tags($page['tags'] ?? []); ?>
+    <?php if ($pageTags): ?>
+        <div class="page-tags">
+            <?php foreach ($pageTags as $tag): ?>
+                <a class="page-tag" href="<?= e(url('fluss?tag=' . urlencode($tag))) ?>" title="<?= e(t('tag_open')) ?>"><?= e($tag) ?></a>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
     <div class="page-content">
         <?php
         $pageContent = (string)($page['content'] ?? '');
