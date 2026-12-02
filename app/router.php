@@ -114,6 +114,13 @@ if ($path === '/lang/switch') {
     exit;
 }
 
+// Fluss: alle veroeffentlichten Seiten der aktuellen Sprache hintereinander,
+// in der Reihenfolge des Seitenbaums (wie die Menuepunkte).
+if ($path === '/fluss') {
+    show_river();
+    exit;
+}
+
 // Public routes
 if ($path === '/' || $path === '') {
     $lang = current_lang();
@@ -280,6 +287,39 @@ function show_page(string $slug): void
     ], theme_path('site', 'layout'));
 }
 
+function show_river(): void
+{
+    $settings = read_settings();
+    $lang = current_lang();
+    $published = [];
+    foreach (read_pages() as $slug => $p) {
+        if (!is_array($p)) {
+            continue;
+        }
+        if (($p['status'] ?? '') !== 'published') {
+            continue;
+        }
+        if ((string)($p['lang'] ?? 'de') !== $lang) {
+            continue;
+        }
+        $published[(string)$slug] = $p;
+    }
+    // Reihenfolge wie im Seitenbaum: Eltern vor Kindern, Geschwister nach
+    // ihrem order-Wert. Das ist dieselbe Folge wie in der Seitenleiste.
+    $riverPages = page_tree_items($published);
+    // Ruecksprung-Link nur auf eine vorhandene, veroeffentlichte Seite legen.
+    $from = trim((string)($_GET['from'] ?? ''));
+    if ($from === '' || !isset($published[$from])) {
+        $from = '';
+    }
+    render(theme_path('site', 'river'), [
+        'settings' => $settings,
+        'riverPages' => $riverPages,
+        'riverFrom' => $from,
+        'riverLang' => $lang,
+    ], theme_path('site', 'layout'));
+}
+
 function dashboard_data(): array
 {
     $pages = read_pages();
@@ -368,6 +408,13 @@ function handle_admin_page_save(): void
     if ($slug === '' || !valid_slug($slug)) {
         flash('error', t('invalid_slug'));
         redirect(url('admin/pages'));
+        return;
+    }
+    // /fluss ist die Fluss-Ansicht; eine Seite mit diesem Slug waere nicht
+    // erreichbar. Deshalb hier frueh und deutlich ablehnen.
+    if ($slug === 'fluss') {
+        flash('error', t('slug_reserved'));
+        redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : ''));
         return;
     }
 
