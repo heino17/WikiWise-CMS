@@ -5,13 +5,27 @@ $editorBodyClass = palette_body_class($editorPalette, $editorDark, '', $settings
 $editorCustom = palette_css_vars($settings, $editorDark, true, $editorPalette);
 $editorStyle = $editorCustom !== '' ? 'body.custom-palette { ' . $editorCustom . ' }' : '';
 
-// Schlagworte dieser Seite und die Vorschlaege aus derselben Sprache.
+// Schlagworte dieser Seite und die Vorschlaege je Sprache. Beim Umschalten
+// der Sprache im Formular wechselt die Vorschlagsliste sofort mit.
 $pageTags = normalize_tags($page['tags'] ?? []);
 $tagLang = (string)($page['lang'] ?? ($settings['default_lang'] ?? 'de'));
-$allTags = all_page_tags($pages ?? [], $tagLang);
-$tagJson = json_encode(array_values($allTags), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);
+$tagLangs = [];
+foreach ((array)($settings['languages'] ?? ['de', 'en']) as $l) {
+    $l = (string)$l;
+    if ($l !== '' && !in_array($l, $tagLangs, true)) {
+        $tagLangs[] = $l;
+    }
+}
+if ($tagLang !== '' && !in_array($tagLang, $tagLangs, true)) {
+    $tagLangs[] = $tagLang;
+}
+$tagsByLang = [];
+foreach ($tagLangs as $l) {
+    $tagsByLang[$l] = array_values(all_page_tags($pages ?? [], $l));
+}
+$tagJson = json_encode($tagsByLang, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);
 if ($tagJson === false) {
-    $tagJson = '[]';
+    $tagJson = '{}';
 }
 $tagRemoveJson = json_encode(t('tag_remove'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 if ($tagRemoveJson === false) {
@@ -164,7 +178,9 @@ tinymce.init({
     var list = editor.querySelector('.tag-vorschlaege');
     if (!input || !field || !list) return;
 
-    var allTags = <?= $tagJson ?>;
+    var tagsByLang = <?= $tagJson ?>;
+    var langSelect = input.form ? input.form.querySelector('select[name="lang"]') : null;
+    var allTags = (tagsByLang[langSelect ? langSelect.value : <?= json_encode($tagLang) ?>] || []).slice();
     var removeLabel = <?= $tagRemoveJson ?>;
     var active = -1;
     var currentSuggestions = [];
@@ -263,6 +279,21 @@ tinymce.init({
     function open() {
         render();
         show();
+    }
+
+    // Sprache im Formular gewechselt: Vorschlaege kommen sofort aus der
+    // Zielsprache. Bereits gesetzte Pillen bleiben unangetastet.
+    if (langSelect) {
+        langSelect.addEventListener('change', function () {
+            allTags = (tagsByLang[langSelect.value] || []).slice();
+            active = -1;
+            render();
+            if (document.activeElement === input || !list.hidden) {
+                show();
+            } else {
+                close();
+            }
+        });
     }
 
     input.addEventListener('focus', open);
