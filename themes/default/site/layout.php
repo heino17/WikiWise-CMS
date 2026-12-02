@@ -1,5 +1,10 @@
 <?php
-$GLOBALS['WW_CURRENT_LANG'] = (isset($page) && is_array($page)) ? (string)($page['lang'] ?? ($settings['default_lang'] ?? 'de')) : (string)($settings['default_lang'] ?? 'de');
+// Sprache: auf der Fluss-Seite gibt es keine Einzelseite; dort kommt sie
+// aus den Render-Daten. Sonst gilt die Sprache der Seite bzw. der Standard.
+$riverLang = isset($riverLang) ? (string)$riverLang : '';
+$GLOBALS['WW_CURRENT_LANG'] = $riverLang !== ''
+    ? $riverLang
+    : ((isset($page) && is_array($page)) ? (string)($page['lang'] ?? ($settings['default_lang'] ?? 'de')) : (string)($settings['default_lang'] ?? 'de'));
 
 // Frontend-Seitenleiste: global an/aus und Standard beim ersten Besuch.
 // Der Admin-Baum bleibt immer offen, das Phone startet immer eingeklappt
@@ -11,6 +16,25 @@ $sidebarShown = $sidebarEnabled && ($sidebarAdmin || !empty($sidebarPages));
 $sidebarTree = $sidebarShown && $sidebarAdmin;
 $sidebarDefaultOpen = $sidebarTree || !empty($settings['sidebar_auto_open']);
 $sidebarCollapsed = $sidebarShown && !$sidebarDefaultOpen;
+
+// Fluss: eigene Ansicht unter /fluss. Der Kopf-Knopf springt hin und wieder
+// zurueck auf die Seite, von der er geoeffnet wurde.
+$riverActive = request_path() === '/fluss';
+$riverCurrentSlug = '';
+if ($riverActive) {
+    $riverCurrentSlug = trim((string)($riverFrom ?? ''));
+} elseif (isset($page) && is_array($page)) {
+    $riverCurrentSlug = (string)($page['slug'] ?? '');
+}
+$riverHomeSlug = home_slug_for_lang((string)$GLOBALS['WW_CURRENT_LANG']);
+if ($riverCurrentSlug !== '' && $riverCurrentSlug === $riverHomeSlug) {
+    $riverCurrentSlug = '';
+}
+$riverHref = $riverActive
+    ? url($riverCurrentSlug !== '' ? $riverCurrentSlug : '/')
+    : url('fluss' . ($riverCurrentSlug !== '' ? '?from=' . urlencode($riverCurrentSlug) : ''));
+$riverCloseLabel = t('river_close');
+$riverOpenLabel = t('river_open');
 ?>
 <!DOCTYPE html>
 <html lang="<?= e($GLOBALS['WW_CURRENT_LANG']) ?>"<?= $sidebarCollapsed ? ' class="sb-collapsed"' : '' ?><?= $sidebarTree ? ' data-sidebar-tree="1"' : '' ?>>
@@ -66,6 +90,9 @@ $bodyClass = palette_body_class($palette, $dark, $hasBg ? 'hat-hintergrund' : ''
 if (!$sidebarShown) {
     $bodyClass .= ' no-sidebar';
 }
+if ($riverActive) {
+    $bodyClass .= ' river-view';
+}
 // Breite der Frontend-Seitenleiste; der Wert kommt aus den Einstellungen.
 $sidebarWidth = (int)($settings['sidebar_width'] ?? 250);
 if ($sidebarWidth < 160 || $sidebarWidth > 480) {
@@ -94,6 +121,7 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                 <?= render_menu_tree(menu_pages('header'), null, false, $activeSlug) ?>
                 <div class="nav-right">
                     <?php $isDark = current_dark_mode(); $fromSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
+                    <a class="river-toggle<?= $riverActive ? ' is-active' : '' ?>" href="<?= e($riverHref) ?>" title="<?= e($riverActive ? $riverCloseLabel : $riverOpenLabel) ?>" aria-label="<?= e($riverActive ? $riverCloseLabel : $riverOpenLabel) ?>"<?= $riverActive ? ' aria-current="page"' : '' ?>>🌊 <span class="river-text"><?= e(t('river_button')) ?></span></a>
                     <a class="theme-toggle" href="<?= e(url('theme/mode?to=' . ($isDark ? 'light' : 'dark') . '&from=' . urlencode($fromSlug))) ?>" title="Hell/Dunkel umschalten">
                         <?= $isDark ? '🌙' : '☀️' ?>
                     </a>
@@ -108,6 +136,11 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                     $langs = $settings['languages'] ?? ['de', 'en'];
                     $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
                     $currentPage = (isset($page) && is_array($page)) ? $page : null;
+                    // Im Fluss gibt es keine Einzelseite; fuer die Sprachwahl
+                    // zaehlt trotzdem die gerade gelesene Sprache.
+                    if ($currentPage === null && $riverActive) {
+                        $currentPage = ['slug' => '', 'lang' => $GLOBALS['WW_CURRENT_LANG']];
+                    }
                     $currentUrl = url(ltrim(request_path(), '/'));
                     ?>
                     <?php if (count($langs) > 1): ?>

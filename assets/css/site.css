@@ -52,6 +52,39 @@ body.sidebar-drawer-open { overflow: hidden; }
    einfach so breit wie der Platz es zulaesst. */
 .page { width: 100%; max-width: var(--page-width, 1169px); margin-left: auto; margin-right: auto; }
 
+/* Fluss: alle Seiten hintereinander, in derselben Lesebreite wie eine
+   einzelne Seite. Der Kopf bleibt oben, die Eintraege sind durch eine
+   feine Linie getrennt. */
+.river-head,
+.river-entry { max-width: var(--page-width, 1169px); margin-left: auto; margin-right: auto; }
+.river-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding-bottom: 1rem; margin-bottom: .5rem; border-bottom: 1px solid var(--border-color, #e0d8c8); }
+.river-title { margin: 0; font-size: 1.45rem; }
+.river-count { margin: .25rem 0 0; font-size: .85rem; color: var(--text-muted, #8b7355); }
+.river-actions { display: flex; flex: none; align-items: center; gap: .5rem; }
+.river-print { padding: .35rem .7rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 6px; background: var(--bg-secondary, #fff); color: var(--text-secondary, #6b5744); font: inherit; font-size: .85rem; cursor: pointer; }
+.river-print:hover { background: var(--bg-hover, #f0ebe0); color: var(--text-primary, #3d2f1f); }
+.river-entry { padding: 1.5rem 0; border-bottom: 1px solid var(--border-color, #e0d8c8); }
+.river-entry:last-of-type { border-bottom: none; }
+.river-entry-title { margin: 0 0 .65rem; font-size: 1.35rem; line-height: 1.3; }
+.river-entry-title a { color: var(--accent-color, #b8860b); text-decoration: none; }
+.river-entry-title a:hover { text-decoration: underline; }
+.river-empty { color: var(--text-muted, #8b7355); font-style: italic; }
+
+/* Auf Papier zaehlt nur der Text: Kopf, Seitenleiste und Fusszeile weg,
+   die Spalte darf die ganze Seite nutzen. */
+@media print {
+  body.river-view .site-header,
+  body.river-view .site-sidebar,
+  body.river-view .sidebar-backdrop,
+  body.river-view .site-footer,
+  body.river-view .sidebar-toggle,
+  body.river-view .river-actions { display: none !important; }
+  body.river-view .site-layout { padding: 0 !important; }
+  body.river-view .site-content { margin-left: 0 !important; padding-left: 0 !important; }
+  body.river-view .river-head,
+  body.river-view .river-entry { max-width: none; }
+}
+
 .site-header { background: var(--bg-secondary, #fff); border-bottom: 1px solid var(--border-color, #e5e5e5); }
 .site-header.sticky { position: sticky; top: 0; z-index: 100; }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; }
@@ -61,6 +94,17 @@ body.sidebar-drawer-open { overflow: hidden; }
 .theme-toggle { text-decoration: none; font-size: 1.2rem; margin-left: .5rem; }
 .palette-toggle { opacity: .9; }
 .palette-toggle:hover { opacity: 1; filter: drop-shadow(0 0 3px var(--accent-color)); }
+
+/* Fluss-Knopf im Kopf: eine kleine Schaltflaeche statt eines blossen
+   Symbols, damit die Aktion auffaellt. Im Fluss selbst ist er hervorgehoben,
+   damit man ihn zum Zurueckspringen wiederfindet. */
+.site-nav a.river-toggle { margin-left: 0; display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .65rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 999px; background: var(--bg-secondary, #fff); color: var(--text-secondary, #6b5744); font-size: .9rem; line-height: 1.2; white-space: nowrap; }
+.site-nav a.river-toggle:hover { background: var(--bg-hover, #f0ebe0); color: var(--text-primary, #3d2f1f); }
+.site-nav a.river-toggle.is-active { background: var(--accent-color, #b8860b); border-color: var(--accent-color, #b8860b); color: var(--on-accent, #fff); }
+.site-nav a.river-toggle.is-active:hover { background: var(--accent-hover, #9a7209); border-color: var(--accent-hover, #9a7209); }
+@media (max-width: 560px) {
+  .site-nav a.river-toggle .river-text { display: none; }
+}
 
 /* Header menu */
 .site-nav.header-nav { display: flex; align-items: center; gap: 1rem; flex: 1; justify-content: flex-start; }
