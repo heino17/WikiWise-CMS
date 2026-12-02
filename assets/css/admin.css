@@ -183,6 +183,78 @@ input, select, textarea {
 }
 input::placeholder, textarea::placeholder { color: var(--text-muted, #8b7355); }
 input[type="color"] { padding: .15rem; }
+
+/* Schlagworte im Seiten-Editor: das Feld bleibt ein normales Textfeld
+   (kommagetrennt), JavaScript macht daraus Pillen mit Vorschlagsliste. */
+.tag-field-row { margin: 1rem 0; }
+.tag-field-label { display: block; margin: 0 0 .35rem; }
+.tags-editor { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .12rem .55rem .12rem .7rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 999px;
+    background: var(--bg-primary, #f7f2e9);
+    color: var(--text-primary, #3d2f1f);
+    font-size: .82rem;
+    line-height: 1.7;
+}
+.tag-pill-text { white-space: nowrap; }
+button.tag-pill-x {
+    padding: 0 .1rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--text-muted, #8b7355);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+}
+button.tag-pill-x:hover { background: none; color: var(--danger-color, #c0392b); }
+.tag-feld { position: relative; flex: 1 1 15rem; min-width: 11rem; }
+.tag-input {
+    width: 100%;
+    padding: .4rem .8rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 999px;
+    background: var(--bg-secondary, #fff);
+    color: var(--text-primary, #3d2f1f);
+    font: inherit;
+    font-size: .85rem;
+}
+.tag-input:hover { border-color: var(--accent-color, #b8860b); }
+.tag-input:focus { outline: none; border-color: var(--accent-color, #b8860b); box-shadow: 0 0 0 3px var(--bg-hover, #f0ebe0); }
+.tag-vorschlaege {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 100%;
+    max-height: 210px;
+    overflow-y: auto;
+    margin: 0;
+    padding: .25rem;
+    list-style: none;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 8px;
+    background: var(--bg-secondary, #fff);
+    box-shadow: 0 6px 20px var(--shadow-color, rgba(0, 0, 0, .18));
+}
+.tag-vorschlag {
+    padding: .35rem .6rem;
+    border-radius: 6px;
+    color: var(--text-primary, #3d2f1f);
+    font-size: .85rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.tag-vorschlag:hover,
+.tag-vorschlag-aktiv { background: var(--bg-hover, #f0ebe0); }
+.form-hint { display: block; margin: .35rem 0 0; font-size: .8rem; color: var(--text-muted, #8b7355); }
+
 button, .btn {
     padding: .6rem 1.2rem;
     background: var(--accent-color, #b8860b);
