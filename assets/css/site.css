@@ -47,6 +47,11 @@ body.sidebar-drawer-open { overflow: hidden; }
 .site-sidebar nav a { color: var(--text-secondary, #6b5744); text-decoration: none; }
 .site-content { flex: 1; min-width: 0; }
 
+/* Textspalte: hoechstens so breit wie in den Einstellungen angegeben und
+   in der verfuegbaren Flaeche zentriert. Auf schmalen Fenstern bleibt sie
+   einfach so breit wie der Platz es zulaesst. */
+.page { width: 100%; max-width: var(--page-width, 1169px); margin-left: auto; margin-right: auto; }
+
 .site-header { background: var(--bg-secondary, #fff); border-bottom: 1px solid var(--border-color, #e5e5e5); }
 .site-header.sticky { position: sticky; top: 0; z-index: 100; }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; }

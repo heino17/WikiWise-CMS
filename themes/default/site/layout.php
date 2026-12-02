@@ -71,8 +71,15 @@ $sidebarWidth = (int)($settings['sidebar_width'] ?? 250);
 if ($sidebarWidth < 160 || $sidebarWidth > 480) {
     $sidebarWidth = 250;
 }
+// Breite der Textspalte (article.page); zentriert, damit lange Zeilen nicht
+// ueber die ganze Fensterbreite laufen.
+$pageWidth = (int)($settings['page_width'] ?? 1169);
+if ($pageWidth < 320 || $pageWidth > 2400) {
+    $pageWidth = 1169;
+}
 $bodyStyle = trim($customStyle, " ;");
 $bodyStyle .= ($bodyStyle !== '' ? '; ' : '') . '--sidebar-width: ' . $sidebarWidth . 'px';
+$bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
 ?>
 <body class="<?= e($bodyClass) ?>" style="<?= e($bodyStyle) ?>">
 <?php if ($hasBg): ?>

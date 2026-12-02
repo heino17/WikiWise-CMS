@@ -39,6 +39,7 @@ return [
     'theme' => 'Theme',
     'sticky_header' => 'Sticky header (frontend)',
     'sidebar_width' => 'Sidebar width (px)',
+    'page_width' => 'Content column width (px)',
     'sidebar_enabled' => 'Show sidebar',
     'sidebar_auto_open' => 'Open on first visit',
     'sidebar_menu_count' => 'In the sidebar menu: %d entries.',
