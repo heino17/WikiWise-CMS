@@ -243,6 +243,20 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         else if (narrowMq.addListener) narrowMq.addListener(onBreakpoint);
     }
 
+    // Frostiger Kopf erst beim Scrollen: Am Seitenanfang bleibt der Kopf
+    // durchsichtig (das Hintergrundbild scheint klar durch), beim Scrollen
+    // legt sich eine milchige Schicht darueber, damit der Inhalt dahinter
+    // nicht mehr durch den Kopf scheint.
+    var stickyHeader = document.querySelector('.site-header.sticky');
+    if (stickyHeader) {
+        var updateHeaderFrost = function () {
+            stickyHeader.classList.toggle('is-scrolled', window.scrollY > 4);
+        };
+        window.addEventListener('scroll', updateHeaderFrost, { passive: true });
+        window.addEventListener('pageshow', updateHeaderFrost);
+        updateHeaderFrost();
+    }
+
     // Sidebar unter dem Header halten. Die Hoehe wird gemessen, weil der
     // Header je nach Menue umbrechen kann; ist er nicht sticky, wandert die
     // Sidebar beim Scrollen nach oben, sobald der Header aus dem Bild ist.
