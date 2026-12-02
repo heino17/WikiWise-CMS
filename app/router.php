@@ -604,6 +604,10 @@ function handle_admin_settings_save(): void
     // Breite der Frontend-Seitenleiste; begrenzt, damit das Layout nicht kippt.
     $sidebarWidth = (int)($_POST['sidebar_width'] ?? $current['sidebar_width'] ?? 250);
     $settings['sidebar_width'] = max(160, min(480, $sidebarWidth));
+    // Breite der Textspalte (article.page) im Frontend; begrenzt, damit sie
+    // lesbar bleibt und auf keinen Fall breiter als ein sehr grosser Monitor.
+    $pageWidth = (int)($_POST['page_width'] ?? $current['page_width'] ?? 1169);
+    $settings['page_width'] = max(320, min(2400, $pageWidth));
     $palette = trim((string)($_POST['palette'] ?? $current['palette'] ?? 'pergament'));
     if (array_key_exists($palette, available_palettes())) {
         $settings['palette'] = $palette;

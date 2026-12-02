@@ -37,6 +37,9 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         <label class="settings-sidebar" title="Breite der Seitenleiste im Frontend in Pixeln (160–480)"><?= e(t('sidebar_width')) ?>
             <input type="number" name="sidebar_width" min="160" max="480" step="10" inputmode="numeric" value="<?= (int)($settings['sidebar_width'] ?? 250) ?>">
         </label>
+        <label class="settings-page-width" title="Breite der Textspalte im Frontend in Pixeln (320–2400)"><?= e(t('page_width')) ?>
+            <input type="number" name="page_width" min="320" max="2400" step="1" inputmode="numeric" value="<?= (int)($settings['page_width'] ?? 1169) ?>">
+        </label>
         <label class="switch-label settings-sticky"><?= e(t('sticky_header')) ?>
             <span class="switch">
                 <input type="checkbox" name="sticky_header" value="1" <?= !empty($settings['sticky_header']) ? 'checked' : '' ?>>

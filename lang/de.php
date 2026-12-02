@@ -48,6 +48,7 @@ return [
     'theme' => 'Theme',
     'sticky_header' => 'Header sticky (Frontend)',
     'sidebar_width' => 'Breite Seitenleiste (px)',
+    'page_width' => 'Breite Textspalte (px)',
     'sidebar_enabled' => 'Seitenleiste anzeigen',
     'sidebar_auto_open' => 'Beim ersten Besuch geöffnet',
     'sidebar_menu_count' => 'Im Sidebar-Menü: %d Einträge.',
