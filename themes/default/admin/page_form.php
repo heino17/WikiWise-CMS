@@ -86,8 +86,16 @@ if ($tagRemoveJson === false) {
 
         <?php foreach (($settings['languages'] ?? ['de','en']) as $l): ?>
             <?php if ($l === ($page['lang'] ?? ($settings['default_lang'] ?? 'de'))) continue; ?>
+            <?php $translationListId = 'translation-' . preg_replace('/[^a-z0-9_-]/i', '-', $l) . '-slugs'; ?>
             <label>Übersetzung (<?= e($l) ?>)
-                <input type="text" name="translations[<?= e($l) ?>]" value="<?= e($page['translations'][$l] ?? '') ?>">
+                <input type="text" name="translations[<?= e($l) ?>]" value="<?= e($page['translations'][$l] ?? '') ?>" list="<?= e($translationListId) ?>" autocomplete="off">
+                <datalist id="<?= e($translationListId) ?>">
+                    <?php foreach (($pages ?? []) as $s => $pp): ?>
+                        <?php if ($s === ($page['slug'] ?? '')) continue; ?>
+                        <?php if ((string)($pp['lang'] ?? ($settings['default_lang'] ?? 'de')) !== $l) continue; ?>
+                        <option value="<?= e($s) ?>"><?= e($pp['title'] ?? $s) ?></option>
+                    <?php endforeach; ?>
+                </datalist>
             </label>
         <?php endforeach; ?>
     </div>
