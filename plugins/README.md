@@ -12,3 +12,5 @@ Verfügbare Hooks (Actions):
 
 Verfügbare Filter:
 - site_footer_text($text)
+
+Das Beispiel-Plugin `hello` haengt an diesen Filter die Zeile „Powered by OpenCode“ an.
