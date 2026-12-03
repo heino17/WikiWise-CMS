@@ -286,6 +286,18 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_upload();
         exit;
     }
+    if ($sub === 'files') {
+        handle_admin_files();
+        exit;
+    }
+    if ($sub === 'files/upload') {
+        handle_admin_files_upload();
+        exit;
+    }
+    if ($sub === 'files/delete') {
+        handle_admin_files_delete();
+        exit;
+    }
     if ($sub === 'menu-order') {
         handle_admin_menu_order();
         exit;
@@ -883,6 +895,313 @@ function handle_upload(): void
     }
     flash('success', ($reused ? t('upload_duplicate') : t('upload_ok')) . ' ' . $name);
     redirect(url('admin'));
+}
+
+/**
+ * Allgemeine Dateiablage: offener als der Editor-Upload, aber ohne aktive
+ * Inhalte. Die Policy ist ueber admin_files_config erweiterbar.
+ */
+function admin_files_config(): array
+{
+    $default = [
+        'maxSize' => 50 * 1024 * 1024,
+        'blockedExtensions' => [
+            'php', 'php3', 'php4', 'php5', 'php6', 'php7', 'php8', 'phtml', 'pht',
+            'phar', 'phps', 'cgi', 'pl', 'py', 'rb', 'sh', 'bash', 'zsh', 'ksh',
+            'jsp', 'asp', 'aspx', 'exe', 'dll', 'so', 'dylib', 'com', 'bat', 'cmd',
+            'js', 'mjs', 'cjs', 'html', 'htm', 'xhtml', 'shtml', 'svg', 'svgz',
+            'xml', 'xsl', 'xslt',
+        ],
+        'blockedMimes' => [
+            'text/html', 'application/xhtml+xml', 'image/svg+xml',
+            'application/javascript', 'text/javascript', 'application/x-javascript',
+            'application/xml', 'text/xml', 'application/x-httpd-php',
+            'application/x-httpd-php-source', 'application/x-perl',
+            'application/x-python', 'application/x-shellscript',
+        ],
+        'blockedMimePrefixes' => [
+            'text/html', 'text/javascript', 'application/javascript',
+            'application/x-httpd-php', 'image/svg',
+        ],
+    ];
+    $config = apply_filters('admin_files_config', $default);
+    if (!is_array($config)) {
+        return $default;
+    }
+    foreach (['blockedExtensions', 'blockedMimes', 'blockedMimePrefixes'] as $key) {
+        if (!isset($config[$key]) || !is_array($config[$key])) {
+            $config[$key] = $default[$key];
+            continue;
+        }
+        $config[$key] = array_values(array_map('strtolower', array_map('strval', $config[$key])));
+    }
+    $config['maxSize'] = isset($config['maxSize']) ? max(1, (int)$config['maxSize']) : $default['maxSize'];
+    return $config;
+}
+
+function admin_files_dir(): string
+{
+    return DATA_DIR . '/uploads';
+}
+
+function admin_files_human_size(int $bytes): string
+{
+    if ($bytes >= 1048576) {
+        return round($bytes / 1048576, 1) . ' MB';
+    }
+    if ($bytes >= 1024) {
+        return round($bytes / 1024, 1) . ' KB';
+    }
+    return $bytes . ' B';
+}
+
+function admin_files_is_blocked(string $ext, string $mime, array $config): bool
+{
+    $ext = strtolower($ext);
+    $mime = strtolower($mime);
+    if ($ext !== '' && in_array($ext, $config['blockedExtensions'], true)) {
+        return true;
+    }
+    if ($mime !== '' && in_array($mime, $config['blockedMimes'], true)) {
+        return true;
+    }
+    foreach ($config['blockedMimePrefixes'] as $prefix) {
+        if ($prefix !== '' && strpos($mime, $prefix) === 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/** Dateinamen lesbar lassen, aber keine Pfade oder Sonderzeichen durchlassen. */
+function admin_files_safe_name(string $original, string $ext): string
+{
+    $name = basename(str_replace('\\', '/', $original));
+    $name = preg_replace('/[\x00-\x1F\x7F]+/u', '', $name) ?? '';
+    $name = ltrim($name, '.');
+    $name = preg_replace('/\s+/u', '-', $name) ?? $name;
+    $name = preg_replace('/[^\pL\pN._-]+/u', '-', $name) ?? $name;
+    $name = trim($name, '-.');
+
+    if ($name === '' || strpos($name, '.') === false) {
+        $name = bin2hex(random_bytes(6)) . '.' . $ext;
+    } elseif (strtolower(pathinfo($name, PATHINFO_EXTENSION)) !== $ext) {
+        $name .= '.' . $ext;
+    }
+
+    if (function_exists('mb_strlen') && mb_strlen($name, 'UTF-8') > 120) {
+        $name = mb_substr(pathinfo($name, PATHINFO_FILENAME), 0, 100, 'UTF-8') . '.' . $ext;
+    } elseif (strlen($name) > 120) {
+        $name = substr($name, 0, max(1, 120 - strlen($ext) - 1)) . '.' . $ext;
+    }
+    return $name;
+}
+
+function admin_files_entries(): array
+{
+    $imageExt = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'];
+    $videoExt = ['mp4', 'webm', 'ogv', 'ogg', 'mov', 'm4v'];
+    $entries = [];
+    foreach (glob(admin_files_dir() . '/*') ?: [] as $file) {
+        if (!is_file($file)) {
+            continue;
+        }
+        $name = basename($file);
+        if ($name === '' || $name[0] === '.') {
+            continue;
+        }
+        $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        if (in_array($ext, $imageExt, true)) {
+            $type = 'image';
+        } elseif (in_array($ext, $videoExt, true)) {
+            $type = 'video';
+        } elseif ($ext === 'pdf') {
+            $type = 'pdf';
+        } else {
+            $type = 'file';
+        }
+        $size = (int)filesize($file);
+        $entries[] = [
+            'name' => $name,
+            'url' => url('data/uploads/' . rawurlencode($name)),
+            'type' => $type,
+            'ext' => $ext,
+            'size' => $size,
+            'sizeLabel' => admin_files_human_size($size),
+            'modified' => (int)filemtime($file),
+        ];
+    }
+    usort($entries, static fn(array $a, array $b): int => $b['modified'] <=> $a['modified']);
+    return $entries;
+}
+
+/** $_FILES fuer einzelne und multiple Uploads auf ein Format bringen. */
+function admin_files_normalize_uploads(): array
+{
+    $out = [];
+    if (isset($_FILES['files']) && is_array($_FILES['files'])) {
+        $group = $_FILES['files'];
+        if (isset($group['name']) && is_array($group['name'])) {
+            foreach ($group['name'] as $i => $name) {
+                if ((int)($group['error'][$i] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+                    continue;
+                }
+                $out[] = [
+                    'name' => (string)$name,
+                    'type' => (string)($group['type'][$i] ?? ''),
+                    'tmp_name' => (string)($group['tmp_name'][$i] ?? ''),
+                    'error' => (int)($group['error'][$i] ?? UPLOAD_ERR_NO_FILE),
+                    'size' => (int)($group['size'][$i] ?? 0),
+                ];
+            }
+        } else {
+            $out[] = $group;
+        }
+    } elseif (isset($_FILES['file']) && is_array($_FILES['file'])) {
+        $out[] = $_FILES['file'];
+    }
+    return $out;
+}
+
+/** Eine Datei speichern. Erfolg und doppelte Dateien werden unterschieden. */
+function admin_files_store(array $file, array $config): array
+{
+    if ((int)($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+        return ['ok' => false, 'error' => t('upload_error')];
+    }
+    $tmp = (string)($file['tmp_name'] ?? '');
+    if ($tmp === '' || !is_uploaded_file($tmp)) {
+        return ['ok' => false, 'error' => t('upload_error')];
+    }
+    if ((int)($file['size'] ?? 0) > $config['maxSize']) {
+        return ['ok' => false, 'error' => sprintf(t('files_too_large'), (int)($config['maxSize'] / 1048576))];
+    }
+
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = strtolower((string)$finfo->file($tmp));
+    $original = basename(str_replace('\\', '/', (string)($file['name'] ?? '')));
+    $origExt = strtolower(pathinfo($original, PATHINFO_EXTENSION));
+    $origExt = preg_replace('/[^a-z0-9]/', '', $origExt) ?? '';
+
+    $fallback = [
+        'image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif',
+        'image/webp' => 'webp', 'application/pdf' => 'pdf', 'video/mp4' => 'mp4',
+        'video/webm' => 'webm', 'video/ogg' => 'ogv', 'application/ogg' => 'ogv',
+        'video/quicktime' => 'mov', 'application/zip' => 'zip',
+        'application/gzip' => 'gz', 'text/plain' => 'txt', 'text/csv' => 'csv',
+        'application/json' => 'json',
+    ];
+    $ext = $origExt !== '' ? $origExt : (string)($fallback[$mime] ?? 'bin');
+    if (admin_files_is_blocked($ext, $mime, $config)) {
+        return ['ok' => false, 'error' => t('file_type_not_allowed')];
+    }
+
+    $name = admin_files_safe_name($original, $ext);
+    $dir = admin_files_dir();
+    if (!is_dir($dir)) {
+        mkdir($dir, 0755, true);
+    }
+
+    // Identische Dateien einmal ablegen, statt Kopien zu haeufen.
+    $hash = hash_file('sha256', $tmp);
+    if ($hash !== false) {
+        foreach (glob($dir . '/*') ?: [] as $existing) {
+            if (!is_file($existing) || filesize($existing) !== (int)($file['size'] ?? 0)) {
+                continue;
+            }
+            if (hash_file('sha256', $existing) === $hash) {
+                return ['ok' => true, 'name' => basename($existing), 'duplicate' => true];
+            }
+        }
+    }
+
+    $target = $dir . '/' . $name;
+    if (file_exists($target)) {
+        $name = pathinfo($name, PATHINFO_FILENAME) . '-' . bin2hex(random_bytes(4)) . '.' . $ext;
+        $target = $dir . '/' . $name;
+    }
+    if (!move_uploaded_file($tmp, $target)) {
+        return ['ok' => false, 'error' => t('save_failed')];
+    }
+    return ['ok' => true, 'name' => $name, 'duplicate' => false];
+}
+
+function handle_admin_files(): void
+{
+    require_role('admin');
+    render(theme_path('admin', 'files'), [
+        'files' => admin_files_entries(),
+        'config' => admin_files_config(),
+    ], theme_path('admin', 'layout'));
+}
+
+function handle_admin_files_upload(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/files'));
+        return;
+    }
+    require_csrf();
+
+    $config = admin_files_config();
+    $uploads = admin_files_normalize_uploads();
+    if ($uploads === []) {
+        flash('error', t('no_file'));
+        redirect(url('admin/files'));
+        return;
+    }
+
+    $ok = [];
+    $errors = [];
+    foreach ($uploads as $file) {
+        $result = admin_files_store($file, $config);
+        if (!empty($result['ok'])) {
+            $ok[] = (string)$result['name'];
+        } else {
+            $errors[] = (string)($result['error'] ?? t('upload_error'));
+        }
+    }
+
+    if ($ok !== []) {
+        $list = implode(', ', array_slice($ok, 0, 8));
+        if (count($ok) > 8) {
+            $list .= ' …';
+        }
+        flash('success', t('files_uploaded') . ' ' . $list);
+    }
+    if ($errors !== []) {
+        flash('error', t('files_upload_failed') . ' ' . implode(' ', array_unique(array_slice($errors, 0, 3))));
+    }
+    redirect(url('admin/files'));
+}
+
+function handle_admin_files_delete(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/files'));
+        return;
+    }
+    require_csrf();
+
+    $name = basename((string)($_POST['name'] ?? ''));
+    $dir = admin_files_dir();
+    $realDir = realpath($dir);
+    $realFile = ($name !== '' && $name[0] !== '.') ? realpath($dir . '/' . $name) : false;
+    if ($realDir === false || $realFile === false
+        || strpos($realFile, $realDir . DIRECTORY_SEPARATOR) !== 0
+        || !is_file($realFile)) {
+        flash('error', t('files_delete_failed'));
+        redirect(url('admin/files'));
+        return;
+    }
+    if (@unlink($realFile)) {
+        flash('success', t('files_deleted') . ' ' . $name);
+    } else {
+        flash('error', t('files_delete_failed'));
+    }
+    redirect(url('admin/files'));
 }
 
 function handle_admin_backup(): void

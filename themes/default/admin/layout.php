@@ -41,6 +41,7 @@ $themeHref = url('theme/mode?to=' . ($dark ? 'light' : 'dark') . '&redirect=' . 
             <?php if ((current_user()['role'] ?? '') === 'admin'): ?>
                 <a href="<?= e(url('admin/menus')) ?>"><?= e(t('menus')) ?></a>
                 <a href="<?= e(url('admin/users')) ?>"><?= e(t('users')) ?></a>
+                <a href="<?= e(url('admin/files')) ?>"><?= e(t('files')) ?></a>
                 <a href="<?= e(url('admin/settings')) ?>"><?= e(t('settings')) ?></a>
                 <a href="<?= e(url('admin/backup')) ?>"><?= e(t('backup_data')) ?></a>
                 <a href="<?= e(url('admin/backup-full')) ?>"><?= e(t('backup_full')) ?></a>
