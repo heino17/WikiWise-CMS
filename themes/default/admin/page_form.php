@@ -39,6 +39,30 @@ $tagRemoveJson = json_encode(t('tag_remove'), JSON_UNESCAPED_UNICODE | JSON_HEX_
 if ($tagRemoveJson === false) {
     $tagRemoveJson = '"×"';
 }
+
+// Slug-Vorschlaege je Sprache fuer Parent- und Uebersetzungsfelder.
+$defaultLang = (string)($settings['default_lang'] ?? 'de');
+$currentSlug = (string)($page['slug'] ?? '');
+$pagesByLang = [];
+foreach ($tagLangs as $l) {
+    $pagesByLang[$l] = [];
+    foreach (($pages ?? []) as $s => $pp) {
+        if ($s === $currentSlug) continue;
+        if ((string)($pp['lang'] ?? $defaultLang) !== $l) continue;
+        $pagesByLang[$l][] = [
+            'slug' => (string)$s,
+            'title' => (string)($pp['title'] ?? $s),
+        ];
+    }
+}
+$parentLang = $tagLang !== '' ? $tagLang : $defaultLang;
+if (!isset($pagesByLang[$parentLang])) {
+    $pagesByLang[$parentLang] = [];
+}
+$pagesJson = json_encode($pagesByLang, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);
+if ($pagesJson === false) {
+    $pagesJson = '{}';
+}
 ?>
 <h1><?= $page ? 'Seite bearbeiten' : 'Neue Seite' ?></h1>
 <form method="post" action="<?= e(url('admin/pages/save')) ?>">
@@ -57,9 +81,8 @@ if ($tagRemoveJson === false) {
         <label><?= e(t('parent_page')) ?>
             <input type="text" name="parent" value="<?= e($page['parent'] ?? '') ?>" list="parent-slugs" autocomplete="off">
             <datalist id="parent-slugs">
-                <?php foreach (($pages ?? []) as $s => $pp): ?>
-                    <?php if ($s === ($page['slug'] ?? '')) continue; ?>
-                    <option value="<?= e($s) ?>"><?= e($pp['title'] ?? $s) ?></option>
+                <?php foreach (($pagesByLang[$parentLang] ?? []) as $item): ?>
+                    <option value="<?= e($item['slug']) ?>"><?= e($item['title']) ?></option>
                 <?php endforeach; ?>
             </datalist>
         </label>
@@ -90,10 +113,8 @@ if ($tagRemoveJson === false) {
             <label>Übersetzung (<?= e($l) ?>)
                 <input type="text" name="translations[<?= e($l) ?>]" value="<?= e($page['translations'][$l] ?? '') ?>" list="<?= e($translationListId) ?>" autocomplete="off">
                 <datalist id="<?= e($translationListId) ?>">
-                    <?php foreach (($pages ?? []) as $s => $pp): ?>
-                        <?php if ($s === ($page['slug'] ?? '')) continue; ?>
-                        <?php if ((string)($pp['lang'] ?? ($settings['default_lang'] ?? 'de')) !== $l) continue; ?>
-                        <option value="<?= e($s) ?>"><?= e($pp['title'] ?? $s) ?></option>
+                    <?php foreach (($pagesByLang[$l] ?? []) as $item): ?>
+                        <option value="<?= e($item['slug']) ?>"><?= e($item['title']) ?></option>
                     <?php endforeach; ?>
                 </datalist>
             </label>
@@ -143,6 +164,27 @@ if ($tagRemoveJson === false) {
     <button type="submit"><?= e(t('save')) ?></button>
     <a href="<?= e(url('admin/pages')) ?>"><?= e(t('cancel')) ?></a>
 </form>
+
+<script>
+// Slug-Vorschlaege im Parent-Feld folgen der gewaehlten Seitensprache.
+(function () {
+    var select = document.querySelector('form select[name="lang"]');
+    var list = document.getElementById('parent-slugs');
+    if (!select || !list) return;
+    var byLang = <?= $pagesJson ?>;
+    function fill() {
+        list.innerHTML = '';
+        (byLang[select.value] || []).forEach(function (item) {
+            var option = document.createElement('option');
+            option.value = item.slug;
+            option.textContent = item.title;
+            list.appendChild(option);
+        });
+    }
+    select.addEventListener('change', fill);
+    fill();
+})();
+</script>
 
 <script src="<?= e(url('assets/tinymce/tinymce.min.js')) ?>"></script>
 <script>
