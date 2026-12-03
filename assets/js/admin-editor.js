@@ -81,8 +81,8 @@
             }
             const url = item.dataset.url || '';
             const name = item.dataset.name || '';
-            const meta = activePicker.meta || {};
-            const extra = meta.filetype === 'image' ? { alt: name, title: name } : { text: name };
+            const type = item.dataset.type || 'file';
+            const extra = type === 'image' ? { alt: name, title: name } : { text: name };
             activePicker.callback(url, extra);
             closeMediaPicker();
         });
