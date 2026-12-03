@@ -12,5 +12,10 @@ Verfügbare Hooks (Actions):
 
 Verfügbare Filter:
 - site_footer_text($text)
+- admin_editor_config($config, $page)
 
-Das Beispiel-Plugin `hello` haengt an diesen Filter die Zeile „Powered by OpenCode“ an.
+`admin_editor_config` bekommt die komplette TinyMCE-Konfiguration des Seitenformulars
+(Plugins, Toolbar, Medienbibliothek, interne Links, Feature-Schalter) und kann sie
+anpassen oder einzelne Features abschalten.
+
+Das Beispiel-Plugin `hello` haengt an `site_footer_text` die Zeile „Powered by OpenCode“ an.

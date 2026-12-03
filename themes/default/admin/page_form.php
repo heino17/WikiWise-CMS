@@ -63,6 +63,117 @@ $pagesJson = json_encode($pagesByLang, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | J
 if ($pagesJson === false) {
     $pagesJson = '{}';
 }
+
+// Medienbibliothek: nur Dateien, die der Upload auch anlegt. Neueste zuerst,
+// damit frisch hochgeladene Bilder/Videos direkt oben stehen.
+$editorMediaTypes = [
+    'jpg' => 'image', 'jpeg' => 'image', 'png' => 'image',
+    'gif' => 'image', 'webp' => 'image',
+    'mp4' => 'video', 'webm' => 'video', 'ogv' => 'video', 'mov' => 'video',
+    'pdf' => 'file',
+];
+$formatMediaSize = static function (int $bytes): string {
+    if ($bytes >= 1048576) {
+        return round($bytes / 1048576, 1) . ' MB';
+    }
+    if ($bytes >= 1024) {
+        return round($bytes / 1024, 1) . ' KB';
+    }
+    return $bytes . ' B';
+};
+$editorMediaItems = [];
+foreach (glob(DATA_DIR . '/uploads/*') ?: [] as $mediaFile) {
+    if (!is_file($mediaFile)) {
+        continue;
+    }
+    $mediaName = basename($mediaFile);
+    if ($mediaName === '' || $mediaName[0] === '.') {
+        continue;
+    }
+    $mediaExt = strtolower(pathinfo($mediaName, PATHINFO_EXTENSION));
+    if (!isset($editorMediaTypes[$mediaExt])) {
+        continue;
+    }
+    $editorMediaItems[] = [
+        'name' => $mediaName,
+        'url' => url('data/uploads/' . rawurlencode($mediaName)),
+        'type' => $editorMediaTypes[$mediaExt],
+        'size' => (int)filesize($mediaFile),
+        'sizeLabel' => $formatMediaSize((int)filesize($mediaFile)),
+        'modified' => (int)filemtime($mediaFile),
+    ];
+}
+usort($editorMediaItems, static fn(array $a, array $b): int => $b['modified'] <=> $a['modified']);
+$editorMediaItems = array_slice($editorMediaItems, 0, 200);
+
+// Interne Link-Vorschlaege: nur veroeffentlichte Seiten, gruppiert nach Sprache.
+$editorLinksByLang = [];
+foreach ($tagLangs as $l) {
+    $editorLinksByLang[$l] = [];
+}
+foreach (($pages ?? []) as $s => $pp) {
+    if ($s === $currentSlug || ($pp['status'] ?? '') !== 'published') {
+        continue;
+    }
+    $linkLang = (string)($pp['lang'] ?? $defaultLang);
+    if (!isset($editorLinksByLang[$linkLang])) {
+        $editorLinksByLang[$linkLang] = [];
+    }
+    $editorLinksByLang[$linkLang][] = [
+        'title' => (string)($pp['title'] ?? $s),
+        'value' => url($s),
+    ];
+}
+foreach ($editorLinksByLang as &$editorLinkList) {
+    usort($editorLinkList, static fn(array $a, array $b): int => strcasecmp($a['title'], $b['title']));
+}
+unset($editorLinkList);
+
+$editorLangLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
+
+$defaultEditorConfig = [
+    'selector' => '#content',
+    'baseUrl' => url('assets/tinymce'),
+    'skin' => $editorDark ? 'oxide-dark' : 'oxide',
+    'language' => $editorLang,
+    'languageUrl' => $editorLangUrl,
+    'contentCss' => [url('assets/css/palettes.css'), url('assets/css/editor.css')],
+    'bodyClass' => $editorBodyClass,
+    'contentStyle' => $editorStyle,
+    'height' => 600,
+    'features' => [
+        'mediaLibrary' => true,
+        'internalLinks' => true,
+        'typography' => true,
+        'extras' => true,
+    ],
+    'plugins' => ['lists', 'link', 'image', 'table', 'media', 'code', 'fullscreen', 'help', 'wordcount'],
+    'toolbar' => [
+        'undo redo | styles | bold italic underline | alignleft aligncenter alignright | bullist numlist | link unlink image media table',
+        'fontfamily fontsize | forecolor backcolor | removeformat | searchreplace charmap emoticons insertdatetime | code fullscreen',
+    ],
+    'fontFamilyFormats' => 'System=system-ui,-apple-system,Segoe UI,Roboto,sans-serif;Arial=Arial,Helvetica,sans-serif;Georgia=Georgia,serif;Verdana=Verdana,Geneva,sans-serif;Courier New=Courier New,Courier,monospace',
+    'fontSizeFormats' => '12px 14px 16px 18px 24px 32px',
+    'linkGroups' => $editorLinksByLang,
+    'linkLabels' => $editorLangLabels,
+    'defaultLang' => $defaultLang,
+    'mediaItems' => $editorMediaItems,
+    'uploadUrl' => url('admin/upload') . '?ajax=1',
+    'csrf' => csrf_token(),
+];
+if (!empty($defaultEditorConfig['features']['extras'])) {
+    $defaultEditorConfig['plugins'] = array_merge($defaultEditorConfig['plugins'], [
+        'accordion', 'charmap', 'emoticons', 'insertdatetime', 'searchreplace',
+    ]);
+}
+$editorConfig = apply_filters('admin_editor_config', $defaultEditorConfig, $page ?? []);
+if (!is_array($editorConfig)) {
+    $editorConfig = $defaultEditorConfig;
+}
+$editorJson = json_encode($editorConfig, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);
+if ($editorJson === false) {
+    $editorJson = '{}';
+}
 ?>
 <h1><?= $page ? 'Seite bearbeiten' : 'Neue Seite' ?></h1>
 <form method="post" action="<?= e(url('admin/pages/save')) ?>">
@@ -186,48 +297,10 @@ if ($pagesJson === false) {
 })();
 </script>
 
+<?php require ROOT . '/' . theme_path('admin', 'editor_media_picker'); ?>
 <script src="<?= e(url('assets/tinymce/tinymce.min.js')) ?>"></script>
-<script>
-tinymce.init({
-    selector: '#content',
-    base_url: '<?= e(url('assets/tinymce')) ?>',
-    suffix: '.min',
-    skin: <?= json_encode($editorDark ? 'oxide-dark' : 'oxide') ?>,
-    language: <?= json_encode($editorLang) ?>,
-    <?php if ($editorLangUrl !== ''): ?>
-    language_url: <?= json_encode($editorLangUrl) ?>,
-    <?php endif ?>
-    language_load: false,
-    content_css: [<?= json_encode(url('assets/css/palettes.css')) ?>, <?= json_encode(url('assets/css/editor.css')) ?>],
-    body_class: <?= json_encode($editorBodyClass) ?>,
-    content_style: <?= json_encode($editorStyle) ?>,
-    height: 600,
-    menubar: true,
-    plugins: 'lists link image table code fullscreen help wordcount',
-    toolbar: 'undo redo | styles | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image table | code fullscreen',
-    branding: false,
-    promotion: false,
-    relative_urls: false,
-    remove_script_host: false,
-    convert_urls: false,
-    images_upload_handler: (blobInfo, progress) => new Promise((resolve, reject) => {
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', '<?= e(url('admin/upload')) ?>?ajax=1');
-        xhr.onload = () => {
-            if (xhr.status < 200 || xhr.status >= 300) { reject('HTTP ' + xhr.status); return; }
-            let json;
-            try { json = JSON.parse(xhr.responseText); } catch (e) { reject('Invalid JSON'); return; }
-            if (!json || typeof json.location !== 'string') { reject(json && json.error ? json.error : 'Upload fehlgeschlagen'); return; }
-            resolve(json.location);
-        };
-        xhr.onerror = () => reject('Netzwerkfehler');
-        const formData = new FormData();
-        formData.append('file', blobInfo.blob(), blobInfo.filename());
-        formData.append('csrf', '<?= e(csrf_token()) ?>');
-        xhr.send(formData);
-    })
-});
-</script>
+<script>window.WW_EDITOR_CONFIG = <?= $editorJson ?>;</script>
+<script src="<?= e(url('assets/js/admin-editor.js')) ?>"></script>
 <script>
 // Schlagwort-Feld: Die vorhandenen Schlagworte aus dem kommagetrennten Feld
 // werden zu Pillen. Das Feld selbst bleibt das Eingabefeld fuer neue; beim

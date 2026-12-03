@@ -791,62 +791,67 @@ function handle_admin_settings_save(): void
 function handle_upload(): void
 {
     $ajax = !empty($_GET['ajax']) || !empty($_POST['ajax']);
-    if (!is_post()) {
+    $fail = static function (string $message) use ($ajax): void {
         if ($ajax) {
             header('Content-Type: application/json');
-            echo json_encode(['error' => 'Method not allowed']);
+            echo json_encode(['error' => $message]);
             exit;
+        }
+        flash('error', $message);
+        redirect(url('admin'));
+        exit;
+    };
+
+    if (!is_post()) {
+        if ($ajax) {
+            $fail('Method not allowed');
         }
         redirect(url('admin'));
         return;
     }
     require_csrf();
     if (!isset($_FILES['file']) || !is_array($_FILES['file'])) {
-        if ($ajax) {
-            header('Content-Type: application/json');
-            echo json_encode(['error' => 'Keine Datei.']);
-            exit;
-        }
-        flash('error', t('no_file'));
-        redirect(url('admin'));
-        return;
+        $fail(t('no_file'));
     }
     $file = $_FILES['file'];
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
-        if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => 'Upload-Fehler.']); exit; }
-        flash('error', t('upload_error'));
-        redirect(url('admin'));
-        return;
+        $fail(t('upload_error'));
     }
-    $maxSize = 5 * 1024 * 1024;
-    if (($file['size'] ?? 0) > $maxSize) {
-        if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => 'Datei zu groß (max 5 MB).']); exit; }
-        flash('error', t('file_too_large'));
-        redirect(url('admin'));
-        return;
-    }
+
     $finfo = new finfo(FILEINFO_MIME_TYPE);
-    $mime = $finfo->file($file['tmp_name']);
+    $mime = (string)$finfo->file($file['tmp_name']);
     $allowed = [
         'image/jpeg' => 'jpg',
         'image/png' => 'png',
         'image/gif' => 'gif',
         'image/webp' => 'webp',
         'application/pdf' => 'pdf',
+        'video/mp4' => 'mp4',
+        'video/webm' => 'webm',
+        'video/ogg' => 'ogv',
+        'application/ogg' => 'ogv',
+        'video/quicktime' => 'mov',
     ];
     if (!isset($allowed[$mime])) {
-        if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => 'Dateityp nicht erlaubt.']); exit; }
-        flash('error', t('file_type_not_allowed'));
-        redirect(url('admin'));
-        return;
+        $fail(t('file_type_not_allowed'));
     }
+
+    // Videos duerfen groesser sein als Bilder/PDFs. Die PHP-Grenzen
+    // (upload_max_filesize/post_max_size) gelten natuerlich weiterhin.
+    $videoMimes = ['video/mp4', 'video/webm', 'video/ogg', 'application/ogg', 'video/quicktime'];
+    $isVideo = in_array($mime, $videoMimes, true);
+    $maxSize = $isVideo ? 50 * 1024 * 1024 : 5 * 1024 * 1024;
+    if (($file['size'] ?? 0) > $maxSize) {
+        $fail($isVideo ? t('file_too_large_video') : t('file_too_large'));
+    }
+
     $ext = $allowed[$mime];
     $uploadDir = DATA_DIR . '/uploads';
     if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0755, true);
     }
 
-    // Gleiche Bilder nicht doppelt ablegen: Hash mit vorhandenen Uploads
+    // Gleiche Dateien nicht doppelt ablegen: Hash mit vorhandenen Uploads
     // vergleichen und bei Treffer deren Dateinamen weiterverwenden.
     $hash = hash_file('sha256', $file['tmp_name']);
     $name = '';
@@ -866,10 +871,7 @@ function handle_upload(): void
     if (!$reused) {
         $name = bin2hex(random_bytes(8)) . '.' . $ext;
         if (!move_uploaded_file($file['tmp_name'], $uploadDir . '/' . $name)) {
-            if ($ajax) { header('Content-Type: application/json'); echo json_encode(['error' => t('save_failed')]); exit; }
-            flash('error', t('save_failed'));
-            redirect(url('admin'));
-            return;
+            $fail(t('save_failed'));
         }
     }
 

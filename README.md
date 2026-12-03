@@ -7,7 +7,8 @@ Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
 - Installer beim ersten Aufruf (erster Admin)
 - Login/Logout, Session-Sicherheit, Rollen (Admin/Editor)
 - Seiten erstellen/bearbeiten mit **TinyMCE 6** (WYSIWYG, lokal gebündelt)
-- Bild-Upload direkt im Editor
+- Bild-, Video- und PDF-Upload direkt im Editor
+- Medienbibliothek aus `data/uploads/` und interner Seiten-Link-Picker im Editor
 - Entwurf/Veröffentlicht, Vorschau
 - Benutzerverwaltung (nur Admin)
 - Menüs (Header/Footer/Sidebar, verschachtelbar)
