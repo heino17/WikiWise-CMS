@@ -1,5 +1,5 @@
-# Deny script execution in uploads
-<FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|jsp|asp|sh|cgi)$">
+# Uploads are public data, never executable code or active browser content.
+<FilesMatch "\.(php|php[0-9]|phtml|pht|phar|phps|cgi|pl|py|rb|sh|bash|zsh|ksh|jsp|asp|aspx|js|mjs|cjs|html|htm|xhtml|shtml|svg|svgz|xml|xsl|xslt|exe|dll|so|dylib|com|bat|cmd)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -8,4 +8,7 @@
         Deny from all
     </IfModule>
 </FilesMatch>
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+</IfModule>
 Options -Indexes
