@@ -5,6 +5,14 @@ $editorBodyClass = palette_body_class($editorPalette, $editorDark, '', $settings
 $editorCustom = palette_css_vars($settings, $editorDark, true, $editorPalette);
 $editorStyle = $editorCustom !== '' ? 'body.custom-palette { ' . $editorCustom . ' }' : '';
 
+// Die TinyMCE-Oberflaeche folgt der Admin-Sprache. Englisch ist im Core
+// enthalten, Deutsch kommt aus dem lokalen Community-Sprachpaket.
+$editorLang = current_lang();
+if (!in_array($editorLang, ['de', 'en'], true)) {
+    $editorLang = 'en';
+}
+$editorLangUrl = $editorLang === 'de' ? url('assets/tinymce/langs/de.js') : '';
+
 // Schlagworte dieser Seite und die Vorschlaege je Sprache. Beim Umschalten
 // der Sprache im Formular wechselt die Vorschlagsliste sofort mit.
 $pageTags = normalize_tags($page['tags'] ?? []);
@@ -135,6 +143,11 @@ tinymce.init({
     base_url: '<?= e(url('assets/tinymce')) ?>',
     suffix: '.min',
     skin: <?= json_encode($editorDark ? 'oxide-dark' : 'oxide') ?>,
+    language: <?= json_encode($editorLang) ?>,
+    <?php if ($editorLangUrl !== ''): ?>
+    language_url: <?= json_encode($editorLangUrl) ?>,
+    <?php endif ?>
+    language_load: false,
     content_css: [<?= json_encode(url('assets/css/palettes.css')) ?>, <?= json_encode(url('assets/css/editor.css')) ?>],
     body_class: <?= json_encode($editorBodyClass) ?>,
     content_style: <?= json_encode($editorStyle) ?>,
