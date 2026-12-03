@@ -1130,6 +1130,7 @@ function handle_admin_files(): void
 {
     require_role('admin');
     render(theme_path('admin', 'files'), [
+        'settings' => read_settings(),
         'files' => admin_files_entries(),
         'config' => admin_files_config(),
     ], theme_path('admin', 'layout'));
