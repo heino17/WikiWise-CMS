@@ -53,7 +53,7 @@
         activePicker = null;
     }
 
-    function openMediaPicker(callback, meta) {
+    function openMediaPicker(callback, value, meta) {
         if (!dialog || typeof dialog.showModal !== 'function' || !grid) {
             return;
         }
