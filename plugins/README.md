@@ -14,6 +14,7 @@ Verfügbare Filter:
 - site_footer_text($text)
 - admin_editor_config($config, $page)
 - admin_files_config($config)
+- page_html_iframe_hosts($hosts) — erlaubte Hosts für Iframes in Seiteninhalten
 
 `admin_editor_config` bekommt die komplette TinyMCE-Konfiguration des Seitenformulars
 (Plugins, Toolbar, Medienbibliothek, interne Links, Feature-Schalter) und kann sie

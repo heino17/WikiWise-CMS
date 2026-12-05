@@ -311,6 +311,7 @@ function normalize_page(array $p): array
         $p['translations'] = [];
     }
     $p['tags'] = normalize_tags($p['tags'] ?? []);
+    $p['content'] = sanitize_page_html((string)($p['content'] ?? ''));
     $p['in_menu'] = $p['show_in_header'] || $p['show_in_sidebar'] || $p['show_in_footer'];
     $p['menu_label'] = (string)($p['title'] ?? '');
     return $p;

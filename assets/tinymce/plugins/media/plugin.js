@@ -951,7 +951,12 @@
       });
     };
     const appendNodeContent = (editor, nodeName, previewNode, html) => {
-      const newNode = Parser(editor.schema).parse(html, { context: nodeName });
+      // Lokaler Sicherheits-Fix (TINY-15349): Auch vom Media-Plugin geparster
+      // Inhalt erhält Iframe-Sandboxing und Embed-Konvertierung.
+      const newNode = Parser(editor.schema, {
+        sandbox_iframes: editor.options.get('sandbox_iframes'),
+        convert_unsafe_embeds: editor.options.get('convert_unsafe_embeds')
+      }).parse(html, { context: nodeName });
       while (newNode.firstChild) {
         previewNode.append(newNode.firstChild);
       }
@@ -1083,7 +1088,9 @@
       const validate = shouldFilterHtml(editor);
       return Parser(editor.schema, {
         sanitize,
-        validate
+        validate,
+        sandbox_iframes: getEditorOption('sandbox_iframes'),
+        convert_unsafe_embeds: getEditorOption('convert_unsafe_embeds')
       }).parse(html, { context });
     };
 
@@ -1113,6 +1120,12 @@
               continue;
             }
             const realElmName = node.attr(name);
+            // Lokaler Sicherheits-Fix (CVE-2026-47761): data-mce-object darf
+            // nur bekannte Medien-Elemente erzeugen.
+            if (['iframe', 'video', 'audio', 'object', 'embed'].indexOf(realElmName) === -1) {
+              node.remove();
+              continue;
+            }
             const realElm = new global$2(realElmName, 1);
             if (realElmName !== 'audio') {
               const className = node.attr('class');
@@ -1134,7 +1147,16 @@
             while (ai--) {
               const attrName = attribs[ai].name;
               if (attrName.indexOf('data-mce-p-') === 0) {
-                realElm.attr(attrName.substr(11), attribs[ai].value);
+                const realAttrName = attrName.substr(11);
+                const lowerAttrName = realAttrName.toLowerCase();
+                const realAttrValue = attribs[ai].value;
+                const compactValue = realAttrValue.replace(/[\s\x00-\x1F]/g, '');
+                // Keine Event-Handler, srcdoc oder aktiven URL-/CSS-Schemata
+                // aus Platzhalter-Attributen übernehmen.
+                if (/^on/i.test(lowerAttrName) || lowerAttrName === 'srcdoc' || lowerAttrName === 'formaction' || lowerAttrName === 'xlink:href' || /(?:javascript|vbscript|data):|expression\s*\(/i.test(compactValue)) {
+                  continue;
+                }
+                realElm.attr(realAttrName, realAttrValue);
               }
             }
             const innerHtml = node.attr('data-mce-html');
