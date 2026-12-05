@@ -26,6 +26,9 @@ if ($palette === 'eigene') {
 $adminBack = request_path();
 $adminBack = (strpos($adminBack, '/admin') === 0) ? ltrim($adminBack, '/') : 'admin';
 $themeHref = url('theme/mode?to=' . ($dark ? 'light' : 'dark') . '&redirect=' . urlencode($adminBack));
+$brandSlogan = trim((string)($settings['site_slogan'] ?? ''));
+$brandHtml = '<span class="brand-title">' . e($settings['site_title'] ?? 'WikiWise CMS') . '</span>'
+    . ($brandSlogan !== '' ? '<span class="brand-slogan">' . e($brandSlogan) . '</span>' : '');
 ?>
 <body class="<?= e($adminBodyClass) ?>" style="<?= e($adminCustomStyle) ?>">
 <?php if ($hasBg): ?>
@@ -34,7 +37,7 @@ $themeHref = url('theme/mode?to=' . ($dark ? 'light' : 'dark') . '&redirect=' . 
 <?php endif; ?>
     <aside class="admin-sidebar">
         <?php if (is_logged_in()): ?>
-        <div class="brand"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></div>
+        <div class="brand"><?= $brandHtml ?></div>
         <nav>
             <a href="<?= e(url('admin')) ?>"><?= e(t('dashboard')) ?></a>
             <a href="<?= e(url('admin/pages')) ?>"><?= e(t('pages')) ?></a>
@@ -49,7 +52,7 @@ $themeHref = url('theme/mode?to=' . ($dark ? 'light' : 'dark') . '&redirect=' . 
             <a href="<?= e(url('admin/logout')) ?>"><?= e(t('logout')) ?></a>
         </nav>
         <?php else: ?>
-        <div class="brand"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></div>
+        <div class="brand"><?= $brandHtml ?></div>
         <?php endif; ?>
         <div class="admin-theme">
             <div class="admin-theme-info">

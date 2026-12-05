@@ -26,6 +26,9 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         <label class="settings-title"><?= e(t('site_title')) ?>
             <input type="text" name="site_title" value="<?= e($settings['site_title'] ?? '') ?>">
         </label>
+        <label class="settings-slogan"><?= e(t('site_slogan')) ?>
+            <input type="text" name="site_slogan" maxlength="160" value="<?= e($settings['site_slogan'] ?? '') ?>" placeholder="<?= e(t('site_slogan_placeholder')) ?>">
+        </label>
         <label class="settings-slug"><?= e(t('home_slug')) ?>
             <input type="text" name="home_slug" value="<?= e($settings['home_slug'] ?? 'home') ?>" list="home-slugs" autocomplete="off">
             <datalist id="home-slugs">

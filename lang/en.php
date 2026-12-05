@@ -35,6 +35,8 @@ return [
     'page' => 'Page',
     'content' => 'Content',
     'site_title' => 'Site title',
+    'site_slogan' => 'Slogan (optional)',
+    'site_slogan_placeholder' => 'e.g. Normal is boring',
     'home_slug' => 'Home slug',
     'theme' => 'Theme',
     'sticky_header' => 'Sticky header (frontend)',

@@ -112,7 +112,12 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
 <?php endif; ?>
     <header class="site-header <?= !empty($settings['sticky_header']) ? 'sticky' : '' ?>">
         <div class="container">
-            <a class="brand" href="<?= e(url('/')) ?>"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></a>
+            <a class="brand" href="<?= e(url('/')) ?>">
+                <span class="brand-title"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></span>
+                <?php if (trim((string)($settings['site_slogan'] ?? '')) !== ''): ?>
+                    <span class="brand-slogan"><?= e(trim((string)$settings['site_slogan'])) ?></span>
+                <?php endif; ?>
+            </a>
             <nav class="site-nav header-nav">
                 <?php $activeSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
                 <?= render_menu_tree(menu_pages('header'), null, false, $activeSlug) ?>

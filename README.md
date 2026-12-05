@@ -15,7 +15,7 @@ Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
 - Entwurf/Veröffentlicht, Vorschau
 - Benutzerverwaltung (nur Admin)
 - Menüs (Header/Footer/Sidebar, verschachtelbar)
-- Einstellungen (Seitentitel, Startseite, Sprache, Theme)
+- Einstellungen (Seitentitel, Slogan unter dem Titel, Startseite, Sprache, Theme)
 - **Offline-Schalter**: Frontend für Besucher sperren (HTTP 503); Adminbereich und Login bleiben erreichbar, angemeldete Nutzer sehen die Seite als Vorschau
 - Theme-Switcher (`themes/<name>/`)
 - Plugins/Hooks (Actions & Filter)

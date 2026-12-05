@@ -115,6 +115,7 @@ function read_settings(): array
     }
     $defaults = [
         'site_title' => 'WikiWise CMS',
+        'site_slogan' => '',
         'home_slug' => 'home',
         'default_lang' => 'de',
         'languages' => ['de', 'en'],
