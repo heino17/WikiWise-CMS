@@ -20,6 +20,7 @@ Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
 - Plugins/Hooks (Actions & Filter)
 - Mehrsprachigkeit (Seiten pro Sprache, Übersetzungs-Links, Sprachumschalter)
 - Backup als ZIP-Download von `data/` oder als Komplett-Backup (gesamter Ordner)
+- Admin-Menü **Sicherung**: Server-Snapshots erstellen/wiederherstellen/löschen und Daten-Backups per Upload zurückspielen
 - Mehrsprachigkeit mit Sprachumschalter (Frontend + Backend)
 
 ## Anforderungen
@@ -32,8 +33,18 @@ Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
 2. URL öffnen → Installer legt den ersten Admin an.
 3. Anmelden unter `/admin/login`.
 
-## Backup
+## Backup und Wiederherstellung
 Den Ordner `data/` kopieren/zippen — das ist die gesamte Datenbank (Inhalte, Benutzer, Einstellungen, Uploads).
+
+Unter **Admin → Sicherung** gibt es drei Wege:
+
+- **Snapshot erstellen**: legt sofort eine ZIP-Datei in `data/snapshots/` an. Die letzten 20 Snapshots bleiben erhalten; alte werden automatisch entfernt.
+- **Snapshot wiederherstellen**: ersetzt Seiten, Benutzer, Menüs, Einstellungen und Uploads. Vorher wird automatisch ein Sicherheits-Snapshot des aktuellen Stands angelegt. Schlägt das Schreiben fehl, wird daraus zurückgerollt.
+- **Wiederherstellung (Daten)**: lädt ein vorhandenes `wikiwise-backup-*.zip` hoch und spielt es ein. Das Archiv darf mit `data/`-Präfix oder direkt mit den Dateien gepackt sein.
+
+Beim Einspielen bleiben `ratelimit.json` (aktuelle Login-Sperren) und `uploads/.htaccess` immer erhalten. Enthält ein Archiv keinen `uploads/`-Ordner, bleiben die vorhandenen Uploads unangetastet. Aktive Dateitypen (PHP, HTML, JavaScript, SVG usw.) sowie unsichere Pfade, Symlinks und übergroße Archive werden abgelehnt. Nach einer Wiederherstellung wird die aktuelle Sitzung gegen die neue Benutzerliste geprüft; fehlt der Benutzer, ist eine erneute Anmeldung nötig.
+
+Snapshots liegen auf derselben Festplatte und schützen nicht gegen Server- oder Plattenverlust. Die ZIP-Downloads bleiben die Absicherung für den Notfall.
 
 ## Sicherheit
 Seiteninhalte werden vor dem Speichern und beim Lesen serverseitig durch eine
