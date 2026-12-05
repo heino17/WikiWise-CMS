@@ -62,7 +62,13 @@ Alle Requests → `index.php` (via .htaccess). `request_path()` ermittelt Pfad r
 3. `scp -P 31259 /tmp/opencode/cms-wikiwise.tar.gz heino17@192.168.1.47:/home/heino17/`
 4. Auf Server: `sudo tar -xzf ... -C /home/heino.publicvm.de/public_html/cms-wikiwise && sudo chown -R www-data:www-data ...`
 
+Ohne sudo-Passwort: `heino.publicvm.de@192.168.1.47` ist in der Gruppe
+`www-data` und kann direkt in den Zielordner schreiben. Nach dem Entpacken
+neue Dateien mit `chgrp www-data` sowie `chmod 664` (Dateien) / `775`
+(Verzeichnisse) versehen. `data/` vorher separat sichern.
+
 ## Hinweise
-- PHP-Binary lokal nicht verfügbar; Syntax-Check via node/php-parser (`/tmp/opencode/check.php.js`)
+- PHP lokal vorhanden (`/usr/bin/php`, derzeit 8.5 ohne `dom`); Syntax-Check mit `php -l` oder `/tmp/opencode/check.php.js`
+- Sanitizer-Tests mit DOM: `docker run --rm -v /tmp/opencode:/tmp/opencode php:8.3-cli php /tmp/opencode/test-sanitize.php`
 - Hinter Reverse-Proxy: HTTPS-Erkennung über `X-Forwarded-Proto`
 EOF
