@@ -79,6 +79,12 @@ function read_pages(): array
 
 function write_pages(array $pages): bool
 {
+    foreach ($pages as $slug => $page) {
+        if (is_array($page)) {
+            $page['content'] = sanitize_page_html((string)($page['content'] ?? ''));
+            $pages[$slug] = $page;
+        }
+    }
     return write_json('pages.json', $pages);
 }
 

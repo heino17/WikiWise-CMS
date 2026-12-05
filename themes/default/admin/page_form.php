@@ -141,6 +141,11 @@ $defaultEditorConfig = [
     'bodyClass' => $editorBodyClass,
     'contentStyle' => $editorStyle,
     'height' => 600,
+    // Sicherheits-Haertung: In 6.x sind diese Optionen standardmaessig aus.
+    'sandbox_iframes' => true,
+    'convert_unsafe_embeds' => true,
+    'xss_sanitization' => true,
+    'invalid_elements' => 'script,style,svg,math,applet,base,form,input,button,select,textarea,meta,link',
     'features' => [
         'mediaLibrary' => true,
         'internalLinks' => true,

@@ -27,6 +27,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require APP_DIR . '/helpers.php';
+require APP_DIR . '/sanitize.php';
 require APP_DIR . '/storage.php';
 require APP_DIR . '/auth.php';
 require APP_DIR . '/i18n.php';

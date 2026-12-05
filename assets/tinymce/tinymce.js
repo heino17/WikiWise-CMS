@@ -14841,7 +14841,9 @@
     const parseDataUri = uri => {
       const [type, ...rest] = uri.split(',');
       const data = rest.join(',');
-      const matches = /data:([^/]+\/[^;]+)(;.+)?/.exec(type);
+      // Lokaler Sicherheits-Fix (TINY-15344): Nur echte data:-URIs erkennen,
+      // nicht data: irgendwo im Pfad einer URL.
+      const matches = /^data:([^/]+\/[^;]+)(;.+)?/.exec(type);
       if (matches) {
         const base64Encoded = matches[2] === ';base64';
         const extractedData = base64Encoded ? extractBase64Data(data) : decodeURIComponent(data);
@@ -14948,7 +14950,9 @@
       if (blobCache) {
         const processImage = img => {
           const inputSrc = img.attr('src');
-          if (isInternalImageSource(img) || isBogusImage(img) || isNullable(inputSrc)) {
+          // Lokaler Sicherheits-Fix (TINY-15344): Nur <img> verarbeiten; sonst
+          // können iframe-src-Werte zu blob: umgeschrieben werden.
+          if (img.name !== 'img' || isInternalImageSource(img) || isBogusImage(img) || isNullable(inputSrc)) {
             return;
           }
           dataUriToBlobInfo(blobCache, inputSrc, true).each(blobInfo => {
@@ -18890,10 +18894,10 @@
             node.type = 4;
             node.value = dom.decode(value.replace(/^\[CDATA\[|\]\]$/g, ''));
           } else if ((value === null || value === void 0 ? void 0 : value.indexOf('mce:protected ')) === 0) {
-            node.name = '#text';
-            node.type = 3;
-            node.raw = true;
-            node.value = unescape(value).substr(14);
+            // Lokaler Sicherheits-Fix (CVE-2026-47762): WikiWise nutzt die
+            // protect-Option nicht. Gefälschte Marker werden verworfen, statt
+            // als Rohtext wiederhergestellt zu werden.
+            node.remove();
           }
         }
       });
@@ -28456,6 +28460,13 @@
     };
     const createParser = editor => {
       const parser = DomParser(mkParserSettings(editor), editor.schema);
+      // Lokaler Sicherheits-Fix (CVE-2026-47759): Interne data-mce-Attribute
+      // dürfen keine bereits geprüften src-/href-/style-Werte überschreiben.
+      parser.addAttributeFilter('data-mce-src,data-mce-href,data-mce-style', (nodes, name) => {
+        for (let i = 0; i < nodes.length; i++) {
+          nodes[i].attr(name, null);
+        }
+      });
       parser.addAttributeFilter('src,href,style,tabindex', (nodes, name) => {
         const dom = editor.dom;
         const internalName = 'data-mce-' + name;

@@ -13,7 +13,7 @@ Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
 - PHP 8.1+ (7.4+ möglich)
 - Apache mit mod_rewrite / FallbackResource
 - JSON-Dateien in `data/` (keine DB)
-- TinyMCE 6.8.5 (self-hosted, `assets/tinymce/`)
+- TinyMCE 6.8.5 (self-hosted, `assets/tinymce/`, lokale Security-Patches siehe `assets/tinymce/PATCHES.md`)
 - Kein Composer/Framework
 
 ## Struktur

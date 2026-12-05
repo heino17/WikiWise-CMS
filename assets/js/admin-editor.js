@@ -197,6 +197,20 @@
         font_family_formats: cfg.fontFamilyFormats || '',
         font_size_formats: cfg.fontSizeFormats || ''
     };
+
+    // Sicherheitsoptionen aus der PHP-Konfiguration uebernehmen. Der Filter
+    // admin_editor_config kann sie damit gezielt anpassen.
+    [
+        'sandbox_iframes',
+        'convert_unsafe_embeds',
+        'xss_sanitization',
+        'invalid_elements'
+    ].forEach(function (key) {
+        if (typeof cfg[key] !== 'undefined') {
+            init[key] = cfg[key];
+        }
+    });
+
     if (cfg.languageUrl) {
         init.language_url = cfg.languageUrl;
     }
