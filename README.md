@@ -10,6 +10,7 @@ Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
 - Bild-, Video- und PDF-Upload direkt im Editor
 - Medienbibliothek aus `data/uploads/` und interner Seiten-Link-Picker im Editor
 - Admin-Menü **Dateien** für allgemeine Uploads (mehrere Dateien, Suche, Löschen)
+- **Markdown-Import** unter „Seiten“: mehrere `.md`-Dateien als Entwürfe, Dateiname = Titel und Slug
 - Serverseitige HTML-Allowlist für Seiteninhalte (entfernt Skripte, Event-Handler und gefährliche URLs)
 - Entwurf/Veröffentlicht, Vorschau
 - Benutzerverwaltung (nur Admin)
@@ -45,6 +46,10 @@ TinyMCE ist lokal als 6.8.5 gebündelt. Die 6.x-Reihe erhält keine
 Sicherheitsupdates mehr; die serverseitige Allowlist ist deshalb die
 eigentliche Sicherheitsgrenze. Details und offene Punkte stehen in
 [`SECURITY.md`](SECURITY.md).
+
+Der Markdown-Import escaped rohes HTML, erlaubt bei Links/Bildern nur
+`http(s)`, `mailto`, `tel` und relative Ziele und übergibt das erzeugte HTML
+ebenfalls an die serverseitige Allowlist.
 
 ## Erweiterungen
 - **Themes:** neuer Ordner unter `themes/<name>/site` und `themes/<name>/admin`.
