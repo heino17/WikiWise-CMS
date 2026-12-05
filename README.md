@@ -16,6 +16,7 @@ Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
 - Benutzerverwaltung (nur Admin)
 - Menüs (Header/Footer/Sidebar, verschachtelbar)
 - Einstellungen (Seitentitel, Startseite, Sprache, Theme)
+- **Offline-Schalter**: Frontend für Besucher sperren (HTTP 503); Adminbereich und Login bleiben erreichbar, angemeldete Nutzer sehen die Seite als Vorschau
 - Theme-Switcher (`themes/<name>/`)
 - Plugins/Hooks (Actions & Filter)
 - Mehrsprachigkeit (Seiten pro Sprache, Übersetzungs-Links, Sprachumschalter)
@@ -45,6 +46,9 @@ Unter **Admin → Sicherung** gibt es drei Wege:
 Beim Einspielen bleiben `ratelimit.json` (aktuelle Login-Sperren) und `uploads/.htaccess` immer erhalten. Enthält ein Archiv keinen `uploads/`-Ordner, bleiben die vorhandenen Uploads unangetastet. Aktive Dateitypen (PHP, HTML, JavaScript, SVG usw.) sowie unsichere Pfade, Symlinks und übergroße Archive werden abgelehnt. Nach einer Wiederherstellung wird die aktuelle Sitzung gegen die neue Benutzerliste geprüft; fehlt der Benutzer, ist eine erneute Anmeldung nötig.
 
 Snapshots liegen auf derselben Festplatte und schützen nicht gegen Server- oder Plattenverlust. Die ZIP-Downloads bleiben die Absicherung für den Notfall.
+
+## Offline-Modus
+Unter **Admin → Einstellungen → Seite offline** lässt sich das Frontend für Besucher sperren. Alle öffentlichen Seiten antworten dann mit HTTP 503 und einer kurzen Offline-Seite; Assets wie CSS und Uploads bleiben erreichbar. Adminbereich, Login und Einstellungen funktionieren weiter, und angemeldete Nutzer sehen das Frontend als Vorschau. Zum Freischalten den Schalter einfach wieder ausschalten (grün = online, rot = offline).
 
 ## Sicherheit
 Seiteninhalte werden vor dem Speichern und beim Lesen serverseitig durch eine

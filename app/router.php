@@ -157,6 +157,23 @@ if ($path === '/lang/switch') {
     exit;
 }
 
+// Offline-Modus: Frontend fuer Besucher sperren. Admin, Login und
+// Einstellungen bleiben erreichbar; angemeldete Nutzer sehen die Seite
+// weiterhin als Vorschau, damit sie offline gefahrlos bearbeitet werden kann.
+$publicSettings = read_settings();
+$isAdminPath = $path === '/admin' || strpos($path, '/admin/') === 0;
+if (!empty($publicSettings['site_offline']) && !is_logged_in() && !$isAdminPath) {
+    http_response_code(503);
+    header('Retry-After: 3600');
+    header('Cache-Control: no-store, max-age=0');
+    header('X-Robots-Tag: noindex');
+    render(theme_path('site', 'offline'), [
+        'settings' => $publicSettings,
+        'menus' => read_menus(),
+    ], theme_path('site', 'layout'));
+    exit;
+}
+
 // Fluss: alle veroeffentlichten Seiten der aktuellen Sprache hintereinander,
 // in der Reihenfolge des Seitenbaums (wie die Menuepunkte).
 if ($path === '/fluss') {
@@ -920,6 +937,9 @@ function handle_admin_settings_save(): void
         $settings['theme'] = $theme;
     }
     $settings['sticky_header'] = isset($_POST['sticky_header']);
+    // Offline-Schalter: Checkbox ohne verstecktes Feld, fehlt sie, ist die
+    // Seite wieder online.
+    $settings['site_offline'] = isset($_POST['site_offline']);
     // Seitenleiste im Frontend: global an/aus und Verhalten beim ersten Besuch.
     // Checkboxen ohne verstecktes Feld: fehlt der Wert, ist der Schalter aus.
     $settings['sidebar_enabled'] = isset($_POST['sidebar_enabled']);

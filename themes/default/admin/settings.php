@@ -40,6 +40,12 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         <label class="settings-page-width" title="Breite der Textspalte im Frontend in Pixeln (320–2400)"><?= e(t('page_width')) ?>
             <input type="number" name="page_width" min="320" max="2400" step="1" inputmode="numeric" value="<?= (int)($settings['page_width'] ?? 1169) ?>">
         </label>
+        <label class="switch-label settings-offline" title="<?= e(t('site_offline_hint')) ?>"><?= e(t('site_offline')) ?>
+            <span class="switch">
+                <input type="checkbox" name="site_offline" value="1" <?= !empty($settings['site_offline']) ? 'checked' : '' ?>>
+                <span class="slider"></span>
+            </span>
+        </label>
         <label class="switch-label settings-sticky"><?= e(t('sticky_header')) ?>
             <span class="switch">
                 <input type="checkbox" name="sticky_header" value="1" <?= !empty($settings['sticky_header']) ? 'checked' : '' ?>>
@@ -47,6 +53,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             </span>
         </label>
     </div>
+    <p class="hint settings-offline-hint"><?= e(t('site_offline_hint')) ?></p>
 
     <div class="settings-row settings-row-sidebar">
         <label class="switch-label settings-sidebar-on"><?= e(t('sidebar_enabled')) ?>
