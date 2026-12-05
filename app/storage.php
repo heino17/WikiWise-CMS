@@ -119,6 +119,7 @@ function read_settings(): array
         'default_lang' => 'de',
         'languages' => ['de', 'en'],
         'theme' => 'default',
+        'site_offline' => false,
         'sticky_header' => false,
         'sidebar_width' => 250,
         'sidebar_enabled' => true,

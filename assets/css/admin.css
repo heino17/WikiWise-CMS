@@ -83,7 +83,9 @@ label { display: block; margin: .5rem 0; }
 .settings-row .settings-slug { flex: 0 1 14rem; min-width: 0; }
 .settings-row .settings-sidebar { flex: 0 0 10rem; min-width: 0; }
 .settings-row .settings-page-width { flex: 0 0 10rem; min-width: 0; }
-.settings-row .settings-sticky { flex: 0 0 auto; padding-bottom: .55rem; }
+.settings-row .settings-sticky,
+.settings-row .settings-offline { flex: 0 0 auto; padding-bottom: .55rem; }
+.settings-offline-hint { margin: -.25rem 0 .75rem; }
 .settings-row .settings-sidebar-on,
 .settings-row .settings-sidebar-auto { flex: 0 0 auto; padding-bottom: .55rem; }
 .settings-row .settings-sidebar-hint { flex: 1 1 16rem; margin: 0 0 .55rem; }
@@ -114,7 +116,8 @@ label { display: block; margin: .5rem 0; }
     .form-row,
     .settings-row,
     .bg-row { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
-    .settings-row .settings-sticky { padding-bottom: 0; }
+    .settings-row .settings-sticky,
+    .settings-row .settings-offline { padding-bottom: 0; }
     .settings-row .settings-sidebar-on,
     .settings-row .settings-sidebar-auto { padding-bottom: 0; }
     .settings-row .settings-sidebar-hint { flex: 1 1 auto; margin-top: .25rem; }
@@ -123,6 +126,7 @@ label { display: block; margin: .5rem 0; }
     .settings-row .settings-slug,
     .settings-row .settings-sidebar,
     .settings-row .settings-sticky,
+    .settings-row .settings-offline,
     .settings-row .settings-sidebar-on,
     .settings-row .settings-sidebar-auto,
     .settings-row-palette .settings-palette,
@@ -169,6 +173,10 @@ label { display: block; margin: .5rem 0; }
 .slider:before { content: ''; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px; background: var(--bg-secondary, #fff); transition: .2s; border-radius: 50%; }
 .switch input:checked + .slider { background: var(--accent-color, #b8860b); }
 .switch input:checked + .slider:before { transform: translateX(18px); }
+/* Offline-Schalter: online = gruen, offline = rot. Die Beschriftung sagt
+   "Seite offline", also ist der eingeschaltete Zustand rot. */
+.switch-label.settings-offline .slider { background: var(--success-color, #1e6b3a); }
+.switch-label.settings-offline input:checked + .slider { background: var(--danger-color, #c0392b); }
 .switch-label.is-disabled { opacity: .5; }
 .switch input:disabled + .slider { cursor: not-allowed; }
 
