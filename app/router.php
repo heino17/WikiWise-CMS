@@ -931,6 +931,13 @@ function handle_admin_settings_save(): void
     $current = read_settings();
     $settings = $current;
     $settings['site_title'] = trim((string)($_POST['site_title'] ?? $current['site_title']));
+    // Slogan unter dem Seitentitel; kurz halten, damit die Kopfzeile nicht kippt.
+    $settings['site_slogan'] = mb_substr(
+        trim((string)($_POST['site_slogan'] ?? $current['site_slogan'] ?? '')),
+        0,
+        160,
+        'UTF-8'
+    );
     $settings['home_slug'] = trim((string)($_POST['home_slug'] ?? $current['home_slug']));
     $theme = trim((string)($_POST['theme'] ?? $current['theme'] ?? 'default'));
     if ($theme !== '' && is_dir(ROOT . '/themes/' . $theme)) {

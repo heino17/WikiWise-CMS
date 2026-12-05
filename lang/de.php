@@ -44,6 +44,8 @@ return [
     'backup' => 'Backup',
     'dashboard' => 'Dashboard',
     'site_title' => 'Seitentitel',
+    'site_slogan' => 'Slogan (optional)',
+    'site_slogan_placeholder' => 'z. B. Normal ist langweilig',
     'home_slug' => 'Startseiten-Slug',
     'theme' => 'Theme',
     'sticky_header' => 'Header sticky (Frontend)',
