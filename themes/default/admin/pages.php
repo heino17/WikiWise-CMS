@@ -27,3 +27,17 @@
         <?php endif; ?>
     </tbody>
 </table>
+
+<details class="files-upload markdown-import" open>
+    <summary><?= e(t('markdown_import')) ?></summary>
+    <form method="post" action="<?= e(url('admin/pages/import')) ?>" enctype="multipart/form-data" class="files-upload-form">
+        <?= csrf_field() ?>
+        <div class="files-upload-row">
+            <label class="files-file"><?= e(t('markdown_files')) ?>
+                <input type="file" name="files[]" accept=".md,.markdown,text/markdown,text/plain" multiple required>
+            </label>
+            <button type="submit"><?= e(t('markdown_import_button')) ?></button>
+        </div>
+    </form>
+    <p class="hint"><?= e(t('markdown_import_hint')) ?></p>
+</details>

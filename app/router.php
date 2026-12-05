@@ -241,6 +241,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_page_save();
         exit;
     }
+    if ($sub === 'pages/import') {
+        handle_admin_page_markdown_import();
+        exit;
+    }
     if ($sub === 'pages/delete') {
         handle_admin_page_delete();
         exit;
@@ -567,6 +571,155 @@ function handle_admin_page_save(): void
     } else {
         flash('error', t('save_failed'));
     }
+    redirect(url('admin/pages'));
+}
+
+function handle_admin_page_markdown_import(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/pages'));
+        return;
+    }
+    require_csrf();
+
+    $files = $_FILES['files'] ?? null;
+    if (!is_array($files) || !isset($files['name'])) {
+        flash('error', t('markdown_no_files'));
+        redirect(url('admin/pages'));
+        return;
+    }
+
+    $names = is_array($files['name']) ? array_values($files['name']) : [$files['name']];
+    $errorCodes = isset($files['error']) && is_array($files['error']) ? array_values($files['error']) : [($files['error'] ?? UPLOAD_ERR_NO_FILE)];
+    $tmpNames = isset($files['tmp_name']) && is_array($files['tmp_name']) ? array_values($files['tmp_name']) : [($files['tmp_name'] ?? '')];
+    $sizes = isset($files['size']) && is_array($files['size']) ? array_values($files['size']) : [($files['size'] ?? 0)];
+    $total = count($names);
+
+    if ($total > 50) {
+        flash('error', t('markdown_import_limit'));
+        redirect(url('admin/pages'));
+        return;
+    }
+
+    $settings = read_settings();
+    $pages = read_pages();
+    $lang = (string)($settings['default_lang'] ?? 'de');
+    if (!in_array($lang, (array)($settings['languages'] ?? ['de', 'en']), true)) {
+        $lang = 'de';
+    }
+    $maxOrder = 0;
+    foreach ($pages as $existing) {
+        $maxOrder = max($maxOrder, (int)($existing['order'] ?? 0));
+    }
+
+    $maxBytes = 1024 * 1024;
+    $imported = [];
+    $saved = [];
+    $errors = [];
+
+    for ($index = 0; $index < $total; $index++) {
+        $rawName = (string)($names[$index] ?? '');
+        $safeName = ww_markdown_normalize_text($rawName);
+        $label = $safeName !== null ? basename($safeName) : ('#' . ($index + 1));
+        $errorCode = (int)($errorCodes[$index] ?? UPLOAD_ERR_NO_FILE);
+
+        if ($rawName === '' && $errorCode === UPLOAD_ERR_NO_FILE) {
+            continue;
+        }
+        if ($errorCode !== UPLOAD_ERR_OK) {
+            $errors[] = $label . ': ' . t('upload_error');
+            continue;
+        }
+        if ($safeName === null) {
+            $errors[] = $label . ': ' . t('markdown_file_text');
+            continue;
+        }
+
+        $extension = strtolower((string)pathinfo($safeName, PATHINFO_EXTENSION));
+        if (!in_array($extension, ['md', 'markdown'], true)) {
+            $errors[] = $label . ': ' . t('markdown_file_type');
+            continue;
+        }
+
+        $tmp = (string)($tmpNames[$index] ?? '');
+        if ($tmp === '' || !is_uploaded_file($tmp)) {
+            $errors[] = $label . ': ' . t('upload_error');
+            continue;
+        }
+
+        $size = (int)($sizes[$index] ?? 0);
+        if ($size > $maxBytes) {
+            $errors[] = $label . ': ' . t('markdown_file_too_large');
+            continue;
+        }
+
+        $raw = @file_get_contents($tmp, false, null, 0, $maxBytes + 1);
+        if (!is_string($raw) || strlen($raw) > $maxBytes) {
+            $errors[] = $label . ': ' . t('markdown_file_too_large');
+            continue;
+        }
+
+        $text = ww_markdown_normalize_text($raw);
+        if ($text === null || strpos($text, "\0") !== false) {
+            $errors[] = $label . ': ' . t('markdown_file_text');
+            continue;
+        }
+
+        $title = ww_markdown_filename_title($safeName);
+        $slug = slugify((string)pathinfo($safeName, PATHINFO_FILENAME));
+        $slug = ww_markdown_unique_slug($slug, $pages);
+        $maxOrder += 10;
+        $now = now_iso();
+
+        $page = [
+            'title' => $title,
+            'slug' => $slug,
+            'lang' => $lang,
+            'translations' => [],
+            'content' => ww_markdown_to_html($text),
+            'tags' => [],
+            'status' => 'draft',
+            'show_in_header' => false,
+            'show_in_sidebar' => false,
+            'show_in_footer' => false,
+            'in_menu' => false,
+            'menu_label' => $title,
+            'order' => $maxOrder,
+            'parent' => null,
+            'created' => $now,
+            'updated' => $now,
+        ];
+        $pages[$slug] = $page;
+        $saved[] = [$slug, $page];
+        $imported[] = $title . ' (' . $slug . ')';
+    }
+
+    if ($saved !== []) {
+        if (write_pages($pages)) {
+            foreach ($saved as $entry) {
+                do_action('page_saved', (string)$entry[0], (array)$entry[1]);
+            }
+            $list = implode(', ', array_slice($imported, 0, 8));
+            if (count($imported) > 8) {
+                $list .= ' …';
+            }
+            flash('success', t('markdown_imported') . ' ' . $list);
+        } else {
+            flash('error', t('markdown_import_failed') . ' ' . t('save_failed'));
+        }
+    } elseif ($errors === []) {
+        flash('error', t('markdown_no_files'));
+    }
+
+    if ($errors !== []) {
+        $uniqueErrors = array_values(array_unique($errors));
+        $list = implode(' ', array_slice($uniqueErrors, 0, 5));
+        if (count($uniqueErrors) > 5) {
+            $list .= ' …';
+        }
+        flash('error', t('markdown_import_errors') . ' ' . $list);
+    }
+
     redirect(url('admin/pages'));
 }
 

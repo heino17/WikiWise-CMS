@@ -19,7 +19,7 @@ Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
 ## Struktur
 ```
 index.php              Front Controller
-app/                   bootstrap, router, auth, storage, helpers, hooks, i18n
+app/                   bootstrap, router, auth, storage, helpers, hooks, i18n, sanitize, markdown
 data/                  settings.json, users.json, pages.json, menus.json, uploads/, ratelimit.json
 themes/<name>/site     öffentliche Templates (layout, page, 404)
 themes/<name>/admin    Admin-Templates

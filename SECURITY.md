@@ -48,6 +48,12 @@ isolierter Austausch ist im kompilierten Bundle nicht praktikabel.
    allgemeinen Dateimanager gesperrt; `data/uploads/.htaccess` verhindert
    zusätzlich die Ausführung aktiver Dateien.
 
+4. **Markdown-Import** (`app/markdown.php`)
+   Der Import escaped rohes HTML, statt es zu übernehmen. Links und Bilder
+   sind auf `http(s)`, `mailto`, `tel` und relative Ziele beschränkt. Das
+   erzeugte HTML läuft anschließend durch dieselbe serverseitige Allowlist
+   wie regulär gespeicherte Seiten.
+
 ## Verbleibendes Risiko
 
 Die serverseitige Allowlist verhindert, dass bekannte TinyMCE-Bypässe als
