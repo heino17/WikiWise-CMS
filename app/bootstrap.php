@@ -30,6 +30,7 @@ require APP_DIR . '/helpers.php';
 require APP_DIR . '/sanitize.php';
 require APP_DIR . '/markdown.php';
 require APP_DIR . '/storage.php';
+require APP_DIR . '/backup.php';
 require APP_DIR . '/auth.php';
 require APP_DIR . '/i18n.php';
 require APP_DIR . '/hooks.php';

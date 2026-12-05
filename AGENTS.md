@@ -58,7 +58,7 @@ Alle Requests → `index.php` (via .htaccess). `request_path()` ermittelt Pfad r
 
 ## Deploy
 1. Änderungen committen
-2. Tarball erstellen: `tar --exclude='./.git' --exclude='./data/*.json' --exclude='./data/uploads/*' -czf /tmp/opencode/cms-wikiwise.tar.gz .`
+2. Tarball erstellen: `tar --exclude='./.git' --exclude='./data/*.json' --exclude='./data/uploads/*' --exclude='./data/snapshots' --exclude='./data/.backup.lock' -czf /tmp/opencode/cms-wikiwise.tar.gz .`
 3. `scp -P 31259 /tmp/opencode/cms-wikiwise.tar.gz heino17@192.168.1.47:/home/heino17/`
 4. Auf Server: `sudo tar -xzf ... -C /home/heino.publicvm.de/public_html/cms-wikiwise && sudo chown -R www-data:www-data ...`
 

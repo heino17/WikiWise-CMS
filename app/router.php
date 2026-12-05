@@ -278,6 +278,30 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_settings_save();
         exit;
     }
+    if ($sub === 'backups') {
+        handle_admin_backups();
+        exit;
+    }
+    if ($sub === 'backups/snapshot') {
+        handle_admin_backup_snapshot();
+        exit;
+    }
+    if ($sub === 'backups/restore') {
+        handle_admin_backup_restore();
+        exit;
+    }
+    if ($sub === 'backups/restore-upload') {
+        handle_admin_backup_restore_upload();
+        exit;
+    }
+    if ($sub === 'backups/delete') {
+        handle_admin_backup_delete();
+        exit;
+    }
+    if ($sub === 'backups/download') {
+        handle_admin_backup_snapshot_download();
+        exit;
+    }
     if ($sub === 'backup') {
         handle_admin_backup();
         exit;
@@ -1361,41 +1385,233 @@ function handle_admin_files_delete(): void
 function handle_admin_backup(): void
 {
     require_role('admin');
-    if (!class_exists('ZipArchive')) {
+    if (!backup_zip_available()) {
         flash('error', t('zip_unavailable'));
-        redirect(url('admin'));
+        redirect(url('admin/backups'));
+        return;
+    }
+    set_time_limit(300);
+    $lock = backup_acquire_lock();
+    if ($lock === false) {
+        flash('error', t('backup_err_locked'));
+        redirect(url('admin/backups'));
         return;
     }
     $stamp = date('Y-m-d-His');
-    $zipPath = sys_get_temp_dir() . '/wikiwise-backup-' . $stamp . '.zip';
-    $zip = new ZipArchive();
-    if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+    $zipPath = sys_get_temp_dir() . '/wikiwise-backup-' . $stamp . '-' . bin2hex(random_bytes(4)) . '.zip';
+    $error = null;
+    if (!backup_create_data_zip($zipPath, $error)) {
+        backup_release_lock($lock);
+        @unlink($zipPath);
         flash('error', t('backup_failed_create'));
-        redirect(url('admin'));
+        redirect(url('admin/backups'));
         return;
     }
-    $root = DATA_DIR;
-    $iterator = new RecursiveIteratorIterator(
-        new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
-    );
-    foreach ($iterator as $file) {
-        if ($file->isFile()) {
-            $relative = substr($file->getPathname(), strlen($root) + 1);
-            $zip->addFile($file->getPathname(), 'data/' . $relative);
-        }
-    }
-    $zip->close();
-    if (!is_file($zipPath)) {
-        flash('error', t('backup_failed'));
-        redirect(url('admin'));
-        return;
-    }
+    backup_release_lock($lock);
     header('Content-Type: application/zip');
     header('Content-Disposition: attachment; filename="wikiwise-backup-' . $stamp . '.zip"');
-    header('Content-Length: ' . filesize($zipPath));
+    header('Content-Length: ' . (string)filesize($zipPath));
     readfile($zipPath);
     @unlink($zipPath);
     exit;
+}
+
+function handle_admin_backups(): void
+{
+    require_role('admin');
+    $snapshotDir = backup_snapshots_dir();
+    render(theme_path('admin', 'backup'), [
+        'settings' => read_settings(),
+        'snapshots' => backup_list_snapshots(),
+        'zip_available' => backup_zip_available(),
+        'max_upload' => backup_max_upload_bytes(),
+        'retention' => WW_BACKUP_SNAPSHOT_RETENTION,
+        'snapshot_dir_ready' => is_dir($snapshotDir) ? is_writable($snapshotDir) : is_writable(DATA_DIR),
+    ], theme_path('admin', 'layout'));
+}
+
+function handle_admin_backup_snapshot(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        return;
+    }
+    require_csrf();
+    if (!backup_zip_available()) {
+        flash('error', t('backup_err_zip_unavailable'));
+        redirect(url('admin/backups'));
+        return;
+    }
+    set_time_limit(300);
+    $lock = backup_acquire_lock();
+    if ($lock === false) {
+        flash('error', t('backup_err_locked'));
+        redirect(url('admin/backups'));
+        return;
+    }
+    $error = null;
+    $name = backup_create_snapshot('snapshot', $error);
+    if ($name === null) {
+        backup_release_lock($lock);
+        flash('error', admin_backup_error_message((string)$error));
+        redirect(url('admin/backups'));
+        return;
+    }
+    backup_prune_snapshots();
+    backup_release_lock($lock);
+    flash('success', sprintf(t('backup_snapshot_created'), $name));
+    redirect(url('admin/backups'));
+}
+
+function handle_admin_backup_restore(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        return;
+    }
+    require_csrf();
+    $name = (string)($_POST['name'] ?? '');
+    $path = backup_snapshot_path($name);
+    if ($path === null) {
+        flash('error', t('backup_snapshot_not_found'));
+        redirect(url('admin/backups'));
+        return;
+    }
+    set_time_limit(300);
+    admin_backup_finish_restore(backup_restore_from_zip($path));
+}
+
+function handle_admin_backup_restore_upload(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        return;
+    }
+    // Bei einem zu grossen POST sind $_POST und $_FILES leer; dann greift
+    // die CSRF-Pruefung nicht und wir melden den Grund direkt.
+    $contentLength = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+    $postMax = backup_parse_ini_bytes((string)ini_get('post_max_size'));
+    if (($contentLength > 0 && $postMax > 0 && $contentLength > $postMax)
+        || ($_POST === [] && $_FILES === [] && $contentLength > 0)) {
+        flash('error', t('backup_err_upload_too_large'));
+        redirect(url('admin/backups'));
+        return;
+    }
+    require_csrf();
+    if ((string)($_POST['confirm'] ?? '') !== '1') {
+        flash('error', t('backup_confirm_required'));
+        redirect(url('admin/backups'));
+        return;
+    }
+    if (!isset($_FILES['backup']) || !is_array($_FILES['backup'])) {
+        flash('error', t('backup_err_upload'));
+        redirect(url('admin/backups'));
+        return;
+    }
+    set_time_limit(300);
+    admin_backup_finish_restore(backup_restore_uploaded_file($_FILES['backup']));
+}
+
+function handle_admin_backup_delete(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        return;
+    }
+    require_csrf();
+    $name = (string)($_POST['name'] ?? '');
+    if (backup_snapshot_path($name) === null) {
+        flash('error', t('backup_snapshot_not_found'));
+    } elseif (backup_delete_snapshot($name)) {
+        flash('success', sprintf(t('backup_snapshot_deleted'), $name));
+    } else {
+        flash('error', t('backup_snapshot_delete_failed'));
+    }
+    redirect(url('admin/backups'));
+}
+
+function handle_admin_backup_snapshot_download(): void
+{
+    require_role('admin');
+    $name = (string)($_GET['name'] ?? '');
+    $path = backup_snapshot_path($name);
+    if ($path === null) {
+        flash('error', t('backup_snapshot_not_found'));
+        redirect(url('admin/backups'));
+        return;
+    }
+    header('Content-Type: application/zip');
+    header('Content-Disposition: attachment; filename="' . str_replace(['"', "\r", "\n"], '', $name) . '"');
+    header('Content-Length: ' . (string)filesize($path));
+    readfile($path);
+    exit;
+}
+
+function admin_backup_finish_restore(array $result): void
+{
+    if (empty($result['ok'])) {
+        $message = admin_backup_error_message((string)($result['error'] ?? ''));
+        if (!empty($result['rollback_failed'])) {
+            $message .= ' ' . t('backup_rollback_failed');
+        }
+        flash('error', $message);
+        redirect(url('admin/backups'));
+        return;
+    }
+
+    if (!backup_revalidate_session()) {
+        flash('error', t('backup_restored_logged_out'));
+        redirect(url('admin/login'));
+        return;
+    }
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        @session_regenerate_id(true);
+    }
+    flash('success', sprintf(
+        t('backup_restore_ok'),
+        (int)($result['files'] ?? 0),
+        (int)($result['uploads'] ?? 0),
+        (string)($result['snapshot'] ?? '')
+    ));
+    $user = current_user();
+    redirect(url((($user['role'] ?? '') === 'admin') ? 'admin/backups' : 'admin'));
+}
+
+function admin_backup_error_message(string $code): string
+{
+    $map = [
+        'zip_unavailable' => 'backup_err_zip_unavailable',
+        'upload_missing' => 'backup_err_upload',
+        'upload_error' => 'backup_err_upload',
+        'upload_too_large' => 'backup_err_upload_too_large',
+        'upload_type' => 'backup_err_upload_type',
+        'locked' => 'backup_err_locked',
+        'pre_snapshot_failed' => 'backup_err_snapshot',
+        'snapshot_dir' => 'backup_err_snapshot',
+        'snapshot_write' => 'backup_err_snapshot',
+        'zip_invalid' => 'backup_err_zip',
+        'zip_empty' => 'backup_err_zip',
+        'zip_encrypted' => 'backup_err_zip',
+        'zip_duplicate' => 'backup_err_zip',
+        'zip_open' => 'backup_err_zip',
+        'zip_read' => 'backup_err_zip',
+        'zip_too_many' => 'backup_err_too_large',
+        'zip_too_large' => 'backup_err_too_large',
+        'zip_unsafe' => 'backup_err_unsafe',
+        'file_type' => 'backup_err_unsafe',
+        'core_missing' => 'backup_err_core_missing',
+        'json_invalid' => 'backup_err_json',
+        'no_admin' => 'backup_err_no_admin',
+        'extract_failed' => 'backup_err_write',
+        'apply_failed' => 'backup_err_write',
+        'write_failed' => 'backup_err_write',
+        'zip_write' => 'backup_err_write',
+    ];
+    return t($map[$code] ?? 'backup_err_generic');
 }
 
 function handle_admin_menu_order(): void
@@ -1530,45 +1746,63 @@ function handle_admin_backup_full(): void
     set_time_limit(300);
     ignore_user_abort(true);
     require_role('admin');
-    if (!class_exists('ZipArchive')) {
+    if (!backup_zip_available()) {
         flash('error', t('zip_unavailable'));
-        redirect(url('admin'));
+        redirect(url('admin/backups'));
+        return;
+    }
+    $lock = backup_acquire_lock();
+    if ($lock === false) {
+        flash('error', t('backup_err_locked'));
+        redirect(url('admin/backups'));
         return;
     }
     $stamp = date('Y-m-d-His');
-    $zipPath = sys_get_temp_dir() . '/wikiwise-full-backup-' . $stamp . '.zip';
+    $zipPath = sys_get_temp_dir() . '/wikiwise-full-backup-' . $stamp . '-' . bin2hex(random_bytes(4)) . '.zip';
     $zip = new ZipArchive();
-    if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+    if (@$zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+        backup_release_lock($lock);
         flash('error', t('backup_failed_create'));
-        redirect(url('admin'));
+        redirect(url('admin/backups'));
         return;
     }
-    $root = ROOT;
+    $root = rtrim(ROOT, DIRECTORY_SEPARATOR);
     $iterator = new RecursiveIteratorIterator(
         new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
     );
     $count = 0;
     try {
         foreach ($iterator as $file) {
-            if ($file->isFile()) {
-                $relative = substr($file->getPathname(), strlen($root) + 1);
-                $relative = str_replace(DIRECTORY_SEPARATOR, '/', $relative);
-                $zip->addFile($file->getPathname(), $relative);
-                $count++;
+            if (!$file->isFile() || $file->isLink()) {
+                continue;
             }
+            $relative = substr($file->getPathname(), strlen($root) + 1);
+            $relative = str_replace(DIRECTORY_SEPARATOR, '/', $relative);
+            // Snapshots sind selbst Backups und wuerden das Komplett-Backup
+            // nur unnoetig aufblaehen. .git gehoert nicht zur Installation.
+            if (strpos($relative, '.git/') === 0
+                || strpos($relative, 'data/snapshots/') === 0
+                || $relative === 'data/snapshots'
+                || $relative === 'data/.backup.lock') {
+                continue;
+            }
+            $zip->addFile($file->getPathname(), $relative);
+            $count++;
         }
     } catch (Throwable $e) {
         // ignore
     }
     $zip->close();
-    if (!is_file($zipPath)) {
+    backup_release_lock($lock);
+    if (!is_file($zipPath) || (int)filesize($zipPath) === 0) {
+        @unlink($zipPath);
         flash('error', t('backup_failed'));
-        redirect(url('admin'));
+        redirect(url('admin/backups'));
         return;
     }
     header('Content-Type: application/zip');
     header('Content-Disposition: attachment; filename="wikiwise-full-backup-' . $stamp . '.zip"');
-    header('Content-Length: ' . filesize($zipPath));
+    header('Content-Length: ' . (string)filesize($zipPath));
     readfile($zipPath);
     flush();
     @unlink($zipPath);

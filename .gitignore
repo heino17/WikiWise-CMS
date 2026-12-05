@@ -4,6 +4,10 @@
 !/data/uploads/.gitkeep
 !/data/uploads/.htaccess
 !/data/.gitkeep
+/data/snapshots/
+/data/.backup.lock
+/data/.uploads-*
+/data/.restore-*
 
 # Local config overrides
 /config.local.php
