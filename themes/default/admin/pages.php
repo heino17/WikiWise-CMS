@@ -13,6 +13,7 @@ $pageLangNames = ['de' => 'Deutsch', 'en' => 'American'];
         <?php
         $pageLang = (string)($p['lang'] ?? 'de');
         $pageLangName = $pageLangNames[$pageLang] ?? $pageLang;
+        $pageTitle = (string)($p['title'] ?? $slug);
         ?>
         <tr>
             <td><?= e($p['title'] ?? '') ?></td>
@@ -21,13 +22,15 @@ $pageLangNames = ['de' => 'Deutsch', 'en' => 'American'];
             <td><?= e($p['status'] ?? '') ?></td>
             <td><?= !empty($p['in_menu']) ? 'ja' : 'nein' ?></td>
             <td>
-                <a href="<?= e(url($slug)) ?>" target="_blank"><?= e(t('view')) ?></a>
-                <a href="<?= e(url('admin/pages/edit?slug=' . urlencode($slug))) ?>"><?= e(t('edit')) ?></a>
-                <form method="post" action="<?= e(url('admin/pages/delete')) ?>" style="display:inline" onsubmit="return confirm('Seite löschen?');">
-                    <?= csrf_field() ?>
-                    <input type="hidden" name="slug" value="<?= e($slug) ?>">
-                    <button type="submit" class="link-btn"><?= e(t('delete')) ?></button>
-                </form>
+                <div class="table-icon-actions">
+                    <a class="icon-action" href="<?= e(url($slug)) ?>" target="_blank" rel="noopener" title="<?= e(t('view')) ?>" aria-label="<?= e(t('view')) ?>: <?= e($pageTitle) ?>"><span aria-hidden="true">👁️</span></a>
+                    <a class="icon-action" href="<?= e(url('admin/pages/edit?slug=' . urlencode($slug))) ?>" title="<?= e(t('edit')) ?>" aria-label="<?= e(t('edit')) ?>: <?= e($pageTitle) ?>"><span aria-hidden="true">⚙️</span></a>
+                    <form method="post" action="<?= e(url('admin/pages/delete')) ?>" onsubmit="return confirm('Seite löschen?');">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="slug" value="<?= e($slug) ?>">
+                        <button type="submit" class="icon-action icon-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($pageTitle) ?>"><span aria-hidden="true">🗑️</span></button>
+                    </form>
+                </div>
             </td>
         </tr>
         <?php endforeach; ?>

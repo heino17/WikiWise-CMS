@@ -72,8 +72,8 @@ $typeLabels = [
                 <td data-label="<?= e(t('files_size')) ?>"><?= e($file['sizeLabel']) ?></td>
                 <td data-label="<?= e(t('files_date')) ?>"><?= e(date('Y-m-d H:i', (int)$file['modified'])) ?></td>
                 <td data-label="<?= e(t('files_actions')) ?>">
-                    <div class="files-actions">
-                        <a class="file-action" href="<?= e($file['url']) ?>" target="_blank" rel="noopener"
+                    <div class="table-icon-actions">
+                        <a class="icon-action" href="<?= e($file['url']) ?>" target="_blank" rel="noopener"
                            title="<?= e(t('view')) ?>" aria-label="<?= e(t('view')) ?>: <?= e($name) ?>"
                            data-preview-url="<?= e($file['url']) ?>"
                            data-preview-type="<?= e($type) ?>"
@@ -82,7 +82,7 @@ $typeLabels = [
                         <form method="post" action="<?= e(url('admin/files/delete')) ?>" data-files-delete data-confirm="<?= e(t('files_delete_confirm')) ?>">
                             <?= csrf_field() ?>
                             <input type="hidden" name="name" value="<?= e($name) ?>">
-                            <button type="submit" class="file-action file-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($name) ?>"><span aria-hidden="true">🗑️</span></button>
+                            <button type="submit" class="icon-action icon-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($name) ?>"><span aria-hidden="true">🗑️</span></button>
                         </form>
                     </div>
                 </td>
