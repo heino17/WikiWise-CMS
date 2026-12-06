@@ -8,6 +8,7 @@ return [
     'backup' => 'Backup',
     'save' => 'Save',
     'cancel' => 'Cancel',
+    'save_close' => 'Save & close',
     'delete' => 'Delete',
     'edit' => 'Edit',
     'view' => 'View',
