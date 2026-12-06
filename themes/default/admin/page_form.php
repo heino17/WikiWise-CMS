@@ -278,7 +278,8 @@ if ($editorJson === false) {
     </fieldset>
 
     <div class="form-actions">
-        <button type="submit"><?= e(t('save')) ?></button>
+        <button type="submit" name="save_action" value="stay"><?= e(t('save')) ?></button>
+        <button type="submit" name="save_action" value="close" class="btn secondary save-close"><?= e(t('save_close')) ?></button>
         <a href="<?= e(url('admin/pages')) ?>"><?= e(t('cancel')) ?></a>
         <?php if (!empty($page['slug'])): ?>
             <button type="submit" form="page-duplicate-form" class="btn secondary"><?= e(t('duplicate_page')) ?></button>

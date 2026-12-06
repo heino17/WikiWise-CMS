@@ -17,6 +17,7 @@ return [
     'published' => 'Veröffentlicht',
     'save' => 'Speichern',
     'cancel' => 'Abbrechen',
+    'save_close' => 'Speichern/schließen',
     'title' => 'Titel',
     'slug' => 'Slug (URL)',
     'status' => 'Status',

@@ -494,6 +494,9 @@ function handle_admin_page_save(): void
         return;
     }
     require_csrf();
+    // Der normale Speichern-Button bleibt im Editor; nur "Speichern/schliessen"
+    // schickt "close" und fuehrt zurueck zur Seitenliste.
+    $closeAfterSave = ((string)($_POST['save_action'] ?? 'stay')) === 'close';
     $originalSlug = trim((string)($_POST['original_slug'] ?? ''));
     $title = trim((string)($_POST['title'] ?? ''));
     $slugInput = trim((string)($_POST['slug'] ?? ''));
@@ -613,10 +616,14 @@ function handle_admin_page_save(): void
     if (write_pages($pages)) {
         do_action('page_saved', $slug, $pages[$slug] ?? []);
         flash('success', t('page_saved'));
-    } else {
-        flash('error', t('save_failed'));
+        if ($closeAfterSave) {
+            redirect(url('admin/pages'));
+        }
+        // Nach dem Speichern im Editor bleiben, auch wenn der Slug geaendert wurde.
+        redirect(url('admin/pages/edit') . '?slug=' . urlencode($slug));
     }
-    redirect(url('admin/pages'));
+    flash('error', t('save_failed'));
+    redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : ''));
 }
 
 function handle_admin_page_duplicate(): void

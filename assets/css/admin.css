@@ -283,6 +283,9 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .link-btn { background: none; border: none; color: var(--danger-color, #c0392b); cursor: pointer; padding: 0; }
 .link-btn:hover { background: none; color: var(--danger-hover, #a93226); }
 .form-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+/* Optisch links neben "Speichern", im DOM bleibt Speichern der erste
+   Submit-Button, damit Enter im Formular nicht versehentlich schliesst. */
+.form-actions .save-close { order: -1; }
 .btn.secondary {
     background: var(--bg-secondary, #fff);
     color: var(--text-primary, #3d2f1f);
