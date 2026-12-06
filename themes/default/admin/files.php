@@ -51,6 +51,7 @@ $typeLabels = [
             $type = (string)$file['type'];
             $ext = (string)$file['ext'];
             $icon = $type === 'video' ? '▶' : ($type === 'pdf' ? 'PDF' : strtoupper(substr($ext, 0, 4)));
+            $previewMeta = ($typeLabels[$type] ?? $typeLabels['file']) . ' · ' . $file['sizeLabel'];
             ?>
             <tr data-file-row data-name="<?= e($name) ?>">
                 <td data-label="<?= e(t('files_name')) ?>">
@@ -60,19 +61,30 @@ $typeLabels = [
                         <?php else: ?>
                             <span class="files-icon" aria-hidden="true"><?= e($icon) ?></span>
                         <?php endif; ?>
-                        <a href="<?= e($file['url']) ?>" target="_blank" rel="noopener"><?= e($name) ?></a>
+                        <a href="<?= e($file['url']) ?>" target="_blank" rel="noopener"
+                           data-preview-url="<?= e($file['url']) ?>"
+                           data-preview-type="<?= e($type) ?>"
+                           data-preview-name="<?= e($name) ?>"
+                           data-preview-meta="<?= e($previewMeta) ?>"><?= e($name) ?></a>
                     </span>
                 </td>
                 <td data-label="<?= e(t('files_type')) ?>"><?= e($typeLabels[$type] ?? $typeLabels['file']) ?></td>
                 <td data-label="<?= e(t('files_size')) ?>"><?= e($file['sizeLabel']) ?></td>
                 <td data-label="<?= e(t('files_date')) ?>"><?= e(date('Y-m-d H:i', (int)$file['modified'])) ?></td>
                 <td data-label="<?= e(t('files_actions')) ?>">
-                    <a class="link-btn" href="<?= e($file['url']) ?>" target="_blank" rel="noopener"><?= e(t('view')) ?></a>
-                    <form method="post" action="<?= e(url('admin/files/delete')) ?>" data-files-delete data-confirm="<?= e(t('files_delete_confirm')) ?>">
-                        <?= csrf_field() ?>
-                        <input type="hidden" name="name" value="<?= e($name) ?>">
-                        <button type="submit" class="link-btn"><?= e(t('delete')) ?></button>
-                    </form>
+                    <div class="files-actions">
+                        <a class="file-action" href="<?= e($file['url']) ?>" target="_blank" rel="noopener"
+                           title="<?= e(t('view')) ?>" aria-label="<?= e(t('view')) ?>: <?= e($name) ?>"
+                           data-preview-url="<?= e($file['url']) ?>"
+                           data-preview-type="<?= e($type) ?>"
+                           data-preview-name="<?= e($name) ?>"
+                           data-preview-meta="<?= e($previewMeta) ?>"><span aria-hidden="true">👁️</span></a>
+                        <form method="post" action="<?= e(url('admin/files/delete')) ?>" data-files-delete data-confirm="<?= e(t('files_delete_confirm')) ?>">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="name" value="<?= e($name) ?>">
+                            <button type="submit" class="file-action file-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($name) ?>"><span aria-hidden="true">🗑️</span></button>
+                        </form>
+                    </div>
                 </td>
             </tr>
         <?php endforeach; ?>
@@ -80,6 +92,18 @@ $typeLabels = [
     </tbody>
 </table>
 <p class="ww-media-empty" data-files-no-results hidden><?= e(t('files_no_results')) ?></p>
+
+<dialog id="files-preview" class="ww-media-dialog files-preview" aria-labelledby="files-preview-title">
+    <div class="ww-media-head">
+        <h2 id="files-preview-title" data-preview-title><?= e(t('files_preview_title')) ?></h2>
+        <button type="button" class="ww-media-close" data-preview-close aria-label="<?= e(t('editor_media_close')) ?>">×</button>
+    </div>
+    <div class="files-preview-body" data-preview-body></div>
+    <div class="files-preview-foot">
+        <span class="files-preview-meta" data-preview-meta></span>
+        <a class="files-preview-open" href="#" target="_blank" rel="noopener" data-preview-open><?= e(t('files_preview_new_tab')) ?></a>
+    </div>
+</dialog>
 
 <script>
 (function () {
@@ -116,5 +140,95 @@ $typeLabels = [
             }
         });
     });
+
+    const preview = document.getElementById('files-preview');
+    const previewTitle = preview ? preview.querySelector('[data-preview-title]') : null;
+    const previewBody = preview ? preview.querySelector('[data-preview-body]') : null;
+    const previewMeta = preview ? preview.querySelector('[data-preview-meta]') : null;
+    const previewOpen = preview ? preview.querySelector('[data-preview-open]') : null;
+    const previewClose = preview ? preview.querySelector('[data-preview-close]') : null;
+    const inlineUnavailable = <?= json_encode(t('files_preview_inline_unavailable'), JSON_UNESCAPED_UNICODE) ?>;
+
+    function clearPreview() {
+        if (previewBody) {
+            previewBody.replaceChildren();
+        }
+    }
+
+    function closePreview() {
+        if (preview && preview.open) {
+            preview.close();
+        }
+    }
+
+    function openPreview(trigger) {
+        const url = trigger.dataset.previewUrl || '';
+        const type = trigger.dataset.previewType || 'file';
+        const name = trigger.dataset.previewName || '';
+        if (!preview || typeof preview.showModal !== 'function' || !previewBody) {
+            window.open(url, '_blank', 'noopener');
+            return;
+        }
+
+        clearPreview();
+        if (previewTitle) {
+            previewTitle.textContent = name;
+        }
+        if (previewMeta) {
+            previewMeta.textContent = trigger.dataset.previewMeta || '';
+        }
+        if (previewOpen) {
+            previewOpen.href = url;
+        }
+
+        let media;
+        if (type === 'image') {
+            media = document.createElement('img');
+            media.src = url;
+            media.alt = name;
+            media.loading = 'lazy';
+        } else if (type === 'video') {
+            media = document.createElement('video');
+            media.src = url;
+            media.controls = true;
+            media.playsInline = true;
+            media.preload = 'metadata';
+        } else if (type === 'pdf') {
+            media = document.createElement('iframe');
+            media.src = url;
+            media.title = name;
+        } else {
+            media = document.createElement('div');
+            media.className = 'files-preview-fallback';
+            const icon = document.createElement('span');
+            icon.className = 'files-preview-fallback-icon';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = '📄';
+            const text = document.createElement('p');
+            text.textContent = inlineUnavailable;
+            media.append(icon, text);
+        }
+
+        previewBody.append(media);
+        preview.showModal();
+    }
+
+    document.querySelectorAll('[data-preview-url]').forEach(function (trigger) {
+        trigger.addEventListener('click', function (event) {
+            event.preventDefault();
+            openPreview(trigger);
+        });
+    });
+    if (previewClose) {
+        previewClose.addEventListener('click', closePreview);
+    }
+    if (preview) {
+        preview.addEventListener('click', function (event) {
+            if (event.target === preview) {
+                closePreview();
+            }
+        });
+        preview.addEventListener('close', clearPreview);
+    }
 })();
 </script>
