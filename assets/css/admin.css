@@ -183,6 +183,9 @@ label { display: block; margin: .5rem 0; }
 .switch-label.settings-offline input:checked + .slider { background: var(--danger-color, #c0392b); }
 .switch-label.is-disabled { opacity: .5; }
 .switch input:disabled + .slider { cursor: not-allowed; }
+.lock-form { display: inline-block; margin: 0; }
+.lock-form .switch-label { margin: 0; }
+.lock-label { font-size: .9rem; }
 
 input, select, textarea {
     width: 100%;

@@ -11,7 +11,7 @@
             <input type="email" name="email">
         </label>
         <label><?= e(t('role')) ?>
-            <select name="role">
+            <select name="role" id="new_user_role">
                 <option value="editor"><?= e(t('editor')) ?></option>
                 <option value="admin"><?= e(t('admin')) ?></option>
             </select>
@@ -19,19 +19,50 @@
         <label><?= e(t('password')) ?>
             <input type="password" name="password" required minlength="8">
         </label>
+        <label class="switch-label" id="new_user_lock_label" title="<?= e(t('lock_hint')) ?>"><?= e(t('lock')) ?>
+            <span class="switch">
+                <input type="checkbox" name="locked" value="1" id="new_user_locked">
+                <span class="slider"></span>
+            </span>
+        </label>
+        <p class="form-hint"><?= e(t('lock_hint')) ?></p>
         <button type="submit"><?= e(t('new')) ?></button>
     </form>
 </details>
 
 <h2>Vorhandene Benutzer</h2>
 <table class="table users-table">
-    <thead><tr><th><?= e(t('username')) ?></th><th><?= e(t('role')) ?></th><th><?= e(t('email')) ?></th><th><?= e(t('actions')) ?></th></tr></thead>
+    <thead><tr><th><?= e(t('username')) ?></th><th><?= e(t('role')) ?></th><th><?= e(t('email')) ?></th><th><?= e(t('lock')) ?></th><th><?= e(t('actions')) ?></th></tr></thead>
     <tbody>
     <?php foreach (($users ?? []) as $uname => $u): ?>
+        <?php $isAdmin = (($u['role'] ?? '') === 'admin'); ?>
         <tr>
             <td data-label="<?= e(t('username')) ?>"><?= e($uname) ?></td>
             <td data-label="<?= e(t('role')) ?>"><?= e($u['role'] ?? '') ?></td>
             <td data-label="<?= e(t('email')) ?>"><?= e($u['email'] ?? '') ?></td>
+            <td data-label="<?= e(t('lock')) ?>">
+                <?php if ($isAdmin): ?>
+                    <span class="switch-label is-disabled" title="<?= e(t('admin_never_locked')) ?>">
+                        <span class="switch">
+                            <input type="checkbox" disabled aria-label="<?= e(t('admin_never_locked')) ?>">
+                            <span class="slider"></span>
+                        </span>
+                        <span class="lock-label"><?= e(t('lock')) ?></span>
+                    </span>
+                <?php else: ?>
+                    <form method="post" action="<?= e(url('admin/users/lock')) ?>" class="lock-form">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="username" value="<?= e($uname) ?>">
+                        <label class="switch-label" title="<?= e(t('lock_hint')) ?>">
+                            <span class="switch">
+                                <input type="checkbox" name="locked" value="1" <?= !empty($u['locked']) ? 'checked' : '' ?> onchange="this.form.submit()" aria-label="<?= e(t('lock')) ?>: <?= e($uname) ?>">
+                                <span class="slider"></span>
+                            </span>
+                            <span class="lock-label"><?= e(t('lock')) ?></span>
+                        </label>
+                    </form>
+                <?php endif; ?>
+            </td>
             <td data-label="<?= e(t('actions')) ?>">
                 <form method="post" action="<?= e(url('admin/users/save')) ?>" style="display:inline">
                     <?= csrf_field() ?>
@@ -57,3 +88,23 @@
     <?php endforeach; ?>
     </tbody>
 </table>
+
+<script>
+(function () {
+    var role = document.getElementById('new_user_role');
+    var lock = document.getElementById('new_user_locked');
+    var label = document.getElementById('new_user_lock_label');
+    if (!role || !lock || !label) return;
+    var hint = <?= json_encode(t('lock_hint'), JSON_UNESCAPED_UNICODE) ?>;
+    var adminHint = <?= json_encode(t('admin_never_locked'), JSON_UNESCAPED_UNICODE) ?>;
+    function sync() {
+        var isAdmin = role.value === 'admin';
+        if (isAdmin) lock.checked = false;
+        lock.disabled = isAdmin;
+        label.classList.toggle('is-disabled', isAdmin);
+        label.title = isAdmin ? adminHint : hint;
+    }
+    role.addEventListener('change', sync);
+    sync();
+})();
+</script>
