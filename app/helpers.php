@@ -344,6 +344,91 @@ function menu_pages(string $area, ?string $lang = null): array
     return $items;
 }
 
+function menu_areas(): array
+{
+    return ['header', 'footer', 'sidebar'];
+}
+
+/**
+ * Erzeugt den Inhalt von menus.json aus den Menue-Schaltern der Seiten.
+ * Bestehende Labels bleiben erhalten, neue Eintraege bekommen den Seitentitel.
+ * Das Frontend rendert die Menues ohnehin aus pages.json; damit ist die
+ * Menueverwaltung nur eine andere Ansicht derselben Daten.
+ */
+function menus_from_pages(array $pages, array $existing = []): array
+{
+    $menus = [];
+    foreach (menu_areas() as $area) {
+        $labels = [];
+        foreach (($existing[$area] ?? []) as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            $slug = (string)($item['slug'] ?? '');
+            if ($slug !== '') {
+                $labels[$slug] = (string)($item['label'] ?? '');
+            }
+        }
+        $items = [];
+        foreach ($pages as $slug => $page) {
+            if (!is_array($page) || (string)($page['status'] ?? '') !== 'published') {
+                continue;
+            }
+            if (empty($page['show_in_' . $area])) {
+                continue;
+            }
+            $slug = (string)$slug;
+            $label = $labels[$slug] ?? '';
+            if ($label === '') {
+                $label = (string)($page['menu_label'] ?? '');
+            }
+            if ($label === '') {
+                $label = (string)($page['title'] ?? $slug);
+            }
+            $items[] = [
+                'slug' => $slug,
+                'label' => $label,
+                'order' => (int)($page['order'] ?? 0),
+                'children' => [],
+            ];
+        }
+        usort($items, static function (array $a, array $b): int {
+            return ($a['order'] <=> $b['order']) ?: strcmp($a['slug'], $b['slug']);
+        });
+        $menus[$area] = $items;
+    }
+    return $menus;
+}
+
+/**
+ * Uebertraegt die Auswahl der Menueverwaltung auf die Menue-Schalter der
+ * veroeffentlichten Seiten. Entwuerfe bleiben unangetastet, weil sie in der
+ * Menueverwaltung nicht gelistet werden.
+ */
+function apply_menus_to_pages(array $menus, array $pages): array
+{
+    $selected = [];
+    foreach (menu_areas() as $area) {
+        $selected[$area] = [];
+        foreach (($menus[$area] ?? []) as $item) {
+            if (is_array($item) && isset($item['slug'])) {
+                $selected[$area][(string)$item['slug']] = true;
+            }
+        }
+    }
+    foreach ($pages as $slug => $page) {
+        if (!is_array($page) || (string)($page['status'] ?? '') !== 'published') {
+            continue;
+        }
+        foreach (menu_areas() as $area) {
+            $page['show_in_' . $area] = isset($selected[$area][(string)$slug]);
+        }
+        $page['in_menu'] = $page['show_in_header'] || $page['show_in_sidebar'] || $page['show_in_footer'];
+        $pages[$slug] = $page;
+    }
+    return $pages;
+}
+
 function render_menu_tree(array $pages, ?string $parent, bool $admin = false, string $activeSlug = '', int $depth = 0): string
 {
     $children = array_values(array_filter($pages, fn($p) => ($p['parent'] ?? null) === $parent));

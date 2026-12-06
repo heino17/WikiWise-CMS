@@ -4,6 +4,7 @@ $menus = $menus ?? [];
 $positions = ['header' => 'Header', 'sidebar' => 'Sidebar', 'footer' => 'Footer'];
 ?>
 <h1><?= e(t('menus')) ?></h1>
+<p class="hint"><?= e(t('menus_hint')) ?></p>
 
 <fieldset>
     <legend><?= e(t('page_tree')) ?></legend>
@@ -29,9 +30,13 @@ $positions = ['header' => 'Header', 'sidebar' => 'Sidebar', 'footer' => 'Footer'
                 <tbody>
                 <?php foreach ($pages as $slug => $p): ?>
                     <?php if (($p['status'] ?? '') !== 'published') continue; ?>
+                    <?php
+                    // Die Checkbox folgt demselben Schalter wie das Seitenformular.
+                    $checked = !empty($p['show_in_' . $pos]);
+                    ?>
                     <tr>
                         <td><?= e($p['title'] ?? $slug) ?></td>
-                        <td><input type="checkbox" name="menu[<?= e($pos) ?>][]" value="<?= e($slug) ?>" <?= isset($selected[$slug]) ? 'checked' : '' ?>></td>
+                        <td><input type="checkbox" name="menu[<?= e($pos) ?>][]" value="<?= e($slug) ?>" <?= $checked ? 'checked' : '' ?>></td>
                         <td><input type="text" name="label[<?= e($pos) ?>][<?= e($slug) ?>]" value="<?= e($selected[$slug]['label'] ?? ($p['menu_label'] ?? $p['title'] ?? $slug)) ?>"></td>
                     </tr>
                 <?php endforeach; ?>

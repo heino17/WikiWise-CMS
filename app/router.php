@@ -902,7 +902,12 @@ function handle_admin_menus_save(): void
         usort($items, fn($a, $b) => $a['order'] <=> $b['order']);
         $menus[$pos] = $items;
     }
-    if (write_menus($menus)) {
+    // Auswahl der Menueverwaltung auch in den Seitenschaltern speichern.
+    // Sonst wuerde das Frontend (pages.json) die Aenderung nicht sehen.
+    $pages = apply_menus_to_pages($menus, $pages);
+    if (write_pages($pages)) {
+        // Labels aus dem Formular haben Vorrang vor den abgeleiteten Labels.
+        write_menus($menus);
         do_action('menus_saved', $menus);
         flash('success', t('menus_saved'));
     } else {
