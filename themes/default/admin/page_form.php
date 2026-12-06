@@ -277,9 +277,20 @@ if ($editorJson === false) {
         <input type="hidden" name="order" value="<?= (int)($page['order'] ?? 0) ?>">
     </fieldset>
 
-    <button type="submit"><?= e(t('save')) ?></button>
-    <a href="<?= e(url('admin/pages')) ?>"><?= e(t('cancel')) ?></a>
+    <div class="form-actions">
+        <button type="submit"><?= e(t('save')) ?></button>
+        <a href="<?= e(url('admin/pages')) ?>"><?= e(t('cancel')) ?></a>
+        <?php if (!empty($page['slug'])): ?>
+            <button type="submit" form="page-duplicate-form" class="btn secondary"><?= e(t('duplicate_page')) ?></button>
+        <?php endif; ?>
+    </div>
 </form>
+<?php if (!empty($page['slug'])): ?>
+    <form id="page-duplicate-form" method="post" action="<?= e(url('admin/pages/duplicate')) ?>" onsubmit="return confirm(<?= e(json_encode(t('page_duplicate_confirm'), JSON_UNESCAPED_UNICODE)) ?>);">
+        <?= csrf_field() ?>
+        <input type="hidden" name="slug" value="<?= e($page['slug']) ?>">
+    </form>
+<?php endif; ?>
 
 <script>
 // Slug-Vorschlaege im Parent-Feld folgen der gewaehlten Seitensprache.

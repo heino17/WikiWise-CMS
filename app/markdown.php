@@ -44,14 +44,7 @@ function ww_markdown_filename_title(string $filename): string
  */
 function ww_markdown_unique_slug(string $slug, array $pages): string
 {
-    $slug = $slug !== '' ? $slug : 'markdown';
-    $base = $slug;
-    $suffix = 2;
-    while ($slug === 'fluss' || isset($pages[$slug])) {
-        $slug = $base . '-' . $suffix;
-        $suffix++;
-    }
-    return $slug;
+    return unique_page_slug($slug !== '' ? $slug : 'markdown', $pages);
 }
 
 /**
