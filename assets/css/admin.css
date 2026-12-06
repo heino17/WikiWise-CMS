@@ -430,9 +430,9 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     font-size: .7rem;
     font-weight: 700;
 }
-.files-actions { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
-.files-actions form { margin: 0; }
-.file-action {
+.table-icon-actions { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+.table-icon-actions form { margin: 0; }
+.icon-action {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -447,12 +447,12 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     line-height: 1;
     text-decoration: none;
 }
-.file-action:hover {
+.icon-action:hover {
     background: var(--bg-hover, #f0ebe0);
     border-color: var(--border-color, #e0d8c8);
 }
-.file-action:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
-.file-action-danger { color: var(--danger-color, #c0392b); }
+.icon-action:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
+.icon-action-danger { color: var(--danger-color, #c0392b); }
 .files-table td:last-child { white-space: nowrap; }
 /* Datei-Vorschau: nutzt den Medien-Dialog, zeigt Bilder, Videos, PDFs und
    einen Hinweis fuer nicht inline darstellbare Dateien. */
