@@ -1,14 +1,23 @@
+<?php
+$pageLangFlags = ['de' => '🇩🇪', 'en' => '🇺🇸'];
+$pageLangNames = ['de' => 'Deutsch', 'en' => 'American'];
+?>
 <h1><?= e(t('pages')) ?></h1>
 <p><a class="btn" href="<?= e(url('admin/pages/new')) ?>"><?= e(t('new_page')) ?></a></p>
 <table class="table">
     <thead>
-        <tr><th><?= e(t('title')) ?></th><th><?= e(t('slug')) ?></th><th><?= e(t('status')) ?></th><th><?= e(t('menu')) ?></th><th><?= e(t('actions')) ?></th></tr>
+        <tr><th><?= e(t('title')) ?></th><th><?= e(t('slug')) ?></th><th><?= e(t('language')) ?></th><th><?= e(t('status')) ?></th><th><?= e(t('menu')) ?></th><th><?= e(t('actions')) ?></th></tr>
     </thead>
     <tbody>
         <?php foreach (($pages ?? []) as $slug => $p): ?>
+        <?php
+        $pageLang = (string)($p['lang'] ?? 'de');
+        $pageLangName = $pageLangNames[$pageLang] ?? $pageLang;
+        ?>
         <tr>
             <td><?= e($p['title'] ?? '') ?></td>
             <td><?= e($slug) ?></td>
+            <td class="page-lang"><span title="<?= e($pageLangName) ?>" aria-label="<?= e($pageLangName) ?>"><?= $pageLangFlags[$pageLang] ?? '' ?></span></td>
             <td><?= e($p['status'] ?? '') ?></td>
             <td><?= !empty($p['in_menu']) ? 'ja' : 'nein' ?></td>
             <td>
@@ -23,7 +32,7 @@
         </tr>
         <?php endforeach; ?>
         <?php if (empty($pages)): ?>
-        <tr><td colspan="5"><?= e(t('no_pages')) ?></td></tr>
+        <tr><td colspan="6"><?= e(t('no_pages')) ?></td></tr>
         <?php endif; ?>
     </tbody>
 </table>
