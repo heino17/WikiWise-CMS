@@ -18,6 +18,38 @@ function require_auth(): void
         redirect(url('admin/login'));
         exit;
     }
+    $user = current_user();
+    $username = (string)($user['username'] ?? '');
+    $users = read_users();
+    if ($username === '' || !isset($users[$username]) || !is_array($users[$username])) {
+        unset($_SESSION['user']);
+        flash('error', t('login_required'));
+        redirect(url('admin/login'));
+        exit;
+    }
+    // Eine Sperre wirkt sofort, auch fuer bereits laufende Sitzungen.
+    if (user_is_locked($username)) {
+        unset($_SESSION['user']);
+        flash('error', t('account_locked'));
+        redirect(url('admin/login'));
+        exit;
+    }
+}
+
+/**
+ * Administratoren sind nie sperrbar. Bei allen anderen entscheidet das
+ * Feld "locked" in users.json.
+ */
+function user_is_locked(string $username): bool
+{
+    $users = read_users();
+    if (!isset($users[$username]) || !is_array($users[$username])) {
+        return false;
+    }
+    if (($users[$username]['role'] ?? '') === 'admin') {
+        return false;
+    }
+    return !empty($users[$username]['locked']);
 }
 
 function require_role(string $role): void
@@ -31,14 +63,19 @@ function require_role(string $role): void
     }
 }
 
-function login_user(string $username, string $password): bool
+function login_user(string $username, string $password, ?string &$error = null): bool
 {
+    $error = null;
     $users = read_users();
     if (!isset($users[$username]) || !is_array($users[$username])) {
         return false;
     }
     $hash = (string)($users[$username]['password'] ?? '');
     if ($hash === '' || !password_verify($password, $hash)) {
+        return false;
+    }
+    if (($users[$username]['role'] ?? '') !== 'admin' && !empty($users[$username]['locked'])) {
+        $error = 'locked';
         return false;
     }
     // Rehash if needed
@@ -70,7 +107,7 @@ function users_exist(): bool
     return count(read_users()) > 0;
 }
 
-function create_user(string $username, string $password, string $role = 'editor', string $email = ''): bool
+function create_user(string $username, string $password, string $role = 'editor', string $email = '', bool $locked = false): bool
 {
     $username = trim($username);
     if ($username === '' || $password === '') {
@@ -83,11 +120,13 @@ function create_user(string $username, string $password, string $role = 'editor'
     if (isset($users[$username])) {
         return false;
     }
+    $role = in_array($role, ['admin', 'editor'], true) ? $role : 'editor';
     $users[$username] = [
         'username' => $username,
         'password' => password_hash($password, PASSWORD_DEFAULT),
-        'role' => in_array($role, ['admin', 'editor'], true) ? $role : 'editor',
+        'role' => $role,
         'email' => $email,
+        'locked' => $role === 'admin' ? false : $locked,
         'created' => now_iso(),
     ];
     return write_users($users);
@@ -104,6 +143,13 @@ function update_user(string $username, array $data): bool
     }
     if (isset($data['role']) && in_array($data['role'], ['admin', 'editor'], true)) {
         $users[$username]['role'] = $data['role'];
+    }
+    if (array_key_exists('locked', $data)) {
+        $users[$username]['locked'] = (bool)$data['locked'];
+    }
+    // Administratoren bleiben immer entsperrt.
+    if (($users[$username]['role'] ?? '') === 'admin') {
+        $users[$username]['locked'] = false;
     }
     if (isset($data['email'])) {
         $users[$username]['email'] = (string)$data['email'];

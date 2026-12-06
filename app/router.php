@@ -218,12 +218,13 @@ if ($path === '/admin/login') {
             redirect(url('admin/login'));
             exit;
         }
-        if (login_user($username, $password)) {
+        $loginError = null;
+        if (login_user($username, $password, $loginError)) {
             flash('success', 'Willkommen, ' . $username . '!');
             redirect(url('admin'));
             exit;
         }
-        flash('error', t('invalid_credentials'));
+        flash('error', $loginError === 'locked' ? t('account_locked') : t('invalid_credentials'));
         redirect(url('admin/login'));
         exit;
     }
@@ -284,6 +285,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
     }
     if ($sub === 'users/save') {
         handle_admin_user_save();
+        exit;
+    }
+    if ($sub === 'users/lock') {
+        handle_admin_user_lock();
         exit;
     }
     if ($sub === 'users/delete') {
@@ -842,6 +847,7 @@ function handle_admin_user_save(): void
     $password = (string)($_POST['password'] ?? '');
     $role = (string)($_POST['role'] ?? 'editor');
     $email = trim((string)($_POST['email'] ?? ''));
+    $locked = !empty($_POST['locked']);
     $original = trim((string)($_POST['original_username'] ?? ''));
 
     if ($original !== '' && $original !== $username) {
@@ -851,7 +857,7 @@ function handle_admin_user_save(): void
 
     if ($original === '') {
         // create
-        if (create_user($username, $password, $role, $email)) {
+        if (create_user($username, $password, $role, $email, $locked)) {
             do_action('user_saved', $username);
             flash('success', t('user_created'));
         } else {
@@ -868,6 +874,37 @@ function handle_admin_user_save(): void
         } else {
             flash('error', t('update_failed'));
         }
+    }
+    redirect(url('admin/users'));
+}
+
+function handle_admin_user_lock(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/users'));
+        return;
+    }
+    require_csrf();
+    $username = trim((string)($_POST['username'] ?? ''));
+    $locked = !empty($_POST['locked']);
+    $users = read_users();
+    if ($username === '' || !isset($users[$username]) || !is_array($users[$username])) {
+        flash('error', t('user_not_found'));
+        redirect(url('admin/users'));
+        return;
+    }
+    if (($users[$username]['role'] ?? '') === 'admin') {
+        flash('error', t('admin_never_locked'));
+        redirect(url('admin/users'));
+        return;
+    }
+    $users[$username]['locked'] = $locked;
+    if (write_users($users)) {
+        do_action('user_saved', $username);
+        flash('success', $locked ? sprintf(t('user_locked'), $username) : sprintf(t('user_unlocked'), $username));
+    } else {
+        flash('error', t('update_failed'));
     }
     redirect(url('admin/users'));
 }
