@@ -85,7 +85,13 @@ function write_pages(array $pages): bool
             $pages[$slug] = $page;
         }
     }
-    return write_json('pages.json', $pages);
+    $ok = write_json('pages.json', $pages);
+    if ($ok) {
+        // Menue-Mitgliedschaften aus den Seiten-Schaltern ableiten, damit
+        // Seitenformular und Menueverwaltung nie auseinanderlaufen.
+        write_menus(menus_from_pages($pages, read_menus()));
+    }
+    return $ok;
 }
 
 function read_menus(): array

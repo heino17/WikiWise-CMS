@@ -106,6 +106,7 @@ return [
     'user_deleted' => 'Benutzer gelöscht.',
     'delete_failed_last_admin' => 'Löschen fehlgeschlagen (letzter Admin?).',
     'menus_saved' => 'Menüs gespeichert.',
+    'menus_hint' => 'Die Auswahl hier entspricht den Menü-Schaltern im Seitenformular. Änderungen gelten für beide Ansichten.',
     'settings_saved' => 'Einstellungen gespeichert.',
     'no_file' => 'Keine Datei.',
     'upload_error' => 'Upload-Fehler.',

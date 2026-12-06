@@ -97,6 +97,7 @@ return [
     'user_deleted' => 'User deleted.',
     'delete_failed_last_admin' => 'Deletion failed (last admin?).',
     'menus_saved' => 'Menus saved.',
+    'menus_hint' => 'The selection here matches the menu switches on the page form. Changes apply to both views.',
     'settings_saved' => 'Settings saved.',
     'no_file' => 'No file.',
     'upload_error' => 'Upload error.',
