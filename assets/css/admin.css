@@ -68,6 +68,7 @@ a { color: var(--accent-color, #b8860b); }
 .table { width: 100%; border-collapse: collapse; background: var(--bg-secondary, #fff); border-radius: 8px; overflow: hidden; }
 .table th, .table td { padding: .6rem .75rem; border-bottom: 1px solid var(--border-color, #e0d8c8); text-align: left; vertical-align: top; }
 .table th { background: var(--table-header-bg, var(--bg-hover, #f0ebe0)); }
+.table .page-lang { white-space: nowrap; font-size: 1.1rem; line-height: 1.2; }
 fieldset { border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: 1rem; margin: 1rem 0; min-width: 0; }
 legend { font-weight: 600; padding: 0 .5rem; }
 label { display: block; margin: .5rem 0; }
