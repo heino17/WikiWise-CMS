@@ -87,6 +87,65 @@ function valid_slug(string $slug): bool
     return (bool)preg_match('/^[a-z0-9][a-z0-9-]*[a-z0-9]$|^[a-z0-9]$/', $slug);
 }
 
+/**
+ * Haengt bei Bedarf eine Nummer an den Slug, bis er frei ist. Die
+ * reservierte Fluss-Ansicht wird dabei uebersprungen.
+ */
+function unique_page_slug(string $slug, array $pages): string
+{
+    $slug = $slug !== '' ? $slug : 'page';
+    $base = $slug;
+    $suffix = 2;
+    while ($slug === 'fluss' || isset($pages[$slug])) {
+        $slug = $base . '-' . $suffix;
+        $suffix++;
+    }
+    return $slug;
+}
+
+/**
+ * Legt eine Kopie einer Seite als Entwurf an. Inhalt, Sprache, Schlagworte
+ * und Elternseite werden uebernommen; Uebersetzungen und Menue-Zuordnungen
+ * starten leer, damit die Kopie nicht versehentlich im Frontend auftaucht.
+ * Gibt den neuen Slug zurueck oder null, wenn die Quelle fehlt.
+ */
+function duplicate_page(array &$pages, string $slug): ?string
+{
+    if ($slug === '' || !isset($pages[$slug]) || !is_array($pages[$slug])) {
+        return null;
+    }
+    $source = $pages[$slug];
+    $newSlug = unique_page_slug((string)($source['slug'] ?? $slug), $pages);
+    $title = (string)($source['title'] ?? $slug);
+    $maxOrder = 0;
+    foreach ($pages as $page) {
+        if (is_array($page)) {
+            $maxOrder = max($maxOrder, (int)($page['order'] ?? 0));
+        }
+    }
+    $parent = trim((string)($source['parent'] ?? ''));
+    $now = now_iso();
+    $pages[$newSlug] = [
+        'title' => $title,
+        'slug' => $newSlug,
+        'lang' => (string)($source['lang'] ?? 'de'),
+        'translations' => [],
+        'content' => (string)($source['content'] ?? ''),
+        'tags' => normalize_tags($source['tags'] ?? []),
+        'status' => 'draft',
+        'show_in_header' => false,
+        'show_in_sidebar' => false,
+        'show_in_footer' => false,
+        'in_menu' => false,
+        'menu_label' => $title,
+        'order' => $maxOrder + 10,
+        'parent' => $parent !== '' ? $parent : null,
+        'created' => $now,
+        'updated' => $now,
+    ];
+    return $newSlug;
+}
+
 function now_iso(): string
 {
     return (new DateTimeImmutable('now'))->format(DateTimeInterface::ATOM);

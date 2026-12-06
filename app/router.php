@@ -258,6 +258,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_page_save();
         exit;
     }
+    if ($sub === 'pages/duplicate') {
+        handle_admin_page_duplicate();
+        exit;
+    }
     if ($sub === 'pages/import') {
         handle_admin_page_markdown_import();
         exit;
@@ -613,6 +617,31 @@ function handle_admin_page_save(): void
         flash('error', t('save_failed'));
     }
     redirect(url('admin/pages'));
+}
+
+function handle_admin_page_duplicate(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/pages'));
+        return;
+    }
+    require_csrf();
+    $slug = trim((string)($_POST['slug'] ?? ''));
+    $pages = read_pages();
+    $newSlug = duplicate_page($pages, $slug);
+    if ($newSlug === null) {
+        flash('error', t('page_not_found'));
+        redirect(url('admin/pages'));
+        return;
+    }
+    if (write_pages($pages)) {
+        do_action('page_saved', $newSlug, $pages[$newSlug] ?? []);
+        flash('success', sprintf(t('page_duplicated'), $newSlug));
+        redirect(url('admin/pages/edit') . '?slug=' . urlencode($newSlug));
+    } else {
+        flash('error', t('save_failed'));
+        redirect(url('admin/pages/edit') . '?slug=' . urlencode($slug));
+    }
 }
 
 function handle_admin_page_markdown_import(): void

@@ -282,6 +282,13 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 }
 .link-btn { background: none; border: none; color: var(--danger-color, #c0392b); cursor: pointer; padding: 0; }
 .link-btn:hover { background: none; color: var(--danger-hover, #a93226); }
+.form-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+.btn.secondary {
+    background: var(--bg-secondary, #fff);
+    color: var(--text-primary, #3d2f1f);
+    border: 1px solid var(--border-color, #e0d8c8);
+}
+.btn.secondary:hover { background: var(--bg-hover, #f0ebe0); }
 
 /* Rueckmeldungen: Farben aus der Palette, Grundflaeche leicht getoent. */
 .flash { padding: .75rem 1rem; border-radius: 6px; margin: 1rem 0; background: transparent; }
