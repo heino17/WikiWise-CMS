@@ -54,6 +54,7 @@ return [
     'page_title_default' => 'Default (settings)',
     'page_title_show' => 'Always show',
     'page_title_hide' => 'Hide',
+    'site_online' => 'Site online',
     'site_offline' => 'Site offline',
     'site_offline_hint' => 'Locks the frontend for visitors (HTTP 503). Signed-in users still see the site as a preview; the admin area stays reachable.',
     'settings_tab_general' => 'General',

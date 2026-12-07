@@ -46,9 +46,11 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     <?php endforeach; ?>
                 </datalist>
             </label>
-            <label class="switch-label settings-offline" title="<?= e(t('site_offline_hint')) ?>"><?= e(t('site_offline')) ?>
+            <?php $isSiteOffline = !empty($settings['site_offline']); ?>
+            <label class="switch-label settings-offline" title="<?= e(t('site_offline_hint')) ?>">
+                <span data-offline-label data-label-online="<?= e(t('site_online')) ?>" data-label-offline="<?= e(t('site_offline')) ?>"><?= e($isSiteOffline ? t('site_offline') : t('site_online')) ?></span>
                 <span class="switch">
-                    <input type="checkbox" name="site_offline" value="1" <?= !empty($settings['site_offline']) ? 'checked' : '' ?>>
+                    <input type="checkbox" name="site_offline" id="site_offline" value="1" <?= $isSiteOffline ? 'checked' : '' ?>>
                     <span class="slider"></span>
                 </span>
             </label>
@@ -240,6 +242,18 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 activate(tabs[next].getAttribute('data-settings-tab'), true);
             });
         });
+
+        var offlineInput = document.getElementById('site_offline');
+        var offlineText = document.querySelector('[data-offline-label]');
+        if (offlineInput && offlineText) {
+            var syncOfflineLabel = function () {
+                offlineText.textContent = offlineInput.checked
+                    ? offlineText.getAttribute('data-label-offline')
+                    : offlineText.getAttribute('data-label-online');
+            };
+            offlineInput.addEventListener('change', syncOfflineLabel);
+            syncOfflineLabel();
+        }
 
         var initial = '';
         var hash = (window.location.hash || '').replace(/^#/, '');
