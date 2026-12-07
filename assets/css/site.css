@@ -130,7 +130,8 @@ body.sidebar-drawer-open { overflow: hidden; }
 .site-nav.header-nav .menu-item { position: relative; padding: .35rem .6rem; border-radius: 6px; }
 .site-nav.header-nav .menu-item:hover { background: var(--bg-hover, #f1f3f5); }
 .site-nav.header-nav .menu-item.active { background: var(--bg-active, #e8f0fe); color: var(--accent-color, #2563eb); }
-.site-nav.header-nav .menu-title { text-decoration: none; color: inherit; white-space: nowrap; }
+.site-nav.header-nav .menu-title { margin-left: 0; text-decoration: none; color: inherit; white-space: nowrap; }
+.site-nav.header-nav .menu-children .menu-title { display: block; }
 .site-nav.header-nav .menu-grip { display: none; }
 .site-nav.header-nav .menu-toggle { display: none; }
 /* Das Menue liegt auf der Hover-Flaeche der Farbwelt (--bg-hover) und nicht
