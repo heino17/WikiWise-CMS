@@ -1,12 +1,32 @@
 <?php
 $pageLangFlags = ['de' => '🇩🇪', 'en' => '🇺🇸'];
 $pageLangNames = ['de' => 'Deutsch', 'en' => 'American'];
+$homeSlug = (string)($settings['home_slug'] ?? '');
+$pageCount = count($pages ?? []);
+$lower = static function (string $value): string {
+    return function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : strtolower($value);
+};
 ?>
 <h1><?= e(t('pages')) ?></h1>
 <p><a class="btn" href="<?= e(url('admin/pages/new')) ?>"><?= e(t('new_page')) ?></a></p>
-<table class="table">
+<div class="pages-tools">
+    <label class="pages-search"><?= e(t('pages_search')) ?>
+        <input type="search" data-pages-search placeholder="<?= e(t('pages_search')) ?>">
+    </label>
+    <span class="pages-count" data-pages-count data-label="<?= e(t('pages_count')) ?>" aria-live="polite"><?= $pageCount ?> <?= e(t('pages_count')) ?></span>
+</div>
+<table class="table pages-table" data-pages-table>
     <thead>
-        <tr><th><?= e(t('title')) ?></th><th><?= e(t('slug')) ?></th><th><?= e(t('language')) ?></th><th><?= e(t('status')) ?></th><th><?= e(t('menu')) ?></th><th><?= e(t('actions')) ?></th></tr>
+        <tr>
+            <?php foreach (['title' => t('title'), 'slug' => t('slug'), 'language' => t('language'), 'status' => t('status'), 'menu' => t('menu')] as $sortKey => $sortLabel): ?>
+                <th scope="col" class="sortable-th" aria-sort="none">
+                    <button type="button" class="table-sort" data-page-sort="<?= e($sortKey) ?>" title="<?= e(sprintf(t('sort_by'), $sortLabel)) ?>">
+                        <span><?= e($sortLabel) ?></span><span class="sort-indicator" aria-hidden="true">↕</span>
+                    </button>
+                </th>
+            <?php endforeach; ?>
+            <th scope="col"><?= e(t('actions')) ?></th>
+        </tr>
     </thead>
     <tbody>
         <?php foreach (($pages ?? []) as $slug => $p): ?>
@@ -14,13 +34,38 @@ $pageLangNames = ['de' => 'Deutsch', 'en' => 'American'];
         $pageLang = (string)($p['lang'] ?? 'de');
         $pageLangName = $pageLangNames[$pageLang] ?? $pageLang;
         $pageTitle = (string)($p['title'] ?? $slug);
+        $statusLabel = t((string)($p['status'] ?? ''));
+        $menuLabel = !empty($p['in_menu']) ? t('yes') : t('no');
+        $isHome = $homeSlug !== '' && (string)$slug === $homeSlug;
+        $searchText = $lower(implode(' ', array_filter([
+            $pageTitle,
+            (string)$slug,
+            $pageLangName,
+            $statusLabel,
+            $menuLabel,
+            (string)($p['menu_label'] ?? ''),
+            $isHome ? t('pages_home') : '',
+        ], static fn(string $value): bool => $value !== '')));
         ?>
-        <tr>
-            <td><?= e($p['title'] ?? '') ?></td>
+        <tr class="<?= $isHome ? 'is-home' : '' ?>" data-page-row
+            data-title="<?= e($pageTitle) ?>"
+            data-slug="<?= e((string)$slug) ?>"
+            data-language="<?= e($pageLangName) ?>"
+            data-status="<?= e($statusLabel) ?>"
+            data-menu="<?= e($menuLabel) ?>"
+            data-search="<?= e($searchText) ?>">
+            <td>
+                <span class="page-title-cell">
+                    <span class="page-title-text"><?= e($pageTitle) ?></span>
+                    <?php if ($isHome): ?>
+                        <span class="page-home-badge" title="<?= e(t('home_slug')) ?>"><span aria-hidden="true">🏠</span> <?= e(t('pages_home')) ?></span>
+                    <?php endif; ?>
+                </span>
+            </td>
             <td><?= e($slug) ?></td>
             <td class="page-lang"><span title="<?= e($pageLangName) ?>" aria-label="<?= e($pageLangName) ?>"><?= $pageLangFlags[$pageLang] ?? '' ?></span></td>
-            <td><?= e(t((string)($p['status'] ?? ''))) ?></td>
-            <td><?= !empty($p['in_menu']) ? 'ja' : 'nein' ?></td>
+            <td><?= e($statusLabel) ?></td>
+            <td><?= e($menuLabel) ?></td>
             <td>
                 <div class="table-icon-actions">
                     <a class="icon-action" href="<?= e(url($slug)) ?>" target="_blank" rel="noopener" title="<?= e(t('view')) ?>" aria-label="<?= e(t('view')) ?>: <?= e($pageTitle) ?>"><span aria-hidden="true">👁️</span></a>
@@ -39,6 +84,87 @@ $pageLangNames = ['de' => 'Deutsch', 'en' => 'American'];
         <?php endif; ?>
     </tbody>
 </table>
+<p class="ww-media-empty pages-no-results" data-pages-no-results hidden><?= e(t('pages_no_results')) ?></p>
+
+<script>
+(function () {
+    'use strict';
+    var table = document.querySelector('[data-pages-table]');
+    if (!table || !table.tBodies.length) return;
+
+    var tbody = table.tBodies[0];
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll('[data-page-row]'));
+    var search = document.querySelector('[data-pages-search]');
+    var count = document.querySelector('[data-pages-count]');
+    var noResults = document.querySelector('[data-pages-no-results]');
+    var countLabel = count ? (count.dataset.label || '') : '';
+    var sortButtons = Array.prototype.slice.call(document.querySelectorAll('[data-page-sort]'));
+    var collator = new Intl.Collator(document.documentElement.lang || undefined, { numeric: true, sensitivity: 'base' });
+    var sortKey = '';
+    var sortDirection = 'asc';
+
+    function applySearch() {
+        var query = search ? search.value.trim().toLowerCase() : '';
+        var visible = 0;
+        rows.forEach(function (row) {
+            var haystack = (row.dataset.search || '').toLowerCase();
+            var show = query === '' || haystack.indexOf(query) !== -1;
+            row.hidden = !show;
+            if (show) visible++;
+        });
+        if (count) {
+            count.textContent = query === ''
+                ? rows.length + ' ' + countLabel
+                : visible + ' / ' + rows.length + ' ' + countLabel;
+        }
+        if (noResults) {
+            noResults.hidden = rows.length === 0 || visible !== 0;
+        }
+    }
+
+    function sortRows(key, direction) {
+        rows.sort(function (a, b) {
+            var aValue = a.dataset[key] || '';
+            var bValue = b.dataset[key] || '';
+            var compared = collator.compare(aValue, bValue);
+            if (compared === 0) {
+                compared = collator.compare(a.dataset.title || '', b.dataset.title || '');
+            }
+            return direction === 'desc' ? -compared : compared;
+        });
+        rows.forEach(function (row) {
+            tbody.appendChild(row);
+        });
+    }
+
+    sortButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            var key = button.dataset.pageSort || '';
+            if (key === '') return;
+            sortDirection = (sortKey === key && sortDirection === 'asc') ? 'desc' : 'asc';
+            sortKey = key;
+            sortRows(key, sortDirection);
+            sortButtons.forEach(function (other) {
+                var active = other === button;
+                var indicator = other.querySelector('.sort-indicator');
+                var header = other.closest('th');
+                if (indicator) {
+                    indicator.textContent = active ? (sortDirection === 'asc' ? '▲' : '▼') : '↕';
+                }
+                if (header) {
+                    header.setAttribute('aria-sort', active ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none');
+                }
+            });
+            applySearch();
+        });
+    });
+
+    if (search) {
+        search.addEventListener('input', applySearch);
+    }
+    applySearch();
+})();
+</script>
 
 <details class="files-upload markdown-import" open>
     <summary><?= e(t('markdown_import')) ?></summary>

@@ -69,6 +69,48 @@ a { color: var(--accent-color, #b8860b); }
 .table th, .table td { padding: .6rem .75rem; border-bottom: 1px solid var(--border-color, #e0d8c8); text-align: left; vertical-align: top; }
 .table th { background: var(--table-header-bg, var(--bg-hover, #f0ebe0)); }
 .table .page-lang { white-space: nowrap; font-size: 1.1rem; line-height: 1.2; }
+/* Seitenliste: Suche, sortierbare Spalten und Startseiten-Markierung. */
+.pages-tools { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; margin: 1rem 0 .6rem; }
+.pages-tools .pages-search { flex: 1 1 16rem; margin: 0; }
+.pages-count { padding-bottom: .55rem; color: var(--text-muted, #8b7355); font-size: .85rem; }
+.pages-table .sortable-th { padding: 0; }
+.table-sort {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem;
+    width: 100%;
+    padding: .6rem .75rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+.table-sort:hover { background: var(--bg-active, #e8e0d0); color: var(--accent-color, #b8860b); }
+.table-sort:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: -2px; }
+.sort-indicator { flex: none; color: var(--text-muted, #8b7355); font-size: .7rem; opacity: .65; }
+.pages-table th[aria-sort="ascending"] .sort-indicator,
+.pages-table th[aria-sort="descending"] .sort-indicator { color: var(--accent-color, #b8860b); opacity: 1; }
+.page-title-cell { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.page-home-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .12rem .5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent-color, #b8860b) 15%, transparent);
+    color: var(--accent-color, #b8860b);
+    font-size: .72rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+.pages-table tbody tr.is-home { background: var(--bg-hover, #f0ebe0); background: color-mix(in srgb, var(--accent-color, #b8860b) 9%, transparent); }
+.pages-table tbody tr.is-home > td:first-child { box-shadow: inset 3px 0 0 var(--accent-color, #b8860b); }
 fieldset { border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: 1rem; margin: 1rem 0; min-width: 0; }
 legend { font-weight: 600; padding: 0 .5rem; }
 label { display: block; margin: .5rem 0; }
