@@ -258,6 +258,8 @@
             var hitRow = e.target.closest ? e.target.closest('.tree-row.has-children') : null;
             if (!hitRow || !root.contains(hitRow)) return;
             if (e.target.closest && e.target.closest('.tree-grip')) return;
+            var onLink = !!(e.target.closest && e.target.closest('a[href]'));
+            if (onLink && !hitRow.classList.contains('active')) return;
             e.preventDefault();
             e.stopPropagation();
             var hitSlug = hitRow.dataset.slug;
@@ -347,9 +349,11 @@
                     collapsed[slug] = true;
                 }
             });
-            // Den Pfad zur aktuell aktiven Seite automatisch aufgeklappt lassen.
+            // Die aktive Seite selbst und ihren Pfad automatisch aufgeklappt lassen.
             var activeRow = root.querySelector(':scope > .tree-row.active');
             if (activeRow) {
+                var activeSlug = activeRow.dataset.slug;
+                if (activeSlug) collapsed[activeSlug] = false;
                 var seenActive = Object.create(null);
                 var pSlug = parentOf(activeRow);
                 var guardActive = rows().length + 1;

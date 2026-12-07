@@ -517,7 +517,7 @@ function menu_tree_ancestors(array $pages, string $activeSlug): array
             $parents[$s] = (string)($p['parent'] ?? '');
         }
     }
-    $ancestors = [];
+    $ancestors = [$activeSlug => true];
     $curr = $parents[$activeSlug] ?? '';
     while ($curr !== '' && !isset($ancestors[$curr])) {
         $ancestors[$curr] = true;
