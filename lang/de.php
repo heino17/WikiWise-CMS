@@ -10,6 +10,7 @@ return [
     'delete' => 'Löschen',
     'edit' => 'Bearbeiten',
     'view' => 'Ansehen',
+    'view_site' => 'Seite ansehen',
     'login' => 'Anmelden',
     'logout' => 'Abmelden',
     'no_content' => 'Keine Inhalte vorhanden.',
