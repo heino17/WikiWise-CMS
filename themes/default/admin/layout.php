@@ -49,12 +49,14 @@ $brandHtml = '<span class="brand-title">' . e($settings['site_title'] ?? 'WikiWi
                 <a href="<?= e(url('admin/backups')) ?>"><?= e(t('backups')) ?></a>
             <?php endif; ?>
             <a href="<?= e(url('/')) ?>">Seite ansehen</a>
-            <a href="<?= e(url('admin/logout')) ?>"><?= e(t('logout')) ?></a>
         </nav>
         <?php else: ?>
         <div class="brand"><?= $brandHtml ?></div>
         <?php endif; ?>
         <div class="admin-theme">
+            <?php if (is_logged_in()): ?>
+            <a class="admin-logout" href="<?= e(url('admin/logout')) ?>"><?= e(t('logout')) ?></a>
+            <?php endif; ?>
             <div class="admin-theme-info">
                 <?= e(t('palette')) ?>: <?= e($paletteLabel) ?> · <?= e($dark ? t('dark') : t('light')) ?>
             </div>

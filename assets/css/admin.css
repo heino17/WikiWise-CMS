@@ -41,6 +41,16 @@ a { color: var(--accent-color, #b8860b); }
 
 /* Modus- und Farbwelt-Anzeige unten in der Sidebar. */
 .admin-theme { margin-top: auto; padding-top: .75rem; border-top: 1px solid var(--border-color, #e0d8c8); }
+.admin-logout {
+    display: block;
+    padding: .45rem .75rem;
+    margin-bottom: .6rem;
+    border-radius: 6px;
+    color: var(--text-secondary, #6b5744);
+    text-decoration: none;
+}
+.admin-logout:hover,
+.admin-logout:focus-visible { background: var(--bg-hover, #f0ebe0); color: var(--accent-color, #b8860b); }
 .admin-theme-info { text-align: center; font-size: .78rem; color: var(--text-muted, #8b7355); margin-bottom: .4rem; }
 .admin-theme-toggle {
     display: flex;

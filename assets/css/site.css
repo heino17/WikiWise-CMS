@@ -102,7 +102,8 @@ body.sidebar-drawer-open { overflow: hidden; }
 .site-header.sticky { position: sticky; top: 0; z-index: 100; }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 100%; line-height: 1.2; font-weight: 700; text-decoration: none; color: var(--text-primary, #3d2f1f); }
-.brand-slogan { max-width: 100%; margin-left: 1.5rem; margin-top: .15rem; font-size: .78rem; font-weight: 400; line-height: 1.3; letter-spacing: .01em; color: var(--text-muted, #8b7355); overflow-wrap: anywhere; }
+.brand-title { white-space: nowrap; }
+.brand-slogan { max-width: 100%; margin-left: 1.5rem; margin-top: .15rem; font-size: .78rem; font-weight: 400; line-height: 1.3; letter-spacing: .01em; color: var(--text-muted, #8b7355); white-space: nowrap; overflow-wrap: normal; }
 .site-nav a { margin-left: 1rem; text-decoration: none; color: var(--text-secondary, #6b5744); }
 .site-nav .lang-dropdown { margin-left: 1rem; padding: .3rem .5rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 6px; background: var(--bg-secondary, #fff); color: var(--text-primary, #3d2f1f); }
 .theme-toggle { text-decoration: none; font-size: 1.2rem; margin-left: .5rem; }
