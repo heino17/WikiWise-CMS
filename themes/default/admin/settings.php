@@ -130,7 +130,12 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 <?php endif; ?>
             </div>
             <label class="bg-opacity">Hell – Deckkraft (%)
-                <input type="number" name="bg_light_opacity" min="0" max="100" value="<?= (int)($settings['bg_light_opacity'] ?? 100) ?>">
+                <span class="bg-opacity-control">
+                    <input type="range" name="bg_light_opacity" id="bg_light_opacity" min="0" max="100" step="1"
+                           value="<?= (int)($settings['bg_light_opacity'] ?? 100) ?>"
+                           data-bg-opacity data-mode="light">
+                    <output for="bg_light_opacity" data-bg-opacity-output><?= (int)($settings['bg_light_opacity'] ?? 100) ?> %</output>
+                </span>
             </label>
         </div>
 
@@ -147,10 +152,34 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 <?php endif; ?>
             </div>
             <label class="bg-opacity">Dunkel – Deckkraft (%)
-                <input type="number" name="bg_dark_opacity" min="0" max="100" value="<?= (int)($settings['bg_dark_opacity'] ?? 100) ?>">
+                <span class="bg-opacity-control">
+                    <input type="range" name="bg_dark_opacity" id="bg_dark_opacity" min="0" max="100" step="1"
+                           value="<?= (int)($settings['bg_dark_opacity'] ?? 100) ?>"
+                           data-bg-opacity data-mode="dark">
+                    <output for="bg_dark_opacity" data-bg-opacity-output><?= (int)($settings['bg_dark_opacity'] ?? 100) ?> %</output>
+                </span>
             </label>
         </div>
+        <p class="hint">Die Regler zeigen die Wirkung sofort im aktiven Hell- bzw. Dunkel-Modus. Mit „Speichern“ wird der Wert dauerhaft übernommen.</p>
     </fieldset>
+
+    <script>
+    (function () {
+        var veil = document.querySelector('.sw-bg-schleier');
+        var isDark = document.body.classList.contains('dark-mode');
+        document.querySelectorAll('[data-bg-opacity]').forEach(function (input) {
+            var output = input.closest('.bg-opacity').querySelector('[data-bg-opacity-output]');
+            function render() {
+                var value = Math.max(0, Math.min(100, parseInt(input.value, 10) || 0));
+                if (output) output.textContent = value + ' %';
+                if (veil && input.getAttribute('data-mode') === (isDark ? 'dark' : 'light')) {
+                    veil.style.opacity = String((100 - value) / 100);
+                }
+            }
+            input.addEventListener('input', render);
+        });
+    })();
+    </script>
 
     <script>
     (function () {

@@ -98,7 +98,24 @@ label { display: block; margin: .5rem 0; }
 .bg-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin: .5rem 0; }
 .bg-row > label { margin: 0; }
 .bg-row .bg-name { flex: 1 1 18rem; min-width: 0; }
-.bg-row .bg-opacity { flex: 0 0 10rem; }
+.bg-row .bg-opacity { flex: 0 0 14rem; }
+.bg-opacity-control { display: flex; align-items: center; gap: .6rem; margin-top: .35rem; }
+.bg-opacity-control input[type="range"] {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 7rem;
+    margin: 0;
+    accent-color: var(--accent-color, #b8860b);
+    cursor: pointer;
+}
+.bg-opacity-control output {
+    flex: none;
+    min-width: 3.1rem;
+    text-align: right;
+    font-size: .85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted, #8b7355);
+}
 .bg-row .bg-upload-row { margin: 0; flex: 0 1 auto; min-width: 0; }
 @media (max-width: 670px) {
     /* Admin-Rahmen: Sidebar oben statt 220px neben dem Inhalt. */
