@@ -221,9 +221,46 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
             <?php endif; ?>
             <div class="footer-line footer-copy">
                 <span><?= apply_filters('site_footer_text', '© ' . date('Y') . ' ' . (string)($settings['site_title'] ?? '')) ?></span>
+                <?php if (!empty($settings['cookie_banner_enabled'])): ?>
+                    <button type="button" class="footer-cookie-btn" data-cookie-open title="<?= e(t('cookie_reopen')) ?>" aria-label="<?= e(t('cookie_reopen')) ?>"><span aria-hidden="true">🍪</span></button>
+                <?php endif; ?>
             </div>
         </div>
     </footer>
+    <?php if (!empty($settings['cookie_banner_enabled'])): ?>
+    <div class="cookie-flyout" id="ww-cookie-flyout" role="dialog" aria-modal="false" aria-labelledby="ww-cookie-title" aria-hidden="true" hidden>
+        <div class="cookie-flyout-head">
+            <h2 class="cookie-flyout-title" id="ww-cookie-title"><span aria-hidden="true">🍪</span> <?= e(t('cookie_title')) ?></h2>
+            <button type="button" class="cookie-flyout-close" data-cookie-close aria-label="<?= e(t('close')) ?>" title="<?= e(t('close')) ?>" hidden>&times;</button>
+        </div>
+        <p class="cookie-flyout-text"><?= e(t('cookie_text')) ?></p>
+        <p class="cookie-flyout-legal"><?= e(t('cookie_legal')) ?></p>
+        <details class="cookie-flyout-details" data-cookie-details>
+            <summary><?= e(t('cookie_details_toggle')) ?></summary>
+            <div class="cookie-flyout-options">
+                <label class="cookie-option">
+                    <input type="checkbox" checked disabled>
+                    <span>
+                        <strong><?= e(t('cookie_necessary_label')) ?></strong>
+                        <small><?= e(t('cookie_necessary_desc')) ?></small>
+                    </span>
+                </label>
+                <label class="cookie-option">
+                    <input type="checkbox" id="ww-cookie-optional" data-cookie-optional>
+                    <span>
+                        <strong><?= e(t('cookie_optional_label')) ?></strong>
+                        <small><?= e(t('cookie_optional_desc')) ?></small>
+                    </span>
+                </label>
+            </div>
+        </details>
+        <div class="cookie-flyout-actions">
+            <button type="button" class="cookie-btn cookie-btn-secondary" data-cookie-necessary><?= e(t('cookie_necessary_only')) ?></button>
+            <button type="button" class="cookie-btn cookie-btn-secondary cookie-btn-save" data-cookie-save hidden><?= e(t('cookie_save_selection')) ?></button>
+            <button type="button" class="cookie-btn cookie-btn-primary" data-cookie-accept><?= e(t('cookie_accept_all')) ?></button>
+        </div>
+    </div>
+    <?php endif; ?>
 <script>
 window.WW_CSRF = <?= json_encode(csrf_token()) ?>;
 window.WW_BASE = <?= json_encode(base_url()) ?>;
@@ -425,6 +462,121 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
             li.classList.toggle('collapsed');
         });
     });
+    // Cookie-Consent-Flyout (EU-Cookie-Richtlinien, DSGVO, TTDSG)
+    var cookieFlyout = document.getElementById('ww-cookie-flyout');
+    if (cookieFlyout) {
+        var COOKIE_KEY = 'ww_consent';
+        var optCheckbox = cookieFlyout.querySelector('[data-cookie-optional]');
+        var detailsEl = cookieFlyout.querySelector('[data-cookie-details]');
+        var saveBtn = cookieFlyout.querySelector('[data-cookie-save]');
+        var closeBtn = cookieFlyout.querySelector('[data-cookie-close]');
+        var acceptBtn = cookieFlyout.querySelector('[data-cookie-accept]');
+        var necessaryBtn = cookieFlyout.querySelector('[data-cookie-necessary]');
+        var hideTimer = null;
+
+        var readConsent = function () {
+            var raw = '';
+            try {
+                var m = document.cookie.match(/(?:^|;\s*)ww_consent=([^;]+)/);
+                if (m) raw = decodeURIComponent(m[1]);
+            } catch (e) {}
+            if (!raw) {
+                try { raw = localStorage.getItem(COOKIE_KEY) || ''; } catch (e) {}
+            }
+            if (!raw) return null;
+            try {
+                var parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object' && parsed.necessary === true) {
+                    return { necessary: true, optional: !!parsed.optional, v: 1 };
+                }
+            } catch (e) {}
+            return null;
+        };
+
+        var writeConsent = function (optional) {
+            var data = { necessary: true, optional: !!optional, v: 1 };
+            var serialized = JSON.stringify(data);
+            var secure = window.location.protocol === 'https:' ? '; Secure' : '';
+            try {
+                document.cookie = COOKIE_KEY + '=' + encodeURIComponent(serialized) + '; path=/; max-age=31536000; SameSite=Lax' + secure;
+            } catch (e) {}
+            try { localStorage.setItem(COOKIE_KEY, serialized); } catch (e) {}
+            window.WW_CONSENT = data;
+            try {
+                window.dispatchEvent(new CustomEvent('ww:consent-changed', { detail: data }));
+            } catch (e) {}
+            return data;
+        };
+
+        var showFlyout = function (allowClose) {
+            if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+            var current = readConsent();
+            if (optCheckbox) optCheckbox.checked = !!(current && current.optional);
+            if (closeBtn) closeBtn.hidden = !allowClose;
+            cookieFlyout.hidden = false;
+            cookieFlyout.setAttribute('aria-hidden', 'false');
+            var activate = function () { cookieFlyout.classList.add('is-open'); };
+            if (window.requestAnimationFrame) {
+                requestAnimationFrame(function () { requestAnimationFrame(activate); });
+            } else {
+                setTimeout(activate, 20);
+            }
+        };
+
+        var hideFlyout = function () {
+            cookieFlyout.classList.remove('is-open');
+            cookieFlyout.setAttribute('aria-hidden', 'true');
+            if (hideTimer) clearTimeout(hideTimer);
+            hideTimer = setTimeout(function () {
+                cookieFlyout.hidden = true;
+                hideTimer = null;
+            }, 340);
+        };
+
+        if (detailsEl && saveBtn) {
+            detailsEl.addEventListener('toggle', function () {
+                saveBtn.hidden = !detailsEl.open;
+            });
+        }
+        if (acceptBtn) {
+            acceptBtn.addEventListener('click', function () {
+                writeConsent(true);
+                hideFlyout();
+            });
+        }
+        if (necessaryBtn) {
+            necessaryBtn.addEventListener('click', function () {
+                writeConsent(false);
+                hideFlyout();
+            });
+        }
+        if (saveBtn) {
+            saveBtn.addEventListener('click', function () {
+                writeConsent(!!(optCheckbox && optCheckbox.checked));
+                hideFlyout();
+            });
+        }
+        if (closeBtn) {
+            closeBtn.addEventListener('click', hideFlyout);
+        }
+        document.querySelectorAll('[data-cookie-open]').forEach(function (trigger) {
+            trigger.addEventListener('click', function () {
+                showFlyout(true);
+            });
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !cookieFlyout.hidden && closeBtn && !closeBtn.hidden) {
+                hideFlyout();
+            }
+        });
+
+        var existingConsent = readConsent();
+        if (existingConsent) {
+            window.WW_CONSENT = existingConsent;
+        } else {
+            setTimeout(function () { showFlyout(false); }, 120);
+        }
+    }
 })();
 </script>
 <script src="<?= e(url('assets/js/page-tree.js')) ?>"></script>

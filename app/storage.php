@@ -129,6 +129,7 @@ function read_settings(): array
         'site_offline' => false,
         'sticky_header' => false,
         'show_page_title' => true,
+        'cookie_banner_enabled' => false,
         'sidebar_width' => 250,
         'sidebar_enabled' => true,
         'page_width' => 1169,

@@ -1143,6 +1143,7 @@ function handle_admin_settings_save(): void
     }
     $settings['sticky_header'] = isset($_POST['sticky_header']);
     $settings['show_page_title'] = isset($_POST['show_page_title']);
+    $settings['cookie_banner_enabled'] = isset($_POST['cookie_banner_enabled']);
     // Offline-Schalter: Checkbox ohne verstecktes Feld, fehlt sie, ist die
     // Seite wieder online.
     $settings['site_offline'] = isset($_POST['site_offline']);
