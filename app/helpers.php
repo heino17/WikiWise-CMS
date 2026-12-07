@@ -385,9 +385,23 @@ function menu_pages(string $area, ?string $lang = null): array
         $settings = function_exists('read_settings') ? read_settings() : [];
         $lang = (string)($settings['default_lang'] ?? 'de');
     }
+    $labels = [];
+    if (function_exists('read_menus')) {
+        $menus = read_menus();
+        foreach (($menus[$area] ?? []) as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            $itemSlug = (string)($item['slug'] ?? '');
+            $itemLabel = trim((string)($item['label'] ?? ''));
+            if ($itemSlug !== '' && $itemLabel !== '') {
+                $labels[$itemSlug] = $itemLabel;
+            }
+        }
+    }
     $key = 'show_in_' . $area;
     $items = [];
-    foreach (read_pages() as $p) {
+    foreach (read_pages() as $slug => $p) {
         if (($p['status'] ?? '') !== 'published') {
             continue;
         }
@@ -396,6 +410,10 @@ function menu_pages(string $area, ?string $lang = null): array
         }
         if ((string)($p['lang'] ?? 'de') !== (string)$lang) {
             continue;
+        }
+        $pageSlug = (string)($p['slug'] ?? $slug);
+        if (isset($labels[$pageSlug])) {
+            $p['menu_label'] = $labels[$pageSlug];
         }
         $items[] = $p;
     }
@@ -411,8 +429,7 @@ function menu_areas(): array
 /**
  * Erzeugt den Inhalt von menus.json aus den Menue-Schaltern der Seiten.
  * Bestehende Labels bleiben erhalten, neue Eintraege bekommen den Seitentitel.
- * Das Frontend rendert die Menues ohnehin aus pages.json; damit ist die
- * Menueverwaltung nur eine andere Ansicht derselben Daten.
+ * Struktur und Reihenfolge kommen aus pages.json, die Labels aus menus.json.
  */
 function menus_from_pages(array $pages, array $existing = []): array
 {
@@ -497,7 +514,10 @@ function render_menu_tree(array $pages, ?string $parent, bool $admin = false, st
     $html = '<ul class="menu-list">';
     foreach ($children as $p) {
         $slug = (string)($p['slug'] ?? '');
-        $label = (string)($p['title'] ?? $slug);
+        $label = trim((string)($p['menu_label'] ?? ''));
+        if ($label === '') {
+            $label = (string)($p['title'] ?? $slug);
+        }
         $href = url($slug);
         $hasChildren = !empty(array_filter($pages, fn($c) => ($c['parent'] ?? null) === $slug));
         $isActive = ($slug !== '' && $slug === $activeSlug);

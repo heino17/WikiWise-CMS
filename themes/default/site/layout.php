@@ -212,7 +212,8 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
         <div class="container">
             <div class="footer-line footer-menu">
                 <?php foreach (menu_pages('footer') as $pg): ?>
-                    <a href="<?= e(url($pg['slug'])) ?>"><?= e($pg['title']) ?></a>
+                    <?php $footerLabel = trim((string)($pg['menu_label'] ?? '')); ?>
+                    <a href="<?= e(url($pg['slug'])) ?>"><?= e($footerLabel !== '' ? $footerLabel : (string)($pg['title'] ?? $pg['slug'])) ?></a>
                 <?php endforeach; ?>
             </div>
             <div class="footer-line footer-copy">
