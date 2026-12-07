@@ -6,6 +6,7 @@ $homeTitle = (string)($home_title ?? $homeSlug);
 $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
 ?>
 <h1><?= e(t('dashboard')) ?></h1>
+<p><?= e(t('welcome_admin')) ?></p>
 <div class="cards">
     <div class="card card-status <?= $isOffline ? 'is-offline' : 'is-online' ?>">
         <div class="card-num card-status-text"><?= e($isOffline ? t('status_offline') : t('status_online')) ?></div>
@@ -71,4 +72,3 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
         <?php endif; ?>
     </div>
 </div>
-<p><?= e(t('welcome_admin')) ?></p>
