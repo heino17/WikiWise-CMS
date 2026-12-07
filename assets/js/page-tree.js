@@ -347,6 +347,18 @@
                     collapsed[slug] = true;
                 }
             });
+            // Den Pfad zur aktuell aktiven Seite automatisch aufgeklappt lassen.
+            var activeRow = root.querySelector(':scope > .tree-row.active');
+            if (activeRow) {
+                var seenActive = Object.create(null);
+                var pSlug = parentOf(activeRow);
+                var guardActive = rows().length + 1;
+                while (pSlug && !seenActive[pSlug] && guardActive-- > 0) {
+                    seenActive[pSlug] = true;
+                    collapsed[pSlug] = false;
+                    pSlug = parentOf(findRow(pSlug));
+                }
+            }
         }
 
         refresh();
