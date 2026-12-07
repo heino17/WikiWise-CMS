@@ -63,6 +63,7 @@ return [
     'page_title_default' => 'Standard (Einstellungen)',
     'page_title_show' => 'Immer anzeigen',
     'page_title_hide' => 'Ausblenden',
+    'site_online' => 'Seite online',
     'site_offline' => 'Seite offline',
     'site_offline_hint' => 'Sperrt das Frontend für Besucher (HTTP 503). Angemeldete Nutzer sehen die Seite weiterhin als Vorschau; der Adminbereich bleibt erreichbar.',
     'settings_tab_general' => 'Allgemein',
