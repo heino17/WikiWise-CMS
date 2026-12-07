@@ -54,7 +54,7 @@ $lower = static function (string $value): string {
             data-status="<?= e($statusLabel) ?>"
             data-menu="<?= e($menuLabel) ?>"
             data-search="<?= e($searchText) ?>">
-            <td>
+            <td class="page-col-title">
                 <span class="page-title-cell">
                     <a class="page-title-text page-title-link" href="<?= e(url('admin/pages/edit?slug=' . urlencode($slug))) ?>"><?= e($pageTitle) ?></a>
                     <?php if ($isHome): ?>
@@ -62,11 +62,11 @@ $lower = static function (string $value): string {
                     <?php endif; ?>
                 </span>
             </td>
-            <td><?= e($slug) ?></td>
-            <td class="page-lang"><span title="<?= e($pageLangName) ?>" aria-label="<?= e($pageLangName) ?>"><?= $pageLangFlags[$pageLang] ?? '' ?></span></td>
-            <td><?= e($statusLabel) ?></td>
-            <td><?= e($menuLabel) ?></td>
-            <td>
+            <td data-label="<?= e(t('slug')) ?>"><?= e($slug) ?></td>
+            <td class="page-lang" data-label="<?= e(t('language')) ?>"><span title="<?= e($pageLangName) ?>" aria-label="<?= e($pageLangName) ?>"><?= $pageLangFlags[$pageLang] ?? '' ?></span></td>
+            <td data-label="<?= e(t('status')) ?>"><?= e($statusLabel) ?></td>
+            <td data-label="<?= e(t('menu')) ?>"><?= e($menuLabel) ?></td>
+            <td class="page-col-actions" data-label="<?= e(t('actions')) ?>">
                 <div class="table-icon-actions">
                     <a class="icon-action" href="<?= e(url($slug)) ?>" target="_blank" rel="noopener" title="<?= e(t('view')) ?>" aria-label="<?= e(t('view')) ?>: <?= e($pageTitle) ?>"><span aria-hidden="true">👁️</span></a>
                     <a class="icon-action" href="<?= e(url('admin/pages/edit?slug=' . urlencode($slug))) ?>" title="<?= e(t('edit')) ?>" aria-label="<?= e(t('edit')) ?>: <?= e($pageTitle) ?>"><span aria-hidden="true">⚙️</span></a>
@@ -80,7 +80,7 @@ $lower = static function (string $value): string {
         </tr>
         <?php endforeach; ?>
         <?php if (empty($pages)): ?>
-        <tr><td colspan="6"><?= e(t('no_pages')) ?></td></tr>
+        <tr class="pages-empty-row"><td colspan="6"><?= e(t('no_pages')) ?></td></tr>
         <?php endif; ?>
     </tbody>
 </table>
