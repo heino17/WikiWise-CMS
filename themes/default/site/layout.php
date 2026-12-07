@@ -9,10 +9,11 @@ $GLOBALS['WW_CURRENT_LANG'] = $riverLang !== ''
 // Frontend-Seitenleiste: global an/aus und Standard beim ersten Besuch.
 // Der Admin-Baum bleibt immer offen, das Phone startet immer eingeklappt
 // (das erledigt das kleine Skript im Kopf, noch bevor etwas gezeichnet wird).
+$isOfflineView = !empty($siteOfflineView);
 $sidebarEnabled = !empty($settings['sidebar_enabled']);
-$sidebarPages = menu_pages('sidebar');
+$sidebarPages = $isOfflineView ? [] : menu_pages('sidebar');
 $sidebarAdmin = is_logged_in() && (current_user()['role'] ?? '') === 'admin';
-$sidebarShown = $sidebarEnabled && ($sidebarAdmin || !empty($sidebarPages));
+$sidebarShown = !$isOfflineView && $sidebarEnabled && ($sidebarAdmin || !empty($sidebarPages));
 $sidebarTree = $sidebarShown && $sidebarAdmin;
 $sidebarDefaultOpen = $sidebarTree || !empty($settings['sidebar_auto_open']);
 $sidebarCollapsed = $sidebarShown && !$sidebarDefaultOpen;
@@ -120,7 +121,9 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
             </a>
             <nav class="site-nav header-nav">
                 <?php $activeSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
-                <?= render_menu_tree(menu_pages('header'), null, false, $activeSlug) ?>
+                <?php if (!$isOfflineView): ?>
+                    <?= render_menu_tree(menu_pages('header'), null, false, $activeSlug) ?>
+                <?php endif; ?>
                 <div class="nav-right">
                     <?php $isDark = current_dark_mode(); $fromSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
                     <?php // Fluss-Knopf wie im Muster: ein echter Button mit
@@ -208,12 +211,14 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
     </div>
     <footer class="site-footer">
         <div class="container">
+            <?php if (!$isOfflineView): ?>
             <div class="footer-line footer-menu">
                 <?php foreach (menu_pages('footer') as $pg): ?>
                     <?php $footerLabel = trim((string)($pg['menu_label'] ?? '')); ?>
                     <a href="<?= e(url($pg['slug'])) ?>"><?= e($footerLabel !== '' ? $footerLabel : (string)($pg['title'] ?? $pg['slug'])) ?></a>
                 <?php endforeach; ?>
             </div>
+            <?php endif; ?>
             <div class="footer-line footer-copy">
                 <span><?= apply_filters('site_footer_text', '© ' . date('Y') . ' ' . (string)($settings['site_title'] ?? '')) ?></span>
             </div>

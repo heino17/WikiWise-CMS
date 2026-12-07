@@ -170,6 +170,7 @@ if (!empty($publicSettings['site_offline']) && !is_logged_in() && !$isAdminPath)
     render(theme_path('site', 'offline'), [
         'settings' => $publicSettings,
         'menus' => read_menus(),
+        'siteOfflineView' => true,
     ], theme_path('site', 'layout'));
     exit;
 }
