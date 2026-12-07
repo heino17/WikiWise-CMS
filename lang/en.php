@@ -190,6 +190,8 @@ return [
     'backup_data' => 'Backup (data)',
     'backup_full' => 'Backup (full)',
     'palette' => 'Color palette',
+    'default_color_mode' => 'Default mode (1st visit)',
+    'default_color_mode_hint' => 'Sets whether new visitors start in light or dark mode (until they switch manually).',
     'light' => 'Light',
     'dark' => 'Dark',
     'switch_to_light' => 'Switch to light mode',
