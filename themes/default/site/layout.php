@@ -407,13 +407,17 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         });
     }
 
-    // Einfaches Ein-/Ausklappen der klassischen (nicht bearbeitbaren) Menüseiten.
-    document.querySelectorAll('.sidebar-nav ul.menu-list .menu-toggle').forEach(function (t) {
-        t.addEventListener('click', function (e) {
+    // Ein-/Ausklappen der klassischen Menueseiten in der Sidebar:
+    // Klick auf das Dreieck oder die freie Zeilenflaeche klappt auf/zu;
+    // ein Klick direkt auf den Link-Text oeffnet weiterhin die Seite.
+    document.querySelectorAll('.sidebar-nav ul.menu-list .menu-item.has-children').forEach(function (li) {
+        li.addEventListener('click', function (e) {
+            var target = e.target;
+            if (!target || !target.closest || target.closest('.menu-item') !== li) return;
+            if (target.closest('a[href]')) return;
             e.preventDefault();
             e.stopPropagation();
-            var li = t.closest('.menu-item');
-            if (li) li.classList.toggle('collapsed');
+            li.classList.toggle('collapsed');
         });
     });
 })();

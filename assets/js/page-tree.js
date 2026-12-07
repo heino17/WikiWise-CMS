@@ -246,11 +246,20 @@
         root.addEventListener('dragend', finishDrag);
         root.addEventListener('click', function (e) {
             var toggle = e.target.closest ? e.target.closest('.tree-toggle') : null;
-            if (!toggle || toggle.tagName !== 'BUTTON') return;
-            var row = toggle.closest('.tree-row');
-            if (!row) return;
-            var slug = row.dataset.slug;
-            collapsed[slug] = !collapsed[slug];
+            if (toggle && toggle.tagName === 'BUTTON') {
+                var row = toggle.closest('.tree-row');
+                if (!row) return;
+                var slug = row.dataset.slug;
+                collapsed[slug] = !collapsed[slug];
+                refresh();
+                return;
+            }
+            if (root.getAttribute('data-page-tree') !== 'sidebar') return;
+            var hitRow = e.target.closest ? e.target.closest('.tree-row.has-children') : null;
+            if (!hitRow || !root.contains(hitRow)) return;
+            if (e.target.closest && (e.target.closest('a[href]') || e.target.closest('.tree-grip'))) return;
+            var hitSlug = hitRow.dataset.slug;
+            collapsed[hitSlug] = !collapsed[hitSlug];
             refresh();
         });
         root.addEventListener('keydown', function (e) {
