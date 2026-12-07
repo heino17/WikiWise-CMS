@@ -191,7 +191,7 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                         <?= render_page_tree(page_tree_items(read_pages()), 'sidebar', $activeSlug, true) ?>
                         <div class="tree-status" data-tree-status></div>
                     <?php else: ?>
-                        <?= render_menu_tree($sidebarPages, null, false, $activeSlug) ?>
+                        <?= render_menu_tree($sidebarPages, null, false, $activeSlug, 0, true) ?>
                     <?php endif; ?>
                 </nav>
             </div>

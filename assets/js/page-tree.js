@@ -329,6 +329,15 @@
             });
         }
 
+        if (root.getAttribute('data-page-tree') === 'sidebar') {
+            rows().forEach(function (row) {
+                var slug = row.dataset.slug;
+                if (slug && rows().some(function (r) { return parentOf(r) === slug; })) {
+                    collapsed[slug] = true;
+                }
+            });
+        }
+
         refresh();
     }
 
