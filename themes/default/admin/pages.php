@@ -19,7 +19,7 @@ $pageLangNames = ['de' => 'Deutsch', 'en' => 'American'];
             <td><?= e($p['title'] ?? '') ?></td>
             <td><?= e($slug) ?></td>
             <td class="page-lang"><span title="<?= e($pageLangName) ?>" aria-label="<?= e($pageLangName) ?>"><?= $pageLangFlags[$pageLang] ?? '' ?></span></td>
-            <td><?= e($p['status'] ?? '') ?></td>
+            <td><?= e(t((string)($p['status'] ?? ''))) ?></td>
             <td><?= !empty($p['in_menu']) ? 'ja' : 'nein' ?></td>
             <td>
                 <div class="table-icon-actions">
