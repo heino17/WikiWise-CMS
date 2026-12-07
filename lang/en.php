@@ -12,6 +12,7 @@ return [
     'delete' => 'Delete',
     'edit' => 'Edit',
     'view' => 'View',
+    'view_site' => 'View site',
     'login' => 'Log in',
     'logout' => 'Log out',
     'no_content' => 'No content available.',

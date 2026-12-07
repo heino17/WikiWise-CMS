@@ -48,7 +48,7 @@ $brandHtml = '<span class="brand-title">' . e($settings['site_title'] ?? 'WikiWi
                 <a href="<?= e(url('admin/settings')) ?>"><?= e(t('settings')) ?></a>
                 <a href="<?= e(url('admin/backups')) ?>"><?= e(t('backups')) ?></a>
             <?php endif; ?>
-            <a href="<?= e(url('/')) ?>">Seite ansehen</a>
+            <a href="<?= e(url('/')) ?>"><?= e(t('view_site')) ?></a>
         </nav>
         <?php else: ?>
         <div class="brand"><?= $brandHtml ?></div>
