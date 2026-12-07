@@ -147,11 +147,9 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                     $langs = $settings['languages'] ?? ['de', 'en'];
                     $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
                     $currentPage = (isset($page) && is_array($page)) ? $page : null;
-                    // Im Fluss gibt es keine Einzelseite; fuer die Sprachwahl
-                    // zaehlt trotzdem die gerade gelesene Sprache.
-                    if ($currentPage === null && $riverActive) {
-                        $currentPage = ['slug' => '', 'lang' => $GLOBALS['WW_CURRENT_LANG']];
-                    }
+                    $activeDropdownLang = ($currentPage && isset($currentPage['lang']) && (string)$currentPage['lang'] !== '')
+                        ? (string)$currentPage['lang']
+                        : (string)($GLOBALS['WW_CURRENT_LANG'] ?? current_lang());
                     $currentUrl = url(ltrim(request_path(), '/'));
                     ?>
                     <?php if (count($langs) > 1): ?>
@@ -169,7 +167,7 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                                 }
                             }
                             $href = url('lang/switch?' . http_build_query($langQuery, '', '&', PHP_QUERY_RFC3986));
-                            $selected = ($currentPage && ($currentPage['lang'] ?? '') === $l);
+                            $selected = ($activeDropdownLang === $l);
                             ?>
                             <option value="<?= e($href) ?>" <?= $selected ? 'selected' : '' ?> <?= $href === '' ? 'disabled' : '' ?>><?= e($langLabels[$l] ?? $l) ?></option>
                         <?php endforeach; ?>
