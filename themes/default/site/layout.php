@@ -4,7 +4,7 @@
 $riverLang = isset($riverLang) ? (string)$riverLang : '';
 $GLOBALS['WW_CURRENT_LANG'] = $riverLang !== ''
     ? $riverLang
-    : ((isset($page) && is_array($page)) ? (string)($page['lang'] ?? ($settings['default_lang'] ?? 'de')) : (string)($settings['default_lang'] ?? 'de'));
+    : ((isset($page) && is_array($page)) ? (string)($page['lang'] ?? current_lang()) : current_lang());
 
 // Frontend-Seitenleiste: global an/aus und Standard beim ersten Besuch.
 // Der Admin-Baum bleibt immer offen, das Phone startet immer eingeklappt
