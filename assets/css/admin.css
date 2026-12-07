@@ -80,11 +80,29 @@ a { color: var(--accent-color, #b8860b); }
 .auth-box { max-width: 800px; margin: 4rem auto; background: var(--bg-secondary, #fff); padding: 2rem; border-radius: 10px; box-shadow: 0 2px 12px var(--shadow-color, rgba(0,0,0,.1)); }
 .auth-box h1 { margin-top: 0; }
 .auth-box label { display: block; margin: .75rem 0; }
-.cards { display: flex; gap: 1rem; margin: 1rem 0; }
-.card { background: var(--bg-secondary, #fff); padding: 1.25rem; border-radius: 8px; box-shadow: 0 1px 4px var(--shadow-color, rgba(0,0,0,.06)); min-width: 160px; }
-.card-num { font-size: 2rem; font-weight: 700; }
-.card-label { color: var(--text-muted, #8b7355); }
-.card a { display: inline-block; margin-top: .5rem; }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.25rem;
+}
+.card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-secondary, #fff);
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 8px;
+    box-shadow: 0 1px 4px var(--shadow-color, rgba(0,0,0,.06));
+    min-width: 0;
+}
+.card-num { font-size: 1.85rem; font-weight: 700; line-height: 1.2; }
+.card-num.card-text { font-size: 1.25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-status.is-online .card-status-text { color: var(--success-color, #1e6b3a); }
+.card-status.is-offline .card-status-text { color: var(--danger-color, #c0392b); }
+.card-label { color: var(--text-muted, #8b7355); margin-top: .2rem; font-size: .92rem; }
+.card-meta { color: var(--text-secondary, #6b5744); font-size: .82rem; margin-top: .3rem; }
+.card a { display: inline-block; margin-top: auto; padding-top: .65rem; font-size: .9rem; }
 .table { width: 100%; border-collapse: collapse; background: var(--bg-secondary, #fff); border-radius: 8px; overflow: hidden; }
 .table th, .table td { padding: .6rem .75rem; border-bottom: 1px solid var(--border-color, #e0d8c8); text-align: left; vertical-align: top; }
 .table th { background: var(--table-header-bg, var(--bg-hover, #f0ebe0)); }
