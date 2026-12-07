@@ -177,7 +177,10 @@ body.no-sidebar .site-footer { margin-left: 0; }
 .flash.success { background: color-mix(in srgb, var(--success-color, #1e6b3a) 12%, var(--bg-secondary, #fff)); color: var(--success-color, #1e6b3a); border: 1px solid color-mix(in srgb, var(--success-color, #1e6b3a) 40%, transparent); }
 .flash.error { background: color-mix(in srgb, var(--danger-color, #c0392b) 12%, var(--bg-secondary, #fff)); color: var(--danger-color, #c0392b); border: 1px solid color-mix(in srgb, var(--danger-color, #c0392b) 40%, transparent); }
 .page-content { line-height: 1.6; }
-.page-content img { max-width: 100%; height: auto; }
+.page-content img,
+.page-content video { max-width: 100%; height: auto; }
+.page-content iframe,
+.page-content audio { max-width: 100%; }
 .edit-link { font-size: .9rem; margin-top: 1rem; }
 .lang-switch { margin-bottom: 1rem; }
 .lang-switch a, .lang-switch span { margin-right: .5rem; padding: .2rem .5rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 4px; text-decoration: none; color: var(--text-secondary, #6b5744); }
