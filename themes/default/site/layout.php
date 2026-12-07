@@ -408,13 +408,12 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
     }
 
     // Ein-/Ausklappen der klassischen Menueseiten in der Sidebar:
-    // Klick auf das Dreieck oder die freie Zeilenflaeche klappt auf/zu;
-    // ein Klick direkt auf den Link-Text oeffnet weiterhin die Seite.
+    // Bei Eintraegen mit Unterseiten klappt ein Klick auf die gesamte Zeile
+    // (Dreieck, Titel oder freie Flaeche) das Untermenue direkt auf/zu.
     document.querySelectorAll('.sidebar-nav ul.menu-list .menu-item.has-children').forEach(function (li) {
         li.addEventListener('click', function (e) {
             var target = e.target;
             if (!target || !target.closest || target.closest('.menu-item') !== li) return;
-            if (target.closest('a[href]')) return;
             e.preventDefault();
             e.stopPropagation();
             li.classList.toggle('collapsed');
