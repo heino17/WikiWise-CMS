@@ -2,6 +2,14 @@
 $pages = $pages ?? [];
 $menus = $menus ?? [];
 $positions = ['header' => 'Header', 'sidebar' => 'Sidebar', 'footer' => 'Footer'];
+$treeLangs = available_langs();
+foreach ($pages as $p) {
+    $pLang = (string)($p['lang'] ?? '');
+    if ($pLang !== '' && !in_array($pLang, $treeLangs, true)) {
+        $treeLangs[] = $pLang;
+    }
+}
+$langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
 ?>
 <h1><?= e(t('menus')) ?></h1>
 <p class="hint"><?= e(t('menus_hint')) ?></p>
@@ -10,6 +18,17 @@ $positions = ['header' => 'Header', 'sidebar' => 'Sidebar', 'footer' => 'Footer'
     <legend><?= e(t('page_tree')) ?></legend>
     <p class="hint"><?= e(t('tree_hint')) ?></p>
     <p class="hint"><?= e(t('tree_autosave_hint')) ?></p>
+    <?php if (count($treeLangs) > 1): ?>
+    <div class="tree-toolbar">
+        <label for="tree-lang-filter"><?= e(t('language')) ?>:</label>
+        <select id="tree-lang-filter" class="tree-lang-filter" data-tree-lang-filter>
+            <option value=""><?= e(t('tree_lang_all')) ?></option>
+            <?php foreach ($treeLangs as $l): ?>
+                <option value="<?= e($l) ?>"><?= e($langLabels[$l] ?? strtoupper($l)) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <?php endif; ?>
     <div class="tree-status" data-tree-status></div>
     <?= render_page_tree(page_tree_items($pages), 'admin') ?>
 </fieldset>

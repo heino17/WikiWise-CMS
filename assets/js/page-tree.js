@@ -13,6 +13,12 @@
         var dragSlug = null;
         var dropInfo = { slug: '', art: '' };
         var collapsed = Object.create(null);
+        var activeLang = '';
+
+        function matchesLang(row) {
+            if (!activeLang) return true;
+            return (row.getAttribute('data-lang') || '') === activeLang;
+        }
 
         function rows() {
             return Array.prototype.slice.call(root.querySelectorAll(':scope > .tree-row'));
@@ -81,6 +87,7 @@
                     return parentOf(r) === row.dataset.slug;
                 }));
                 row.classList.toggle('versteckt', hiddenByCollapse(row));
+                row.classList.toggle('sprach-versteckt', !matchesLang(row));
                 var toggle = row.querySelector('.tree-toggle');
                 if (toggle && toggle.tagName === 'BUTTON') {
                     toggle.textContent = collapsed[row.dataset.slug] ? '▸' : '▾';
@@ -267,8 +274,15 @@
             var idx = indexOf(slug);
             if (idx < 0) return;
             if (e.key === 'ArrowRight') {
-                if (idx === 0) return;
-                var prev = rows()[idx - 1];
+                var listR = rows();
+                var prev = null;
+                for (var k = idx - 1; k >= 0; k--) {
+                    if (matchesLang(listR[k]) && !hiddenByCollapse(listR[k])) {
+                        prev = listR[k];
+                        break;
+                    }
+                }
+                if (!prev) return;
                 if (prev.dataset.slug === slug || isDescendant(prev.dataset.slug, slug)) return;
                 if (parentOf(row) === prev.dataset.slug) return;
                 if (moveBlock(slug, prev.dataset.slug, 'kind')) focusSlug(slug);
@@ -284,7 +298,7 @@
             var list = rows();
             var neighbour = -1;
             for (var i = idx + dir; i >= 0 && i < list.length; i += dir) {
-                if (parentOf(list[i]) === wantedParent) {
+                if (parentOf(list[i]) === wantedParent && matchesLang(list[i])) {
                     neighbour = i;
                     break;
                 }
@@ -293,6 +307,23 @@
                 focusSlug(slug);
             }
         });
+
+        var langSelect = root.parentElement ? root.parentElement.querySelector('[data-tree-lang-filter]') : null;
+        if (langSelect) {
+            var storageKey = 'ww-admin-tree-lang';
+            try {
+                var savedLang = window.localStorage.getItem(storageKey);
+                if (savedLang && Array.prototype.some.call(langSelect.options, function (o) { return o.value === savedLang; })) {
+                    langSelect.value = savedLang;
+                    activeLang = savedLang;
+                }
+            } catch (err) {}
+            langSelect.addEventListener('change', function () {
+                activeLang = langSelect.value || '';
+                try { window.localStorage.setItem(storageKey, activeLang); } catch (err) {}
+                refresh();
+            });
+        }
 
         refresh();
     }

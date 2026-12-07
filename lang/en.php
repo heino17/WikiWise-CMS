@@ -163,6 +163,7 @@ return [
     'tree_saved' => 'Page structure saved.',
     'tree_failed' => 'Page structure could not be saved.',
     'tree_autosave_hint' => 'Dragging or Alt + arrow keys save the structure immediately. “Save” below only applies menu selection and labels.',
+    'tree_lang_all' => 'Show all',
     'upload_duplicate' => 'Image already existed:',
     'markdown_import' => 'Import Markdown',
     'markdown_files' => 'Markdown files (.md, .markdown)',
