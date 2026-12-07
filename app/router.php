@@ -267,6 +267,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_page_markdown_import();
         exit;
     }
+    if ($sub === 'pages/export') {
+        handle_admin_page_markdown_export();
+        exit;
+    }
     if ($sub === 'pages/delete') {
         handle_admin_page_delete();
         exit;
@@ -839,6 +843,80 @@ function handle_admin_page_markdown_import(): void
     }
 
     redirect(url('admin/pages'));
+}
+
+function handle_admin_page_markdown_export(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/pages'));
+        return;
+    }
+    require_csrf();
+
+    if (!class_exists('ZipArchive')) {
+        flash('error', t('zip_unavailable'));
+        redirect(url('admin/pages'));
+        return;
+    }
+
+    $pages = read_pages();
+    if ($pages === []) {
+        flash('error', t('no_pages'));
+        redirect(url('admin/pages'));
+        return;
+    }
+
+    $tmp = tempnam(sys_get_temp_dir(), 'ww_md_export_');
+    if ($tmp === false) {
+        flash('error', t('markdown_export_failed'));
+        redirect(url('admin/pages'));
+        return;
+    }
+
+    $zip = new ZipArchive();
+    if ($zip->open($tmp, ZipArchive::OVERWRITE) !== true) {
+        @unlink($tmp);
+        flash('error', t('markdown_export_failed'));
+        redirect(url('admin/pages'));
+        return;
+    }
+
+    ksort($pages, SORT_NATURAL | SORT_FLAG_CASE);
+    $usedNames = [];
+    foreach ($pages as $slug => $page) {
+        if (!is_array($page)) {
+            continue;
+        }
+        $slugStr = (string)$slug;
+        $lang = preg_replace('/[^a-z0-9_-]/i', '', (string)($page['lang'] ?? 'de')) ?: 'de';
+        $safeSlug = preg_replace('/[^a-z0-9_-]/i', '-', $slugStr) ?: 'page';
+        $safeSlug = trim($safeSlug, '-') ?: 'page';
+        $entryName = $lang . '/' . $safeSlug . '.md';
+        $n = 2;
+        while (isset($usedNames[$entryName])) {
+            $entryName = $lang . '/' . $safeSlug . '-' . $n . '.md';
+            $n++;
+        }
+        $usedNames[$entryName] = true;
+        $zip->addFromString($entryName, ww_page_to_markdown($page, $slugStr));
+    }
+
+    $zip->close();
+
+    if (!is_file($tmp)) {
+        flash('error', t('markdown_export_failed'));
+        redirect(url('admin/pages'));
+        return;
+    }
+
+    $filename = 'wikiwise-pages-' . date('Ymd-His') . '.zip';
+    header('Content-Type: application/zip');
+    header('Content-Disposition: attachment; filename="' . $filename . '"');
+    header('Content-Length: ' . (string)filesize($tmp));
+    header('X-Content-Type-Options: nosniff');
+    readfile($tmp);
+    @unlink($tmp);
+    exit;
 }
 
 function handle_admin_page_delete(): void

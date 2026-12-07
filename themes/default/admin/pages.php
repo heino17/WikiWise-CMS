@@ -179,3 +179,14 @@ $lower = static function (string $value): string {
     </form>
     <p class="hint"><?= e(t('markdown_import_hint')) ?></p>
 </details>
+
+<details class="files-upload markdown-export" open>
+    <summary><?= e(t('markdown_export')) ?></summary>
+    <form method="post" action="<?= e(url('admin/pages/export')) ?>" class="files-upload-form">
+        <?= csrf_field() ?>
+        <div class="files-upload-row">
+            <button type="submit"<?= empty($pages) ? ' disabled' : '' ?>><?= e(t('markdown_export_button')) ?></button>
+        </div>
+    </form>
+    <p class="hint"><?= e(t('markdown_export_hint')) ?></p>
+</details>
