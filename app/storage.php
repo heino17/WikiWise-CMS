@@ -125,6 +125,7 @@ function read_settings(): array
         'home_slug' => 'home',
         'default_lang' => 'de',
         'languages' => ['de', 'en'],
+        'show_lang_switcher' => true,
         'theme' => 'default',
         'site_offline' => false,
         'sticky_header' => false,

@@ -1195,7 +1195,34 @@ function handle_admin_settings_save(): void
     if ($settings['home_slug'] === '' || !valid_slug($settings['home_slug'])) {
         $settings['home_slug'] = $current['home_slug'];
     }
+
+    // Sprachen: Standardsprache + aktive Sprachen (Standardsprache bleibt immer aktiv).
+    $installedLangs = installed_langs();
+    $defaultLang = trim((string)($_POST['default_lang'] ?? ($current['default_lang'] ?? ($installedLangs[0] ?? 'de'))));
+    if (!in_array($defaultLang, $installedLangs, true)) {
+        $defaultLang = (string)($current['default_lang'] ?? ($installedLangs[0] ?? 'de'));
+    }
+    $postedLangs = $_POST['enabled_languages'] ?? [];
+    if (!is_array($postedLangs)) {
+        $postedLangs = [];
+    }
+    $enabledLangs = [];
+    foreach ($installedLangs as $code) {
+        if ($code === $defaultLang || in_array($code, $postedLangs, true)) {
+            $enabledLangs[] = $code;
+        }
+    }
+    $settings['default_lang'] = $defaultLang;
+    $settings['languages'] = $enabledLangs;
+    $settings['show_lang_switcher'] = isset($_POST['show_lang_switcher']);
+
     if (write_settings($settings)) {
+        // Falls die aktuell gewaehlte Sitzungs-Sprache deaktiviert wurde,
+        // sofort auf die neue Standardsprache wechseln.
+        if (isset($_SESSION['lang']) && !in_array((string)$_SESSION['lang'], $enabledLangs, true)) {
+            $_SESSION['lang'] = $defaultLang;
+            setcookie('ww_lang', $defaultLang, time() + 365 * 24 * 3600, '/');
+        }
         do_action('settings_saved', $settings);
         flash('success', t('settings_saved'));
     } else {

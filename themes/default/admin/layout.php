@@ -65,16 +65,14 @@ $brandHtml = '<span class="brand-title">' . e($settings['site_title'] ?? 'WikiWi
                 <span><?= e($dark ? t('light') : t('dark')) ?></span>
             </a>
         </div>
-        <?php if (is_logged_in()): ?>
-        <?php
-        $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
-        ?>
+        <?php $adminLangs = available_langs(); ?>
+        <?php if (is_logged_in() && count($adminLangs) > 1): ?>
         <form method="get" action="<?= e(url('lang/switch')) ?>" class="admin-lang">
             <input type="hidden" name="from" value="">
             <input type="hidden" name="redirect" value="admin">
             <select name="to" onchange="this.form.submit()">
-                <?php foreach (available_langs() as $l): ?>
-                    <option value="<?= e($l) ?>" <?= (current_lang() === $l) ? 'selected' : '' ?>><?= e($langLabels[$l] ?? $l) ?></option>
+                <?php foreach ($adminLangs as $l): ?>
+                    <option value="<?= e($l) ?>" <?= (current_lang() === $l) ? 'selected' : '' ?>><?= e(lang_label($l)) ?></option>
                 <?php endforeach; ?>
             </select>
         </form>
