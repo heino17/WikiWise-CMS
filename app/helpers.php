@@ -373,6 +373,8 @@ function normalize_page(array $p): array
     $p['content'] = sanitize_page_html((string)($p['content'] ?? ''));
     $p['in_menu'] = $p['show_in_header'] || $p['show_in_sidebar'] || $p['show_in_footer'];
     $p['menu_label'] = (string)($p['title'] ?? '');
+    $showTitle = (string)($p['show_title'] ?? 'default');
+    $p['show_title'] = in_array($showTitle, ['default', 'show', 'hide'], true) ? $showTitle : 'default';
     return $p;
 }
 

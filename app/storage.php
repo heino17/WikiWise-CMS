@@ -128,6 +128,7 @@ function read_settings(): array
         'theme' => 'default',
         'site_offline' => false,
         'sticky_header' => false,
+        'show_page_title' => true,
         'sidebar_width' => 250,
         'sidebar_enabled' => true,
         'page_width' => 1169,

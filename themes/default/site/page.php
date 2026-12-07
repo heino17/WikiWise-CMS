@@ -1,5 +1,12 @@
+<?php
+$titleMode = (string)($page['show_title'] ?? 'default');
+$showPageTitle = $titleMode === 'show'
+    || ($titleMode !== 'hide' && (!isset($settings['show_page_title']) || !empty($settings['show_page_title'])));
+?>
 <article class="page">
-    <h1><?= e($page['title'] ?? '') ?></h1>
+    <?php if ($showPageTitle): ?>
+        <h1><?= e($page['title'] ?? '') ?></h1>
+    <?php endif; ?>
     <?php $pageTags = normalize_tags($page['tags'] ?? []); ?>
     <?php if ($pageTags): ?>
         <div class="page-tags">
