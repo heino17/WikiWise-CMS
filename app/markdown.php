@@ -802,3 +802,317 @@ function ww_markdown_attr(string $text): string
 {
     return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
+
+/**
+ * Exportiert eine komplette Seite inkl. YAML-Front-Matter als Markdown.
+ */
+function ww_page_to_markdown(array $page, string $slug): string
+{
+    $quote = static function (string $value): string {
+        $escaped = str_replace(['\\', '"', "\r", "\n"], ['\\\\', '\\"', '', ' '], $value);
+        return '"' . $escaped . '"';
+    };
+
+    $title = (string)($page['title'] ?? $slug);
+    $lang = (string)($page['lang'] ?? 'de');
+    $status = (string)($page['status'] ?? 'draft');
+    $parent = (string)($page['parent'] ?? '');
+    $updated = (string)($page['updated_at'] ?? '');
+    $tags = is_array($page['tags'] ?? null) ? $page['tags'] : [];
+
+    $front = [
+        '---',
+        'title: ' . $quote($title),
+        'slug: ' . $quote($slug),
+        'lang: ' . $quote($lang),
+        'status: ' . $quote($status),
+    ];
+    if ($parent !== '') {
+        $front[] = 'parent: ' . $quote($parent);
+    }
+    if ($tags !== []) {
+        $tagItems = [];
+        foreach ($tags as $tag) {
+            $t = trim((string)$tag);
+            if ($t !== '') {
+                $tagItems[] = $quote($t);
+            }
+        }
+        if ($tagItems !== []) {
+            $front[] = 'tags: [' . implode(', ', $tagItems) . ']';
+        }
+    }
+    if ($updated !== '') {
+        $front[] = 'updated_at: ' . $quote($updated);
+    }
+    $front[] = '---';
+
+    $body = ww_html_to_markdown((string)($page['content'] ?? ''));
+    return implode("\n", $front) . "\n\n" . ($body !== '' ? $body . "\n" : '');
+}
+
+/**
+ * Konvertiert Seiten-HTML in lesbares Markdown.
+ * Nutzt DOMDocument wenn verfuegbar und faellt sonst auf einen Regex-Konverter zurueck.
+ */
+function ww_html_to_markdown(string $html): string
+{
+    $html = trim($html);
+    if ($html === '') {
+        return '';
+    }
+    if (class_exists('DOMDocument')) {
+        $md = ww_html_to_markdown_dom($html);
+    } else {
+        $md = ww_html_to_markdown_fallback($html);
+    }
+    $md = str_replace(["\r\n", "\r"], "\n", $md);
+    $md = preg_replace("/[ \t]+\n/", "\n", $md) ?? $md;
+    $md = preg_replace("/\n{3,}/", "\n\n", $md) ?? $md;
+    return trim($md);
+}
+
+function ww_html_to_markdown_dom(string $html): string
+{
+    $dom = new DOMDocument('1.0', 'UTF-8');
+    $prev = libxml_use_internal_errors(true);
+    $dom->loadHTML('<?xml encoding="UTF-8"><body>' . $html . '</body>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+    libxml_clear_errors();
+    libxml_use_internal_errors($prev);
+
+    $body = $dom->getElementsByTagName('body')->item(0);
+    if (!$body) {
+        return ww_html_to_markdown_fallback($html);
+    }
+    return ww_dom_children_to_markdown($body, 0, $dom);
+}
+
+function ww_dom_children_to_markdown(DOMNode $parent, int $listDepth, DOMDocument $dom): string
+{
+    $out = '';
+    foreach ($parent->childNodes as $child) {
+        $out .= ww_dom_node_to_markdown($child, $listDepth, $dom);
+    }
+    return $out;
+}
+
+function ww_dom_node_to_markdown(DOMNode $node, int $listDepth, DOMDocument $dom): string
+{
+    if ($node->nodeType === XML_TEXT_NODE) {
+        $text = str_replace("\xC2\xA0", ' ', $node->nodeValue ?? '');
+        return preg_replace('/[ \t\r\n]+/', ' ', $text) ?? $text;
+    }
+    if ($node->nodeType !== XML_ELEMENT_NODE) {
+        return '';
+    }
+    /** @var DOMElement $node */
+    $tag = strtolower($node->nodeName);
+
+    if (in_array($tag, ['script', 'style'], true)) {
+        return '';
+    }
+    if (in_array($tag, ['video', 'audio', 'iframe'], true)) {
+        $raw = trim((string)$dom->saveHTML($node));
+        return $raw !== '' ? "\n\n" . $raw . "\n\n" : '';
+    }
+    if ($tag === 'br') {
+        return "  \n";
+    }
+    if ($tag === 'hr') {
+        return "\n\n---\n\n";
+    }
+    if (preg_match('/^h([1-6])$/', $tag, $m)) {
+        $inner = trim(ww_dom_children_to_markdown($node, $listDepth, $dom));
+        return $inner !== '' ? "\n\n" . str_repeat('#', (int)$m[1]) . ' ' . $inner . "\n\n" : '';
+    }
+    if ($tag === 'p') {
+        $inner = trim(ww_dom_children_to_markdown($node, $listDepth, $dom));
+        return $inner !== '' ? "\n\n" . $inner . "\n\n" : '';
+    }
+    if ($tag === 'strong' || $tag === 'b') {
+        $inner = trim(ww_dom_children_to_markdown($node, $listDepth, $dom));
+        return $inner !== '' ? '**' . $inner . '**' : '';
+    }
+    if ($tag === 'em' || $tag === 'i') {
+        $inner = trim(ww_dom_children_to_markdown($node, $listDepth, $dom));
+        return $inner !== '' ? '*' . $inner . '*' : '';
+    }
+    if ($tag === 'del' || $tag === 's' || $tag === 'strike') {
+        $inner = trim(ww_dom_children_to_markdown($node, $listDepth, $dom));
+        return $inner !== '' ? '~~' . $inner . '~~' : '';
+    }
+    if ($tag === 'pre') {
+        $code = rtrim((string)$node->textContent, "\r\n");
+        return "\n\n```\n" . $code . "\n```\n\n";
+    }
+    if ($tag === 'code') {
+        $code = (string)$node->textContent;
+        $fence = strpos($code, '`') !== false ? '``' : '`';
+        return $fence . $code . $fence;
+    }
+    if ($tag === 'blockquote') {
+        $inner = trim(ww_dom_children_to_markdown($node, $listDepth, $dom));
+        if ($inner === '') {
+            return '';
+        }
+        $quoted = preg_replace('/^/m', '> ', $inner) ?? $inner;
+        return "\n\n" . $quoted . "\n\n";
+    }
+    if ($tag === 'a') {
+        $href = trim($node->getAttribute('href'));
+        $inner = trim(ww_dom_children_to_markdown($node, $listDepth, $dom));
+        if ($href === '') {
+            return $inner;
+        }
+        return '[' . ($inner !== '' ? $inner : $href) . '](' . $href . ')';
+    }
+    if ($tag === 'img') {
+        $src = trim($node->getAttribute('src'));
+        if ($src === '') {
+            return '';
+        }
+        $alt = trim($node->getAttribute('alt'));
+        return '![' . $alt . '](' . $src . ')';
+    }
+    if ($tag === 'ul' || $tag === 'ol') {
+        $ordered = ($tag === 'ol');
+        $lines = [];
+        $num = 1;
+        foreach ($node->childNodes as $child) {
+            if ($child->nodeType !== XML_ELEMENT_NODE || strtolower($child->nodeName) !== 'li') {
+                continue;
+            }
+            $prefix = str_repeat('  ', $listDepth) . ($ordered ? ($num++ . '. ') : '- ');
+            $itemParts = [];
+            $subLists = [];
+            foreach ($child->childNodes as $liChild) {
+                if ($liChild->nodeType === XML_ELEMENT_NODE && in_array(strtolower($liChild->nodeName), ['ul', 'ol'], true)) {
+                    $sub = trim(ww_dom_node_to_markdown($liChild, $listDepth + 1, $dom), "\n");
+                    if ($sub !== '') {
+                        $subLists[] = $sub;
+                    }
+                } else {
+                    $itemParts[] = ww_dom_node_to_markdown($liChild, $listDepth + 1, $dom);
+                }
+            }
+            $itemText = trim(preg_replace("/\n{2,}/", "\n", implode('', $itemParts)) ?? '');
+            $line = $prefix . $itemText;
+            if ($subLists !== []) {
+                $line .= "\n" . implode("\n", $subLists);
+            }
+            $lines[] = $line;
+        }
+        if ($lines === []) {
+            return '';
+        }
+        return ($listDepth === 0 ? "\n\n" : "\n") . implode("\n", $lines) . ($listDepth === 0 ? "\n\n" : '');
+    }
+    if ($tag === 'table') {
+        $rows = [];
+        foreach ($node->getElementsByTagName('tr') as $tr) {
+            $cells = [];
+            foreach ($tr->childNodes as $cell) {
+                if ($cell->nodeType !== XML_ELEMENT_NODE) {
+                    continue;
+                }
+                $cTag = strtolower($cell->nodeName);
+                if ($cTag !== 'th' && $cTag !== 'td') {
+                    continue;
+                }
+                $text = trim(preg_replace('/\s+/', ' ', ww_dom_children_to_markdown($cell, 0, $dom)) ?? '');
+                $cells[] = str_replace('|', '\\|', $text);
+            }
+            if ($cells !== []) {
+                $rows[] = $cells;
+            }
+        }
+        if ($rows === []) {
+            return '';
+        }
+        $cols = max(array_map('count', $rows));
+        $mdRows = [];
+        foreach ($rows as $idx => $r) {
+            $r = array_pad($r, $cols, '');
+            $mdRows[] = '| ' . implode(' | ', $r) . ' |';
+            if ($idx === 0) {
+                $mdRows[] = '| ' . implode(' | ', array_fill(0, $cols, '---')) . ' |';
+            }
+        }
+        return "\n\n" . implode("\n", $mdRows) . "\n\n";
+    }
+
+    $inner = ww_dom_children_to_markdown($node, $listDepth, $dom);
+    if (in_array($tag, ['div', 'section', 'article', 'header', 'footer', 'figure', 'figcaption'], true)) {
+        $trimmed = trim($inner);
+        return $trimmed !== '' ? "\n\n" . $trimmed . "\n\n" : '';
+    }
+    return $inner;
+}
+
+function ww_html_to_markdown_fallback(string $html): string
+{
+    $text = str_replace(["\r\n", "\r"], "\n", $html);
+    $text = preg_replace('/<script\b[^>]*>.*?<\/script>/is', '', $text) ?? $text;
+    $text = preg_replace('/<style\b[^>]*>.*?<\/style>/is', '', $text) ?? $text;
+
+    // Code-Bloecke und Medien schuetzen.
+    $placeholders = [];
+    $store = static function (string $value) use (&$placeholders): string {
+        $key = "\x02WWMD" . count($placeholders) . "\x03";
+        $placeholders[$key] = $value;
+        return $key;
+    };
+
+    $text = preg_replace_callback('/<pre\b[^>]*>\s*(?:<code\b[^>]*>)?(.*?)(?:<\/code>)?\s*<\/pre>/is', static function (array $m) use ($store): string {
+        $code = html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return $store("\n\n```\n" . rtrim($code, "\n") . "\n```\n\n");
+    }, $text) ?? $text;
+
+    $text = preg_replace_callback('/<(video|audio|iframe)\b[^>]*>.*?<\/\1>/is', static function (array $m) use ($store): string {
+        return $store("\n\n" . trim($m[0]) . "\n\n");
+    }, $text) ?? $text;
+
+    for ($level = 1; $level <= 6; $level++) {
+        $hashes = str_repeat('#', $level);
+        $text = preg_replace_callback('/<h' . $level . '\b[^>]*>(.*?)<\/h' . $level . '>/is', static function (array $m) use ($hashes): string {
+            $inner = trim(strip_tags($m[1]));
+            return $inner !== '' ? "\n\n" . $hashes . ' ' . $inner . "\n\n" : '';
+        }, $text) ?? $text;
+    }
+
+    $text = preg_replace_callback('/<img\b[^>]*>/i', static function (array $m): string {
+        $src = preg_match('/\bsrc=(["\'])(.*?)\1/i', $m[0], $sm) ? $sm[2] : '';
+        $alt = preg_match('/\balt=(["\'])(.*?)\1/i', $m[0], $am) ? $am[2] : '';
+        return $src !== '' ? '![' . $alt . '](' . $src . ')' : '';
+    }, $text) ?? $text;
+
+    $text = preg_replace_callback('/<a\b[^>]*href=(["\'])(.*?)\1[^>]*>(.*?)<\/a>/is', static function (array $m): string {
+        $label = trim($m[3]);
+        return '[' . ($label !== '' ? $label : $m[2]) . '](' . $m[2] . ')';
+    }, $text) ?? $text;
+
+    $text = preg_replace('/<code\b[^>]*>(.*?)<\/code>/is', '`$1`', $text) ?? $text;
+    $text = preg_replace('/<(?:strong|b)\b[^>]*>(.*?)<\/(?:strong|b)>/is', '**$1**', $text) ?? $text;
+    $text = preg_replace('/<(?:em|i)\b[^>]*>(.*?)<\/(?:em|i)>/is', '*$1*', $text) ?? $text;
+    $text = preg_replace('/<(?:del|s|strike)\b[^>]*>(.*?)<\/(?:del|s|strike)>/is', '~~$1~~', $text) ?? $text;
+    $text = preg_replace('/<hr\b[^>]*\/?>/i', "\n\n---\n\n", $text) ?? $text;
+    $text = preg_replace('/<br\b[^>]*\/?>/i', "  \n", $text) ?? $text;
+
+    $text = preg_replace_callback('/<blockquote\b[^>]*>(.*?)<\/blockquote>/is', static function (array $m): string {
+        $inner = trim(strip_tags($m[1]));
+        return $inner !== '' ? "\n\n" . (preg_replace('/^/m', '> ', $inner) ?? $inner) . "\n\n" : '';
+    }, $text) ?? $text;
+
+    $text = preg_replace('/<li\b[^>]*>(.*?)<\/li>/is', "\n- $1", $text) ?? $text;
+    $text = preg_replace('/<\/?(?:ul|ol)\b[^>]*>/i', "\n\n", $text) ?? $text;
+    $text = preg_replace('/<\/(?:p|div|tr|section|article)>/i', "\n\n", $text) ?? $text;
+    $text = preg_replace('/<td\b[^>]*>|<th\b[^>]*>/i', ' | ', $text) ?? $text;
+    $text = strip_tags($text);
+    $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = str_replace("\xC2\xA0", ' ', $text);
+
+    if ($placeholders !== []) {
+        $text = strtr($text, $placeholders);
+    }
+    return $text;
+}
