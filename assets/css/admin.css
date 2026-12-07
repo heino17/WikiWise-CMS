@@ -397,11 +397,17 @@ label { display: block; margin: .5rem 0; }
    "Seite offline", also ist der eingeschaltete Zustand rot. */
 .switch-label.settings-offline .slider { background: var(--success-color, #1e6b3a); }
 .switch-label.settings-offline input:checked + .slider { background: var(--danger-color, #c0392b); }
-.switch-label.is-disabled { opacity: .5; }
+.switch-label.switch-lock .slider { background: var(--success-color, #1e6b3a); }
+.switch-label.switch-lock input:checked + .slider { background: var(--danger-color, #c0392b); }
+.switch-label.switch-lock.is-disabled .slider { background: var(--border-color, #c8bfb0); }
+.switch-label.is-disabled { opacity: .65; }
 .switch input:disabled + .slider { cursor: not-allowed; }
 .lock-form { display: inline-block; margin: 0; }
 .lock-form .switch-label { margin: 0; }
-.lock-label { font-size: .9rem; }
+.lock-label { font-size: .88rem; font-weight: 600; }
+.switch-label.switch-lock .lock-label { color: var(--success-color, #1e6b3a); }
+.switch-label.switch-lock.is-locked .lock-label { color: var(--danger-color, #c0392b); }
+.switch-label.switch-lock.is-disabled .lock-label { color: var(--text-muted, #8b7355); font-weight: 500; }
 
 input, select, textarea {
     width: 100%;
