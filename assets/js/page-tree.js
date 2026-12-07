@@ -94,6 +94,10 @@
                     row.classList.toggle('zugeklappt', !!collapsed[row.dataset.slug]);
                 }
             });
+            document.querySelectorAll('[data-menu-lang-row]').forEach(function (tr) {
+                var hide = !!activeLang && (tr.getAttribute('data-lang') || '') !== activeLang;
+                tr.classList.toggle('sprach-versteckt', hide);
+            });
         }
         function clearDrop() {
             rows().forEach(function (r) {
