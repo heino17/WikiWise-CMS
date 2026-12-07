@@ -131,6 +131,13 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             </select>
         </label>
 
+        <label class="settings-default-mode" title="<?= e(t('default_color_mode_hint')) ?>"><?= e(t('default_color_mode')) ?>
+            <select name="dark_mode">
+                <option value="0" <?= empty($settings['dark_mode']) ? 'selected' : '' ?>>☀️ <?= e(t('light')) ?></option>
+                <option value="1" <?= !empty($settings['dark_mode']) ? 'selected' : '' ?>>🌙 <?= e(t('dark')) ?></option>
+            </select>
+        </label>
+
         <details class="custom-colors" id="custom-colors" <?= (($settings['palette'] ?? '') === 'eigene') ? 'open' : 'hidden' ?>>
             <summary><?= e(t('custom_colors')) ?></summary>
             <div class="custom-base-row">

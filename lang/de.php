@@ -200,6 +200,8 @@ return [
     'backup_data' => 'Backup (Daten)',
     'backup_full' => 'Backup (komplett)',
     'palette' => 'Farbwelt',
+    'default_color_mode' => 'Standard-Modus (1. Besuch)',
+    'default_color_mode_hint' => 'Legt fest, ob neue Besucher im Hell- oder Dunkel-Modus starten (solange kein eigener Modus im Cookie gespeichert ist).',
     'light' => 'Hell',
     'dark' => 'Dunkel',
     'switch_to_light' => 'Zum hellen Modus wechseln',
