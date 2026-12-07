@@ -135,6 +135,8 @@ return [
     'user_deleted' => 'User deleted.',
     'delete_failed_last_admin' => 'Deletion failed (last admin?).',
     'lock' => 'Lock',
+    'locked' => 'Locked',
+    'admin_protected' => 'Protected',
     'lock_hint' => 'Locked users cannot log in. A lock takes effect immediately.',
     'admin_never_locked' => 'Administrators cannot be locked.',
     'account_locked' => 'This user account is locked.',

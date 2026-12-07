@@ -144,6 +144,8 @@ return [
     'user_deleted' => 'Benutzer gelöscht.',
     'delete_failed_last_admin' => 'Löschen fehlgeschlagen (letzter Admin?).',
     'lock' => 'Sperren',
+    'locked' => 'Gesperrt',
+    'admin_protected' => 'Geschützt',
     'lock_hint' => 'Gesperrte Benutzer können sich nicht anmelden. Eine Sperre wirkt sofort.',
     'admin_never_locked' => 'Administratoren können nicht gesperrt werden.',
     'account_locked' => 'Dieses Benutzerkonto ist gesperrt.',
