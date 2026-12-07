@@ -56,7 +56,7 @@ $lower = static function (string $value): string {
             data-search="<?= e($searchText) ?>">
             <td>
                 <span class="page-title-cell">
-                    <span class="page-title-text"><?= e($pageTitle) ?></span>
+                    <a class="page-title-text page-title-link" href="<?= e(url('admin/pages/edit?slug=' . urlencode($slug))) ?>"><?= e($pageTitle) ?></a>
                     <?php if ($isHome): ?>
                         <span class="page-home-badge" title="<?= e(t('home_slug')) ?>"><span aria-hidden="true">🏠</span> <?= e(t('pages_home')) ?></span>
                     <?php endif; ?>
