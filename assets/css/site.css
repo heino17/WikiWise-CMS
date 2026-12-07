@@ -188,6 +188,8 @@ body.no-sidebar .site-footer { margin-left: 0; }
    Inhalt behaelt immer die volle Breite. Zugeklappt faehrt sie nach links
    heraus, das Faehnchen bleibt am Fensterrand erreichbar. */
 @media (max-width: 720px) {
+  /* Auf dem Phone nimmt ein sticky Header zu viel Hoehe weg; dort mitscrollen. */
+  .site-header.sticky { position: static; }
   .site-content { margin-left: 0; }
   .site-footer { margin-left: 0; }
   .site-sidebar {
