@@ -257,7 +257,9 @@
             if (root.getAttribute('data-page-tree') !== 'sidebar') return;
             var hitRow = e.target.closest ? e.target.closest('.tree-row.has-children') : null;
             if (!hitRow || !root.contains(hitRow)) return;
-            if (e.target.closest && (e.target.closest('a[href]') || e.target.closest('.tree-grip'))) return;
+            if (e.target.closest && e.target.closest('.tree-grip')) return;
+            e.preventDefault();
+            e.stopPropagation();
             var hitSlug = hitRow.dataset.slug;
             collapsed[hitSlug] = !collapsed[hitSlug];
             refresh();
