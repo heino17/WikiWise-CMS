@@ -209,8 +209,61 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
     </fieldset>
     </section>
 
+    <?php
+    $installedLangs = installed_langs();
+    $activeLangs = available_langs();
+    $currentDefaultLang = (string)($settings['default_lang'] ?? ($installedLangs[0] ?? 'de'));
+    if (!in_array($currentDefaultLang, $installedLangs, true)) {
+        $currentDefaultLang = $installedLangs[0] ?? 'de';
+    }
+    $showLangSwitcher = !isset($settings['show_lang_switcher']) || !empty($settings['show_lang_switcher']);
+    ?>
     <section class="settings-panel" role="tabpanel" id="panel-languages" aria-labelledby="tab-languages" data-settings-panel="languages" hidden>
-        <p class="hint"><?= e(t('settings_languages_placeholder')) ?></p>
+        <div class="settings-row">
+            <label class="settings-default-lang"><?= e(t('default_language')) ?>
+                <select name="default_lang" id="settings_default_lang">
+                    <?php foreach ($installedLangs as $code): ?>
+                        <option value="<?= e($code) ?>" <?= $currentDefaultLang === $code ? 'selected' : '' ?>><?= e(lang_label($code)) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <p class="hint settings-lang-hint"><?= e(t('default_language_hint')) ?></p>
+        </div>
+
+        <fieldset class="settings-lang-list">
+            <legend><?= e(t('active_languages')) ?></legend>
+            <?php foreach ($installedLangs as $code): ?>
+                <?php
+                $isDefault = ($code === $currentDefaultLang);
+                $isActive = $isDefault || in_array($code, $activeLangs, true);
+                ?>
+                <div class="lang-toggle-row<?= $isDefault ? ' is-default' : '' ?>" data-lang-row="<?= e($code) ?>">
+                    <span class="lang-toggle-name">
+                        <strong><?= e(lang_label($code)) ?></strong>
+                        <span class="lang-default-badge" data-lang-default-badge<?= $isDefault ? '' : ' hidden' ?>><?= e(t('language_default_badge')) ?></span>
+                    </span>
+                    <label class="switch-label switch-lang<?= $isDefault ? ' is-disabled' : '' ?>" data-lang-switch-label title="<?= $isDefault ? e(t('default_language_hint')) : '' ?>">
+                        <span class="switch">
+                            <input type="checkbox" name="enabled_languages[]" value="<?= e($code) ?>" data-lang-checkbox="<?= e($code) ?>"<?= $isActive ? ' checked' : '' ?><?= $isDefault ? ' disabled' : '' ?>>
+                            <span class="slider"></span>
+                        </span>
+                        <span class="lang-state-text" data-lang-state-text
+                              data-active="<?= e(t('language_active')) ?>"
+                              data-inactive="<?= e(t('language_inactive')) ?>"><?= e($isActive ? t('language_active') : t('language_inactive')) ?></span>
+                    </label>
+                </div>
+            <?php endforeach; ?>
+        </fieldset>
+
+        <div class="settings-row settings-row-lang-switcher">
+            <label class="switch-label settings-lang-switcher"><?= e(t('show_lang_switcher')) ?>
+                <span class="switch">
+                    <input type="checkbox" name="show_lang_switcher" id="settings_show_lang_switcher" value="1" <?= $showLangSwitcher ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
+            <p class="hint settings-lang-hint"><?= e(t('show_lang_switcher_hint')) ?></p>
+        </div>
     </section>
 
     <div class="settings-actions">
@@ -263,6 +316,46 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             };
             offlineInput.addEventListener('change', syncOfflineLabel);
             syncOfflineLabel();
+        }
+
+        // Sprachen-Tab: Standardsprache automatisch aktiv halten und gegen
+        // Deaktivierung sperren; Statustext (Aktiv/Inaktiv) live aktualisieren.
+        var defaultLangSelect = document.getElementById('settings_default_lang');
+        var langRows = Array.prototype.slice.call(document.querySelectorAll('[data-lang-row]'));
+        if (defaultLangSelect && langRows.length) {
+            var defaultHint = <?= json_encode(t('default_language_hint'), JSON_UNESCAPED_UNICODE) ?>;
+            var syncLanguages = function () {
+                var def = defaultLangSelect.value;
+                langRows.forEach(function (row) {
+                    var code = row.getAttribute('data-lang-row');
+                    var isDef = code === def;
+                    var cb = row.querySelector('[data-lang-checkbox]');
+                    var label = row.querySelector('[data-lang-switch-label]');
+                    var badge = row.querySelector('[data-lang-default-badge]');
+                    var stateText = row.querySelector('[data-lang-state-text]');
+                    row.classList.toggle('is-default', isDef);
+                    if (badge) badge.hidden = !isDef;
+                    if (cb) {
+                        if (isDef) cb.checked = true;
+                        cb.disabled = isDef;
+                    }
+                    if (label) {
+                        label.classList.toggle('is-disabled', isDef);
+                        label.title = isDef ? defaultHint : '';
+                    }
+                    if (stateText && cb) {
+                        stateText.textContent = cb.checked
+                            ? stateText.getAttribute('data-active')
+                            : stateText.getAttribute('data-inactive');
+                    }
+                });
+            };
+            defaultLangSelect.addEventListener('change', syncLanguages);
+            langRows.forEach(function (row) {
+                var cb = row.querySelector('[data-lang-checkbox]');
+                if (cb) cb.addEventListener('change', syncLanguages);
+            });
+            syncLanguages();
         }
 
         var initial = '';

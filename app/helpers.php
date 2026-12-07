@@ -690,11 +690,66 @@ function render_page_tree(array $items, string $mode = 'admin', string $activeSl
     return $html;
 }
 
+function installed_langs(): array
+{
+    $files = glob(ROOT . '/lang/*.php') ?: [];
+    $langs = [];
+    foreach ($files as $file) {
+        $code = basename($file, '.php');
+        if ($code !== '' && preg_match('/^[a-z0-9_-]+$/i', $code)) {
+            $langs[] = $code;
+        }
+    }
+    if (empty($langs)) {
+        return ['de', 'en'];
+    }
+    // Bekannte Kernsprachen in vertrauter Reihenfolge voranstellen.
+    $ordered = [];
+    foreach (['de', 'en'] as $preferred) {
+        if (in_array($preferred, $langs, true)) {
+            $ordered[] = $preferred;
+        }
+    }
+    sort($langs);
+    foreach ($langs as $l) {
+        if (!in_array($l, $ordered, true)) {
+            $ordered[] = $l;
+        }
+    }
+    return $ordered;
+}
+
+function lang_label(string $code): string
+{
+    $labels = [
+        'de' => '🇩🇪 Deutsch',
+        'en' => '🇺🇸 American',
+    ];
+    return $labels[$code] ?? strtoupper($code);
+}
+
 function available_langs(): array
 {
+    $installed = installed_langs();
     $settings = function_exists('read_settings') ? read_settings() : [];
-    $langs = $settings['languages'] ?? ['de', 'en'];
-    return is_array($langs) ? array_values($langs) : ['de', 'en'];
+    $default = (string)($settings['default_lang'] ?? ($installed[0] ?? 'de'));
+    if (!in_array($default, $installed, true)) {
+        $default = $installed[0] ?? 'de';
+    }
+    $raw = $settings['languages'] ?? $installed;
+    $langs = [];
+    if (is_array($raw)) {
+        foreach ($raw as $l) {
+            $l = (string)$l;
+            if (in_array($l, $installed, true) && !in_array($l, $langs, true)) {
+                $langs[] = $l;
+            }
+        }
+    }
+    if (!in_array($default, $langs, true)) {
+        array_unshift($langs, $default);
+    }
+    return $langs;
 }
 
 function available_palettes(): array
@@ -838,6 +893,12 @@ function home_slug_for_lang(string $lang): ?string
     $pages = read_pages();
     if (isset($pages[$home]) && (string)($pages[$home]['lang'] ?? 'de') === $lang && ($pages[$home]['status'] ?? '') === 'published') {
         return $home;
+    }
+    if (isset($pages[$home]['translations'][$lang])) {
+        $trSlug = (string)$pages[$home]['translations'][$lang];
+        if (isset($pages[$trSlug]) && (string)($pages[$trSlug]['lang'] ?? '') === $lang && ($pages[$trSlug]['status'] ?? '') === 'published') {
+            return $trSlug;
+        }
     }
     foreach ($pages as $slug => $p) {
         if (($p['status'] ?? '') === 'published' && (string)($p['lang'] ?? 'de') === $lang) {

@@ -147,15 +147,15 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                         <a href="<?= e(url('admin')) ?>" class="admin-link">Admin</a>
                     <?php endif; ?>
                     <?php
-                    $langs = $settings['languages'] ?? ['de', 'en'];
-                    $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
+                    $langs = available_langs();
+                    $showLangSwitcher = !isset($settings['show_lang_switcher']) || !empty($settings['show_lang_switcher']);
                     $currentPage = (isset($page) && is_array($page)) ? $page : null;
                     $activeDropdownLang = ($currentPage && isset($currentPage['lang']) && (string)$currentPage['lang'] !== '')
                         ? (string)$currentPage['lang']
                         : (string)($GLOBALS['WW_CURRENT_LANG'] ?? current_lang());
                     $currentUrl = url(ltrim(request_path(), '/'));
                     ?>
-                    <?php if (count($langs) > 1): ?>
+                    <?php if ($showLangSwitcher && count($langs) > 1): ?>
                     <select class="lang-dropdown" onchange="if (this.value) { window.location.href = this.value; }">
                         <?php foreach ($langs as $l): ?>
                             <?php
@@ -172,7 +172,7 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                             $href = url('lang/switch?' . http_build_query($langQuery, '', '&', PHP_QUERY_RFC3986));
                             $selected = ($activeDropdownLang === $l);
                             ?>
-                            <option value="<?= e($href) ?>" <?= $selected ? 'selected' : '' ?> <?= $href === '' ? 'disabled' : '' ?>><?= e($langLabels[$l] ?? $l) ?></option>
+                            <option value="<?= e($href) ?>" <?= $selected ? 'selected' : '' ?> <?= $href === '' ? 'disabled' : '' ?>><?= e(lang_label($l)) ?></option>
                         <?php endforeach; ?>
                     </select>
                     <?php endif; ?>
