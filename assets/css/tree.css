@@ -16,7 +16,30 @@
 .tree-row:hover { background: var(--bg-hover, #f0ebe0); }
 .tree-row.active { background: var(--bg-active, #e8e0d0); color: var(--accent-color, #b8860b); }
 .tree-row:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 1px; }
-.tree-row.versteckt { display: none; }
+.tree-row.versteckt,
+.tree-row.sprach-versteckt { display: none; }
+.tree-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: .5rem 0 .65rem;
+}
+.tree-toolbar label {
+    margin: 0;
+    font-size: .88rem;
+    color: var(--text-secondary, #6b5744);
+}
+.tree-lang-filter {
+    padding: .3rem .55rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 6px;
+    background: var(--bg-secondary, #fff);
+    color: var(--text-primary, #3d2f1f);
+    font: inherit;
+    font-size: .88rem;
+    cursor: pointer;
+}
 .tree-row.wird-gezogen { opacity: .45; }
 .tree-row.einfuegen-oben { box-shadow: inset 0 2px 0 var(--accent-color, #b8860b); }
 .tree-row.einfuegen-unten { box-shadow: inset 0 -2px 0 var(--accent-color, #b8860b); }

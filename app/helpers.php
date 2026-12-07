@@ -647,7 +647,8 @@ function render_page_tree(array $items, string $mode = 'admin', string $activeSl
         if ($hasChildren) {
             $classes[] = 'has-children';
         }
-        $html .= '<li class="' . e(implode(' ', $classes)) . '" data-slug="' . e($slug) . '" data-parent="' . e($parent) . '" style="--ebene: ' . (int)($depths[$slug] ?? 0) . '" tabindex="0" title="' . e(t('tree_hint')) . '">';
+        $lang = (string)($p['lang'] ?? 'de');
+        $html .= '<li class="' . e(implode(' ', $classes)) . '" data-slug="' . e($slug) . '" data-parent="' . e($parent) . '" data-lang="' . e($lang) . '" style="--ebene: ' . (int)($depths[$slug] ?? 0) . '" tabindex="0" title="' . e(t('tree_hint')) . '">';
         $html .= $admin === '1'
             ? '<span class="tree-grip" draggable="true" title="' . e(t('tree_hint')) . '">⠿</span>'
             : '<span class="tree-grip-placeholder"></span>';
