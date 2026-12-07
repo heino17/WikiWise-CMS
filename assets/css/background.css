@@ -73,3 +73,15 @@ body.hat-hintergrund .site-header.sticky.is-scrolled::before { opacity: 1; }
         animation-range: 0 60px;
     }
 }
+
+/* Phone: Header ist dort bewusst nicht sticky (siehe site.css). Der Frost-
+   Overlay darf dann nicht aktiv werden, sonst ueberdeckt das absolute
+   ::before (bei position:static des Headers) einen grossen Bereich. */
+@media (max-width: 720px) {
+    body.hat-hintergrund .site-header.sticky::before,
+    body.hat-hintergrund .site-header.sticky.is-scrolled::before {
+        display: none !important;
+        animation: none !important;
+        opacity: 0 !important;
+    }
+}
