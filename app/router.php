@@ -640,6 +640,10 @@ function handle_admin_page_save(): void
         return;
     }
 
+    $showTitle = trim((string)($_POST['show_title'] ?? ($existingPage['show_title'] ?? 'default')));
+    if (!in_array($showTitle, ['default', 'show', 'hide'], true)) {
+        $showTitle = 'default';
+    }
     $pages[$slug] = [
         'title' => $title,
         'slug' => $slug,
@@ -648,6 +652,7 @@ function handle_admin_page_save(): void
         'content' => $content,
         'tags' => $tags,
         'status' => $status,
+        'show_title' => $showTitle,
         'show_in_header' => $showHeader,
         'show_in_sidebar' => $showSidebar,
         'show_in_footer' => $showFooter,
@@ -1136,6 +1141,7 @@ function handle_admin_settings_save(): void
         $settings['theme'] = $theme;
     }
     $settings['sticky_header'] = isset($_POST['sticky_header']);
+    $settings['show_page_title'] = isset($_POST['show_page_title']);
     // Offline-Schalter: Checkbox ohne verstecktes Feld, fehlt sie, ist die
     // Seite wieder online.
     $settings['site_offline'] = isset($_POST['site_offline']);

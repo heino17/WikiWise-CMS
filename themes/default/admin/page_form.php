@@ -223,6 +223,15 @@ if ($editorJson === false) {
             </select>
         </label>
 
+        <?php $pageShowTitle = (string)($page['show_title'] ?? 'default'); ?>
+        <label><?= e(t('page_title_visibility')) ?>
+            <select name="show_title">
+                <option value="default" <?= $pageShowTitle === 'default' ? 'selected' : '' ?>><?= e(t('page_title_default')) ?></option>
+                <option value="show" <?= $pageShowTitle === 'show' ? 'selected' : '' ?>><?= e(t('page_title_show')) ?></option>
+                <option value="hide" <?= $pageShowTitle === 'hide' ? 'selected' : '' ?>><?= e(t('page_title_hide')) ?></option>
+            </select>
+        </label>
+
         <?php foreach (($settings['languages'] ?? ['de','en']) as $l): ?>
             <?php if ($l === ($page['lang'] ?? ($settings['default_lang'] ?? 'de'))) continue; ?>
             <?php $translationListId = 'translation-' . preg_replace('/[^a-z0-9_-]/i', '-', $l) . '-slugs'; ?>

@@ -70,6 +70,12 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     <span class="slider"></span>
                 </span>
             </label>
+            <label class="switch-label settings-page-title"><?= e(t('show_page_title')) ?>
+                <span class="switch">
+                    <input type="checkbox" name="show_page_title" value="1" <?= !isset($settings['show_page_title']) || !empty($settings['show_page_title']) ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
         </div>
 
         <div class="settings-row settings-row-sidebar">
