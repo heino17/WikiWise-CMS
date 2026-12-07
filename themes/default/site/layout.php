@@ -277,6 +277,24 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         if (backdrop) {
             backdrop.addEventListener('click', function () { apply(true); });
         }
+        // Auf dem Phone schliesst ein Navigations-Klick den Drawer, damit der
+        // geoeffnete Inhalt direkt sichtbar ist. Modifikatoren/Downloads/Mailto
+        // bleiben unangetastet. Der geschlossene Zustand wird fuer Phone
+        // gespeichert, damit der Drawer nach der Navigation nicht wieder aufgeht.
+        sidebar.addEventListener('click', function (e) {
+            if (!narrowMq.matches || isCollapsed()) return;
+            if (e.defaultPrevented) return;
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            var link = e.target.closest ? e.target.closest('a[href]') : null;
+            if (!link || link.closest('.sidebar-toggle')) return;
+            var href = link.getAttribute('href') || '';
+            if (href === '' || href === '#') return;
+            if (link.target && link.target !== '_self') return;
+            if (link.hasAttribute('download')) return;
+            if (/^(mailto:|tel:|javascript:)/i.test(href)) return;
+            apply(true);
+            writeKey(true, true);
+        });
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && narrowMq.matches && !isCollapsed()) {
                 apply(true);
