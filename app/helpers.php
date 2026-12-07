@@ -505,12 +505,34 @@ function apply_menus_to_pages(array $menus, array $pages): array
     return $pages;
 }
 
+function menu_tree_ancestors(array $pages, string $activeSlug): array
+{
+    if ($activeSlug === '') {
+        return [];
+    }
+    $parents = [];
+    foreach ($pages as $p) {
+        $s = (string)($p['slug'] ?? '');
+        if ($s !== '') {
+            $parents[$s] = (string)($p['parent'] ?? '');
+        }
+    }
+    $ancestors = [];
+    $curr = $parents[$activeSlug] ?? '';
+    while ($curr !== '' && !isset($ancestors[$curr])) {
+        $ancestors[$curr] = true;
+        $curr = $parents[$curr] ?? '';
+    }
+    return $ancestors;
+}
+
 function render_menu_tree(array $pages, ?string $parent, bool $admin = false, string $activeSlug = '', int $depth = 0, bool $collapsedByDefault = false): string
 {
     $children = array_values(array_filter($pages, fn($p) => ($p['parent'] ?? null) === $parent));
     if (empty($children)) {
         return '';
     }
+    $openAncestors = ($collapsedByDefault && $activeSlug !== '') ? menu_tree_ancestors($pages, $activeSlug) : [];
     $html = '<ul class="menu-list">';
     foreach ($children as $p) {
         $slug = (string)($p['slug'] ?? '');
@@ -522,7 +544,7 @@ function render_menu_tree(array $pages, ?string $parent, bool $admin = false, st
         $hasChildren = !empty(array_filter($pages, fn($c) => ($c['parent'] ?? null) === $slug));
         $isActive = ($slug !== '' && $slug === $activeSlug);
         $drag = $admin ? ' draggable="true"' : '';
-        $collapsedClass = ($collapsedByDefault && $hasChildren) ? ' collapsed' : '';
+        $collapsedClass = ($collapsedByDefault && $hasChildren && !isset($openAncestors[$slug])) ? ' collapsed' : '';
         $html .= '<li data-slug="' . e($slug) . '"' . $drag . ' class="menu-item' . ($isActive ? ' active' : '') . ($hasChildren ? ' has-children' : '') . $collapsedClass . '" style="--ebene: ' . (int)$depth . ';">';
         if ($admin) {
             $html .= '<span class="menu-grip">☰</span>';
