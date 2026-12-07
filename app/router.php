@@ -457,10 +457,46 @@ function dashboard_data(): array
 {
     $pages = read_pages();
     $users = read_users();
+    $settings = read_settings();
+
+    $homeSlug = (string)($settings['home_slug'] ?? 'home');
+    $homePage = $pages[$homeSlug] ?? null;
+    $homeTitle = is_array($homePage) && trim((string)($homePage['title'] ?? '')) !== ''
+        ? (string)$homePage['title']
+        : $homeSlug;
+
+    $menuByLang = [];
+    foreach (available_langs() as $l) {
+        $menuByLang[(string)$l] = 0;
+    }
+    $menuTotal = 0;
+    foreach ($pages as $p) {
+        if (!is_array($p) || ($p['status'] ?? '') !== 'published') {
+            continue;
+        }
+        $inMenu = !empty($p['show_in_header']) || !empty($p['show_in_sidebar']) || !empty($p['show_in_footer']);
+        if (!$inMenu) {
+            continue;
+        }
+        $lang = (string)($p['lang'] ?? ($settings['default_lang'] ?? 'de'));
+        $menuByLang[$lang] = ($menuByLang[$lang] ?? 0) + 1;
+        $menuTotal++;
+    }
+
+    $uploadCount = count(admin_files_entries());
+    $snapshotCount = function_exists('backup_list_snapshots') ? count(backup_list_snapshots()) : 0;
+
     return [
         'page_count' => count($pages),
         'user_count' => count($users),
-        'settings' => read_settings(),
+        'site_offline' => !empty($settings['site_offline']),
+        'home_slug' => $homeSlug,
+        'home_title' => $homeTitle,
+        'menu_total' => $menuTotal,
+        'menu_by_lang' => $menuByLang,
+        'upload_count' => $uploadCount,
+        'snapshot_count' => $snapshotCount,
+        'settings' => $settings,
         'recent' => array_slice($pages, 0, 5, true),
     ];
 }
