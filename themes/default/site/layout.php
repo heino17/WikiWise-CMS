@@ -324,14 +324,18 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
     // Frostiger Kopf erst beim Scrollen: Am Seitenanfang bleibt der Kopf
     // durchsichtig (das Hintergrundbild scheint klar durch), beim Scrollen
     // legt sich eine milchige Schicht darueber, damit der Inhalt dahinter
-    // nicht mehr durch den Kopf scheint.
+    // nicht mehr durch den Kopf scheint. Auf dem Phone ist der Header nicht
+    // sticky (CSS), daher dort keinen Frost aktivieren.
     var stickyHeader = document.querySelector('.site-header.sticky');
     if (stickyHeader) {
+        var frostMq = window.matchMedia('(max-width: 720px)');
         var updateHeaderFrost = function () {
-            stickyHeader.classList.toggle('is-scrolled', window.scrollY > 4);
+            stickyHeader.classList.toggle('is-scrolled', !frostMq.matches && window.scrollY > 4);
         };
         window.addEventListener('scroll', updateHeaderFrost, { passive: true });
         window.addEventListener('pageshow', updateHeaderFrost);
+        if (frostMq.addEventListener) frostMq.addEventListener('change', updateHeaderFrost);
+        else if (frostMq.addListener) frostMq.addListener(updateHeaderFrost);
         updateHeaderFrost();
     }
 
