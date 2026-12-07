@@ -42,7 +42,7 @@ body.sidebar-drawer-open { overflow: hidden; }
 .site-sidebar .menu-toggle:hover { opacity: 1; }
 .site-sidebar .menu-item.collapsed > .menu-children { display: none; }
 .site-sidebar .menu-item.collapsed > .menu-toggle { transform: rotate(-90deg); }
-.site-sidebar .menu-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; color: inherit; }
+.site-sidebar .menu-title { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; color: inherit; }
 .site-sidebar .menu-children { margin-left: 0; }
 .site-sidebar nav a { color: var(--text-secondary, #6b5744); text-decoration: none; }
 .site-content { flex: 1; min-width: 0; }
