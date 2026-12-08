@@ -1,0 +1,103 @@
+<?php
+$titleMode = (string)($page['show_title'] ?? 'default');
+$showPageTitle = $titleMode === 'show'
+    || ($titleMode !== 'hide' && (!isset($settings['show_page_title']) || !empty($settings['show_page_title'])));
+
+$allPages = read_pages();
+$currentSlug = (string)($page['slug'] ?? '');
+$currentLang = (string)($page['lang'] ?? ($GLOBALS['WW_CURRENT_LANG'] ?? current_lang()));
+
+// Breadcrumb-Pfad ueber parent-Verweise aufbauen (mit Zyklusschutz).
+$breadcrumbs = [];
+$seenCrumb = [$currentSlug => true];
+$parentSlug = (string)($page['parent'] ?? '');
+while ($parentSlug !== '' && isset($allPages[$parentSlug]) && !isset($seenCrumb[$parentSlug])) {
+    $seenCrumb[$parentSlug] = true;
+    $pRow = $allPages[$parentSlug];
+    if (($pRow['status'] ?? '') === 'published') {
+        $breadcrumbs[] = ['slug' => $parentSlug, 'title' => (string)($pRow['title'] ?? $parentSlug)];
+    }
+    $parentSlug = (string)($pRow['parent'] ?? '');
+}
+$breadcrumbs = array_reverse($breadcrumbs);
+
+// Veroeffentlichte direkte Unterseiten fuer das Karten-Grid sammeln.
+$childCards = [];
+foreach ($allPages as $cSlug => $cPage) {
+    if ((string)($cPage['parent'] ?? '') !== $currentSlug) {
+        continue;
+    }
+    if (($cPage['status'] ?? '') !== 'published') {
+        continue;
+    }
+    if ((string)($cPage['lang'] ?? $currentLang) !== $currentLang) {
+        continue;
+    }
+    $plain = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string)($cPage['content'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
+    if (function_exists('mb_strlen') && mb_strlen($plain, 'UTF-8') > 135) {
+        $plain = rtrim(mb_substr($plain, 0, 132, 'UTF-8')) . '…';
+    } elseif (strlen($plain) > 135) {
+        $plain = rtrim(substr($plain, 0, 132)) . '…';
+    }
+    $childCards[] = [
+        'slug' => (string)$cSlug,
+        'title' => (string)($cPage['title'] ?? $cSlug),
+        'excerpt' => $plain,
+        'order' => (int)($cPage['order'] ?? 0),
+    ];
+}
+usort($childCards, static fn(array $a, array $b): int => $a['order'] <=> $b['order']);
+?>
+<article class="page minimal-page">
+    <?php if (!empty($breadcrumbs)): ?>
+        <nav class="minimal-breadcrumb" aria-label="Breadcrumb">
+            <?php foreach ($breadcrumbs as $crumb): ?>
+                <a href="<?= e(url($crumb['slug'])) ?>"><?= e($crumb['title']) ?></a>
+                <span class="minimal-breadcrumb-sep" aria-hidden="true">›</span>
+            <?php endforeach; ?>
+            <span><?= e($page['title'] ?? '') ?></span>
+        </nav>
+    <?php endif; ?>
+
+    <?php if ($showPageTitle): ?>
+        <h1><?= e($page['title'] ?? '') ?></h1>
+    <?php endif; ?>
+
+    <?php $pageTags = normalize_tags($page['tags'] ?? []); ?>
+    <?php if ($pageTags): ?>
+        <div class="page-tags">
+            <?php foreach ($pageTags as $tag): ?>
+                <a class="page-tag" href="<?= e(url('fluss?tag=' . urlencode($tag))) ?>" title="<?= e(t('tag_open')) ?>"><?= e($tag) ?></a>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
+    <div class="page-content">
+        <?php
+        $pageContent = (string)($page['content'] ?? '');
+        $pageContent = preg_replace('#src="(?:\.\./)+data/uploads/#', 'src="' . e(url('data/uploads/')), $pageContent) ?? $pageContent;
+        echo $pageContent;
+        ?>
+    </div>
+
+    <?php if (!empty($childCards)): ?>
+        <section class="minimal-subpages" aria-label="<?= e(t('subpages')) ?>">
+            <h2 class="minimal-subpages-heading"><?= e(t('subpages')) ?></h2>
+            <div class="minimal-cards">
+                <?php foreach ($childCards as $card): ?>
+                    <a class="minimal-card" href="<?= e(url($card['slug'])) ?>">
+                        <h3 class="minimal-card-title"><?= e($card['title']) ?></h3>
+                        <?php if ($card['excerpt'] !== ''): ?>
+                            <p class="minimal-card-excerpt"><?= e($card['excerpt']) ?></p>
+                        <?php endif; ?>
+                        <span class="minimal-card-more"><?= e(t('read_more')) ?> →</span>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </section>
+    <?php endif; ?>
+
+    <?php if (is_logged_in()): ?>
+        <p class="edit-link"><a href="<?= e(url('admin/pages/edit?slug=' . urlencode($page['slug']))) ?>"><?= e(t('edit')) ?></a></p>
+    <?php endif; ?>
+</article>

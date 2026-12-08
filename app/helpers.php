@@ -212,7 +212,12 @@ function active_theme(): string
 
 function theme_path(string $area, string $template): string
 {
-    return 'themes/' . active_theme() . '/' . trim($area, '/') . '/' . ltrim($template, '/') . '.php';
+    $rel = trim($area, '/') . '/' . ltrim($template, '/') . '.php';
+    $candidate = 'themes/' . active_theme() . '/' . $rel;
+    if (is_file(ROOT . '/' . $candidate)) {
+        return $candidate;
+    }
+    return 'themes/default/' . $rel;
 }
 
 function request_path(): string

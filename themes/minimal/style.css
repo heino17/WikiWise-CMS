@@ -1,0 +1,239 @@
+/* WikiWise Theme: Minimal / Portfolio / Landing
+   Baut auf den Farbwelten (palettes.css) und Basiskomponenten (site.css) auf
+   und schafft eine luftige, rahmenlose Leseflaeche mit Hero-Kopf,
+   Unterseiten-Karten und mehrspaltigem Footer. */
+
+body.theme-minimal {
+  letter-spacing: .005em;
+}
+
+/* Luftiger, dezenter Kopf */
+body.theme-minimal .site-header {
+  background: color-mix(in srgb, var(--bg-primary, #f7f2e9) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 65%, transparent);
+}
+body.theme-minimal .site-header .container {
+  padding-top: .85rem;
+  padding-bottom: .85rem;
+}
+body.theme-minimal .brand-title {
+  font-size: 1.15rem;
+  letter-spacing: -.01em;
+}
+body.theme-minimal .brand-slogan {
+  margin-left: 0;
+  opacity: .85;
+}
+
+/* Hero-Kopf auf der Startseite */
+.minimal-hero {
+  position: relative;
+  max-width: var(--page-width, 1169px);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.75rem) 2rem clamp(1.8rem, 4vw, 3rem);
+  text-align: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 60%, transparent);
+}
+.minimal-hero-title {
+  margin: 0 auto;
+  max-width: 22ch;
+  font-size: clamp(2rem, 4.5vw, 3.35rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  color: var(--text-primary, #3d2f1f);
+}
+.minimal-hero-slogan {
+  margin: .9rem auto 0;
+  max-width: 54ch;
+  font-size: clamp(1rem, 1.8vw, 1.22rem);
+  line-height: 1.55;
+  color: var(--text-muted, #8b7355);
+}
+.minimal-hero-accent {
+  width: 3.5rem;
+  height: 3px;
+  margin: 1.45rem auto 0;
+  border-radius: 999px;
+  background: var(--accent-color, #b8860b);
+}
+
+/* Rahmenloser, luftiger Inhaltsbereich */
+body.theme-minimal .site-content {
+  padding-top: clamp(1.75rem, 3.5vw, 3rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+body.theme-minimal article.page.minimal-page {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+body.theme-minimal.hat-hintergrund article.page.minimal-page {
+  background: color-mix(in srgb, var(--bg-secondary, #fff) 90%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 70%, transparent);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+/* Breadcrumb-Zeile */
+.minimal-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  margin: 0 0 .85rem;
+  font-size: .84rem;
+  color: var(--text-muted, #8b7355);
+}
+.minimal-breadcrumb a {
+  color: var(--text-muted, #8b7355);
+  text-decoration: none;
+}
+.minimal-breadcrumb a:hover {
+  color: var(--accent-color, #b8860b);
+  text-decoration: underline;
+}
+.minimal-breadcrumb-sep { opacity: .55; }
+
+/* Typografie im Artikel */
+body.theme-minimal .minimal-page > h1 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -.02em;
+}
+body.theme-minimal .minimal-page .page-content {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+body.theme-minimal .minimal-page .page-content h2 {
+  margin-top: 2.2rem;
+  letter-spacing: -.015em;
+}
+body.theme-minimal .minimal-page .page-content blockquote {
+  margin: 1.5rem 0;
+  padding: .85rem 1.25rem;
+  border-left: 3px solid var(--accent-color, #b8860b);
+  background: color-mix(in srgb, var(--bg-secondary, #fff) 65%, transparent);
+  border-radius: 0 10px 10px 0;
+}
+
+/* Unterseiten-Karten-Grid */
+.minimal-subpages {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 75%, transparent);
+}
+.minimal-subpages-heading {
+  margin: 0 0 1.2rem;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-muted, #8b7355);
+}
+.minimal-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.15rem;
+}
+.minimal-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.35rem;
+  background: var(--bg-secondary, #fff);
+  border: 1px solid var(--border-color, #e0d8c8);
+  border-radius: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.minimal-card:hover,
+.minimal-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--accent-color, #b8860b);
+  box-shadow: 0 10px 26px var(--shadow-color, rgba(0, 0, 0, .09));
+}
+.minimal-card-title {
+  margin: 0 0 .45rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary, #3d2f1f);
+}
+.minimal-card-excerpt {
+  margin: 0 0 .9rem;
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--text-muted, #8b7355);
+}
+.minimal-card-more {
+  margin-top: auto;
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--accent-color, #b8860b);
+}
+
+/* Mehrspaltiger Footer */
+body.theme-minimal .site-footer {
+  margin-top: 3rem;
+  padding: 2.25rem 2rem 1.8rem;
+  border-top: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 75%, transparent);
+}
+.minimal-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+  align-items: start;
+}
+.minimal-footer-brand {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary, #3d2f1f);
+}
+.minimal-footer-slogan {
+  margin: .3rem 0 0;
+  font-size: .86rem;
+  line-height: 1.45;
+  color: var(--text-muted, #8b7355);
+}
+.minimal-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+body.theme-minimal .minimal-footer-links a {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--text-secondary, #6b5744);
+  text-decoration: none;
+}
+body.theme-minimal .minimal-footer-links a:hover {
+  color: var(--accent-color, #b8860b);
+  text-decoration: underline;
+}
+.minimal-footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .4rem;
+  text-align: right;
+  font-size: .86rem;
+  color: var(--text-muted, #8b7355);
+}
+.minimal-footer-copy-row {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+@media (max-width: 720px) {
+  .minimal-hero { padding: 2rem 1.25rem 1.5rem; }
+  .minimal-footer-grid { grid-template-columns: 1fr; gap: 1.15rem; }
+  .minimal-footer-meta { align-items: flex-start; text-align: left; }
+}
