@@ -189,7 +189,15 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
             <div class="sidebar-content">
                 <nav class="sidebar-nav" data-admin="<?= $sidebarAdmin ? '1' : '0' ?>">
                     <?php if ($sidebarAdmin): ?>
-                        <?= render_page_tree(page_tree_items(read_pages()), 'sidebar', $activeSlug, true) ?>
+                        <?php
+                        $sidebarLang = (string)($GLOBALS['WW_CURRENT_LANG'] ?? current_lang());
+                        $sidebarDefaultLang = (string)($settings['default_lang'] ?? 'de');
+                        $sidebarTreePages = array_filter(
+                            read_pages(),
+                            static fn(array $p): bool => (string)($p['lang'] ?? $sidebarDefaultLang) === $sidebarLang
+                        );
+                        ?>
+                        <?= render_page_tree(page_tree_items($sidebarTreePages), 'sidebar', $activeSlug, true) ?>
                         <div class="tree-status" data-tree-status></div>
                     <?php else: ?>
                         <?= render_menu_tree($sidebarPages, null, false, $activeSlug, 0, true) ?>
