@@ -27,7 +27,9 @@ body.sidebar-drawer-open { overflow: hidden; }
    rechten Rand". Dadurch wandert es beim Ein- und Ausklappen mit und
    sitzt am Fensterrand, sobald die Sidebar zu ist und keine Breite
    mehr hat. */
-.sidebar-toggle { position: absolute; top: 50%; right: auto; left: 100%; transform: translateY(-50%); width: 20px; min-height: 84px; padding: 10px 0; border: 1px solid var(--border-color, #e0d8c8); border-left: none; border-radius: 0 8px 8px 0; background: var(--accent-color, #b8860b); color: var(--on-accent, #fff); font-size: 1.2rem; line-height: 1; cursor: pointer; z-index: 95; transition: left .25s ease, background .2s; }
+.sidebar-toggle { position: absolute; top: 50%; right: auto; left: 100%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 20px; min-height: 84px; padding: 10px 0; border: 1px solid var(--border-color, #e0d8c8); border-left: none; border-radius: 0 8px 8px 0; background: var(--accent-color, #b8860b); color: var(--on-accent, #fff); font-size: 1.2rem; line-height: 1; cursor: pointer; z-index: 95; transition: left .25s ease, background .2s; }
+.sidebar-toggle-burger { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 11px; }
+.sidebar-toggle-burger > span { display: block; width: 11px; height: 2px; border-radius: 1px; background: currentColor; }
 .sidebar-toggle:hover { background: var(--accent-hover, #9a7209); }
 .sidebar-toggle:focus-visible { outline: 2px solid var(--text-primary, #3d2f1f); outline-offset: 2px; }
 @media print { .sidebar-toggle { display: none !important; } }
