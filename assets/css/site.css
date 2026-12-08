@@ -179,7 +179,19 @@ body.no-sidebar .site-footer { margin-left: 0; }
 .flash { padding: .75rem 1rem; border-radius: 6px; margin: 1rem 0; background: transparent; }
 .flash.success { background: color-mix(in srgb, var(--success-color, #1e6b3a) 12%, var(--bg-secondary, #fff)); color: var(--success-color, #1e6b3a); border: 1px solid color-mix(in srgb, var(--success-color, #1e6b3a) 40%, transparent); }
 .flash.error { background: color-mix(in srgb, var(--danger-color, #c0392b) 12%, var(--bg-secondary, #fff)); color: var(--danger-color, #c0392b); border: 1px solid color-mix(in srgb, var(--danger-color, #c0392b) 40%, transparent); }
-.page-content { line-height: 1.6; }
+.page-content { line-height: 1.6; overflow-wrap: break-word; }
+.page-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: .85rem 1rem;
+  border-radius: 8px;
+  background: var(--bg-secondary, #fff);
+  border: 1px solid var(--border-color, #e0d8c8);
+  -webkit-overflow-scrolling: touch;
+}
+.page-content pre code { overflow-wrap: normal; word-break: normal; }
+.page-content :not(pre) > code { overflow-wrap: anywhere; }
+.page-content table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .page-content img,
 .page-content video { max-width: 100%; height: auto; }
 .page-content iframe,
