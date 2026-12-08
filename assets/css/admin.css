@@ -803,11 +803,15 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .btn.backup-secondary,
 .backup-confirm > summary.backup-secondary {
     background: var(--bg-secondary, #fff);
-    color: var(--text-color, #3b2f1e);
+    color: var(--text-primary, #3d2f1f);
     border: 1px solid var(--border-color, #e0d8c8);
 }
 .btn.backup-secondary:hover,
-.backup-confirm > summary.backup-secondary:hover { background: var(--bg-hover, #f0ebe0); }
+.backup-confirm > summary.backup-secondary:hover {
+    background: var(--bg-hover, #f0ebe0);
+    color: var(--text-primary, #3d2f1f);
+    border-color: var(--accent-color, #b8860b);
+}
 .backup-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
 .backup-item {
     display: flex;
