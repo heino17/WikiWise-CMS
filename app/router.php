@@ -234,8 +234,11 @@ if ($path === '/admin/login') {
 }
 
 if ($path === '/admin/logout') {
+    $logoutMsg = t('logged_out');
     logout_user();
-    flash('success', t('logged_out'));
+    session_start();
+    session_regenerate_id(true);
+    flash('success', $logoutMsg);
     redirect(url('/'));
     exit;
 }
