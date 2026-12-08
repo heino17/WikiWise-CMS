@@ -178,6 +178,8 @@ return [
     'password_min_length' => 'Passwort mindestens 8 Zeichen.',
     'user_create_error' => 'Benutzer konnte nicht angelegt werden.',
     'login_required' => 'Bitte melde dich an.',
+    'welcome_user' => 'Willkommen, %s!',
+    'logged_out' => 'Abgemeldet.',
     'welcome_admin' => 'Willkommen im Adminbereich von WikiWise CMS.',
     'manage' => 'Verwalten',
     'page_count' => 'Seiten',

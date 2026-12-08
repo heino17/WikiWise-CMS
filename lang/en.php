@@ -169,6 +169,8 @@ return [
     'password_min_length' => 'Password at least 8 characters.',
     'user_create_error' => 'User could not be created.',
     'login_required' => 'Please log in.',
+    'welcome_user' => 'Welcome, %s!',
+    'logged_out' => 'Logged out.',
     'welcome_admin' => 'Welcome to the WikiWise CMS admin area.',
     'manage' => 'Manage',
     'page_count' => 'Pages',

@@ -221,7 +221,7 @@ if ($path === '/admin/login') {
         }
         $loginError = null;
         if (login_user($username, $password, $loginError)) {
-            flash('success', 'Willkommen, ' . $username . '!');
+            flash('success', sprintf(t('welcome_user'), $username));
             redirect(url('admin'));
             exit;
         }
@@ -235,7 +235,7 @@ if ($path === '/admin/login') {
 
 if ($path === '/admin/logout') {
     logout_user();
-    flash('success', 'Abgemeldet.');
+    flash('success', t('logged_out'));
     redirect(url('/'));
     exit;
 }
