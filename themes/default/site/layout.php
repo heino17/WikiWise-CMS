@@ -185,7 +185,7 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
         <?php if ($sidebarShown): ?>
         <?php $sidebarToggleLabel = ($sidebarTree ? 'Seitenstruktur' : 'Inhaltsverzeichnis') . ($sidebarCollapsed ? ' ausklappen' : ' einklappen'); ?>
         <aside class="site-sidebar">
-            <button type="button" class="sidebar-toggle" aria-label="<?= e($sidebarToggleLabel) ?>" title="<?= e($sidebarToggleLabel) ?>" aria-expanded="<?= $sidebarCollapsed ? 'false' : 'true' ?>"><span aria-hidden="true"><?= $sidebarCollapsed ? '›' : '‹' ?></span></button>
+            <button type="button" class="sidebar-toggle" aria-label="<?= e($sidebarToggleLabel) ?>" title="<?= e($sidebarToggleLabel) ?>" aria-expanded="<?= $sidebarCollapsed ? 'false' : 'true' ?>"><span class="sidebar-toggle-burger" aria-hidden="true"><span></span><span></span><span></span></span></button>
             <div class="sidebar-content">
                 <nav class="sidebar-nav" data-admin="<?= $sidebarAdmin ? '1' : '0' ?>">
                     <?php if ($sidebarAdmin): ?>
@@ -302,8 +302,6 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
             btn.setAttribute('aria-label', label);
             btn.title = label;
             btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-            var icon = btn.querySelector('[aria-hidden="true"]');
-            if (icon) icon.textContent = collapsed ? '›' : '‹';
             // Drawer auf dem Phone: Hintergrund fixieren, solange er offen ist.
             document.body.classList.toggle('sidebar-drawer-open', !collapsed && narrowMq.matches);
         }
