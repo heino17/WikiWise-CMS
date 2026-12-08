@@ -65,6 +65,8 @@ return [
     'cookie_save_selection' => 'Save selection',
     'cookie_reopen' => 'Open cookie settings',
     'close' => 'Close',
+    'read_more' => 'Read more',
+    'subpages' => 'More topics',
     'page_title_visibility' => 'Page title in content',
     'page_title_default' => 'Default (settings)',
     'page_title_show' => 'Always show',

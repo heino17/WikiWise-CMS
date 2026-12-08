@@ -74,6 +74,8 @@ return [
     'cookie_save_selection' => 'Auswahl speichern',
     'cookie_reopen' => 'Cookie-Einstellungen öffnen',
     'close' => 'Schließen',
+    'read_more' => 'Weiterlesen',
+    'subpages' => 'Weitere Themen',
     'page_title_visibility' => 'Seitentitel im Inhalt',
     'page_title_default' => 'Standard (Einstellungen)',
     'page_title_show' => 'Immer anzeigen',
