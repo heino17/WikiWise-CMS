@@ -331,4 +331,9 @@ return [
     'site_logo_max_height' => 'Max. Höhe (px)',
     'site_logo_hint' => 'Große Bilder werden im Header automatisch proportional auf die eingestellte Maximalhöhe (20–120 px, max. 240 px Breite) skaliert.',
     'site_logo_remove' => 'Entfernen',
+    'reading_time' => 'ca. %d Min. Lesezeit',
+    'prev_page' => 'Vorherige Seite',
+    'next_page' => 'Nächste Seite',
+    'on_this_page' => 'Auf dieser Seite',
+    'home_breadcrumb' => 'Startseite',
 ];

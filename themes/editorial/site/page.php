@@ -1,0 +1,105 @@
+<?php
+$titleMode = (string)($page['show_title'] ?? 'default');
+$showPageTitle = $titleMode === 'show'
+    || ($titleMode !== 'hide' && (!isset($settings['show_page_title']) || !empty($settings['show_page_title'])));
+
+$allPages = read_pages();
+$currentSlug = (string)($page['slug'] ?? '');
+$currentLang = (string)($page['lang'] ?? ($GLOBALS['WW_CURRENT_LANG'] ?? current_lang()));
+
+// Lesezeit aus Wortanzahl schaetzen (~200 Woerter pro Minute, mindestens 1 Min.).
+$plainText = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string)($page['content'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
+$wordCount = $plainText === '' ? 0 : count(preg_split('/\s+/u', $plainText, -1, PREG_SPLIT_NO_EMPTY) ?: []);
+$readingMinutes = max(1, (int)ceil($wordCount / 200));
+
+// Uebergeordnete Seite (fuer dezente Rubrik/Breadcrumb-Zeile).
+$parentCrumb = null;
+$parentSlug = (string)($page['parent'] ?? '');
+if ($parentSlug !== '' && isset($allPages[$parentSlug]) && ($allPages[$parentSlug]['status'] ?? '') === 'published') {
+    $parentCrumb = [
+        'slug' => $parentSlug,
+        'title' => (string)($allPages[$parentSlug]['title'] ?? $parentSlug),
+    ];
+}
+
+// Vorherige / Naechste Seite in derselben Sprache (veroeffentlicht, nach Baum-Reihenfolge).
+$langPublished = [];
+foreach ($allPages as $pSlug => $pRow) {
+    if (($pRow['status'] ?? '') !== 'published') {
+        continue;
+    }
+    if ((string)($pRow['lang'] ?? $currentLang) !== $currentLang) {
+        continue;
+    }
+    $langPublished[$pSlug] = $pRow;
+}
+$orderedItems = page_tree_items($langPublished);
+$prevPage = null;
+$nextPage = null;
+foreach ($orderedItems as $idx => $item) {
+    if ((string)($item['slug'] ?? '') === $currentSlug) {
+        if ($idx > 0) {
+            $prevPage = $orderedItems[$idx - 1];
+        }
+        if ($idx + 1 < count($orderedItems)) {
+            $nextPage = $orderedItems[$idx + 1];
+        }
+        break;
+    }
+}
+?>
+<article class="page editorial-page">
+    <div class="editorial-meta">
+        <?php if ($parentCrumb !== null): ?>
+            <a href="<?= e(url($parentCrumb['slug'])) ?>"><?= e($parentCrumb['title']) ?></a>
+            <span class="editorial-meta-dot" aria-hidden="true">·</span>
+        <?php endif; ?>
+        <span><?= e(sprintf(t('reading_time'), $readingMinutes)) ?></span>
+    </div>
+
+    <?php if ($showPageTitle): ?>
+        <h1><?= e($page['title'] ?? '') ?></h1>
+    <?php endif; ?>
+
+    <?php $pageTags = normalize_tags($page['tags'] ?? []); ?>
+    <?php if ($pageTags): ?>
+        <div class="page-tags">
+            <?php foreach ($pageTags as $tag): ?>
+                <a class="page-tag" href="<?= e(url('fluss?tag=' . urlencode($tag))) ?>" title="<?= e(t('tag_open')) ?>"><?= e($tag) ?></a>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
+    <div class="editorial-ornament" aria-hidden="true">✦ ✦ ✦</div>
+
+    <div class="page-content">
+        <?php
+        $pageContent = (string)($page['content'] ?? '');
+        $pageContent = preg_replace('#src="(?:\.\./)+data/uploads/#', 'src="' . e(url('data/uploads/')), $pageContent) ?? $pageContent;
+        echo $pageContent;
+        ?>
+    </div>
+
+    <div class="editorial-ornament editorial-ornament-bottom" aria-hidden="true">✦</div>
+
+    <?php if ($prevPage !== null || $nextPage !== null): ?>
+        <nav class="editorial-pager" aria-label="Pagination">
+            <?php if ($prevPage !== null): ?>
+                <a class="editorial-pager-link editorial-pager-prev" href="<?= e(url((string)$prevPage['slug'])) ?>">
+                    <span class="editorial-pager-label">← <?= e(t('prev_page')) ?></span>
+                    <span class="editorial-pager-title"><?= e((string)($prevPage['title'] ?? $prevPage['slug'])) ?></span>
+                </a>
+            <?php endif; ?>
+            <?php if ($nextPage !== null): ?>
+                <a class="editorial-pager-link editorial-pager-next" href="<?= e(url((string)$nextPage['slug'])) ?>">
+                    <span class="editorial-pager-label"><?= e(t('next_page')) ?> →</span>
+                    <span class="editorial-pager-title"><?= e((string)($nextPage['title'] ?? $nextPage['slug'])) ?></span>
+                </a>
+            <?php endif; ?>
+        </nav>
+    <?php endif; ?>
+
+    <?php if (is_logged_in()): ?>
+        <p class="edit-link"><a href="<?= e(url('admin/pages/edit?slug=' . urlencode($page['slug']))) ?>"><?= e(t('edit')) ?></a></p>
+    <?php endif; ?>
+</article>
