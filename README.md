@@ -25,8 +25,12 @@ Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
 - Mehrsprachigkeit mit Sprachumschalter (Frontend + Backend)
 
 ## Anforderungen
+Für den vollen Funktionsumfang:
 - PHP 8.1+ (7.4+ möglich)
-- Apache mit mod_rewrite oder FallbackResource
+- `ext-dom` (HTML-Sanitizing, Markdown-Import)
+- `ext-mbstring` (UTF-8, Zeichenkürzung)
+- `ext-zip` (Backup-Funktion, Markdown-ZIP-Export)
+- Apache mit `mod_rewrite` oder `FallbackResource`
 - Schreibrechte auf `data/`
 
 ## Installation
@@ -67,7 +71,7 @@ Der Markdown-Import escaped rohes HTML, erlaubt bei Links/Bildern nur
 ebenfalls an die serverseitige Allowlist.
 
 ## Erweiterungen
-- **Themes:** neuer Ordner unter `themes/<name>/site` und `themes/<name>/admin`.
+- **Themes:** neuer Ordner unter `themes/<name>/` (z. B. `themes/minimal/`). Nur abweichende Templates (z. B. `site/layout.php`, `site/page.php`) müssen angelegt werden; fehlende Dateien fallen automatisch auf `themes/default/` zurück.
 - **Plugins:** Unterordner in `plugins/` mit `plugin.php`. Hooks: `page_saved`, `page_deleted`, `user_saved`, `user_deleted`, `menus_saved`, `settings_saved`; Filter: `site_footer_text`.
 
 ## Lizenz
