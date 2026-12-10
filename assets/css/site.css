@@ -102,8 +102,10 @@ body.sidebar-drawer-open { overflow: hidden; }
 
 .site-header { background: var(--bg-secondary, #fff); border-bottom: 1px solid var(--border-color, #e5e5e5); }
 .site-header.sticky { position: sticky; top: 0; z-index: 100; }
-.site-header .container { display: flex; align-items: center; justify-content: space-between; }
-.brand { display: inline-flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 100%; line-height: 1.2; font-weight: 700; text-decoration: none; color: var(--text-primary, #3d2f1f); }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; flex: 0 1 auto; min-width: 0; max-width: 100%; line-height: 1.2; font-weight: 700; text-decoration: none; color: var(--text-primary, #3d2f1f); }
+.brand.brand-logo-right { flex-direction: row-reverse; }
+.brand-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 .brand-title { white-space: nowrap; }
 .brand-slogan { max-width: 100%; margin-left: 1.5rem; margin-top: .15rem; font-size: .78rem; font-weight: 400; line-height: 1.3; letter-spacing: .01em; color: var(--text-muted, #8b7355); white-space: nowrap; overflow-wrap: normal; }
 .site-nav a { margin-left: 1rem; text-decoration: none; color: var(--text-secondary, #6b5744); }
@@ -125,10 +127,9 @@ body.sidebar-drawer-open { overflow: hidden; }
 }
 
 /* Header menu */
-.site-nav.header-nav { display: flex; align-items: center; gap: 1rem; flex: 1; justify-content: flex-start; }
-.site-nav.header-nav .menu-list { margin-left: 1.5rem; }
-.site-nav.header-nav .nav-right { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
-.site-nav.header-nav .menu-list { display: flex; list-style: none; margin: 0; gap: .5rem; align-items: center; }
+.site-nav.header-nav { display: flex; align-items: center; gap: .5rem 1rem; flex: 1 1 auto; min-width: 0; justify-content: flex-start; flex-wrap: wrap; }
+.site-nav.header-nav .nav-right { margin-left: auto; display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.site-nav.header-nav .menu-list { display: flex; list-style: none; margin: 0; padding: 0; gap: .35rem .5rem; align-items: center; flex-wrap: wrap; }
 .site-nav.header-nav .menu-item { position: relative; padding: .35rem .6rem; border-radius: 6px; }
 .site-nav.header-nav .menu-item:hover { background: var(--bg-hover, #f1f3f5); }
 .site-nav.header-nav .menu-item.active { background: var(--bg-active, #e8f0fe); color: var(--accent-color, #2563eb); }
@@ -156,19 +157,20 @@ body.sidebar-drawer-open { overflow: hidden; }
 .site-nav.header-nav .menu-item.has-children > .menu-title::after { content: ' ▾'; font-size: .8em; opacity: .7; }
 .site-nav .admin-link { color: var(--accent-color, #b8860b); }
 
-/* Schmale Fenster/Tablets: Der Header bricht in zwei Zeilen um (Titel oben,
-   Menue und Schalter darunter). Ohne das quetscht der Titel auf wenige
-   Pixel zusammen und die nowrap-Navigation schiebt die Seite seitlich weg.
-   Die Grenze liegt bewusst hoch genug, damit Brand (nowrap) und Menue
-   auch bei breiteren Menues nicht kollidieren. */
+/* Mittelbreite Fenster: erst natuerlich umbrechen, wenn der Platz wirklich
+   nicht mehr fuer Brand + Navigation in einer Zeile reicht. */
 @media (max-width: 1180px) {
-  .site-header .container { flex-wrap: wrap; row-gap: .25rem; padding-left: 1rem; padding-right: 1rem; }
-  .brand { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; }
-  .site-nav.header-nav { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; justify-content: flex-start; gap: .5rem; }
-  .site-nav.header-nav .menu-list { margin-left: 0; padding-left: 0; flex: 1 1 auto; flex-wrap: wrap; gap: .25rem; min-width: 0; }
-  .site-nav.header-nav .menu-title { white-space: normal; }
-  .site-nav.header-nav .nav-right { margin-left: auto; flex-wrap: wrap; gap: .5rem; }
+  .site-header .container { row-gap: .35rem; padding-left: 1rem; padding-right: 1rem; }
+  .site-nav.header-nav { gap: .5rem; }
+  .site-nav.header-nav .menu-list { gap: .25rem; min-width: 0; }
   .site-nav.header-nav .menu-children { left: auto; right: 0; min-width: 0; width: max-content; max-width: calc(100vw - 1rem); }
+}
+@media (max-width: 720px) {
+  .brand { flex: 1 1 100%; overflow-wrap: anywhere; }
+  .brand-title,
+  .brand-slogan { white-space: normal; }
+  .site-nav.header-nav { flex: 1 1 100%; }
+  .site-nav.header-nav .menu-title { white-space: normal; }
 }
 .site-footer { margin-top: 2rem; padding: 1rem 2rem; border-top: 1px solid var(--border-color, #e5e5e5); color: var(--text-muted, #666); font-size: .9rem; flex-shrink: 0; min-height: 4.5rem; box-sizing: border-box; margin-left: calc(var(--sidebar-width, 250px) + 10px); transition: margin-left .2s ease; background: var(--bg-secondary, #fff); }
 html.sb-collapsed .site-footer { margin-left: 0; }
