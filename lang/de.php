@@ -337,4 +337,8 @@ return [
     'on_this_page' => 'Auf dieser Seite',
     'home_breadcrumb' => 'Startseite',
     'nav_tools_toggle' => 'Werkzeugleiste ein-/ausklappen',
+    'textures_section' => 'Oberflächen-Texturen',
+    'texture_header' => 'Schraffur im Header',
+    'texture_dots' => 'Punktraster (Inhalt & Sidebar)',
+    'textures_hint' => 'Dezente Muster aus der aktiven Farbwelt (passen sich automatisch an Hell- und Dunkel-Modus an).',
 ];

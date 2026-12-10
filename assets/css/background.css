@@ -85,3 +85,20 @@ body.hat-hintergrund .site-header.sticky.is-scrolled::before { opacity: 1; }
         opacity: 0 !important;
     }
 }
+
+/* Optionale Oberflaechen-Texturen (Schraffur im Header & Punktraster in Inhalt/Sidebar),
+   gespeist aus den Farbwelt-Variablen (--textur-kopf, --textur-inhalt, --textur-weite). */
+body.has-texture-header .site-header {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        var(--textur-kopf, rgba(61, 47, 31, 0.045)) 0 1px,
+        transparent 1px 7px
+    );
+}
+body.has-texture-dots .site-content,
+body.has-texture-dots article.page,
+body.has-texture-dots .site-sidebar {
+    background-image: radial-gradient(var(--textur-inhalt, rgba(61, 47, 31, 0.05)) 1px, transparent 1px);
+    background-size: var(--textur-weite, 14px 14px);
+    background-position: 0 0;
+}

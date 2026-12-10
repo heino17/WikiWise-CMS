@@ -327,4 +327,8 @@ return [
     'on_this_page' => 'On this page',
     'home_breadcrumb' => 'Home',
     'nav_tools_toggle' => 'Toggle toolbar',
+    'textures_section' => 'Surface textures',
+    'texture_header' => 'Header hatching',
+    'texture_dots' => 'Dot grid (content & sidebar)',
+    'textures_hint' => 'Subtle patterns from the active color palette (automatically adapt to light and dark mode).',
 ];

@@ -1202,6 +1202,8 @@ function handle_admin_settings_save(): void
     $settings['bg_light_opacity'] = max(0, min(100, (int)($_POST['bg_light_opacity'] ?? $current['bg_light_opacity'] ?? 100)));
     $settings['bg_dark'] = trim((string)($_POST['bg_dark'] ?? $current['bg_dark'] ?? ''));
     $settings['bg_dark_opacity'] = max(0, min(100, (int)($_POST['bg_dark_opacity'] ?? $current['bg_dark_opacity'] ?? 100)));
+    $settings['texture_header'] = isset($_POST['texture_header']);
+    $settings['texture_dots'] = isset($_POST['texture_dots']);
     if ($settings['home_slug'] === '' || !valid_slug($settings['home_slug'])) {
         $settings['home_slug'] = $current['home_slug'];
     }
