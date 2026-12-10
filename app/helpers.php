@@ -685,7 +685,9 @@ function render_page_tree(array $items, string $mode = 'admin', string $activeSl
         $html .= $hasChildren
             ? '<button type="button" class="tree-toggle" aria-label="Unterseiten ein- oder ausklappen">▾</button>'
             : '<span class="tree-toggle-placeholder"></span>';
-        $html .= '<span class="tree-title"><a href="' . e($href) . '">' . e($title) . '</a></span>';
+        $html .= $mode === 'admin'
+            ? '<span class="tree-title">' . e($title) . '</span>'
+            : '<span class="tree-title"><a href="' . e($href) . '">' . e($title) . '</a></span>';
         if ($mode === 'admin') {
             $html .= '<span class="tree-meta">' . e((string)($p['status'] ?? '')) . ' · ' . e((string)($p['lang'] ?? '')) . '</span>';
         }
