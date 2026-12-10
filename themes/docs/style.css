@@ -9,7 +9,7 @@ body.theme-docs {
 
 /* Kompakter, klarer Header */
 body.theme-docs .site-header {
-  background: var(--bg-secondary, #fff);
+  background-color: var(--bg-secondary, #fff);
   border-bottom: 1px solid var(--border-color, #e0d8c8);
 }
 body.theme-docs .site-header .container {
@@ -39,10 +39,10 @@ body.theme-docs .site-sidebar {
   border-right: 1px solid var(--border-color, #e0d8c8);
   box-shadow: none;
   padding: 1rem .85rem;
-  background: color-mix(in srgb, var(--bg-secondary, #fff) 92%, var(--bg-primary, #f7f2e9));
+  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 92%, var(--bg-primary, #f7f2e9));
 }
 body.theme-docs.hat-hintergrund .site-sidebar {
-  background: color-mix(in srgb, var(--bg-secondary, #fff) 86%, transparent);
+  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 86%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -101,13 +101,13 @@ body.theme-docs article.page.docs-page {
   max-width: none;
   margin: 0;
   padding: 1.65rem 2rem 2rem;
-  background: var(--bg-secondary, #fff);
+  background-color: var(--bg-secondary, #fff);
   border: 1px solid var(--border-color, #e0d8c8);
   border-radius: 6px;
   box-shadow: none;
 }
 body.theme-docs.hat-hintergrund article.page.docs-page {
-  background: color-mix(in srgb, var(--bg-secondary, #fff) 92%, transparent);
+  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 92%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }

@@ -19,11 +19,11 @@ body.theme-editorial .cookie-banner {
 
 /* Zentrierter Masthead-Header: Titel gross oben, Navigation darunter */
 body.theme-editorial .site-header {
-  background: var(--bg-secondary, #fff);
+  background-color: var(--bg-secondary, #fff);
   border-bottom: 1px solid var(--border-color, #e0d8c8);
 }
 body.theme-editorial.hat-hintergrund .site-header {
-  background: color-mix(in srgb, var(--bg-secondary, #fff) 88%, transparent);
+  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 88%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -123,13 +123,13 @@ body.theme-editorial article.page.editorial-page {
   max-width: min(var(--page-width, 1169px), 740px);
   margin: 0 auto;
   padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.25rem);
-  background: var(--bg-secondary, #fff);
+  background-color: var(--bg-secondary, #fff);
   border: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 75%, transparent);
   border-radius: 6px;
   box-shadow: 0 4px 22px var(--shadow-color, rgba(0, 0, 0, .05));
 }
 body.theme-editorial.hat-hintergrund article.page.editorial-page {
-  background: color-mix(in srgb, var(--bg-secondary, #fff) 92%, transparent);
+  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 92%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }

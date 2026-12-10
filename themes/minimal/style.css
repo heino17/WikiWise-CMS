@@ -9,7 +9,7 @@ body.theme-minimal {
 
 /* Luftiger, dezenter Kopf */
 body.theme-minimal .site-header {
-  background: color-mix(in srgb, var(--bg-primary, #f7f2e9) 88%, transparent);
+  background-color: color-mix(in srgb, var(--bg-primary, #f7f2e9) 88%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 65%, transparent);
@@ -66,13 +66,13 @@ body.theme-minimal .site-content {
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 body.theme-minimal article.page.minimal-page {
-  background: transparent;
+  background-color: transparent;
   border: none;
   box-shadow: none;
   padding: 0;
 }
 body.theme-minimal.hat-hintergrund article.page.minimal-page {
-  background: color-mix(in srgb, var(--bg-secondary, #fff) 90%, transparent);
+  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 90%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 70%, transparent);
