@@ -1137,6 +1137,14 @@ function handle_admin_settings_save(): void
     $settings['site_slogan'] = function_exists('mb_substr')
         ? mb_substr($siteSlogan, 0, 160, 'UTF-8')
         : substr($siteSlogan, 0, 160);
+    // Optionales Logo im Frontend-Header (Dateiname aus data/uploads, links/rechts, Max-Hoehe).
+    $settings['site_logo_enabled'] = isset($_POST['site_logo_enabled']);
+    $rawLogo = trim((string)($_POST['site_logo'] ?? $current['site_logo'] ?? ''));
+    $settings['site_logo'] = $rawLogo !== '' ? basename(str_replace('\\', '/', $rawLogo)) : '';
+    $logoPos = trim((string)($_POST['site_logo_position'] ?? $current['site_logo_position'] ?? 'left'));
+    $settings['site_logo_position'] = in_array($logoPos, ['left', 'right'], true) ? $logoPos : 'left';
+    $logoMaxHeight = (int)($_POST['site_logo_max_height'] ?? $current['site_logo_max_height'] ?? 40);
+    $settings['site_logo_max_height'] = max(20, min(120, $logoMaxHeight));
     $settings['home_slug'] = trim((string)($_POST['home_slug'] ?? $current['home_slug']));
     $theme = trim((string)($_POST['theme'] ?? $current['theme'] ?? 'default'));
     if ($theme !== '' && is_dir(ROOT . '/themes/' . $theme)) {
