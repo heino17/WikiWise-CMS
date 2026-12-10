@@ -170,9 +170,6 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                     <a class="theme-toggle palette-toggle" href="<?= e(url('theme/palette?from=' . urlencode($fromSlug))) ?>" title="<?= e(t('switch_palette')) ?> (<?= e($paletteLabel) ?>)">
                         🎨
                     </a>
-                    <?php if (is_logged_in()): ?>
-                        <a href="<?= e(url('admin')) ?>" class="admin-link">Admin</a>
-                    <?php endif; ?>
                     <?php
                     $langs = available_langs();
                     $showLangSwitcher = !isset($settings['show_lang_switcher']) || !empty($settings['show_lang_switcher']);
@@ -204,6 +201,9 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                     </select>
                     <?php endif; ?>
                 </div>
+                <?php if (is_logged_in()): ?>
+                    <a href="<?= e(url('admin')) ?>" class="admin-link">Admin</a>
+                <?php endif; ?>
                 <button type="button" class="nav-right-toggle" data-nav-right-toggle aria-controls="nav-right-panel" aria-expanded="true" title="<?= e(t('nav_tools_toggle')) ?>" aria-label="<?= e(t('nav_tools_toggle')) ?>"><span class="nav-right-toggle-icon" aria-hidden="true"><span></span></span></button>
             </div>
         </div>
