@@ -10,8 +10,8 @@ $lower = static function (string $value): string {
 <h1><?= e(t('pages')) ?></h1>
 <p><a class="btn" href="<?= e(url('admin/pages/new')) ?>"><?= e(t('new_page')) ?></a></p>
 <div class="pages-tools">
-    <label class="pages-search"><?= e(t('pages_search')) ?>
-        <input type="search" data-pages-search placeholder="<?= e(t('pages_search')) ?>">
+    <label class="pages-search">
+        <input type="search" data-pages-search placeholder="<?= e(t('pages_search')) ?>" aria-label="<?= e(t('pages_search')) ?>">
     </label>
     <span class="pages-count" data-pages-count data-label="<?= e(t('pages_count')) ?>" aria-live="polite"><?= $pageCount ?> <?= e(t('pages_count')) ?></span>
 </div>
