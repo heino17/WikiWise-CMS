@@ -56,6 +56,49 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             </label>
         </div>
         <p class="hint settings-offline-hint"><?= e(t('site_offline_hint')) ?></p>
+
+        <?php
+        $siteLogoEnabled = !empty($settings['site_logo_enabled']);
+        $siteLogoFile = trim((string)($settings['site_logo'] ?? ''));
+        $siteLogoPos = ((string)($settings['site_logo_position'] ?? 'left') === 'right') ? 'right' : 'left';
+        $siteLogoMaxHeight = max(20, min(120, (int)($settings['site_logo_max_height'] ?? 40)));
+        ?>
+        <fieldset class="settings-logo-box">
+            <legend><?= e(t('site_logo_section')) ?></legend>
+            <div class="settings-row settings-logo-controls">
+                <label class="switch-label settings-logo-toggle">
+                    <span><?= e(t('site_logo_enabled')) ?></span>
+                    <span class="switch">
+                        <input type="checkbox" name="site_logo_enabled" id="site_logo_enabled" value="1" <?= $siteLogoEnabled ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="settings-logo-position"><?= e(t('site_logo_position')) ?>
+                    <select name="site_logo_position" id="site_logo_position">
+                        <option value="left" <?= $siteLogoPos === 'left' ? 'selected' : '' ?>><?= e(t('site_logo_left')) ?></option>
+                        <option value="right" <?= $siteLogoPos === 'right' ? 'selected' : '' ?>><?= e(t('site_logo_right')) ?></option>
+                    </select>
+                </label>
+                <label class="settings-logo-height"><?= e(t('site_logo_max_height')) ?>
+                    <input type="number" name="site_logo_max_height" id="site_logo_max_height" min="20" max="120" step="2" inputmode="numeric" value="<?= $siteLogoMaxHeight ?>">
+                </label>
+            </div>
+            <div class="bg-row settings-logo-file-row">
+                <label class="bg-name"><?= e(t('site_logo_file')) ?>
+                    <input type="text" name="site_logo" id="site_logo" value="<?= e($siteLogoFile) ?>" placeholder="<?= e(t('site_logo_placeholder')) ?>">
+                </label>
+                <div class="bg-upload-row">
+                    <input type="file" class="bg-file" data-target="site_logo" accept="image/*">
+                    <?php if ($siteLogoFile !== ''): ?>
+                        <img class="bg-preview logo-preview" data-target="site_logo" src="<?= e(url('data/uploads/' . $siteLogoFile)) ?>" alt="">
+                    <?php else: ?>
+                        <img class="bg-preview logo-preview" data-target="site_logo" src="" alt="" style="display:none">
+                    <?php endif; ?>
+                    <button type="button" class="btn-secondary logo-clear-btn" data-logo-clear<?= $siteLogoFile === '' ? ' hidden' : '' ?>><?= e(t('site_logo_remove')) ?></button>
+                </div>
+            </div>
+            <p class="hint"><?= e(t('site_logo_hint')) ?></p>
+        </fieldset>
     </section>
 
     <section class="settings-panel" role="tabpanel" id="panel-appearance" aria-labelledby="tab-appearance" data-settings-panel="appearance" hidden>
@@ -416,6 +459,12 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                         preview.src = json.location;
                         preview.style.display = '';
                     }
+                    if (target === 'site_logo') {
+                        var clearBtn = document.querySelector('[data-logo-clear]');
+                        if (clearBtn) clearBtn.hidden = false;
+                        var logoToggle = document.getElementById('site_logo_enabled');
+                        if (logoToggle && !logoToggle.checked) logoToggle.checked = true;
+                    }
                 };
                 var formData = new FormData();
                 formData.append('file', input.files[0]);
@@ -423,6 +472,19 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 xhr.send(formData);
             });
         });
+        var logoClearBtn = document.querySelector('[data-logo-clear]');
+        var logoField = document.getElementById('site_logo');
+        if (logoClearBtn && logoField) {
+            logoClearBtn.addEventListener('click', function () {
+                logoField.value = '';
+                var preview = document.querySelector('.bg-preview[data-target="site_logo"]');
+                if (preview) {
+                    preview.src = '';
+                    preview.style.display = 'none';
+                }
+                logoClearBtn.hidden = true;
+            });
+        }
     })();
     </script>
 

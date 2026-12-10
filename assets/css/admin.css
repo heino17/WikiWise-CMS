@@ -266,6 +266,14 @@ label { display: block; margin: .5rem 0; }
     color: var(--text-muted, #8b7355);
 }
 .bg-row .bg-upload-row { margin: 0; flex: 0 1 auto; min-width: 0; }
+.settings-logo-box { margin-top: 1rem; }
+.settings-logo-controls { align-items: flex-end; gap: .75rem 1.25rem; margin-bottom: .75rem; }
+.settings-logo-controls .settings-logo-toggle { flex: 0 0 auto; padding-bottom: .35rem; }
+.settings-logo-controls .settings-logo-position { flex: 0 1 14rem; min-width: 11rem; }
+.settings-logo-controls .settings-logo-height { flex: 0 0 9rem; }
+.logo-preview { width: auto; max-width: 120px; max-height: 48px; object-fit: contain; background: transparent; }
+.logo-clear-btn { padding: .35rem .65rem; font-size: .85rem; }
+.logo-clear-btn[hidden] { display: none; }
 @media (max-width: 670px) {
     /* Admin-Rahmen: Sidebar oben statt 220px neben dem Inhalt. */
     body.admin-body { flex-direction: column; }

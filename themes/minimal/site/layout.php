@@ -114,7 +114,16 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
 <?php endif; ?>
     <header class="site-header <?= !empty($settings['sticky_header']) ? 'sticky' : '' ?>">
         <div class="container">
-            <a class="brand" href="<?= e(url('/')) ?>">
+            <?php
+            $logoFile = !empty($settings['site_logo_enabled']) ? basename(str_replace('\\', '/', trim((string)($settings['site_logo'] ?? '')))) : '';
+            $logoShown = $logoFile !== '' && is_file(ROOT . '/data/uploads/' . $logoFile);
+            $logoRight = $logoShown && ((string)($settings['site_logo_position'] ?? 'left') === 'right');
+            $logoMaxHeight = max(20, min(120, (int)($settings['site_logo_max_height'] ?? 40)));
+            ?>
+            <a class="brand<?= $logoRight ? ' brand-logo-right' : '' ?>" href="<?= e(url('/')) ?>">
+                <?php if ($logoShown): ?>
+                    <img class="brand-logo" src="<?= e(url('data/uploads/' . $logoFile)) ?>" alt="" style="max-height: <?= $logoMaxHeight ?>px;">
+                <?php endif; ?>
                 <span class="brand-text">
                     <span class="brand-title"><?= e($settings['site_title'] ?? 'WikiWise CMS') ?></span>
                     <?php if (trim((string)($settings['site_slogan'] ?? '')) !== ''): ?>
