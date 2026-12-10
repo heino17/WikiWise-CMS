@@ -27,8 +27,16 @@ $adminBack = request_path();
 $adminBack = (strpos($adminBack, '/admin') === 0) ? ltrim($adminBack, '/') : 'admin';
 $themeHref = url('theme/mode?to=' . ($dark ? 'light' : 'dark') . '&redirect=' . urlencode($adminBack));
 $brandSlogan = trim((string)($settings['site_slogan'] ?? ''));
-$brandHtml = '<span class="brand-title">' . e($settings['site_title'] ?? 'WikiWise CMS') . '</span>'
-    . ($brandSlogan !== '' ? '<span class="brand-slogan">' . e($brandSlogan) . '</span>' : '');
+$logoFile = !empty($settings['site_logo_enabled']) ? basename(str_replace('\\', '/', trim((string)($settings['site_logo'] ?? '')))) : '';
+$logoShown = $logoFile !== '' && is_file(ROOT . '/data/uploads/' . $logoFile);
+$logoRight = $logoShown && ((string)($settings['site_logo_position'] ?? 'left') === 'right');
+$logoMaxHeight = min(48, max(20, (int)($settings['site_logo_max_height'] ?? 40)));
+$brandClass = 'brand' . ($logoRight ? ' brand-logo-right' : '');
+$brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads/' . $logoFile)) . '" alt="" style="max-height: ' . $logoMaxHeight . 'px;">' : '')
+    . '<span class="brand-text">'
+    . '<span class="brand-title">' . e($settings['site_title'] ?? 'WikiWise CMS') . '</span>'
+    . ($brandSlogan !== '' ? '<span class="brand-slogan">' . e($brandSlogan) . '</span>' : '')
+    . '</span>';
 ?>
 <body class="<?= e($adminBodyClass) ?>" style="<?= e($adminCustomStyle) ?>">
 <?php if ($hasBg): ?>
@@ -37,7 +45,7 @@ $brandHtml = '<span class="brand-title">' . e($settings['site_title'] ?? 'WikiWi
 <?php endif; ?>
     <aside class="admin-sidebar">
         <?php if (is_logged_in()): ?>
-        <div class="brand"><?= $brandHtml ?></div>
+        <div class="<?= e($brandClass) ?>"><?= $brandHtml ?></div>
         <nav>
             <a href="<?= e(url('admin')) ?>"><?= e(t('dashboard')) ?></a>
             <a href="<?= e(url('admin/pages')) ?>"><?= e(t('pages')) ?></a>
@@ -51,7 +59,7 @@ $brandHtml = '<span class="brand-title">' . e($settings['site_title'] ?? 'WikiWi
             <a href="<?= e(url('/')) ?>"><?= e(t('view_site')) ?></a>
         </nav>
         <?php else: ?>
-        <div class="brand"><?= $brandHtml ?></div>
+        <div class="<?= e($brandClass) ?>"><?= $brandHtml ?></div>
         <?php endif; ?>
         <div class="admin-theme">
             <?php if (is_logged_in()): ?>
