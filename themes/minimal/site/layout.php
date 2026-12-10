@@ -77,6 +77,18 @@ $riverOpenLabel = t('river_open');
     })();
     </script>
     <?php endif; ?>
+    <script>
+    (function () {
+        var root = document.documentElement;
+        var narrow = false;
+        try { narrow = window.matchMedia('(max-width: 720px)').matches; } catch (e) {}
+        var stored = null;
+        try { stored = localStorage.getItem(narrow ? 'ww-nav-right-collapsed-narrow' : 'ww-nav-right-collapsed'); } catch (e) {}
+        if (narrow ? (stored !== '0') : (stored === '1')) {
+            root.classList.add('nav-right-collapsed');
+        }
+    })();
+    </script>
 </head>
 <?php
 $palette = current_palette();
@@ -136,7 +148,9 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                 <?php if (!$isOfflineView): ?>
                     <?= render_menu_tree(menu_pages('header'), null, false, $activeSlug) ?>
                 <?php endif; ?>
-                <div class="nav-right">
+            </nav>
+            <div class="nav-right-wrap">
+                <div class="nav-right" id="nav-right-panel">
                     <?php $isDark = current_dark_mode(); $fromSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
                     <?php // Fluss-Knopf wie im Muster: ein echter Button mit
                           // aria-pressed. Das Formular drumherum macht ihn
@@ -189,7 +203,8 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                     </select>
                     <?php endif; ?>
                 </div>
-            </nav>
+                <button type="button" class="nav-right-toggle" data-nav-right-toggle aria-controls="nav-right-panel" aria-expanded="true" title="<?= e(t('nav_tools_toggle')) ?>" aria-label="<?= e(t('nav_tools_toggle')) ?>"><span class="nav-right-toggle-icon" aria-hidden="true"><span></span></span></button>
+            </div>
         </div>
     </header>
     <div class="site-layout">
@@ -623,5 +638,6 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
 })();
 </script>
 <script src="<?= e(url('assets/js/page-tree.js')) ?>"></script>
+<script src="<?= e(url('assets/js/nav-right.js')) ?>"></script>
 </body>
 </html>
