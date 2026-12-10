@@ -868,6 +868,12 @@ function palette_body_class(string $palette, bool $dark, string $extra = '', arr
     if ($dark) {
         $classes[] = 'dark-mode';
     }
+    if (!empty($settings['texture_header'])) {
+        $classes[] = 'has-texture-header';
+    }
+    if (!empty($settings['texture_dots'])) {
+        $classes[] = 'has-texture-dots';
+    }
     if ($extra !== '') {
         $classes[] = $extra;
     }

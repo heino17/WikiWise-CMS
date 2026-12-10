@@ -257,6 +257,27 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         </div>
         <p class="hint">Die Regler zeigen die Wirkung sofort im aktiven Hell- bzw. Dunkel-Modus. Mit „Speichern“ wird der Wert dauerhaft übernommen.</p>
     </fieldset>
+
+    <fieldset>
+        <legend><?= e(t('textures_section')) ?></legend>
+        <div class="settings-row">
+            <label class="switch-label">
+                <span><?= e(t('texture_header')) ?></span>
+                <span class="switch">
+                    <input type="checkbox" name="texture_header" value="1" <?= !empty($settings['texture_header']) ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
+            <label class="switch-label">
+                <span><?= e(t('texture_dots')) ?></span>
+                <span class="switch">
+                    <input type="checkbox" name="texture_dots" value="1" <?= !empty($settings['texture_dots']) ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
+        </div>
+        <p class="hint"><?= e(t('textures_hint')) ?></p>
+    </fieldset>
     </section>
 
     <?php
