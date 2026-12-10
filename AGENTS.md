@@ -59,9 +59,9 @@ Alle Requests → `index.php` (via .htaccess). `request_path()` ermittelt Pfad r
 ## Deploy
 ### Lokal (Standard: `/var/www/html/cms-wikiwise`)
 1. Änderungen committen
-2. Direkt per `rsync` synchronisieren (ohne `data/`-Nutzdaten zu überschreiben):
+2. Direkt per `rsync` synchronisieren (ohne `data/`-Nutzdaten oder bestehende Gruppenrechte zu überschreiben):
    ```bash
-   rsync -a --exclude='.git/' --exclude='data/*.json' --exclude='data/uploads/' --exclude='data/snapshots/' --exclude='data/.backup.lock' ./ /var/www/html/cms-wikiwise/
+   rsync -a --no-o --no-g --omit-dir-times --exclude='.git/' --exclude='data/*.json' --exclude='data/uploads/' --exclude='data/snapshots/' --exclude='data/.backup.lock' ./ /var/www/html/cms-wikiwise/
    ```
 3. Neue Dateien/Ordner bei Bedarf auf Gruppe `www-data` (`chmod 664` / `775`) setzen und `http://localhost/cms-wikiwise/` prüfen.
 
