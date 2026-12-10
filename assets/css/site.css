@@ -1,6 +1,9 @@
 * { box-sizing: border-box; }
 /* Farben kommen aus palettes.css – diese Datei enthaelt nur Layout. */
 body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; color: var(--text-primary, #222); background: var(--bg-primary, #f7f7f9); display: flex; flex-direction: column; min-height: 100vh; }
+a { color: var(--accent-color, #b8860b); }
+a:hover,
+a:focus-visible { color: var(--accent-hover, #9a7209); }
 main.container { flex: 1 0 auto; }
 .container { max-width: none; width: 100%; margin: 0; padding: 1rem 2rem; }
 .site-layout { display: flex; gap: 0; max-width: none; width: 100%; margin: 0; padding: 1rem 2rem 1rem 0; align-items: flex-start; flex: 1 0 auto; min-height: 0; }
@@ -184,6 +187,7 @@ body.no-sidebar .site-footer { margin-left: 0; }
 .flash.success { background: color-mix(in srgb, var(--success-color, #1e6b3a) 12%, var(--bg-secondary, #fff)); color: var(--success-color, #1e6b3a); border: 1px solid color-mix(in srgb, var(--success-color, #1e6b3a) 40%, transparent); }
 .flash.error { background: color-mix(in srgb, var(--danger-color, #c0392b) 12%, var(--bg-secondary, #fff)); color: var(--danger-color, #c0392b); border: 1px solid color-mix(in srgb, var(--danger-color, #c0392b) 40%, transparent); }
 .page-content { line-height: 1.6; overflow-wrap: break-word; }
+.page-content a { text-underline-offset: .15em; }
 .page-content pre {
   max-width: 100%;
   overflow-x: auto;
