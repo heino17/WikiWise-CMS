@@ -67,8 +67,14 @@ body.theme-editorial .site-nav.header-nav {
 body.theme-editorial .site-nav.header-nav .menu-list {
   justify-content: center;
 }
-body.theme-editorial .site-nav.header-nav .nav-right {
-  margin-left: .5rem;
+body.theme-editorial .nav-right-wrap {
+  position: absolute;
+  top: .85rem;
+  right: 1.25rem;
+  margin-left: 0;
+}
+body.theme-editorial .nav-right-wrap .nav-right {
+  flex-wrap: nowrap;
 }
 
 /* Optionale Sidebar rechts statt links */

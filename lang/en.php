@@ -326,4 +326,5 @@ return [
     'next_page' => 'Next page',
     'on_this_page' => 'On this page',
     'home_breadcrumb' => 'Home',
+    'nav_tools_toggle' => 'Toggle toolbar',
 ];

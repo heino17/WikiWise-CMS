@@ -336,4 +336,5 @@ return [
     'next_page' => 'Nächste Seite',
     'on_this_page' => 'Auf dieser Seite',
     'home_breadcrumb' => 'Startseite',
+    'nav_tools_toggle' => 'Werkzeugleiste ein-/ausklappen',
 ];
