@@ -6,8 +6,8 @@ Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
 
 - **Name:** WikiWise CMS
 - **Repo:** /home/r2d2/Documents/AI_Master/CMS-wikiwise (branch `main`)
-- **Live:** https://heino.publicvm.de/cms-wikiwise/
-- **SSH-Deploy:** `ssh -p 31259 heino17@192.168.1.47`, Zielpfad `/home/heino.publicvm.de/public_html/cms-wikiwise`, sudo mit Passwort aus Nutzerkontext.
+- **Lokal (Standard-Deploy):** http://localhost/cms-wikiwise/ → `/var/www/html/cms-wikiwise`
+- **Live (optional):** https://heino.publicvm.de/cms-wikiwise/ (`ssh -p 31259 heino.publicvm.de@192.168.1.47`, Zielpfad `/home/heino.publicvm.de/public_html/cms-wikiwise`)
 
 ## Tech-Stack
 - PHP 8.1+ (7.4+ möglich)
@@ -57,15 +57,18 @@ Alle Requests → `index.php` (via .htaccess). `request_path()` ermittelt Pfad r
 - `data/*.json` niemals committen (.gitignore)
 
 ## Deploy
+### Lokal (Standard: `/var/www/html/cms-wikiwise`)
 1. Änderungen committen
-2. Tarball erstellen: `tar --exclude='./.git' --exclude='./data/*.json' --exclude='./data/uploads/*' --exclude='./data/snapshots' --exclude='./data/.backup.lock' -czf /tmp/opencode/cms-wikiwise.tar.gz .`
-3. `scp -P 31259 /tmp/opencode/cms-wikiwise.tar.gz heino17@192.168.1.47:/home/heino17/`
-4. Auf Server: `sudo tar -xzf ... -C /home/heino.publicvm.de/public_html/cms-wikiwise && sudo chown -R www-data:www-data ...`
+2. Direkt per `rsync` synchronisieren (ohne `data/`-Nutzdaten zu überschreiben):
+   ```bash
+   rsync -a --exclude='.git/' --exclude='data/*.json' --exclude='data/uploads/' --exclude='data/snapshots/' --exclude='data/.backup.lock' ./ /var/www/html/cms-wikiwise/
+   ```
+3. Neue Dateien/Ordner bei Bedarf auf Gruppe `www-data` (`chmod 664` / `775`) setzen und `http://localhost/cms-wikiwise/` prüfen.
 
-Ohne sudo-Passwort: `heino.publicvm.de@192.168.1.47` ist in der Gruppe
-`www-data` und kann direkt in den Zielordner schreiben. Nach dem Entpacken
-neue Dateien mit `chgrp www-data` sowie `chmod 664` (Dateien) / `775`
-(Verzeichnisse) versehen. `data/` vorher separat sichern.
+### Live-Server (optional, auf Anfrage)
+1. Tarball erstellen: `tar --exclude='./.git' --exclude='./data/*.json' --exclude='./data/uploads/*' --exclude='./data/snapshots' --exclude='./data/.backup.lock' -czf /tmp/opencode/cms-wikiwise.tar.gz .`
+2. `scp -P 31259 /tmp/opencode/cms-wikiwise.tar.gz heino.publicvm.de@192.168.1.47:/tmp/cms-wikiwise.tar.gz`
+3. Auf Server entpacken: `tar --no-overwrite-dir -mxzf /tmp/cms-wikiwise.tar.gz -C /home/heino.publicvm.de/public_html/cms-wikiwise` und neue Dateien mit `chgrp www-data` sowie `chmod 664` (Dateien) / `775` (Verzeichnisse) versehen. `data/` vorher separat sichern.
 
 ## Hinweise
 - PHP lokal vorhanden (`/usr/bin/php`, derzeit 8.5 ohne `dom`); Syntax-Check mit `php -l` oder `/tmp/opencode/check.php.js`
