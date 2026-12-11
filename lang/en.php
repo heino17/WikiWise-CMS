@@ -349,4 +349,6 @@ return [
     'tag_renamed' => 'Tag “%s” renamed to “%s” (%d pages updated).',
     'tag_deleted' => 'Tag “%s” removed from %d pages.',
     'tag_not_found' => 'Tag was not found on any page.',
+    'files_dropzone_label' => 'Drag & drop files here or click to browse',
+    'files_dropzone_selected' => '%d file(s) selected',
 ];
