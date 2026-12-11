@@ -1,79 +1,200 @@
 # WikiWise CMS
 
-Leichtgewichtiges, dateibasiertes CMS in PHP — **keine Datenbank**.  
-Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
+Ein leichtgewichtiges, dateibasiertes CMS in purem PHP — **ohne Datenbank**.
+Alle Inhalte, Benutzer und Einstellungen liegen in einem einzigen Ordner. Kopieren
+des Ordners ist damit ein vollständiges Backup, und ein Umzug auf einen anderen
+Server ist ein Dateikopiervorgang.
 
-## Features (Phase 1–3)
-- Installer beim ersten Aufruf (erster Admin)
-- Login/Logout, Session-Sicherheit, Rollen (Admin/Editor)
-- Seiten erstellen/bearbeiten mit **TinyMCE 6** (WYSIWYG, lokal gebündelt)
-- Bild-, Video- und PDF-Upload direkt im Editor
-- Medienbibliothek aus `data/uploads/` und interner Seiten-Link-Picker im Editor
-- Admin-Menü **Dateien** für allgemeine Uploads (mehrere Dateien, Suche, Löschen)
-- **Markdown-Import** unter „Seiten“: mehrere `.md`-Dateien als Entwürfe, Dateiname = Titel und Slug
-- Serverseitige HTML-Allowlist für Seiteninhalte (entfernt Skripte, Event-Handler und gefährliche URLs)
-- Entwurf/Veröffentlicht, Vorschau
-- Benutzerverwaltung (nur Admin)
-- Menüs (Header/Footer/Sidebar, verschachtelbar)
-- Einstellungen (Seitentitel, Slogan unter dem Titel, Startseite, Sprache, Theme)
-- **Offline-Schalter**: Frontend für Besucher sperren (HTTP 503); Adminbereich und Login bleiben erreichbar, angemeldete Nutzer sehen die Seite als Vorschau
-- Theme-Switcher (`themes/<name>/`)
-- Plugins/Hooks (Actions & Filter)
-- Mehrsprachigkeit (Seiten pro Sprache, Übersetzungs-Links, Sprachumschalter)
-- Backup als ZIP-Download von `data/` oder als Komplett-Backup (gesamter Ordner)
-- Admin-Menü **Sicherung**: Server-Snapshots erstellen/wiederherstellen/löschen und Daten-Backups per Upload zurückspielen
-- Mehrsprachigkeit mit Sprachumschalter (Frontend + Backend)
+> **Ausführliche Dokumentation:** Jede Funktion und ihre Bedienung im Detail steht in
+> [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
+> [`SECURITY.md`](SECURITY.md).
 
-## Anforderungen
-Für den vollen Funktionsumfang:
-- PHP 8.1+ (7.4+ möglich)
-- `ext-dom` (HTML-Sanitizing, Markdown-Import)
-- `ext-mbstring` (UTF-8, Zeichenkürzung)
-- `ext-zip` (Backup-Funktion, Markdown-ZIP-Export)
-- Apache mit `mod_rewrite` oder `FallbackResource`
-- Schreibrechte auf `data/`
+## Was WikiWise kann
+
+**Inhalte pflegen**
+- Seiten anlegen, bearbeiten, duplizieren, als Entwurf speichern oder veröffentlichen
+- WYSIWYG-Editor (TinyMCE 6, lokal gebündelt – keine externen Aufrufe)
+- Bilder, Videos und PDFs direkt im Editor hochladen, Medienbibliothek und interner Seiten-Link-Picker
+- Schlagworte pro Seite, zentral umbenennen, zusammenführen und entfernen
+- Seitenbaum per Drag & Drop oder Tastatur umsortieren (Autosave), beliebige Verschachtelung
+- Markdown-Import (mehrere `.md`-Dateien) und Markdown-Export als ZIP
+
+**Darstellen**
+- Menüs für Header, Sidebar und Footer, sprachabhängig und verschachtelbar
+- 4 mitgelieferte Themes: `default`, `minimal`, `editorial`, `docs`
+- 8 Farbwelten plus eigene Farben, Hell/Dunkel-Umschalter, Hintergrundbilder, Texturen
+- Fluss-Ansicht: alle veröffentlichten Seiten einer Sprache hintereinander, filterbar nach Schlagwort, druckbar
+- Cookie-Hinweis mit notwendigen und optionalen Kategorien
+- Mehrsprachige Seiten mit Übersetzungsverweisen und Sprachumschalter
+
+**Verwalten**
+- Rollen: **Admin** (alles) und **Editor** (Seiten, Schlagworte, Markdown)
+- Benutzerverwaltung mit Kontosperre und Schutz des letzten Admins
+- Dateiverwaltung für alle Uploads inklusive Vorschau und Suche
+- Einstellungen für Titel, Slogan, Logo, Startseite, Layoutbreiten, Theme und Sprachen
+- Sicherung: Server-Snapshots, Daten- und Komplett-Backup als ZIP, Wiederherstellung per Upload
+- Offline-Schalter: Frontend für Besucher gesperrt, Adminbereich und Vorschau bleiben nutzbar
+- Erweiterbar über Plugins mit Actions und Filtern, eigene Themes ohne Core-Änderungen
 
 ## Installation
-1. Dateien in den Webroot kopieren (z. B. `/cms-wikiwise/`).
-2. URL öffnen → Installer legt den ersten Admin an.
-3. Anmelden unter `/admin/login`.
+
+1. Projektordner in den Webroot kopieren (z. B. `/cms-wikiwise/`).
+2. Die URL im Browser öffnen. Solange kein Benutzer existiert, erscheint automatisch der Installer.
+3. Seitentitel, Benutzername und Passwort (mind. 8 Zeichen) eintragen.
+4. Nach dem Anlegen des ersten Admins unter `/admin/login` anmelden.
+
+Der Installer erzeugt zusätzlich eine veröffentlichte Startseite `home` und ein
+passendes Header-Menü. Danach ist er nicht mehr erreichbar.
+
+## Erste Schritte
+
+- **Dashboard** (`/admin`): Status der Website, Anzahl Seiten, Menüpunkte, Dateien, Snapshots und Benutzer; für Admins zusätzlich PHP- und Serverinformationen.
+- **Seiten** (`/admin/pages`): Liste mit Suche, Sprachfilter und Sortierung. Von hier aus neue Seiten anlegen, bearbeiten, löschen sowie Markdown importieren und exportieren.
+- **Seitenstruktur & Menüs** (`/admin/menus`): Baum sortieren und festlegen, welche Seiten in Header, Sidebar und Footer erscheinen.
+- **Schlagworte** (`/admin/tags`): Tags alphabetisch gruppiert verwalten; erscheint, sobald Tags vergeben sind.
+- **Dateien** (`/admin/files`): Uploads per Drag & Drop, Suche, Vorschau und Löschen.
+- **Einstellungen** (`/admin/settings`): vier Tabs für Allgemein, Darstellung, Farben/Hintergrund und Sprachen.
+- **Sicherung** (`/admin/backups`): Snapshots und ZIP-Backups.
+- **Seite ansehen**: öffnet das Frontend; angemeldete Nutzer sehen auch Entwürfe und einen Bearbeiten-Link.
+
+## Rollen
+
+| Rolle | Rechte |
+|---|---|
+| **Admin** | Alle Bereiche: Seiten, Schlagworte, Menüs, Benutzer, Dateien, Einstellungen, Sicherung |
+| **Editor** | Seiten anlegen/bearbeiten/löschen, Schlagworte, Markdown-Import/-Export; kein Zugriff auf Menüs, Benutzer, Dateien, Einstellungen oder Sicherung |
+
+Admins können nicht gesperrt werden, der letzte Admin und das eigene Konto können
+nicht gelöscht werden. Eine Sperre wirkt sofort, auch für laufende Sitzungen.
+
+## Frontend
+
+Der Header enthält Logo, Seitentitel, Slogan und das Header-Menü. Rechts sitzen die
+Werkzeuge: Fluss-Ansicht, Hell/Dunkel, Farbwelt, Sprachumschalter (bei mehreren
+aktiven Sprachen) und – angemeldet – der Admin-Link. Die Seitenleiste zeigt das
+Sidebar-Menü; angemeldete Admins sehen dort den kompletten Seitenbaum und können ihn
+direkt bearbeiten. Der Footer nimmt das flache Footer-Menü, den Copyright-Text und
+optional den Cookie-Button auf.
+
+Farbwelt und Hell/Dunkel werden pro Browser gemerkt; die Seitenleiste speichert ihren
+Zustand getrennt für Desktop und Phone.
+
+## Themes
+
+Themes liegen unter `themes/<name>/` mit einem `site/`-Ordner und optional `admin/`.
+Fehlt eine Template-Datei, wird automatisch die Variante aus `themes/default/`
+verwendet – ein Theme muss also nur die Dateien mitbringen, die es wirklich ändert.
+
+| Theme | Charakter |
+|---|---|
+| `default` | Klassisches Layout mit Artikel, Tags, Sidebar und Cookie-Banner |
+| `minimal` | Breadcrumb und Karten-Grid der direkten Unterseiten |
+| `editorial` | Magazin-Look mit Lesezeit und Vorherige/Nächste-Navigation |
+| `docs` | Dokumentation mit automatischem Inhaltsverzeichnis und Scroll-Spy |
+
+Die Auswahl erfolgt unter **Einstellungen → Darstellung**.
+
+## Mehrsprachigkeit
+
+Jede Seite gehört zu genau einer Sprache; im Seitenformular wird je weiterer Sprache
+der Slug der Übersetzung hinterlegt. Der Sprachumschalter springt auf die
+veröffentlichte Übersetzung, sonst auf die Startseite der Zielsprache. Menüs,
+Sidebar, Fluss und Schlagworte werden nach der aktuellen Sprache gefiltert.
+
+Aktuell sind Deutsch und Englisch enthalten. Eine weitere Sprache wird als
+`lang/<code>.php` angelegt und anschließend in den Einstellungen aktiviert.
 
 ## Backup und Wiederherstellung
-Den Ordner `data/` kopieren/zippen — das ist die gesamte Datenbank (Inhalte, Benutzer, Einstellungen, Uploads).
 
-Unter **Admin → Sicherung** gibt es drei Wege:
+Den Ordner `data/` zu kopieren oder zu zippen sichert alle Inhalte, Benutzer,
+Einstellungen und Uploads. Bequemer geht es unter **Admin → Sicherung**:
 
-- **Snapshot erstellen**: legt sofort eine ZIP-Datei in `data/snapshots/` an. Die letzten 20 Snapshots bleiben erhalten; alte werden automatisch entfernt.
-- **Snapshot wiederherstellen**: ersetzt Seiten, Benutzer, Menüs, Einstellungen und Uploads. Vorher wird automatisch ein Sicherheits-Snapshot des aktuellen Stands angelegt. Schlägt das Schreiben fehl, wird daraus zurückgerollt.
-- **Wiederherstellung (Daten)**: lädt ein vorhandenes `wikiwise-backup-*.zip` hoch und spielt es ein. Das Archiv darf mit `data/`-Präfix oder direkt mit den Dateien gepackt sein.
+- **Snapshot erstellen**: ZIP in `data/snapshots/`; die letzten 20 bleiben erhalten.
+- **Snapshot wiederherstellen**: ersetzt Inhalte und Uploads, vorher wird automatisch ein Sicherheits-Snapshot angelegt und bei Schreibfehlern zurückgerollt.
+- **Daten-Backup**: ZIP von `data/` zum Herunterladen.
+- **Komplett-Backup**: ZIP des gesamten Projektordners für Umzug oder Notfall.
+- **Wiederherstellung per Upload**: spielt ein `wikiwise-backup-*.zip` ein (max. 256 MB).
 
-Beim Einspielen bleiben `ratelimit.json` (aktuelle Login-Sperren) und `uploads/.htaccess` immer erhalten. Enthält ein Archiv keinen `uploads/`-Ordner, bleiben die vorhandenen Uploads unangetastet. Aktive Dateitypen (PHP, HTML, JavaScript, SVG usw.) sowie unsichere Pfade, Symlinks und übergroße Archive werden abgelehnt. Nach einer Wiederherstellung wird die aktuelle Sitzung gegen die neue Benutzerliste geprüft; fehlt der Benutzer, ist eine erneute Anmeldung nötig.
+Beim Einspielen bleiben `ratelimit.json` und `uploads/.htaccess` immer erhalten.
+Aktive Dateitypen (PHP, HTML, JavaScript, SVG usw.), unsichere Pfade, Symlinks und
+übergroße Archive werden abgelehnt. Fehlt im Archiv ein `uploads/`-Ordner, bleiben
+die vorhandenen Uploads unangetastet.
 
-Snapshots liegen auf derselben Festplatte und schützen nicht gegen Server- oder Plattenverlust. Die ZIP-Downloads bleiben die Absicherung für den Notfall.
+Snapshots liegen auf derselben Festplatte und schützen nicht vor Server- oder
+Plattenverlust – die ZIP-Downloads sind die eigentliche Notfall-Absicherung.
 
 ## Offline-Modus
-Unter **Admin → Einstellungen → Seite offline** lässt sich das Frontend für Besucher sperren. Alle öffentlichen Seiten antworten dann mit HTTP 503 und einer kurzen Offline-Seite; Assets wie CSS und Uploads bleiben erreichbar. Adminbereich, Login und Einstellungen funktionieren weiter, und angemeldete Nutzer sehen das Frontend als Vorschau. Zum Freischalten den Schalter einfach wieder ausschalten (grün = online, rot = offline).
+
+Unter **Einstellungen → Allgemein → Seite offline** lässt sich das Frontend für
+Besucher sperren. Öffentliche Seiten antworten dann mit HTTP 503 und einer kurzen
+Offline-Seite; Assets wie CSS und Uploads bleiben erreichbar. Adminbereich, Login und
+Einstellungen funktionieren weiter, angemeldete Nutzer sehen das Frontend als
+Vorschau. Zum Freischalten den Schalter wieder ausschalten (grün = online, rot = offline).
+
+## Markdown
+
+Unter **Seiten** lassen sich mehrere `.md`-Dateien gleichzeitig importieren
+(max. 1 MB je Datei, 50 Dateien). Dateiname wird zu Titel und Slug, jede Datei wird
+als Entwurf in der Standardsprache angelegt; YAML-Front-Matter wird entfernt. Der
+Export liefert ein ZIP mit einer `.md`-Datei pro Seite inklusive Front-Matter.
+
+## Anforderungen
+
+- PHP 8.1+ (7.4+ möglich)
+- `ext-dom` (HTML-Bereinigung, Markdown), `ext-mbstring` (UTF-8), `ext-zip` (Backups, Export), `ext-fileinfo` (MIME-Prüfung)
+- Apache mit `mod_rewrite` oder `FallbackResource`
+- Schreibrechte auf `data/` und `data/uploads/`
 
 ## Sicherheit
-Seiteninhalte werden vor dem Speichern und beim Lesen serverseitig durch eine
-HTML-Allowlist bereinigt. Aktive Elemente (`script`, `style`, `object`, `embed`,
-`svg`, Formulare), Event-Handler, `data-mce-*`-Attribute und gefährliche URLs
-werden entfernt. Erlaubte Iframes sind auf bekannte Video-Anbieter beschränkt;
-eigene Hosts lassen sich über den Filter `page_html_iframe_hosts` ergänzen.
 
-TinyMCE ist lokal als 6.8.5 gebündelt. Die 6.x-Reihe erhält keine
-Sicherheitsupdates mehr; die serverseitige Allowlist ist deshalb die
-eigentliche Sicherheitsgrenze. Details und offene Punkte stehen in
-[`SECURITY.md`](SECURITY.md).
+Seiteninhalte laufen vor dem Speichern und beim Lesen durch eine serverseitige
+HTML-Allowlist. Aktive Elemente (`script`, `style`, `object`, `embed`, `svg`,
+Formulare), Event-Handler und gefährliche URLs werden entfernt. Iframes sind auf
+bekannte Video-Anbieter beschränkt; weitere Hosts lassen sich über den Filter
+`page_html_iframe_hosts` ergänzen.
 
-Der Markdown-Import escaped rohes HTML, erlaubt bei Links/Bildern nur
-`http(s)`, `mailto`, `tel` und relative Ziele und übergibt das erzeugte HTML
-ebenfalls an die serverseitige Allowlist.
+Hinzu kommen CSRF-Token in allen Admin-Formularen, `password_hash()` für Passwörter,
+ein Login-Rate-Limit (5 Versuche pro IP in 15 Minuten), gehärtete Session-Cookies und
+eine `.htaccess`, die `data/` sperrt und in `uploads/` die Ausführung aktiver Formate
+verhindert.
+
+TinyMCE ist lokal als 6.8.5 gebündelt und gepatcht; die 6.x-Reihe erhält keine
+Sicherheitsupdates mehr. Die serverseitige Allowlist ist deshalb die eigentliche
+Sicherheitsgrenze. Details und Restrisiko: [`SECURITY.md`](SECURITY.md).
+
+## Grenzen
+
+| Bereich | Limit |
+|---|---|
+| Editor-Upload | 5 MB (Bild/PDF), 50 MB (Video) |
+| Dateimanager | 50 MB bzw. effektives PHP-Limit |
+| Backup-Upload | 256 MB, 5.000 Dateien, 2 GB entpackt |
+| Markdown-Import | 50 Dateien, 1 MB je Datei |
+| Medienbibliothek im Editor | 200 Einträge |
+| Schlagworte | 50 Zeichen, 30 je Seite |
+| Snapshots | 20 Stück |
+
+Weitere Eigenheiten (etwa verwaiste Unterseiten nach dem Umbenennen eines Slugs)
+stehen in [`README_features.md`](README_features.md#22-voraussetzungen--grenzen).
 
 ## Erweiterungen
-- **Themes:** neuer Ordner unter `themes/<name>/` (z. B. `themes/minimal/`). Nur abweichende Templates (z. B. `site/layout.php`, `site/page.php`) müssen angelegt werden; fehlende Dateien fallen automatisch auf `themes/default/` zurück.
-- **Plugins:** Unterordner in `plugins/` mit `plugin.php`. Hooks: `page_saved`, `page_deleted`, `user_saved`, `user_deleted`, `menus_saved`, `settings_saved`; Filter: `site_footer_text`.
+
+- **Themes:** neuer Ordner unter `themes/<name>/`; nur abweichende Templates anlegen, der Rest fällt auf `default` zurück.
+- **Plugins:** Unterordner in `plugins/` mit `plugin.php`, wird beim Start automatisch geladen.
+  - Actions: `page_saved`, `page_deleted`, `user_saved`, `user_deleted`, `menus_saved`, `settings_saved`, `pages_reordered`
+  - Filter: `site_footer_text`, `admin_editor_config`, `admin_files_config`, `page_html_iframe_hosts`
+
+Ein minimales Plugin:
+
+```php
+<?php
+declare(strict_types=1);
+
+add_filter('site_footer_text', function (string $text): string {
+    return $text . ' · Mein Zusatz';
+});
+```
 
 ## Lizenz
+
 MIT
-EOF
