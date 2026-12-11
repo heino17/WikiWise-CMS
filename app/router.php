@@ -506,6 +506,42 @@ function dashboard_data(): array
     $uploadCount = count(admin_files_entries());
     $snapshotCount = function_exists('backup_list_snapshots') ? count(backup_list_snapshots()) : 0;
 
+    $serverInfo = null;
+    if ((current_user()['role'] ?? '') === 'admin') {
+        $freeBytes = @disk_free_space(DATA_DIR);
+        $freeLabel = '';
+        if (is_float($freeBytes) || is_int($freeBytes)) {
+            $freeLabel = $freeBytes >= 1073741824
+                ? number_format($freeBytes / 1073741824, 1, '.', '') . ' GB'
+                : number_format($freeBytes / 1048576, 0, '.', '') . ' MB';
+        }
+        $effectiveUploadMb = max(1, (int)floor(admin_files_effective_max_size(admin_files_config()) / 1048576));
+        $serverInfo = [
+            'php_version' => PHP_VERSION,
+            'sapi' => PHP_SAPI,
+            'php_ini' => (string)(php_ini_loaded_file() ?: '—'),
+            'upload_max' => (string)ini_get('upload_max_filesize'),
+            'post_max' => (string)ini_get('post_max_size'),
+            'max_file_uploads' => (string)ini_get('max_file_uploads'),
+            'effective_upload_mb' => $effectiveUploadMb,
+            'memory_limit' => (string)ini_get('memory_limit'),
+            'max_execution_time' => (string)ini_get('max_execution_time') . 's',
+            'software' => (string)($_SERVER['SERVER_SOFTWARE'] ?? '—'),
+            'https' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+                || strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https',
+            'extensions' => [
+                'zip' => extension_loaded('zip') && class_exists('ZipArchive'),
+                'fileinfo' => extension_loaded('fileinfo'),
+                'mbstring' => extension_loaded('mbstring'),
+                'dom' => extension_loaded('dom'),
+                'gd' => extension_loaded('gd'),
+            ],
+            'data_writable' => is_writable(DATA_DIR),
+            'uploads_writable' => is_writable(DATA_DIR . '/uploads'),
+            'disk_free' => $freeLabel,
+        ];
+    }
+
     return [
         'page_count' => count($pages),
         'user_count' => count($users),
@@ -516,6 +552,7 @@ function dashboard_data(): array
         'menu_by_lang' => $menuByLang,
         'upload_count' => $uploadCount,
         'snapshot_count' => $snapshotCount,
+        'server_info' => $serverInfo,
         'settings' => $settings,
         'recent' => array_slice($pages, 0, 5, true),
     ];

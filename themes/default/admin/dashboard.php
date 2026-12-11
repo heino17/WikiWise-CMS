@@ -72,3 +72,54 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
         <?php endif; ?>
     </div>
 </div>
+
+<?php if ($isAdmin && is_array($server_info ?? null)): $si = $server_info; ?>
+<section class="card card-server" aria-labelledby="server-info-heading">
+    <h2 id="server-info-heading" class="card-server-title"><?= e(t('server_info')) ?></h2>
+    <dl class="server-info-grid">
+        <div>
+            <dt><?= e(t('server_php')) ?></dt>
+            <dd><code><?= e($si['php_version']) ?></code> · <code><?= e($si['sapi']) ?></code></dd>
+        </div>
+        <div>
+            <dt><?= e(t('server_uploads')) ?></dt>
+            <dd>
+                <code>upload_max_filesize: <?= e($si['upload_max']) ?></code> ·
+                <code>post_max_size: <?= e($si['post_max']) ?></code> ·
+                max <?= (int)$si['effective_upload_mb'] ?> MB
+                (<?= e($si['max_file_uploads']) ?> Files)
+            </dd>
+        </div>
+        <div>
+            <dt><?= e(t('server_limits')) ?></dt>
+            <dd><code>memory_limit: <?= e($si['memory_limit']) ?></code> · <code>max_execution_time: <?= e($si['max_execution_time']) ?></code></dd>
+        </div>
+        <div>
+            <dt><?= e(t('server_software')) ?></dt>
+            <dd><?= e($si['software']) ?> · <code><?= $si['https'] ? 'HTTPS' : 'HTTP' ?></code></dd>
+        </div>
+        <div>
+            <dt><?= e(t('server_ini')) ?></dt>
+            <dd><code class="server-info-path"><?= e($si['php_ini']) ?></code></dd>
+        </div>
+        <div>
+            <dt><?= e(t('server_storage')) ?></dt>
+            <dd>
+                <span class="server-pill <?= $si['data_writable'] ? 'is-ok' : 'is-warn' ?>">data/ <?= e($si['data_writable'] ? t('server_writable') : t('server_not_writable')) ?></span>
+                <span class="server-pill <?= $si['uploads_writable'] ? 'is-ok' : 'is-warn' ?>">uploads/ <?= e($si['uploads_writable'] ? t('server_writable') : t('server_not_writable')) ?></span>
+                <?php if ($si['disk_free'] !== ''): ?>
+                    <span class="server-pill"><?= e($si['disk_free']) ?> <?= e(t('server_disk_free')) ?></span>
+                <?php endif; ?>
+            </dd>
+        </div>
+        <div class="server-info-wide">
+            <dt><?= e(t('server_extensions')) ?></dt>
+            <dd class="server-pills">
+                <?php foreach ($si['extensions'] as $extName => $loaded): ?>
+                    <span class="server-pill <?= $loaded ? 'is-ok' : 'is-warn' ?>"><?= $loaded ? '✓' : '✗' ?> <?= e($extName) ?></span>
+                <?php endforeach; ?>
+            </dd>
+        </div>
+    </dl>
+</section>
+<?php endif; ?>

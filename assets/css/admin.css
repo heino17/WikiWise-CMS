@@ -104,6 +104,58 @@ a { color: var(--accent-color, #b8860b); }
 .card-label { color: var(--text-muted, #8b7355); margin-top: .2rem; font-size: .92rem; }
 .card-meta { color: var(--text-secondary, #6b5744); font-size: .82rem; margin-top: .3rem; }
 .card a { display: inline-block; margin-top: auto; padding-top: .65rem; font-size: .9rem; }
+.card-server { margin: 1.25rem 0 0; text-align: left; }
+.card-server-title { margin: 0 0 .85rem; font-size: 1.05rem; color: var(--text-primary, #3d2f1f); }
+.server-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: .75rem 1.25rem;
+    margin: 0;
+}
+.server-info-grid > div { min-width: 0; }
+.server-info-grid .server-info-wide { grid-column: 1 / -1; }
+.server-info-grid dt {
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--text-muted, #8b7355);
+    margin: 0 0 .2rem;
+}
+.server-info-grid dd {
+    margin: 0;
+    font-size: .88rem;
+    line-height: 1.45;
+    color: var(--text-primary, #3d2f1f);
+    overflow-wrap: anywhere;
+}
+.server-info-grid code {
+    font-size: .83rem;
+    padding: .08rem .32rem;
+    border-radius: 4px;
+    background: var(--bg-primary, #f7f2e9);
+}
+.server-pills { display: flex; flex-wrap: wrap; gap: .35rem; }
+.server-pill {
+    display: inline-block;
+    padding: .15rem .5rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 500;
+    background: var(--bg-primary, #f7f2e9);
+    border: 1px solid var(--border-color, #e0d8c8);
+    color: var(--text-secondary, #6b5744);
+}
+.server-pill.is-ok {
+    border-color: color-mix(in srgb, #2e7d32 40%, var(--border-color, #e0d8c8));
+    color: #2e7d32;
+}
+.server-pill.is-warn {
+    border-color: color-mix(in srgb, var(--danger-color, #c0392b) 45%, var(--border-color, #e0d8c8));
+    color: var(--danger-color, #c0392b);
+}
+body.dark-mode .server-pill.is-ok { color: #81c784; }
+body.dark-mode .server-pill.is-warn { color: #ef9a9a; }
 .table { width: 100%; border-collapse: collapse; background: var(--bg-secondary, #fff); border-radius: 8px; overflow: hidden; }
 .table th, .table td { padding: .6rem .75rem; border-bottom: 1px solid var(--border-color, #e0d8c8); text-align: left; vertical-align: top; }
 .table th { background: var(--table-header-bg, var(--bg-hover, #f0ebe0)); }
