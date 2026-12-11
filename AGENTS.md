@@ -63,6 +63,7 @@ Alle Requests → `index.php` (via .htaccess). `request_path()` ermittelt Pfad r
   - **MINOR** bei neuen Funktionen (abwärtskompatibel),
   - **PATCH** bei Fehlerbehebungen, UI-Politur und reiner Doku.
 - **Bei jeder funktionalen Änderung ans Hochzählen denken!** Nach dem Bump zusätzlich `README.md` („Version“) und `README_features.md` („Version“) aktualisieren; die Version gehört mit ins Commit.
+- Jede Version bekommt einen Eintrag in `CHANGELOG.md` (Keep-a-Changelog-Stil): neue Punkte unter `[Unreleased]` sammeln und beim Bump als `## [x.y.z] – YYYY-MM-DD` abschließen.
 - Aktuell: **1.0.0** – erste offizielle Version nach Abschluss aller drei Phasen.
 
 ## Deploy

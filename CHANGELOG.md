@@ -1,0 +1,49 @@
+# Changelog
+
+Alle nennenswerten Änderungen an **WikiWise CMS**. Das Format orientiert sich an
+[Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionierung folgt
+[SemVer](https://semver.org/lang/de/). Die ausführliche Bedienungsdokumentation steht
+in [`README_features.md`](README_features.md).
+
+## [Unreleased]
+
+## [1.0.0] – 2026-12-11
+
+Erste offizielle Version nach Abschluss aller drei Entwicklungsphasen.
+
+### Hinzugefügt
+
+**Inhalte**
+- Seiten anlegen, bearbeiten, duplizieren, als Entwurf speichern oder veröffentlichen
+- WYSIWYG-Editor TinyMCE 6.8.5 (lokal gebündelt, ohne externe Aufrufe)
+- Upload von Bildern, Videos und PDFs direkt im Editor inkl. Medienbibliothek und internem Link-Picker
+- Schlagworte pro Seite, zentrale Verwaltung mit Umbenennen, Zusammenführen und Entfernen
+- Seitenbaum per Drag & Drop oder Tastatur, Autosave und beliebige Verschachtelung
+- Markdown-Import (mehrere Dateien) und Markdown-Export als ZIP
+- Fluss-Ansicht aller veröffentlichten Seiten einer Sprache, filterbar und druckbar
+
+**Darstellung**
+- Vier Themes: `default`, `minimal`, `editorial`, `docs` (mit Fallback auf `default`)
+- Acht Farbwelten plus eigene Farben, Hell/Dunkel-Umschalter, Hintergrundbilder und Texturen
+- Menüs für Header, Sidebar und Footer, sprachabhängig und verschachtelbar
+- Mehrsprachige Seiten mit Übersetzungsverweisen und Sprachumschalter
+- Cookie-Hinweis mit notwendigen und optionalen Kategorien
+
+**Verwaltung**
+- Rollen **Admin** und **Editor** mit Kontosperre und Schutz des letzten Admins
+- Benutzer- und Dateiverwaltung inklusive Suche, Vorschau und Duplikaterkennung
+- Einstellungen für Titel, Slogan, Logo, Startseite, Layout, Theme, Farben und Sprachen
+- Server-Snapshots, Daten- und Komplett-Backup als ZIP sowie Wiederherstellung per Upload
+- Offline-Modus für Besucher bei weiter nutzbarem Adminbereich
+- Admin-Dashboard mit Website-Status und Server-/PHP-Umgebung (nur Admins)
+
+**Erweiterbarkeit & Sicherheit**
+- Plugins mit Actions und Filtern, eigene Themes ohne Core-Änderungen
+- Serverseitige HTML-Allowlist beim Schreiben und Lesen von Seiteninhalten
+- CSRF-Token in allen Admin-Formularen, `password_hash()`, Login-Rate-Limit und gehärtete Sessions
+- Upload-Validierung (MIME, Größe, Zufallsnamen), gesperrte aktive Dateitypen und schützende `.htaccess`
+
+**Technik**
+- Dateibasiertes CMS ohne Datenbank; alle Daten als JSON in `data/`
+- Atomare Schreibvorgänge mit `flock` und `rename`
+- Keine externen Abhängigkeiten oder Frameworks
