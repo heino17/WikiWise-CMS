@@ -115,8 +115,9 @@ $pageWidth = (int)($settings['page_width'] ?? 1169);
 if ($pageWidth < 320 || $pageWidth > 2400) {
     $pageWidth = 1169;
 }
+$sidebarWidthCss = $sidebarAdmin ? ('calc(' . $sidebarWidth . 'px + 1.45rem)') : ($sidebarWidth . 'px');
 $bodyStyle = trim($customStyle, " ;");
-$bodyStyle .= ($bodyStyle !== '' ? '; ' : '') . '--sidebar-width: ' . $sidebarWidth . 'px';
+$bodyStyle .= ($bodyStyle !== '' ? '; ' : '') . '--sidebar-width: ' . $sidebarWidthCss;
 $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
 ?>
 <body class="<?= e($bodyClass) ?>" style="<?= e($bodyStyle) ?>">
