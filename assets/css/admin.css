@@ -15,7 +15,7 @@ a { color: var(--accent-color, #b8860b); }
    Sticky + feste Viewport-Höhe, damit die unteren Bedienelemente (Modus/Sprache)
    auch auf langen Seiten ohne Scrollen erreichbar bleiben. */
 .admin-sidebar {
-    width: 220px;
+    width: 260px;
     background: var(--bg-secondary, #fff);
     color: var(--text-primary, #3d2f1f);
     border-right: 1px solid var(--border-color, #e0d8c8);
@@ -110,9 +110,11 @@ a { color: var(--accent-color, #b8860b); }
 .table .page-lang { white-space: nowrap; font-size: 1.1rem; line-height: 1.2; }
 /* Seitenliste: Suche, sortierbare Spalten und Startseiten-Markierung. */
 .pages-actions { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
-.pages-tools { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; margin: 1rem 0 .6rem; }
+.pages-tools { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin: 1rem 0 .6rem; }
+.pages-tools .pages-lang-filter { flex: 0 0 auto; width: auto; min-width: 9.5rem; margin: 0; }
 .pages-tools .pages-search { flex: 1 1 16rem; margin: 0; }
-.pages-count { padding-bottom: .55rem; color: var(--text-muted, #8b7355); font-size: .85rem; }
+.pages-tools .pages-search input { margin: 0; }
+.pages-count { color: var(--text-muted, #8b7355); font-size: .85rem; white-space: nowrap; }
 .pages-table .sortable-th { padding: 0; }
 .table-sort {
     display: flex;

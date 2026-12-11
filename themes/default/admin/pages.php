@@ -4,6 +4,13 @@ $pageLangNames = ['de' => 'Deutsch', 'en' => 'American'];
 $homeSlug = (string)($settings['home_slug'] ?? '');
 $pageCount = count($pages ?? []);
 $hasTags = !empty(all_page_tags($pages ?? []));
+$filterLangs = available_langs();
+foreach (($pages ?? []) as $pg) {
+    $pl = (string)($pg['lang'] ?? 'de');
+    if ($pl !== '' && !in_array($pl, $filterLangs, true)) {
+        $filterLangs[] = $pl;
+    }
+}
 $lower = static function (string $value): string {
     return function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : strtolower($value);
 };
@@ -16,6 +23,12 @@ $lower = static function (string $value): string {
     <?php endif; ?>
 </p>
 <div class="pages-tools">
+    <select class="pages-lang-filter" data-pages-lang-filter aria-label="<?= e(t('pages_filter_lang')) ?>">
+        <option value=""><?= e(t('all_languages')) ?></option>
+        <?php foreach ($filterLangs as $fl): ?>
+            <option value="<?= e($fl) ?>"><?= e(lang_label($fl)) ?></option>
+        <?php endforeach; ?>
+    </select>
     <label class="pages-search">
         <input type="search" data-pages-search placeholder="<?= e(t('pages_search')) ?>" aria-label="<?= e(t('pages_search')) ?>">
     </label>
@@ -56,6 +69,7 @@ $lower = static function (string $value): string {
         <tr class="<?= $isHome ? 'is-home' : '' ?>" data-page-row
             data-title="<?= e($pageTitle) ?>"
             data-slug="<?= e((string)$slug) ?>"
+            data-lang="<?= e($pageLang) ?>"
             data-language="<?= e($pageLangName) ?>"
             data-status="<?= e($statusLabel) ?>"
             data-menu="<?= e($menuLabel) ?>"
@@ -100,6 +114,7 @@ $lower = static function (string $value): string {
 
     var tbody = table.tBodies[0];
     var rows = Array.prototype.slice.call(tbody.querySelectorAll('[data-page-row]'));
+    var langFilter = document.querySelector('[data-pages-lang-filter]');
     var search = document.querySelector('[data-pages-search]');
     var count = document.querySelector('[data-pages-count]');
     var noResults = document.querySelector('[data-pages-no-results]');
@@ -111,15 +126,19 @@ $lower = static function (string $value): string {
 
     function applySearch() {
         var query = search ? search.value.trim().toLowerCase() : '';
+        var selectedLang = langFilter ? langFilter.value : '';
         var visible = 0;
         rows.forEach(function (row) {
             var haystack = (row.dataset.search || '').toLowerCase();
-            var show = query === '' || haystack.indexOf(query) !== -1;
+            var langOk = selectedLang === '' || (row.dataset.lang || '') === selectedLang;
+            var textOk = query === '' || haystack.indexOf(query) !== -1;
+            var show = langOk && textOk;
             row.hidden = !show;
             if (show) visible++;
         });
+        var filtered = query !== '' || selectedLang !== '';
         if (count) {
-            count.textContent = query === ''
+            count.textContent = !filtered
                 ? rows.length + ' ' + countLabel
                 : visible + ' / ' + rows.length + ' ' + countLabel;
         }
@@ -167,6 +186,9 @@ $lower = static function (string $value): string {
 
     if (search) {
         search.addEventListener('input', applySearch);
+    }
+    if (langFilter) {
+        langFilter.addEventListener('change', applySearch);
     }
     applySearch();
 })();

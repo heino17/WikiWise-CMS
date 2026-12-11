@@ -351,4 +351,6 @@ return [
     'tag_not_found' => 'Tag was not found on any page.',
     'files_dropzone_label' => 'Drag & drop files here or click to browse',
     'files_dropzone_selected' => '%d file(s) selected',
+    'all_languages' => 'All languages',
+    'pages_filter_lang' => 'Filter by language',
 ];

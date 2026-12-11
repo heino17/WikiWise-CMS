@@ -361,4 +361,6 @@ return [
     'tag_not_found' => 'Schlagwort wurde auf keiner Seite gefunden.',
     'files_dropzone_label' => 'Dateien hierher ziehen oder zum Auswählen klicken',
     'files_dropzone_selected' => '%d Datei(en) ausgewählt',
+    'all_languages' => 'Alle Sprachen',
+    'pages_filter_lang' => 'Nach Sprache filtern',
 ];
