@@ -5,6 +5,10 @@ define('ROOT', __DIR__ . '/..');
 define('DATA_DIR', ROOT . '/data');
 define('APP_DIR', ROOT . '/app');
 
+// Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
+// siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
+define('WIKIWISE_VERSION', '1.0.0');
+
 if (!is_dir(DATA_DIR)) {
     mkdir(DATA_DIR, 0755, true);
 }

@@ -374,4 +374,5 @@ return [
     'server_writable' => 'schreibbar',
     'server_not_writable' => 'nicht schreibbar',
     'server_disk_free' => 'frei',
+    'version' => 'Version',
 ];
