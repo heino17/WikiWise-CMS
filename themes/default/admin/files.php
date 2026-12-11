@@ -24,7 +24,7 @@ $typeLabels = [
             <button type="submit"><?= e(t('files_upload')) ?></button>
         </div>
     </form>
-    <p class="hint"><?= e(t('files_hint')) ?> <?= e(t('files_max_size')) ?>: <?= (int)($config['maxSize'] / 1048576) ?> MB.</p>
+    <p class="hint"><?= e(t('files_hint')) ?> <?= e(t('files_max_size')) ?>: <?= max(1, (int)floor(admin_files_effective_max_size($config) / 1048576)) ?> MB.</p>
 </details>
 
 <div class="files-tools">
