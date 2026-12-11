@@ -204,8 +204,10 @@ body.theme-minimal .site-footer {
 }
 .minimal-footer-links {
   display: flex;
-  flex-direction: column;
-  gap: .35rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1.1rem;
 }
 body.theme-minimal .minimal-footer-links a {
   margin: 0;
