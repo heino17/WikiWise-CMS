@@ -359,4 +359,6 @@ return [
     'tag_renamed' => 'Schlagwort „%s“ in „%s“ geändert (%d Seiten aktualisiert).',
     'tag_deleted' => 'Schlagwort „%s“ von %d Seiten entfernt.',
     'tag_not_found' => 'Schlagwort wurde auf keiner Seite gefunden.',
+    'files_dropzone_label' => 'Dateien hierher ziehen oder zum Auswählen klicken',
+    'files_dropzone_selected' => '%d Datei(en) ausgewählt',
 ];

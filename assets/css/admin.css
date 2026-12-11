@@ -688,9 +688,55 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 }
 .files-upload summary { font-weight: 600; cursor: pointer; }
 .files-upload-form { margin-top: .75rem; }
-.files-upload-row { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; }
-.files-upload-row .files-file { flex: 1 1 18rem; min-width: 0; margin: 0; }
-.files-upload-row button { margin: 0; }
+.files-upload-row { display: flex; gap: .75rem; align-items: stretch; flex-wrap: wrap; }
+.files-dropzone {
+    position: relative;
+    flex: 1 1 20rem;
+    min-width: 0;
+    margin: 0;
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    text-align: center;
+    border: 2px dashed var(--border-color, #e0d8c8);
+    border-radius: 10px;
+    background: var(--bg-primary, #f7f2e9);
+    color: var(--text-secondary, #6b5744);
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+.files-dropzone:hover,
+.files-dropzone:focus-within,
+.files-dropzone.is-dragover {
+    border-color: var(--accent-color, #b8860b);
+    background: var(--bg-hover, #f0ebe0);
+    color: var(--text-primary, #3d2f1f);
+}
+.files-dropzone.is-dragover {
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent-color, #b8860b) 25%, transparent);
+}
+.files-dropzone-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    margin: 0;
+}
+.files-dropzone-icon { font-size: 1.5rem; line-height: 1; }
+.files-dropzone-text { font-weight: 500; font-size: .95rem; }
+.files-dropzone-selected {
+    font-size: .84rem;
+    color: var(--accent-color, #b8860b);
+    font-weight: 500;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.files-upload-row button { margin: 0; align-self: center; }
 .files-upload .hint { margin-bottom: 0; }
 .files-tools { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; margin: 1rem 0 .6rem; }
 .files-tools .files-search { flex: 1 1 16rem; margin: 0; }

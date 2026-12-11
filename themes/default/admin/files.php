@@ -15,8 +15,11 @@ $typeLabels = [
     <form method="post" action="<?= e(url('admin/files/upload')) ?>" enctype="multipart/form-data" class="files-upload-form">
         <?= csrf_field() ?>
         <div class="files-upload-row">
-            <label class="files-file"><?= e(t('files_upload_selected')) ?>
-                <input type="file" name="files[]" multiple required>
+            <label class="files-dropzone" data-files-dropzone>
+                <input type="file" name="files[]" multiple required class="files-dropzone-input" data-files-input>
+                <span class="files-dropzone-icon" aria-hidden="true">⬆️</span>
+                <span class="files-dropzone-text"><?= e(t('files_dropzone_label')) ?></span>
+                <span class="files-dropzone-selected" data-files-selected hidden></span>
             </label>
             <button type="submit"><?= e(t('files_upload')) ?></button>
         </div>
@@ -108,6 +111,65 @@ $typeLabels = [
 <script>
 (function () {
     'use strict';
+    const dropzone = document.querySelector('[data-files-dropzone]');
+    const fileInput = document.querySelector('[data-files-input]');
+    const fileSelected = document.querySelector('[data-files-selected]');
+    const selectedTpl = <?= json_encode(t('files_dropzone_selected'), JSON_UNESCAPED_UNICODE) ?>;
+
+    function updateSelectedLabel() {
+        if (!fileInput || !fileSelected) return;
+        const list = fileInput.files ? Array.from(fileInput.files) : [];
+        if (list.length === 0) {
+            fileSelected.textContent = '';
+            fileSelected.hidden = true;
+            return;
+        }
+        const names = list.slice(0, 4).map(function (f) { return f.name; }).join(', ');
+        const suffix = list.length > 4 ? ', …' : '';
+        fileSelected.textContent = selectedTpl.replace('%d', String(list.length)) + ': ' + names + suffix;
+        fileSelected.hidden = false;
+    }
+
+    if (dropzone && fileInput) {
+        let dragDepth = 0;
+        fileInput.addEventListener('change', updateSelectedLabel);
+        dropzone.addEventListener('dragenter', function (e) {
+            e.preventDefault();
+            dragDepth++;
+            dropzone.classList.add('is-dragover');
+        });
+        dropzone.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            if (e.dataTransfer) {
+                e.dataTransfer.dropEffect = 'copy';
+            }
+            dropzone.classList.add('is-dragover');
+        });
+        dropzone.addEventListener('dragleave', function (e) {
+            e.preventDefault();
+            dragDepth = Math.max(0, dragDepth - 1);
+            if (dragDepth === 0) {
+                dropzone.classList.remove('is-dragover');
+            }
+        });
+        dropzone.addEventListener('drop', function (e) {
+            e.preventDefault();
+            dragDepth = 0;
+            dropzone.classList.remove('is-dragover');
+            if (!e.dataTransfer || !e.dataTransfer.files || e.dataTransfer.files.length === 0) {
+                return;
+            }
+            if (typeof DataTransfer === 'function') {
+                const dt = new DataTransfer();
+                Array.from(e.dataTransfer.files).forEach(function (file) {
+                    dt.items.add(file);
+                });
+                fileInput.files = dt.files;
+            }
+            updateSelectedLabel();
+        });
+    }
+
     const search = document.querySelector('[data-files-search]');
     const rows = Array.from(document.querySelectorAll('[data-file-row]'));
     const noResults = document.querySelector('[data-files-no-results]');
