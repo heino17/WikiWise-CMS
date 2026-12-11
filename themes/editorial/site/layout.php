@@ -425,8 +425,12 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
             rootStyle.setProperty('--sidebar-top', top + 'px');
         };
         syncSidebarTop();
+        window.addEventListener('load', syncSidebarTop);
         window.addEventListener('scroll', syncSidebarTop, { passive: true });
         window.addEventListener('resize', syncSidebarTop);
+        if (typeof ResizeObserver === 'function') {
+            new ResizeObserver(syncSidebarTop).observe(header);
+        }
     }
 
     // Das aufgeklappte Menue samt seiner Untermenues so verschieben, dass
