@@ -332,6 +332,7 @@ return [
     'texture_dots' => 'Dot grid (content & sidebar)',
     'textures_hint' => 'Subtle patterns from the active color palette (automatically adapt to light and dark mode).',
     'tags' => 'Tags',
+    'edit_tags' => 'Edit tags',
     'tags_hint' => 'Changes apply to all affected pages at once. Renaming a tag to an existing one automatically merges them without duplicates.',
     'tags_search' => 'Search tags or pages …',
     'tags_count' => 'tags',

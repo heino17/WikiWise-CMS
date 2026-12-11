@@ -3,12 +3,18 @@ $pageLangFlags = ['de' => '🇩🇪', 'en' => '🇺🇸'];
 $pageLangNames = ['de' => 'Deutsch', 'en' => 'American'];
 $homeSlug = (string)($settings['home_slug'] ?? '');
 $pageCount = count($pages ?? []);
+$hasTags = !empty(all_page_tags($pages ?? []));
 $lower = static function (string $value): string {
     return function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : strtolower($value);
 };
 ?>
 <h1><?= e(t('pages')) ?></h1>
-<p><a class="btn" href="<?= e(url('admin/pages/new')) ?>"><?= e(t('new_page')) ?></a></p>
+<p class="pages-actions">
+    <a class="btn" href="<?= e(url('admin/pages/new')) ?>"><?= e(t('new_page')) ?></a>
+    <?php if ($hasTags): ?>
+        <a class="btn secondary" href="<?= e(url('admin/tags')) ?>"><?= e(t('edit_tags')) ?></a>
+    <?php endif; ?>
+</p>
 <div class="pages-tools">
     <label class="pages-search">
         <input type="search" data-pages-search placeholder="<?= e(t('pages_search')) ?>" aria-label="<?= e(t('pages_search')) ?>">

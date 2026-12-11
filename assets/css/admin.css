@@ -109,6 +109,7 @@ a { color: var(--accent-color, #b8860b); }
 .table th { background: var(--table-header-bg, var(--bg-hover, #f0ebe0)); }
 .table .page-lang { white-space: nowrap; font-size: 1.1rem; line-height: 1.2; }
 /* Seitenliste: Suche, sortierbare Spalten und Startseiten-Markierung. */
+.pages-actions { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
 .pages-tools { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; margin: 1rem 0 .6rem; }
 .pages-tools .pages-search { flex: 1 1 16rem; margin: 0; }
 .pages-count { padding-bottom: .55rem; color: var(--text-muted, #8b7355); font-size: .85rem; }

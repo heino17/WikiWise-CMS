@@ -342,6 +342,7 @@ return [
     'texture_dots' => 'Punktraster (Inhalt & Sidebar)',
     'textures_hint' => 'Dezente Muster aus der aktiven Farbwelt (passen sich automatisch an Hell- und Dunkel-Modus an).',
     'tags' => 'Schlagworte',
+    'edit_tags' => 'Schlagworte bearbeiten',
     'tags_hint' => 'Änderungen wirken sich sofort auf alle betroffenen Seiten aus. Benennst du ein Schlagwort in ein bereits vorhandenes um, werden beide automatisch ohne Doppelte zusammengeführt.',
     'tags_search' => 'Schlagworte oder Seiten durchsuchen …',
     'tags_count' => 'Schlagworte',
