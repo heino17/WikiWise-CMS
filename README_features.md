@@ -1,0 +1,571 @@
+# WikiWise CMS – Funktionen & Bedienung
+
+Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
+
+- **Stand:** Dezember 2026
+- **System:** dateibasiertes PHP-CMS ohne Datenbank
+- **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
+
+---
+
+## Inhalt
+
+1. [Grundprinzip & Datenhaltung](#1-grundprinzip--datenhaltung)
+2. [Installation & erster Login](#2-installation--erster-login)
+3. [Anmeldung, Rollen, Kontosperre](#3-anmeldung-rollen-kontosperre)
+4. [Admin-Dashboard](#4-admin-dashboard)
+5. [Seitenverwaltung](#5-seitenverwaltung)
+6. [Seiten-Editor (TinyMCE)](#6-seiten-editor-tinymce)
+7. [Schlagworte](#7-schlagworte)
+8. [Seitenstruktur & Menüs](#8-seitenstruktur--menüs)
+9. [Dateien (Upload-Ordner)](#9-dateien-upload-ordner)
+10. [Einstellungen](#10-einstellungen)
+11. [Farbwelten, Hell/Dunkel, Hintergründe](#11-farbwelten-hell-dunkel-hintergründe)
+12. [Sprachen & Mehrsprachigkeit](#12-sprachen--mehrsprachigkeit)
+13. [Fluss-Ansicht](#13-fluss-ansicht)
+14. [Frontend-Bedienung](#14-frontend-bedienung)
+15. [Themes](#15-themes)
+16. [Cookie-Hinweis](#16-cookie-hinweis)
+17. [Sicherung & Wiederherstellung](#17-sicherung--wiederherstellung)
+18. [Offline-Modus](#18-offline-modus)
+19. [Markdown-Import & -Export](#19-markdown-import--export)
+20. [Plugins, Hooks & Filter](#20-plugins-hooks--filter)
+21. [Sicherheitsverhalten (Kurzfassung)](#21-sicherheitsverhalten-kurzfassung)
+22. [Voraussetzungen & Grenzen](#22-voraussetzungen--grenzen)
+
+---
+
+## 1. Grundprinzip & Datenhaltung
+
+- Kein Datenbank-Server: Seiten, Benutzer, Menüs, Einstellungen liegen als JSON-Dateien in `data/`.
+- Schreibvorgänge sind atomar (temporäre Datei + `flock` + `rename`), damit bei parallelen Zugriffen keine halben Dateien entstehen.
+- `data/` ist per `.htaccess` gesperrt – **außer** `data/uploads/` (öffentlich lesbar).
+- Alle Ausgaben werden escaped (`e()`), Seiteninhalte zusätzlich serverseitig bereinigt (HTML-Allowlist).
+
+| Datei / Ordner | Inhalt |
+|---|---|
+| `data/pages.json` | Alle Seiten inkl. Inhalt, Status, Sprache, Tags, Struktur |
+| `data/users.json` | Benutzer mit Passwort-Hash, Rolle, E-Mail, Sperrstatus |
+| `data/menus.json` | Menü-Zuordnung und Labels (Header/Sidebar/Footer) |
+| `data/settings.json` | Globale Einstellungen |
+| `data/ratelimit.json` | Login-Versuche pro IP (Laufzeitdaten) |
+| `data/uploads/` | Medien & Dateien (mit schützender `.htaccess`) |
+| `data/snapshots/` | Server-Snapshots (ZIP, per `.htaccess` gesperrt) |
+
+---
+
+## 2. Installation & erster Login
+
+1. Projektordner in den Webroot kopieren (z. B. `/cms-wikiwise/`).
+2. URL im Browser öffnen. Solange **kein Benutzer** existiert, leitet das System automatisch auf den Installer (`/admin/install`) um – jeder andere Pfad ebenfalls.
+3. Installer-Formular ausfüllen:
+   - **Seitentitel** (Standard: „WikiWise CMS“)
+   - **Benutzername** (Pflicht)
+   - **E-Mail** (optional)
+   - **Passwort** + **Passwort wiederholen** (mind. 8 Zeichen, müssen übereinstimmen)
+4. Nach dem Absenden wird der erste **Admin** angelegt und automatisch:
+   - eine Startseite `home` (Titel „Startseite“, Sprache Deutsch, **veröffentlicht**, im Header-Menü als „Start“),
+   - ein Header-Menü mit dieser Seite,
+   - die Einstellungen mit dem gewählten Seitentitel gespeichert.
+5. Weiterleitung zum Login unter `/admin/login`.
+
+> Der Installer ist nur erreichbar, solange `users.json` leer ist. Danach greift der normale Login.
+
+---
+
+## 3. Anmeldung, Rollen, Kontosperre
+
+**Login** (`/admin/login`)
+- Benutzername + Passwort, CSRF-geschützt.
+- **Rate-Limit:** max. 5 Fehlversuche pro IP in 15 Minuten; danach „Zu viele Versuche“.
+- Gesperrte Konten werden mit eigener Meldung abgewiesen.
+- Nach erfolgreichem Login Begrüßungs-Flash und Weiterleitung ins Dashboard.
+
+**Logout** (`/admin/logout`) beendet die Sitzung, startet eine frische anonyme Session (damit die Abmelde-Meldung erscheint) und leitet auf die Startseite.
+
+**Rollen**
+- **admin:** alles – Seiten, Menüs, Benutzer, Dateien, Einstellungen, Sicherung.
+- **editor:** Seiten anlegen/bearbeiten/löschen, Schlagworte, Markdown-Import/-Export. **Kein** Zugriff auf Menüs, Benutzer, Dateien, Einstellungen, Sicherung (dort 403).
+
+**Sperren**
+- Nur Admins dürfen andere Benutzer sperren/entsperren.
+- **Administratoren sind nie sperrbar** (Schalter ist deaktiviert, „Geschützt“).
+- Eine Sperre wirkt **sofort**, auch für bereits laufende Sitzungen (Prüfung bei jedem Admin-Request).
+- Der eigene Account kann nicht gelöscht werden; der **letzte Admin** kann nicht gelöscht werden.
+
+**Passwortregeln:** mind. 8 Zeichen (Installer und Benutzerformular). Beim Bearbeiten ist ein leeres Passwortfeld „unverändert“.
+
+---
+
+## 4. Admin-Dashboard
+
+`/admin` zeigt Karten und (nur für Admins) Serverinformationen.
+
+**Karten**
+- **Website-Status:** Online / Offline (Link zu Einstellungen).
+- **Aktuelle Startseite:** Titel + Slug, Link „Seite ansehen“.
+- **Seiten:** Anzahl, Link zur Seitenliste.
+- **Menü-Einträge:** Gesamtzahl + Aufschlüsselung je Sprache.
+- **Dateien (/uploads):** Anzahl, Link zur Dateiverwaltung.
+- **Server-Snapshots:** Anzahl, Link zur Sicherung.
+- **Benutzer:** Anzahl, Link zur Benutzerverwaltung.
+
+**Server & PHP-Umgebung (nur Admin)**
+- PHP-Version und SAPI, geladene `php.ini`
+- Upload-Limits: `upload_max_filesize`, `post_max_size`, `max_file_uploads`, effektives Upload-Limit in MB
+- `memory_limit`, `max_execution_time`
+- Webserver-Software und HTTP/HTTPS-Erkennung (inkl. Reverse-Proxy via `X-Forwarded-Proto`)
+- Schreibbarkeit von `data/` und `data/uploads/`, freier Speicherplatz
+- Verfügbare Erweiterungen: `zip`, `fileinfo`, `mbstring`, `dom`, `gd` (✓/✗)
+
+Die Admin-Sidebar zeigt: Dashboard, Seiten, (Admin:) Menüs, Benutzer, Dateien, Einstellungen, Sicherung, „Seite ansehen“, Logout, Sprachumschalter und den Hell/Dunkel-Umschalter.
+
+---
+
+## 5. Seitenverwaltung
+
+`/admin/pages`
+
+### Seitenliste
+- Tabelle mit Titel, Slug, Sprach-Flagge, Status, Menü (Ja/Nein) und Aktionen.
+- **Suche** (Titel, Slug, Sprache, Status, Menülabel) und **Sprachfilter**.
+- **Sortierung** per Klick auf die Spaltenköpfe (auf-/absteigend, ▲/▼).
+- Trefferzähler „x / y Seiten“, Leerzustand bei null Treffern.
+- Startseite ist mit 🏠 markiert.
+- Aktionen je Zeile: **Ansehen** (neuer Tab), **Bearbeiten**, **Löschen** (mit Bestätigung).
+- Button **Neue Seite**, und – falls Schlagworte existieren – **Schlagworte bearbeiten**.
+- Darunter aufklappbar: **Markdown-Import** und **Markdown-Export** (siehe Abschnitt 19).
+
+### Seite anlegen/bearbeiten
+`/admin/pages/new` bzw. `/admin/pages/edit?slug=…`
+
+| Feld | Bedeutung |
+|---|---|
+| **Titel** | Pflicht. Ohne Slug wird daraus der Slug erzeugt. |
+| **Slug (URL)** | URL-Kürzel; leer = aus Titel. Wird normalisiert (klein, Bindestriche). `fluss` ist reserviert. |
+| **Übergeordnete Seite** | Slug der Elternseite (Vorschlagsliste, gefiltert nach gewählter Sprache). Leer = oberste Ebene. |
+| **Status** | Entwurf / Veröffentlicht. Entwürfe sind öffentlich 404, für Angemeldete sichtbar. |
+| **Sprache** | Seite gehört zu einer aktiven Sprache. |
+| **Seitentitel im Inhalt** | Standard (Einstellungen) / Immer anzeigen / Ausblenden. |
+| **Übersetzung (je andere Sprache)** | Slug der übersetzten Seite; Vorschlagsliste je Zielsprache. |
+| **Schlagworte** | Kommagetrennt; Pillen-Editor mit Vorschlägen (nach Sprache), Enter/Komma übernimmt, × entfernt. Max. 50 Zeichen je Tag, max. 30 je Seite. |
+| **Inhalt** | TinyMCE-Editor (siehe Abschnitt 6). |
+| **In Menü anzeigen** | Schalter für **Header**, **Sidebar**, **Footer** (steuert die Menüzugehörigkeit). |
+| **Reihenfolge** | Wird über die Seitenstruktur/Drag & Drop gepflegt (verstecktes Feld). |
+
+**Aktionen unten**
+- **Speichern** – bleibt im Editor (auch nach Slug-Änderung).
+- **Speichern/schließen** – zurück zur Seitenliste.
+- **Abbrechen** – zurück zur Liste.
+- **Seite duplizieren** (nur bei bestehender Seite) – legt eine Kopie als **Entwurf** an; Inhalt, Sprache, Schlagworte und Elternseite werden übernommen, **Übersetzungen und Menüzuordnungen starten leer**. Bestätigungsdialog.
+
+**Slug-Regeln**
+- Doppelter Slug → Fehlermeldung, außer es ist dieselbe Seite.
+- Beim Umbenennen werden Übersetzungs-Verweise, die auf den alten Slug zeigten, bereinigt.
+- Eine Seite kann nicht ihre eigene Übersetzung sein.
+- Neue Seiten ohne Reihenfolge bekommen `max + 10`.
+
+**Vorschau / Bearbeiten im Frontend:** Angemeldete Nutzer sehen Entwürfe und einen Link „Seite bearbeiten“ am Seitenende.
+
+---
+
+## 6. Seiten-Editor (TinyMCE)
+
+Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
+
+- **Sprache** der Editor-Oberfläche folgt der Admin-Sprache (Deutsch/Englisch); Deutsch über lokales Sprachpaket.
+- **Skin** folgt dem aktiven Hell/Dunkel-Modus (oxide / oxide-dark).
+- **Zwei Toolbar-Zeilen:** Undo/Redo · Formate · Fett/Kursiv/Unterstrichen · Ausrichtung · Listen · Link/Unlink · Bild · Media · Tabelle; zweite Zeile Schriftart/-größe, Text-/Hintergrundfarbe, Format entfernen, Suchen/Ersetzen, Sonderzeichen, Emoticons, Datum, Code, Vollbild.
+- **Plugins:** lists, link, image, table, media, code, fullscreen, help, wordcount sowie accordion, charmap, emoticons, insertdatetime, searchreplace.
+
+**Medienbibliothek (Bild/Media-Button)**
+- Dialog mit allen Bildern/Videos/PDFs aus `data/uploads/` (neueste zuerst, max. 200 Einträge).
+- Suchfeld; je nach Aufruf (Bild / Media / Datei) werden nur passende Typen angeboten.
+- Auswahl fügt die Datei mit Alt/Titel (Bild) bzw. Linktext (Datei) ein.
+
+**Interne Links**
+- Der Link-Dialog bietet veröffentlichte Seiten als Vorschlagsliste, **gruppiert nach Sprache**, aktuelle Sprache zuerst.
+
+**Upload im Editor**
+- Upload-Button im Editor lädt über `/admin/upload?ajax=1` hoch (CSRF-geschützt, Fortschrittsanzeige).
+- Erlaubt: JPG, PNG, GIF, WebP, PDF, MP4, WebM, OGV, MOV.
+- Limit: **Bilder/PDF max. 5 MB**, **Videos max. 50 MB** (zusätzlich gelten die PHP-Limits).
+- **Duplikaterkennung:** identische Dateien (SHA-256) werden nicht doppelt abgelegt; der vorhandene Dateiname wird wiederverwendet.
+- Dateinamen werden zufällig vergeben (keine Originalnamen im Editor-Upload).
+
+**Sicherheits-Härtung im Editor:** `sandbox_iframes`, `convert_unsafe_embeds`, `xss_sanitization` aktiv; `invalid_elements` blockt script/style/svg/form-Elemente usw. Details in `SECURITY.md`.
+
+## 7. Schlagworte
+
+`/admin/tags` (Button auf der Seitenliste, sobald Tags vorhanden sind)
+
+- Zeigt alle vergebenen Schlagworte **alphabetisch** (Umlaute einsortiert wie Grundbuchstaben).
+- **Gruppierung ohne Groß-/Kleinschreibung:** „Reise“ und „reise“ erscheinen als ein Eintrag; abweichende Schreibweisen werden als „Schreibweisen: …“ angezeigt.
+- Pro Tag: Anzahl und verlinkte Seiten.
+- **Suche** über Tag-Namen, Schreibweisen und Seitentitel.
+- **Umbenennen**:
+  - Neuer Name kann mehrere Tags enthalten (kommagetrennt) → der alte Tag wird durch diese ersetzt.
+  - Wird in einen bereits vorhandenen Tag umbenannt, werden beide **ohne Doppelte zusammengeführt**.
+  - Alle betroffenen Seiten werden aktualisiert (`updated`-Zeitstempel).
+- **Entfernen** löscht den Tag von **allen** Seiten (Bestätigungsdialog mit Anzahl).
+- Tags auf einer Seite sind Links ins Frontend: `/fluss?tag=…` (Fluss gefiltert).
+- Grenzen: max. 50 Zeichen je Tag, max. 30 Tags je Seite; Trenner sind Komma, Semikolon und Zeilenumbruch.
+
+---
+
+## 8. Seitenstruktur & Menüs
+
+`/admin/menus`
+
+### Seitenstruktur (Baum)
+- Zeigt alle Seiten als Baum (Tiefensuche, Einrückung nach Ebene).
+- **Drag & Drop** am Griff `⠿`:
+  - obere/dritte Zone einer Zeile = davor/danach auf gleicher Ebene,
+  - mittlere Zone = als **Unterseite** der Zielzeile.
+  - Der gesamte Unterbaum wandert mit.
+- **Tastatur:** `Alt + ↑/↓` verschieben, `Alt + →` einrücken, `Alt + ←` ausrücken; ohne Alt klappen ←/→ Unterbäume ein/aus.
+- **Autosave:** Jede Änderung wird sofort per `POST /admin/page-tree` gespeichert (CSRF, Statusanzeige „gespeichert/fehlgeschlagen“).
+- **Sprachfilter** im Baum (Auswahl wird im Browser gespeichert).
+- **Zyklusschutz:** Eine Seite kann nicht in den eigenen Unterbaum verschoben werden; ein Kreis wird serverseitig abgelehnt.
+- Der Baum ist auch für angemeldete **Admins im Frontend-Sidebar** sichtbar und dort bearbeitbar (gleiche Autosave-Logik).
+
+> Die Baumreihenfolge ist die globale `order` der Seiten und bestimmt Menü-Reihenfolge, Fluss-Reihenfolge und Sidebar-Reihenfolge.
+
+### Menü-Zuweisung
+- Drei Bereiche: **Header**, **Sidebar**, **Footer**.
+- Es werden nur **veröffentlichte** Seiten gelistet.
+- Je Zeile: Checkbox „Aufnehmen“ + frei editierbares **Label**.
+- Die Checkbox entspricht exakt den Menü-Schaltern im Seitenformular; Änderungen werden in beide Richtungen synchronisiert.
+- „Speichern“ übernimmt Auswahl und Labels; die Struktur (Eltern/Kinder) kommt aus dem Baum.
+- **Header und Sidebar** geben Untermenüs verschachtelt aus; das **Footer-Menü** wird flach ausgegeben.
+- Menüs sind sprachabhängig: Im Frontend erscheinen nur Seiten der aktuellen Sprache.
+
+---
+
+## 9. Dateien (Upload-Ordner)
+
+`/admin/files` (nur Admin)
+
+### Hochladen
+- **Drag-&-Drop-Zone** oder Dateiauswahl; **mehrere Dateien** gleichzeitig.
+- Angezeigt wird das **effektive Limit**: `min(50 MB, upload_max_filesize, post_max_size)`.
+- Dateinamen werden bereinigt (keine Pfade/Sonderzeichen, max. 120 Zeichen); Kollisionen bekommen einen Zufallssuffix.
+- **Duplikate** werden per SHA-256 erkannt und nicht erneut gespeichert.
+- **Gesperrt** sind aktive Formate: u. a. PHP/PHTML/PHAR, CGI/Perl/Python/Ruby/Shell, JSP/ASP, EXE/DLL/SO, JS/MJS, HTML/HTM/XHTML, SVG, XML/XSL. Zusätzlich blockt `data/uploads/.htaccess` die Ausführung dieser Typen und setzt `X-Content-Type-Options: nosniff`.
+- Die Sperrlisten und `maxSize` sind über den Filter `admin_files_config` erweiterbar.
+
+### Liste
+- Spalten: Datei (mit Thumbnail bzw. Typ-Icon), Typ (Bild/Video/PDF/Datei), Größe, Änderungsdatum, Aktionen.
+- **Suche** nach Dateinamen, Trefferzähler.
+- **Vorschau** öffnet einen Dialog: Bild, Video (mit Steuerung), PDF (iframe) oder Hinweis bei nicht inline darstellbaren Dateien; Link „In neuem Tab öffnen“.
+- **Löschen** mit Bestätigung; Pfad wird serverseitig gegen den Upload-Ordner geprüft.
+- Öffentliche URL: `data/uploads/<dateiname>`.
+
+---
+
+## 10. Einstellungen
+
+`/admin/settings` (nur Admin) – vier Tabs, ein gemeinsames Formular.
+
+### Tab „Allgemein“
+| Feld | Wirkung |
+|---|---|
+| **Seitentitel** | Titel im Header, Admin-Sidebar, Browser-Titel, Footer-Copyright. |
+| **Slogan** | Optionale Zeile unter dem Titel (max. 160 Zeichen), Frontend + Admin. |
+| **Startseiten-Slug** | Seite, die unter `/` ausgeliefert wird; Vorschlagsliste aller Seiten; ungültige Eingabe fällt auf den bisherigen Wert zurück. |
+| **Seite offline** | Schalter Online/Offline (siehe Abschnitt 18). |
+| **Logo im Header** | Ein/Aus, Datei aus `data/uploads` (Textfeld + Upload + Vorschau + Entfernen), Position links/rechts neben dem Titel, max. Höhe 20–120 px. Wird im Frontend und in der Admin-Sidebar angezeigt. |
+
+### Tab „Darstellung“
+| Feld | Wirkung |
+|---|---|
+| **Breite Seitenleiste (px)** | 160–480 px, Frontend-Sidebar. |
+| **Breite Textspalte (px)** | 320–2400 px, zentrierte Artikelbreite. |
+| **Header sticky** | Header bleibt beim Scrollen oben; beim Scrollen legt sich ein milchiger „Frost“ über den Header. Auf dem Phone nicht sticky. |
+| **Seitentitel im Seiteninhalt anzeigen** | Globaler Standard; pro Seite übersteuerbar. |
+| **Seitenleiste anzeigen** | Global an/aus. Ohne veröffentlichte Sidebar-Menüpunkte (und ohne Admin-Login) erscheint sie nicht. |
+| **Beim ersten Besuch geöffnet** | Standard-Zustand für Besucher ohne gespeicherte Wahl; Phone startet immer eingeklappt. |
+| **Theme** | Auswahl aller Ordner unter `themes/`. |
+| **Cookie-Banner aktivieren** | Zeigt Cookie-Flyout und Footer-Button (siehe Abschnitt 16). |
+
+### Tab „Farben / Hintergrund“
+- **Farbwelt:** Pergament, Nord, Wacholder, Sol, Flexoki, Vanille, Wüste, Dämmerung, **Eigene**.
+- **Standard-Modus (1. Besuch):** Hell oder Dunkel (gilt nur, solange kein eigener Modus im Cookie gespeichert ist).
+- **Eigene Farben** (nur bei „Eigene“):
+  - Vorlage aus einer eingebauten Welt,
+  - „Aus Welt übernehmen“ kopiert alle Farben beider Modi,
+  - „Zurücksetzen“ leert die Overrides,
+  - je Modus (Hell/Dunkel) acht Farben: Hintergrund, Sekundär, Text, Akzent, Akzent-Text, Rahmen, Gefahr, Erfolg.
+- **Hintergrundbild:** je Hell/Dunkel ein Dateiname aus `data/uploads` + Upload + Vorschau, Deckkraft 0–100 % (Schleier).
+- **Oberflächen-Texturen:** Schraffur im Header, Punktraster in Inhalt & Sidebar (folgen der Farbwelt und dem Modus).
+- Änderungen werden im Formular **sofort als Vorschau** angezeigt; dauerhaft erst mit „Speichern“.
+
+### Tab „Sprachen“
+- **Standardsprache:** immer aktiv, nicht deaktivierbar.
+- **Aktive Sprachen:** Liste aller installierten Sprachen (`lang/<code>.php`); Standardsprache wird automatisch aktiv gehalten.
+- **Sprachumschalter im Frontend anzeigen:** bei nur einer aktiven Sprache automatisch ausgeblendet.
+- Wird die aktuell in der Session gewählte Sprache deaktiviert, wechselt die Sitzung sofort auf die Standardsprache.
+
+---
+
+## 11. Farbwelten, Hell/Dunkel, Hintergründe
+
+- **Farbwelt** und **Modus** werden als Session + Cookie gespeichert (`ww_palette`, `ww_dark`), damit sie pro Browser gelten.
+- **Frontend-Umschalter:**
+  - 🌙/☀️ wechselt Hell/Dunkel,
+  - 🎨 schaltet zyklisch zur nächsten Farbwelt.
+  - Beide bleiben auf der aktuellen Seite (Parameter `from`).
+- **Admin:** Hell/Dunkel-Umschalter unten in der Sidebar; die Farbwelt wird in den Einstellungen gewählt.
+- **Eigene Farbwelt:** gespeicherte Farben überschreiben die Basis-Palette; pro Modus getrennt. Fehlende Werte erben von der Vorlage.
+- Hintergrundbilder werden als `data/uploads/<datei>` eingebunden; die Deckkraft steuert einen Schleier darüber.
+
+---
+
+## 12. Sprachen & Mehrsprachigkeit
+
+- **Installierte Sprachen** = Dateien in `lang/` (aktuell `de`, `en`). Weitere Sprache: `lang/<code>.php` anlegen, dann in den Einstellungen aktivieren.
+- **Standardsprache** und **aktive Sprachen** werden in den Einstellungen verwaltet.
+- **Seitensprache:** Jede Seite gehört zu genau einer Sprache.
+- **Übersetzungen:** Im Seitenformular wird je anderer Sprache der Slug der übersetzten Seite hinterlegt.
+- **Sprachumschalter im Frontend** (`/lang/switch?to=…&from=…`):
+  1. Existiert für die aktuelle Seite eine **veröffentlichte** Übersetzung in der Zielsprache, wird dorthin gesprungen.
+  2. Sonst wird die Startseite der Zielsprache ermittelt: Startseiten-Slug, falls er in der Zielsprache veröffentlicht ist → sonst dessen Übersetzung → sonst die erste veröffentlichte Seite dieser Sprache.
+  3. Gibt es in der Zielsprache **keine** Seite, bleibt die Sprache unverändert und es erscheint ein Hinweis.
+- **Startseite pro Sprache:** `home_slug_for_lang()` löst `/` dynamisch auf (siehe oben). Die Startseite kann je Sprache eine andere Seite sein.
+- **Menüs, Sidebar, Fluss, Tags** werden nach aktueller Sprache gefiltert.
+- **Admin-Oberfläche:** Der Sprachumschalter in der Admin-Sidebar wechselt nur die Oberflächensprache (nicht die Seiteninhalte).
+- **TinyMCE:** Deutsch/Englisch; andere Sprachen fallen auf Englisch zurück.
+
+---
+
+## 13. Fluss-Ansicht
+
+`/fluss`
+
+- Zeigt **alle veröffentlichten Seiten der aktuellen Sprache** hintereinander.
+- Reihenfolge = **Seitenbaum** (Eltern vor Kindern, Geschwister nach `order`).
+- **Schlagwortfilter** über Dropdown (alle Tags der Sprache); URL: `/fluss?tag=…`.
+- **Drucken**-Button (`window.print()`).
+- **Rücksprung:** Wird der Fluss von einer Seite geöffnet, merkt sich `from` die Ausgangsseite; der Fluss-Button führt zurück.
+- **Sprachwechsel** bleibt im Fluss und nimmt den Tag-Filter mit, sofern der Tag in der Zielsprache existiert.
+- Leerzustände: „Keine Seiten vorhanden“ bzw. „Keine Seite trägt dieses Schlagwort“.
+
+---
+
+## 14. Frontend-Bedienung
+
+### Header
+- **Brand:** Logo (optional, links/rechts), Seitentitel, Slogan; verlinkt auf `/`.
+- **Header-Menü:** veröffentlichte Seiten mit `show_in_header`, verschachtelt nach Elternseite; Untermenüs öffnen als Dropdown und werden am Fensterrand automatisch verschoben.
+- **Werkzeugleiste rechts:**
+  - **Fluss-Button** (🌊) – öffnet `/fluss` bzw. schließt ihn,
+  - **Hell/Dunkel** (🌙/☀️),
+  - **Farbwelt** (🎨, zyklisch),
+  - **Sprachumschalter** (Dropdown, nur bei >1 aktiver Sprache und aktivierter Option),
+  - **Admin-Link** (nur angemeldet),
+  - **Griff** zum Ein-/Ausklappen der Werkzeugleiste (Desktop standardmäßig offen, Phone zu; Zustand wird pro Breite gespeichert).
+
+### Seitenleiste
+- Zeigt das **Sidebar-Menü** (veröffentlichte Seiten mit `show_in_sidebar`, aktuelle Sprache, verschachtelt).
+- **Angemeldete Admins** sehen stattdessen den **kompletten Seitenbaum** der aktuellen Sprache und können ihn direkt per Drag & Drop/Alt+Pfeile umsortieren (Autosave).
+- Ein-/Ausklappen über den Burger-Button; Zustand wird **getrennt für Desktop und Phone** gespeichert.
+- Auf dem Phone öffnet sie als Drawer mit Hintergrund-Overlay; Escape oder Klick auf den Hintergrund schließt sie; ein Navigationsklick schließt sie ebenfalls.
+- Die aktive Seite und ihr Pfad werden automatisch aufgeklappt.
+
+### Inhalt
+- Seitentitel (je nach Einstellung/Seitenoption), Tags als Links in den Fluss, Inhalt.
+- Angemeldete sehen „Seite bearbeiten“.
+- Relative Upload-Pfade aus dem Editor (`../data/uploads/…`) werden auf die Installations-URL umgeschrieben.
+
+### Footer
+- Footer-Menü (flach), Copyright-Zeile (über Filter `site_footer_text` erweiterbar), optionaler Cookie-Button zum erneuten Öffnen.
+
+### Fehlerseiten
+- Unbekannter Slug oder Entwurf ohne Login → **404** mit Theme-Template.
+- Keine Startseite in der Sprache → „Keine Inhalte vorhanden“.
+- Offline → eigene 503-Seite (siehe Abschnitt 18).
+
+---
+
+## 15. Themes
+
+Theme-Ordner: `themes/<name>/` mit `site/` (und optional `admin/`). Fehlt eine Template-Datei, fällt sie **pro Datei** auf `themes/default/` zurück.
+
+| Theme | Besonderheiten |
+|---|---|
+| **default** | Klassisches Layout; Artikel, Tags, Sidebar, Header/Footer-Menü, Cookie-Banner. |
+| **minimal** | Breadcrumb aus Elternseiten, Karten-Grid veröffentlichter **direkter Unterseiten** mit Textauszug („Weiterlesen“), mehrspaltiger Footer. |
+| **editorial** | Buch/Magazin-Look: Rubrik/Elternseite, geschätzte **Lesezeit** (≈200 Wörter/Min., min. 1), Ornamente, **Vorherige/Nächste Seite** in Baum-Reihenfolge derselben Sprache. |
+| **docs** | Dokumentations-Look: Breadcrumb, **automatisches Inhaltsverzeichnis** aus H2/H3 mit Scroll-Spy; Sidebar auf Desktop standardmäßig offen. |
+
+- Theme-Auswahl unter **Einstellungen → Darstellung**.
+- Jedes Theme kann eigenes CSS mitbringen (`themes/<name>/style.css`).
+- Admin-Templates werden nur überschrieben, wenn das Theme einen `admin/`-Ordner enthält.
+
+---
+
+## 16. Cookie-Hinweis
+
+Aktivierbar unter **Einstellungen → Darstellung → Cookie-Banner aktivieren**.
+
+- Beim ersten Besuch erscheint ein Flyout (verzögert), sofern noch keine Einwilligung gespeichert ist.
+- Buttons: **Alle akzeptieren**, **Nur notwendige**, **Auswahl speichern** (erscheint beim Aufklappen der Details).
+- Details unterscheiden **notwendige Cookies** (immer aktiv: Sprache, Farbwelt, Modus, Session) und **optionale Cookies/externe Inhalte**.
+- Einwilligung wird als `ww_consent` in **Cookie + localStorage** gespeichert (JSON mit `necessary`, `optional`, `v`).
+- Beim Setzen wird `window.WW_CONSENT` aktualisiert und das Event **`ww:consent-changed`** ausgelöst (für Plugins/Theme-Code).
+- Über den 🍪-Button im Footer lässt sich der Hinweis erneut öffnen.
+- Das CMS lädt selbst **keine** externen Embeds allein aufgrund der optionalen Einwilligung; die Entscheidung steht Erweiterungen zur Verfügung.
+
+---
+
+## 17. Sicherung & Wiederherstellung
+
+`/admin/backups` (nur Admin; benötigt `ZipArchive`)
+
+### Server-Snapshots
+- **Snapshot erstellen:** ZIP von `data/` (ohne `data/snapshots/`) in `data/snapshots/`.
+- Dateinamen: `wikiwise-snapshot-YYYY-MM-DD-HHMMSS.zip`; vor Wiederherstellungen zusätzlich `wikiwise-pre-restore-…zip`.
+- **Aufbewahrung: 20 Snapshots** insgesamt; ältere werden automatisch gelöscht.
+- Liste zeigt Name, Datum, Größe, Dateianzahl, Markierung „Automatisch vor Wiederherstellung“ und „Nicht lesbar“ bei defekten Archiven.
+- Aktionen: **Herunterladen**, **Wiederherstellen** (aufklappbare Bestätigung), **Löschen** (endgültig, mit Bestätigung).
+- Vor jeder Wiederherstellung wird automatisch ein **Sicherheits-Snapshot** des Ist-Stands angelegt. Schlägt das Schreiben fehl, wird zurückgerollt.
+
+### Daten-Backup (Download)
+- ZIP mit `data/`-Präfix: Seiten, Benutzer, Menüs, Einstellungen, Uploads – **ohne** Snapshots, Backup-Lock und temporäre Restore-Ordner.
+
+### Komplett-Backup (Download)
+- ZIP des **gesamten Projektordners** (Code, Themes, Assets, `data/`) – ohne `.git/`, `data/snapshots/` und `data/.backup.lock`.
+- Gedacht für Serverumzug/Komplettsicherung.
+
+### Wiederherstellung per Upload
+- Akzeptiert `wikiwise-backup-*.zip` (mit `data/`-Präfix oder Dateien direkt im Archiv-Root).
+- Pflicht-Checkbox „Ich verstehe, dass die aktuellen Daten ersetzt werden …“.
+- Max. Upload: **256 MB**, zusätzlich begrenzt durch `upload_max_filesize`/`post_max_size`.
+- **Schutzprüfungen:**
+  - nur Pfade innerhalb `data/`, keine `..`-Ausbrüche, keine Symlinks, keine Dotfiles,
+  - keine aktiven Dateitypen in `uploads/`,
+  - Pflichtdateien `pages.json`, `users.json`, `menus.json`, `settings.json`,
+  - gültiges JSON, mindestens ein gültiger Admin-Benutzer,
+  - Grenzen: max. 5.000 Dateien, 2 GB entpackt, 64 MB pro JSON, 128 MB JSON gesamt.
+- **Erhalten bleiben immer:** `ratelimit.json` und `uploads/.htaccess`.
+- Enthält das Archiv **keinen** `uploads/`-Ordner, bleiben die vorhandenen Uploads unangetastet.
+- Nach der Wiederherstellung wird die Sitzung gegen die neue Benutzerliste geprüft; fehlt der Benutzer, ist eine erneute Anmeldung nötig.
+- Ein **Backup-Lock** verhindert parallele Sicherungen/Wiederherstellungen.
+
+> Snapshots liegen auf derselben Festplatte und schützen nicht gegen Server-/Plattenverlust. Die ZIP-Downloads sind die eigentliche Notfall-Absicherung.
+
+---
+
+## 18. Offline-Modus
+
+Unter **Einstellungen → Allgemein → Seite offline** (grün = online, rot = offline).
+
+- Öffentliche Frontend-Aufrufe antworten mit **HTTP 503**, `Retry-After: 3600`, `Cache-Control: no-store`, `X-Robots-Tag: noindex` und der Offline-Seite.
+- **Erreichbar bleiben:** Adminbereich, Login, Einstellungen; Assets (CSS/JS) und Uploads.
+- **Angemeldete Nutzer** sehen das Frontend weiterhin als Vorschau (Bearbeiten bleibt möglich).
+- Der Schalter ist eine einfache Checkbox: Nur wenn sie angehakt ist, wird „offline“ mitgeschickt. Bleibt der Wert beim Speichern aus, gilt die Seite als online – ein zusätzliches verstecktes Feld braucht es dafür nicht.
+
+---
+
+## 19. Markdown-Import & -Export
+
+### Import (`/admin/pages`, Bereich „Markdown importieren“)
+- Drag-&-Drop-Zone oder Dateiauswahl; **mehrere** Dateien, auch gemischt.
+- Erlaubt: `.md`, `.markdown`; **max. 1 MB pro Datei**, **max. 50 Dateien** pro Vorgang.
+- Kodierung: UTF-8 (BOM wird entfernt), UTF-16 wird konvertiert, ungültiges UTF-8 wird als Windows-1252 interpretiert; nicht lesbarer Text wird abgelehnt.
+- **YAML-Front-Matter** am Anfang (`--- … ---`) wird entfernt, aber nicht als Metadaten übernommen.
+- **Titel** = Dateiname ohne Endung (`_`/`-` werden zu Leerzeichen).
+- **Slug** = slugifizierter Dateiname; Kollisionen bekommen `-2`, `-3`, …; `fluss` wird übersprungen.
+- Jede Datei wird als **Entwurf** in der **Standardsprache** angelegt, ohne Tags, ohne Menüzuordnung, am Ende der Reihenfolge.
+- Importierte Seiten werden sofort gespeichert und lösen `page_saved` aus.
+- Fehler werden gesammelt und als Flash gemeldet (z. B. falscher Typ, zu groß, kein Text).
+- **Unterstütztes Markdown:** Überschriften (ATX/Setext), Absätze, fett/kursiv/durchgestrichen, Inline-Code, Code-Fences mit Sprachklasse, eingerückter Code, Listen (verschachtelt, geordnet), Blockzitate, Tabellen, horizontale Linien, Links, Bilder, Referenz-Links, Autolinks.
+- **Sicherheit:** Rohes HTML wird escaped; Links/Bilder nur `http(s)`, `mailto`, `tel` und relative Ziele; das erzeugte HTML läuft zusätzlich durch die serverseitige Allowlist.
+
+### Export (`/admin/pages`, Bereich „Markdown-Export“)
+- ZIP-Download `wikiwise-pages-YYYYmmdd-HHMMSS.zip` (nur mit `ZipArchive`).
+- Pro Seite eine `.md`-Datei unter `<sprache>/<slug>.md`.
+- Enthält Front-Matter: `title`, `slug`, `lang`, `status`, optional `parent`, `tags`, `updated_at`.
+- HTML wird per DOMDocument (Fallback: Regex) nach Markdown konvertiert (Überschriften, Listen, Tabellen, Code, Links, Bilder, Betonungen).
+- Sortierung nach Sprache/Slug; Namenskollisionen werden mit `-2` usw. vermieden.
+
+---
+
+## 20. Plugins, Hooks & Filter
+
+- Jeder Unterordner in `plugins/` mit `plugin.php` wird beim Booten **automatisch geladen**.
+- Beispiel: `plugins/hello/plugin.php` hängt „Powered by OpenCode“ an den Footer und loggt `page_saved`.
+
+**Actions**
+| Hook | Argumente | Auslöser |
+|---|---|---|
+| `page_saved` | `$slug, $page` | Seite gespeichert, dupliziert oder importiert |
+| `page_deleted` | `$slug` | Seite gelöscht |
+| `user_saved` | `$username` | Benutzer angelegt/geändert/gesperrt |
+| `user_deleted` | `$username` | Benutzer gelöscht |
+| `menus_saved` | `$menus` | Menüauswahl gespeichert |
+| `settings_saved` | `$settings` | Einstellungen gespeichert |
+| `pages_reordered` | `$pages` | Seitenbaum per Drag & Drop gespeichert |
+
+**Filter**
+| Filter | Argumente | Wirkung |
+|---|---|---|
+| `site_footer_text` | `$text` | Copyright-/Footer-Text |
+| `admin_editor_config` | `$config, $page` | Komplette TinyMCE-Konfiguration (Plugins, Toolbar, Features) |
+| `admin_files_config` | `$config` | Upload-Policy des Dateimanagers (`maxSize`, Sperrlisten) |
+| `page_html_iframe_hosts` | `$hosts` | Erlaubte Iframe-Hosts in Seiteninhalten |
+
+**Minimales Plugin**
+```php
+<?php
+declare(strict_types=1);
+
+add_filter('site_footer_text', function (string $text): string {
+    return $text . ' · Mein Zusatz';
+});
+```
+
+---
+
+## 21. Sicherheitsverhalten (Kurzfassung)
+
+- **CSRF-Token** in allen Admin-Formularen und JSON-Endpunkten.
+- **Passwörter** mit `password_hash()` (PASSWORD_DEFAULT), Login-Rate-Limit.
+- **Sessions:** HttpOnly, SameSite=Lax, Secure bei HTTPS, Session-ID-Regeneration nach Login/Logout/Restore.
+- **Seiteninhalte:** serverseitige HTML-Allowlist beim Schreiben **und** Lesen; entfernt Skripte, Styles, SVGs, Formulare, Event-Handler, `data-mce-*`, gefährliche URLs; Iframes nur von erlaubten Video-Hosts, mit `sandbox`/`referrerpolicy`.
+- **Uploads:** MIME-Prüfung, Größenlimits, Zufalls-/Sicherheitsnamen, aktive Formate gesperrt, `.htaccess`-Schutz.
+- **Backups:** Pfad-/Symlink-/Typ-/JSON-/Admin-Prüfungen, Lock, automatischer Sicherheits-Snapshot, Rollback.
+- **Offline-Modus:** 503 + noindex, Admin/Login bleiben erreichbar.
+- **TinyMCE 6.8.5** ist lokal gepatcht, aber sicherheitstechnisch abgekündigt; die Server-Allowlist ist die eigentliche Grenze. Details und Restrisiko: `SECURITY.md`.
+
+---
+
+## 22. Voraussetzungen & Grenzen
+
+**Benötigt**
+- PHP 8.1+ (7.4+ möglich)
+- `ext-dom` (HTML-Sanitizing, Markdown), `ext-mbstring` (UTF-8), `ext-zip` (Backups/Export), `ext-fileinfo` (MIME-Prüfung)
+- Apache mit `mod_rewrite` oder `FallbackResource`
+- Schreibrechte auf `data/` und `data/uploads/`
+
+**Harte Grenzen im Code**
+- Editor-Upload: 5 MB (Bild/PDF), 50 MB (Video)
+- Dateimanager: 50 MB bzw. effektives PHP-Limit
+- Backup-Upload: 256 MB bzw. effektives PHP-Limit; 5.000 Dateien, 2 GB entpackt
+- Markdown-Import: 50 Dateien, 1 MB je Datei
+- Medienbibliothek im Editor: max. 200 Einträge
+- Tags: 50 Zeichen, 30 je Seite
+- Snapshots: 20 Stück
+- Login: 5 Versuche / 15 Minuten pro IP
+
+**Bedienhinweise / Eigenheiten**
+- Wird eine Seite gelöscht oder ihr Slug geändert, bleiben `parent`-Verweise von Unterseiten auf den alten Slug zeigen; diese Seiten erscheinen dann als Wurzeleinträge. Vor Umbenennen/Löschen die Struktur prüfen.
+- Entwürfe erscheinen nie in Menüs/Fluss und sind für Besucher 404 – direkte URLs funktionieren nur angemeldet.
+- Das Footer-Menü ist flach; verschachtelte Menüs gibt es in Header und Sidebar.
+- Sprachen werden aus den Dateien in `lang/` erkannt; ohne passende Datei keine neue Oberflächensprache.
+- Ein Theme kann einzelne Templates weglassen; fehlende Dateien fallen auf `default` zurück.
+
+---
+
+*Diese Dokumentation wurde aus dem Quellcode und den vorhandenen Dateien erstellt. `README.md` und `SECURITY.md` wurden dabei nicht verändert.*
+
