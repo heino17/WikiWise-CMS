@@ -85,6 +85,7 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
             </select>
         </form>
         <?php endif; ?>
+        <div class="admin-version"><?= e(t('version')) ?> <?= e(WIKIWISE_VERSION) ?></div>
     </aside>
     <main class="admin-main">
         <?php if ($msg = flash('success')): ?>

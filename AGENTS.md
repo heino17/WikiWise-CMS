@@ -56,6 +56,15 @@ Alle Requests → `index.php` (via .htaccess). `request_path()` ermittelt Pfad r
 - Nach Änderungen: Syntax-Check (php-parser), committen, deployen
 - `data/*.json` niemals committen (.gitignore)
 
+## Versionierung
+- Die Version steht zentral als `WIKIWISE_VERSION` in `app/bootstrap.php` und wird unten in der Admin-Sidebar angezeigt (`t('version')`).
+- Schema: [SemVer](https://semver.org/lang/de/) `MAJOR.MINOR.PATCH`.
+  - **MAJOR** bei inkompatiblen Änderungen (z. B. Datenformat, Templates, Hooks),
+  - **MINOR** bei neuen Funktionen (abwärtskompatibel),
+  - **PATCH** bei Fehlerbehebungen, UI-Politur und reiner Doku.
+- **Bei jeder funktionalen Änderung ans Hochzählen denken!** Nach dem Bump zusätzlich `README.md` („Version“) und `README_features.md` („Version“) aktualisieren; die Version gehört mit ins Commit.
+- Aktuell: **1.0.0** – erste offizielle Version nach Abschluss aller drei Phasen.
+
 ## Deploy
 ### Lokal (Standard: `/var/www/html/cms-wikiwise`)
 1. Änderungen committen
@@ -74,4 +83,3 @@ Alle Requests → `index.php` (via .htaccess). `request_path()` ermittelt Pfad r
 - PHP lokal vorhanden (`/usr/bin/php`, derzeit 8.5 ohne `dom`); Syntax-Check mit `php -l` oder `/tmp/opencode/check.php.js`
 - Sanitizer-Tests mit DOM: `docker run --rm -v /tmp/opencode:/tmp/opencode php:8.3-cli php /tmp/opencode/test-sanitize.php`
 - Hinter Reverse-Proxy: HTTPS-Erkennung über `X-Forwarded-Proto`
-EOF
