@@ -138,6 +138,34 @@ a { color: var(--accent-color, #b8860b); }
 .page-title-link { color: inherit; text-decoration: none; }
 .page-title-link:hover,
 .page-title-link:focus-visible { color: var(--accent-color, #b8860b); text-decoration: underline; }
+/* Zentrale Schlagwort-Verwaltung (/admin/tags) */
+.tag-rename-form { display: flex; gap: .4rem; align-items: center; flex-wrap: nowrap; }
+.tag-rename-form input[type="text"] { min-width: 11rem; max-width: 18rem; margin: 0; padding: .38rem .55rem; }
+.tag-rename-form .btn { white-space: nowrap; }
+.tag-variants-note { margin-top: .25rem; font-size: .78rem; color: var(--text-muted, #8b7355); }
+.tag-pages-cell { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.tag-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    padding: .1rem .45rem;
+    border-radius: 999px;
+    background: var(--bg-active, #e8e0d0);
+    color: var(--text-primary, #3d2f1f);
+    font-size: .78rem;
+    font-weight: 600;
+}
+.tag-pages-list { display: inline-flex; flex-wrap: wrap; gap: .25rem .45rem; font-size: .86rem; }
+.tag-pages-list a { color: var(--text-secondary, #6b5744); text-decoration: none; }
+.tag-pages-list a:hover,
+.tag-pages-list a:focus-visible { color: var(--accent-color, #b8860b); text-decoration: underline; }
+.tag-pages-list a::after { content: '·'; margin-left: .45rem; color: var(--text-muted, #8b7355); }
+.tag-pages-list a:last-child::after { content: none; }
+@media (max-width: 720px) {
+    .tag-rename-form { flex-wrap: wrap; }
+    .tag-rename-form input[type="text"] { min-width: 0; flex: 1 1 10rem; }
+}
 .page-home-badge {
     display: inline-flex;
     align-items: center;

@@ -49,6 +49,7 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
         <nav>
             <a href="<?= e(url('admin')) ?>"><?= e(t('dashboard')) ?></a>
             <a href="<?= e(url('admin/pages')) ?>"><?= e(t('pages')) ?></a>
+            <a href="<?= e(url('admin/tags')) ?>"><?= e(t('tags')) ?></a>
             <?php if ((current_user()['role'] ?? '') === 'admin'): ?>
                 <a href="<?= e(url('admin/menus')) ?>"><?= e(t('menus')) ?></a>
                 <a href="<?= e(url('admin/users')) ?>"><?= e(t('users')) ?></a>

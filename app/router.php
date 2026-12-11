@@ -279,6 +279,18 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_page_delete();
         exit;
     }
+    if ($sub === 'tags') {
+        handle_admin_tags();
+        exit;
+    }
+    if ($sub === 'tags/rename') {
+        handle_admin_tags_rename();
+        exit;
+    }
+    if ($sub === 'tags/delete') {
+        handle_admin_tags_delete();
+        exit;
+    }
     if ($sub === 'menus') {
         handle_admin_menus_get();
         exit;
@@ -518,6 +530,162 @@ function handle_admin_pages_list(): void
         'settings' => read_settings(),
         'menus' => read_menus(),
     ], theme_path('admin', 'layout'));
+}
+
+function handle_admin_tags(): void
+{
+    $pages = read_pages();
+    $lower = static fn(string $v): string => function_exists('mb_strtolower') ? mb_strtolower($v, 'UTF-8') : strtolower($v);
+    $groups = [];
+    foreach ($pages as $slug => $p) {
+        if (!is_array($p)) {
+            continue;
+        }
+        $pageSlug = (string)($p['slug'] ?? $slug);
+        $pageTitle = trim((string)($p['title'] ?? '')) !== '' ? (string)$p['title'] : $pageSlug;
+        foreach (normalize_tags($p['tags'] ?? []) as $tag) {
+            $key = $lower($tag);
+            if (!isset($groups[$key])) {
+                $groups[$key] = [
+                    'name' => $tag,
+                    'variants' => [],
+                    'pages' => [],
+                ];
+            }
+            $groups[$key]['variants'][$tag] = true;
+            $groups[$key]['pages'][$pageSlug] = $pageTitle;
+        }
+    }
+    $tagList = [];
+    foreach ($groups as $g) {
+        $variants = array_keys($g['variants']);
+        $pageRefs = [];
+        foreach ($g['pages'] as $s => $title) {
+            $pageRefs[] = ['slug' => $s, 'title' => $title];
+        }
+        usort($pageRefs, fn(array $a, array $b): int => tag_sort_key($a['title']) <=> tag_sort_key($b['title']));
+        $tagList[] = [
+            'name' => $g['name'],
+            'variants' => $variants,
+            'pages' => $pageRefs,
+        ];
+    }
+    usort($tagList, fn(array $a, array $b): int => tag_sort_key($a['name']) <=> tag_sort_key($b['name']));
+
+    render(theme_path('admin', 'tags'), [
+        'tags' => $tagList,
+        'settings' => read_settings(),
+    ], theme_path('admin', 'layout'));
+}
+
+function handle_admin_tags_rename(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/tags'));
+        return;
+    }
+    require_csrf();
+    $oldTag = trim((string)($_POST['old_tag'] ?? ''));
+    $newTagRaw = trim((string)($_POST['new_tag'] ?? ''));
+    $replacementTags = normalize_tags($newTagRaw);
+    if ($oldTag === '' || $replacementTags === []) {
+        flash('error', t('tag_rename_empty'));
+        redirect(url('admin/tags'));
+        return;
+    }
+
+    $lower = static fn(string $v): string => function_exists('mb_strtolower') ? mb_strtolower($v, 'UTF-8') : strtolower($v);
+    $needle = $lower($oldTag);
+    $pages = read_pages();
+    $matched = 0;
+    $updated = 0;
+    $now = now_iso();
+
+    foreach ($pages as $slug => $p) {
+        if (!is_array($p)) {
+            continue;
+        }
+        $origTags = normalize_tags($p['tags'] ?? []);
+        $hasMatch = false;
+        $rebuilt = [];
+        foreach ($origTags as $tag) {
+            if ($lower($tag) === $needle) {
+                $hasMatch = true;
+                foreach ($replacementTags as $rep) {
+                    $rebuilt[] = $rep;
+                }
+            } else {
+                $rebuilt[] = $tag;
+            }
+        }
+        if (!$hasMatch) {
+            continue;
+        }
+        $matched++;
+        $newTags = normalize_tags($rebuilt);
+        if ($newTags !== $origTags) {
+            $pages[$slug]['tags'] = $newTags;
+            $pages[$slug]['updated'] = $now;
+            $updated++;
+        }
+    }
+
+    if ($matched === 0) {
+        flash('error', t('tag_not_found'));
+    } elseif ($updated === 0) {
+        flash('success', t('tag_rename_unchanged'));
+    } else {
+        write_pages($pages);
+        flash('success', sprintf(t('tag_renamed'), $oldTag, implode(', ', $replacementTags), $updated));
+    }
+    redirect(url('admin/tags'));
+}
+
+function handle_admin_tags_delete(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/tags'));
+        return;
+    }
+    require_csrf();
+    $tagToRemove = trim((string)($_POST['tag'] ?? ''));
+    if ($tagToRemove === '') {
+        flash('error', t('tag_not_found'));
+        redirect(url('admin/tags'));
+        return;
+    }
+
+    $lower = static fn(string $v): string => function_exists('mb_strtolower') ? mb_strtolower($v, 'UTF-8') : strtolower($v);
+    $needle = $lower($tagToRemove);
+    $pages = read_pages();
+    $updated = 0;
+    $now = now_iso();
+
+    foreach ($pages as $slug => $p) {
+        if (!is_array($p)) {
+            continue;
+        }
+        $origTags = normalize_tags($p['tags'] ?? []);
+        $remaining = [];
+        foreach ($origTags as $tag) {
+            if ($lower($tag) !== $needle) {
+                $remaining[] = $tag;
+            }
+        }
+        if (count($remaining) !== count($origTags)) {
+            $pages[$slug]['tags'] = $remaining;
+            $pages[$slug]['updated'] = $now;
+            $updated++;
+        }
+    }
+
+    if ($updated === 0) {
+        flash('error', t('tag_not_found'));
+    } else {
+        write_pages($pages);
+        flash('success', sprintf(t('tag_deleted'), $tagToRemove, $updated));
+    }
+    redirect(url('admin/tags'));
 }
 
 function handle_admin_page_form(): void
