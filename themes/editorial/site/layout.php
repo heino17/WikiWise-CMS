@@ -448,6 +448,7 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         if (!dd) return;
         var fluegel = dd.querySelectorAll('.menu-children');
         var place = function () {
+            dd.style.transition = 'none';
             dd.style.setProperty('--dd-shift', '0px');
             var rect = dd.getBoundingClientRect();
             var rechts = rect.right;
@@ -458,6 +459,8 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
             if (rechts > sichtbareBreite() - PAD) shift = sichtbareBreite() - PAD - rechts;
             if (rect.left + shift < PAD) shift = PAD - rect.left;
             dd.style.setProperty('--dd-shift', Math.round(shift) + 'px');
+            void dd.offsetWidth;
+            dd.style.transition = '';
         };
         item.addEventListener('mouseenter', place);
         item.addEventListener('focusin', place);
