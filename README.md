@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
 > [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.0.0 · **Stand:** Dezember 2026
+**Version:** 1.0.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Was WikiWise kann
 
@@ -202,6 +202,7 @@ add_filter('site_footer_text', function (string $text): string {
 Die aktuelle Version steht zentral als `WIKIWISE_VERSION` in `app/bootstrap.php` und
 wird unten in der Admin-Sidebar angezeigt. Sie folgt [SemVer](https://semver.org/lang/de/):
 Major für inkompatible Änderungen, Minor für neue Funktionen, Patch für Fehlerbehebungen.
+Die Versionsgeschichte steht in [`CHANGELOG.md`](CHANGELOG.md) (Keep a Changelog).
 
 ## Lizenz
 
