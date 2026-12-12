@@ -7,6 +7,15 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.1.0] – 2026-12-12
+
+### Hinzugefügt
+
+- Markdown-Import vergibt Überschriften automatisch Anker nach den
+  GitHub-Regeln (`#19-markdown-import---export`). Inhaltsverzeichnisse in
+  importierten Seiten springen damit auch im CMS, nicht nur auf GitHub.
+  Gleichnamige Überschriften werden mit `-1`, `-2`, … eindeutig gehalten.
+
 ## [1.0.1] – 2026-12-12
 
 ### Behoben
