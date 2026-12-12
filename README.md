@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
 > [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.3.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.4.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Was WikiWise kann
 
@@ -43,8 +43,8 @@ Server ist ein Dateikopiervorgang.
 1. Projektordner in den Webroot kopieren (z. B. `/cms-wikiwise/`).
 2. Die URL im Browser öffnen. Solange kein Benutzer existiert, erscheint automatisch der Installer.
 3. Seitentitel, Benutzername und Passwort (mind. 8 Zeichen) eintragen.
-   Optional gleich eine Demo-Datei anhängen – dann startest du mit fertigen
-   Seiten, Menüs und Marke statt mit einer einzelnen Startseite.
+   Optional gleich eine Demo wählen oder anhängen – dann startest du mit
+   fertigen Seiten, Menüs und Marke statt mit einer einzelnen Startseite.
 4. Nach dem Anlegen des ersten Admins unter `/admin/login` anmelden.
 
 Der Installer erzeugt zusätzlich eine veröffentlichte Startseite `home` und ein
@@ -128,7 +128,7 @@ Einstellungen und Uploads. Bequemer geht es unter **Admin → Sicherung**:
 - **Daten-Backup**: ZIP von `data/` zum Herunterladen.
 - **Komplett-Backup**: ZIP des gesamten Projektordners für Umzug oder Notfall.
 - **Wiederherstellung per Upload**: spielt ein `wikiwise-backup-*.zip` ein (max. 256 MB).
-- **Demo-Daten**: exportiert die eigene Installation als Demo-Archiv – mit Seiten, Menüs, Titel, Slogan, Logo, Uploads und Aussehen, aber ohne Benutzerkonten. Einspielbar beim ersten Start, im Dashboard oder unter Sicherung.
+- **Demo-Daten**: exportiert die eigene Installation als Demo-Archiv – mit Seiten, Menüs, Titel, Slogan, Logo, Uploads und Aussehen, aber ohne Benutzerkonten. Einspielbar beim ersten Start, im Dashboard oder unter Sicherung; Archive in `demos/` erscheinen dabei als Auswahlliste.
 
 Beim Einspielen bleiben `ratelimit.json` und `uploads/.htaccess` immer erhalten.
 Aktive Dateitypen (PHP, HTML, JavaScript, SVG usw.), unsichere Pfade, Symlinks und

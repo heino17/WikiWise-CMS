@@ -24,6 +24,18 @@
         <fieldset class="install-demo">
             <legend><?= e(t('install_demo_legend')) ?></legend>
             <p class="hint"><?= e(t('install_demo_hint')) ?></p>
+            <?php $demoLib = demo_library_list(); ?>
+            <?php if ($demoLib !== []): ?>
+                <label><?= e(t('demo_choice_label')) ?>
+                    <select name="demo_choice">
+                        <option value=""><?= e(t('demo_choice_none')) ?></option>
+                        <?php foreach ($demoLib as $demo): ?>
+                            <option value="<?= e($demo['file']) ?>"><?= e(sprintf(t('demo_choice_option'), $demo['title'], (int)$demo['pages'])) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <p class="hint"><?= e(t('demo_choice_or')) ?></p>
+            <?php endif; ?>
             <label><?= e(t('install_demo_file')) ?>
                 <input type="file" name="demo" accept=".zip,application/zip">
             </label>

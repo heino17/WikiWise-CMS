@@ -81,9 +81,22 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
         <summary><?= e(t('demo_card_toggle')) ?></summary>
         <form method="post" action="<?= e(url('admin/demo-import')) ?>" enctype="multipart/form-data" class="backup-upload-form">
             <?= csrf_field() ?>
+            <?php $demoLib = demo_library_list(); ?>
+            <?php if ($demoLib !== []): ?>
+                <label class="backup-file">
+                    <span><?= e(t('demo_choice_label')) ?></span>
+                    <select name="demo_choice">
+                        <option value=""><?= e(t('demo_choice_none')) ?></option>
+                        <?php foreach ($demoLib as $demo): ?>
+                            <option value="<?= e($demo['file']) ?>"><?= e(sprintf(t('demo_choice_option'), $demo['title'], (int)$demo['pages'])) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <p class="hint"><?= e(t('demo_choice_or')) ?></p>
+            <?php endif; ?>
             <label class="backup-file">
                 <span><?= e(t('demo_file')) ?></span>
-                <input type="file" name="demo" accept=".zip,application/zip" required>
+                <input type="file" name="demo" accept=".zip,application/zip" <?= $demoLib === [] ? 'required' : '' ?>>
             </label>
             <label class="backup-check">
                 <input type="checkbox" name="confirm" value="1" required>
