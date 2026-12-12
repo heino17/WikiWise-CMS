@@ -73,6 +73,29 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
     </div>
 </div>
 
+<?php if ($isAdmin): ?>
+<section class="card card-demo" aria-labelledby="demo-card-heading">
+    <h2 id="demo-card-heading" class="card-server-title"><?= e(t('demo_card_title')) ?></h2>
+    <p class="hint"><?= e(t('demo_card_intro')) ?></p>
+    <details class="backup-upload">
+        <summary><?= e(t('demo_card_toggle')) ?></summary>
+        <form method="post" action="<?= e(url('admin/demo-import')) ?>" enctype="multipart/form-data" class="backup-upload-form">
+            <?= csrf_field() ?>
+            <label class="backup-file">
+                <span><?= e(t('demo_file')) ?></span>
+                <input type="file" name="demo" accept=".zip,application/zip" required>
+            </label>
+            <label class="backup-check">
+                <input type="checkbox" name="confirm" value="1" required>
+                <span><?= e(t('demo_import_confirm')) ?></span>
+            </label>
+            <button type="submit"><?= e(t('demo_import_button')) ?></button>
+        </form>
+    </details>
+    <p class="hint"><?= e(t('demo_card_export_hint')) ?> <a href="<?= e(url('admin/backups')) ?>"><?= e(t('demo_card_export_link')) ?></a></p>
+</section>
+<?php endif; ?>
+
 <?php if ($isAdmin && is_array($server_info ?? null)): $si = $server_info; ?>
 <section class="card card-server" aria-labelledby="server-info-heading">
     <h2 id="server-info-heading" class="card-server-title"><?= e(t('server_info')) ?></h2>

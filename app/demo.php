@@ -9,7 +9,8 @@ declare(strict_types=1);
  * settings.json, uploads/) mit einer zusaetzlichen demo.json im Wurzel-
  * verzeichnis. Diese Markierung entscheidet beim Import:
  * - Benutzerkonten bleiben unangetastet, ein users.json ist nicht noetig,
- * - uebernommen wird nur das Aussehen, nicht die Identitaet der Seite,
+ * - Seiten, Menues, Marke (Titel, Slogan, Logo) und Aussehen kommen aus der
+ *   Demo, Sprache und Betrieb bleiben beim Anwender,
  * - der vorhandene Stand wird vorher automatisch als Snapshot gesichert.
  */
 
@@ -17,17 +18,41 @@ const WW_DEMO_FORMAT = 1;
 const WW_DEMO_META_FILE = 'demo.json';
 
 /**
- * Einstellungen, die eine Demo mitbringt. Alles andere (Titel, Slogan, Logo,
- * Offline-Schalter, Cookie-Hinweis, Sprachen) bleibt beim Anwender.
+ * Einstellungen, die eine Demo mitbringt.
+ *
+ * Die Marke (Titel, Slogan, Logo) gehoert dazu: eine Demo ohne eigenen Namen
+ * traegt nicht die Handschrift der Beispielseite. Betriebliches wie
+ * Offline-Schalter, Cookie-Hinweis und Sprachen bleibt beim Anwender.
  */
 function demo_settings_keys(): array
 {
     return [
+        'site_title', 'site_slogan',
+        'site_logo', 'site_logo_enabled', 'site_logo_position', 'site_logo_max_height',
         'theme', 'palette', 'dark_mode', 'custom_base', 'custom_light', 'custom_dark',
         'bg_light', 'bg_light_opacity', 'bg_dark', 'bg_dark_opacity',
         'texture_header', 'texture_dots', 'sticky_header', 'show_page_title',
         'sidebar_enabled', 'sidebar_auto_open', 'sidebar_width', 'page_width',
     ];
+}
+
+/**
+ * Text auf eine Laenge kuerzen, ohne UTF-8 zu zerlegen.
+ *
+ * Wichtig fuer Titel mit Emoji: ein byteweises substr() wuerde aus
+ * "🐦‍🔥 WikiWise CMS" kaputte Zeichen machen. mb_substr() schneidet an
+ * Zeichen- und nicht an Byte-Grenzen.
+ */
+function demo_clip_text(string $value, int $max): string
+{
+    $value = trim($value);
+    if ($value === '') {
+        return '';
+    }
+    if (function_exists('mb_substr')) {
+        return mb_substr($value, 0, $max, 'UTF-8');
+    }
+    return substr($value, 0, $max);
 }
 
 function demo_meta_is_valid(mixed $meta): bool
@@ -180,8 +205,12 @@ function demo_pick_home(array $demoPages, string $preferred, string $lang, strin
 }
 
 /**
- * Einstellungen fuer den Demo-Import zusammenfuehren: Aussehen aus der Demo,
- * Sprache und Identitaet aus der eigenen Installation.
+ * Einstellungen fuer den Demo-Import zusammenfuehren.
+ *
+ * Aussehen und Marke kommen aus der Demo (Titel, Slogan, Logo), Sprache und
+ * Betrieb bleiben bei der eigenen Installation. Aeltere Demo-Archive ohne
+ * Marken-Angaben ueberschreiben nichts, weil nur vorhandene Schluessel
+ * uebernommen werden.
  */
 function demo_merge_settings(array $current, array $demoSettings, array $demoPages, array $meta): array
 {
@@ -191,6 +220,24 @@ function demo_merge_settings(array $current, array $demoSettings, array $demoPag
             $settings[$key] = $demoSettings[$key];
         }
     }
+
+    // Marke normalisieren. Titel und Slogan bleiben UTF-8-sicher (Emoji),
+    // werden aber auf eine vertraegliche Laenge begrenzt.
+    $title = demo_clip_text((string)($settings['site_title'] ?? ''), 120);
+    $settings['site_title'] = $title !== ''
+        ? $title
+        : (string)($current['site_title'] ?? 'WikiWise CMS');
+    $settings['site_slogan'] = demo_clip_text((string)($settings['site_slogan'] ?? ''), 160);
+
+    $logo = basename(str_replace('\\', '/', trim((string)($settings['site_logo'] ?? ''))));
+    $settings['site_logo'] = $logo;
+    $settings['site_logo_position'] = ((string)($settings['site_logo_position'] ?? 'left') === 'right') ? 'right' : 'left';
+    $settings['site_logo_max_height'] = max(20, min(120, (int)($settings['site_logo_max_height'] ?? 40)));
+    // Ein Logo, das im Archiv fehlt, wuerde im Header nur ein kaputtes Bild
+    // erzeugen. Dann lieber ohne Logo starten.
+    $settings['site_logo_enabled'] = !empty($settings['site_logo_enabled'])
+        && $logo !== ''
+        && is_file(DATA_DIR . '/uploads/' . $logo);
 
     // Nur Sprachen aktivieren, fuer die es auch eine Sprachdatei gibt. Die
     // eigene Standardsprache bleibt in jedem Fall aktiv.

@@ -7,6 +7,28 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.3.0] – 2026-12-12
+
+### Hinzugefügt
+
+- Demo-Archive enthalten jetzt auch die Marke: **Seitentitel, Slogan und Logo**
+  samt Ausrichtung, Höhe und An/Aus-Schalter. Beim Import ersetzt die Demo
+  damit auch den Namen der Beispielseite; per Snapshot ist alles zurückholbar.
+- **Installer**: „Mit Demo-Inhalten starten (optional)“ – eine Demo-Datei lässt
+  sich schon beim ersten Start anhängen. Benutzerkonto und Passwort bleiben
+  dabei unberührt.
+- **Dashboard**: Karte „Demo-Inhalte“ mit Datei-Upload für später, plus Verweis
+  auf den Export unter *Sicherung*.
+
+### Behoben
+
+- Titel und Slogan werden beim Demo-Import UTF-8-sicher gekürzt (`mb_substr`),
+  damit Emoji wie `🐦‍🔥 WikiWise CMS` nicht an Byte-Grenzen zerschnitten werden.
+- Fehlt das in der Demo referenzierte Logo im Archiv, wird der Logo-Schalter
+  abgeschaltet statt ein kaputtes Bild anzuzeigen.
+- Ältere Demo-Archive ohne Marken-Angaben überschreiben Titel, Slogan und Logo
+  der Zielinstallation nicht.
+
 ## [1.2.1] – 2026-12-12
 
 ### Behoben
