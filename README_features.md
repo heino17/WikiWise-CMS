@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.1.0
+- **Version:** 1.1.1
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -377,6 +377,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - Seitentitel (je nach Einstellung/Seitenoption), Tags als Links in den Fluss, Inhalt.
 - Angemeldete sehen „Seite bearbeiten“.
 - Relative Upload-Pfade aus dem Editor (`../data/uploads/…`) werden auf die Installations-URL umgeschrieben.
+- **Sprungmarken** (`#abschnitt`) landen nicht unter dem sticky Header: Die gemessene Header-Höhe wird als `scroll-padding-top` gesetzt, Überschriften bleiben frei sichtbar. Auf dem Phone, wo der Header mitscrollt, entfällt der Abstand.
 
 ### Footer
 - Footer-Menü (flach), Copyright-Zeile (über Filter `site_footer_text` erweiterbar), optionaler Cookie-Button zum erneuten Öffnen.

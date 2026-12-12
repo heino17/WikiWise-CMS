@@ -620,6 +620,7 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
 })();
 </script>
 <script src="<?= e(url('assets/js/page-tree.js')) ?>"></script>
+<script src="<?= e(url('assets/js/header-offset.js')) ?>"></script>
 <script src="<?= e(url('assets/js/nav-right.js')) ?>"></script>
 </body>
 </html>

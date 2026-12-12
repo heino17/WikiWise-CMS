@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.1.1] – 2026-12-12
+
+### Behoben
+
+- Sprungmarken im Frontend verschwanden hinter dem sticky Header. Der Abstand
+  richtet sich jetzt nach der gemessenen Header-Höhe (`scroll-padding-top`),
+  folgt also auch Logo, Slogan oder umbrechenden Menüs. Auf dem Phone, wo der
+  Header mitscrollt, bleibt der Abstand 0. Im Theme `docs` wandert die
+  Markierung des Inhaltsverzeichnisses entsprechend mit.
+
 ## [1.1.0] – 2026-12-12
 
 ### Hinzugefügt

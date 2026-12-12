@@ -124,7 +124,10 @@ $isHomePage = ($currentSlug === $homeSlug || $currentSlug === 'home');
 
     var setActive = function () {
         var active = links[0];
-        var threshold = 110;
+        // Die Markierung sitzt knapp unter dem sticky Header. Dessen Hoehe
+        // steht als scroll-padding-top am <html>-Element (header-offset.js).
+        var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        var threshold = pad + 20;
         for (var i = 0; i < links.length; i++) {
             if (links[i].heading.getBoundingClientRect().top <= threshold) {
                 active = links[i];
