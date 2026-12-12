@@ -64,7 +64,7 @@ Alle Requests → `index.php` (via .htaccess). `request_path()` ermittelt Pfad r
   - **PATCH** bei Fehlerbehebungen, UI-Politur und reiner Doku.
 - **Bei jeder funktionalen Änderung ans Hochzählen denken!** Nach dem Bump zusätzlich `README.md` („Version“) und `README_features.md` („Version“) aktualisieren; die Version gehört mit ins Commit.
 - Jede Version bekommt einen Eintrag in `CHANGELOG.md` (Keep-a-Changelog-Stil): neue Punkte unter `[Unreleased]` sammeln und beim Bump als `## [x.y.z] – YYYY-MM-DD` abschließen.
-- Aktuell: **1.2.1** – Installer meldet fehlende Schreibrechte auf `data/` im Klartext; 1.2.0 brachte die Demo-Daten, 1.1.1 den Header-Abstand für Sprungziele, 1.1.0 die Überschriften-Anker beim Markdown-Import, 1.0.0 war die erste offizielle Version.
+- Aktuell: **1.3.0** – Demo-Archive bringen Titel, Slogan und Logo mit und lassen sich direkt im Installer oder per Dashboard-Karte einspielen; 1.2.1 meldete fehlende Schreibrechte, 1.2.0 brachte die Demo-Daten, 1.1.1 den Header-Abstand für Sprungziele, 1.1.0 die Überschriften-Anker beim Markdown-Import, 1.0.0 war die erste offizielle Version.
 
 ## Deploy
 ### Lokal (Standard: `/var/www/html/cms-wikiwise`)

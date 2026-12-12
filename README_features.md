@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.2.1
+- **Version:** 1.3.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -64,11 +64,13 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
    - **Benutzername** (Pflicht)
    - **E-Mail** (optional)
    - **Passwort** + **Passwort wiederholen** (mind. 8 Zeichen, müssen übereinstimmen)
+   - optional: **Demo-Datei** unter „Mit Demo-Inhalten starten“ (siehe Abschnitt 17)
 4. Nach dem Absenden wird der erste **Admin** angelegt und automatisch:
    - eine Startseite `home` (Titel „Startseite“, Sprache Deutsch, **veröffentlicht**, im Header-Menü als „Start“),
    - ein Header-Menü mit dieser Seite,
    - die Einstellungen mit dem gewählten Seitentitel gespeichert.
-5. Weiterleitung zum Login unter `/admin/login`.
+   - Wurde eine Demo-Datei hochgeladen, ersetzt sie Seiten, Menüs, Marke und Aussehen; der frische Stand wird vorher als Snapshot gesichert.
+5. Weiterleitung zum Login unter `/admin/login`. Die Meldung nennt, ob die Demo übernommen wurde.
 
 > Der Installer ist nur erreichbar, solange `users.json` leer ist. Danach greift der normale Login.
 
@@ -468,15 +470,22 @@ Aktivierbar unter **Einstellungen → Darstellung → Cookie-Banner aktivieren**
 Ein Demo-Archiv zeigt Einsteigern eine eingerichtete Seite statt eines leeren Blatts. Es ist ein normales ZIP-Archiv mit einer zusätzlichen `demo.json` im Wurzelverzeichnis; diese Markierung schaltet beim Import die Demo-Regeln ein. Nur Admins.
 
 **Export** (Sicherung → Demo-Daten → „Als Demo exportieren“)
-- ZIP `wikiwise-demo-YYYYmmdd-HHMMSS.zip` mit Seiten, Menüs, Uploads und den Aussehens-Einstellungen.
-- Übernommen werden: Theme, Farbwelt, eigene Farben, Hell/Dunkel, Hintergrundbilder samt Deckkraft, Texturen, Sticky-Header, Titel im Inhalt, Breiten von Sidebar und Textspalte, Sidebar-Verhalten sowie die Startseite.
-- **Nicht enthalten:** Benutzerkonten, `ratelimit.json`, Seitentitel, Slogan, Logo, Offline-Status, Cookie-Hinweis und die Sprachauswahl.
+- ZIP `wikiwise-demo-YYYYmmdd-HHMMSS.zip` mit Seiten, Menüs, Uploads, Marke und Aussehen.
+- Übernommen werden: **Seitentitel, Slogan und Logo** (inklusive Ausrichtung, Höhe und An/Aus), Theme, Farbwelt, eigene Farben, Hell/Dunkel, Hintergrundbilder samt Deckkraft, Texturen, Sticky-Header, Titel im Inhalt, Breiten von Sidebar und Textspalte, Sidebar-Verhalten sowie die Startseite.
+- **Nicht enthalten:** Benutzerkonten, `ratelimit.json`, Offline-Status, Cookie-Hinweis und die Sprachauswahl.
+- Titel und Slogan bleiben UTF-8-sicher – Emoji wie `🐦‍🔥 WikiWise CMS` überstehen Export und Import unbeschadet.
 - Achtung beim Weitergeben: **alle** Dateien aus `data/uploads/` landen im Archiv.
 
-**Import** (Sicherung → Demo-Daten → „Demo-Daten importieren“)
+**Import** – drei Wege, gleiche Regeln:
+1. **Beim ersten Start**: im Installer unter „Mit Demo-Inhalten starten (optional)“ eine Demo-Datei anhängen – aus einem leeren Blatt wird direkt eine fertige Seite.
+2. **Später im Dashboard**: Karte „Demo-Inhalte“ → „Demo-Datei einspielen“.
+3. **Auf der Sicherungsseite**: Demo-Daten → „Demo-Daten importieren“.
+
 - Vorher wird automatisch ein Snapshot des Ist-Stands angelegt; schlägt das Anwenden fehl, wird daraus zurückgerollt. Es gelten dieselben Größen- und Sicherheitsgrenzen wie bei der Wiederherstellung.
 - **Benutzerkonten bleiben unverändert.** Die Demo braucht kein `users.json` und enthält kein Passwort.
-- Aussehen kommt aus der Demo; Titel, Slogan und Logo bleiben beim Anwender.
+- Marke, Seiten, Menüs, Uploads und Aussehen kommen aus der Demo; alles lässt sich per Snapshot zurückholen.
+- Referenziert die Demo ein Logo, das im Archiv fehlt, wird das Logo abgeschaltet statt ein kaputtes Bild anzuzeigen.
+- Ältere Demo-Archive ohne Marken-Angaben überschreiben Titel, Slogan und Logo nicht.
 - Sprachen werden nur aktiviert, wenn `lang/<code>.php` existiert; die eigene Standardsprache bleibt aktiv.
 - Die Startseite wird auf eine tatsächlich vorhandene Demo-Seite gesetzt (sonst die erste veröffentlichte).
 - Ein Demo-Archiv wird auch über die normale Wiederherstellung erkannt; umgekehrt lehnt der Demo-Import normale Backups mit „keine Demo-Datei“ ab.

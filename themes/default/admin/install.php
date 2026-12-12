@@ -4,7 +4,7 @@
     <?php foreach (($errors ?? []) as $err): ?>
         <div class="flash error"><?= e($err) ?></div>
     <?php endforeach; ?>
-    <form method="post" action="<?= e(url('admin/install')) ?>">
+    <form method="post" action="<?= e(url('admin/install')) ?>" enctype="multipart/form-data">
         <?= csrf_field() ?>
         <label><?= e(t('site_title_label')) ?>
             <input type="text" name="site_title" value="<?= e($old['site_title'] ?? 'WikiWise CMS') ?>">
@@ -21,6 +21,13 @@
         <label><?= e(t('password_repeat')) ?>
             <input type="password" name="password2" required minlength="8">
         </label>
+        <fieldset class="install-demo">
+            <legend><?= e(t('install_demo_legend')) ?></legend>
+            <p class="hint"><?= e(t('install_demo_hint')) ?></p>
+            <label><?= e(t('install_demo_file')) ?>
+                <input type="file" name="demo" accept=".zip,application/zip">
+            </label>
+        </fieldset>
         <button type="submit"><?= e(t('install_button')) ?></button>
     </form>
 </div>

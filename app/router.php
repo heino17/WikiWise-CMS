@@ -69,7 +69,34 @@ if (!users_exist()) {
                 ];
                 write_pages($pages);
                 write_menus(['header' => [['slug' => 'home', 'label' => 'Start', 'order' => 1, 'children' => []]], 'footer' => [], 'sidebar' => []]);
-                flash('success', t('install_done'));
+
+                // Optional: direkt mit Demo-Inhalten starten. Die Demo bringt
+                // Seiten, Menues, Marke und Aussehen mit; Benutzerkonten
+                // bleiben unangetastet, der frische Stand wird vorher als
+                // Snapshot gesichert.
+                $demoUpload = $_FILES['demo'] ?? null;
+                $demoNote = '';
+                $demoError = '';
+                if (is_array($demoUpload)
+                    && (int)($demoUpload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                    set_time_limit(300);
+                    $import = backup_restore_uploaded_file($demoUpload, true);
+                    if (!empty($import['ok'])) {
+                        $demoTitle = trim((string)($import['demo_title'] ?? ''));
+                        $demoNote = $demoTitle !== ''
+                            ? sprintf(t('install_demo_ok_title'), $demoTitle)
+                            : t('install_demo_ok');
+                    } else {
+                        $demoError = sprintf(
+                            t('install_demo_failed'),
+                            admin_backup_error_message((string)($import['error'] ?? ''))
+                        );
+                    }
+                }
+                flash('success', $demoNote !== '' ? t('install_done') . ' ' . $demoNote : t('install_done'));
+                if ($demoError !== '') {
+                    flash('error', $demoError);
+                }
                 redirect(url('admin/login'));
                 exit;
             }
@@ -356,6 +383,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
     }
     if ($sub === 'backups/demo-export') {
         handle_admin_demo_export();
+        exit;
+    }
+    if ($sub === 'demo-import') {
+        handle_admin_demo_import();
         exit;
     }
     if ($sub === 'backup') {
@@ -1971,6 +2002,54 @@ function handle_admin_demo_export(): void
     readfile($zipPath);
     @unlink($zipPath);
     exit;
+}
+
+/**
+ * Demo-Import direkt aus dem Dashboard. Gleiche Grenzen wie auf der
+ * Sicherungsseite, nur mit Rueckkehr zum Dashboard.
+ */
+function handle_admin_demo_import(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        return;
+    }
+    require_csrf();
+    if ((string)($_POST['confirm'] ?? '') !== '1') {
+        flash('error', t('backup_confirm_required'));
+        redirect(url('admin'));
+        return;
+    }
+    if (!isset($_FILES['demo']) || !is_array($_FILES['demo'])) {
+        flash('error', t('backup_err_upload'));
+        redirect(url('admin'));
+        return;
+    }
+    set_time_limit(300);
+    $result = backup_restore_uploaded_file($_FILES['demo'], true);
+    if (empty($result['ok'])) {
+        $message = admin_backup_error_message((string)($result['error'] ?? ''));
+        if (!empty($result['rollback_failed'])) {
+            $message .= ' ' . t('backup_rollback_failed');
+        }
+        flash('error', $message);
+        redirect(url('admin'));
+        return;
+    }
+    if (!backup_revalidate_session()) {
+        flash('error', t('backup_restored_logged_out'));
+        redirect(url('admin/login'));
+        return;
+    }
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        @session_regenerate_id(true);
+    }
+    $title = trim((string)($result['demo_title'] ?? ''));
+    flash('success', $title !== ''
+        ? sprintf(t('demo_import_ok_title'), $title, (int)($result['uploads'] ?? 0))
+        : sprintf(t('demo_import_ok'), (int)($result['uploads'] ?? 0), (string)($result['snapshot'] ?? '')));
+    redirect(url('admin'));
 }
 
 function handle_admin_backups(): void
