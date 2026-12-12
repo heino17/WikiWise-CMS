@@ -4,6 +4,7 @@ $customForJs = ['light' => [], 'dark' => []];
 $allPages = read_pages();
 $sidebarEnabled = !empty($settings['sidebar_enabled']);
 $sidebarAutoOpen = !empty($settings['sidebar_auto_open']);
+$toTopEnabled = !isset($settings['to_top_enabled']) || !empty($settings['to_top_enabled']);
 $sidebarMenuCount = 0;
 foreach ($allPages as $p) {
     if (($p['status'] ?? '') === 'published' && !empty($p['show_in_sidebar'])) {
@@ -141,6 +142,16 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 <?= e(sprintf(t('sidebar_menu_count'), $sidebarMenuCount)) ?>
                 <?= e(t('sidebar_hint')) ?>
             </p>
+        </div>
+
+        <div class="settings-row settings-row-to-top">
+            <label class="switch-label settings-to-top"><?= e(t('to_top_enabled')) ?>
+                <span class="switch">
+                    <input type="checkbox" name="to_top_enabled" id="to_top_enabled" value="1" <?= $toTopEnabled ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
+            <p class="hint settings-to-top-hint"><?= e(t('to_top_hint')) ?></p>
         </div>
 
         <div class="settings-row">

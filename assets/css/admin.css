@@ -312,6 +312,10 @@ label { display: block; margin: .5rem 0; }
 .settings-row .settings-sidebar-on,
 .settings-row .settings-sidebar-auto { flex: 0 0 auto; padding-bottom: .55rem; }
 .settings-row .settings-sidebar-hint { flex: 1 1 16rem; margin: 0 0 .55rem; }
+/* Nach-oben-Knopf: eine Zeile unter der Seitenleisten-Zeile. */
+.settings-row-to-top { align-items: center; }
+.settings-row-to-top .settings-to-top { flex: 0 0 auto; }
+.settings-row-to-top .settings-to-top-hint { margin: 0; flex: 1 1 20rem; }
 .settings-row-palette { align-items: flex-start; }
 .settings-row-palette .settings-palette { flex: 0 1 18rem; min-width: 0; }
 .settings-row-palette .settings-default-mode { flex: 0 1 15rem; min-width: 0; }

@@ -132,6 +132,8 @@ function read_settings(): array
         'site_offline' => false,
         'sticky_header' => false,
         'show_page_title' => true,
+        // „Nach oben“-Knopf im Frontend (erscheint nach dem Scrollen).
+        'to_top_enabled' => true,
         'cookie_banner_enabled' => false,
         'sidebar_width' => 250,
         'sidebar_enabled' => true,

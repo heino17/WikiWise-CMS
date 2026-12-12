@@ -7,6 +7,19 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.9.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **„Nach oben“-Knopf im Frontend:** ein runder Pfeil unten rechts, der erst nach
+  dem Scrollen erscheint und mit einem Klick an den Seitenanfang springt. Der
+  Fokus wandert dabei auf die erste Überschrift, `prefers-reduced-motion` schaltet
+  die Animation ab. Das Skript `assets/js/to-top.js` blendet ihn weich ein; ohne
+  JavaScript und im Druck bleibt er unsichtbar. Markup in allen vier Themes.
+- **Schalter „Nach-oben-Knopf anzeigen“** unter *Einstellungen → Darstellung*,
+  direkt unter der Seitenleisten-Zeile. Neuer Einstellungsschlüssel
+  `to_top_enabled` (Standard: an), Texte auf Deutsch und Englisch.
+
 ## [1.8.1] – 2026-12-13
 
 ### Geändert

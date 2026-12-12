@@ -17,6 +17,9 @@ $sidebarShown = !$isOfflineView && $sidebarEnabled && ($sidebarAdmin || !empty($
 $sidebarTree = $sidebarShown && $sidebarAdmin;
 $sidebarDefaultOpen = $sidebarTree || !empty($settings['sidebar_auto_open']);
 $sidebarCollapsed = $sidebarShown && !$sidebarDefaultOpen;
+// Nach-oben-Knopf: erscheint erst nach dem Scrollen (das Skript blendet ihn
+// ein). Ohne gespeicherten Wert ist er an.
+$toTopEnabled = !isset($settings['to_top_enabled']) || !empty($settings['to_top_enabled']);
 
 // Fluss: eigene Ansicht unter /fluss. Der Kopf-Knopf springt hin und wieder
 // zurueck auf die Seite, von der er geoeffnet wurde.
@@ -262,6 +265,11 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
             </div>
         </div>
     </footer>
+    <?php if ($toTopEnabled): ?>
+    <button type="button" class="to-top" data-to-top hidden title="<?= e(t('to_top')) ?>" aria-label="<?= e(t('to_top')) ?>">
+        <svg class="to-top-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 19V6"/><path d="m5.5 12.5 6.5-6.5 6.5 6.5"/></svg>
+    </button>
+    <?php endif; ?>
     <?php if (!empty($settings['cookie_banner_enabled'])): ?>
     <div class="cookie-flyout" id="ww-cookie-flyout" role="dialog" aria-modal="false" aria-labelledby="ww-cookie-title" aria-hidden="true" hidden>
         <div class="cookie-flyout-head">
@@ -622,5 +630,6 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
 <script src="<?= e(url('assets/js/page-tree.js')) ?>"></script>
 <script src="<?= e(url('assets/js/header-offset.js')) ?>"></script>
 <script src="<?= e(url('assets/js/nav-right.js')) ?>"></script>
+<script src="<?= e(url('assets/js/to-top.js')) ?>"></script>
 </body>
 </html>

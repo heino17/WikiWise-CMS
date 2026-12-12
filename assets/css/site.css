@@ -483,15 +483,66 @@ body.no-sidebar .site-footer { margin-left: 0; }
 }
 .cookie-btn:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
 
+/* „Nach oben“: runde Schaltfläche unten rechts. Sie liegt unter dem
+   Cookie-Fenster (z-index 900), damit sie nichts verdeckt, und wird vom
+   Skript to-top.js erst nach dem Scrollen eingeblendet. */
+.to-top {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 850;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--border-color, #e0d8c8);
+  border-radius: 999px;
+  background: var(--bg-secondary, #fff);
+  color: var(--accent-color, #b8860b);
+  box-shadow: 0 2px 10px var(--shadow-color, rgba(0, 0, 0, .14));
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(.4rem);
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s;
+}
+.to-top:hover,
+.to-top:focus-visible {
+  background: var(--bg-hover, #f0ebe0);
+  color: var(--accent-hover, #9a7209);
+}
+.to-top:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
+.to-top-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 @media (max-width: 560px) {
   .cookie-flyout { bottom: .75rem; padding: .95rem 1rem 1rem; }
   .cookie-flyout-actions { flex-direction: column-reverse; align-items: stretch; }
   .cookie-btn { width: 100%; text-align: center; }
+  .to-top { right: .75rem; bottom: .75rem; width: 2.6rem; height: 2.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cookie-flyout { transition: opacity .15s ease; transform: translate(-50%, 0); }
+  .to-top { transition: none; }
 }
 @media print {
   .cookie-flyout,
-  .footer-cookie-btn { display: none !important; }
+  .footer-cookie-btn,
+  .to-top { display: none !important; }
 }
