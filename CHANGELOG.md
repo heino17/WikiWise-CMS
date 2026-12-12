@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.6.1] – 2026-12-12
+
+### Geändert
+
+- **Cookie-Banner-Schalter** ist von Einstellungen → Darstellung nach
+  Einstellungen → **Extras** gewandert – zu den übrigen Zusatzfunktionen.
+  Gespeichert wird er unverändert.
+- Tabellenzellen im Admin (Seitenliste, Benutzer, Dateien) sind kompakter:
+  Padding `.5rem .5rem 0` statt `.6rem .75rem`.
+
 ## [1.6.0] – 2026-12-12
 
 ### Hinzugefügt

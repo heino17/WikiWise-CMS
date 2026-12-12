@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.6.0
+- **Version:** 1.6.1
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -301,7 +301,6 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 | **Seitenleiste anzeigen** | Global an/aus. Ohne veröffentlichte Sidebar-Menüpunkte (und ohne Admin-Login) erscheint sie nicht. |
 | **Beim ersten Besuch geöffnet** | Standard-Zustand für Besucher ohne gespeicherte Wahl; Phone startet immer eingeklappt. |
 | **Theme** | Auswahl aller Ordner unter `themes/`. |
-| **Cookie-Banner aktivieren** | Zeigt Cookie-Flyout und Footer-Button (siehe Abschnitt 16). |
 
 ### Tab „Farben / Hintergrund“
 - **Farbwelt:** Pergament, Nord, Wacholder, Sol, Flexoki, Vanille, Wüste, Dämmerung, **Eigene**.
@@ -322,6 +321,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - Wird die aktuell in der Session gewählte Sprache deaktiviert, wechselt die Sitzung sofort auf die Standardsprache.
 
 ### Tab „Extras“
+- **Cookie-Banner aktivieren:** zeigt Cookie-Flyout und Footer-Button (siehe Abschnitt 16).
 - **Demo-Daten-Funktion** (Ein/Aus, Standard: an): schaltet Export, Import und die Demo-Bibliothek ab.
   - Ausgeblendet werden die Demo-Karte im Dashboard und der Abschnitt „Demo-Daten“ unter Sicherung.
   - Abgeschaltet wird auch die Bedienung selbst: direkte POSTs an Demo-Export/-Import werden mit dem Hinweis abgelehnt, dass die Funktion aus ist.
@@ -429,7 +429,7 @@ Theme-Ordner: `themes/<name>/` mit `site/` (und optional `admin/`). Fehlt eine T
 
 ## 16. Cookie-Hinweis
 
-Aktivierbar unter **Einstellungen → Darstellung → Cookie-Banner aktivieren**.
+Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
 
 - Beim ersten Besuch erscheint ein Flyout (verzögert), sofern noch keine Einwilligung gespeichert ist.
 - Buttons: **Alle akzeptieren**, **Nur notwendige**, **Auswahl speichern** (erscheint beim Aufklappen der Details).
