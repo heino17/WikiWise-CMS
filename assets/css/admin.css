@@ -348,7 +348,7 @@ label { display: block; margin: .5rem 0; }
     padding-top: .75rem;
     border-top: 1px solid var(--border-color, #e0d8c8);
 }
-.bg-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin: .5rem 0; }
+.bg-row { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; margin: .5rem 0; }
 .bg-row > label { margin: 0; }
 .bg-row .bg-name { flex: 1 1 18rem; min-width: 0; }
 .bg-row .bg-opacity { flex: 0 0 14rem; }
@@ -369,17 +369,15 @@ label { display: block; margin: .5rem 0; }
     font-variant-numeric: tabular-nums;
     color: var(--text-muted, #8b7355);
 }
-.bg-row .bg-upload-row { margin: 0; flex: 0 1 auto; min-width: 0; }
-/* Datei-Zeile beim Logo: Über dem Textfeld steht eine Beschriftung, über der
-   Upload-Zeile nicht. Mit „center“ richtet sich die Zeile deshalb am ganzen
-   Label aus und das Dateifeld sitzt 11 px höher als das Textfeld. Alle Felder
-   richten sich darum an der Unterkante aus – dann liegt alles auf einer Linie,
-   auch wenn eine Vorschau höher ist als das Eingabefeld. */
-.bg-row.settings-logo-file-row { align-items: flex-end; }
-.settings-logo-file-row .bg-upload-row { align-items: flex-end; }
-/* Ein natives Dateifeld ist von Haus aus 3 px höher als ein Textfeld. Auf die
-   Feldhöhe gesetzt, liegen Ober- und Unterkante exakt auf einer Linie. */
-.settings-logo-file-row .bg-file { height: 2.5rem; }
+.bg-row .bg-upload-row { margin: 0; flex: 0 1 auto; min-width: 0; align-items: flex-end; }
+/* Über Textfeld und Slider steht eine Beschriftung, über der Dateiauswahl
+   nicht. Mit „center“ richtete sich die Upload-Zeile am ganzen Label aus und
+   das Dateifeld saß gut 10 px höher. Alle Felder richten sich darum an der
+   Unterkante aus und sind gleich hoch – dann liegen Textfeld, Dateiauswahl
+   und Slider auf einer Linie, auch wenn eine Vorschau höher ist als die
+   Felder. */
+.bg-row .bg-file { height: 2.5rem; }
+.bg-opacity-control input[type="range"] { height: 2.5rem; }
 /* Der Entfernen-Knopf ist kleiner als die Felder und bleibt mittig – sonst
    wirkt er neben den unten bündigen Feldern abgesenkt. */
 .settings-logo-file-row .logo-clear-btn { align-self: center; }
@@ -423,9 +421,6 @@ label { display: block; margin: .5rem 0; }
     .form-row,
     .settings-row,
     .bg-row { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
-    /* In der Spalte ist die Unterkante egal – und „flex-end“ würde die Felder
-       nach rechts schieben. */
-    .bg-row.settings-logo-file-row { align-items: stretch; }
     .settings-row .settings-sticky,
     .settings-row .settings-offline { padding-bottom: 0; }
     .settings-row .settings-sidebar-on,

@@ -7,6 +7,21 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.7.3] – 2026-12-12
+
+### Behoben
+
+- **Hintergrundbild-Zeilen** (Farben / Hintergrund) liegen auf einer Linie:
+  Textfeld, Dateiauswahl und Deckkraft-Regler sind gleich hoch und richten
+  sich an der Unterkante aus. Vorher saß das Dateifeld rund 10 px höher als
+  das Textfeld, und der Regler schwebte leicht darunter.
+
+### Geändert
+
+- Die Ausrichtung der Feldzeilen ist jetzt eine gemeinsame Regel für alle
+  `.bg-row`-Zeilen (Logo und Hintergrundbilder) statt einer Sonderregel für
+  die Logo-Zeile.
+
 ## [1.7.2] – 2026-12-12
 
 ### Behoben
