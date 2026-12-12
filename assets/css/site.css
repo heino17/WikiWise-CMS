@@ -1,5 +1,15 @@
 * { box-sizing: border-box; }
 /* Farben kommen aus palettes.css – diese Datei enthaelt nur Layout. */
+
+/* Sprungziele nicht unter dem sticky Header verstecken: Der Browser richtet
+   ein Ankerziel am oberen Rand des Scrollbereichs aus. scroll-padding-top
+   schiebt diesen Rand um die gemessene Header-Hoehe nach unten. Das Skript
+   header-offset.js setzt --header-offset auf die tatsaechliche Hoehe; ohne
+   Skript bleibt ein Wert, der fuer die ueblichen Kopfzeilen reicht. Auf dem
+   Phone ist der Header nicht sticky, dort wird der Wert auf 0 gesetzt. */
+html { scroll-padding-top: 5.5rem; }
+html.hat-sticky-header { scroll-padding-top: var(--header-offset, 5.5rem); }
+@media (max-width: 720px) { html { scroll-padding-top: 0; } }
 body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; color: var(--text-primary, #222); background: var(--bg-primary, #f7f7f9); display: flex; flex-direction: column; min-height: 100vh; }
 a { color: var(--accent-color, #b8860b); }
 a:hover,

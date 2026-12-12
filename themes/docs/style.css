@@ -156,12 +156,10 @@ body.theme-docs .docs-page .page-content h2 {
   border-bottom: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 75%, transparent);
   font-size: 1.3rem;
   letter-spacing: -.015em;
-  scroll-margin-top: 5rem;
 }
 body.theme-docs .docs-page .page-content h3 {
   margin: 1.4rem 0 .45rem;
   font-size: 1.08rem;
-  scroll-margin-top: 5rem;
 }
 body.theme-docs .docs-page .page-content pre,
 body.theme-docs .docs-page .page-content code {
