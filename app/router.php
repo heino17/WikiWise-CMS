@@ -348,6 +348,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_backup_snapshot_download();
         exit;
     }
+    if ($sub === 'backups/demo-export') {
+        handle_admin_demo_export();
+        exit;
+    }
     if ($sub === 'backup') {
         handle_admin_backup();
         exit;
@@ -1922,6 +1926,47 @@ function handle_admin_backup(): void
     exit;
 }
 
+/**
+ * Gibt die aktuelle Installation als Demo-Archiv aus: Seiten, Menues,
+ * Aussehens-Einstellungen und Uploads, aber keine Benutzerkonten.
+ */
+function handle_admin_demo_export(): void
+{
+    require_role('admin');
+    if (!backup_zip_available()) {
+        flash('error', t('backup_err_zip_unavailable'));
+        redirect(url('admin/backups'));
+        return;
+    }
+    set_time_limit(300);
+    $lock = backup_acquire_lock();
+    if ($lock === false) {
+        flash('error', t('backup_err_locked'));
+        redirect(url('admin/backups'));
+        return;
+    }
+    $stamp = date('Y-m-d-His');
+    $zipPath = sys_get_temp_dir() . '/wikiwise-demo-' . $stamp . '-' . bin2hex(random_bytes(4)) . '.zip';
+    $error = null;
+    $ok = demo_write_zip($zipPath, $error);
+    backup_release_lock($lock);
+    if (!$ok) {
+        @unlink($zipPath);
+        $message = $error === 'demo_no_pages'
+            ? t('demo_err_no_pages')
+            : t('demo_err_export');
+        flash('error', $message);
+        redirect(url('admin/backups'));
+        return;
+    }
+    header('Content-Type: application/zip');
+    header('Content-Disposition: attachment; filename="wikiwise-demo-' . $stamp . '.zip"');
+    header('Content-Length: ' . (string)filesize($zipPath));
+    readfile($zipPath);
+    @unlink($zipPath);
+    exit;
+}
+
 function handle_admin_backups(): void
 {
     require_role('admin');
@@ -2017,8 +2062,9 @@ function handle_admin_backup_restore_upload(): void
         redirect(url('admin/backups'));
         return;
     }
+    $requireDemo = (string)($_POST['kind'] ?? '') === 'demo';
     set_time_limit(300);
-    admin_backup_finish_restore(backup_restore_uploaded_file($_FILES['backup']));
+    admin_backup_finish_restore(backup_restore_uploaded_file($_FILES['backup'], $requireDemo));
 }
 
 function handle_admin_backup_delete(): void
@@ -2077,6 +2123,16 @@ function admin_backup_finish_restore(array $result): void
     if (session_status() === PHP_SESSION_ACTIVE) {
         @session_regenerate_id(true);
     }
+    if (!empty($result['demo'])) {
+        $title = trim((string)($result['demo_title'] ?? ''));
+        $uploads = (int)($result['uploads'] ?? 0);
+        $snapshot = (string)($result['snapshot'] ?? '');
+        flash('success', $title !== ''
+            ? sprintf(t('demo_import_ok_title'), $title, $uploads)
+            : sprintf(t('demo_import_ok'), $uploads, $snapshot));
+        redirect(url('admin/backups'));
+        return;
+    }
     flash('success', sprintf(
         t('backup_restore_ok'),
         (int)($result['files'] ?? 0),
@@ -2112,6 +2168,9 @@ function admin_backup_error_message(string $code): string
         'core_missing' => 'backup_err_core_missing',
         'json_invalid' => 'backup_err_json',
         'no_admin' => 'backup_err_no_admin',
+        'not_demo' => 'demo_err_not_demo',
+        'demo_invalid' => 'demo_err_invalid',
+        'demo_no_pages' => 'demo_err_no_pages',
         'extract_failed' => 'backup_err_write',
         'apply_failed' => 'backup_err_write',
         'write_failed' => 'backup_err_write',
