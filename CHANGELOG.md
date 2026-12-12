@@ -7,6 +7,21 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.7.2] – 2026-12-12
+
+### Behoben
+
+- **Logo-Zeile unter Einstellungen → Allgemein** liegt auf einer Linie:
+  Textfeld, Dateiauswahl und Vorschau richten sich an der Unterkante aus
+  (vorher saß das Dateifeld 11 px höher, weil nur das Textfeld eine
+  Beschriftung darüber hat). Das Dateifeld ist so hoch wie ein Textfeld.
+
+### Geändert
+
+- Der Schalter **„Logo anzeigen“** sitzt auf einer Linie mit Auswahlfeld und
+  Maximalhöhe.
+- Der **Slogan in der Admin-Sidebar** ist leicht eingerückt.
+
 ## [1.7.1] – 2026-12-12
 
 ### Behoben

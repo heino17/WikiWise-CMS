@@ -43,8 +43,8 @@ a { color: var(--accent-color, #b8860b); }
    steht als Tooltip (title-Attribut im Markup). */
 .admin-sidebar .brand-title { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Der Slogan bleibt sichtbar, nur sehr klein: in der schmalen Spalte sitzt er
-   ohne Einzug direkt unter dem Titel und darf umbrechen. */
-.admin-sidebar .brand-slogan { display: block; max-width: 100%; margin: .1rem 0 0; font-size: .66rem; font-weight: 400; line-height: 1.3; color: var(--text-muted, #8b7355); overflow-wrap: anywhere; }
+   leicht eingerückt unter dem Titel und darf umbrechen. */
+.admin-sidebar .brand-slogan { display: block; max-width: 100%; margin: .1rem 0 0 .6rem; font-size: .66rem; font-weight: 400; line-height: 1.3; color: var(--text-muted, #8b7355); overflow-wrap: anywhere; }
 .admin-sidebar nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .15rem; width: 100%; max-width: var(--admin-nav-width, 170px); }
 .admin-sidebar nav a { color: var(--text-secondary, #6b5744); text-decoration: none; padding: .42rem .7rem; border-radius: 6px; }
 .admin-sidebar nav a:hover,
@@ -370,9 +370,22 @@ label { display: block; margin: .5rem 0; }
     color: var(--text-muted, #8b7355);
 }
 .bg-row .bg-upload-row { margin: 0; flex: 0 1 auto; min-width: 0; }
+/* Datei-Zeile beim Logo: Über dem Textfeld steht eine Beschriftung, über der
+   Upload-Zeile nicht. Mit „center“ richtet sich die Zeile deshalb am ganzen
+   Label aus und das Dateifeld sitzt 11 px höher als das Textfeld. Alle Felder
+   richten sich darum an der Unterkante aus – dann liegt alles auf einer Linie,
+   auch wenn eine Vorschau höher ist als das Eingabefeld. */
+.bg-row.settings-logo-file-row { align-items: flex-end; }
+.settings-logo-file-row .bg-upload-row { align-items: flex-end; }
+/* Ein natives Dateifeld ist von Haus aus 3 px höher als ein Textfeld. Auf die
+   Feldhöhe gesetzt, liegen Ober- und Unterkante exakt auf einer Linie. */
+.settings-logo-file-row .bg-file { height: 2.5rem; }
+/* Der Entfernen-Knopf ist kleiner als die Felder und bleibt mittig – sonst
+   wirkt er neben den unten bündigen Feldern abgesenkt. */
+.settings-logo-file-row .logo-clear-btn { align-self: center; }
 .settings-logo-box { margin-top: 1rem; }
 .settings-logo-controls { align-items: flex-end; gap: .75rem 1.25rem; margin-bottom: .75rem; }
-.settings-logo-controls .settings-logo-toggle { flex: 0 0 auto; padding-bottom: .35rem; }
+.settings-logo-controls .settings-logo-toggle { flex: 0 0 auto; padding-bottom: .6rem; }
 .settings-logo-controls .settings-logo-position { flex: 0 1 14rem; min-width: 11rem; }
 .settings-logo-controls .settings-logo-height { flex: 0 0 9rem; }
 .logo-preview { width: auto; max-width: 120px; max-height: 48px; object-fit: contain; background: transparent; }
@@ -410,6 +423,9 @@ label { display: block; margin: .5rem 0; }
     .form-row,
     .settings-row,
     .bg-row { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
+    /* In der Spalte ist die Unterkante egal – und „flex-end“ würde die Felder
+       nach rechts schieben. */
+    .bg-row.settings-logo-file-row { align-items: stretch; }
     .settings-row .settings-sticky,
     .settings-row .settings-offline { padding-bottom: 0; }
     .settings-row .settings-sidebar-on,
