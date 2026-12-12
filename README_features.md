@@ -52,6 +52,7 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 | `data/ratelimit.json` | Login-Versuche pro IP (Laufzeitdaten) |
 | `data/uploads/` | Medien & Dateien (mit schützender `.htaccess`) |
 | `data/snapshots/` | Server-Snapshots (ZIP, per `.htaccess` gesperrt) |
+| `demos/` | Mitgelieferte Demo-Archive (`*.zip`), erscheinen als Auswahlliste; Details in `demos/README.md` |
 
 ---
 
@@ -122,6 +123,7 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 - **Dateien (/uploads):** Anzahl, Link zur Dateiverwaltung.
 - **Server-Snapshots:** Anzahl, Link zur Sicherung.
 - **Benutzer:** Anzahl, Link zur Benutzerverwaltung.
+- **Demo-Inhalte** (nur Admin): Demo-Archiv wählen oder hochladen. Lässt sich unter Einstellungen → Extras ausblenden.
 
 **Server & PHP-Umgebung (nur Admin)**
 - PHP-Version und SAPI, geladene `php.ini`

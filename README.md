@@ -33,7 +33,7 @@ Server ist ein Dateikopiervorgang.
 - Rollen: **Admin** (alles) und **Editor** (Seiten, Schlagworte, Markdown)
 - Benutzerverwaltung mit Kontosperre und Schutz des letzten Admins
 - Dateiverwaltung für alle Uploads inklusive Vorschau und Suche
-- Einstellungen für Titel, Slogan, Logo, Startseite, Layoutbreiten, Theme und Sprachen
+- Einstellungen für Titel, Slogan, Logo, Startseite, Layoutbreiten, Theme, Sprachen und Extras
 - Sicherung: Server-Snapshots, Daten- und Komplett-Backup als ZIP, Wiederherstellung per Upload
 - Offline-Schalter: Frontend für Besucher gesperrt, Adminbereich und Vorschau bleiben nutzbar
 - Erweiterbar über Plugins mit Actions und Filtern, eigene Themes ohne Core-Änderungen
