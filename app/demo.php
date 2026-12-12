@@ -312,6 +312,31 @@ function demo_pick_source(mixed $upload, string $choice): array
 }
 
 /**
+ * Ist die Demo-Funktion (Export, Import, Bibliothek) eingeschaltet?
+ *
+ * Der Schalter sitzt unter Einstellungen → Extras. Fehlt er in einer alten
+ * settings.json, gilt "an" – so verhaelt sich eine bestehende Installation
+ * nach dem Update wie vorher.
+ */
+function demo_feature_enabled(): bool
+{
+    return !empty(read_settings()['demo_enabled']);
+}
+
+/**
+ * Pruefung fuer die Handler: ohne Schalter gibt es keinen Demo-Zugang,
+ * auch nicht per direktem POST.
+ */
+function demo_feature_guard(): bool
+{
+    if (demo_feature_enabled()) {
+        return true;
+    }
+    flash('error', t('demo_err_disabled'));
+    return false;
+}
+
+/**
  * Beschriftung eines Eintrags in der Auswahlliste: Dateiname ohne .zip,
  * dazu die Seitenzahl aus der demo.json (Einzahl bei genau einer Seite).
  */

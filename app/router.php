@@ -1486,6 +1486,11 @@ function handle_admin_settings_save(): void
     $settings['languages'] = $enabledLangs;
     $settings['show_lang_switcher'] = isset($_POST['show_lang_switcher']);
 
+    // Extras: Demo-Funktion ein-/ausschalten. Fehlt die Checkbox (Schalter
+    // aus), verschwinden Export, Import und die Bibliothek aus dem Admin;
+    // die Demo-Handler lehnen dann auch direkte POSTs ab.
+    $settings['demo_enabled'] = isset($_POST['demo_enabled']);
+
     if (write_settings($settings)) {
         // Falls die aktuell gewaehlte Sitzungs-Sprache deaktiviert wurde,
         // sofort auf die neue Standardsprache wechseln.
@@ -1982,6 +1987,10 @@ function handle_admin_backup(): void
 function handle_admin_demo_export(): void
 {
     require_role('admin');
+    if (!demo_feature_guard()) {
+        redirect(url('admin/backups'));
+        return;
+    }
     if (!backup_zip_available()) {
         flash('error', t('backup_err_zip_unavailable'));
         redirect(url('admin/backups'));
@@ -2025,6 +2034,10 @@ function handle_admin_demo_import(): void
     require_role('admin');
     if (!is_post()) {
         http_response_code(405);
+        return;
+    }
+    if (!demo_feature_guard()) {
+        redirect(url('admin'));
         return;
     }
     require_csrf();
@@ -2169,6 +2182,10 @@ function handle_admin_backup_restore_upload(): void
         return;
     }
     $requireDemo = (string)($_POST['kind'] ?? '') === 'demo';
+    if ($requireDemo && !demo_feature_guard()) {
+        redirect(url('admin/backups'));
+        return;
+    }
     if ($requireDemo) {
         // Demo-Import: hochgeladene Datei oder eine Demo aus dem Ordner demos/.
         $source = demo_pick_source(

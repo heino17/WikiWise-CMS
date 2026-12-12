@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.5.0
+- **Version:** 1.6.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -278,7 +278,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 ## 10. Einstellungen
 
-`/admin/settings` (nur Admin) – vier Tabs, ein gemeinsames Formular.
+`/admin/settings` (nur Admin) – fünf Tabs, ein gemeinsames Formular.
 
 ### Tab „Allgemein“
 | Feld | Wirkung |
@@ -318,6 +318,13 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - **Aktive Sprachen:** Liste aller installierten Sprachen (`lang/<code>.php`); Standardsprache wird automatisch aktiv gehalten.
 - **Sprachumschalter im Frontend anzeigen:** bei nur einer aktiven Sprache automatisch ausgeblendet.
 - Wird die aktuell in der Session gewählte Sprache deaktiviert, wechselt die Sitzung sofort auf die Standardsprache.
+
+### Tab „Extras“
+- **Demo-Daten-Funktion** (Ein/Aus, Standard: an): schaltet Export, Import und die Demo-Bibliothek ab.
+  - Ausgeblendet werden die Demo-Karte im Dashboard und der Abschnitt „Demo-Daten“ unter Sicherung.
+  - Abgeschaltet wird auch die Bedienung selbst: direkte POSTs an Demo-Export/-Import werden mit dem Hinweis abgelehnt, dass die Funktion aus ist.
+  - Dateien in `demos/`, Snapshots und alle Inhalte bleiben unangetastet; ein Demo-Import ändert den Schalter nicht, und eine bestehende `settings.json` ohne den Schlüssel gilt als „an“.
+  - Nur Admin.
 
 ---
 
@@ -468,6 +475,8 @@ Aktivierbar unter **Einstellungen → Darstellung → Cookie-Banner aktivieren**
 
 ### Demo-Daten (Export und Import)
 Ein Demo-Archiv zeigt Einsteigern eine eingerichtete Seite statt eines leeren Blatts. Es ist ein normales ZIP-Archiv mit einer zusätzlichen `demo.json` im Wurzelverzeichnis; diese Markierung schaltet beim Import die Demo-Regeln ein. Nur Admins.
+
+Die ganze Demo-Funktion lässt sich unter Einstellungen → **Extras** abschalten (siehe Abschnitt 10); dann verschwinden Karte und Sicherungs-Abschnitt, und nur die normale Sicherung bleibt übrig.
 
 **Export** (Sicherung → Demo-Daten → „Als Demo exportieren“)
 - ZIP `wikiwise-demo-YYYYmmdd-HHMMSS.zip` mit Seiten, Menüs, Uploads, Marke und Aussehen.
