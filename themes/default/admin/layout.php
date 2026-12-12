@@ -64,18 +64,6 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
         <?php endif; ?>
         <?php $adminLangs = available_langs(); ?>
         <div class="admin-footer">
-            <?php if (count($adminLangs) > 1): ?>
-            <form method="get" action="<?= e(url('lang/switch')) ?>" class="admin-lang">
-                <input type="hidden" name="from" value="">
-                <input type="hidden" name="redirect" value="<?= e($adminBack) ?>">
-                <select name="to" aria-label="<?= e(t('language')) ?>" onchange="this.form.submit()">
-                    <?php foreach ($adminLangs as $l): ?>
-                        <option value="<?= e($l) ?>" <?= (current_lang() === $l) ? 'selected' : '' ?>><?= e(lang_label($l)) ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </form>
-            <?php endif; ?>
-            <div class="admin-version"><?= e(t('version')) ?> <?= e(WIKIWISE_VERSION) ?></div>
             <div class="admin-theme">
                 <?php if (is_logged_in()): ?>
                 <a class="admin-logout" href="<?= e(url('admin/logout')) ?>"><?= e(t('logout')) ?></a>
@@ -88,6 +76,18 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
                     <span><?= e($dark ? t('light') : t('dark')) ?></span>
                 </a>
             </div>
+            <?php if (count($adminLangs) > 1): ?>
+            <form method="get" action="<?= e(url('lang/switch')) ?>" class="admin-lang">
+                <input type="hidden" name="from" value="">
+                <input type="hidden" name="redirect" value="<?= e($adminBack) ?>">
+                <select name="to" aria-label="<?= e(t('language')) ?>" onchange="this.form.submit()">
+                    <?php foreach ($adminLangs as $l): ?>
+                        <option value="<?= e($l) ?>" <?= (current_lang() === $l) ? 'selected' : '' ?>><?= e(lang_label($l)) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </form>
+            <?php endif; ?>
+            <div class="admin-version"><?= e(t('version')) ?> <?= e(WIKIWISE_VERSION) ?></div>
         </div>
     </aside>
     <main class="admin-main">
