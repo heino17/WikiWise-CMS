@@ -7,6 +7,17 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.7.0] – 2026-12-12
+
+### Geändert
+
+- **Admin-Sidebar auf 180 px verschmälert** (vorher 260 px). Die Marke ist
+  kompakt: Logo höchstens 26 × 30 px, Titel in einer Zeile (lange Titel werden
+  mit „…“ gekürzt, der volle Titel steht als Tooltip), Slogan nur noch auf dem
+  Phone. Der Inhalt gewinnt rund 80 px Breite.
+- Die Navigationsliste füllt die Sidebar wieder (`--admin-nav-width: 100%`);
+  die Variable bleibt für breitere Sidebars erhalten.
+
 ## [1.6.2] – 2026-12-12
 
 ### Geändert

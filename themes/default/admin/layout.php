@@ -30,11 +30,12 @@ $brandSlogan = trim((string)($settings['site_slogan'] ?? ''));
 $logoFile = !empty($settings['site_logo_enabled']) ? basename(str_replace('\\', '/', trim((string)($settings['site_logo'] ?? '')))) : '';
 $logoShown = $logoFile !== '' && is_file(ROOT . '/data/uploads/' . $logoFile);
 $logoRight = $logoShown && ((string)($settings['site_logo_position'] ?? 'left') === 'right');
-$logoMaxHeight = min(48, max(20, (int)($settings['site_logo_max_height'] ?? 40)));
+$logoMaxHeight = min(30, max(20, (int)($settings['site_logo_max_height'] ?? 40)));
 $brandClass = 'brand' . ($logoRight ? ' brand-logo-right' : '');
+$brandTitle = (string)($settings['site_title'] ?? 'WikiWise CMS');
 $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads/' . $logoFile)) . '" alt="" style="max-height: ' . $logoMaxHeight . 'px;">' : '')
     . '<span class="brand-text">'
-    . '<span class="brand-title">' . e($settings['site_title'] ?? 'WikiWise CMS') . '</span>'
+    . '<span class="brand-title" title="' . e($brandTitle) . '">' . e($brandTitle) . '</span>'
     . ($brandSlogan !== '' ? '<span class="brand-slogan">' . e($brandSlogan) . '</span>' : '')
     . '</span>';
 ?>
