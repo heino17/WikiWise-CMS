@@ -62,31 +62,33 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
         <?php else: ?>
         <div class="<?= e($brandClass) ?>"><?= $brandHtml ?></div>
         <?php endif; ?>
-        <div class="admin-theme">
-            <?php if (is_logged_in()): ?>
-            <a class="admin-logout" href="<?= e(url('admin/logout')) ?>"><?= e(t('logout')) ?></a>
-            <?php endif; ?>
-            <div class="admin-theme-info">
-                <?= e(t('palette')) ?>: <?= e($paletteLabel) ?> · <?= e($dark ? t('dark') : t('light')) ?>
-            </div>
-            <a class="theme-toggle admin-theme-toggle" href="<?= e($themeHref) ?>" title="<?= e($dark ? t('switch_to_light') : t('switch_to_dark')) ?>">
-                <span aria-hidden="true"><?= $dark ? '☀️' : '🌙' ?></span>
-                <span><?= e($dark ? t('light') : t('dark')) ?></span>
-            </a>
-        </div>
         <?php $adminLangs = available_langs(); ?>
-        <?php if (is_logged_in() && count($adminLangs) > 1): ?>
-        <form method="get" action="<?= e(url('lang/switch')) ?>" class="admin-lang">
-            <input type="hidden" name="from" value="">
-            <input type="hidden" name="redirect" value="admin">
-            <select name="to" onchange="this.form.submit()">
-                <?php foreach ($adminLangs as $l): ?>
-                    <option value="<?= e($l) ?>" <?= (current_lang() === $l) ? 'selected' : '' ?>><?= e(lang_label($l)) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </form>
-        <?php endif; ?>
-        <div class="admin-version"><?= e(t('version')) ?> <?= e(WIKIWISE_VERSION) ?></div>
+        <div class="admin-footer">
+            <?php if (count($adminLangs) > 1): ?>
+            <form method="get" action="<?= e(url('lang/switch')) ?>" class="admin-lang">
+                <input type="hidden" name="from" value="">
+                <input type="hidden" name="redirect" value="<?= e($adminBack) ?>">
+                <select name="to" aria-label="<?= e(t('language')) ?>" onchange="this.form.submit()">
+                    <?php foreach ($adminLangs as $l): ?>
+                        <option value="<?= e($l) ?>" <?= (current_lang() === $l) ? 'selected' : '' ?>><?= e(lang_label($l)) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </form>
+            <?php endif; ?>
+            <div class="admin-version"><?= e(t('version')) ?> <?= e(WIKIWISE_VERSION) ?></div>
+            <div class="admin-theme">
+                <?php if (is_logged_in()): ?>
+                <a class="admin-logout" href="<?= e(url('admin/logout')) ?>"><?= e(t('logout')) ?></a>
+                <?php endif; ?>
+                <div class="admin-theme-info">
+                    <?= e(t('palette')) ?>: <?= e($paletteLabel) ?> · <?= e($dark ? t('dark') : t('light')) ?>
+                </div>
+                <a class="theme-toggle admin-theme-toggle" href="<?= e($themeHref) ?>" title="<?= e($dark ? t('switch_to_light') : t('switch_to_dark')) ?>">
+                    <span aria-hidden="true"><?= $dark ? '☀️' : '🌙' ?></span>
+                    <span><?= e($dark ? t('light') : t('dark')) ?></span>
+                </a>
+            </div>
+        </div>
     </aside>
     <main class="admin-main">
         <?php if ($msg = flash('success')): ?>

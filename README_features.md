@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.7.3
+- **Version:** 1.8.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -75,6 +75,8 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 
 > Der Installer ist nur erreichbar, solange `users.json` leer ist. Danach greift der normale Login.
 
+**Sprache schon vor dem Login:** Der Sprachumschalter unten in der Sidebar ist auch auf Installer und Login-Seite aktiv. Ein Wechsel gilt sofort für die Oberfläche (Deutsch/Englisch) und bleibt erhalten; die aktuelle Seite wird neu geladen.
+
 **Schreibrechte auf `data/`**
 Der Webserver (meist Benutzer `www-data`) muss in `data/` Dateien anlegen dürfen. Nach dem Kopieren des Ordners gehört `data/` oft noch dem eigenen Benutzer; dann bricht die Installation mit einer entsprechenden Meldung ab. Beheben:
 
@@ -134,6 +136,8 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 - Verfügbare Erweiterungen: `zip`, `fileinfo`, `mbstring`, `dom`, `gd` (✓/✗)
 
 Die Admin-Sidebar zeigt: Dashboard, Seiten, (Admin:) Menüs, Benutzer, Dateien, Einstellungen, Sicherung, „Seite ansehen“, Logout, Sprachumschalter und den Hell/Dunkel-Umschalter.
+
+Die untere Gruppe – **Sprachumschalter**, **Version** und **Farbwelt/Hell-Dunkel** – sitzt immer am unteren Rand der Sidebar, auch ohne Navigation (Installation, Login). Lange Navigationslisten scrollen dazwischen.
 
 Die Sidebar ist 180 px breit und damit schmal genug, dass der Inhalt den meisten Platz bekommt. Die Marke oben ist kompakt: Logo höchstens 26 × 30 px, Titel in einer Zeile (zu lange Titel werden mit „…“ gekürzt, der volle Titel erscheint als Tooltip), darunter der Slogan in kleiner Schrift (ca. 10 px, bricht bei Bedarf um). Die Navigationsliste nutzt die volle Breite; für breite Sidebars lässt sich ihre Breite über die CSS-Variable `--admin-nav-width` (Standard: `100%`) begrenzen:
 ```css
@@ -361,7 +365,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
   3. Gibt es in der Zielsprache **keine** Seite, bleibt die Sprache unverändert und es erscheint ein Hinweis.
 - **Startseite pro Sprache:** `home_slug_for_lang()` löst `/` dynamisch auf (siehe oben). Die Startseite kann je Sprache eine andere Seite sein.
 - **Menüs, Sidebar, Fluss, Tags** werden nach aktueller Sprache gefiltert.
-- **Admin-Oberfläche:** Der Sprachumschalter in der Admin-Sidebar wechselt nur die Oberflächensprache (nicht die Seiteninhalte).
+- **Admin-Oberfläche:** Der Sprachumschalter in der Admin-Sidebar wechselt nur die Oberflächensprache (nicht die Seiteninhalte). Er ist auch auf **Installer und Login-Seite** verfügbar und kehrt nach dem Wechsel auf dieselbe Seite zurück (`/lang/switch?to=…&redirect=admin/install`).
 - **TinyMCE:** Deutsch/Englisch; andere Sprachen fallen auf Englisch zurück.
 
 ---

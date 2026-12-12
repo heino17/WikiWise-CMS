@@ -7,6 +7,22 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.8.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Sprachumschalter auf Installer und Login-Seite:** Die Oberfläche lässt sich
+  schon vor der ersten Anmeldung zwischen Deutsch und Englisch umschalten. Der
+  Wechsel bleibt erhalten (Session + Cookie) und lädt dieselbe Seite neu
+  (`/lang/switch?…&redirect=admin/install` bzw. `admin/login`).
+
+### Geändert
+
+- **Unterer Sidebar-Block:** Sprachumschalter, Versionsnummer und der
+  Farbwelt-/Hell-Dunkel-Block bilden eine Gruppe und sitzen immer am unteren
+  Rand der Admin-Sidebar – auch auf Installation und Login, wo es keine
+  Navigation gibt. Die Navigation scrollt bei Platzmangel dazwischen.
+
 ## [1.7.3] – 2026-12-12
 
 ### Behoben

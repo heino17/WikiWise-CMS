@@ -23,6 +23,86 @@ if ($path === '/theme/palette') {
     exit;
 }
 
+// Language switch
+if ($path === '/lang/switch') {
+    $to = (string)($_GET['to'] ?? '');
+    $from = (string)($_GET['from'] ?? '');
+    $view = (string)($_GET['view'] ?? '');
+    if (!in_array($to, available_langs(), true)) {
+        redirect(url('/'));
+        exit;
+    }
+
+    // Im Admin wechselt nur die Oberflaechensprache; dort darf das auch
+    // funktionieren, wenn es fuer die Sprache noch keine Seiten gibt.
+    // „redirect“ kommt aus dem Admin-Layout (auch von Installation und Login,
+    // wo es noch keine Frontend-Seiten gibt) und nennt die Seite, auf der man
+    // bleibt. Nur interne Admin-Pfade erlauben – kein offenes Redirect.
+    $back = ltrim((string)($_GET['redirect'] ?? ''), '/');
+    if ($back !== '' && preg_match('~^admin(?:/[a-z0-9_-]+)*/?$~i', $back)) {
+        $_SESSION['lang'] = $to;
+        setcookie('ww_lang', $to, time() + 365 * 24 * 3600, '/');
+        redirect(url($back));
+        exit;
+    }
+
+    $pages = read_pages();
+    $redirectSlug = null;
+    if ($from !== '' && isset($pages[$from])) {
+        $translation = $pages[$from]['translations'][$to] ?? null;
+        // Nur auf eine Uebersetzung springen, die wirklich in der Zielsprache
+        // veroeffentlicht ist. Sonst landete man z. B. auf einer deutschen
+        // Seite, waehrend die Oberflaeche auf Englisch steht.
+        if (is_string($translation) && $translation !== ''
+            && isset($pages[$translation])
+            && (string)($pages[$translation]['lang'] ?? 'de') === $to
+            && ($pages[$translation]['status'] ?? '') === 'published') {
+            $redirectSlug = $translation;
+        }
+    }
+    if ($redirectSlug === null) {
+        $redirectSlug = home_slug_for_lang($to);
+    }
+
+    // Gibt es in der Zielsprache keine Seite, bleibt die Sprache unveraendert.
+    // Sonst waeren Oberflaeche und angezeigte Seite dauerhaft unterschiedlich.
+    if ($redirectSlug === null || !isset($pages[$redirectSlug])) {
+        flash('error', t('lang_unavailable'));
+        if ($view === 'fluss') {
+            redirect(url('fluss'));
+        } elseif ($from !== '' && isset($pages[$from])) {
+            redirect(url($from));
+        }
+        redirect(url('/'));
+        exit;
+    }
+
+    $_SESSION['lang'] = $to;
+    setcookie('ww_lang', $to, time() + 365 * 24 * 3600, '/');
+
+    // Aus dem Fluss heraus bleibt man im Fluss; ein Filter wird nur
+    // mitgenommen, wenn es das Schlagwort in der Zielsprache gibt.
+    if ($view === 'fluss') {
+        $tag = trim((string)($_GET['tag'] ?? ''));
+        $keep = '';
+        if ($tag !== '') {
+            $needle = function_exists('mb_strtolower') ? mb_strtolower($tag, 'UTF-8') : strtolower($tag);
+            foreach (all_page_tags($pages, $to) as $candidate) {
+                $key = function_exists('mb_strtolower') ? mb_strtolower($candidate, 'UTF-8') : strtolower($candidate);
+                if ($key === $needle) {
+                    $keep = $candidate;
+                    break;
+                }
+            }
+        }
+        redirect(url('fluss' . ($keep !== '' ? '?tag=' . urlencode($keep) : '')));
+        exit;
+    }
+
+    redirect(url($redirectSlug));
+    exit;
+}
+
 // Installer
 if (!users_exist()) {
     if ($path === '/admin/install' || $path === '/admin') {
@@ -123,82 +203,6 @@ if (!users_exist()) {
     }
     // Any other path while not installed -> installer
     redirect(url('admin/install'));
-    exit;
-}
-
-// Language switch
-if ($path === '/lang/switch') {
-    $to = (string)($_GET['to'] ?? '');
-    $from = (string)($_GET['from'] ?? '');
-    $view = (string)($_GET['view'] ?? '');
-    if (!in_array($to, available_langs(), true)) {
-        redirect(url('/'));
-        exit;
-    }
-
-    // Im Admin wechselt nur die Oberflaechensprache; dort darf das auch
-    // funktionieren, wenn es fuer die Sprache noch keine Seiten gibt.
-    if (isset($_GET['redirect']) && $_GET['redirect'] === 'admin') {
-        $_SESSION['lang'] = $to;
-        setcookie('ww_lang', $to, time() + 365 * 24 * 3600, '/');
-        redirect(url('admin'));
-        exit;
-    }
-
-    $pages = read_pages();
-    $redirectSlug = null;
-    if ($from !== '' && isset($pages[$from])) {
-        $translation = $pages[$from]['translations'][$to] ?? null;
-        // Nur auf eine Uebersetzung springen, die wirklich in der Zielsprache
-        // veroeffentlicht ist. Sonst landete man z. B. auf einer deutschen
-        // Seite, waehrend die Oberflaeche auf Englisch steht.
-        if (is_string($translation) && $translation !== ''
-            && isset($pages[$translation])
-            && (string)($pages[$translation]['lang'] ?? 'de') === $to
-            && ($pages[$translation]['status'] ?? '') === 'published') {
-            $redirectSlug = $translation;
-        }
-    }
-    if ($redirectSlug === null) {
-        $redirectSlug = home_slug_for_lang($to);
-    }
-
-    // Gibt es in der Zielsprache keine Seite, bleibt die Sprache unveraendert.
-    // Sonst waeren Oberflaeche und angezeigte Seite dauerhaft unterschiedlich.
-    if ($redirectSlug === null || !isset($pages[$redirectSlug])) {
-        flash('error', t('lang_unavailable'));
-        if ($view === 'fluss') {
-            redirect(url('fluss'));
-        } elseif ($from !== '' && isset($pages[$from])) {
-            redirect(url($from));
-        }
-        redirect(url('/'));
-        exit;
-    }
-
-    $_SESSION['lang'] = $to;
-    setcookie('ww_lang', $to, time() + 365 * 24 * 3600, '/');
-
-    // Aus dem Fluss heraus bleibt man im Fluss; ein Filter wird nur
-    // mitgenommen, wenn es das Schlagwort in der Zielsprache gibt.
-    if ($view === 'fluss') {
-        $tag = trim((string)($_GET['tag'] ?? ''));
-        $keep = '';
-        if ($tag !== '') {
-            $needle = function_exists('mb_strtolower') ? mb_strtolower($tag, 'UTF-8') : strtolower($tag);
-            foreach (all_page_tags($pages, $to) as $candidate) {
-                $key = function_exists('mb_strtolower') ? mb_strtolower($candidate, 'UTF-8') : strtolower($candidate);
-                if ($key === $needle) {
-                    $keep = $candidate;
-                    break;
-                }
-            }
-        }
-        redirect(url('fluss' . ($keep !== '' ? '?tag=' . urlencode($keep) : '')));
-        exit;
-    }
-
-    redirect(url($redirectSlug));
     exit;
 }
 
