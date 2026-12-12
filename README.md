@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
 > [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.5.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.6.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Was WikiWise kann
 
@@ -67,7 +67,7 @@ Der Installer prüft das vorab und meldet fehlende Rechte ausdrücklich.
 - **Seitenstruktur & Menüs** (`/admin/menus`): Baum sortieren und festlegen, welche Seiten in Header, Sidebar und Footer erscheinen.
 - **Schlagworte** (`/admin/tags`): Tags alphabetisch gruppiert verwalten; erscheint, sobald Tags vergeben sind.
 - **Dateien** (`/admin/files`): Uploads per Drag & Drop, Suche, Vorschau und Löschen.
-- **Einstellungen** (`/admin/settings`): vier Tabs für Allgemein, Darstellung, Farben/Hintergrund und Sprachen.
+- **Einstellungen** (`/admin/settings`): fünf Tabs für Allgemein, Darstellung, Farben/Hintergrund, Sprachen und Extras.
 - **Sicherung** (`/admin/backups`): Snapshots und ZIP-Backups.
 - **Seite ansehen**: öffnet das Frontend; angemeldete Nutzer sehen auch Entwürfe und einen Bearbeiten-Link.
 
@@ -128,7 +128,7 @@ Einstellungen und Uploads. Bequemer geht es unter **Admin → Sicherung**:
 - **Daten-Backup**: ZIP von `data/` zum Herunterladen.
 - **Komplett-Backup**: ZIP des gesamten Projektordners für Umzug oder Notfall.
 - **Wiederherstellung per Upload**: spielt ein `wikiwise-backup-*.zip` ein (max. 256 MB).
-- **Demo-Daten**: exportiert die eigene Installation als Demo-Archiv – mit Seiten, Menüs, Titel, Slogan, Logo, Uploads und Aussehen, aber ohne Benutzerkonten. Einspielbar beim ersten Start, im Dashboard oder unter Sicherung; Archive in `demos/` erscheinen dabei als Auswahlliste.
+- **Demo-Daten**: exportiert die eigene Installation als Demo-Archiv – mit Seiten, Menüs, Titel, Slogan, Logo, Uploads und Aussehen, aber ohne Benutzerkonten. Einspielbar beim ersten Start, im Dashboard oder unter Sicherung; Archive in `demos/` erscheinen dabei als Auswahlliste. Abschaltbar unter **Einstellungen → Extras**, wenn die Seite steht.
 
 Beim Einspielen bleiben `ratelimit.json` und `uploads/.htaccess` immer erhalten.
 Aktive Dateitypen (PHP, HTML, JavaScript, SVG usw.), unsichere Pfade, Symlinks und

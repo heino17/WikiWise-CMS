@@ -73,7 +73,8 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
     </div>
 </div>
 
-<?php if ($isAdmin): ?>
+<?php // Demo-Karte nur zeigen, wenn die Demo-Funktion in den Einstellungen aktiv ist. ?>
+<?php if ($isAdmin && demo_feature_enabled()): ?>
 <section class="card card-demo" aria-labelledby="demo-card-heading">
     <h2 id="demo-card-heading" class="card-server-title"><?= e(t('demo_card_title')) ?></h2>
     <p class="hint"><?= e(t('demo_card_intro')) ?></p>

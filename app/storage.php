@@ -126,6 +126,8 @@ function read_settings(): array
         'default_lang' => 'de',
         'languages' => ['de', 'en'],
         'show_lang_switcher' => true,
+        // Demo-Export/Import inklusive Bibliothek anzeigen (Einstellungen → Extras).
+        'demo_enabled' => true,
         'theme' => 'default',
         'site_offline' => false,
         'sticky_header' => false,

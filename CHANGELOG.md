@@ -7,6 +7,17 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.6.0] – 2026-12-12
+
+### Hinzugefügt
+
+- **Einstellungen → Extras** mit dem Schalter **Demo-Daten-Funktion** (Ein/Aus,
+  Standard: an). Ausgeschaltet verschwinden die Demo-Karte im Dashboard und der
+  Abschnitt „Demo-Daten“ unter Sicherung; übrig bleibt die normale Sicherung.
+- Der Schalter wirkt auch serverseitig: Demo-Export und -Import (Dashboard wie
+  Sicherungsseite) werden mit klarer Meldung abgelehnt, statt nur unsichtbar zu
+  sein.
+
 ## [1.5.0] – 2026-12-12
 
 ### Hinzugefügt

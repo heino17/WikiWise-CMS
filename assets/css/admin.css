@@ -368,6 +368,11 @@ label { display: block; margin: .5rem 0; }
 .logo-preview { width: auto; max-width: 120px; max-height: 48px; object-fit: contain; background: transparent; }
 .logo-clear-btn { padding: .35rem .65rem; font-size: .85rem; }
 .logo-clear-btn[hidden] { display: none; }
+/* Extras-Tab: nur wenige Schalter, deshalb eine ruhige Box statt weiter
+   Reihen – mit Abstand, damit der Tab nicht leer wirkt. */
+.settings-extras-box { margin-top: .5rem; max-width: 44rem; }
+.settings-extras-box .switch-label { margin: .25rem 0 .5rem; }
+.settings-extras-box .hint { margin: 0 0 .35rem; }
 @media (max-width: 670px) {
     /* Admin-Rahmen: Sidebar oben statt 220px neben dem Inhalt. */
     body.admin-body { flex-direction: column; }

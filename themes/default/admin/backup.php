@@ -106,45 +106,48 @@ $snapshotDirReady = (bool)($snapshot_dir_ready ?? false);
     </form>
 </details>
 
-<h2><?= e(t('demo_title')) ?></h2>
-<p class="hint"><?= e(t('demo_intro')) ?></p>
+<?php // Demo-Bereich nur, wenn die Demo-Funktion in den Einstellungen aktiv ist. ?>
+<?php if (demo_feature_enabled()): ?>
+    <h2><?= e(t('demo_title')) ?></h2>
+    <p class="hint"><?= e(t('demo_intro')) ?></p>
 
-<div class="backup-toolbar">
-    <form method="post" action="<?= e(url('admin/backups/demo-export')) ?>">
-        <?= csrf_field() ?>
-        <button type="submit" <?= $zipAvailable ? '' : 'disabled' ?>><?= e(t('demo_export')) ?></button>
-    </form>
-</div>
-<p class="hint"><?= e(t('demo_contents')) ?></p>
-<p class="hint"><?= e(t('demo_privacy')) ?></p>
+    <div class="backup-toolbar">
+        <form method="post" action="<?= e(url('admin/backups/demo-export')) ?>">
+            <?= csrf_field() ?>
+            <button type="submit" <?= $zipAvailable ? '' : 'disabled' ?>><?= e(t('demo_export')) ?></button>
+        </form>
+    </div>
+    <p class="hint"><?= e(t('demo_contents')) ?></p>
+    <p class="hint"><?= e(t('demo_privacy')) ?></p>
 
-<details class="backup-upload">
-    <summary><?= e(t('demo_import')) ?></summary>
-    <form method="post" action="<?= e(url('admin/backups/restore-upload')) ?>" enctype="multipart/form-data" class="backup-upload-form">
-        <?= csrf_field() ?>
-        <input type="hidden" name="kind" value="demo">
-        <p class="hint"><?= e(t('demo_import_hint')) ?></p>
-        <?php $demoLib = demo_library_list(); ?>
-        <?php if ($demoLib !== []): ?>
+    <details class="backup-upload">
+        <summary><?= e(t('demo_import')) ?></summary>
+        <form method="post" action="<?= e(url('admin/backups/restore-upload')) ?>" enctype="multipart/form-data" class="backup-upload-form">
+            <?= csrf_field() ?>
+            <input type="hidden" name="kind" value="demo">
+            <p class="hint"><?= e(t('demo_import_hint')) ?></p>
+            <?php $demoLib = demo_library_list(); ?>
+            <?php if ($demoLib !== []): ?>
+                <label class="backup-file">
+                    <span><?= e(t('demo_choice_label')) ?></span>
+                    <select name="demo_choice">
+                        <option value=""><?= e(t('demo_choice_none')) ?></option>
+                        <?php foreach ($demoLib as $demo): ?>
+                            <option value="<?= e($demo['file']) ?>"><?= e(demo_choice_label($demo)) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <p class="hint"><?= e(t('demo_choice_or')) ?></p>
+            <?php endif; ?>
             <label class="backup-file">
-                <span><?= e(t('demo_choice_label')) ?></span>
-                <select name="demo_choice">
-                    <option value=""><?= e(t('demo_choice_none')) ?></option>
-                    <?php foreach ($demoLib as $demo): ?>
-                        <option value="<?= e($demo['file']) ?>"><?= e(demo_choice_label($demo)) ?></option>
-                    <?php endforeach; ?>
-                </select>
+                <span><?= e(t('demo_file')) ?></span>
+                <input type="file" name="backup" accept=".zip,application/zip" <?= $demoLib === [] ? 'required' : '' ?>>
             </label>
-            <p class="hint"><?= e(t('demo_choice_or')) ?></p>
-        <?php endif; ?>
-        <label class="backup-file">
-            <span><?= e(t('demo_file')) ?></span>
-            <input type="file" name="backup" accept=".zip,application/zip" <?= $demoLib === [] ? 'required' : '' ?>>
-        </label>
-        <label class="backup-check">
-            <input type="checkbox" name="confirm" value="1" required>
-            <span><?= e(t('demo_import_confirm')) ?></span>
-        </label>
-        <button type="submit" <?= $zipAvailable ? '' : 'disabled' ?>><?= e(t('demo_import_button')) ?></button>
-    </form>
-</details>
+            <label class="backup-check">
+                <input type="checkbox" name="confirm" value="1" required>
+                <span><?= e(t('demo_import_confirm')) ?></span>
+            </label>
+            <button type="submit" <?= $zipAvailable ? '' : 'disabled' ?>><?= e(t('demo_import_button')) ?></button>
+        </form>
+    </details>
+<?php endif; ?>

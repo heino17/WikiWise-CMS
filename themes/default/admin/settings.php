@@ -28,6 +28,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         <button type="button" role="tab" class="settings-tab" id="tab-appearance" aria-controls="panel-appearance" aria-selected="false" data-settings-tab="appearance"><?= e(t('settings_tab_appearance')) ?></button>
         <button type="button" role="tab" class="settings-tab" id="tab-colors" aria-controls="panel-colors" aria-selected="false" data-settings-tab="colors"><?= e(t('settings_tab_colors')) ?></button>
         <button type="button" role="tab" class="settings-tab" id="tab-languages" aria-controls="panel-languages" aria-selected="false" data-settings-tab="languages"><?= e(t('settings_tab_languages')) ?></button>
+        <button type="button" role="tab" class="settings-tab" id="tab-extras" aria-controls="panel-extras" aria-selected="false" data-settings-tab="extras"><?= e(t('settings_tab_extras')) ?></button>
     </div>
 
     <section class="settings-panel" role="tabpanel" id="panel-general" aria-labelledby="tab-general" data-settings-panel="general">
@@ -335,6 +336,22 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             </label>
             <p class="hint settings-lang-hint"><?= e(t('show_lang_switcher_hint')) ?></p>
         </div>
+    </section>
+
+    <section class="settings-panel" role="tabpanel" id="panel-extras" aria-labelledby="tab-extras" data-settings-panel="extras" hidden>
+        <?php $demoEnabled = demo_feature_enabled(); ?>
+        <fieldset class="settings-extras-box">
+            <legend><?= e(t('settings_extras_legend')) ?></legend>
+            <label class="switch-label settings-demo-toggle">
+                <span><?= e(t('settings_demo_toggle')) ?></span>
+                <span class="switch">
+                    <input type="checkbox" name="demo_enabled" id="settings_demo_enabled" value="1" <?= $demoEnabled ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
+            <p class="hint"><?= e(t('settings_demo_toggle_hint')) ?></p>
+            <p class="hint"><?= e(t('settings_demo_toggle_off_hint')) ?></p>
+        </fieldset>
     </section>
 
     <div class="settings-actions">
