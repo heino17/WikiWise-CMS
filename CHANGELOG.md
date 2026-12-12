@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.7.1] – 2026-12-12
+
+### Behoben
+
+- **Slogan in der Admin-Sidebar** bleibt sichtbar: Er steht jetzt klein
+  (`.66rem`) unter dem Titel und bricht bei Bedarf um, statt am Desktop
+  ausgeblendet zu werden. Logo und Titel richten sich oben aus.
+
 ## [1.7.0] – 2026-12-12
 
 ### Geändert
