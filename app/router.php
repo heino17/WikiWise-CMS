@@ -1414,6 +1414,8 @@ function handle_admin_settings_save(): void
     }
     $settings['sticky_header'] = isset($_POST['sticky_header']);
     $settings['show_page_title'] = isset($_POST['show_page_title']);
+    // Nach-oben-Knopf im Frontend: reine Darstellung, standardmaessig an.
+    $settings['to_top_enabled'] = isset($_POST['to_top_enabled']);
     $settings['cookie_banner_enabled'] = isset($_POST['cookie_banner_enabled']);
     $settings['dark_mode'] = ((string)($_POST['dark_mode'] ?? '0') === '1');
     // Offline-Schalter: Checkbox ohne verstecktes Feld, fehlt sie, ist die
