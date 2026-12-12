@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.6.2
+- **Version:** 1.7.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -135,11 +135,11 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 
 Die Admin-Sidebar zeigt: Dashboard, Seiten, (Admin:) Menüs, Benutzer, Dateien, Einstellungen, Sicherung, „Seite ansehen“, Logout, Sprachumschalter und den Hell/Dunkel-Umschalter.
 
-Die Sidebar ist 260 px breit, damit Marke (Logo, Titel, Slogan) Platz hat. Die Navigationsliste darunter nutzt nur einen Teil davon – ihre Breite steht als CSS-Variable `--admin-nav-width` (Standard: 170 px) und lässt sich damit zentral anpassen:
+Die Sidebar ist 180 px breit und damit schmal genug, dass der Inhalt den meisten Platz bekommt. Die Marke oben ist kompakt: Logo höchstens 26 × 30 px, Titel in einer Zeile (zu lange Titel werden mit „…“ gekürzt, der volle Titel erscheint als Tooltip), der Slogan entfällt auf dem Desktop. Die Navigationsliste nutzt die volle Breite; für breite Sidebars lässt sich ihre Breite über die CSS-Variable `--admin-nav-width` (Standard: `100%`) begrenzen:
 ```css
-.admin-sidebar { --admin-nav-width: 190px; }
+.admin-sidebar { --admin-nav-width: 170px; }
 ```
-Auf dem Phone (bis 670 px) wird daraus wie gewohnt eine umbrechende Zeile aus Links.
+Auf dem Phone (bis 670 px) wird daraus wie gewohnt eine umbrechende Zeile aus Links, und der Slogan steht wieder unter dem Titel.
 
 ---
 
@@ -295,7 +295,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 | **Slogan** | Optionale Zeile unter dem Titel (max. 160 Zeichen), Frontend + Admin. |
 | **Startseiten-Slug** | Seite, die unter `/` ausgeliefert wird; Vorschlagsliste aller Seiten; ungültige Eingabe fällt auf den bisherigen Wert zurück. |
 | **Seite offline** | Schalter Online/Offline (siehe Abschnitt 18). |
-| **Logo im Header** | Ein/Aus, Datei aus `data/uploads` (Textfeld + Upload + Vorschau + Entfernen), Position links/rechts neben dem Titel, max. Höhe 20–120 px. Wird im Frontend und in der Admin-Sidebar angezeigt. |
+| **Logo im Header** | Ein/Aus, Datei aus `data/uploads` (Textfeld + Upload + Vorschau + Entfernen), Position links/rechts neben dem Titel, max. Höhe 20–120 px. Wird im Frontend und in der Admin-Sidebar angezeigt; dort ist es auf 26 × 30 px begrenzt. |
 
 ### Tab „Darstellung“
 | Feld | Wirkung |
