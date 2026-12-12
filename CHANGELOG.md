@@ -7,6 +7,19 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.0.1] – 2026-12-12
+
+### Behoben
+
+- Inhaltsverzeichnis in `README_features.md`: Die Anker zu den Abschnitten 11
+  („Hell/Dunkel“) und 19 („Markdown-Import & -Export“) zeigten ins Leere, weil
+  GitHub Schrägstrich und Ampersand beim Ankerbau anders behandelt.
+
+### Geändert
+
+- `README_features.md` verwendet nur noch Standard-Markdown; die zwischenzeitlich
+  gesetzten `<a id="…">`-Anker sind wieder entfernt.
+
 ## [1.0.0] – 2026-12-11
 
 Erste offizielle Version nach Abschluss aller drei Entwicklungsphasen.
