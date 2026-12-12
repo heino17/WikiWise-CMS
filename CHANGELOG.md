@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.2.1] – 2026-12-12
+
+### Behoben
+
+- Erster Start auf einer frischen Kopie scheiterte mit „Benutzer konnte nicht
+  angelegt werden“, wenn `data/` für den Webserver nicht beschreibbar war –
+  etwa nach dem Kopieren des Ordners, weil die Gruppe noch der eigene
+  Benutzer statt `www-data` war. Der Installer prüft die Schreibrechte jetzt
+  vorab und nennt die Ursache samt Befehl zum Beheben.
+
 ## [1.2.0] – 2026-12-12
 
 ### Hinzugefügt

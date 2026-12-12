@@ -170,6 +170,7 @@ return [
     'passwords_mismatch' => 'Passwords do not match.',
     'password_min_length' => 'Password at least 8 characters.',
     'user_create_error' => 'User could not be created.',
+    'install_data_not_writable' => 'The data/ folder is not writable for the web server. Set its group to the web server user (e.g. www-data) and grant write access: chgrp -R www-data data && chmod -R g+w data.',
     'login_required' => 'Please log in.',
     'welcome_user' => 'Welcome, %s!',
     'logged_out' => 'Logged out.',
