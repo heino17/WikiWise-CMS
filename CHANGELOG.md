@@ -7,6 +7,21 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.2.0] – 2026-12-12
+
+### Hinzugefügt
+
+- **Demo-Daten** unter *Sicherung* (nur Admins): Die eigene Installation lässt
+  sich als Demo-Archiv exportieren und in eine andere Installation einspielen.
+  Enthalten sind Seiten, Menüs, Uploads und die Aussehens-Einstellungen; nicht
+  enthalten sind Benutzerkonten, Seitentitel, Slogan, Logo, Offline-Status und
+  Cookie-Hinweis.
+- Beim Import bleiben Benutzerkonten unangetastet, es wird automatisch ein
+  Snapshot angelegt und bei Fehlern zurückgerollt. Sprachen werden nur
+  aktiviert, wenn eine passende Sprachdatei existiert.
+- Demo-Archive tragen eine `demo.json`; die vorhandene Wiederherstellung erkennt
+  sie daran und wendet dieselben Regeln an.
+
 ## [1.1.1] – 2026-12-12
 
 ### Behoben

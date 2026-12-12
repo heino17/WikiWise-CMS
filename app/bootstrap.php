@@ -7,7 +7,7 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.1.1');
+define('WIKIWISE_VERSION', '1.2.0');
 
 if (!is_dir(DATA_DIR)) {
     mkdir(DATA_DIR, 0755, true);
@@ -35,6 +35,7 @@ require APP_DIR . '/sanitize.php';
 require APP_DIR . '/markdown.php';
 require APP_DIR . '/storage.php';
 require APP_DIR . '/backup.php';
+require APP_DIR . '/demo.php';
 require APP_DIR . '/auth.php';
 require APP_DIR . '/i18n.php';
 require APP_DIR . '/hooks.php';

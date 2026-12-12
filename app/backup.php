@@ -614,8 +614,19 @@ function backup_prepare_zip(string $zipPath): array
         backup_mkdir($tmp . '/uploads', 0700);
     }
 
+    // Demo-Archiv? Die Markierung demo.json entscheidet ueber die Regeln:
+    // keine Benutzerkonten, nur Aussehens-Einstellungen.
+    $demoMeta = demo_meta_from_dir($tmp);
+    if ($demoMeta === false) {
+        return backup_zip_fail(null, $tmp, 'demo_invalid');
+    }
+    $isDemo = is_array($demoMeta);
+    $coreFiles = $isDemo
+        ? ['pages.json', 'menus.json', 'settings.json']
+        : WW_BACKUP_CORE_FILES;
+
     $json = [];
-    foreach (WW_BACKUP_CORE_FILES as $core) {
+    foreach ($coreFiles as $core) {
         if (!in_array($core, $jsonNames, true) || !is_file($tmp . '/' . $core)) {
             return backup_zip_fail(null, $tmp, 'core_missing');
         }
@@ -626,25 +637,29 @@ function backup_prepare_zip(string $zipPath): array
         $json[$core] = $decoded;
     }
 
-    $hasAdmin = false;
-    foreach ($json['users.json'] as $key => $user) {
-        if (!is_string($key) || $key === '' || !is_array($user)) {
+    if (!$isDemo) {
+        $hasAdmin = false;
+        foreach ($json['users.json'] as $key => $user) {
+            if (!is_string($key) || $key === '' || !is_array($user)) {
+                return backup_zip_fail(null, $tmp, 'no_admin');
+            }
+            if (($user['role'] ?? '') === 'admin'
+                && is_string($user['password'] ?? null)
+                && (string)$user['password'] !== ''
+                && !empty(password_get_info((string)$user['password'])['algo'])) {
+                $hasAdmin = true;
+            }
+        }
+        if (!$hasAdmin) {
             return backup_zip_fail(null, $tmp, 'no_admin');
         }
-        if (($user['role'] ?? '') === 'admin'
-            && is_string($user['password'] ?? null)
-            && (string)$user['password'] !== ''
-            && !empty(password_get_info((string)$user['password'])['algo'])) {
-            $hasAdmin = true;
-        }
-    }
-    if (!$hasAdmin) {
-        return backup_zip_fail(null, $tmp, 'no_admin');
     }
 
     $extraJson = [];
     foreach (array_unique($jsonNames) as $name) {
-        if (in_array($name, WW_BACKUP_CORE_FILES, true) || in_array($name, WW_BACKUP_IGNORED_JSON, true)) {
+        if (in_array($name, WW_BACKUP_CORE_FILES, true)
+            || in_array($name, WW_BACKUP_IGNORED_JSON, true)
+            || $name === WW_DEMO_META_FILE) {
             continue;
         }
         $decoded = json_decode((string)file_get_contents($tmp . '/' . $name), true);
@@ -675,6 +690,7 @@ function backup_prepare_zip(string $zipPath): array
         'dir' => $tmp,
         'json' => $json,
         'extra_json' => $extraJson,
+        'demo' => $isDemo ? $demoMeta : null,
         'has_uploads' => $hasUploads,
         'uploads' => count($uploadFiles),
         'files' => $fileCount,
@@ -695,15 +711,35 @@ function backup_apply_prepared(array $prepared): array
     }
 
     $json = is_array($prepared['json'] ?? null) ? $prepared['json'] : [];
+    $demo = is_array($prepared['demo'] ?? null) ? $prepared['demo'] : null;
+
+    // Bei einer Demo zuerst die Menues schreiben: write_pages() leitet die
+    // Menuezugehoerigkeit aus den Seiten ab und uebernimmt vorhandene Labels.
+    if ($demo !== null && is_array($json['menus.json'] ?? null)) {
+        if (!write_menus($json['menus.json'])) {
+            return ['ok' => false, 'error' => 'write_failed'];
+        }
+    }
+
     if (!write_pages(is_array($json['pages.json'] ?? null) ? $json['pages.json'] : [])) {
         return ['ok' => false, 'error' => 'write_failed'];
     }
-    if (!write_menus(is_array($json['menus.json'] ?? null) ? $json['menus.json'] : [])) {
+    if ($demo === null && !write_menus(is_array($json['menus.json'] ?? null) ? $json['menus.json'] : [])) {
         return ['ok' => false, 'error' => 'write_failed'];
     }
-    if (!write_settings(is_array($json['settings.json'] ?? null) ? $json['settings.json'] : [])) {
+
+    if ($demo !== null) {
+        // Nur das Aussehen uebernehmen; Titel, Logo, Benutzer und Betrieb bleiben.
+        $demoPages = is_array($json['pages.json'] ?? null) ? $json['pages.json'] : [];
+        $demoSettings = is_array($json['settings.json'] ?? null) ? $json['settings.json'] : [];
+        $settings = demo_merge_settings(read_settings(), $demoSettings, $demoPages, $demo);
+        if (!write_settings($settings)) {
+            return ['ok' => false, 'error' => 'write_failed'];
+        }
+    } elseif (!write_settings(is_array($json['settings.json'] ?? null) ? $json['settings.json'] : [])) {
         return ['ok' => false, 'error' => 'write_failed'];
     }
+
     $extra = is_array($prepared['extra_json'] ?? null) ? $prepared['extra_json'] : [];
     foreach ($extra as $name => $data) {
         if (!is_string($name) || !is_array($data)) {
@@ -713,10 +749,13 @@ function backup_apply_prepared(array $prepared): array
             return ['ok' => false, 'error' => 'write_failed'];
         }
     }
-    if (!write_users(is_array($json['users.json'] ?? null) ? $json['users.json'] : [])) {
-        return ['ok' => false, 'error' => 'write_failed'];
+    // Benutzerkonten bleiben bei einer Demo unangetastet.
+    if ($demo === null) {
+        if (!write_users(is_array($json['users.json'] ?? null) ? $json['users.json'] : [])) {
+            return ['ok' => false, 'error' => 'write_failed'];
+        }
     }
-    return ['ok' => true];
+    return ['ok' => true, 'demo' => $demo !== null];
 }
 
 function backup_replace_uploads(string $sourceDir, ?string &$error = null): bool
@@ -809,8 +848,11 @@ function backup_replace_uploads(string $sourceDir, ?string &$error = null): bool
  * Stellt ein Archiv wieder her. Vorher wird automatisch ein Snapshot des
  * aktuellen Stands angelegt. Schlaegt das Anwenden fehl, wird daraus
  * zurueckgerollt.
+ *
+ * Mit $requireDemo wird nur ein Demo-Archiv akzeptiert; ohne die Option
+ * entscheidet der Inhalt (demo.json), welche Regeln gelten.
  */
-function backup_restore_from_zip(string $zipPath): array
+function backup_restore_from_zip(string $zipPath, bool $requireDemo = false): array
 {
     if (!backup_zip_available()) {
         return ['ok' => false, 'error' => 'zip_unavailable'];
@@ -824,6 +866,11 @@ function backup_restore_from_zip(string $zipPath): array
     if (empty($prepared['ok'])) {
         backup_release_lock($lock);
         return $prepared;
+    }
+    if ($requireDemo && empty($prepared['demo'])) {
+        backup_remove_dir((string)$prepared['dir']);
+        backup_release_lock($lock);
+        return ['ok' => false, 'error' => 'not_demo'];
     }
 
     $snapshotError = null;
@@ -845,6 +892,8 @@ function backup_restore_from_zip(string $zipPath): array
             'files' => (int)($prepared['files'] ?? 0),
             'uploads' => (int)($prepared['uploads'] ?? 0),
             'bytes' => (int)($prepared['bytes'] ?? 0),
+            'demo' => !empty($prepared['demo']),
+            'demo_title' => (string)($prepared['demo']['title'] ?? ''),
         ];
     }
 
@@ -870,7 +919,7 @@ function backup_restore_from_zip(string $zipPath): array
     ];
 }
 
-function backup_restore_uploaded_file(array $file): array
+function backup_restore_uploaded_file(array $file, bool $requireDemo = false): array
 {
     if (!backup_zip_available()) {
         return ['ok' => false, 'error' => 'zip_unavailable'];
@@ -901,7 +950,7 @@ function backup_restore_uploaded_file(array $file): array
     if ($ext !== 'zip') {
         return ['ok' => false, 'error' => 'upload_type'];
     }
-    return backup_restore_from_zip($tmp);
+    return backup_restore_from_zip($tmp, $requireDemo);
 }
 
 /**

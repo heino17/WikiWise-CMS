@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.1.1
+- **Version:** 1.2.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -453,6 +453,23 @@ Aktivierbar unter **Einstellungen → Darstellung → Cookie-Banner aktivieren**
 - Enthält das Archiv **keinen** `uploads/`-Ordner, bleiben die vorhandenen Uploads unangetastet.
 - Nach der Wiederherstellung wird die Sitzung gegen die neue Benutzerliste geprüft; fehlt der Benutzer, ist eine erneute Anmeldung nötig.
 - Ein **Backup-Lock** verhindert parallele Sicherungen/Wiederherstellungen.
+
+### Demo-Daten (Export und Import)
+Ein Demo-Archiv zeigt Einsteigern eine eingerichtete Seite statt eines leeren Blatts. Es ist ein normales ZIP-Archiv mit einer zusätzlichen `demo.json` im Wurzelverzeichnis; diese Markierung schaltet beim Import die Demo-Regeln ein. Nur Admins.
+
+**Export** (Sicherung → Demo-Daten → „Als Demo exportieren“)
+- ZIP `wikiwise-demo-YYYYmmdd-HHMMSS.zip` mit Seiten, Menüs, Uploads und den Aussehens-Einstellungen.
+- Übernommen werden: Theme, Farbwelt, eigene Farben, Hell/Dunkel, Hintergrundbilder samt Deckkraft, Texturen, Sticky-Header, Titel im Inhalt, Breiten von Sidebar und Textspalte, Sidebar-Verhalten sowie die Startseite.
+- **Nicht enthalten:** Benutzerkonten, `ratelimit.json`, Seitentitel, Slogan, Logo, Offline-Status, Cookie-Hinweis und die Sprachauswahl.
+- Achtung beim Weitergeben: **alle** Dateien aus `data/uploads/` landen im Archiv.
+
+**Import** (Sicherung → Demo-Daten → „Demo-Daten importieren“)
+- Vorher wird automatisch ein Snapshot des Ist-Stands angelegt; schlägt das Anwenden fehl, wird daraus zurückgerollt. Es gelten dieselben Größen- und Sicherheitsgrenzen wie bei der Wiederherstellung.
+- **Benutzerkonten bleiben unverändert.** Die Demo braucht kein `users.json` und enthält kein Passwort.
+- Aussehen kommt aus der Demo; Titel, Slogan und Logo bleiben beim Anwender.
+- Sprachen werden nur aktiviert, wenn `lang/<code>.php` existiert; die eigene Standardsprache bleibt aktiv.
+- Die Startseite wird auf eine tatsächlich vorhandene Demo-Seite gesetzt (sonst die erste veröffentlichte).
+- Ein Demo-Archiv wird auch über die normale Wiederherstellung erkannt; umgekehrt lehnt der Demo-Import normale Backups mit „keine Demo-Datei“ ab.
 
 > Snapshots liegen auf derselben Festplatte und schützen nicht gegen Server-/Plattenverlust. Die ZIP-Downloads sind die eigentliche Notfall-Absicherung.
 

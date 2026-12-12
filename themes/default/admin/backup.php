@@ -105,3 +105,33 @@ $snapshotDirReady = (bool)($snapshot_dir_ready ?? false);
         <button type="submit" <?= $zipAvailable ? '' : 'disabled' ?>><?= e(t('backup_restore_upload_button')) ?></button>
     </form>
 </details>
+
+<h2><?= e(t('demo_title')) ?></h2>
+<p class="hint"><?= e(t('demo_intro')) ?></p>
+
+<div class="backup-toolbar">
+    <form method="post" action="<?= e(url('admin/backups/demo-export')) ?>">
+        <?= csrf_field() ?>
+        <button type="submit" <?= $zipAvailable ? '' : 'disabled' ?>><?= e(t('demo_export')) ?></button>
+    </form>
+</div>
+<p class="hint"><?= e(t('demo_contents')) ?></p>
+<p class="hint"><?= e(t('demo_privacy')) ?></p>
+
+<details class="backup-upload">
+    <summary><?= e(t('demo_import')) ?></summary>
+    <form method="post" action="<?= e(url('admin/backups/restore-upload')) ?>" enctype="multipart/form-data" class="backup-upload-form">
+        <?= csrf_field() ?>
+        <input type="hidden" name="kind" value="demo">
+        <p class="hint"><?= e(t('demo_import_hint')) ?></p>
+        <label class="backup-file">
+            <span><?= e(t('demo_file')) ?></span>
+            <input type="file" name="backup" accept=".zip,application/zip" required>
+        </label>
+        <label class="backup-check">
+            <input type="checkbox" name="confirm" value="1" required>
+            <span><?= e(t('demo_import_confirm')) ?></span>
+        </label>
+        <button type="submit" <?= $zipAvailable ? '' : 'disabled' ?>><?= e(t('demo_import_button')) ?></button>
+    </form>
+</details>
