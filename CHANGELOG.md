@@ -7,6 +7,20 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.10.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Fortschrittsring am „Nach oben“-Knopf:** Der Rand des runden Knopfes zeigt
+  jetzt den Lesefortschritt. Die Füllung beginnt oben (12 Uhr) und läuft im
+  Uhrzeigersinn; bei 50 % steht sie bis 6 Uhr, ganz unten ist der Ring
+  geschlossen. Maßstab ist die tatsächlich scrollbare Strecke, damit der Ring
+  auf jeder Seitenhöhe genau bei 100 % ankommt. Der Ring nutzt den Akzent der
+  Farbwelt und funktioniert in Hell wie Dunkel; bei `prefers-reduced-motion`
+  folgt er ohne Übergang.
+- Der Erklärungstext am Schalter unter *Einstellungen → Darstellung* nennt den
+  Ring (Deutsch und Englisch).
+
 ## [1.9.0] – 2026-12-13
 
 ### Hinzugefügt

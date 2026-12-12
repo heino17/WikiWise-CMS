@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.9.0
+- **Version:** 1.10.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -308,7 +308,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 | **Breite Textspalte (px)** | 320–2400 px, zentrierte Artikelbreite. |
 | **Header sticky** | Header bleibt beim Scrollen oben; beim Scrollen legt sich ein milchiger „Frost“ über den Header. Auf dem Phone nicht sticky. |
 | **Seitentitel im Seiteninhalt anzeigen** | Globaler Standard; pro Seite übersteuerbar. |
-| **Nach-oben-Knopf anzeigen** | Runder Pfeil unten rechts im Frontend; erscheint erst nach dem Scrollen (Standard: an). |
+| **Nach-oben-Knopf anzeigen** | Runder Pfeil unten rechts im Frontend mit Fortschrittsring; erscheint erst nach dem Scrollen (Standard: an). |
 | **Seitenleiste anzeigen** | Global an/aus. Ohne veröffentlichte Sidebar-Menüpunkte (und ohne Admin-Login) erscheint sie nicht. |
 | **Beim ersten Besuch geöffnet** | Standard-Zustand für Besucher ohne gespeicherte Wahl; Phone startet immer eingeklappt. |
 | **Theme** | Auswahl aller Ordner unter `themes/`. |
@@ -417,8 +417,9 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 ### Nach-oben-Knopf
 - Runder Pfeil-Button **unten rechts**, abschaltbar unter **Einstellungen → Darstellung** („Nach-oben-Knopf anzeigen“, Standard an).
 - Erscheint erst, wenn die Seite etwa 320 px weit gescrollt ist; auf kurzen Seiten bleibt er unsichtbar.
+- **Fortschrittsring:** Der Rand des Knopfes zeigt, wie weit die Seite durchgescrollt ist. Er beginnt oben (12 Uhr) und füllt sich im Uhrzeigersinn; bei halber Strecke steht er bis 6 Uhr, ganz unten ist er geschlossen. Der Ring rechnet mit der tatsächlich scrollbaren Strecke, kommt also auch bei unterschiedlich hohen Seiten auf genau 100 %. Die Farbe folgt dem Akzent (hell wie dunkel).
 - Ein Klick springt an den Seitenanfang und setzt den Tastaturfokus auf die erste Überschrift.
-- Bei aktivierter Bewegungsreduzierung (`prefers-reduced-motion`) springt er ohne Animation; im Druck und ohne JavaScript erscheint er nicht.
+- Bei aktivierter Bewegungsreduzierung (`prefers-reduced-motion`) springt er ohne Animation und der Ring folgt ohne Übergang; im Druck und ohne JavaScript erscheint er nicht.
 
 ### Fehlerseiten
 - Unbekannter Slug oder Entwurf ohne Login → **404** mit Theme-Template.

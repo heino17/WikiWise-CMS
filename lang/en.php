@@ -51,7 +51,7 @@ return [
     'sticky_header' => 'Sticky header (frontend)',
     'show_page_title' => 'Show page title in content',
     'to_top_enabled' => 'Show back-to-top button',
-    'to_top_hint' => 'Shows a round arrow at the bottom right once the page is scrolled; a click jumps back to the top of the page.',
+    'to_top_hint' => 'Shows a round arrow at the bottom right once the page is scrolled. The ring around it shows your reading progress; a click jumps back to the top.',
     'to_top' => 'Back to top',
     'cookie_banner_enabled' => 'Enable cookie banner',
     'cookie_banner_hint' => 'Cookie notice according to EU cookie directives, GDPR and TTDSG.',

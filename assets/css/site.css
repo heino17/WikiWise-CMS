@@ -497,7 +497,7 @@ body.no-sidebar .site-footer { margin-left: 0; }
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid var(--border-color, #e0d8c8);
+  border: 0;
   border-radius: 999px;
   background: var(--bg-secondary, #fff);
   color: var(--accent-color, #b8860b);
@@ -520,10 +520,36 @@ body.no-sidebar .site-footer { margin-left: 0; }
   color: var(--accent-hover, #9a7209);
 }
 .to-top:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
-.to-top-icon {
+/* Der Rand ist der Fortschrittsring: oben bei 12 Uhr beginnend im Uhrzeigersinn.
+   Das Skript setzt nur stroke-dashoffset; Umfang und Startlage stehen hier. */
+.to-top-ring {
+  position: absolute;
+  inset: 0;
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+.to-top-track,
+.to-top-progress {
+  fill: none;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.to-top-track { stroke: var(--border-color, #e0d8c8); opacity: .5; }
+.to-top-progress {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-dasharray: 125.664;
+  stroke-dashoffset: 125.664;
+  transition: stroke-dashoffset .12s linear;
+}
+.to-top-icon {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -540,6 +566,7 @@ body.no-sidebar .site-footer { margin-left: 0; }
 @media (prefers-reduced-motion: reduce) {
   .cookie-flyout { transition: opacity .15s ease; transform: translate(-50%, 0); }
   .to-top { transition: none; }
+  .to-top-progress { transition: none; }
 }
 @media print {
   .cookie-flyout,

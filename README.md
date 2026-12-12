@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
 > [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.9.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.10.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Was WikiWise kann
 
@@ -27,7 +27,7 @@ Server ist ein Dateikopiervorgang.
 - 8 Farbwelten plus eigene Farben, Hell/Dunkel-Umschalter, Hintergrundbilder, Texturen
 - Fluss-Ansicht: alle veröffentlichten Seiten einer Sprache hintereinander, filterbar nach Schlagwort, druckbar
 - Cookie-Hinweis mit notwendigen und optionalen Kategorien
-- Optionaler Nach-oben-Knopf im Frontend (erscheint beim Scrollen, Einstellungen → Darstellung)
+- Optionaler Nach-oben-Knopf im Frontend mit Fortschrittsring (erscheint beim Scrollen, Einstellungen → Darstellung)
 - Mehrsprachige Seiten mit Übersetzungsverweisen und Sprachumschalter
 
 **Verwalten**

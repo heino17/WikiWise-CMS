@@ -269,7 +269,11 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
     </footer>
     <?php if ($toTopEnabled): ?>
     <button type="button" class="to-top" data-to-top hidden title="<?= e(t('to_top')) ?>" aria-label="<?= e(t('to_top')) ?>">
-        <svg class="to-top-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 19V6"/><path d="m5.5 12.5 6.5-6.5 6.5 6.5"/></svg>
+        <svg class="to-top-ring" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" focusable="false">
+            <circle class="to-top-track" cx="22" cy="22" r="20"/>
+            <circle class="to-top-progress" cx="22" cy="22" r="20"/>
+        </svg>
+        <svg class="to-top-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V6"/><path d="m5.5 12.5 6.5-6.5 6.5 6.5"/></svg>
     </button>
     <?php endif; ?>
     <?php if (!empty($settings['cookie_banner_enabled'])): ?>

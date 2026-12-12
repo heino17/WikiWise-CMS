@@ -60,7 +60,7 @@ return [
     'sticky_header' => 'Header sticky (Frontend)',
     'show_page_title' => 'Seitentitel im Seiteninhalt anzeigen',
     'to_top_enabled' => 'Nach-oben-Knopf anzeigen',
-    'to_top_hint' => 'Blendet unten rechts einen runden Pfeil ein, sobald die Seite gescrollt ist; ein Klick springt an den Seitenanfang.',
+    'to_top_hint' => 'Blendet unten rechts einen runden Pfeil ein, sobald die Seite gescrollt ist. Der Ring am Rand zeigt den Lesefortschritt; ein Klick springt an den Seitenanfang.',
     'to_top' => 'Nach oben',
     'cookie_banner_enabled' => 'Cookie-Banner aktivieren',
     'cookie_banner_hint' => 'Cookie-Hinweis nach EU-Cookie-Richtlinien, DSGVO und TTDSG.',
