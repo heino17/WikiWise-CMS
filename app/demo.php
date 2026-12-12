@@ -82,13 +82,16 @@ function demo_library_list(): array
         $title = trim((string)($meta['title'] ?? ''));
         $items[] = [
             'file' => $entry,
+            // Dateiname ohne .zip – das ist die Kennung, die der Anwender im
+            // Ordner sieht, und sprechender als ein Titel aus demo.json.
+            'name' => (string)preg_replace('/\.zip$/i', '', $entry),
             'title' => $title !== '' ? $title : $entry,
             'pages' => (int)($meta['pages'] ?? 0),
             'version' => (string)($meta['version'] ?? ''),
             'bytes' => (int)@filesize($path),
         ];
     }
-    usort($items, static fn(array $a, array $b): int => strcasecmp($a['title'], $b['title']));
+    usort($items, static fn(array $a, array $b): int => strcasecmp($a['name'], $b['name']));
     return $items;
 }
 
@@ -306,6 +309,25 @@ function demo_pick_source(mixed $upload, string $choice): array
         return ['error' => 'library_not_demo'];
     }
     return ['path' => $path, 'upload' => false];
+}
+
+/**
+ * Beschriftung eines Eintrags in der Auswahlliste: Dateiname ohne .zip,
+ * dazu die Seitenzahl aus der demo.json (Einzahl bei genau einer Seite).
+ */
+function demo_choice_label(array $demo): string
+{
+    $pages = (int)($demo['pages'] ?? 0);
+    $key = $pages === 1 ? 'demo_choice_option_one' : 'demo_choice_option';
+    return sprintf(t($key), (string)($demo['name'] ?? ''), $pages);
+}
+
+/**
+ * Zusatz fuer Erfolgsmeldungen: " – 3 Uploads", aber nichts bei 0.
+ */
+function demo_upload_note(int $uploads): string
+{
+    return $uploads > 0 ? sprintf(t('demo_uploads_suffix'), $uploads) : '';
 }
 
 /**

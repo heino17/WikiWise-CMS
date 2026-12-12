@@ -2071,9 +2071,10 @@ function handle_admin_demo_import(): void
         @session_regenerate_id(true);
     }
     $title = trim((string)($result['demo_title'] ?? ''));
+    $uploads = (int)($result['uploads'] ?? 0);
     flash('success', $title !== ''
-        ? sprintf(t('demo_import_ok_title'), $title, (int)($result['uploads'] ?? 0))
-        : sprintf(t('demo_import_ok'), (int)($result['uploads'] ?? 0), (string)($result['snapshot'] ?? '')));
+        ? sprintf(t('demo_import_ok_title'), $title, demo_upload_note($uploads))
+        : sprintf(t('demo_import_ok'), demo_upload_note($uploads), (string)($result['snapshot'] ?? '')));
     redirect(url('admin'));
 }
 
@@ -2167,14 +2168,38 @@ function handle_admin_backup_restore_upload(): void
         redirect(url('admin/backups'));
         return;
     }
+    $requireDemo = (string)($_POST['kind'] ?? '') === 'demo';
+    if ($requireDemo) {
+        // Demo-Import: hochgeladene Datei oder eine Demo aus dem Ordner demos/.
+        $source = demo_pick_source(
+            $_FILES['backup'] ?? null,
+            (string)($_POST['demo_choice'] ?? '')
+        );
+        if (isset($source['error'])) {
+            flash('error', $source['error'] === 'library_not_demo'
+                ? t('demo_err_library_not_demo')
+                : t('demo_err_library'));
+            redirect(url('admin/backups'));
+            return;
+        }
+        if (empty($source['upload']) && !isset($source['path'])) {
+            flash('error', t('backup_err_upload'));
+            redirect(url('admin/backups'));
+            return;
+        }
+        set_time_limit(300);
+        admin_backup_finish_restore(!empty($source['upload'])
+            ? backup_restore_uploaded_file($source['file'], true)
+            : backup_restore_from_zip((string)$source['path'], true));
+        return;
+    }
     if (!isset($_FILES['backup']) || !is_array($_FILES['backup'])) {
         flash('error', t('backup_err_upload'));
         redirect(url('admin/backups'));
         return;
     }
-    $requireDemo = (string)($_POST['kind'] ?? '') === 'demo';
     set_time_limit(300);
-    admin_backup_finish_restore(backup_restore_uploaded_file($_FILES['backup'], $requireDemo));
+    admin_backup_finish_restore(backup_restore_uploaded_file($_FILES['backup'], false));
 }
 
 function handle_admin_backup_delete(): void
@@ -2238,8 +2263,8 @@ function admin_backup_finish_restore(array $result): void
         $uploads = (int)($result['uploads'] ?? 0);
         $snapshot = (string)($result['snapshot'] ?? '');
         flash('success', $title !== ''
-            ? sprintf(t('demo_import_ok_title'), $title, $uploads)
-            : sprintf(t('demo_import_ok'), $uploads, $snapshot));
+            ? sprintf(t('demo_import_ok_title'), $title, demo_upload_note($uploads))
+            : sprintf(t('demo_import_ok'), demo_upload_note($uploads), $snapshot));
         redirect(url('admin/backups'));
         return;
     }
