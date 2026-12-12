@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.0.1
+- **Version:** 1.1.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -478,6 +478,7 @@ Unter **Einstellungen → Allgemein → Seite offline** (grün = online, rot = o
 - **Titel** = Dateiname ohne Endung (`_`/`-` werden zu Leerzeichen).
 - **Slug** = slugifizierter Dateiname; Kollisionen bekommen `-2`, `-3`, …; `fluss` wird übersprungen.
 - Jede Datei wird als **Entwurf** in der **Standardsprache** angelegt, ohne Tags, ohne Menüzuordnung, am Ende der Reihenfolge.
+- **Überschriften erhalten automatisch Anker** nach den GitHub-Regeln (klein, Satzzeichen entfernt, Leerzeichen zu Bindestrichen, Umlaute bleiben). Damit funktionieren Inhaltsverzeichnisse und Sprungmarken wie `#19-markdown-import---export` auch in der importierten Seite; gleichnamige Überschriften werden mit `-1`, `-2`, … eindeutig gehalten.
 - Importierte Seiten werden sofort gespeichert und lösen `page_saved` aus.
 - Fehler werden gesammelt und als Flash gemeldet (z. B. falscher Typ, zu groß, kein Text).
 - **Unterstütztes Markdown:** Überschriften (ATX/Setext), Absätze, fett/kursiv/durchgestrichen, Inline-Code, Code-Fences mit Sprachklasse, eingerückter Code, Listen (verschachtelt, geordnet), Blockzitate, Tabellen, horizontale Linien, Links, Bilder, Referenz-Links, Autolinks.

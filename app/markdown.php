@@ -20,7 +20,8 @@ function ww_markdown_to_html(string $markdown): string
     $lines = explode("\n", $markdown);
     $references = [];
     $lines = ww_markdown_collect_references($lines, $references);
-    $blocks = ww_markdown_parse_blocks($lines, $references);
+    $anchors = [];
+    $blocks = ww_markdown_parse_blocks($lines, $references, $anchors);
 
     return trim(implode("\n", $blocks));
 }
@@ -141,7 +142,48 @@ function ww_markdown_reference_key(string $id): string
     return function_exists('mb_strtolower') ? mb_strtolower($id, 'UTF-8') : strtolower($id);
 }
 
-function ww_markdown_parse_blocks(array $lines, array $references): array
+/**
+ * Anker einer Ueberschrift nach den Regeln von GitHub: Kleinbuchstaben,
+ * Satzzeichen entfernt, Leerzeichen zu Bindestrichen. Umlaute bleiben
+ * erhalten, damit der Anker zur Ueberschrift passt.
+ */
+function ww_markdown_heading_slug(string $html): string
+{
+    $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = trim($text);
+    if ($text === '') {
+        return '';
+    }
+    $text = function_exists('mb_strtolower') ? mb_strtolower($text, 'UTF-8') : strtolower($text);
+    // Buchstaben, Zahlen, Kombinationszeichen, Unterstrich, Bindestrich und
+    // Leerzeichen bleiben stehen; Satzzeichen fallen ersatzlos weg.
+    $text = preg_replace('/[^\p{L}\p{N}\p{M}_ \-]+/u', '', $text) ?? '';
+    return str_replace(' ', '-', $text);
+}
+
+/**
+ * Eindeutiger Anker fuer eine Ueberschrift. Gleichnamige Ueberschriften
+ * bekommen -1, -2, ... angehaengt, wie bei GitHub.
+ *
+ * @param array<string,bool> $used Bereits vergebene Anker (wird erweitert).
+ */
+function ww_markdown_heading_anchor(string $html, array &$used): string
+{
+    $slug = ww_markdown_heading_slug($html);
+    if ($slug === '') {
+        $slug = 'abschnitt';
+    }
+    $anchor = $slug;
+    $suffix = 1;
+    while (isset($used[$anchor])) {
+        $anchor = $slug . '-' . $suffix;
+        $suffix++;
+    }
+    $used[$anchor] = true;
+    return $anchor;
+}
+
+function ww_markdown_parse_blocks(array $lines, array $references, array &$anchors): array
 {
     $blocks = [];
     $count = count($lines);
@@ -186,7 +228,9 @@ function ww_markdown_parse_blocks(array $lines, array $references): array
         // ATX-Ueberschrift
         if (preg_match('/^ {0,3}(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*$/', $line, $match)) {
             $level = strlen($match[1]);
-            $blocks[] = '<h' . $level . '>' . ww_markdown_inline(trim($match[2]), $references) . '</h' . $level . '>';
+            $html = ww_markdown_inline(trim($match[2]), $references);
+            $anchor = ww_markdown_heading_anchor($html, $anchors);
+            $blocks[] = '<h' . $level . ' id="' . htmlspecialchars($anchor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">' . $html . '</h' . $level . '>';
             $i++;
             continue;
         }
@@ -194,7 +238,9 @@ function ww_markdown_parse_blocks(array $lines, array $references): array
         // Setext-Ueberschrift
         if ($i + 1 < $count && trim($line) !== '' && preg_match('/^ {0,3}(=+|-+)[ \t]*$/', $lines[$i + 1], $match)) {
             $level = $match[1][0] === '=' ? 1 : 2;
-            $blocks[] = '<h' . $level . '>' . ww_markdown_inline(trim($line), $references) . '</h' . $level . '>';
+            $html = ww_markdown_inline(trim($line), $references);
+            $anchor = ww_markdown_heading_anchor($html, $anchors);
+            $blocks[] = '<h' . $level . ' id="' . htmlspecialchars($anchor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">' . $html . '</h' . $level . '>';
             $i += 2;
             continue;
         }
@@ -213,13 +259,13 @@ function ww_markdown_parse_blocks(array $lines, array $references): array
                 $quote[] = $match[1];
                 $i++;
             }
-            $blocks[] = '<blockquote>' . implode("\n", ww_markdown_parse_blocks($quote, $references)) . '</blockquote>';
+            $blocks[] = '<blockquote>' . implode("\n", ww_markdown_parse_blocks($quote, $references, $anchors)) . '</blockquote>';
             continue;
         }
 
         // Listen
         if (preg_match('/^ {0,3}([-+*]|\d+[.)])[ \t]+/', $line)) {
-            $blocks[] = ww_markdown_parse_list($lines, $i, $references);
+            $blocks[] = ww_markdown_parse_list($lines, $i, $references, $anchors);
             continue;
         }
 
@@ -294,7 +340,7 @@ function ww_markdown_starts_block(string $line, array $lines, int $index): bool
     return false;
 }
 
-function ww_markdown_parse_list(array $lines, int &$i, array $references): string
+function ww_markdown_parse_list(array $lines, int &$i, array $references, array &$anchors): string
 {
     $count = count($lines);
     if (!preg_match('/^(\s{0,3})([-+*]|\d+[.)])[ \t]+(.*)$/', $lines[$i], $match)) {
@@ -384,7 +430,7 @@ function ww_markdown_parse_list(array $lines, int &$i, array $references): strin
             }
         }
 
-        $inner = ww_markdown_parse_blocks($itemLines, $references);
+        $inner = ww_markdown_parse_blocks($itemLines, $references, $anchors);
         $loose = false;
         foreach ($itemLines as $itemLine) {
             if (trim($itemLine) === '') {
