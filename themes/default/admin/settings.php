@@ -153,16 +153,6 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 </select>
             </label>
         </div>
-
-        <div class="settings-row settings-row-cookie">
-            <label class="switch-label settings-cookie"><?= e(t('cookie_banner_enabled')) ?>
-                <span class="switch">
-                    <input type="checkbox" name="cookie_banner_enabled" value="1" <?= !empty($settings['cookie_banner_enabled']) ? 'checked' : '' ?>>
-                    <span class="slider"></span>
-                </span>
-            </label>
-            <p class="hint settings-cookie-hint"><?= e(t('cookie_banner_hint')) ?></p>
-        </div>
     </section>
 
     <section class="settings-panel" role="tabpanel" id="panel-colors" aria-labelledby="tab-colors" data-settings-panel="colors" hidden>
@@ -342,6 +332,15 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         <?php $demoEnabled = demo_feature_enabled(); ?>
         <fieldset class="settings-extras-box">
             <legend><?= e(t('settings_extras_legend')) ?></legend>
+            <div class="settings-row settings-row-cookie">
+                <label class="switch-label settings-cookie"><?= e(t('cookie_banner_enabled')) ?>
+                    <span class="switch">
+                        <input type="checkbox" name="cookie_banner_enabled" value="1" <?= !empty($settings['cookie_banner_enabled']) ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <p class="hint settings-cookie-hint"><?= e(t('cookie_banner_hint')) ?></p>
+            </div>
             <label class="switch-label settings-demo-toggle">
                 <span><?= e(t('settings_demo_toggle')) ?></span>
                 <span class="switch">

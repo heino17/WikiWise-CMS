@@ -65,7 +65,7 @@ Alle Requests → `index.php` (via .htaccess). `request_path()` ermittelt Pfad r
   - **PATCH** bei Fehlerbehebungen, UI-Politur und reiner Doku.
 - **Bei jeder funktionalen Änderung ans Hochzählen denken!** Nach dem Bump zusätzlich `README.md` („Version“) und `README_features.md` („Version“) aktualisieren; die Version gehört mit ins Commit.
 - Jede Version bekommt einen Eintrag in `CHANGELOG.md` (Keep-a-Changelog-Stil): neue Punkte unter `[Unreleased]` sammeln und beim Bump als `## [x.y.z] – YYYY-MM-DD` abschließen.
-- Aktuell: **1.6.0** – Schalter „Demo-Daten-Funktion“ unter Einstellungen → Extras blendet Demo-Export, -Import und die Bibliothek aus; 1.5.0 brachte die Demo-Auswahl an allen drei Stellen mit Dateinamen, 1.4.0 die Demo-Bibliothek im Ordner `demos/`, 1.3.0 Titel, Slogan und Logo in der Demo, 1.2.1 die Meldung fehlender Schreibrechte, 1.2.0 die Demo-Daten, 1.1.1 den Header-Abstand für Sprungziele, 1.1.0 die Überschriften-Anker beim Markdown-Import, 1.0.0 war die erste offizielle Version.
+- Aktuell: **1.6.1** – Cookie-Banner-Schalter liegt jetzt unter Einstellungen → Extras, kompaktere Tabellenzellen im Admin; 1.6.0 brachte den Schalter „Demo-Daten-Funktion“ unter Extras, 1.5.0 die Demo-Auswahl an allen drei Stellen, 1.4.0 die Demo-Bibliothek im Ordner `demos/`, 1.3.0 Titel, Slogan und Logo in der Demo, 1.2.1 die Meldung fehlender Schreibrechte, 1.2.0 die Demo-Daten, 1.1.1 den Header-Abstand für Sprungziele, 1.1.0 die Überschriften-Anker beim Markdown-Import, 1.0.0 war die erste offizielle Version.
 
 ## Deploy
 ### Lokal (Standard: `/var/www/html/cms-wikiwise`)
