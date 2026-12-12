@@ -547,6 +547,9 @@ input, select, textarea {
 }
 input::placeholder, textarea::placeholder { color: var(--text-muted, #8b7355); }
 input[type="color"] { padding: .15rem; }
+/* Checkboxen und Radios nicht auf volle Breite ziehen, sonst rutscht die
+   Beschriftung ans rechte Ende (z. B. in der Demo-Karte). */
+input[type="checkbox"], input[type="radio"] { width: auto; padding: 0; }
 
 /* Schlagworte im Seiten-Editor: das Feld bleibt ein normales Textfeld
    (kommagetrennt), JavaScript macht daraus Pillen mit Vorschlagsliste. */

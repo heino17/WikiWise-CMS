@@ -16,6 +16,103 @@ declare(strict_types=1);
 
 const WW_DEMO_FORMAT = 1;
 const WW_DEMO_META_FILE = 'demo.json';
+const WW_DEMO_LIBRARY_DIR = 'demos';
+
+/**
+ * Ordner mit mitgelieferten Demo-Archiven (im Repo, per HTTP abrufbar).
+ */
+function demo_library_dir(): string
+{
+    return ROOT . '/' . WW_DEMO_LIBRARY_DIR;
+}
+
+/**
+ * Dateinamen, die in der Demo-Bibliothek erlaubt sind. Bewusst eng: keine
+ * Unterordner, keine Punktdateien, keine fremden Endungen.
+ */
+function demo_library_name_valid(string $name): bool
+{
+    return (bool)preg_match('/^[A-Za-z0-9][A-Za-z0-9._-]*\.zip$/', $name);
+}
+
+/**
+ * Liest Titel und Umfang aus demo.json, ohne das Archiv zu entpacken.
+ */
+function demo_library_meta(string $path): ?array
+{
+    if (!backup_zip_available() || !is_file($path)) {
+        return null;
+    }
+    $zip = new ZipArchive();
+    if (@$zip->open($path) !== true) {
+        return null;
+    }
+    $raw = $zip->getFromName(WW_DEMO_META_FILE);
+    $zip->close();
+    if (!is_string($raw) || $raw === '') {
+        return null;
+    }
+    $meta = json_decode($raw, true);
+    return demo_meta_is_valid($meta) ? $meta : null;
+}
+
+/**
+ * Alle brauchbaren Demo-Archive aus dem Ordner, alphabetisch nach Titel.
+ * Dateien ohne gueltige demo.json werden stillschweigend ignoriert.
+ */
+function demo_library_list(): array
+{
+    $dir = demo_library_dir();
+    if (!is_dir($dir)) {
+        return [];
+    }
+    $items = [];
+    foreach (scandir($dir) ?: [] as $entry) {
+        if (!demo_library_name_valid($entry)) {
+            continue;
+        }
+        $path = $dir . '/' . $entry;
+        if (!is_file($path) || is_link($path)) {
+            continue;
+        }
+        $meta = demo_library_meta($path);
+        if ($meta === null) {
+            continue;
+        }
+        $title = trim((string)($meta['title'] ?? ''));
+        $items[] = [
+            'file' => $entry,
+            'title' => $title !== '' ? $title : $entry,
+            'pages' => (int)($meta['pages'] ?? 0),
+            'version' => (string)($meta['version'] ?? ''),
+            'bytes' => (int)@filesize($path),
+        ];
+    }
+    usort($items, static fn(array $a, array $b): int => strcasecmp($a['title'], $b['title']));
+    return $items;
+}
+
+/**
+ * Sicherer Pfad zu einer gewaehlten Demo-Datei, sonst NULL.
+ */
+function demo_library_path(string $file): ?string
+{
+    if (!demo_library_name_valid($file)) {
+        return null;
+    }
+    $base = realpath(demo_library_dir());
+    if ($base === false) {
+        return null;
+    }
+    $real = realpath($base . '/' . $file);
+    if ($real === false || !is_file($real)) {
+        return null;
+    }
+    if (!str_starts_with($real, $base . DIRECTORY_SEPARATOR)) {
+        return null;
+    }
+    return $real;
+}
 
 /**
  * Einstellungen, die eine Demo mitbringt.
@@ -176,6 +273,39 @@ function demo_write_zip(string $zipPath, ?string &$error = null): bool
         return false;
     }
     return true;
+}
+
+/**
+ * Ermittelt die gewuenschte Demo: hochgeladene Datei oder Auswahl aus dem
+ * Ordner demos/. Upload gewinnt, weil das eine bewusste Handlung ist.
+ *
+ * Rueckgabe:
+ * - ['none' => true]                     nichts gewaehlt
+ * - ['upload' => true, 'file' => array]  hochgeladene Datei
+ * - ['path' => string, 'upload' => false] Bibliotheks-Datei
+ * - ['error' => 'library_missing']       Auswahl nicht (mehr) vorhanden
+ */
+function demo_pick_source(mixed $upload, string $choice): array
+{
+    $hasUpload = is_array($upload)
+        && (int)($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+    if ($hasUpload) {
+        return ['upload' => true, 'file' => $upload];
+    }
+    $choice = trim($choice);
+    if ($choice === '') {
+        return ['none' => true];
+    }
+    $path = demo_library_path($choice);
+    if ($path === null) {
+        return ['error' => 'library_missing'];
+    }
+    // Liegt eine ZIP im Ordner, die gar keine Demo ist? Dann nicht erst
+    // entpacken und mit einer Pflichtdatei-Meldung scheitern.
+    if (demo_library_meta($path) === null) {
+        return ['error' => 'library_not_demo'];
+    }
+    return ['path' => $path, 'upload' => false];
 }
 
 /**

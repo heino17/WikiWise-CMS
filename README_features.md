@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.3.0
+- **Version:** 1.4.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -64,7 +64,7 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
    - **Benutzername** (Pflicht)
    - **E-Mail** (optional)
    - **Passwort** + **Passwort wiederholen** (mind. 8 Zeichen, müssen übereinstimmen)
-   - optional: **Demo-Datei** unter „Mit Demo-Inhalten starten“ (siehe Abschnitt 17)
+   - optional: **Demo** unter „Mit Demo-Inhalten starten“ – aus `demos/` wählen oder eine Datei hochladen (siehe Abschnitt 17)
 4. Nach dem Absenden wird der erste **Admin** angelegt und automatisch:
    - eine Startseite `home` (Titel „Startseite“, Sprache Deutsch, **veröffentlicht**, im Header-Menü als „Start“),
    - ein Header-Menü mit dieser Seite,
@@ -477,13 +477,22 @@ Ein Demo-Archiv zeigt Einsteigern eine eingerichtete Seite statt eines leeren Bl
 - Achtung beim Weitergeben: **alle** Dateien aus `data/uploads/` landen im Archiv.
 
 **Import** – drei Wege, gleiche Regeln:
-1. **Beim ersten Start**: im Installer unter „Mit Demo-Inhalten starten (optional)“ eine Demo-Datei anhängen – aus einem leeren Blatt wird direkt eine fertige Seite.
-2. **Später im Dashboard**: Karte „Demo-Inhalte“ → „Demo-Datei einspielen“.
-3. **Auf der Sicherungsseite**: Demo-Daten → „Demo-Daten importieren“.
+1. **Beim ersten Start**: im Installer unter „Mit Demo-Inhalten starten (optional)“ eine Demo wählen oder eine Datei anhängen – aus einem leeren Blatt wird direkt eine fertige Seite.
+2. **Später im Dashboard**: Karte „Demo-Inhalte“ → „Demo-Datei einspielen“ (Auswahl oder Upload).
+3. **Auf der Sicherungsseite**: Demo-Daten → „Demo-Daten importieren“ (Upload).
 
 - Vorher wird automatisch ein Snapshot des Ist-Stands angelegt; schlägt das Anwenden fehl, wird daraus zurückgerollt. Es gelten dieselben Größen- und Sicherheitsgrenzen wie bei der Wiederherstellung.
 - **Benutzerkonten bleiben unverändert.** Die Demo braucht kein `users.json` und enthält kein Passwort.
 - Marke, Seiten, Menüs, Uploads und Aussehen kommen aus der Demo; alles lässt sich per Snapshot zurückholen.
+
+**Bibliothek: der Ordner `demos/`**
+Demo-Archive, die im Projektordner unter `demos/` liegen, erscheinen beim Installieren und in der Dashboard-Karte als Auswahlliste – mit Titel und Seitenzahl aus der `demo.json`, ohne dass die Datei entpackt wird. Der Upload bleibt als Alternative daneben und hat Vorrang.
+
+- Erlaubt sind nur flache `.zip`-Dateien mit einfachem Namen (Buchstaben, Ziffern, Punkt, Unterstrich, Minus).
+- Dateien ohne gültige `demo.json` werden ignoriert und tauchen nicht in der Auswahl auf; Pfad-Ausbrüche wie `../` werden abgewiesen.
+- Empfohlene Namen ohne Datum: `demos/handbuch.zip`, `demos/verein.zip`. Details in `demos/README.md`.
+- Die Archive sind per HTTP abrufbar (`.zip` ist nicht gesperrt, `Options -Indexes` verhindert das Auflisten) – gedacht zum Weitergeben, also nichts Vertrauliches hineinlegen.
+- Im Repo liegen die Dateien dauerhaft in der Git-Historie; deshalb lieber einmal committen, wenn eine Demo fertig ist, statt bei jedem Zwischenstand.
 - Referenziert die Demo ein Logo, das im Archiv fehlt, wird das Logo abgeschaltet statt ein kaputtes Bild anzuzeigen.
 - Ältere Demo-Archive ohne Marken-Angaben überschreiben Titel, Slogan und Logo nicht.
 - Sprachen werden nur aktiviert, wenn `lang/<code>.php` existiert; die eigene Standardsprache bleibt aktiv.

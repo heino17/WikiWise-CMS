@@ -7,6 +7,26 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.4.0] – 2026-12-12
+
+### Hinzugefügt
+
+- **Demo-Bibliothek**: Demo-Archive im Projektordner `demos/` erscheinen beim
+  Installieren und in der Dashboard-Karte als Auswahlliste – mit Titel und
+  Seitenzahl aus der `demo.json`, ohne das Archiv zu entpacken. Der Upload
+  bleibt daneben bestehen und hat Vorrang.
+- `demos/README.md` beschreibt Namensschema, Größen und die Regeln für den
+  Ordner; die Archive sind bewusst per HTTP abrufbar (zum Weitergeben).
+
+### Sicherheit
+
+- Die Auswahl wird serverseitig auf flache `.zip`-Namen geprüft und über
+  `realpath()` im Ordner `demos/` festgenagelt; `../`-Ausbrüche werden
+  abgewiesen.
+- Dateien im Ordner ohne gültige `demo.json` tauchen nicht in der Auswahl auf
+  und werden mit klarer Meldung abgelehnt, statt an einer fehlenden
+  Pflichtdatei zu scheitern.
+
 ## [1.3.0] – 2026-12-12
 
 ### Hinzugefügt

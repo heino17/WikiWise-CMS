@@ -73,14 +73,26 @@ if (!users_exist()) {
                 // Optional: direkt mit Demo-Inhalten starten. Die Demo bringt
                 // Seiten, Menues, Marke und Aussehen mit; Benutzerkonten
                 // bleiben unangetastet, der frische Stand wird vorher als
-                // Snapshot gesichert.
-                $demoUpload = $_FILES['demo'] ?? null;
+                // Snapshot gesichert. Quelle: hochgeladene Datei oder eine
+                // der mitgelieferten Demos aus dem Ordner demos/.
                 $demoNote = '';
                 $demoError = '';
-                if (is_array($demoUpload)
-                    && (int)($demoUpload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                $source = demo_pick_source(
+                    $_FILES['demo'] ?? null,
+                    (string)($_POST['demo_choice'] ?? '')
+                );
+                if (isset($source['error'])) {
+                    $demoError = sprintf(
+                        t('install_demo_failed'),
+                        $source['error'] === 'library_not_demo'
+                            ? t('demo_err_library_not_demo')
+                            : t('demo_err_library')
+                    );
+                } elseif (!empty($source['upload']) || isset($source['path'])) {
                     set_time_limit(300);
-                    $import = backup_restore_uploaded_file($demoUpload, true);
+                    $import = !empty($source['upload'])
+                        ? backup_restore_uploaded_file($source['file'], true)
+                        : backup_restore_from_zip((string)$source['path'], true);
                     if (!empty($import['ok'])) {
                         $demoTitle = trim((string)($import['demo_title'] ?? ''));
                         $demoNote = $demoTitle !== ''
@@ -2021,13 +2033,26 @@ function handle_admin_demo_import(): void
         redirect(url('admin'));
         return;
     }
-    if (!isset($_FILES['demo']) || !is_array($_FILES['demo'])) {
+    $source = demo_pick_source(
+        $_FILES['demo'] ?? null,
+        (string)($_POST['demo_choice'] ?? '')
+    );
+    if (isset($source['error'])) {
+        flash('error', $source['error'] === 'library_not_demo'
+            ? t('demo_err_library_not_demo')
+            : t('demo_err_library'));
+        redirect(url('admin'));
+        return;
+    }
+    if (empty($source['upload']) && !isset($source['path'])) {
         flash('error', t('backup_err_upload'));
         redirect(url('admin'));
         return;
     }
     set_time_limit(300);
-    $result = backup_restore_uploaded_file($_FILES['demo'], true);
+    $result = !empty($source['upload'])
+        ? backup_restore_uploaded_file($source['file'], true)
+        : backup_restore_from_zip((string)$source['path'], true);
     if (empty($result['ok'])) {
         $message = admin_backup_error_message((string)($result['error'] ?? ''));
         if (!empty($result['rollback_failed'])) {
