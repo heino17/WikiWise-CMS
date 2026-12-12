@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.8.0
+- **Version:** 1.8.1
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -137,7 +137,7 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 
 Die Admin-Sidebar zeigt: Dashboard, Seiten, (Admin:) Menüs, Benutzer, Dateien, Einstellungen, Sicherung, „Seite ansehen“, Logout, Sprachumschalter und den Hell/Dunkel-Umschalter.
 
-Die untere Gruppe – **Sprachumschalter**, **Version** und **Farbwelt/Hell-Dunkel** – sitzt immer am unteren Rand der Sidebar, auch ohne Navigation (Installation, Login). Lange Navigationslisten scrollen dazwischen.
+Die untere Gruppe sitzt immer am unteren Rand der Sidebar, auch ohne Navigation (Installation, Login). Reihenfolge von oben nach unten: **Farbwelt- und Hell/Dunkel-Umschalter** (mit Abmelden), **Sprachumschalter**, ganz unten die **Versionsnummer**. Lange Navigationslisten scrollen dazwischen.
 
 Die Sidebar ist 180 px breit und damit schmal genug, dass der Inhalt den meisten Platz bekommt. Die Marke oben ist kompakt: Logo höchstens 26 × 30 px, Titel in einer Zeile (zu lange Titel werden mit „…“ gekürzt, der volle Titel erscheint als Tooltip), darunter der Slogan in kleiner Schrift (ca. 10 px, bricht bei Bedarf um). Die Navigationsliste nutzt die volle Breite; für breite Sidebars lässt sich ihre Breite über die CSS-Variable `--admin-nav-width` (Standard: `100%`) begrenzen:
 ```css

@@ -50,11 +50,12 @@ a { color: var(--accent-color, #b8860b); }
 .admin-sidebar nav a:hover,
 .admin-sidebar nav a:focus-visible { background: var(--bg-hover, #f0ebe0); color: var(--accent-color, #b8860b); }
 
-/* Unterer Block der Sidebar: Sprache, Version und Farbwelt bleiben als Gruppe
+/* Unterer Block der Sidebar: Farbwelt, Sprache und Version bleiben als Gruppe
    am unteren Rand – auch dann, wenn es (Installation, Login) keine Navigation
    gibt. Über „margin-top: auto“ rutscht die Gruppe an die Unterkante. */
-.admin-footer { flex-shrink: 0; margin-top: auto; }
-/* Modus- und Farbwelt-Anzeige unten in der Sidebar (bleibt immer sichtbar). */
+.admin-footer { flex-shrink: 0; margin-top: auto; display: flex; flex-direction: column; }
+/* Farbwelt-Anzeige und Hell/Dunkel-Umschalter: stehen oben im unteren Block,
+   ihre Trennlinie grenzt die Gruppe von der Navigation ab. */
 .admin-theme { flex-shrink: 0; margin-top: .5rem; padding-top: .65rem; border-top: 1px solid var(--border-color, #e0d8c8); }
 .admin-logout {
     display: block;
@@ -81,10 +82,10 @@ a { color: var(--accent-color, #b8860b); }
     font-size: .88rem;
 }
 .admin-theme-toggle:hover { background: var(--bg-active, #e8e0d0); color: var(--accent-color, #b8860b); }
-.admin-lang { flex-shrink: 0; padding-top: .45rem; }
+.admin-lang { flex-shrink: 0; padding-top: .5rem; }
 .admin-lang select { width: 100%; padding: .4rem; border-radius: 6px; border: 1px solid var(--border-color, #e0d8c8); background: var(--bg-secondary, #fff); color: var(--text-primary, #3d2f1f); }
-/* Versionsnummer zwischen Sprachumschalter und Farbwelt-Block. */
-.admin-version { flex-shrink: 0; padding-top: .5rem; text-align: center; font-size: .72rem; color: var(--text-muted, #8b7355); }
+/* Versionsnummer ganz unten – als letzte Zeile der Sidebar. */
+.admin-version { flex-shrink: 0; padding-top: .45rem; text-align: center; font-size: .72rem; color: var(--text-muted, #8b7355); }
 
 /* Karten, Tabellen und Formulare. */
 .new-user-details { margin: 1rem 0; border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .75rem 1rem; background: var(--bg-secondary, #fff); }

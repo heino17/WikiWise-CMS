@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.8.1] – 2026-12-13
+
+### Geändert
+
+- **Reihenfolge im unteren Sidebar-Block:** Farbwelt- und Hell/Dunkel-Umschalter
+  stehen wieder oben, darunter der Sprachumschalter, ganz unten die
+  Versionsnummer. Der Block bleibt weiterhin am unteren Rand der Sidebar.
+
 ## [1.8.0] – 2026-12-13
 
 ### Hinzugefügt
