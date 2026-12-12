@@ -43,6 +43,12 @@ if (!users_exist()) {
             if (strlen($password) < 8) {
                 $errors[] = t('password_min_length');
             }
+            // Haeufigste Ursache fuer eine scheiternde Installation: data/ ist
+            // fuer den Webserver nicht beschreibbar. Das vorab pruefen, statt
+            // nur "Benutzer konnte nicht angelegt werden" zu melden.
+            if (empty($errors) && !is_writable(DATA_DIR)) {
+                $errors[] = t('install_data_not_writable');
+            }
             if (empty($errors) && create_user($username, $password, 'admin', $email)) {
                 write_settings(['site_title' => $siteTitle !== '' ? $siteTitle : 'WikiWise CMS']);
                 // starter page

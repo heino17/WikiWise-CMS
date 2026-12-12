@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.2.0
+- **Version:** 1.2.1
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -71,6 +71,16 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 5. Weiterleitung zum Login unter `/admin/login`.
 
 > Der Installer ist nur erreichbar, solange `users.json` leer ist. Danach greift der normale Login.
+
+**Schreibrechte auf `data/`**
+Der Webserver (meist Benutzer `www-data`) muss in `data/` Dateien anlegen dürfen. Nach dem Kopieren des Ordners gehört `data/` oft noch dem eigenen Benutzer; dann bricht die Installation mit einer entsprechenden Meldung ab. Beheben:
+
+```bash
+chgrp -R www-data data
+chmod -R g+w data
+```
+
+Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartext, statt nur „Benutzer konnte nicht angelegt werden“ zu melden.
 
 ---
 

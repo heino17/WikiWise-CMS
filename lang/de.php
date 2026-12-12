@@ -179,6 +179,7 @@ return [
     'passwords_mismatch' => 'Passwörter stimmen nicht überein.',
     'password_min_length' => 'Passwort mindestens 8 Zeichen.',
     'user_create_error' => 'Benutzer konnte nicht angelegt werden.',
+    'install_data_not_writable' => 'Der Ordner data/ ist für den Webserver nicht beschreibbar. Bitte setze die Gruppe auf den Webserver-Benutzer (z. B. www-data) und gib ihr Schreibrechte: chgrp -R www-data data && chmod -R g+w data.',
     'login_required' => 'Bitte melde dich an.',
     'welcome_user' => 'Willkommen, %s!',
     'logged_out' => 'Abgemeldet.',

@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
 > [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.2.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.2.1 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Was WikiWise kann
 
@@ -47,6 +47,16 @@ Server ist ein Dateikopiervorgang.
 
 Der Installer erzeugt zusätzlich eine veröffentlichte Startseite `home` und ein
 passendes Header-Menü. Danach ist er nicht mehr erreichbar.
+
+**Wenn der erste Login scheitert:** Für den Webserver muss `data/` beschreibbar
+sein. Nach dem Kopieren des Ordners gehört es oft noch dem eigenen Benutzer:
+
+```bash
+chgrp -R www-data data
+chmod -R g+w data
+```
+
+Der Installer prüft das vorab und meldet fehlende Rechte ausdrücklich.
 
 ## Erste Schritte
 
