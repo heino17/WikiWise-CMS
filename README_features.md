@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.6.1
+- **Version:** 1.6.2
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -134,6 +134,12 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 - Verfügbare Erweiterungen: `zip`, `fileinfo`, `mbstring`, `dom`, `gd` (✓/✗)
 
 Die Admin-Sidebar zeigt: Dashboard, Seiten, (Admin:) Menüs, Benutzer, Dateien, Einstellungen, Sicherung, „Seite ansehen“, Logout, Sprachumschalter und den Hell/Dunkel-Umschalter.
+
+Die Sidebar ist 260 px breit, damit Marke (Logo, Titel, Slogan) Platz hat. Die Navigationsliste darunter nutzt nur einen Teil davon – ihre Breite steht als CSS-Variable `--admin-nav-width` (Standard: 170 px) und lässt sich damit zentral anpassen:
+```css
+.admin-sidebar { --admin-nav-width: 190px; }
+```
+Auf dem Phone (bis 670 px) wird daraus wie gewohnt eine umbrechende Zeile aus Links.
 
 ---
 

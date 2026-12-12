@@ -7,6 +7,15 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.6.2] – 2026-12-12
+
+### Geändert
+
+- **Admin-Sidebar:** Die Navigationsliste ist schmaler als die Sidebar
+  (`--admin-nav-width`, Standard 170 px). Die Marke mit Logo, Titel und Slogan
+  behält weiterhin die vollen 260 px; die Hover-Flächen der Links laufen nicht
+  mehr über die ganze Spalte. Auf dem Phone unverändert.
+
 ## [1.6.1] – 2026-12-12
 
 ### Geändert
