@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.0.0
+- **Version:** 1.0.1
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -21,7 +21,7 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 8. [Seitenstruktur & Menüs](#8-seitenstruktur--menüs)
 9. [Dateien (Upload-Ordner)](#9-dateien-upload-ordner)
 10. [Einstellungen](#10-einstellungen)
-11. [Farbwelten, Hell/Dunkel, Hintergründe](#11-farbwelten-hell-dunkel-hintergründe)
+11. [Farbwelten, Hell/Dunkel, Hintergründe](#11-farbwelten-helldunkel-hintergründe)
 12. [Sprachen & Mehrsprachigkeit](#12-sprachen--mehrsprachigkeit)
 13. [Fluss-Ansicht](#13-fluss-ansicht)
 14. [Frontend-Bedienung](#14-frontend-bedienung)
@@ -29,7 +29,7 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 16. [Cookie-Hinweis](#16-cookie-hinweis)
 17. [Sicherung & Wiederherstellung](#17-sicherung--wiederherstellung)
 18. [Offline-Modus](#18-offline-modus)
-19. [Markdown-Import & -Export](#19-markdown-import--export)
+19. [Markdown-Import & -Export](#19-markdown-import---export)
 20. [Plugins, Hooks & Filter](#20-plugins-hooks--filter)
 21. [Sicherheitsverhalten (Kurzfassung)](#21-sicherheitsverhalten-kurzfassung)
 22. [Voraussetzungen & Grenzen](#22-voraussetzungen--grenzen)
