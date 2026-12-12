@@ -444,6 +444,8 @@ label { display: block; margin: .5rem 0; }
     .settings-row .settings-offline,
     .settings-row .settings-sidebar-on,
     .settings-row .settings-sidebar-auto,
+    .settings-row-to-top .settings-to-top,
+    .settings-row-to-top .settings-to-top-hint,
     .settings-row-palette .settings-palette,
     .settings-row-palette .settings-default-mode,
     .settings-row-palette .custom-colors,
