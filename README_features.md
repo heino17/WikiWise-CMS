@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.4.0
+- **Version:** 1.5.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -479,14 +479,14 @@ Ein Demo-Archiv zeigt Einsteigern eine eingerichtete Seite statt eines leeren Bl
 **Import** – drei Wege, gleiche Regeln:
 1. **Beim ersten Start**: im Installer unter „Mit Demo-Inhalten starten (optional)“ eine Demo wählen oder eine Datei anhängen – aus einem leeren Blatt wird direkt eine fertige Seite.
 2. **Später im Dashboard**: Karte „Demo-Inhalte“ → „Demo-Datei einspielen“ (Auswahl oder Upload).
-3. **Auf der Sicherungsseite**: Demo-Daten → „Demo-Daten importieren“ (Upload).
+3. **Auf der Sicherungsseite**: Demo-Daten → „Demo-Daten importieren“ (Auswahl oder Upload).
 
 - Vorher wird automatisch ein Snapshot des Ist-Stands angelegt; schlägt das Anwenden fehl, wird daraus zurückgerollt. Es gelten dieselben Größen- und Sicherheitsgrenzen wie bei der Wiederherstellung.
 - **Benutzerkonten bleiben unverändert.** Die Demo braucht kein `users.json` und enthält kein Passwort.
 - Marke, Seiten, Menüs, Uploads und Aussehen kommen aus der Demo; alles lässt sich per Snapshot zurückholen.
 
 **Bibliothek: der Ordner `demos/`**
-Demo-Archive, die im Projektordner unter `demos/` liegen, erscheinen beim Installieren und in der Dashboard-Karte als Auswahlliste – mit Titel und Seitenzahl aus der `demo.json`, ohne dass die Datei entpackt wird. Der Upload bleibt als Alternative daneben und hat Vorrang.
+Demo-Archive, die im Projektordner unter `demos/` liegen, erscheinen beim Installieren, in der Dashboard-Karte und auf der Sicherungsseite als Auswahlliste – mit **Dateiname (ohne `.zip`)** und Seitenzahl aus der `demo.json`, ohne dass die Datei entpackt wird. Der Dateiname ist die Kennung, die auch im Ordner steht; nach ihm wird sortiert. Der Upload bleibt als Alternative daneben und hat Vorrang.
 
 - Erlaubt sind nur flache `.zip`-Dateien mit einfachem Namen (Buchstaben, Ziffern, Punkt, Unterstrich, Minus).
 - Dateien ohne gültige `demo.json` werden ignoriert und tauchen nicht in der Auswahl auf; Pfad-Ausbrüche wie `../` werden abgewiesen.

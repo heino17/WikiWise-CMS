@@ -7,6 +7,25 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.5.0] – 2026-12-12
+
+### Hinzugefügt
+
+- Die Demo-Auswahl steht jetzt auch auf der Sicherungsseite im Abschnitt
+  „Demo-Daten importieren“ – damit ist sie an allen drei Stellen verfügbar
+  (Installer, Dashboard, Sicherung).
+- Einzahl in der Auswahl: „wikiwise-bilder (1 Seite)“ statt „(1 Seiten)“.
+
+### Geändert
+
+- Die Auswahlliste zeigt den **Dateinamen ohne `.zip`** (z. B.
+  „wikiwise-handbuch“) statt des `title` aus der `demo.json` und sortiert
+  danach. Der Titel bleibt für die Erfolgsmeldung erhalten.
+- Erfolgsmeldungen nennen Uploads nur noch, wenn es welche gibt („– 2
+  Uploads“), statt „0 Uploads“.
+- Ein ZIP im Ordner `demos/` ohne gültige `demo.json` meldet klar, dass es
+  kein Demo-Archiv ist, statt an einer fehlenden Pflichtdatei zu scheitern.
+
 ## [1.4.0] – 2026-12-12
 
 ### Hinzugefügt

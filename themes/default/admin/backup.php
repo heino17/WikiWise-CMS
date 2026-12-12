@@ -124,9 +124,22 @@ $snapshotDirReady = (bool)($snapshot_dir_ready ?? false);
         <?= csrf_field() ?>
         <input type="hidden" name="kind" value="demo">
         <p class="hint"><?= e(t('demo_import_hint')) ?></p>
+        <?php $demoLib = demo_library_list(); ?>
+        <?php if ($demoLib !== []): ?>
+            <label class="backup-file">
+                <span><?= e(t('demo_choice_label')) ?></span>
+                <select name="demo_choice">
+                    <option value=""><?= e(t('demo_choice_none')) ?></option>
+                    <?php foreach ($demoLib as $demo): ?>
+                        <option value="<?= e($demo['file']) ?>"><?= e(demo_choice_label($demo)) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <p class="hint"><?= e(t('demo_choice_or')) ?></p>
+        <?php endif; ?>
         <label class="backup-file">
             <span><?= e(t('demo_file')) ?></span>
-            <input type="file" name="backup" accept=".zip,application/zip" required>
+            <input type="file" name="backup" accept=".zip,application/zip" <?= $demoLib === [] ? 'required' : '' ?>>
         </label>
         <label class="backup-check">
             <input type="checkbox" name="confirm" value="1" required>

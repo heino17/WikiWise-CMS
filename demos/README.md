@@ -1,8 +1,10 @@
 # Demo-Archive
 
-Hier liegen die mitgelieferten Demo-Inhalte. Beim Installieren und in der
-Dashboard-Karte „Demo-Inhalte“ erscheinen sie als Auswahlliste – man muss die
-Datei also nicht erst suchen und hochladen.
+Hier liegen die mitgelieferten Demo-Inhalte. Beim Installieren, in der
+Dashboard-Karte „Demo-Inhalte“ und auf der Sicherungsseite erscheinen sie als
+Auswahlliste – man muss die Datei also nicht erst suchen und hochladen.
+Angezeigt wird der Dateiname ohne `.zip`, dazu die Seitenzahl aus der
+`demo.json`.
 
 ## Eine Demo ablegen
 
@@ -18,8 +20,8 @@ demos/portfolio.zip
 Stabile Namen statt Datum: So bleibt erkennbar, welche Fassung gilt, und ein
 Update ersetzt dieselbe Datei, statt eine zweite anzulegen.
 
-3. Kurz prüfen, ob die Demo erkannt wird – die Auswahlliste zeigt Titel und
-   Seitenzahl aus der `demo.json` im Archiv:
+3. Kurz prüfen, ob die Demo erkannt wird – die Auswahlliste zeigt den
+   Dateinamen und die Seitenzahl aus der `demo.json` im Archiv:
 
 ```
 unzip -p demos/handbuch.zip demo.json

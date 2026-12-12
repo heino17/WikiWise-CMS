@@ -88,7 +88,7 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
                     <select name="demo_choice">
                         <option value=""><?= e(t('demo_choice_none')) ?></option>
                         <?php foreach ($demoLib as $demo): ?>
-                            <option value="<?= e($demo['file']) ?>"><?= e(sprintf(t('demo_choice_option'), $demo['title'], (int)$demo['pages'])) ?></option>
+                            <option value="<?= e($demo['file']) ?>"><?= e(demo_choice_label($demo)) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </label>
