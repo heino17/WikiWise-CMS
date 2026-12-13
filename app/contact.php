@@ -30,6 +30,13 @@ function contact_defaults(): array
         'contact_menu_sidebar' => false,
         'contact_menu_footer' => false,
         'contact_salt' => '',
+        // Automatische Eingangsbestaetigung an den Besucher.
+        'contact_autoreply' => false,
+        'contact_autoreply_subject' => '',
+        'contact_autoreply_text' => '',
+        // Aufbewahrung: 0 = nie loeschen. Wird beim Oeffnen des Postfachs
+        // angewandt, damit kein Cronjob noetig ist.
+        'contact_retention_days' => 0,
     ];
 }
 
@@ -251,7 +258,7 @@ function contact_messages_write(array $messages): bool
 
 function contact_message_set_status(string $id, string $status): bool
 {
-    if (!in_array($status, ['new', 'read', 'spam'], true)) {
+    if (!in_array($status, ['new', 'read', 'spam', 'replied'], true)) {
         return false;
     }
     $messages = contact_messages();
@@ -266,6 +273,38 @@ function contact_message_set_status(string $id, string $status): bool
         }
     }
     return $found ? contact_messages_write($messages) : false;
+}
+
+/**
+ * Antwort an eine Nachricht anhaengen. Die Antwort wird auch gespeichert, wenn
+ * der Versand scheitert – dann steht im Postfach, was schiefging, und der Text
+ * geht nicht verloren.
+ */
+function contact_message_add_reply(string $id, array $reply): bool
+{
+    $messages = contact_messages();
+    $found = false;
+    foreach ($messages as $i => $message) {
+        if ((string)$message['id'] !== $id) {
+            continue;
+        }
+        $replies = is_array($messages[$i]['replies'] ?? null) ? $messages[$i]['replies'] : [];
+        $replies[] = $reply;
+        $messages[$i]['replies'] = $replies;
+        if (!empty($reply['ok'])) {
+            $messages[$i]['status'] = 'replied';
+            $messages[$i]['replied_at'] = (string)($reply['at'] ?? '');
+        }
+        $found = true;
+    }
+    return $found ? contact_messages_write($messages) : false;
+}
+
+/** Antworten einer Nachricht als Liste. */
+function contact_message_replies(array $message): array
+{
+    $replies = is_array($message['replies'] ?? null) ? $message['replies'] : [];
+    return array_values(array_filter($replies, static fn($r): bool => is_array($r)));
 }
 
 function contact_message_delete(string $id): bool
@@ -314,6 +353,209 @@ function contact_message_age(array $message): string
     }
     return function_exists('relative_time_label') ? relative_time_label($time) : date('d.m.Y H:i', $time);
 }
+
+/**
+ * Aufbewahrungsfrist anwenden: Nachrichten loeschen, die aelter als die
+ * eingestellte Zahl Tage sind. 0 bedeutet "nie loeschen" und ist der Standard –
+ * geloescht wird nur, wenn jemand die Frist bewusst setzt.
+ *
+ * Rueckgabe: Anzahl geloeschter Nachrichten.
+ */
+function contact_purge_old(?int $days = null): int
+{
+    if ($days === null) {
+        $settings = read_settings();
+        $days = (int)($settings['contact_retention_days'] ?? 0);
+    }
+    if ($days <= 0) {
+        return 0;
+    }
+    $limit = time() - ($days * 86400);
+    $messages = contact_messages();
+    $kept = [];
+    foreach ($messages as $message) {
+        $created = strtotime((string)($message['created'] ?? '')) ?: 0;
+        // Unlesbare Zeitstempel bleiben stehen: Lieber eine alte Nachricht
+        // behalten als eine neue versehentlich loeschen.
+        if ($created > 0 && $created < $limit) {
+            continue;
+        }
+        $kept[] = $message;
+    }
+    if (count($kept) === count($messages)) {
+        return 0;
+    }
+    return contact_messages_write($kept) ? count($messages) - count($kept) : 0;
+}
+
+/* --------------------------------------------------------------- Antworten */
+
+/**
+ * Zitiert die Originalnachricht fuer die Antwortmail. Jede Zeile bekommt "> ",
+ * damit lange Zeilen nicht als Zitat verloren gehen.
+ */
+function contact_quote_message(array $message): string
+{
+    $created = strtotime((string)($message['created'] ?? '')) ?: 0;
+    $when = $created > 0 ? date('d.m.Y H:i', $created) : '';
+    $who = trim((string)($message['name'] ?? ''));
+    $mail = trim((string)($message['email'] ?? ''));
+    $from = $who !== '' && $mail !== '' ? $who . ' <' . $mail . '>' : ($who !== '' ? $who : $mail);
+    $header = $when !== '' ? $when . ($from !== '' ? ' schrieb ' . $from : '') : $from;
+    $body = trim((string)($message['message'] ?? ''));
+    $quoted = [];
+    foreach (preg_split('/\R/', $body) ?: [] as $line) {
+        $quoted[] = '> ' . $line;
+    }
+    return "\n\n---\n" . ($header !== '' ? $header . ":\n" : '') . implode("\n", $quoted) . "\n";
+}
+
+/**
+ * Antwort auf eine Nachricht verschicken. Der Besucher sieht die eigene
+ * Empfaengeradresse im Reply-To, damit eine Antwort wieder beim Betreiber
+ * landet – auch wenn der Absender noreply@ ist.
+ */
+function contact_send_reply(array $message, string $subject, string $text): array
+{
+    $settings = read_settings();
+    $to = trim((string)($message['email'] ?? ''));
+    if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
+        return ['ok' => false, 'error' => 'invalid_recipient'];
+    }
+    $subject = mail_header_safe(str_replace(["\r", "\n"], ' ', $subject));
+    if ($subject === '') {
+        $subject = t('messages_reply_subject', (string)($settings['default_lang'] ?? 'de'));
+    }
+    $text = trim($text);
+    if (contact_len($text) < 2) {
+        return ['ok' => false, 'error' => 'empty'];
+    }
+
+    // Eigene Adresse als Antwortziel: Der Besucher antwortet dann direkt dem
+    // Betreiber und nicht der technischen Absenderadresse.
+    $replyTo = trim((string)($settings['contact_recipient'] ?? ''));
+    $headers = [];
+    if ($replyTo !== '' && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) {
+        $headers['Reply-To'] = $replyTo;
+    }
+
+    $body = $text . contact_quote_message($message);
+    $result = mail_send($to, $subject, $body, $headers);
+    return [
+        'ok' => !empty($result['ok']),
+        'error' => (string)($result['error'] ?? ''),
+    ];
+}
+
+/* ------------------------------------------------------------ Auto-Antwort */
+
+/** Platzhalter in der Auto-Antwort ersetzen. */
+function contact_fill_placeholders(string $text, array $message, string $lang): string
+{
+    $settings = read_settings();
+    $site = (string)($settings['site_title'] ?? 'WikiWise CMS');
+    $name = trim((string)($message['name'] ?? ''));
+    $firstName = preg_split('/\s+/', $name)[0] ?? $name;
+    $replace = [
+        '%name%' => $name,
+        '%vorname%' => $firstName,
+        '%firstname%' => $firstName,
+        '%site%' => $site,
+        '%subject%' => (string)($message['subject'] ?? ''),
+    ];
+    return strtr($text, $replace);
+}
+
+/**
+ * Eingangsbestaetigung an den Besucher. Nur bei echten Nachrichten (kein Spam)
+ * und nur, wenn der Versand eingerichtet ist. Texte kommen aus den
+ * Einstellungen; sind sie leer, gilt eine Vorgabe in der Sprache der Seite.
+ */
+function contact_send_autoreply(array $message): bool
+{
+    $settings = read_settings();
+    if (empty($settings['contact_autoreply'])) {
+        return false;
+    }
+    if (!mail_ready()) {
+        return false;
+    }
+    $to = trim((string)($message['email'] ?? ''));
+    if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
+        return false;
+    }
+    $lang = (string)($message['lang'] ?? '');
+    if ($lang === '' || !in_array($lang, function_exists('available_langs') ? available_langs() : [$lang], true)) {
+        $lang = (string)($settings['default_lang'] ?? 'de');
+    }
+
+    $subject = trim((string)($settings['contact_autoreply_subject'] ?? ''));
+    if ($subject === '') {
+        $subject = t('contact_autoreply_default_subject', $lang);
+    }
+    $text = trim((string)($settings['contact_autoreply_text'] ?? ''));
+    if ($text === '') {
+        $text = t('contact_autoreply_default_text', $lang);
+    }
+    $subject = contact_fill_placeholders($subject, $message, $lang);
+    $text = contact_fill_placeholders($text, $message, $lang);
+    if (trim($text) === '') {
+        return false;
+    }
+
+    $result = mail_send($to, $subject, $text . "\n\n---\n" . (string)($settings['site_title'] ?? 'WikiWise CMS') . "\n" . url('/'));
+    return !empty($result['ok']);
+}
+
+/* ------------------------------------------------------------- CSV-Export */
+
+/**
+ * CSV-Zeilen fuer den Export. Semikolon und UTF-8-BOM, damit Excel die Datei
+ * ohne Importdialog richtig oeffnet.
+ */
+function contact_csv(array $messages): string
+{
+    $statusLabels = [
+        'new' => 'Neu',
+        'read' => 'Gelesen',
+        'replied' => 'Beantwortet',
+        'spam' => 'Spam',
+    ];
+    $handle = fopen('php://temp', 'r+');
+    if ($handle === false) {
+        return '';
+    }
+    fwrite($handle, "\xEF\xBB\xBF");
+    $safe = static function (string $value): string {
+        // Tabellenkalkulationen fuehren Zellen mit = + - @ als Formel aus.
+        $value = str_replace(["\r\n", "\r"], "\n", $value);
+        if ($value !== '' && strpbrk($value[0], "=+-@\t") !== false) {
+            $value = "'" . $value;
+        }
+        return $value;
+    };
+    fputcsv($handle, ['Eingang', 'Name', 'E-Mail', 'Betreff', 'Nachricht', 'Status', 'Sprache', 'Seite', 'Antworten'], ';', '"', '\\');
+    foreach ($messages as $message) {
+        $created = strtotime((string)($message['created'] ?? '')) ?: 0;
+        $status = (string)($message['status'] ?? 'new');
+        fputcsv($handle, [
+            $created > 0 ? date('Y-m-d H:i', $created) : '',
+            $safe((string)($message['name'] ?? '')),
+            $safe((string)($message['email'] ?? '')),
+            $safe((string)($message['subject'] ?? '')),
+            $safe((string)($message['message'] ?? '')),
+            $statusLabels[$status] ?? $status,
+            $safe((string)($message['lang'] ?? '')),
+            $safe((string)($message['page'] ?? '')),
+            (string)count(contact_message_replies($message)),
+        ], ';', '"', '\\');
+    }
+    rewind($handle);
+    $csv = (string)stream_get_contents($handle);
+    fclose($handle);
+    return $csv;
+}
+
 
 /* ------------------------------------------------------------- Formularweg */
 
@@ -493,6 +735,9 @@ function contact_handle_submit(array $page): void
         'status' => $spamReason === null ? 'new' : 'spam',
         'spam_reason' => $spamReason ?? '',
         'notified' => false,
+        'autoreplied' => false,
+        'replies' => [],
+        'replied_at' => '',
     ];
 
     $messages = contact_messages();
@@ -512,11 +757,19 @@ function contact_handle_submit(array $page): void
 
     if ($spamReason === null) {
         $notified = contact_notify($record);
-        if ($notified) {
+        // Auto-Antwort erst nach der Benachrichtigung: Scheitert sie, bleibt die
+        // Nachricht trotzdem im Postfach und wird als nicht bestaetigt markiert.
+        $autoReplied = contact_send_autoreply($record);
+        if ($notified || $autoReplied) {
             $messages = contact_messages();
             foreach ($messages as $i => $item) {
                 if ((string)$item['id'] === $record['id']) {
-                    $messages[$i]['notified'] = true;
+                    if ($notified) {
+                        $messages[$i]['notified'] = true;
+                    }
+                    if ($autoReplied) {
+                        $messages[$i]['autoreplied'] = true;
+                    }
                 }
             }
             contact_messages_write($messages);

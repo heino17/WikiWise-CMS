@@ -73,6 +73,22 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
     </div>
 
     <?php
+    // Postfach-Karte: nur fuer Admins und nur, wenn es die Funktion gibt oder
+    // schon Nachrichten vorliegen. Der Zaehler zeigt ungelesene Nachrichten.
+    $msgUnread = (int)($message_unread ?? 0);
+    $msgTotal = (int)($message_total ?? 0);
+    $msgSpam = (int)($message_spam ?? 0);
+    ?>
+    <?php if ($isAdmin && ($msgTotal > 0 || !empty($contact_enabled))): ?>
+        <div class="card card-messages<?= $msgUnread > 0 ? ' has-unread' : '' ?>">
+            <div class="card-num"><?= $msgUnread ?></div>
+            <div class="card-label"><?= e(t('messages_unread')) ?></div>
+            <div class="card-meta"><?= e(sprintf(t('messages_card_meta'), $msgTotal)) ?><?php if ($msgSpam > 0): ?> · <?= e(sprintf(t('messages_card_spam'), $msgSpam)) ?><?php endif; ?></div>
+            <a href="<?= e(url('admin/messages')) ?>"><?= e(t('messages_open_inbox')) ?></a>
+        </div>
+    <?php endif; ?>
+
+    <?php
     // Installationsgroesse: Summe aller Dateien im Projektordner ohne .git.
     $size = is_array($install_size ?? null) ? $install_size : [];
     $sizeBytes = (int)($size['bytes'] ?? 0);

@@ -7,6 +7,41 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.16.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Antworten direkt aus dem CMS:** Die Detailansicht hat ein Antwortformular.
+  Der Betreff wird mit `Re:` vorbelegt, die Originalnachricht als Zitat
+  angehängt und die eigene Empfängeradresse als `Reply-To` gesetzt – die Antwort
+  des Besuchers landet also wieder im eigenen Postfach. Beantwortete Nachrichten
+  bekommen den Status **Beantwortet** (eigener Filter, Zähler in der Liste).
+  Scheitert der Versand, bleibt der Text mit Fehlermeldung gespeichert und der
+  Status unverändert; ohne eingerichteten Versand ist der Knopf gesperrt und ein
+  Hinweis führt zu den Einstellungen.
+- **Eingangsbestätigung an Besucher:** optionaler Schalter mit eigenem Betreff
+  und Text. Platzhalter `%name%`, `%vorname%`/`%firstname%`, `%site%` und
+  `%subject%`; leere Felder nutzen eine Vorgabe in der Sprache der Seite. Spam
+  erhält keine Bestätigung.
+- **Aufbewahrungsfrist:** `contact_retention_days` löscht Nachrichten nach der
+  eingestellten Zahl Tage (0 = nie). Die Frist greift beim Öffnen des Postfachs
+  und sofort nach dem Speichern der Einstellungen – ohne Cronjob; ein Hinweis
+  meldet, wie viele Nachrichten entfernt wurden.
+- **CSV-Export des Postfachs:** Der Knopf in der Liste exportiert die aktuelle
+  Auswahl (Filter wird übernommen) als Semikolon-CSV mit UTF-8-BOM, Status und
+  Antwortzahl. Zellen, die mit `=`, `+`, `-` oder `@` beginnen, werden
+  entschärft, damit Excel sie nicht als Formel ausführt.
+- **Postfach-Karte im Dashboard:** zeigt ungelesene Nachrichten, Gesamtzahl und
+  Spam-Anteil; sichtbar, sobald die Funktion aktiv ist oder Nachrichten
+  vorliegen.
+
+### Geändert
+
+- Der Postfach-Filter kennt jetzt **Beantwortet**; „Kein Spam“ setzt eine zuvor
+  beantwortete Nachricht wieder auf diesen Status zurück statt auf „Gelesen“.
+- Einstellungen → Kontakt hat ein Feldset **Automatik und Aufbewahrung** für
+  Eingangsbestätigung und Löschfrist.
+
 ## [1.15.0] – 2026-12-13
 
 ### Hinzugefügt

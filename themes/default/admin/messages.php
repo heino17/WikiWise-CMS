@@ -1,17 +1,20 @@
 <?php
 $messages = $messages ?? [];
 $filter = (string)($filter ?? 'all');
-$counts = is_array($counts ?? null) ? $counts : ['all' => 0, 'new' => 0, 'spam' => 0];
+$counts = is_array($counts ?? null) ? $counts : ['all' => 0, 'new' => 0, 'read' => 0, 'replied' => 0, 'spam' => 0];
 $contactEnabled = !empty($contactEnabled);
+$retentionDays = (int)($retentionDays ?? 0);
 $statusLabels = [
     'new' => t('messages_status_new'),
     'read' => t('messages_status_read'),
+    'replied' => t('messages_status_replied'),
     'spam' => t('messages_status_spam'),
 ];
 $filters = [
     'all' => t('messages_filter_all'),
     'new' => t('messages_status_new'),
     'read' => t('messages_status_read'),
+    'replied' => t('messages_status_replied'),
     'spam' => t('messages_status_spam'),
 ];
 ?>
@@ -25,19 +28,30 @@ $filters = [
     </div>
 <?php endif; ?>
 
-<nav class="messages-filters" aria-label="<?= e(t('messages_filters')) ?>">
-    <?php foreach ($filters as $key => $label): ?>
-        <?php
-        $count = $key === 'all' ? (int)$counts['all'] : (int)($counts[$key] ?? 0);
-        $isActive = $filter === $key;
-        ?>
-        <a class="messages-filter<?= $isActive ? ' is-active' : '' ?>"
-           href="<?= e(url('admin/messages' . ($key === 'all' ? '' : '?filter=' . $key))) ?>"
-           <?= $isActive ? 'aria-current="page"' : '' ?>>
-            <?= e($label) ?> <span class="messages-count"><?= (int)$count ?></span>
+<div class="messages-toolbar">
+    <nav class="messages-filters" aria-label="<?= e(t('messages_filters')) ?>">
+        <?php foreach ($filters as $key => $label): ?>
+            <?php
+            $count = $key === 'all' ? (int)$counts['all'] : (int)($counts[$key] ?? 0);
+            $isActive = $filter === $key;
+            ?>
+            <a class="messages-filter<?= $isActive ? ' is-active' : '' ?>"
+               href="<?= e(url('admin/messages' . ($key === 'all' ? '' : '?filter=' . $key))) ?>"
+               <?= $isActive ? 'aria-current="page"' : '' ?>>
+                <?= e($label) ?> <span class="messages-count"><?= (int)$count ?></span>
+            </a>
+        <?php endforeach; ?>
+    </nav>
+    <p class="messages-export">
+        <a class="button-link secondary" href="<?= e(url('admin/messages/export' . ($filter === 'all' ? '' : '?filter=' . $filter))) ?>">
+            <span aria-hidden="true">⬇️</span> <?= e(t('messages_export')) ?>
         </a>
-    <?php endforeach; ?>
-</nav>
+    </p>
+</div>
+
+<?php if ($retentionDays > 0): ?>
+    <p class="hint"><?= e(sprintf(t('messages_retention_hint'), $retentionDays)) ?></p>
+<?php endif; ?>
 
 <?php if ($messages === []): ?>
     <p class="messages-empty"><?= e(t('messages_empty')) ?></p>
@@ -58,6 +72,7 @@ $filters = [
                 $id = (string)($message['id'] ?? '');
                 $status = (string)($message['status'] ?? 'new');
                 $created = strtotime((string)($message['created'] ?? '')) ?: 0;
+                $replies = contact_message_replies($message);
                 $subject = trim((string)($message['subject'] ?? ''));
                 if ($subject === '') {
                     $excerpt = trim((string)($message['message'] ?? ''));
@@ -80,6 +95,9 @@ $filters = [
                     </td>
                     <td data-label="<?= e(t('messages_col_subject')) ?>">
                         <a class="messages-open messages-subject" href="<?= e(url('admin/messages/view?id=' . urlencode($id))) ?>"><?= e($subject) ?></a>
+                        <?php if ($replies !== []): ?>
+                            <span class="messages-mail"><?= e(sprintf(t('messages_reply_count'), count($replies))) ?></span>
+                        <?php endif; ?>
                     </td>
                     <td data-label="<?= e(t('status')) ?>">
                         <span class="messages-status is-<?= e($status) ?>"><?= e($statusLabels[$status] ?? $status) ?></span>

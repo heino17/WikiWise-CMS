@@ -437,6 +437,14 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_messages_view();
         exit;
     }
+    if ($sub === 'messages/reply') {
+        handle_admin_messages_reply();
+        exit;
+    }
+    if ($sub === 'messages/export') {
+        handle_admin_messages_export();
+        exit;
+    }
     if ($sub === 'messages/action') {
         handle_admin_messages_action();
         exit;
@@ -597,6 +605,17 @@ function dashboard_data(): array
     }
 
     $uploadCount = count(admin_files_entries());
+    // Kontakt-Postfach: Karte nur, wenn die Funktion an ist oder Nachrichten
+    // vorliegen. Die Zaehlung liest eine kleine JSON-Datei.
+    $contactEnabled = function_exists('contact_enabled') && contact_enabled();
+    $messageTotal = 0;
+    $messageUnread = 0;
+    $messageSpam = 0;
+    if (function_exists('contact_message_count')) {
+        $messageTotal = contact_message_count();
+        $messageUnread = contact_message_count('new');
+        $messageSpam = contact_message_count('spam');
+    }
     // Installationsgroesse: aus dem Zwischenspeicher (10 Minuten), damit das
     // Dashboard nicht bei jedem Aufruf den ganzen Ordner durchlaeuft.
     $installSize = install_size();
@@ -642,6 +661,10 @@ function dashboard_data(): array
     }
 
     return [
+        'contact_enabled' => $contactEnabled,
+        'message_total' => $messageTotal,
+        'message_unread' => $messageUnread,
+        'message_spam' => $messageSpam,
         'page_count' => count($pages),
         'user_count' => count($users),
         'site_offline' => !empty($settings['site_offline']),
@@ -1590,6 +1613,22 @@ function handle_admin_settings_save(): void
     $settings['contact_menu_sidebar'] = isset($_POST['contact_menu_sidebar']);
     $settings['contact_menu_footer'] = isset($_POST['contact_menu_footer']);
 
+    // Auto-Antwort an den Besucher. Leere Texte fallen auf die sprachabhaengige
+    // Vorgabe zurueck (siehe contact_send_autoreply()).
+    $settings['contact_autoreply'] = isset($_POST['contact_autoreply']);
+    $settings['contact_autoreply_subject'] = function_exists('contact_clip')
+        ? contact_clip((string)($_POST['contact_autoreply_subject'] ?? ''), 160)
+        : trim((string)($_POST['contact_autoreply_subject'] ?? ''));
+    $autoText = trim((string)($_POST['contact_autoreply_text'] ?? ''));
+    $settings['contact_autoreply_text'] = function_exists('contact_clip')
+        ? contact_clip($autoText, 4000)
+        : $autoText;
+
+    // Aufbewahrung: 0 = nie loeschen. Obergrenze 10 Jahre, damit ein
+    // Zahlendreher nicht alles sofort wegwirft.
+    $retention = (int)($_POST['contact_retention_days'] ?? 0);
+    $settings['contact_retention_days'] = max(0, min(3650, $retention));
+
     // Versand: eigene Datei (data/mail.json), damit Zugangsdaten nicht in
     // settings.json und damit in keinem Backup landen.
     $mailError = '';
@@ -1615,6 +1654,11 @@ function handle_admin_settings_save(): void
     if (write_settings($settings)) {
         if (function_exists('contact_sync')) {
             contact_sync();
+        }
+        // Neue Frist sofort anwenden, damit die Wirkung nicht erst beim
+        // naechsten Oeffnen des Postfachs sichtbar wird.
+        if (function_exists('contact_purge_old')) {
+            contact_purge_old();
         }
         // Falls die aktuell gewaehlte Sitzungs-Sprache deaktiviert wurde,
         // sofort auf die neue Standardsprache wechseln.
@@ -2107,8 +2151,14 @@ function handle_admin_messages(): void
 {
     require_role('admin');
     $filter = (string)($_GET['filter'] ?? 'all');
-    if (!in_array($filter, ['all', 'new', 'read', 'spam'], true)) {
+    if (!in_array($filter, ['all', 'new', 'read', 'replied', 'spam'], true)) {
         $filter = 'all';
+    }
+    // Aufbewahrungsfrist beim Oeffnen anwenden: kein Cronjob noetig, und die
+    // Liste zeigt nie Nachrichten, die eigentlich schon weg sein sollten.
+    $purged = contact_purge_old();
+    if ($purged > 0) {
+        flash('success', sprintf(t('messages_purged'), $purged));
     }
     $all = contact_messages();
     $shown = [];
@@ -2125,8 +2175,10 @@ function handle_admin_messages(): void
             'all' => count($all),
             'new' => contact_message_count('new'),
             'read' => contact_message_count('read'),
+            'replied' => contact_message_count('replied'),
             'spam' => contact_message_count('spam'),
         ],
+        'retentionDays' => (int)(read_settings()['contact_retention_days'] ?? 0),
         'contactEnabled' => contact_enabled(),
         'settings' => read_settings(),
     ], theme_path('admin', 'layout'));
@@ -2165,7 +2217,7 @@ function handle_admin_messages_action(): void
     $id = trim((string)($_POST['id'] ?? ''));
     $action = (string)($_POST['action'] ?? '');
     $filter = (string)($_POST['filter'] ?? '');
-    $back = url('admin/messages' . (in_array($filter, ['new', 'read', 'spam'], true) ? '?filter=' . $filter : ''));
+    $back = url('admin/messages' . (in_array($filter, ['new', 'read', 'replied', 'spam'], true) ? '?filter=' . $filter : ''));
 
     if ($id === '' || contact_message($id) === null) {
         flash('error', t('messages_not_found'));
@@ -2186,7 +2238,17 @@ function handle_admin_messages_action(): void
             flash('error', t('save_failed'));
         }
     } elseif ($action === 'ham') {
-        if (contact_message_set_status($id, 'read')) {
+        // Wurde die Nachricht schon beantwortet, faellt sie dahin zurueck und
+        // nicht auf "gelesen".
+        $target = contact_message($id);
+        $hasReply = false;
+        foreach (contact_message_replies(is_array($target) ? $target : []) as $reply) {
+            if (!empty($reply['ok'])) {
+                $hasReply = true;
+                break;
+            }
+        }
+        if (contact_message_set_status($id, $hasReply ? 'replied' : 'read')) {
             flash('success', t('messages_marked_ham'));
         } else {
             flash('error', t('save_failed'));
@@ -2195,6 +2257,98 @@ function handle_admin_messages_action(): void
         contact_message_set_status($id, 'read');
     }
     redirect($back);
+}
+
+/**
+ * Antwort aus dem CMS. Die Mail geht an den Besucher, das Reply-To an die
+ * eigene Empfaengeradresse. Der Text wird in der Nachricht gespeichert, auch
+ * wenn der Versand scheitert – dann steht der Fehler im Postfach.
+ */
+function handle_admin_messages_reply(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/messages'));
+        return;
+    }
+    require_csrf();
+    $id = trim((string)($_POST['id'] ?? ''));
+    $back = url('admin/messages/view?id=' . urlencode($id));
+    $message = $id !== '' ? contact_message($id) : null;
+    if ($message === null) {
+        flash('error', t('messages_not_found'));
+        redirect(url('admin/messages'));
+        return;
+    }
+
+    $subject = trim((string)($_POST['reply_subject'] ?? ''));
+    $text = trim((string)($_POST['reply_text'] ?? ''));
+    // Kopfzeilen sind keine Textzeilen.
+    $subject = str_replace(["\r", "\n"], ' ', $subject);
+    if ($subject === '') {
+        $subject = t('messages_reply_subject', (string)(read_settings()['default_lang'] ?? 'de'));
+    }
+    if (contact_len($text) < 2) {
+        flash('error', t('messages_reply_empty'));
+        redirect($back);
+        return;
+    }
+
+    $ok = false;
+    $error = '';
+    if (!mail_ready()) {
+        $error = 'not_configured';
+    } else {
+        $result = contact_send_reply($message, $subject, $text);
+        $ok = !empty($result['ok']);
+        $error = (string)($result['error'] ?? '');
+    }
+
+    // Antwort immer protokollieren, damit der Text nicht verloren geht.
+    $record = [
+        'at' => function_exists('now_iso') ? now_iso() : date('c'),
+        'subject' => $subject,
+        'text' => $text,
+        'by' => (string)(current_user()['username'] ?? ''),
+        'ok' => $ok,
+        'error' => $ok ? '' : $error,
+    ];
+    contact_message_add_reply($id, $record);
+
+    if ($ok) {
+        flash('success', t('messages_reply_sent'));
+    } elseif ($error === 'not_configured') {
+        flash('error', t('messages_reply_no_mail'));
+    } else {
+        flash('error', sprintf(t('messages_reply_failed'), $error));
+    }
+    redirect($back);
+}
+
+/** CSV-Export des Postfachs; der Filter der Liste wird uebernommen. */
+function handle_admin_messages_export(): void
+{
+    require_role('admin');
+    $filter = (string)($_GET['filter'] ?? 'all');
+    if (!in_array($filter, ['all', 'new', 'read', 'replied', 'spam'], true)) {
+        $filter = 'all';
+    }
+    $messages = [];
+    foreach (contact_messages() as $message) {
+        $status = (string)($message['status'] ?? 'new');
+        if ($filter === 'all' || $status === $filter) {
+            $messages[] = $message;
+        }
+    }
+    $csv = contact_csv($messages);
+    $name = 'nachrichten-' . ($filter === 'all' ? 'alle' : $filter) . '-' . date('Y-m-d') . '.csv';
+
+    header('Content-Type: text/csv; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="' . $name . '"');
+    header('Content-Length: ' . (string)strlen($csv));
+    header('Cache-Control: no-store');
+    echo $csv;
+    exit;
 }
 
 function handle_admin_files_delete(): void
