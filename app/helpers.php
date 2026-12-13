@@ -762,16 +762,24 @@ function render_page_tree(array $items, string $mode = 'admin', string $activeSl
             $classes[] = 'has-children';
         }
         $lang = (string)($p['lang'] ?? 'de');
-        $html .= '<li class="' . e(implode(' ', $classes)) . '" data-slug="' . e($slug) . '" data-parent="' . e($parent) . '" data-lang="' . e($lang) . '" style="--ebene: ' . (int)($depths[$slug] ?? 0) . '" tabindex="0" title="' . e(t('tree_hint')) . '">';
+        // Tab-Stopps: In der Seitenleiste ist der Link der einzige Stopp der
+        // Zeile; im Admin gibt es keinen Link, dort bleibt die Zeile selbst
+        // fokussierbar (Enter klappt auf/zu). Frueher waren es zwei Stopps je
+        // Zeile, weil Zeile und Link beide in der Reihe standen.
+        $rowTab = $mode === 'admin' ? ' tabindex="0"' : '';
+        $html .= '<li class="' . e(implode(' ', $classes)) . '" data-slug="' . e($slug) . '" data-parent="' . e($parent) . '" data-lang="' . e($lang) . '" style="--ebene: ' . (int)($depths[$slug] ?? 0) . '"' . $rowTab . ' title="' . e(t('tree_hint')) . '">';
         $html .= $admin === '1'
             ? '<span class="tree-grip" draggable="true" title="' . e(t('tree_hint')) . '">⠿</span>'
             : '<span class="tree-grip-placeholder"></span>';
+        // Der Aufklapp-Knopf bleibt fuer die Maus da, ist aber kein eigener
+        // Tab-Stopp mehr: Mit der Tastatur klappen ←/→ auf und zu. aria-expanded
+        // wird vom Skript beim Umschalten mitgefuehrt.
         $html .= $hasChildren
-            ? '<button type="button" class="tree-toggle" aria-label="Unterseiten ein- oder ausklappen">▾</button>'
+            ? '<button type="button" class="tree-toggle" tabindex="-1" aria-expanded="true" aria-label="' . e(t('tree_toggle_label')) . '">▾</button>'
             : '<span class="tree-toggle-placeholder"></span>';
         $html .= $mode === 'admin'
             ? '<span class="tree-title">' . e($title) . '</span>'
-            : '<span class="tree-title"><a href="' . e($href) . '">' . e($title) . '</a></span>';
+            : '<span class="tree-title"><a href="' . e($href) . '"' . ($isActive ? ' aria-current="page"' : '') . '>' . e($title) . '</a></span>';
         if ($mode === 'admin') {
             $html .= '<span class="tree-meta">' . e((string)($p['status'] ?? '')) . ' · ' . e((string)($p['lang'] ?? '')) . '</span>';
         }

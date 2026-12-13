@@ -16,6 +16,18 @@
 .tree-row:hover { background: var(--bg-hover, #f0ebe0); }
 .tree-row.active { background: var(--bg-active, #e8e0d0); color: var(--accent-color, #b8860b); }
 .tree-row:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 1px; }
+/* In der Seitenleiste liegt der Fokus auf dem Link in der Zeile, nicht auf der
+   Zeile selbst. Der Link sitzt aber in .tree-title mit overflow: hidden (fuer
+   die Auslassungspunkte), dort wuerde sein Ring abgeschnitten. Darum zeichnet
+   die Zeile den Ring, sobald der Link per Tastatur den Fokus hat.
+   Browser ohne :has() zeigen den beschnittenen Ring am Link selbst – sichtbar
+   bleibt der Fokus in jedem Fall. */
+.tree-row:has(> .tree-title > a:focus-visible) {
+    outline: 2px solid var(--accent-color, #b8860b);
+    outline-offset: 1px;
+}
+/* Zeichnet die Zeile den Ring, faellt der beschnittene Ring am Link weg. */
+.tree-row:has(> .tree-title > a:focus-visible) > .tree-title > a:focus-visible { outline: none; }
 .tree-row.versteckt,
 .tree-row.sprach-versteckt,
 tr.sprach-versteckt { display: none; }
