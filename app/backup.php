@@ -25,7 +25,7 @@ const WW_BACKUP_SNAPSHOT_RETENTION = 20;
 const WW_BACKUP_CORE_FILES = ['pages.json', 'users.json', 'menus.json', 'settings.json'];
 // Laufzeitdateien und Geheimnisse: nicht Teil eines Backups.
 // mail.json enthaelt SMTP-Zugangsdaten und wuerde sonst in jedem Archiv landen.
-const WW_BACKUP_IGNORED_JSON = ['ratelimit.json', 'mail.json', 'install-size.json'];
+const WW_BACKUP_IGNORED_JSON = ['ratelimit.json', 'mail.json', 'install-size.json', 'login-log.json'];
 
 function backup_zip_available(): bool
 {

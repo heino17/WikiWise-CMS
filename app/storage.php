@@ -157,6 +157,10 @@ function read_settings(): array
         'contact_menu_sidebar' => false,
         'contact_menu_footer' => false,
         'contact_salt' => '',
+        // Salz fuer die IP-Kennung im Anmeldeprotokoll. Entsteht beim ersten
+        // Login; ohne Salz waere ein Hash mit etwas Rechenzeit wieder
+        // zuzuordnen.
+        'login_salt' => '',
     ];
     return array_merge($defaults, $data);
 }

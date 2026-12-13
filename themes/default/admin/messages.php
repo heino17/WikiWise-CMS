@@ -56,7 +56,7 @@ $filters = [
 <?php if ($messages === []): ?>
     <p class="messages-empty"><?= e(t('messages_empty')) ?></p>
 <?php else: ?>
-    <table class="files-table messages-table">
+    <table class="table files-table messages-table">
         <thead>
             <tr>
                 <th scope="col"><?= e(t('messages_col_received')) ?></th>

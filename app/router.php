@@ -262,18 +262,25 @@ if ($path === '/admin/login') {
         require_csrf();
         $username = trim((string)($_POST['username'] ?? ''));
         $password = (string)($_POST['password'] ?? '');
-        $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-        if (!rate_limit_check('login:' . $ip, 5, 900)) {
+        $ipHash = login_ip_hash();
+        // Nur Fehlversuche zaehlen. Frueher lief der Zaehler vor der Pruefung,
+        // dadurch sperrten sich auch fuenf erfolgreiche Anmeldungen aus.
+        if (login_is_blocked($ipHash)) {
+            login_log_add($username, 'blocked');
             flash('error', t('too_many_attempts'));
             redirect(url('admin/login'));
             exit;
         }
         $loginError = null;
         if (login_user($username, $password, $loginError)) {
+            login_clear_failures($ipHash);
+            login_log_add($username, 'ok');
             flash('success', sprintf(t('welcome_user'), $username));
             redirect(url('admin'));
             exit;
         }
+        login_record_failure($ipHash);
+        login_log_add($username, $loginError === 'locked' ? 'locked' : 'fail');
         flash('error', $loginError === 'locked' ? t('account_locked') : t('invalid_credentials'));
         redirect(url('admin/login'));
         exit;
@@ -371,6 +378,14 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
     }
     if ($sub === 'settings/save') {
         handle_admin_settings_save();
+        exit;
+    }
+    if ($sub === 'security') {
+        handle_admin_security();
+        exit;
+    }
+    if ($sub === 'security/clear') {
+        handle_admin_security_clear();
         exit;
     }
     if ($sub === 'backups') {
@@ -2523,6 +2538,43 @@ function handle_admin_demo_import(): void
         ? sprintf(t('demo_import_ok_title'), $title, demo_upload_note($uploads))
         : sprintf(t('demo_import_ok'), demo_upload_note($uploads), (string)($result['snapshot'] ?? '')));
     redirect(url('admin'));
+}
+
+/* -------------------------------------------------------------- Sicherheit */
+
+function handle_admin_security(): void
+{
+    require_role('admin');
+    $entries = login_log_entries();
+    render(theme_path('admin', 'security'), [
+        'settings' => read_settings(),
+        // Neueste zuerst, hoechstens 50 Zeilen: Aeltere stehen weiter in der
+        // Datei, fuer die Ansicht reicht der letzte Tag.
+        'entries' => array_slice(array_reverse($entries), 0, 50),
+        'total' => count($entries),
+        'stats' => login_log_stats($entries),
+        'blocked' => login_blocked_entries(),
+        'max_fails' => WW_LOGIN_MAX_FAILS,
+        'window_minutes' => (int)(WW_LOGIN_FAIL_WINDOW / 60),
+        'retention_days' => WW_LOGIN_LOG_DAYS,
+        'max_entries' => WW_LOGIN_LOG_MAX,
+    ], theme_path('admin', 'layout'));
+}
+
+function handle_admin_security_clear(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        return;
+    }
+    require_csrf();
+    if (login_log_clear()) {
+        flash('success', t('security_cleared'));
+    } else {
+        flash('error', t('security_clear_failed'));
+    }
+    redirect(url('admin/security'));
 }
 
 function handle_admin_backups(): void
