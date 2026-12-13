@@ -272,37 +272,6 @@ if ($editorJson === false) {
         <p class="form-hint"><?= e(t('tags_hint')) ?></p>
     </div>
 
-    <?php if (!$systemPage): ?>
-    <?php $hasSlug = !empty($page['slug']); ?>
-    <div class="preview-link-box">
-        <div class="preview-link-head">
-            <strong><?= e(t('preview_link_title')) ?></strong>
-            <?php if (($page['status'] ?? 'draft') !== 'published'): ?>
-                <span class="preview-link-badge"><?= e(t('draft')) ?></span>
-            <?php endif; ?>
-        </div>
-        <?php if (!empty($previewLink)): ?>
-            <p class="form-hint"><?= e(t('preview_link_hint')) ?></p>
-            <div class="preview-link-row">
-                <input type="text" class="preview-link-input" value="<?= e($previewLink) ?>" readonly aria-label="<?= e(t('preview_link_title')) ?>" data-preview-link>
-                <button type="button" class="btn secondary" data-copy-preview><?= e(t('preview_copy')) ?></button>
-                <a class="btn secondary preview-open" href="<?= e($previewLink) ?>" target="_blank" rel="noopener"><?= e(t('preview_open')) ?></a>
-            </div>
-            <div class="preview-link-actions">
-                <button type="submit" class="btn-link" form="page-preview-form" name="action" value="rotate"><?= e(t('preview_rotate')) ?></button>
-                <button type="submit" class="btn-link danger" form="page-preview-form" name="action" value="remove"><?= e(t('preview_remove')) ?></button>
-            </div>
-        <?php elseif ($hasSlug): ?>
-            <p class="form-hint"><?= e(t('preview_link_empty')) ?></p>
-            <div class="preview-link-actions">
-                <button type="submit" class="btn secondary" form="page-preview-form" name="action" value="create"><?= e(t('preview_create')) ?></button>
-            </div>
-        <?php else: ?>
-            <p class="form-hint"><?= e(t('preview_link_new_page')) ?></p>
-        <?php endif; ?>
-    </div>
-    <?php endif; ?>
-
     <label>Inhalt
         <textarea name="content" id="content" rows="18"><?= e($page['content'] ?? '') ?></textarea>
     </label>
@@ -357,8 +326,46 @@ if ($editorJson === false) {
         <?php else: ?>
             <p class="schedule-state"><?= e(t('schedule_none')) ?></p>
         <?php endif; ?>
+        <?php // Welche Uhr gilt? PHP nutzt die Zeitzone des Servers – die kann
+              // von der eigenen Uhr abweichen. Darum steht sie hier daneben. ?>
+        <p class="form-hint schedule-clock"><?= e(sprintf(
+            t('schedule_clock'),
+            (new DateTimeImmutable('now'))->format('d.m.Y, H:i'),
+            date_default_timezone_get()
+        )) ?></p>
         <p class="form-hint"><?= e(t('schedule_clear_hint')) ?></p>
     </fieldset>
+    <?php endif; ?>
+
+    <?php if (!$systemPage): ?>
+    <?php $hasSlug = !empty($page['slug']); ?>
+    <div class="preview-link-box">
+        <div class="preview-link-head">
+            <strong><?= e(t('preview_link_title')) ?></strong>
+            <?php if (($page['status'] ?? 'draft') !== 'published'): ?>
+                <span class="preview-link-badge"><?= e(t('draft')) ?></span>
+            <?php endif; ?>
+        </div>
+        <?php if (!empty($previewLink)): ?>
+            <p class="form-hint"><?= e(t('preview_link_hint')) ?></p>
+            <div class="preview-link-row">
+                <input type="text" class="preview-link-input" value="<?= e($previewLink) ?>" readonly aria-label="<?= e(t('preview_link_title')) ?>" data-preview-link>
+                <button type="button" class="btn secondary" data-copy-preview><?= e(t('preview_copy')) ?></button>
+                <a class="btn secondary preview-open" href="<?= e($previewLink) ?>" target="_blank" rel="noopener"><?= e(t('preview_open')) ?></a>
+            </div>
+            <div class="preview-link-actions">
+                <button type="submit" class="btn-link" form="page-preview-form" name="action" value="rotate"><?= e(t('preview_rotate')) ?></button>
+                <button type="submit" class="btn-link danger" form="page-preview-form" name="action" value="remove"><?= e(t('preview_remove')) ?></button>
+            </div>
+        <?php elseif ($hasSlug): ?>
+            <p class="form-hint"><?= e(t('preview_link_empty')) ?></p>
+            <div class="preview-link-actions">
+                <button type="submit" class="btn secondary" form="page-preview-form" name="action" value="create"><?= e(t('preview_create')) ?></button>
+            </div>
+        <?php else: ?>
+            <p class="form-hint"><?= e(t('preview_link_new_page')) ?></p>
+        <?php endif; ?>
+    </div>
     <?php endif; ?>
 
     <div class="form-actions">

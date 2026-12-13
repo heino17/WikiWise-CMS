@@ -7,6 +7,20 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.21.1] – 2026-12-13
+
+### Behoben
+
+- **Zeitzone:** PHP lief auf UTC, waehrend der Server in Ortszeit stand – ein
+  Zeitplan „9:00“ wurde dadurch eine Stunde spaeter wirksam. Die Zeitzone des
+  Betriebssystems gilt jetzt, solange php.ini keine eigene vorgibt. Neben den
+  Zeitfeldern steht die geltende Serverzeit samt Zone.
+
+### Geändert
+
+- Die Box **Vorschau-Link** sitzt jetzt unter dem Zeitplan, direkt ueber den
+  Schaltflaechen.
+
 ## [1.21.0] – 2026-12-13
 
 ### Hinzugefügt

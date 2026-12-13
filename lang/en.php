@@ -395,6 +395,7 @@ return [
     'schedule_draft' => 'Back to draft on',
     'schedule_none' => 'No schedule – only the status above applies.',
     'schedule_clear_hint' => 'Clearing a field removes the schedule. It takes effect on the next page view; no background service is needed.',
+    'schedule_clock' => 'Server time applies: %s (%s). If your own clock differs, adjust the time accordingly.',
     'schedule_invalid' => 'The date was invalid and has not been applied. Please pick date and time in the field.',
     'preview_banner_title' => 'Preview',
     'preview_banner_text' => 'This is how the page looks once published – not public, not in search engines.',

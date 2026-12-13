@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.21.0
+- **Version:** 1.21.1
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -209,7 +209,7 @@ Unter den Menüschaltern liegen zwei freiwillige Zeitfelder. Fehlt eine Angabe, 
 - **Veröffentlichen am:** Die Seite gilt bis zu diesem Zeitpunkt als **geplant** (`Geplant`) und ist öffentlich 404 – danach erscheint sie von selbst. Ein Datum in der Zukunft setzt den Status automatisch auf „Veröffentlicht“; sonst wäre das Feld wirkungslos.
 - **Zurück auf Entwurf am:** Ab diesem Zeitpunkt verschwindet die Seite wieder (404) und die Seitenliste zeigt „Seit … automatisch auf Entwurf gestellt“. Der gespeicherte Status bleibt „Veröffentlicht“ – das Feld lässt sich jederzeit leeren, dann gilt wieder der Schalter.
 - **Kein Hintergrunddienst:** Die Prüfung passiert bei jedem Seitenaufruf, Menü, Fluss-Ansicht und Startseiten-Ermittlung inklusive. Es gibt keinen Cronjob, den ein Hoster einrichten müsste.
-- **Zeitzone:** Gespeichert wird die Ortszeit des Servers, also genau das, was im Feld steht. Ein Umrechnen nach UTC findet nicht statt.
+- **Zeitzone:** Gespeichert wird die Ortszeit des Servers, also genau das, was im Feld steht – kein Umrechnen nach UTC. Welche Zone gilt, steht direkt unter den Feldern („Es gilt die Serverzeit: 13.12.2026, 18:42 (Europe/Berlin)“). Das CMS übernimmt dafür die Zone des Betriebssystems (`/etc/localtime`, `TZ` oder `/etc/timezone`), solange php.ini nicht selbst eine Zone vorgibt; ohne diese Übernahme liefe PHP auf vielen Hostern in UTC und ein Termin „9:00“ würde eine Stunde daneben liegen.
 - **Wirkung:** Geplante und zurückgestellte Seiten verschwinden auch aus Menüs, der Seitenstruktur, dem Fluss und dem Demo-Export. Angemeldete Redakteure sehen sie weiterhin.
 - **Grenzen:** Beide Zeiten sind unabhängig; ist „Zurück auf Entwurf“ früher als „Veröffentlichen“, bleibt die Seite zu. Ein ungültiger Wert wird verworfen und als Meldung angezeigt, die übrigen Eingaben bleiben gespeichert.
 
