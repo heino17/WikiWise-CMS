@@ -690,6 +690,8 @@ return [
     'gallery_upload_failed' => 'Not all images could be uploaded.',
     'gallery_upload_type' => 'Please use JPG, PNG, WebP or GIF only.',
     'gallery_upload_too_large' => 'The image is too large (%d MB at most).',
+    'gallery_upload_too_many_pixels' => 'The image has too many pixels (%d megapixels at most). Please shrink it first.',
+    'gallery_upload_resize_failed' => 'The image could not be shrunk. Please try another format (JPG or PNG).',
     'gallery_open' => 'View large',
     'gallery_prev' => 'Previous image',
     'gallery_next' => 'Next image',

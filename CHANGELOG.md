@@ -7,6 +7,30 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.24.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Galerie nimmt große Fotos selbst an.** Die feste 8-MB-Grenze ist weg; es
+  gelten die PHP-Upload-Grenzen der Installation. Ein 14- oder 22-MB-Foto wird
+  serverseitig (mit GD) auf 1920 × 1080 gebracht, statt abgelehnt zu werden.
+  Neue Obergrenze sind 60 Megapixel je Bild (Filter `gallery_max_pixels`) –
+  sie schützt den Speicher, nicht die Leitung, und meldet sich mit eigenem
+  Text.
+- **Bereits passende Bilder bleiben unverändert.** Liegt ein Bild innerhalb
+  1920 × 1080, unter 900 KB und braucht keine EXIF-Drehung, wird die Datei
+  Byte für Byte übernommen. Animationen (GIF), Farbpaletten und die im
+  Browser erzeugte Qualität bleiben so erhalten; nichts wird doppelt kodiert.
+
+### Behoben
+
+- **Kleine Bilder waren in der Slideshow winzig.** Der Link um jedes Bild
+  schrumpfte in der zentrierten Folie auf Bildbreite. Er füllt jetzt die
+  Zelle, sodass die Folie wieder die volle Fläche nutzt.
+- Scheitert das Verkleinern, obwohl es nötig wäre (kein GD, defektes Bild),
+  landet nicht mehr das zu große Original in der Galerie, sondern es kommt
+  eine klare Meldung.
+
 ## [1.23.1] – 2026-12-13
 
 ### Behoben

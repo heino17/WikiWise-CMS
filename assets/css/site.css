@@ -301,6 +301,13 @@ body.sidebar-drawer-open { overflow: hidden; }
     flex-direction: column;
     gap: .35rem;
 }
+/* Der Link um das Bild muss die ganze Zelle fuellen. Sonst schrumpft er in
+   der Slideshow (dort sind die Folien zentriert) auf die Bildbreite und
+   kleine Bilder bleiben winzig. */
+.ww-gallery-item > a {
+    display: block;
+    width: 100%;
+}
 .ww-gallery-item img {
     display: block;
     width: 100%;

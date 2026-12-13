@@ -700,6 +700,8 @@ return [
     'gallery_upload_failed' => 'Nicht alle Bilder konnten geladen werden.',
     'gallery_upload_type' => 'Bitte nur JPG, PNG, WebP oder GIF.',
     'gallery_upload_too_large' => 'Das Bild ist zu groß (höchstens %d MB).',
+    'gallery_upload_too_many_pixels' => 'Das Bild hat zu viele Bildpunkte (höchstens %d Megapixel). Bitte vorher verkleinern.',
+    'gallery_upload_resize_failed' => 'Das Bild konnte nicht verkleinert werden. Bitte ein anderes Format versuchen (JPG oder PNG).',
     'gallery_open' => 'Groß ansehen',
     'gallery_prev' => 'Vorheriges Bild',
     'gallery_next' => 'Nächstes Bild',

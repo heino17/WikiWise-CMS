@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.23.1
+- **Version:** 1.24.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -253,9 +253,10 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 **Bildergalerie (Toolbar-Knopf „Bildergalerie“, direkt hinter „Bild“)**
 - Eigener Dialog: Bilder per Dateiauswahl oder Drag & Drop aufnehmen oder aus der Medienbibliothek wählen.
-- **Verkleinerung schon im Browser** auf höchstens **1920 × 1080 Pixel**, proportional und ohne Beschnitt; zusätzlich wird die Datei handlich (Ziel unter 900 KB). Ein 14-MB-Kamerafoto landet so mit wenigen hundert Kilobyte in `data/uploads/`. Kleinere Bilder bleiben unverändert.
-- **Serverseitig dasselbe Limit** als Sicherheitsnetz, sofern PHP die Erweiterung **GD** hat. Ohne GD wird das bereits vorverkleinerte Bild unverändert gespeichert; die Antwort meldet das ehrlich (`server_resize: false`).
-- Grenzen: **8 MB je Bild**, Formate JPG, PNG, WebP, GIF. Alles andere wird mit klarer Meldung abgelehnt.
+- **Verkleinerung schon im Browser** auf höchstens **1920 × 1080 Pixel**, proportional und ohne Beschnitt; zusätzlich wird die Datei handlich (Ziel unter 900 KB). Ein 14-MB-Kamerafoto landet so mit wenigen hundert Kilobyte in `data/uploads/`.
+- **Was schon passt, bleibt unangetastet.** Liegt ein Bild innerhalb dieser Grenzen und ist es keine Drehung aus dem EXIF-Kopf nötig, wird die Datei Byte für Byte übernommen. Animation (GIF), Farbpalette und die Qualität aus dem Browser bleiben erhalten, und es wird nichts doppelt kodiert.
+- **Serverseitig dasselbe Limit** als Sicherheitsnetz, sofern PHP die Erweiterung **GD** hat. Ein großes Foto darf also direkt hochgeladen werden – der Server bringt es selbst auf 1920 × 1080. Ohne GD wird das vorverkleinerte Bild unverändert gespeichert; die Antwort meldet das ehrlich (`server_resize: false`).
+- Grenzen: die **PHP-Upload-Grenzen** (`upload_max_filesize` / `post_max_size` der jeweiligen Installation), **60 Megapixel** je Bild und die Formate JPG, PNG, WebP, GIF. Alles andere wird mit klarer Meldung abgelehnt; zu viele Bildpunkte werden getrennt gemeldet, weil sie den Speicher belasten, nicht die Leitung.
 - Je Bild eine **Beschriftung** (dient zugleich als Alt-Text), Reihenfolge mit ↑/↓, Entfernen mit ×.
 - **Darstellung:** Raster mit 2, 3 oder 4 Spalten – oder Slideshow mit Weiterschalten (aus / 4 / 6 / 9 Sekunden). Die letzte Wahl merkt sich der Browser.
 - Gespeichert wird **normales HTML** (`div.ww-gallery` mit `figure`, `img`, `figcaption`) – keine zweite Datenquelle. Die Bilder erscheinen im Dateimanager und in jeder Sicherung. Zum Ändern in die Galerie klicken und den Knopf erneut öffnen.
@@ -657,6 +658,7 @@ Unter **Einstellungen → Allgemein → Seite offline** (grün = online, rot = o
 | `admin_editor_config` | `$config, $page` | Komplette TinyMCE-Konfiguration (Plugins, Toolbar, Features) |
 | `gallery_max_width` | `$breite` | Größte Breite eines Galerie-Bildes (Standard 1920) |
 | `gallery_max_height` | `$hoehe` | Größte Höhe eines Galerie-Bildes (Standard 1080) |
+| `gallery_max_pixels` | `$pixel` | Größte Bildpunktzahl je Bild (Standard 60 Mio.) |
 | `admin_files_config` | `$config` | Upload-Policy des Dateimanagers (`maxSize` = 0 für „nur PHP-Limits“, Sperrlisten) |
 | `page_html_iframe_hosts` | `$hosts` | Erlaubte Iframe-Hosts in Seiteninhalten |
 
@@ -757,7 +759,7 @@ Einstellungen → **Kontakt** (nur Admin). Der Schalter legt je aktiver Sprache 
 **Harte Grenzen im Code**
 - Editor-Upload: nur `upload_max_filesize` / `post_max_size` (keine eigene Grenze im Code)
 - Dateimanager: nur `upload_max_filesize` / `post_max_size` (keine eigene Grenze im Code)
-- Galerie: 1920 × 1080 Pixel und 8 MB je Bild; Verkleinerung im Browser (serverseitig nur mit GD)
+- Galerie: 1920 × 1080 Pixel, 60 Megapixel und die PHP-Upload-Grenzen je Bild; was schon passt, wird unverändert übernommen (serverseitige Verkleinerung nur mit GD)
 - Backup-Upload: 256 MB bzw. effektives PHP-Limit; 5.000 Dateien, 2 GB entpackt
 - Markdown-Import: 50 Dateien, 1 MB je Datei
 - Medienbibliothek im Editor: max. 200 Einträge
