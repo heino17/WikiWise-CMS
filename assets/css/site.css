@@ -285,7 +285,17 @@ body.sidebar-drawer-open { overflow: hidden; }
    Seite fuellt. */
 .ww-gallery {
     --ww-gallery-gap: .75rem;
+    /* Weicher Schatten unter den Bildern. Themes koennen ihn ueber
+       --ww-gallery-shadow ersetzen oder mit "none" abschalten. */
+    --ww-gallery-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 4px 12px rgba(0, 0, 0, .10);
+    --ww-gallery-shadow-hover: 0 2px 4px rgba(0, 0, 0, .10), 0 8px 22px rgba(0, 0, 0, .16);
     margin: 1.25rem 0;
+}
+/* Auf dunklem Grund verschwindet ein schwarzer Schatten. Dort zeichnet eine
+   feine helle Kante die Bildgrenze, darunter ein tieferer Schatten. */
+body.dark-mode .ww-gallery {
+    --ww-gallery-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 2px 10px rgba(0, 0, 0, .45);
+    --ww-gallery-shadow-hover: 0 0 0 1px rgba(255, 255, 255, .12), 0 6px 20px rgba(0, 0, 0, .55);
 }
 .ww-gallery[data-mode="grid"] {
     display: grid;
@@ -314,6 +324,18 @@ body.sidebar-drawer-open { overflow: hidden; }
     height: auto;
     border-radius: 8px;
     background: var(--bg-hover, #f0ebe0);
+    box-shadow: var(--ww-gallery-shadow);
+    transition: box-shadow .18s ease, transform .18s ease;
+}
+/* Beim Darueberfahren hebt sich das Bild ein wenig – aber nur mit Maus oder
+   Stift, nicht nach einem Fingertipp. */
+@media (hover: hover) {
+    .ww-gallery-item > a:hover img { box-shadow: var(--ww-gallery-shadow-hover); }
+}
+/* Tastaturfokus bekommt denselben Akzent wie der Fokusring. */
+.ww-gallery-item > a:focus-visible img { box-shadow: var(--ww-gallery-shadow-hover); }
+@media (prefers-reduced-motion: reduce) {
+    .ww-gallery-item img { transition: none; }
 }
 .ww-gallery[data-mode="grid"] .ww-gallery-item img {
     aspect-ratio: 4 / 3;
@@ -534,6 +556,9 @@ body.sidebar-drawer-open { overflow: hidden; }
     .ww-gallery-nav,
     .ww-gallery-dots,
     .ww-gallery-play { display: none !important; }
+    /* Kein Schatten im Druck: Papier kann ihn nicht zeigen, und manche
+       Drucker malen ihn als grauen Kasten. */
+    .ww-gallery-item img { box-shadow: none !important; }
 }
 
 /* Header menu */

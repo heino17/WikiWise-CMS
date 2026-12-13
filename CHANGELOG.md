@@ -7,6 +7,18 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.26.1] – 2026-12-13
+
+### Geändert
+
+- **Schatten unter den Galerie-Bildern.** Die Vorschaubilder im Raster und in
+  der Slideshow liegen jetzt auf einem weichen Schatten und heben sich beim
+  Darüberfahren mit Maus oder Stift sowie bei Tastaturfokus leicht an. Auf
+  dunklem Grund bliebe ein schwarzer Schatten unsichtbar – dort zeichnet eine
+  feine helle Kante die Bildgrenze. Im Druck wird kein Schatten gesetzt.
+  Themes können ihn über `--ww-gallery-shadow` ersetzen oder mit `none`
+  abschalten.
+
 ## [1.26.0] – 2026-12-13
 
 ### Neu
