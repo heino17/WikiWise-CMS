@@ -59,11 +59,16 @@
         }
 
         const filetype = meta && meta.filetype ? meta.filetype : 'file';
-        const wanted = filetype === 'image' ? 'image' : filetype === 'media' ? 'video' : 'all';
+        // Der Medien-Button darf Video und Audio anbieten; der Bild-Button
+        // bleibt bei Bildern, alles andere zeigt die volle Liste.
+        const wanted = filetype === 'image' ? 'image' : filetype === 'media' ? 'media' : 'all';
 
         grid.querySelectorAll('[data-media-item]').forEach(function (item) {
             const type = item.dataset.type || 'file';
-            item.dataset.pickerExcluded = (wanted === 'all' || type === wanted) ? '' : '1';
+            const matches = wanted === 'all'
+                || type === wanted
+                || (wanted === 'media' && (type === 'video' || type === 'audio'));
+            item.dataset.pickerExcluded = matches ? '' : '1';
         });
         if (search) {
             search.value = '';

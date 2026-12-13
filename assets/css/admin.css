@@ -921,6 +921,42 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     border-radius: 6px;
     background: #fff;
 }
+/* Audio: eigenes Panel statt schwarzer Videobildfläche. Der Player nutzt die
+   volle Breite, das Notenzeichen bleibt daneben als ruhiger Blickfang. */
+.files-preview-audio {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: min(620px, 100%);
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 10px;
+    background: var(--bg-secondary, #fff);
+}
+.files-preview-audio-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--bg-hover, #f0ebe0);
+    color: var(--accent-color, #b8860b);
+    font-size: 1.4rem;
+    line-height: 1;
+}
+.files-preview-audio audio {
+    flex: 1 1 12rem;
+    min-width: 0;
+    width: 100%;
+    height: 2.6rem;
+}
+@media (max-width: 560px) {
+    /* Gleiche Zeile wie auf dem Desktop: In der Spalte würde „flex: 1 1 12rem“
+       als Höhe gelten und den Player auseinanderziehen. */
+    .files-preview-audio { gap: .75rem; padding: 1rem; }
+    .files-preview-audio-icon { width: 2.4rem; height: 2.4rem; font-size: 1.15rem; }
+}
 .files-preview-fallback {
     display: flex;
     flex-direction: column;

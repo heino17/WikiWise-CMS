@@ -4,6 +4,7 @@ $config = $config ?? admin_files_config();
 $typeLabels = [
     'image' => t('editor_media_image'),
     'video' => t('editor_media_video'),
+    'audio' => t('editor_media_audio'),
     'pdf' => t('files_type_pdf'),
     'file' => t('files_type_other'),
 ];
@@ -54,7 +55,9 @@ $typeLabels = [
             $name = (string)$file['name'];
             $type = (string)$file['type'];
             $ext = (string)$file['ext'];
-            $icon = $type === 'video' ? '▶' : ($type === 'pdf' ? 'PDF' : strtoupper(substr($ext, 0, 4)));
+            $icon = $type === 'video' ? '▶'
+                : ($type === 'audio' ? '♪'
+                : ($type === 'pdf' ? 'PDF' : strtoupper(substr($ext, 0, 4))));
             $previewMeta = ($typeLabels[$type] ?? $typeLabels['file']) . ' · ' . $file['sizeLabel'];
             ?>
             <tr data-file-row data-name="<?= e($name) ?>">
@@ -256,6 +259,22 @@ $typeLabels = [
             media.controls = true;
             media.playsInline = true;
             media.preload = 'metadata';
+        } else if (type === 'audio') {
+            // Eigenes Audio-Element statt <video>: so zeigt der Browser eine
+            // passende Leiste und keine schwarze Flaeche.
+            media = document.createElement('div');
+            media.className = 'files-preview-audio';
+            const track = document.createElement('div');
+            track.className = 'files-preview-audio-icon';
+            track.setAttribute('aria-hidden', 'true');
+            track.textContent = '♪';
+            const player = document.createElement('audio');
+            player.src = url;
+            player.controls = true;
+            player.preload = 'metadata';
+            // Ein sprechender Name hilft Screenreadern; sichtbar steht er im Kopf.
+            player.setAttribute('aria-label', name);
+            media.append(track, player);
         } else if (type === 'pdf') {
             media = document.createElement('iframe');
             media.src = url;

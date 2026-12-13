@@ -1559,6 +1559,21 @@ function handle_upload(): void
         'image/gif' => 'gif',
         'image/webp' => 'webp',
         'application/pdf' => 'pdf',
+        'audio/mpeg' => 'mp3',
+        'audio/mp3' => 'mp3',
+        'audio/mp4' => 'm4a',
+        'audio/x-m4a' => 'm4a',
+        'audio/aac' => 'aac',
+        'audio/aiff' => 'aiff',
+        'audio/x-aiff' => 'aiff',
+        'audio/x-caf' => 'caf',
+        'audio/wav' => 'wav',
+        'audio/x-wav' => 'wav',
+        'audio/wave' => 'wav',
+        'audio/flac' => 'flac',
+        'audio/x-flac' => 'flac',
+        'audio/ogg' => 'oga',
+        'audio/opus' => 'opus',
         'video/mp4' => 'mp4',
         'video/webm' => 'webm',
         'video/ogg' => 'ogv',
@@ -1744,6 +1759,9 @@ function admin_files_entries(): array
 {
     $imageExt = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'];
     $videoExt = ['mp4', 'webm', 'ogv', 'ogg', 'mov', 'm4v'];
+    // Audio inkl. der Formate, die Apple-Geraete produzieren (m4a, aac,
+    // aiff, caf); ogg/opus kommen aus dem freien Lager dazu.
+    $audioExt = ['mp3', 'm4a', 'm4b', 'aac', 'aif', 'aiff', 'caf', 'wav', 'flac', 'oga', 'opus', 'wma'];
     $entries = [];
     foreach (glob(admin_files_dir() . '/*') ?: [] as $file) {
         if (!is_file($file)) {
@@ -1758,6 +1776,8 @@ function admin_files_entries(): array
             $type = 'image';
         } elseif (in_array($ext, $videoExt, true)) {
             $type = 'video';
+        } elseif (in_array($ext, $audioExt, true)) {
+            $type = 'audio';
         } elseif ($ext === 'pdf') {
             $type = 'pdf';
         } else {
