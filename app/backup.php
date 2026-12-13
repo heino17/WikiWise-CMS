@@ -23,7 +23,9 @@ const WW_BACKUP_MAX_JSON_BYTES = 67108864; // 64 MB pro JSON-Datei
 const WW_BACKUP_MAX_TOTAL_JSON_BYTES = 134217728; // 128 MB fuer alle JSON-Dateien
 const WW_BACKUP_SNAPSHOT_RETENTION = 20;
 const WW_BACKUP_CORE_FILES = ['pages.json', 'users.json', 'menus.json', 'settings.json'];
-const WW_BACKUP_IGNORED_JSON = ['ratelimit.json'];
+// Laufzeitdateien und Geheimnisse: nicht Teil eines Backups.
+// mail.json enthaelt SMTP-Zugangsdaten und wuerde sonst in jedem Archiv landen.
+const WW_BACKUP_IGNORED_JSON = ['ratelimit.json', 'mail.json', 'install-size.json'];
 
 function backup_zip_available(): bool
 {
@@ -201,6 +203,12 @@ function backup_create_data_zip(string $zipPath, ?string &$error = null): bool
             $relative = str_replace(DIRECTORY_SEPARATOR, '/', $relative);
             $top = explode('/', $relative)[0];
             if ($top === '.backup.lock' || strpos($top, '.uploads-') === 0 || strpos($top, '.restore-') === 0) {
+                continue;
+            }
+            // Zugangsdaten, Messwerte und Sperrlisten gehoeren nicht ins Archiv.
+            // Die Konstante ist dieselbe, die beim Einspielen ignoriert wird –
+            // so bleibt die Liste an einer Stelle.
+            if (in_array($top, WW_BACKUP_IGNORED_JSON, true)) {
                 continue;
             }
             if (strpos($relative, 'uploads/') === 0) {
@@ -748,6 +756,11 @@ function backup_apply_prepared(array $prepared): array
         if (!write_json($name, $data)) {
             return ['ok' => false, 'error' => 'write_failed'];
         }
+    }
+    // Kontaktseiten angleichen: Eine Demo bringt keine mit, ein aelteres
+    // Archiv auch nicht. Ist die Funktion an, werden sie neu angelegt.
+    if (function_exists('contact_sync')) {
+        contact_sync();
     }
     // Benutzerkonten bleiben bei einer Demo unangetastet.
     if ($demo === null) {

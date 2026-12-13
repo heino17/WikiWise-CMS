@@ -1122,3 +1122,161 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     .files-preview-body video { max-height: calc(92vh - 11.5rem); }
     .files-preview-foot { padding: .65rem .75rem; }
 }
+
+/* ------------------------------------------------------------------ Kontakt */
+/* Postfach: Liste und Detail teilen sich Tabellen- und Kartenstil mit dem
+   Dateimanager, damit nichts doppelt gestaltet werden muss. */
+.messages-filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: .25rem 0 1rem; }
+.messages-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .3rem .7rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 999px;
+    background: var(--bg-secondary, #fff);
+    color: var(--text-primary, #3d2f1f);
+    font-size: .88rem;
+    text-decoration: none;
+}
+.messages-filter:hover { background: var(--bg-hover, #f0ebe0); }
+.messages-filter.is-active {
+    border-color: var(--accent-color, #b8860b);
+    background: var(--accent-color, #b8860b);
+    color: var(--on-accent, #fff);
+}
+.messages-count { font-size: .78rem; opacity: .8; }
+.messages-empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--text-muted, #8b7355);
+    border: 1px dashed var(--border-color, #e0d8c8);
+    border-radius: 8px;
+}
+.messages-table .messages-date { display: block; white-space: nowrap; }
+.messages-table .messages-age { display: block; font-size: .78rem; color: var(--text-muted, #8b7355); }
+.messages-table .messages-mail { display: block; font-size: .78rem; color: var(--text-secondary, #6b5744); overflow-wrap: anywhere; }
+.messages-open { font-weight: 600; }
+.messages-subject { font-weight: 400; }
+.messages-row.is-new .messages-open { font-weight: 700; }
+.messages-row.is-spam { opacity: .72; }
+.messages-status {
+    display: inline-block;
+    padding: .1rem .5rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    background: var(--bg-hover, #f0ebe0);
+}
+.messages-status.is-new { border-color: var(--accent-color, #b8860b); color: var(--accent-color, #b8860b); }
+.messages-status.is-spam { border-color: var(--danger-color, #c0392b); color: var(--danger-color, #c0392b); }
+/* Aktionen bleiben in einer Zeile: Eine Breite von 1% liess die Flex-Kinder
+   umbrechen, dadurch standen die Symbole untereinander und die Zeile wurde
+   unnoetig hoch. */
+.messages-col-actions { white-space: nowrap; }
+.messages-col-actions .table-icon-actions { flex-wrap: nowrap; }
+.messages-back { margin: 0 0 .25rem; font-size: .9rem; }
+.messages-detail {
+    max-width: 52rem;
+    padding: 1rem 1.15rem 1.15rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 8px;
+    background: var(--bg-secondary, #fff);
+}
+.messages-meta { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0 0 1rem; }
+.messages-meta dt { font-weight: 600; color: var(--text-secondary, #6b5744); font-size: .88rem; }
+.messages-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.messages-meta a { overflow-wrap: anywhere; }
+.messages-body {
+    padding: .9rem 1rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 6px;
+    background: var(--bg-primary, #f7f2e9);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+.messages-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; align-items: center; }
+.messages-actions form { margin: 0; }
+.messages-actions button,
+.messages-actions .button-link {
+    display: inline-block;
+    padding: .4rem .8rem;
+    font: inherit;
+    font-size: .9rem;
+    color: var(--text-primary, #3d2f1f);
+    background: var(--bg-hover, #f0ebe0);
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.messages-actions .button-link { background: var(--accent-color, #b8860b); border-color: var(--accent-color, #b8860b); color: var(--on-accent, #fff); }
+.messages-actions .button-danger { color: var(--danger-color, #c0392b); border-color: var(--danger-color, #c0392b); background: transparent; }
+.messages-actions button:hover,
+.messages-actions .button-link:hover { filter: brightness(1.05); }
+
+/* Zaehler in der Navigation */
+.admin-nav-count {
+    display: inline-block;
+    min-width: 1.25rem;
+    margin-left: .25rem;
+    padding: 0 .35rem;
+    border-radius: 999px;
+    background: var(--accent-color, #b8860b);
+    color: var(--on-accent, #fff);
+    font-size: .72rem;
+    line-height: 1.35rem;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Einstellungen: Kontakt und Versand */
+.settings-contact-box,
+.settings-mail {
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 8px;
+    padding: .85rem 1rem;
+    margin: 0 0 1rem;
+}
+.settings-mail { padding: 0; }
+.settings-mail > summary {
+    padding: .8rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+.settings-mail[open] > summary { border-bottom: 1px solid var(--border-color, #e0d8c8); margin-bottom: .5rem; }
+.settings-mail > :not(summary) { padding-left: 1rem; padding-right: 1rem; }
+.settings-mail .settings-row { margin-top: 0; }
+.settings-mail .hint { margin-bottom: .6rem; }
+.settings-contact-recipient { flex: 1 1 16rem; min-width: 0; }
+.settings-contact-prefix { flex: 0 1 12rem; min-width: 0; }
+.settings-contact-privacy { flex: 1 1 24rem; min-width: 0; }
+.settings-contact-menu { align-items: center; gap: .9rem; }
+.settings-contact-menu-label { flex: 1 1 12rem; font-weight: 600; }
+.settings-contact-menu .switch-label { flex: 0 0 auto; }
+.settings-contact-links { margin: 0 0 .25rem; padding-left: 1.1rem; }
+.settings-contact-links li { margin: .15rem 0; }
+.settings-contact-url { color: var(--text-muted, #8b7355); font-size: .82rem; margin-left: .35rem; }
+.settings-contact-inbox { margin: .35rem 0 0; }
+.settings-mail-mode { flex: 0 1 11rem; }
+.settings-mail-host { flex: 1 1 14rem; min-width: 0; }
+.settings-mail-port { flex: 0 0 6rem; }
+.settings-mail-secure { flex: 0 1 11rem; }
+.settings-mail-user { flex: 1 1 14rem; min-width: 0; }
+.settings-mail-pass { flex: 1 1 14rem; min-width: 0; }
+.settings-mail-from { flex: 1 1 14rem; min-width: 0; }
+.settings-mail-from-name { flex: 1 1 12rem; min-width: 0; }
+.settings-mail-clear { margin: 0 0 .75rem; }
+.settings-mail-test { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .25rem 0 .9rem; }
+.settings-mail-test .hint { margin: 0; }
+
+/* Systemseite im Seiten-Editor */
+.system-page-note {
+    margin: 0 0 1rem;
+    padding: .8rem 1rem;
+    border-left: 3px solid var(--accent-color, #b8860b);
+    background: var(--bg-secondary, #fff);
+    border-radius: 0 8px 8px 0;
+}
+.system-page-note p { margin: .35rem 0 0; font-size: .88rem; color: var(--text-secondary, #6b5744); }
+.system-page-badge { margin-left: .35rem; }

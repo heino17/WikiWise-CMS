@@ -54,6 +54,16 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
                 <a href="<?= e(url('admin/menus')) ?>"><?= e(t('menus')) ?></a>
                 <a href="<?= e(url('admin/users')) ?>"><?= e(t('users')) ?></a>
                 <a href="<?= e(url('admin/files')) ?>"><?= e(t('files')) ?></a>
+                <?php
+                // Postfach nur zeigen, wenn das Kontaktformular an ist oder
+                // schon Nachrichten vorliegen.
+                $wwInboxShow = function_exists('contact_message_count')
+                    && (contact_enabled() || contact_message_count() > 0);
+                $wwInboxUnread = $wwInboxShow ? contact_unread_count() : 0;
+                ?>
+                <?php if ($wwInboxShow): ?>
+                    <a href="<?= e(url('admin/messages')) ?>"><?= e(t('messages')) ?><?php if ($wwInboxUnread > 0): ?> <span class="admin-nav-count"><?= (int)$wwInboxUnread ?></span><?php endif; ?></a>
+                <?php endif; ?>
                 <a href="<?= e(url('admin/settings')) ?>"><?= e(t('settings')) ?></a>
                 <a href="<?= e(url('admin/backups')) ?>"><?= e(t('backups')) ?></a>
             <?php endif; ?>
