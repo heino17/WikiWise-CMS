@@ -40,6 +40,9 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
     . '</span>';
 ?>
 <body class="<?= e($adminBodyClass) ?>" style="<?= e($adminCustomStyle) ?>">
+<?php if (is_logged_in()): ?>
+    <a class="skip-link" href="#main"><?= e(t('skip_to_content')) ?></a>
+<?php endif; ?>
 <?php if ($hasBg): ?>
     <div class="sw-bg-bild" style="background-image: url('<?= e(url('data/uploads/' . $bgImage)) ?>');"></div>
     <div class="sw-bg-schleier" style="opacity: <?= e((string)((100 - $bgOpacity) / 100)) ?>;"></div>
@@ -101,7 +104,7 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
             <div class="admin-version"><?= e(t('version')) ?> <?= e(WIKIWISE_VERSION) ?></div>
         </div>
     </aside>
-    <main class="admin-main">
+    <main class="admin-main" id="main" tabindex="-1">
         <?php if ($msg = flash('success')): ?>
             <div class="flash success"><?= e($msg) ?></div>
         <?php endif; ?>

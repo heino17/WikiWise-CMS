@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.18.0
+- **Version:** 1.19.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -32,8 +32,9 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 19. [Markdown-Import & -Export](#19-markdown-import---export)
 20. [Plugins, Hooks & Filter](#20-plugins-hooks--filter)
 21. [Sicherheitsverhalten (Kurzfassung)](#21-sicherheitsverhalten-kurzfassung)
-22. [Kontaktformular & Postfach](#22-kontaktformular--postfach)
-23. [Voraussetzungen & Grenzen](#23-voraussetzungen--grenzen)
+22. [Barrierefreiheit](#22-barrierefreiheit)
+23. [Kontaktformular & Postfach](#23-kontaktformular--postfach)
+24. [Voraussetzungen & Grenzen](#24-voraussetzungen--grenzen)
 
 ---
 
@@ -151,6 +152,8 @@ Die Sidebar ist 180 px breit und damit schmal genug, dass der Inhalt den meisten
 .admin-sidebar { --admin-nav-width: 170px; }
 ```
 Auf dem Phone (bis 670 px) wird daraus wie gewohnt eine umbrechende Zeile aus Links; Marke und Slogan sind dort etwas größer.
+
+Mit der Tastatur ist der erste Stopp der Sprunglink „Zum Inhalt springen“. Ohne ihn führt der Weg durch alle Navigationspunkte – siehe [Barrierefreiheit](#22-barrierefreiheit).
 
 ---
 
@@ -395,6 +398,8 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 ## 14. Frontend-Bedienung
 
+Ein „Zum Inhalt springen“-Link ist der erste Tab-Stopp; Details unter [Barrierefreiheit](#22-barrierefreiheit).
+
 ### Header
 - **Brand:** Logo (optional, links/rechts), Seitentitel, Slogan; verlinkt auf `/`.
 - **Header-Menü:** veröffentlichte Seiten mit `show_in_header`, verschachtelt nach Elternseite; Untermenüs öffnen als Dropdown und werden am Fensterrand automatisch verschoben.
@@ -625,7 +630,21 @@ add_filter('site_footer_text', function (string $text): string {
 
 ---
 
-## 22. Kontaktformular & Postfach
+## 22. Barrierefreiheit
+
+- **Sprunglink:** „Zum Inhalt springen“ ist der erste Fokuspunkt auf jeder öffentlichen Seite und im Adminbereich. Er liegt außerhalb des Bildes und erscheint erst, wenn man ihn per Tab anwählt – wer mit der Maus arbeitet, sieht ihn nie. Ein Druck auf Enter setzt den Fokus in `<main>`; der nächste Tab geht im Inhalt weiter. Im Admin spart das die Seitenleiste (je nach Rolle und Funktion 10 bis 13 Schritte), auf der Website Kopfzeile und Seitenstruktur.
+- **Fokusringe:** Alle Bedienelemente zeigen beim Durchtabben einen sichtbaren Ring (`:focus-visible`). Zwei Stellen (Schlagwort-Feld, Fluss-Filter) ersetzen ihn bewusst durch einen farbigen Schatten.
+- **Reihenfolge:** Die Tab-Reihenfolge folgt der sichtbaren Anordnung. Es gibt keine positiven `tabindex`-Werte; nur der Sprungziel-`<main>` hat `tabindex="-1"`, damit der Fokus wirklich dorthin wandert.
+- **Dialoge:** Medienauswahl und Datei-Vorschau nutzen `<dialog>` mit `showModal()`. Der Fokus wird darin gefangen und landet beim Schließen wieder auf dem auslösenden Knopf.
+- **Versteckte Bereiche:** Zugeklappte Menüzweige, die „Nach oben“-Schaltfläche vor dem Scrollen und nicht gewählte Einstellungs-Tabs sind aus der Tab-Reihenfolge heraus (`display: none` bzw. `visibility: hidden`).
+- **Formulare:** Pflichtfelder sind als `required` markiert, Fehler tragen `role="alert"`, Zähler (Treffer, Schlagworte) nutzen `aria-live="polite"`.
+- **Seitenstruktur (Seitenleiste):** Jede Zeile ist per Tab erreichbar; ←/→ klappt Unterseiten auf und zu. Einen eigenen Eintrag pro Zeile gibt es zusätzlich über den Link im Titel.
+
+**Bekannte Grenzen:** Kontraste werden nicht automatisch geprüft (die Farbwelten sind von Hand abgestimmt), und die Seitenstruktur kostet pro Eintrag zwei Tab-Schritte (Zeile und Link). Wer nur wenige Seiten hat, merkt davon nichts; bei vielen Seiten ist der Sprunglink der schnellere Weg.
+
+---
+
+## 23. Kontaktformular & Postfach
 
 Einstellungen → **Kontakt** (nur Admin). Der Schalter legt je aktiver Sprache eine echte Seite an und veröffentlicht sie: Deutsch unter `/kontakt`, andere Sprachen unter `/contact` (auch künftige Sprachen nutzen `contact`). Titel, Einleitungstext und Schlagworte bearbeitest du im Seiten-Editor; Slug, Sprache, Status, Übersetzungen und Menüpunkte bleiben dort gesperrt. Beim Ausschalten werden die Seiten Entwurf, `/kontakt` antwortet mit 404, die Menüpunkte fallen weg. Die Inhalte bleiben für ein späteres Einschalten erhalten.
 
@@ -671,7 +690,7 @@ Einstellungen → **Kontakt** (nur Admin). Der Schalter legt je aktiver Sprache 
 - Die Umgebungsvariable `WW_SMTP_PASSWORD` hat Vorrang und hält das Passwort ganz aus dem Projektordner.
 - Ein leeres Passwortfeld lässt das gespeicherte Passwort unverändert; „Passwort löschen“ entfernt es.
 
-## 23. Voraussetzungen & Grenzen
+## 24. Voraussetzungen & Grenzen
 
 **Benötigt**
 - PHP 8.1+ (7.4+ möglich)

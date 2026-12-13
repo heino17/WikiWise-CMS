@@ -7,6 +7,29 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.19.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **„Zum Inhalt springen“:** Auf jeder öffentlichen Seite und im Adminbereich
+  ist der Sprunglink der erste Tab-Stopp. Er erscheint nur bei Tastaturfokus,
+  setzt den Fokus in `<main>` (`tabindex="-1"`) und spart im Admin die
+  Seitenleiste – je nach Rolle 10 bis 13 Schritte, auf der Website Kopfzeile
+  und Seitenstruktur.
+
+### Ergänzt
+
+- Neues Kapitel **Barrierefreiheit** in `README_features.md` (Sprunglink,
+  Fokusringe, Dialoge, versteckte Bereiche, bekannte Grenzen); die folgenden
+  Kapitelnummern rücken entsprechend.
+
+### Geprüft
+
+- Tastatur-Durchgang im Admin (Dashboard, Einstellungen mit sechs Tabs,
+  Sicherheitsseite) und auf der Website mit neun Seiten: Sprunglink an erster
+  Stelle, Fokus landet nach Enter in `main`, keine unsichtbaren Elemente in der
+  Tab-Reihenfolge, keine positiven `tabindex`-Werte.
+
 ## [1.18.0] – 2026-12-13
 
 ### Hinzugefügt

@@ -14,6 +14,28 @@ body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; marg
 a { color: var(--accent-color, #b8860b); }
 a:hover,
 a:focus-visible { color: var(--accent-hover, #9a7209); }
+/* Sprunglink: erster Fokuspunkt fuer Tastatur und Screenreader. Er liegt
+   ausserhalb des Bildes, bis ihn Tab anwaehlt – dann erscheint er oben links
+   ueber allem anderen. Wer mit der Maus arbeitet, sieht ihn nie. */
+.skip-link {
+    position: fixed;
+    top: .75rem;
+    left: .75rem;
+    z-index: 1000;
+    padding: .55rem 1rem;
+    border: 2px solid var(--accent-color, #b8860b);
+    border-radius: 6px;
+    background: var(--bg-secondary, #fff);
+    color: var(--accent-color, #b8860b);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+/* Das Sprungziel selbst bekommt keinen Rahmen: Der Fokus landet dort nur
+   programmatisch, der naechste Tab geht normal weiter. */
+.site-content:focus { outline: none; }
 main.container { flex: 1 0 auto; }
 .container { max-width: none; width: 100%; margin: 0; padding: 1rem 2rem; }
 .site-layout { display: flex; gap: 0; max-width: none; width: 100%; margin: 0; padding: 1rem 2rem 1rem 0; align-items: flex-start; flex: 1 0 auto; min-height: 0; }
