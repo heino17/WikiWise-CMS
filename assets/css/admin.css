@@ -1248,6 +1248,15 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .settings-mail > :not(summary) { padding-left: 1rem; padding-right: 1rem; }
 .settings-mail .settings-row { margin-top: 0; }
 .settings-mail .hint { margin-bottom: .6rem; }
+
+/* Die Hinweise stehen hier unter jeder Zeile. Mit den Standardwerten lagen
+   zwischen zwei Zeilen 1rem (Hinweis) und .75rem (Zeile) uebereinander, also
+   doppelt so viel wie in den uebrigen Tabs. Darum gilt hier derselbe dichte
+   Rhythmus wie unter Extras. */
+.settings-contact-box .settings-row { margin: .4rem 0 .6rem; }
+.settings-contact-box .hint { margin: 0 0 .5rem; }
+.settings-contact-box .settings-contact-autotext { margin: .3rem 0 .15rem; }
+.settings-contact-box legend { margin-bottom: .1rem; }
 .settings-contact-recipient { flex: 1 1 16rem; min-width: 0; }
 .settings-contact-prefix { flex: 0 1 12rem; min-width: 0; }
 .settings-contact-privacy { flex: 1 1 24rem; min-width: 0; }
@@ -1396,4 +1405,20 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 @media (max-width: 670px) {
     .messages-toolbar { flex-direction: column; align-items: stretch; }
     .messages-export .button-link.secondary { display: inline-flex; justify-content: center; }
+
+    /* Unter 670 px stehen die Felder untereinander. Dann wirkt flex-basis als
+       Hoehe: Aus "16rem Breite" wurden 256 px Leerraum zwischen zwei Feldern.
+       Diese Regel steht bewusst am Dateiende, weil die Basisbreiten der
+       Kontakt- und Versandfelder weiter oben gesetzt werden und bei gleicher
+       Spezifitaet die spaetere Regel gewinnt. */
+    .settings-row > *,
+    .settings-mail .settings-row > * { flex: 0 0 auto; }
+    /* Die Basisbreiten weiter oben sind spezifischer als ".settings-row > *";
+       darum hier dieselbe Spezifitaet, nur spaeter in der Datei. */
+    .settings-row > [class],
+    .settings-mail .settings-row > [class] { flex: 0 0 auto; }
+    /* Die Hinweise der Schalterzeilen setzen ihre Basis weiter oben selbst. */
+    .settings-row-cookie .settings-cookie-hint { flex: 0 0 auto; }
+    .settings-contact-box .settings-row-cookie .settings-cookie-hint { margin-top: .1rem; }
+    .settings-contact-menu { align-items: stretch; }
 }
