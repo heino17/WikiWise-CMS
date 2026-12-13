@@ -41,6 +41,7 @@ foreach (($editorMediaItems ?? []) as $item) {
                                     data-gallery-library
                                     data-url="<?= e($image['url']) ?>"
                                     data-name="<?= e($image['name']) ?>"
+                                    data-bytes="<?= (int)($image['size'] ?? 0) ?>"
                                     title="<?= e($image['name']) ?>">
                                 <img src="<?= e($image['url']) ?>" alt="" loading="lazy">
                             </button>

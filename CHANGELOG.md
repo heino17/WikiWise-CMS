@@ -7,6 +7,30 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.25.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Bilder aus der Medienbibliothek halten die Galerie-Grenzen ein.** Bisher
+  wurde ein Bibliotheksbild ungeprüft übernommen, auch mit 4000 Pixeln
+  Kantenlänge. Jetzt holt der Dialog es einmal, verkleinert es im Browser auf
+  1920 × 1080 und lädt die kleinere Fassung hoch (mit Hinweis „verkleinert“).
+  Innerhalb desselben Dialogs wird diese Kopie wiederverwendet, damit nicht
+  jeder weitere Klick eine neue Datei anlegt.
+
+### Behoben
+
+- **In der Bibliotheksauswahl stand bei jedem Bild „0 B“.** Die Dateigröße
+  wurde nicht mitgegeben; jetzt zeigt jede Zeile ihr echtes Gewicht, und die
+  Summe unten stimmt.
+- **Bestehende Galerien behaupteten „0 B“.** Die Größe steckt nicht im
+  gespeicherten HTML; dort steht jetzt nur das Maß, und die Summe nennt nur
+  bekannte Größen.
+- **Beim Bearbeiten einer bestehenden Galerie blieb die Statuszeile leer.**
+- Eine neu hinzugefügte Zeile wird in den sichtbaren Bereich geholt; vorher
+  konnte sie unterhalb des Ausschnitts landen und es sah aus, als wäre nichts
+  passiert.
+
 ## [1.24.1] – 2026-12-13
 
 ### Behoben
