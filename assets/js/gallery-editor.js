@@ -26,7 +26,6 @@
     var colsWrap = dialog.querySelector('[data-gallery-cols-wrap]');
     var intervalWrap = dialog.querySelector('[data-gallery-interval-wrap]');
     var insertButton = dialog.querySelector('[data-gallery-insert]');
-    var library = dialog.querySelector('[data-gallery-library]');
 
     var MAX_WIDTH = Number(cfg.galleryMaxWidth || 1920);
     var MAX_HEIGHT = Number(cfg.galleryMaxHeight || 1080);
@@ -587,29 +586,34 @@
         });
     }
 
-    if (library) {
-        library.addEventListener('click', function (event) {
-            var button = event.target.closest('[data-gallery-library]');
-            if (!button || busy) {
-                return;
-            }
-            var url = button.getAttribute('data-url') || '';
-            if (addItem({ url: url, name: button.getAttribute('data-name') || '' })) {
+    // Auswahl aus der Medienbibliothek. Der Lauscher sitzt am Dialog und
+    // nicht am ersten Knopf: Frueher hing er an dem einen Element, das
+    // data-gallery-library trug – dadurch liess sich nur das erste Bild
+    // anklicken. So funktioniert jeder Eintrag, auch nachgeladene.
+    dialog.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-gallery-library]');
+        if (!button || !dialog.contains(button) || busy) {
+            return;
+        }
+        var url = button.getAttribute('data-url') || '';
+        if (addItem({ url: url, name: button.getAttribute('data-name') || '' })) {
+            renderList();
+            var added = items[items.length - 1];
+            // Masse nachtragen, sobald das Bild geladen ist – sonst fehlen
+            // width/height im eingefuegten HTML und die Seite springt beim
+            // Laden.
+            var probe = new Image();
+            probe.onload = function () {
+                added.width = probe.naturalWidth;
+                added.height = probe.naturalHeight;
                 renderList();
-                var added = items[items.length - 1];
-                // Masse nachtragen, sobald das Bild geladen ist – sonst fehlen
-                // width/height im eingefuegten HTML und die Seite springt beim
-                // Laden.
-                var probe = new Image();
-                probe.onload = function () {
-                    added.width = probe.naturalWidth;
-                    added.height = probe.naturalHeight;
-                    renderList();
-                };
-                probe.src = url;
-            }
-        });
-    }
+            };
+            probe.src = url;
+        }
+        // Der Knopf bleibt nicht "aktiv" – sonst sieht es aus, als waere die
+        // Auswahl haengen geblieben.
+        button.blur();
+    });
 
     dialog.querySelectorAll('[data-gallery-close]').forEach(function (button) {
         button.addEventListener('click', close);
