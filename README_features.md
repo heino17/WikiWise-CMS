@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.12.0
+- **Version:** 1.13.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -213,7 +213,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 **Upload im Editor**
 - Upload-Button im Editor lädt über `/admin/upload?ajax=1` hoch (CSRF-geschützt, Fortschrittsanzeige).
-- Erlaubt: JPG, PNG, GIF, WebP, PDF, MP4, WebM, OGV, MOV.
+- Erlaubt: JPG, PNG, GIF, WebP, PDF, MP4, WebM, OGV, MOV sowie Audio (MP3, M4A/M4B, AAC, AIFF, CAF, WAV, FLAC, OGA, OPUS, WMA).
 - Limit: allein `upload_max_filesize` / `post_max_size` aus der `php.ini` – kein eigener Wert im Code. Bei einem Fehler nennt die Meldung die tatsächlich geltende Grenze.
 - **Duplikaterkennung:** identische Dateien (SHA-256) werden nicht doppelt abgelegt; der vorhandene Dateiname wird wiederverwendet.
 - Dateinamen werden zufällig vergeben (keine Originalnamen im Editor-Upload).
@@ -280,9 +280,10 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - Die Sperrlisten sind über den Filter `admin_files_config` erweiterbar; `maxSize` begrenzt bei Bedarf zusätzlich (Standard `0` = nur PHP-Limits).
 
 ### Liste
-- Spalten: Datei (mit Thumbnail bzw. Typ-Icon), Typ (Bild/Video/PDF/Datei), Größe, Änderungsdatum, Aktionen.
+- Spalten: Datei (mit Thumbnail bzw. Typ-Icon), Typ (Bild/Video/Audio/PDF/Datei), Größe, Änderungsdatum, Aktionen.
 - **Suche** nach Dateinamen, Trefferzähler.
-- **Vorschau** öffnet einen Dialog: Bild, Video (mit Steuerung), PDF (iframe) oder Hinweis bei nicht inline darstellbaren Dateien; Link „In neuem Tab öffnen“.
+- **Vorschau** öffnet einen Dialog: Bild, Video (mit Steuerung), Audio (eigener Player mit Notenzeichen), PDF (iframe) oder Hinweis bei nicht inline darstellbaren Dateien; Link „In neuem Tab öffnen“.
+- **Audio-Formate** werden am Typ erkannt und im Player abgespielt: MP3, M4A/M4B, AAC, AIFF, CAF, WAV, FLAC, OGA, OPUS, WMA – also auch das, was iPhone, iPad und Mac liefern. Die Wiedergabe selbst übernimmt der Browser; exotische Codecs (etwa WMA im Firefox) bleiben je nach Browser stumm.
 - **Löschen** mit Bestätigung; Pfad wird serverseitig gegen den Upload-Ordner geprüft.
 - Öffentliche URL: `data/uploads/<dateiname>`.
 

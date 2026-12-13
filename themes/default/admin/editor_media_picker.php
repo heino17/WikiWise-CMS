@@ -21,6 +21,8 @@ $mediaItems = $editorMediaItems ?? [];
                         <img src="<?= e($item['url']) ?>" alt="" loading="lazy">
                     <?php elseif ($item['type'] === 'video'): ?>
                         <span class="ww-media-icon" aria-hidden="true">▶</span>
+                    <?php elseif ($item['type'] === 'audio'): ?>
+                        <span class="ww-media-icon" aria-hidden="true">♪</span>
                     <?php else: ?>
                         <span class="ww-media-icon" aria-hidden="true">PDF</span>
                     <?php endif; ?>

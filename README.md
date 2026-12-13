@@ -9,14 +9,14 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
 > [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.12.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.13.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Was WikiWise kann
 
 **Inhalte pflegen**
 - Seiten anlegen, bearbeiten, duplizieren, als Entwurf speichern oder veröffentlichen
 - WYSIWYG-Editor (TinyMCE 6, lokal gebündelt – keine externen Aufrufe)
-- Bilder, Videos und PDFs direkt im Editor hochladen, Medienbibliothek und interner Seiten-Link-Picker
+- Bilder, Videos, Audio und PDFs direkt im Editor hochladen, Medienbibliothek und interner Seiten-Link-Picker
 - Schlagworte pro Seite, zentral umbenennen, zusammenführen und entfernen
 - Seitenbaum per Drag & Drop oder Tastatur umsortieren (Autosave), beliebige Verschachtelung
 - Markdown-Import (mehrere `.md`-Dateien) und Markdown-Export als ZIP

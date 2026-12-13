@@ -7,6 +7,20 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.13.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Audio-Vorschau im Dateimanager:** MP3, M4A/M4B, AAC, AIFF, CAF, WAV, FLAC,
+  OGA, OPUS und WMA bekommen einen eigenen Typ („Audio“), ein Notenzeichen als
+  Icon und einen Player im Vorschau-Dialog – statt des bisherigen Hinweises
+  „keine Inline-Vorschau“. Damit sind auch die Formate abgedeckt, die iPhone,
+  iPad und Mac produzieren (M4A, AAC, AIFF, CAF).
+- **Audio im Editor-Upload und in der Medienbibliothek:** Der Editor nimmt die
+  genannten Audio-Formate an (MIME-geprüft, wie alle Uploads), und die
+  Medienbibliothek listet sie mit Notenzeichen; der Medien-Button bietet Video
+  und Audio gemeinsam an.
+
 ## [1.12.0] – 2026-12-13
 
 ### Geändert

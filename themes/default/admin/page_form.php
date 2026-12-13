@@ -70,6 +70,9 @@ $editorMediaTypes = [
     'jpg' => 'image', 'jpeg' => 'image', 'png' => 'image',
     'gif' => 'image', 'webp' => 'image',
     'mp4' => 'video', 'webm' => 'video', 'ogv' => 'video', 'mov' => 'video',
+    'mp3' => 'audio', 'm4a' => 'audio', 'aac' => 'audio', 'aif' => 'audio',
+    'aiff' => 'audio', 'caf' => 'audio', 'wav' => 'audio', 'flac' => 'audio',
+    'oga' => 'audio', 'opus' => 'audio', 'wma' => 'audio',
     'pdf' => 'file',
 ];
 $formatMediaSize = static function (int $bytes): string {
