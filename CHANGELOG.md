@@ -7,6 +7,24 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.22.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Suche im Frontend.** Schalter unter Einstellungen → Darstellung. Suchfeld
+  im Kopfbereich und die Seite `/suche` (englisch `/search`); gesucht wird in
+  Titel, Menübeschriftung, Schlagworten und Text der veröffentlichten Seiten
+  der aktuellen Sprache.
+- Trefferliste mit hervorgehobenen Fundstellen und Ausschnitt um die erste
+  Fundstelle; Sortierung nach Titel, Schlagwort, Text. Höchstens 50 Treffer.
+- Teilwörter, Groß-/Kleinschreibung und Umlaute sind egal; bei mehreren Wörtern
+  müssen alle vorkommen, Teiltreffer stehen weiter unten.
+- Findet die eigene Sprache nichts, nennt die Seite die Trefferzahlen der
+  anderen Sprachen und wechselt per Klick samt Suchbegriff (Route
+  `/lang/switch` kennt jetzt `view=suche`).
+- Die Suchseite sendet `X-Robots-Tag: noindex`; abgeschaltet liefert sie 404,
+  eine gleichnamige Seite bleibt dabei erreichbar.
+
 ## [1.21.1] – 2026-12-13
 
 ### Behoben

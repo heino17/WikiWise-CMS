@@ -163,6 +163,16 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
             <div class="nav-right-wrap">
                 <div class="nav-right" id="nav-right-panel">
                     <?php $isDark = current_dark_mode(); $fromSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
+                    <?php // Suche im Frontend: steht nur da, wenn der Schalter
+                          // unter Einstellungen -> Darstellung an ist. Das
+                          // Formular ist ein normales GET-Formular, damit es
+                          // auch ohne JavaScript funktioniert. ?>
+                    <?php if (!$isOfflineView && search_enabled()): ?>
+                    <form class="kopf-suche" method="get" action="<?= e(search_url()) ?>" role="search">
+                        <input type="search" name="q" value="<?= e($searchQuery ?? '') ?>" placeholder="<?= e(t('search_placeholder')) ?>" aria-label="<?= e(t('search_title')) ?>" autocomplete="off">
+                        <button type="submit" class="kopf-suche-btn" title="<?= e(t('search_submit')) ?>" aria-label="<?= e(t('search_submit')) ?>">🔍</button>
+                    </form>
+                    <?php endif; ?>
                     <?php // Fluss-Knopf wie im Muster: ein echter Button mit
                           // aria-pressed. Das Formular drumherum macht ihn
                           // auch ohne JavaScript bedienbar (GET auf /fluss bzw.

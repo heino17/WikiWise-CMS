@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.21.1
+- **Version:** 1.22.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -345,6 +345,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 | **Seitenleiste anzeigen** | Global an/aus. Ohne veröffentlichte Sidebar-Menüpunkte (und ohne Admin-Login) erscheint sie nicht. |
 | **Beim ersten Besuch geöffnet** | Standard-Zustand für Besucher ohne gespeicherte Wahl; Phone startet immer eingeklappt. |
 | **Nach-oben-Knopf anzeigen** | Runder Pfeil unten rechts im Frontend mit Fortschrittsring; erscheint erst nach dem Scrollen (Standard: an). |
+| **Suche im Frontend** | Suchfeld im Kopfbereich und die Suchseite `/suche` bzw. `/search`; ausgeschaltet ist beides 404 (Standard: aus). |
 | **Theme** | Auswahl aller Ordner unter `themes/`. |
 
 ### Tab „Farben / Hintergrund“
@@ -433,6 +434,18 @@ Ein „Zum Inhalt springen“-Link ist der erste Tab-Stopp; Details unter [Barri
   - **Sprachumschalter** (Dropdown, nur bei >1 aktiver Sprache und aktivierter Option),
   - **Admin-Link** (nur angemeldet),
   - **Griff** zum Ein-/Ausklappen der Werkzeugleiste (Desktop standardmäßig offen, Phone zu; Zustand wird pro Breite gespeichert).
+
+### Suche
+- **Schalter:** Einstellungen → Darstellung → „Suche im Frontend“ (Standard: aus). Ohne Schalter gibt es weder Suchfeld noch Suchseite.
+- **Suchfeld im Kopfbereich:** schmale Zeile in der Werkzeugleiste rechts; Absenden mit Enter oder 🔍. Auf dem Phone liegt es wie die übrigen Werkzeuge hinter dem Griff.
+- **Suchseite:** `/suche` (deutsch) und `/search` (englisch) – beide Pfade sind gleichwertig, der Pfad ist nur Kosmetik. Ist die Suche aus, antworten beide mit 404; existiert eine Seite mit dem Slug `suche` bzw. `search`, wird sie stattdessen angezeigt. Bei eingeschalteter Suche sind diese beiden Slugs reserviert.
+- **Was durchsucht wird:** nur veröffentlichte Seiten der aktuellen Sprache (geplante und zurückgestellte Seiten bleiben außen vor) – Titel, Menübeschriftung, Schlagworte und sichtbarer Text. HTML-Tags und Klassennamen zählen nicht mit.
+- **Mehrere Wörter:** alle Begriffe müssen vorkommen; Treffer mit nur einem Teil stehen weiter unten. Groß-/Kleinschreibung und Umlaute sind egal, Wortteile genügen (`druck` findet „Drucker“).
+- **Reihenfolge:** Titel zuerst, dann Schlagworte, dann Text; bei Gleichstand die Seitenreihenfolge. Höchstens 50 Treffer.
+- **Ausschnitt:** zeigt die erste Fundstelle markiert; ohne Fund im Text (etwa bei einem reinen Schlagwort-Treffer) den Textanfang.
+- **Andere Sprachen:** Findet die aktuelle Sprache nichts, nennt die Seite die Trefferzahlen der anderen Sprachen und wechselt per Klick samt Suchbegriff.
+- **Suchmaschinen:** Die Suchseite sendet `X-Robots-Tag: noindex`.
+- **Grenze:** Ohne Datenbank läuft jede Suche durch alle Seiten. Bei einigen hundert Seiten ist das unkritisch, bei einigen tausend wäre ein Index nötig.
 
 ### Seitenleiste
 - Zeigt das **Sidebar-Menü** (veröffentlichte Seiten mit `show_in_sidebar`, aktuelle Sprache, verschachtelt).
@@ -735,7 +748,8 @@ Einstellungen → **Kontakt** (nur Admin). Der Schalter legt je aktiver Sprache 
 
 **Bedienhinweise / Eigenheiten**
 - Wird eine Seite gelöscht oder ihr Slug geändert, bleiben `parent`-Verweise von Unterseiten auf den alten Slug zeigen; diese Seiten erscheinen dann als Wurzeleinträge. Vor Umbenennen/Löschen die Struktur prüfen.
-- Entwürfe erscheinen nie in Menüs/Fluss und sind für Besucher 404 – direkte URLs funktionieren nur angemeldet.
+- Entwürfe und geplante Seiten erscheinen nie in Menüs/Fluss und sind für Besucher 404 – direkte URLs funktionieren nur angemeldet.
+- Die Suche liest bei jedem Aufruf alle Seiten; ein Index existiert nicht.
 - Das Footer-Menü ist flach; verschachtelte Menüs gibt es in Header und Sidebar.
 - Sprachen werden aus den Dateien in `lang/` erkannt; ohne passende Datei keine neue Oberflächensprache.
 - Ein Theme kann einzelne Templates weglassen; fehlende Dateien fallen auf `default` zurück.

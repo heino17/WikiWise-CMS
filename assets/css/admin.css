@@ -350,6 +350,10 @@ label { display: block; margin: .5rem 0; }
 .settings-row-to-top { align-items: center; }
 .settings-row-to-top .settings-to-top { flex: 0 0 auto; }
 .settings-row-to-top .settings-to-top-hint { margin: 0; flex: 1 1 20rem; }
+/* Suche im Frontend: gleiche Zeile wie der Nach-oben-Knopf. */
+.settings-row-search { align-items: center; }
+.settings-row-search .settings-search { flex: 0 0 auto; }
+.settings-row-search .settings-search-hint { margin: 0; flex: 1 1 20rem; }
 .settings-row-palette { align-items: flex-start; }
 .settings-row-palette .settings-palette { flex: 0 1 18rem; min-width: 0; }
 .settings-row-palette .settings-default-mode { flex: 0 1 15rem; min-width: 0; }
@@ -480,6 +484,10 @@ label { display: block; margin: .5rem 0; }
     .settings-row .settings-sidebar-auto,
     .settings-row-to-top .settings-to-top,
     .settings-row-to-top .settings-to-top-hint,
+    .settings-row-to-top .settings-to-top,
+    .settings-row-to-top .settings-to-top-hint,
+    .settings-row-search .settings-search,
+    .settings-row-search .settings-search-hint,
     .settings-row-palette .settings-palette,
     .settings-row-palette .settings-default-mode,
     .settings-row-palette .custom-colors,

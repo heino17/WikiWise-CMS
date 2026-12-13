@@ -7,7 +7,7 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.21.1');
+define('WIKIWISE_VERSION', '1.22.0');
 
 /**
  * Zeitzone übernehmen.
@@ -80,6 +80,7 @@ require APP_DIR . '/auth.php';
 require APP_DIR . '/loginlog.php';
 // Vorschau-Links fuer Entwuerfe (eigene Datei data/preview.json).
 require APP_DIR . '/preview.php';
+require APP_DIR . '/search.php';
 require APP_DIR . '/i18n.php';
 // Mailversand und Kontaktformular. Die Reihenfolge ist relevant: contact.php
 // nutzt rate_limit_check() aus auth.php.
