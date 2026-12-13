@@ -30,21 +30,34 @@ function gallery_max_height(): int
 }
 
 /**
- * Obergrenze fuer die Datei, die hereinkommen darf. Der Browser liefert
- * verkleinerte Bilder im Bereich einiger hundert Kilobyte; alles darueber ist
- * ein Zeichen dafuer, dass die Vorverkleinerung nicht gelaufen ist.
+ * Obergrenze fuer die Datei, die hereinkommen darf.
  *
- * Ist die php.ini strenger (haeufig 2 MB fuer upload_max_filesize), gilt deren
- * Grenze – sonst verspraechen wir mehr, als PHP annimmt.
+ * Es gilt die php.ini (upload_max_filesize / post_max_size), denn PHP verwirft
+ * groessere Anfragen ohnehin, bevor unser Code sie sieht. Eine eigene kleinere
+ * Grenze gibt es nicht: Ein grosses Foto darf hereinkommen, weil der Server es
+ * mit GD selbst auf die Galerie-Masse bringt. Ist GD nicht vorhanden, bittet
+ * der Editor vorher im Browser zu verkleinern.
  */
 function gallery_upload_max_bytes(): int
 {
-    $limit = 8 * 1024 * 1024;
     $ini = upload_ini_max_size();
-    if ($ini > 0 && $ini < $limit) {
-        $limit = $ini;
-    }
-    return $limit;
+    // 0 bedeutet "unbegrenzt" in der php.ini. Dann bremsen wir selbst, damit
+    // niemand versehentlich hunderte Megabyte in den Speicher zieht.
+    return $ini > 0 ? $ini : 20 * 1024 * 1024;
+}
+
+/**
+ * Obergrenze fuer die Pixelzahl eines Galerie-Bildes.
+ *
+ * Die Dateigroesse sagt wenig ueber den Speicherbedarf: Ein stark komprimiertes
+ * JPEG mit 80 Megapixeln ist wenige Megabyte klein, braucht beim Bearbeiten
+ * aber ein Vielfaches. Die Grenze haelt den Speicher im Rahmen und meldet
+ * lieber freundlich, dass das Bild zu gross ist.
+ */
+function gallery_max_pixels(): int
+{
+    $pixels = (int)apply_filters('gallery_max_pixels', 60_000_000);
+    return $pixels >= 1_000_000 ? $pixels : 60_000_000;
 }
 
 /** Zielgroesse nach dem Verkleinern; darueber wird die Qualitaet gesenkt. */
@@ -96,6 +109,45 @@ function gallery_fit_size(int $width, int $height, int $maxWidth, int $maxHeight
         return [$width, $height];
     }
     return [max(1, (int)round($width * $scale)), max(1, (int)round($height * $scale))];
+}
+
+/**
+ * Drehung aus dem EXIF-Kopf lesen (1 = normal, 6 = 90 Grad usw.).
+ *
+ * Nur JPEG traegt diese Angabe. Fehlt exif oder die Funktion, gilt 1 – dann
+ * bleibt das Bild so, wie es kommt.
+ */
+function gallery_exif_orientation(string $path, string $mime): int
+{
+    if (!function_exists('exif_read_data') || $mime !== 'image/jpeg') {
+        return 1;
+    }
+    $exif = @exif_read_data($path);
+    if (!is_array($exif)) {
+        return 1;
+    }
+    $orientation = (int)($exif['Orientation'] ?? 1);
+    return $orientation >= 1 && $orientation <= 8 ? $orientation : 1;
+}
+
+/**
+ * Passt das Bild schon so, wie es ist?
+ *
+ * Dann wird die Datei unveraendert uebernommen. Das erhaelt Animation,
+ * Farbpalette und die Qualitaet, die der Browser bereits erzeugt hat – und
+ * spart das erneute Kodieren. Ein Bild mit EXIF-Drehung passt nie: Die
+ * Drehung muss ins Bild hineingerechnet werden, sonst stimmen die Masse im
+ * HTML nicht und Hochkantfotos liegen auf der Seite.
+ */
+function gallery_fits_limits(array $info, int $bytes, string $path, string $mime): bool
+{
+    if ($info['width'] > gallery_max_width() || $info['height'] > gallery_max_height()) {
+        return false;
+    }
+    if ($bytes > gallery_target_bytes()) {
+        return false;
+    }
+    return gallery_exif_orientation($path, $mime) <= 1;
 }
 
 /**
@@ -189,14 +241,21 @@ function gallery_handle_upload(): void
     if ($info === null) {
         $fail(t('gallery_upload_type'));
     }
+    if ($info['width'] * $info['height'] > gallery_max_pixels()) {
+        $fail(sprintf(t('gallery_upload_too_many_pixels'), (int)round(gallery_max_pixels() / 1_000_000)));
+    }
 
     $uploadDir = DATA_DIR . '/uploads';
     if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0755, true);
     }
 
+    $uploadBytes = (int)($file['size'] ?? 0);
     $base = bin2hex(random_bytes(8));
-    $processed = gallery_resize_file($file['tmp_name'], $mime, $uploadDir . '/' . $base);
+    $keepOriginal = gallery_fits_limits($info, $uploadBytes, $file['tmp_name'], $mime);
+    $processed = $keepOriginal
+        ? ['ok' => false, 'reason' => 'already_fits']
+        : gallery_resize_file($file['tmp_name'], $mime, $uploadDir . '/' . $base);
 
     if (!empty($processed['ok']) && !empty($processed['path'])) {
         $path = (string)$processed['path'];
@@ -204,9 +263,11 @@ function gallery_handle_upload(): void
         $width = (int)($processed['width'] ?? 0);
         $height = (int)($processed['height'] ?? 0);
         $resized = !empty($processed['resized']);
-    } else {
-        // Kein GD (oder unbekanntes Format): Datei so ablegen, wie sie kam.
-        // Der Browser verkleinert vorher; hier wird nur nichts kaputtgemacht.
+    } elseif ($keepOriginal || (!gallery_can_resize() && $info['width'] <= gallery_max_width() && $info['height'] <= gallery_max_height())) {
+        // Das Bild passt bereits (Masse, Groesse, keine Drehung) oder der
+        // Server kann nicht verkleinern, hat aber auch nichts zu tun: Die
+        // Datei bleibt unveraendert. Animation, Palette und die Qualitaet aus
+        // dem Browser gehen so nicht verloren.
         $extension = gallery_extension_for($info['type']);
         $name = $base . '.' . $extension;
         $path = $uploadDir . '/' . $name;
@@ -216,6 +277,10 @@ function gallery_handle_upload(): void
         $width = $info['width'];
         $height = $info['height'];
         $resized = false;
+    } else {
+        // Verkleinern war noetig, hat aber nicht geklappt. Das Original darf
+        // dann nicht in die Galerie: Es waere zu gross oder falsch gedreht.
+        $fail(t('gallery_upload_resize_failed'), 500);
     }
 
     $bytes = (int)@filesize($path);
@@ -228,8 +293,11 @@ function gallery_handle_upload(): void
         'height' => $height,
         'bytes' => $bytes,
         'resized' => $resized,
-        // Ehrlicher Hinweis, wenn der Server nicht verkleinern konnte: Dann
-        // muss der Browser die Arbeit gemacht haben, sonst bleibt das Bild gross.
+        // true, wenn die Datei unveraendert uebernommen wurde – das ist der
+        // Normalfall, wenn der Browser schon verkleinert hat.
+        'kept' => $keepOriginal,
+        // Ehrlicher Hinweis, ob der Server verkleinern koennte. Ohne GD muss
+        // der Browser die Arbeit gemacht haben.
         'server_resize' => gallery_can_resize(),
     ], JSON_UNESCAPED_UNICODE);
     exit;
@@ -279,17 +347,14 @@ function gallery_resize_file(string $source, string $mime, string $targetBase): 
 
     // Handyfotos tragen die Drehung im EXIF-Kopf; ohne diese Korrektur waeren
     // Hochkantbilder in der Galerie auf der Seite liegend.
-    if (function_exists('exif_read_data') && in_array($mime, ['image/jpeg', 'image/tiff'], true)) {
-        $exif = @exif_read_data($source);
-        $orientation = is_array($exif) ? (int)($exif['Orientation'] ?? 1) : 1;
-        if ($orientation > 1 && function_exists('imagerotate')) {
-            $image = match ($orientation) {
-                3, 4 => imagerotate($image, 180, 0) ?: $image,
-                5, 6 => imagerotate($image, -90, 0) ?: $image,
-                7, 8 => imagerotate($image, 90, 0) ?: $image,
-                default => $image,
-            };
-        }
+    $orientation = gallery_exif_orientation($source, $mime);
+    if ($orientation > 1 && function_exists('imagerotate')) {
+        $image = match ($orientation) {
+            3, 4 => imagerotate($image, 180, 0) ?: $image,
+            5, 6 => imagerotate($image, -90, 0) ?: $image,
+            7, 8 => imagerotate($image, 90, 0) ?: $image,
+            default => $image,
+        };
     }
 
     // Palette-Bilder (GIF, indizierte PNGs) kann imagewebp() nicht schreiben:
