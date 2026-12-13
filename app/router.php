@@ -99,6 +99,13 @@ if ($path === '/lang/switch') {
         exit;
     }
 
+    // Aus der Suche heraus bleibt man in der Suche und nimmt den Begriff mit.
+    if ($view === 'suche') {
+        $q = trim((string)($_GET['q'] ?? ''));
+        redirect(url(search_path_for($to) . ($q !== '' ? '?q=' . rawurlencode($q) : '')));
+        exit;
+    }
+
     redirect(url($redirectSlug));
     exit;
 }
@@ -235,6 +242,14 @@ if ($path === '/fluss') {
 // Der Link entsteht im Editor; ohne gueltigen Schluessel bleibt es bei 404.
 if (preg_match('#^/vorschau/([a-z0-9][a-z0-9-]*)/?$#', $path, $m)) {
     show_preview($m[1]);
+    exit;
+}
+
+// Suche: /suche (deutsch) und /search (englisch) sind gleichwertig. Der Pfad
+// steht vor der generischen Seiten-Weiterleitung, damit eine Seite mit dem
+// Slug "suche" nicht die Suche ueberschreibt (und umgekehrt).
+if ($path === '/suche' || $path === '/search') {
+    show_search(trim($path, '/'));
     exit;
 }
 
@@ -581,6 +596,63 @@ function show_preview(string $slug): void
         return;
     }
     render(theme_path('site', 'page'), $data, theme_path('site', 'layout'));
+}
+
+/**
+ * Suche im Frontend.
+ *
+ * $slug ist der aufgerufene Pfad ("suche" oder "search"). Ist die Suche
+ * abgeschaltet, gehoert der Pfad einer gleichnamigen Seite – so kann niemand
+ * eine bestehende Seite durch die Routen-Regel verdecken.
+ */
+function show_search(string $slug = ''): void
+{
+    $settings = read_settings();
+    $menus = read_menus();
+    if (!search_enabled()) {
+        $pages = read_pages();
+        if ($slug !== '' && isset($pages[$slug]) && is_array($pages[$slug])) {
+            show_page($slug);
+            return;
+        }
+        http_response_code(404);
+        render(theme_path('site', '404'), ['settings' => $settings, 'menus' => $menus], theme_path('site', 'layout'));
+        return;
+    }
+    $lang = current_lang();
+    $query = trim((string)($_GET['q'] ?? ''));
+    // Sehr lange Eingaben bringen keine besseren Treffer und kosten nur Zeit.
+    $query = search_substr($query, 0, 120);
+    $terms = search_terms($query);
+    $candidates = search_candidates($lang);
+    $results = $terms !== [] ? search_pages($candidates, $lang, $terms) : [];
+    // Treffer in anderen Sprachen: Wer auf Deutsch sucht, waehrend die
+    // Information nur auf Englisch steht, soll das sehen und wechseln koennen.
+    $otherHits = [];
+    if ($terms !== [] && $results === []) {
+        foreach (available_langs() as $other) {
+            $other = (string)$other;
+            if ($other === $lang) {
+                continue;
+            }
+            $count = count(search_pages(search_candidates($other), $other, $terms, 500));
+            if ($count > 0) {
+                $otherHits[$other] = $count;
+            }
+        }
+    }
+    // Suchergebnisse gehoeren nicht in den Index: Sie entstehen aus einer
+    // Eingabe und sind fuer Suchmaschinen nur eine leere Seite.
+    header('X-Robots-Tag: noindex');
+    render(theme_path('site', 'search'), [
+        'settings' => $settings,
+        'menus' => $menus,
+        'searchQuery' => $query,
+        'searchTerms' => $terms,
+        'searchResults' => $results,
+        'searchTotal' => count($candidates),
+        'searchOtherHits' => $otherHits,
+    ], theme_path('site', 'layout'));
 }
 
 function show_river(): void
@@ -1688,6 +1760,9 @@ function handle_admin_settings_save(): void
     $settings['show_page_title'] = isset($_POST['show_page_title']);
     // Nach-oben-Knopf im Frontend: reine Darstellung, standardmaessig an.
     $settings['to_top_enabled'] = isset($_POST['to_top_enabled']);
+    // Suche im Frontend: eigener Schalter, weil nicht jede Installation eine
+    // Suchseite im Menue haben will. Standard ist aus.
+    $settings['search_enabled'] = isset($_POST['search_enabled']);
     $settings['cookie_banner_enabled'] = isset($_POST['cookie_banner_enabled']);
     $settings['dark_mode'] = ((string)($_POST['dark_mode'] ?? '0') === '1');
     // Offline-Schalter: Checkbox ohne verstecktes Feld, fehlt sie, ist die

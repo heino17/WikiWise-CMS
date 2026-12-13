@@ -155,6 +155,16 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             <p class="hint settings-to-top-hint"><?= e(t('to_top_hint')) ?></p>
         </div>
 
+        <div class="settings-row settings-row-search">
+            <label class="switch-label settings-search"><?= e(t('search_enabled')) ?>
+                <span class="switch">
+                    <input type="checkbox" name="search_enabled" id="search_enabled" value="1" <?= !empty($settings['search_enabled']) ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
+            <p class="hint settings-search-hint"><?= e(t('search_enabled_hint')) ?></p>
+        </div>
+
         <div class="settings-row">
             <label><?= e(t('theme')) ?>
                 <select name="theme">
