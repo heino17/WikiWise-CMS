@@ -7,6 +7,17 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.23.1] – 2026-12-13
+
+### Behoben
+
+- **Galerie-Upload konnte leere Bilddateien anlegen.** `imagewebp()` kann
+  Palette-Bilder (GIF, indizierte PNGs) nicht schreiben, meldet aber Erfolg –
+  das Ergebnis war eine 0-Byte-Datei. Solche Bilder werden nun vorher in
+  Echttfarben umgewandelt; zusätzlich gilt ein Schreibvorgang nur als
+  gelungen, wenn die Datei tatsächlich Inhalt hat (sonst PNG/JPEG als
+  Ausweichformat).
+
 ## [1.23.0] – 2026-12-13
 
 ### Hinzugefügt
