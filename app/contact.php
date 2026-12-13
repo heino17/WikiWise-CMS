@@ -307,6 +307,37 @@ function contact_message_replies(array $message): array
     return array_values(array_filter($replies, static fn($r): bool => is_array($r)));
 }
 
+/**
+ * Ziel des Datenschutz-Links.
+ *
+ * Ein Pfad wie `/datenschutzerklaerung` meint die Seite in dieser
+ * Installation, nicht auf dem Serverdach: Liegt das CMS in einem Unterordner
+ * (`/cms-wikiwise`), sucht der Browser bei einem nackten `/…` sonst eine
+ * Ebene zu hoch. Vollstaendige Adressen, protokollrelative Angaben und
+ * Anker bleiben unveraendert.
+ */
+function contact_privacy_href(string $value): string
+{
+    $value = trim($value);
+    if ($value === '') {
+        return '';
+    }
+    if (preg_match('~^([a-z][a-z0-9+.-]*:|//|#)~i', $value)) {
+        return $value;
+    }
+    // Wer den Unterordner schon mitgetippt hat, bekommt ihn nicht doppelt.
+    $basePath = rtrim(str_replace('\\', '/', dirname((string)($_SERVER['SCRIPT_NAME'] ?? '/index.php'))), '/');
+    if ($basePath !== '' && $basePath !== '/') {
+        if ($value === $basePath) {
+            return url('');
+        }
+        if (str_starts_with($value, $basePath . '/')) {
+            return url(substr($value, strlen($basePath) + 1));
+        }
+    }
+    return url($value);
+}
+
 function contact_message_delete(string $id): bool
 {
     $messages = contact_messages();

@@ -12,6 +12,9 @@ $state = contact_form_state();
 $errors = $state['errors'];
 $old = $state['old'];
 $privacyUrl = trim((string)($settings['contact_privacy_url'] ?? ''));
+// Ein Pfad gilt fuer diese Installation: Der Link muss den Unterordner
+// mitnehmen (/cms-wikiwise/datenschutz statt /datenschutz).
+$privacyHref = $privacyUrl !== '' ? contact_privacy_href($privacyUrl) : '';
 $formTs = contact_form_timestamp();
 
 $value = static function (string $key) use ($old): string {
@@ -98,7 +101,7 @@ $describedBy = static function (string $key) use ($errors): string {
                 <span>
                     <?php if ($privacyUrl !== ''): ?>
                         <?= e(t('contact_privacy_before')) ?>
-                        <a href="<?= e($privacyUrl) ?>" target="_blank" rel="noopener"><?= e(t('contact_privacy_link')) ?></a><?= e(t('contact_privacy_after')) ?>
+                        <a href="<?= e($privacyHref) ?>" target="_blank" rel="noopener"><?= e(t('contact_privacy_link')) ?></a><?= e(t('contact_privacy_after')) ?>
                     <?php else: ?>
                         <?= e(t('contact_privacy_plain')) ?>
                     <?php endif; ?>
