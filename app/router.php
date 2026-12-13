@@ -636,6 +636,20 @@ function dashboard_data(): array
     $installSize = install_size();
     $snapshotCount = function_exists('backup_list_snapshots') ? count(backup_list_snapshots()) : 0;
 
+    // Anmeldeprotokoll: nur fuer Admins. Gelesen wird die kleine
+    // Protokolldatei, die ohnehin hoechstens 500 Eintraege haelt.
+    $securityInfo = null;
+    if ((current_user()['role'] ?? '') === 'admin' && function_exists('login_log_stats')) {
+        $securityEntries = login_log_entries();
+        $securityStats = login_log_stats($securityEntries);
+        $securityInfo = [
+            'fails_24h' => (int)($securityStats['fails_24h'] ?? 0),
+            'last_ok' => is_array($securityStats['last_ok'] ?? null) ? $securityStats['last_ok'] : null,
+            'blocked' => count(login_blocked_entries()),
+            'total' => count($securityEntries),
+        ];
+    }
+
     $serverInfo = null;
     if ((current_user()['role'] ?? '') === 'admin') {
         $freeBytes = @disk_free_space(DATA_DIR);
@@ -690,6 +704,7 @@ function dashboard_data(): array
         'upload_count' => $uploadCount,
         'install_size' => $installSize,
         'snapshot_count' => $snapshotCount,
+        'security_info' => $securityInfo,
         'server_info' => $serverInfo,
         'settings' => $settings,
         'recent' => array_slice($pages, 0, 5, true),

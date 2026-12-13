@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.17.0
+- **Version:** 1.18.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -131,6 +131,7 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 - **Benutzer:** Anzahl, Link zur Benutzerverwaltung.
 - **Postfach** (nur Admin): ungelesene Nachrichten als große Zahl, dazu Gesamtzahl und Spam-Anteil; Link „Postfach öffnen“. Die Karte erscheint, sobald das Kontaktformular aktiv ist oder Nachrichten vorliegen.
 - **Gesamtgröße:** Summe aller Dateien im Projektordner (ohne `.git`), dazu Dateizahl und Upload-Anteil; Knopf „↻ Neu messen“. Der Wert wird 10 Minuten zwischengespeichert (`data/install-size.json`) und nach Uploads, Löschungen und Snapshots verworfen – so misst das Dashboard nicht bei jedem Aufruf den ganzen Ordner. Bei unlesbaren Unterordnern erscheint „teilweise (Ordner nicht lesbar)“.
+- **Sicherheit** (nur Admin): Fehlversuche der letzten 24 Stunden als große Zahl, dazu die letzte Anmeldung mit Benutzername und „vor 2 Std.“ sowie gerade gesperrte Zugänge; Link „Anmeldungen ansehen“. Sobald es Fehlversuche oder eine Sperre gibt, färben sich Zahl und Rahmen rot (`has-fails`). Die Karte steht hinter „Gesamtgröße“.
 - **Demo-Inhalte** (nur Admin): Demo-Archiv wählen oder hochladen. Lässt sich unter Einstellungen → Extras ausblenden.
 
 **Server & PHP-Umgebung (nur Admin)**
@@ -141,7 +142,7 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 - Schreibbarkeit von `data/` und `data/uploads/`, freier Speicherplatz
 - Verfügbare Erweiterungen: `zip`, `fileinfo`, `mbstring`, `dom`, `gd` (✓/✗)
 
-Die Admin-Sidebar zeigt: Dashboard, Seiten, (Admin:) Menüs, Benutzer, Dateien, Einstellungen, Sicherung, „Seite ansehen“, Logout, Sprachumschalter und den Hell/Dunkel-Umschalter.
+Die Admin-Sidebar zeigt: Dashboard, Seiten, (Admin:) Menüs, Benutzer, Dateien, Postfach (mit Zähler), Einstellungen, Sicherung, Sicherheit, „Seite ansehen“, Logout, Sprachumschalter und den Hell/Dunkel-Umschalter.
 
 Die untere Gruppe sitzt immer am unteren Rand der Sidebar, auch ohne Navigation (Installation, Login). Reihenfolge von oben nach unten: **Farbwelt- und Hell/Dunkel-Umschalter** (mit Abmelden), **Sprachumschalter**, ganz unten die **Versionsnummer**. Lange Navigationslisten scrollen dazwischen.
 

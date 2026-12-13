@@ -368,6 +368,9 @@ return [
     'security_clear_failed' => 'The log could not be cleared.',
     'security_retention' => 'Retention: %d days, at most %d entries. The IP address is stored only as a hash.',
     'security_more_entries' => 'Showing the latest %d of %d entries.',
+    'security_open' => 'View sign-ins',
+    'security_card_blocked' => '%d sign-in blocked right now',
+    'security_card_blocked_plural' => '%d sign-ins blocked right now',
     // System page
     'page_system_title' => 'System page',
     'page_system_short' => 'Contact',

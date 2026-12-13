@@ -111,6 +111,37 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
             <button type="submit" class="card-refresh" title="<?= e(t('install_size_refresh_hint')) ?>"><span aria-hidden="true">↻</span> <?= e(t('install_size_refresh')) ?></button>
         </form>
     </div>
+
+    <?php
+    // Sicherheit: Fehlversuche der letzten 24 Stunden, gesperrte Zugaenge und
+    // die letzte Anmeldung. Rot eingefaerbt, sobald etwas auffaellig ist.
+    $sec = is_array($security_info ?? null) ? $security_info : null;
+    $secFails = $sec !== null ? (int)($sec['fails_24h'] ?? 0) : 0;
+    $secBlocked = $sec !== null ? (int)($sec['blocked'] ?? 0) : 0;
+    $secLastOk = $sec !== null && is_array($sec['last_ok'] ?? null) ? $sec['last_ok'] : null;
+    $secAlarm = $secFails > 0 || $secBlocked > 0;
+    ?>
+    <?php if ($sec !== null): ?>
+        <div class="card card-security<?= $secAlarm ? ' has-fails' : '' ?>">
+            <div class="card-num"><?= $secFails ?></div>
+            <div class="card-label"><?= e(t('security_fails_24h')) ?></div>
+            <div class="card-meta">
+                <?php if ($secLastOk !== null && (string)($secLastOk['user'] ?? '') !== ''): ?>
+                    <?= e(t('security_last_ok')) ?>: <?= e((string)$secLastOk['user']) ?> · <?= e(login_log_age($secLastOk)) ?>
+                <?php else: ?>
+                    <?= e(t('security_no_login_yet')) ?>
+                <?php endif; ?>
+            </div>
+            <div class="card-meta">
+                <?php if ($secBlocked > 0): ?>
+                    <?= e(sprintf(t($secBlocked === 1 ? 'security_card_blocked' : 'security_card_blocked_plural'), $secBlocked)) ?>
+                <?php else: ?>
+                    <?= e(t('security_blocked_none')) ?>
+                <?php endif; ?>
+            </div>
+            <a href="<?= e(url('admin/security')) ?>"><?= e(t('security_open')) ?></a>
+        </div>
+    <?php endif; ?>
 </div>
 
 <?php // Demo-Karte nur zeigen, wenn die Demo-Funktion in den Einstellungen aktiv ist. ?>

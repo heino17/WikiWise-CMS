@@ -7,6 +7,20 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.18.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Dashboard-Karte „Sicherheit“** (nur Admins, hinter „Gesamtgröße“):
+  Fehlversuche der letzten 24 Stunden, letzte Anmeldung mit Benutzername und
+  relativem Zeitpunkt, gerade gesperrte Zugänge und ein Link zur
+  Sicherheitsseite. Bei Fehlversuchen oder einer Sperre färben sich Zahl und
+  Rahmen rot.
+
+### Ergänzt
+
+- Die Doku zur Admin-Sidebar nennt jetzt Postfach und Sicherheit.
+
 ## [1.17.0] – 2026-12-13
 
 ### Hinzugefügt
