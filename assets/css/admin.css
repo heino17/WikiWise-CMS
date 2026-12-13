@@ -1401,6 +1401,11 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 
 /* Dashboard-Karte Postfach */
 .card-messages.has-unread .card-num { color: var(--accent-color, #b8860b); }
+/* Sicherheits-Karte: unauffaellig, solange nichts passiert ist. Sobald
+   Fehlversuche oder eine Sperre im Spiel sind, faerbt sich Zahl und Rahmen
+   wie in der Sicherheitsseite. */
+.card-security.has-fails { border-color: var(--danger-color, #c0392b); }
+.card-security.has-fails .card-num { color: var(--danger-color, #c0392b); }
 
 @media (max-width: 670px) {
     .messages-toolbar { flex-direction: column; align-items: stretch; }

@@ -377,6 +377,9 @@ return [
     'security_clear_failed' => 'Das Protokoll konnte nicht geleert werden.',
     'security_retention' => 'Aufbewahrung: %d Tage, höchstens %d Einträge. Die IP-Adresse steht nur als Hash darin.',
     'security_more_entries' => 'Gezeigt werden die letzten %d von %d Einträgen.',
+    'security_open' => 'Anmeldungen ansehen',
+    'security_card_blocked' => '%d Zugang gerade gesperrt',
+    'security_card_blocked_plural' => '%d Zugänge gerade gesperrt',
     // Systemseite
     'page_system_title' => 'Systemseite',
     'page_system_short' => 'Kontakt',
