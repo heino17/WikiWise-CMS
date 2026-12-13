@@ -231,6 +231,13 @@ if ($path === '/fluss') {
     exit;
 }
 
+// Vorschau-Link: zeigt eine Seite auch als Entwurf, wenn der Schluessel passt.
+// Der Link entsteht im Editor; ohne gueltigen Schluessel bleibt es bei 404.
+if (preg_match('#^/vorschau/([a-z0-9][a-z0-9-]*)/?$#', $path, $m)) {
+    show_preview($m[1]);
+    exit;
+}
+
 // Public routes
 if ($path === '/' || $path === '') {
     $lang = current_lang();
@@ -333,6 +340,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
     }
     if ($sub === 'pages/delete') {
         handle_admin_page_delete();
+        exit;
+    }
+    if ($sub === 'pages/preview') {
+        handle_admin_page_preview_link();
         exit;
     }
     if ($sub === 'tags') {
@@ -530,6 +541,45 @@ function show_page(string $slug): void
         'settings' => $settings,
         'menus' => $menus,
     ], theme_path('site', 'layout'));
+}
+
+/**
+ * Seite über einen Vorschau-Link zeigen. Bewusst ohne Statusprüfung – genau
+ * das ist der Zweck –, aber nur mit passendem Schlüssel, ohne Suchmaschinen
+ * (`noindex`) und ohne Zwischenspeicher.
+ */
+function show_preview(string $slug): void
+{
+    header('X-Robots-Tag: noindex, nofollow');
+    header('Cache-Control: no-store, max-age=0');
+    $settings = read_settings();
+    $pages = read_pages();
+    $page = $pages[$slug] ?? null;
+    $given = (string)($_GET['t'] ?? '');
+    if (!is_array($page) || !preview_token_matches($slug, $given)) {
+        http_response_code(404);
+        render(theme_path('site', '404'), ['settings' => $settings], theme_path('site', 'layout'));
+        return;
+    }
+    // Formulare (Kontaktseite) werden in der Vorschau nicht abgeschickt: Sonst
+    // verschickte ein Test am Entwurf schon echte Mails.
+    if (is_post()) {
+        redirect(url('vorschau/' . rawurlencode($slug) . '?t=' . rawurlencode($given)));
+        return;
+    }
+    $menus = read_menus();
+    $data = [
+        'page' => $page,
+        'settings' => $settings,
+        'menus' => $menus,
+        'previewMode' => true,
+        'previewSlug' => $slug,
+    ];
+    if ((string)($page['system'] ?? '') === WW_CONTACT_SYSTEM && contact_enabled()) {
+        render(theme_path('site', 'contact'), $data, theme_path('site', 'layout'));
+        return;
+    }
+    render(theme_path('site', 'page'), $data, theme_path('site', 'layout'));
 }
 
 function show_river(): void
@@ -886,11 +936,13 @@ function handle_admin_page_form(): void
     if ($slug !== '' && isset($pages[$slug])) {
         $page = $pages[$slug];
     }
+    $previewToken = $page !== null ? preview_token((string)($page['slug'] ?? '')) : '';
     render(theme_path('admin', 'page_form'), [
         'page' => $page,
         'pages' => $pages,
         'settings' => read_settings(),
         'menus' => read_menus(),
+        'previewLink' => $previewToken !== '' ? preview_url((string)$page['slug']) : '',
     ], theme_path('admin', 'layout'));
 }
 
@@ -1014,6 +1066,15 @@ function handle_admin_page_save(): void
         : normalize_tags($existingPage['tags'] ?? []);
     if ($originalSlug !== '' && $originalSlug !== $slug) {
         unset($pages[$originalSlug]);
+        // Ein verschickter Vorschau-Link haengt am Slug. Beim Umbenennen wandert
+        // er mit, damit er nicht stillschweigend auf eine fremde Seite zeigt.
+        $movedToken = preview_token($originalSlug);
+        if ($movedToken !== '') {
+            preview_token_forget($originalSlug);
+            $store = read_preview_tokens();
+            $store[$slug] = ['token' => $movedToken, 'created' => now_iso()];
+            write_preview_tokens($store);
+        }
     }
     if (isset($pages[$slug]) && $originalSlug !== $slug) {
         flash('error', t('slug_exists'));
@@ -1330,12 +1391,48 @@ function handle_admin_page_delete(): void
     if ($slug !== '' && isset($pages[$slug])) {
         unset($pages[$slug]);
         write_pages($pages);
+        preview_token_forget($slug);
         do_action('page_deleted', $slug);
         flash('success', t('page_deleted'));
     } else {
         flash('error', t('page_not_found'));
     }
     redirect(url('admin/pages'));
+}
+
+/**
+ * Vorschau-Link einer Seite erzeugen, erneuern oder entziehen. Der Link selbst
+ * ist keine Anmeldung: Er zeigt genau diese eine Seite, auch als Entwurf.
+ */
+function handle_admin_page_preview_link(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/pages'));
+        return;
+    }
+    require_csrf();
+    $slug = trim((string)($_POST['slug'] ?? ''));
+    $action = (string)($_POST['action'] ?? 'create');
+    $pages = read_pages();
+    if ($slug === '' || !isset($pages[$slug])) {
+        flash('error', t('page_not_found'));
+        redirect(url('admin/pages'));
+        return;
+    }
+    $back = url('admin/pages/edit') . '?slug=' . urlencode($slug);
+    if ($action === 'remove') {
+        preview_token_forget($slug);
+        flash('success', t('preview_link_removed'));
+        redirect($back);
+    }
+    if ($action === 'rotate') {
+        preview_token_rotate($slug);
+        flash('success', t('preview_link_rotated'));
+        redirect($back);
+    }
+    preview_token_ensure($slug);
+    flash('success', t('preview_link_created'));
+    redirect($back);
 }
 
 function handle_admin_users(): void

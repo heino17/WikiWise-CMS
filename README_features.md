@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.19.1
+- **Version:** 1.20.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -201,6 +201,18 @@ Mit der Tastatur ist der erste Stopp der Sprunglink „Zum Inhalt springen“. O
 - Neue Seiten ohne Reihenfolge bekommen `max + 10`.
 
 **Vorschau / Bearbeiten im Frontend:** Angemeldete Nutzer sehen Entwürfe und einen Link „Seite bearbeiten“ am Seitenende.
+
+### Vorschau-Link für Entwürfe
+Im Editor, zwischen Schlagworten und Inhalt, sitzt eine eigene Box **Vorschau-Link**. Sie gilt nur für die gerade bearbeitete Seite.
+
+- **Vorschau-Link erzeugen** legt einen zufälligen Schlüssel an; der Link lautet `/vorschau/<slug>?t=<schlüssel>`.
+- Wer den Link hat, sieht die Seite **auch als Entwurf** – ohne Anmeldung. Das ist der Sinn: Abnahme durch Kollegen, Kunden oder Freunde, bevor veröffentlicht wird.
+- Die Seite trägt dann oben ein farbiges Band **Vorschau** mit dem Hinweis, dass sie nicht öffentlich ist. Zusätzlich sendet sie `X-Robots-Tag: noindex` und `Cache-Control: no-store`; Suchmaschinen nehmen sie nicht auf, Zwischenspeicher gibt es keinen.
+- **Kopieren** legt den Link in die Zwischenablage (auf `http://` ohne `localhost` markiert der Knopf das Feld, dann Strg+C). **Öffnen** zeigt die Vorschau in einem neuen Tab.
+- **Neuen Link erzeugen** ersetzt den Schlüssel – bereits verschickte Links funktionieren danach nicht mehr. **Link entziehen** löscht ihn ganz.
+- Beim **Umbenennen** des Slugs wandert der Schlüssel mit; beim **Löschen** der Seite verschwindet er.
+- Die Schlüssel liegen in `data/preview.json` (nicht in `pages.json`, damit sie nicht in Seiten-Exporte oder Demo-Archive geraten) und sind von Sicherungen ausgenommen.
+- Formulare, etwa die Kontaktseite, verschickt die Vorschau **nicht** – ein Testklick am Entwurf löst keine Mail aus. Ein neuer Entwurf bekommt den Link erst nach dem ersten Speichern.
 
 ---
 

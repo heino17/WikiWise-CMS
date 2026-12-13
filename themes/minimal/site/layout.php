@@ -125,6 +125,12 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
 ?>
 <body class="<?= e($bodyClass) ?>" style="<?= e($bodyStyle) ?>">
 <a class="skip-link" href="#main"><?= e(t('skip_to_content')) ?></a>
+<?php if (!empty($previewMode)): ?>
+<div class="preview-banner" role="status">
+    <strong><?= e(t('preview_banner_title')) ?></strong>
+    <span><?= e(t('preview_banner_text')) ?></span>
+</div>
+<?php endif; ?>
 <?php if ($hasBg): ?>
 <div class="sw-bg-bild" style="background-image: url('<?= e(url('data/uploads/' . $bgImage)) ?>');"></div>
 <div class="sw-bg-schleier" style="opacity: <?= e((string)((100 - $bgOpacity) / 100)) ?>;"></div>
