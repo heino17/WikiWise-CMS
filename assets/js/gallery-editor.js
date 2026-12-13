@@ -38,7 +38,7 @@
     var editor = null;
     var editingNode = null;
     var busy = false;
-    var webpSupported = null;
+    var webpSafe = null;
     // Einmal verkleinerte Bibliotheksbilder: Adresse -> fertiger Eintrag.
     // Sonst legt jeder weitere Klick auf dasselbe grosse Bild eine neue
     // Kopie in data/uploads ab.
@@ -73,19 +73,91 @@
             .replace(/"/g, '&quot;');
     }
 
-    function supportsWebp() {
-        if (webpSupported !== null) {
-            return webpSupported;
+    // WebP ist klein und kann Transparenz – aber nicht jeder Browser kodiert
+    // es richtig. Firefox 153 zum Beispiel schreibt einen Rotstich und einen
+    // halb durchsichtigen Alpha-Kanal in die Datei. Deshalb einmal eine
+    // winzige graue Flaeche kodieren, wieder einlesen und die Farbe
+    // vergleichen: Stimmt sie nicht, bleibt es bei JPEG bzw. PNG.
+    function decodeBlob(blob) {
+        return new Promise(function (resolve, reject) {
+            if (typeof createImageBitmap === 'function') {
+                createImageBitmap(blob).then(resolve, reject);
+                return;
+            }
+            var url = URL.createObjectURL(blob);
+            var image = new Image();
+            image.onload = function () {
+                URL.revokeObjectURL(url);
+                resolve(image);
+            };
+            image.onerror = function () {
+                URL.revokeObjectURL(url);
+                reject(new Error('decode'));
+            };
+            image.src = url;
+        });
+    }
+
+    function webpIsSafe() {
+        if (webpSafe) {
+            return webpSafe;
         }
+        webpSafe = (async function () {
+            try {
+                var canvas = document.createElement('canvas');
+                canvas.width = 16;
+                canvas.height = 16;
+                var context = canvas.getContext('2d');
+                if (!context) {
+                    return false;
+                }
+                context.fillStyle = 'rgb(120, 120, 120)';
+                context.fillRect(0, 0, 16, 16);
+                // Umweg ueber ein PNG: So laeuft auch das Dekodieren und
+                // Zeichnen eines Bildes durch, nicht nur eine Farbflaeche.
+                var image = await loadImage(canvas.toDataURL('image/png'));
+                context.clearRect(0, 0, 16, 16);
+                context.drawImage(image, 0, 0, 16, 16);
+                var blob = await toBlob(canvas, 'image/webp', 0.9);
+                if (!blob || blob.type !== 'image/webp') {
+                    return false;
+                }
+                var decoded = await decodeBlob(blob);
+                var probe = document.createElement('canvas');
+                probe.width = 16;
+                probe.height = 16;
+                var probeContext = probe.getContext('2d');
+                if (!probeContext) {
+                    return false;
+                }
+                probeContext.drawImage(decoded, 0, 0, 16, 16);
+                var pixel = probeContext.getImageData(6, 6, 1, 1).data;
+                return Math.abs(pixel[0] - 120) <= 6
+                    && Math.abs(pixel[1] - 120) <= 6
+                    && Math.abs(pixel[2] - 120) <= 6
+                    && pixel[3] >= 250;
+            } catch (error) {
+                return false;
+            }
+        })();
+        return webpSafe;
+    }
+
+    // Hat das Bild wirklich durchsichtige Stellen? Nur dann braucht es PNG;
+    // ein Foto ohne Transparenz wird als JPEG kleiner.
+    function hasAlphaPixels(context, width, height) {
         try {
-            var canvas = document.createElement('canvas');
-            canvas.width = 1;
-            canvas.height = 1;
-            webpSupported = canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+            var data = context.getImageData(0, 0, width, height).data;
+            var step = 4 * Math.max(1, Math.floor(Math.min(width, height) / 80));
+            for (var i = 3; i < data.length; i += step) {
+                if (data[i] < 250) {
+                    return true;
+                }
+            }
         } catch (error) {
-            webpSupported = false;
+            return false;
         }
-        return webpSupported;
+        return false;
     }
 
     function toBlob(canvas, type, quality) {
@@ -142,7 +214,7 @@
             // WebP ist deutlich kleiner als JPEG und kann Transparenz.
             var blob = null;
             var extension = '.jpg';
-            if (supportsWebp()) {
+            if (await webpIsSafe()) {
                 blob = await toBlob(canvas, 'image/webp', 0.82);
                 if (blob && blob.type === 'image/webp') {
                     extension = '.webp';
@@ -151,8 +223,11 @@
                 }
             }
             if (!blob) {
-                var keepAlpha = /^image\/(png|gif|webp)$/.test(file.type || '');
-                if (keepAlpha && !supportsWebp()) {
+                // PNG nur bei echten durchsichtigen Stellen, sonst JPEG:
+                // Ein Foto als PNG waere ein Vielfaches groesser.
+                var keepAlpha = /^image\/(png|gif|webp)$/.test(file.type || '')
+                    && hasAlphaPixels(context, targetWidth, targetHeight);
+                if (keepAlpha) {
                     blob = await toBlob(canvas, 'image/png');
                     extension = '.png';
                 } else {

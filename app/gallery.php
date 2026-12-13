@@ -194,6 +194,36 @@ function gallery_assets(): string
 }
 
 /**
+ * Liegt diese Datei schon im Upload-Ordner?
+ *
+ * Beim wiederholten Einfuegen desselben Bibliotheksbildes laedt der Browser
+ * die verkleinerte Fassung jedes Mal neu hoch – ohne diesen Vergleich
+ * haeufen sich identische Dateien. Rueckgabe: Name der vorhandenen Datei
+ * oder null.
+ */
+function gallery_same_file_exists(string $path): ?string
+{
+    $bytes = (int)@filesize($path);
+    $hash = @hash_file('sha256', $path);
+    if ($bytes <= 0 || $hash === false) {
+        return null;
+    }
+    $self = basename($path);
+    foreach (glob(DATA_DIR . '/uploads/*') ?: [] as $existing) {
+        if (!is_file($existing) || basename($existing) === $self) {
+            continue;
+        }
+        if ((int)@filesize($existing) !== $bytes) {
+            continue;
+        }
+        if (@hash_file('sha256', $existing) === $hash) {
+            return basename($existing);
+        }
+    }
+    return null;
+}
+
+/**
  * Nimmt ein Bild fuer die Galerie entgegen und antwortet mit JSON.
  *
  * Aufgerufen aus dem Editor-Dialog. Erlaubt sind nur Bilder (kein PDF, kein
@@ -281,6 +311,16 @@ function gallery_handle_upload(): void
         // Verkleinern war noetig, hat aber nicht geklappt. Das Original darf
         // dann nicht in die Galerie: Es waere zu gross oder falsch gedreht.
         $fail(t('gallery_upload_resize_failed'), 500);
+    }
+
+    // Doppelte Dateien vermeiden: Liegt dieselbe Datei schon im Ordner, bleibt
+    // die vorhandene stehen und die neue wird verworfen. Die Seiten verweisen
+    // dann alle auf eine Datei.
+    $alreadyThere = gallery_same_file_exists($path);
+    if ($alreadyThere !== null) {
+        @unlink($path);
+        $name = $alreadyThere;
+        $path = $uploadDir . '/' . $alreadyThere;
     }
 
     $bytes = (int)@filesize($path);

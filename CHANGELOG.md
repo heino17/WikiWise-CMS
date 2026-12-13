@@ -7,6 +7,23 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.25.3] – 2026-12-13
+
+### Behoben
+
+- **Rotstich bei verkleinerten Bildern.** Firefox 153 schreibt beim Kodieren
+  von Canvas-Bildern ein WebP mit Magenta-Stich und einem halb durchsichtigen
+  Alphakanal – eine graue Katze wurde pink, obwohl die Vorlage stimmte. Der
+  Galerie-Dialog prüft den WebP-Schreiber jetzt einmal mit einer winzigen
+  grauen Fläche (als PNG hinein, zeichnen, als WebP kodieren, wieder einlesen
+  und die Farbe vergleichen). Stimmt sie nicht, wird JPEG genommen; bei
+  wirklich durchsichtigen Stellen PNG. Ob ein Bild Transparenz hat, wird dafür
+  an den Pixeln geprüft statt an der Dateiendung.
+- **Doppelte Dateien in `data/uploads`.** Wird dieselbe Datei noch einmal
+  hochgeladen – etwa dasselbe große Bibliotheksbild in einem neuen Dialog –,
+  legt der Server keine zweite Kopie an, sondern verweist auf die vorhandene.
+  Verglichen werden Dateigröße und SHA-256.
+
 ## [1.25.2] – 2026-12-13
 
 ### Behoben
