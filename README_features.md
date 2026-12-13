@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.24.1
+- **Version:** 1.25.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -253,6 +253,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 **Bildergalerie (Toolbar-Knopf „Bildergalerie“, direkt hinter „Bild“)**
 - Eigener Dialog: Bilder per Dateiauswahl oder Drag & Drop aufnehmen oder aus der Medienbibliothek wählen.
+- **Bibliotheksbilder gelten genauso.** Ist ein Bild aus der Medienbibliothek größer als 1920 × 1080, holt der Dialog es einmal, verkleinert es im Browser und legt die kleinere Fassung ab. Innerhalb desselben Dialogs wird diese Kopie wiederverwendet, statt sie erneut anzulegen.
 - **Verkleinerung schon im Browser** auf höchstens **1920 × 1080 Pixel**, proportional und ohne Beschnitt; zusätzlich wird die Datei handlich (Ziel unter 900 KB). Ein 14-MB-Kamerafoto landet so mit wenigen hundert Kilobyte in `data/uploads/`.
 - **Was schon passt, bleibt unangetastet.** Liegt ein Bild innerhalb dieser Grenzen und ist es keine Drehung aus dem EXIF-Kopf nötig, wird die Datei Byte für Byte übernommen. Animation (GIF), Farbpalette und die Qualität aus dem Browser bleiben erhalten, und es wird nichts doppelt kodiert.
 - **Serverseitig dasselbe Limit** als Sicherheitsnetz, sofern PHP die Erweiterung **GD** hat. Ein großes Foto darf also direkt hochgeladen werden – der Server bringt es selbst auf 1920 × 1080. Ohne GD wird das vorverkleinerte Bild unverändert gespeichert; die Antwort meldet das ehrlich (`server_resize: false`).

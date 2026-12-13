@@ -39,6 +39,10 @@
     var editingNode = null;
     var busy = false;
     var webpSupported = null;
+    // Einmal verkleinerte Bibliotheksbilder: Adresse -> fertiger Eintrag.
+    // Sonst legt jeder weitere Klick auf dasselbe grosse Bild eine neue
+    // Kopie in data/uploads ab.
+    var shrunkCache = {};
 
     function label(key, fallback) {
         return labels[key] || fallback || key;
@@ -202,6 +206,56 @@
         return json;
     }
 
+    // Ein Bild aus der Medienbibliothek ist nur ein Verweis auf eine Datei,
+    // die irgendwann anders hochgeladen wurde – vielleicht mit 4000 Pixeln
+    // Kantenlaenge. Dann holt der Dialog das Bild einmal, verkleinert es im
+    // Browser und laedt die kleinere Fassung hoch. Die Galerie verspricht
+    // 1920 x 1080; das soll auch fuer Bibliotheksbilder gelten.
+    async function shrinkLibraryItem(item) {
+        var response = await fetch(item.url, { credentials: 'same-origin' });
+        if (!response.ok) {
+            return false;
+        }
+        var blob = await response.blob();
+        if (!/^image\//.test(blob.type || '')) {
+            return false;
+        }
+        var name = String(item.name || 'bild');
+        if (!/\.[^.]+$/.test(name)) {
+            name += blob.type === 'image/png' ? '.png'
+                : blob.type === 'image/gif' ? '.gif'
+                : blob.type === 'image/webp' ? '.webp' : '.jpg';
+        }
+        var prepared = await prepareFile(new File([blob], name, { type: blob.type }));
+        if (!prepared.shrunk) {
+            return false;
+        }
+        var uploaded = await uploadPrepared(prepared);
+        var index = items.indexOf(item);
+        if (index === -1) {
+            return '';
+        }
+        // Steckt die neue Datei schon in der Liste, bleibt der Eintrag weg.
+        var duplicate = items.some(function (current, position) {
+            return position !== index && current.url === uploaded.location;
+        });
+        if (duplicate) {
+            items.splice(index, 1);
+            return '';
+        }
+        items[index] = {
+            url: uploaded.location,
+            name: uploaded.name,
+            width: uploaded.width,
+            height: uploaded.height,
+            bytes: uploaded.bytes,
+            shrunk: true,
+            caption: item.caption || ''
+        };
+        shrunkCache[item.url] = items[index];
+        return uploaded.location;
+    }
+
     function exists(url) {
         return items.some(function (item) { return item.url === url; });
     }
@@ -227,7 +281,11 @@
         var parts = [];
         if (items.length) {
             parts.push(items.length + ' ' + (items.length === 1 ? label('image', 'Bild') : label('images', 'Bilder')));
-            parts.push(formatBytes(total));
+            // Nur eine Summe nennen, die wir wirklich kennen. Bilder aus einer
+            // bestehenden Galerie tragen keine Dateigroesse im HTML.
+            if (total > 0) {
+                parts.push(formatBytes(total));
+            }
             if (shrunk) {
                 parts.push(shrunk + ' ' + label('shrunk', 'verkleinert'));
             }
@@ -257,13 +315,23 @@
             meta.className = 'ww-gallery-meta';
             var size = document.createElement('span');
             size.className = 'ww-gallery-size';
-            var dims = item.width && item.height ? item.width + ' × ' + item.height + ' · ' : '';
-            size.textContent = dims + formatBytes(item.bytes);
+            var sizeParts = [];
+            if (item.width && item.height) {
+                sizeParts.push(item.width + ' × ' + item.height);
+            }
+            // Ist die Groesse unbekannt (etwa bei Bildern aus einer bestehenden
+            // Galerie), steht hier nur das Mass – "0 B" waere gelogen.
+            if (Number(item.bytes) > 0) {
+                sizeParts.push(formatBytes(item.bytes));
+            }
+            size.textContent = sizeParts.join(' · ');
             if (item.shrunk) {
                 var badge = document.createElement('span');
                 badge.className = 'ww-gallery-badge';
                 badge.textContent = label('shrunk', 'verkleinert');
-                size.appendChild(document.createTextNode(' '));
+                if (size.textContent) {
+                    size.appendChild(document.createTextNode(' '));
+                }
                 size.appendChild(badge);
             }
 
@@ -346,6 +414,61 @@
         refreshMeta();
     }
 
+    // Die eben hinzugefuegte Zeile in den Blick holen. Sonst landet sie bei
+    // einer langen Liste unterhalb des sichtbaren Bereichs und es sieht aus,
+    // als waere nichts passiert.
+    async function shrinkFromLibrary(item) {
+        if (busy) {
+            return;
+        }
+        busy = true;
+        insertButton.disabled = true;
+        setStatus(label('uploading', 'Bild wird geladen …')
+            .replace('{current}', '1')
+            .replace('{total}', '1'));
+        var failure = '';
+        var shrunkUrl = '';
+        try {
+            shrunkUrl = await shrinkLibraryItem(item);
+        } catch (error) {
+            failure = String(error && error.message ? error.message : error);
+        }
+        busy = false;
+        insertButton.disabled = items.length === 0;
+        // renderList baut die Zeilen neu (mit den neuen Massen) und setzt
+        // dabei die Zusammenfassung. Eine Fehlermeldung muss danach kommen,
+        // sonst wuerde sie sofort ueberschrieben.
+        renderList();
+        if (shrunkUrl) {
+            revealRow(shrunkUrl);
+        }
+        if (failure) {
+            setStatus(failure);
+        }
+    }
+
+    function revealRow(url) {
+        if (!list) {
+            return;
+        }
+        var row = null;
+        Array.prototype.forEach.call(list.children, function (node) {
+            if (!row && node.getAttribute('data-url') === url) {
+                row = node;
+            }
+        });
+        if (!row) {
+            return;
+        }
+        var rowBox = row.getBoundingClientRect();
+        var listBox = list.getBoundingClientRect();
+        if (rowBox.top < listBox.top) {
+            list.scrollTop -= listBox.top - rowBox.top;
+        } else if (rowBox.bottom > listBox.bottom) {
+            list.scrollTop += rowBox.bottom - listBox.bottom;
+        }
+    }
+
     function addItem(entry) {
         if (!entry || !entry.url || exists(entry.url)) {
             return false;
@@ -371,6 +494,7 @@
         insertButton.disabled = true;
         var added = 0;
         var failed = 0;
+        var lastUrl = '';
         for (var index = 0; index < list_.length; index++) {
             setStatus(label('uploading', 'Bild wird geladen …')
                 .replace('{current}', String(index + 1))
@@ -388,12 +512,16 @@
                 };
                 if (addItem(entry)) {
                     added++;
+                    lastUrl = entry.url;
                 }
             } catch (error) {
                 failed++;
                 setStatus(String(error && error.message ? error.message : error));
             }
             renderList();
+            if (lastUrl) {
+                revealRow(lastUrl);
+            }
         }
         busy = false;
         insertButton.disabled = items.length === 0;
@@ -510,7 +638,8 @@
             }
         }
         renderList();
-        setStatus('');
+        // renderList schreibt die Zusammenfassung schon; ein zusaetzliches
+        // Leeren liess die Zeile bei bestehenden Galerien leer.
         if (typeof dialog.showModal === 'function') {
             dialog.showModal();
         } else {
@@ -596,9 +725,31 @@
             return;
         }
         var url = button.getAttribute('data-url') || '';
-        if (addItem({ url: url, name: button.getAttribute('data-name') || '' })) {
-            renderList();
+        var known = shrunkCache[url];
+        if (known) {
+            if (addItem({
+                url: known.url,
+                name: known.name,
+                width: known.width,
+                height: known.height,
+                bytes: known.bytes,
+                shrunk: true
+            })) {
+                renderList();
+                revealRow(known.url);
+            }
+            button.blur();
+            return;
+        }
+        var entry = {
+            url: url,
+            name: button.getAttribute('data-name') || '',
+            bytes: Number(button.getAttribute('data-bytes')) || 0
+        };
+        if (addItem(entry)) {
             var added = items[items.length - 1];
+            renderList();
+            revealRow(added.url);
             // Masse nachtragen, sobald das Bild geladen ist – sonst fehlen
             // width/height im eingefuegten HTML und die Seite springt beim
             // Laden.
@@ -607,6 +758,10 @@
                 added.width = probe.naturalWidth;
                 added.height = probe.naturalHeight;
                 renderList();
+                revealRow(added.url);
+                if (added.width > MAX_WIDTH || added.height > MAX_HEIGHT) {
+                    shrinkFromLibrary(added);
+                }
             };
             probe.src = url;
         }
