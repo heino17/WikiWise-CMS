@@ -154,6 +154,7 @@ $defaultEditorConfig = [
         'internalLinks' => true,
         'typography' => true,
         'extras' => true,
+        'gallery' => true,
     ],
     'plugins' => ['lists', 'link', 'image', 'table', 'media', 'code', 'fullscreen', 'help', 'wordcount'],
     'toolbar' => [
@@ -166,6 +167,27 @@ $defaultEditorConfig = [
     'linkLabels' => $editorLangLabels,
     'defaultLang' => $defaultLang,
     'mediaItems' => $editorMediaItems,
+    // Galerie: eigener Dialog mit Bildverkleinerung im Browser. Die Grenzen
+    // stehen in app/gallery.php und koennen per Filter angepasst werden.
+    'galleryUrl' => url('admin/gallery/upload'),
+    'galleryMaxWidth' => gallery_max_width(),
+    'galleryMaxHeight' => gallery_max_height(),
+    'galleryLabels' => [
+        'title' => t('gallery_title'),
+        'type' => t('gallery_upload_type'),
+        'uploading' => t('gallery_uploading'),
+        'upload_failed' => t('gallery_upload_failed'),
+        'upload_done' => t('gallery_upload_done'),
+        'insert' => t('gallery_insert'),
+        'update' => t('gallery_update'),
+        'image' => t('gallery_image'),
+        'images' => t('gallery_images'),
+        'shrunk' => t('gallery_shrunk'),
+        'caption' => t('gallery_caption'),
+        'move_up' => t('gallery_move_up'),
+        'move_down' => t('gallery_move_down'),
+        'remove' => t('gallery_remove'),
+    ],
     'uploadUrl' => url('admin/upload') . '?ajax=1',
     'csrf' => csrf_token(),
 ];
@@ -414,6 +436,7 @@ if ($editorJson === false) {
 </script>
 
 <?php require ROOT . '/' . theme_path('admin', 'editor_media_picker'); ?>
+<?php require ROOT . '/' . theme_path('admin', 'editor_gallery'); ?>
 <script>
 // Vorschau-Link kopieren. clipboard.writeText() gibt es nur im sicheren
 // Kontext (https oder localhost); sonst wird der Text markiert, damit er mit
@@ -442,6 +465,7 @@ if ($editorJson === false) {
 </script>
 <script src="<?= e(url('assets/tinymce/tinymce.min.js')) ?>"></script>
 <script>window.WW_EDITOR_CONFIG = <?= $editorJson ?>;</script>
+<script src="<?= e(url('assets/js/gallery-editor.js')) ?>"></script>
 <script src="<?= e(url('assets/js/admin-editor.js')) ?>"></script>
 <script>
 // Schlagwort-Feld: Die vorhandenen Schlagworte aus dem kommagetrennten Feld

@@ -1,0 +1,630 @@
+// Galerie-Dialog im Seiten-Editor.
+//
+// Warum der Umweg über einen eigenen Dialog: Bilder werden schon im Browser
+// auf 1920 x 1080 und eine handliche Dateigroesse gebracht, bevor sie
+// hochgehen. Ein 12-MB-Foto aus der Kamera wird so zu ein paar hundert
+// Kilobyte – ohne Zusatzsoftware, ohne PHP-Erweiterung. Was danach in den
+// Editor geht, ist reines HTML (div.ww-gallery mit figure/img).
+(function () {
+    'use strict';
+
+    var cfg = window.WW_EDITOR_CONFIG || {};
+    var dialog = document.getElementById('ww-gallery-dialog');
+    if (!dialog) {
+        return;
+    }
+
+    var list = dialog.querySelector('[data-gallery-list]');
+    var empty = dialog.querySelector('[data-gallery-empty]');
+    var countBadge = dialog.querySelector('[data-gallery-count]');
+    var status = dialog.querySelector('[data-gallery-status]');
+    var fileInput = dialog.querySelector('[data-gallery-file]');
+    var dropZone = dialog.querySelector('[data-gallery-drop]');
+    var modeSelect = dialog.querySelector('[data-gallery-mode]');
+    var colsSelect = dialog.querySelector('[data-gallery-cols]');
+    var intervalSelect = dialog.querySelector('[data-gallery-interval]');
+    var colsWrap = dialog.querySelector('[data-gallery-cols-wrap]');
+    var intervalWrap = dialog.querySelector('[data-gallery-interval-wrap]');
+    var insertButton = dialog.querySelector('[data-gallery-insert]');
+    var library = dialog.querySelector('[data-gallery-library]');
+
+    var MAX_WIDTH = Number(cfg.galleryMaxWidth || 1920);
+    var MAX_HEIGHT = Number(cfg.galleryMaxHeight || 1080);
+    // Bis zu dieser Groesse bleibt ein passendes Bild unangetastet: Kein
+    // Neukodieren heisst keine sichtbaren Qualitaetsverluste.
+    var KEEP_BYTES = 420 * 1024;
+    var labels = cfg.galleryLabels || {};
+
+    var items = [];
+    var editor = null;
+    var editingNode = null;
+    var busy = false;
+    var webpSupported = null;
+
+    function label(key, fallback) {
+        return labels[key] || fallback || key;
+    }
+
+    function formatBytes(bytes) {
+        var value = Number(bytes) || 0;
+        if (value < 1024) {
+            return value + ' B';
+        }
+        if (value < 1024 * 1024) {
+            return (value / 1024).toFixed(0) + ' KB';
+        }
+        return (value / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB';
+    }
+
+    function setStatus(text) {
+        if (status) {
+            status.textContent = text || '';
+        }
+    }
+
+    function escapeHtml(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function supportsWebp() {
+        if (webpSupported !== null) {
+            return webpSupported;
+        }
+        try {
+            var canvas = document.createElement('canvas');
+            canvas.width = 1;
+            canvas.height = 1;
+            webpSupported = canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+        } catch (error) {
+            webpSupported = false;
+        }
+        return webpSupported;
+    }
+
+    function toBlob(canvas, type, quality) {
+        return new Promise(function (resolve) {
+            if (typeof canvas.toBlob !== 'function') {
+                resolve(null);
+                return;
+            }
+            canvas.toBlob(function (blob) { resolve(blob); }, type, quality);
+        });
+    }
+
+    function loadImage(url) {
+        return new Promise(function (resolve, reject) {
+            var image = new Image();
+            image.onload = function () { resolve(image); };
+            image.onerror = function () { reject(new Error(label('type', 'Nur Bilder.'))); };
+            image.src = url;
+        });
+    }
+
+    // Bild auf die Galerie-Grenzen bringen. Rueckgabe: Blob, Name, Masse und
+    // ob ueberhaupt etwas geaendert wurde.
+    async function prepareFile(file) {
+        if (!file || !/^image\//.test(file.type || '')) {
+            throw new Error(label('type', 'Nur Bilder.'));
+        }
+        var url = URL.createObjectURL(file);
+        try {
+            var image = await loadImage(url);
+            var width = image.naturalWidth || image.width;
+            var height = image.naturalHeight || image.height;
+            var scale = Math.min(1, MAX_WIDTH / width, MAX_HEIGHT / height);
+            var needsScale = scale < 1;
+            var smallEnough = file.size <= KEEP_BYTES;
+
+            if (!needsScale && smallEnough) {
+                return { blob: file, name: file.name, width: width, height: height, shrunk: false, bytes: file.size };
+            }
+
+            var targetWidth = Math.max(1, Math.round(width * scale));
+            var targetHeight = Math.max(1, Math.round(height * scale));
+            var canvas = document.createElement('canvas');
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
+            var context = canvas.getContext('2d');
+            if (!context) {
+                return { blob: file, name: file.name, width: width, height: height, shrunk: false, bytes: file.size };
+            }
+            context.imageSmoothingEnabled = true;
+            context.imageSmoothingQuality = 'high';
+            context.drawImage(image, 0, 0, targetWidth, targetHeight);
+
+            // WebP ist deutlich kleiner als JPEG und kann Transparenz.
+            var blob = null;
+            var extension = '.jpg';
+            if (supportsWebp()) {
+                blob = await toBlob(canvas, 'image/webp', 0.82);
+                if (blob && blob.type === 'image/webp') {
+                    extension = '.webp';
+                } else {
+                    blob = null;
+                }
+            }
+            if (!blob) {
+                var keepAlpha = /^image\/(png|gif|webp)$/.test(file.type || '');
+                if (keepAlpha && !supportsWebp()) {
+                    blob = await toBlob(canvas, 'image/png');
+                    extension = '.png';
+                } else {
+                    blob = await toBlob(canvas, 'image/jpeg', 0.86);
+                    extension = '.jpg';
+                }
+            }
+            if (!blob) {
+                // Canvas-Ausgabe blockiert: Original nehmen, der Server prueft
+                // die Grenzen noch einmal.
+                return { blob: file, name: file.name, width: width, height: height, shrunk: false, bytes: file.size };
+            }
+
+            var baseName = String(file.name || 'bild').replace(/\.[^.]+$/, '');
+            return {
+                blob: blob,
+                name: baseName + extension,
+                width: targetWidth,
+                height: targetHeight,
+                shrunk: true,
+                bytes: blob.size
+            };
+        } finally {
+            URL.revokeObjectURL(url);
+        }
+    }
+
+    async function uploadPrepared(prepared) {
+        var endpoint = String(cfg.galleryUrl || 'admin/gallery/upload');
+        endpoint += (endpoint.indexOf('?') === -1 ? '?' : '&') + 'ajax=1';
+        var data = new FormData();
+        data.append('file', new File([prepared.blob], prepared.name, { type: prepared.blob.type || 'application/octet-stream' }));
+        data.append('csrf', cfg.csrf || '');
+        data.append('ajax', '1');
+
+        var response = await fetch(endpoint, {
+            method: 'POST',
+            body: data,
+            credentials: 'same-origin',
+            headers: { 'X-Requested-With': 'fetch' }
+        });
+        var json = null;
+        try {
+            json = await response.json();
+        } catch (error) {
+            json = null;
+        }
+        if (!response.ok || !json || !json.location) {
+            throw new Error((json && json.error) || ('HTTP ' + response.status));
+        }
+        return json;
+    }
+
+    function exists(url) {
+        return items.some(function (item) { return item.url === url; });
+    }
+
+    function refreshMeta() {
+        if (countBadge) {
+            countBadge.textContent = String(items.length);
+        }
+        if (empty) {
+            empty.hidden = items.length > 0;
+        }
+        if (insertButton) {
+            insertButton.disabled = items.length === 0 || busy;
+        }
+        if (colsWrap) {
+            colsWrap.hidden = modeSelect.value !== 'grid';
+        }
+        if (intervalWrap) {
+            intervalWrap.hidden = modeSelect.value !== 'slider';
+        }
+        var total = items.reduce(function (sum, item) { return sum + (Number(item.bytes) || 0); }, 0);
+        var shrunk = items.filter(function (item) { return item.shrunk; }).length;
+        var parts = [];
+        if (items.length) {
+            parts.push(items.length + ' ' + (items.length === 1 ? label('image', 'Bild') : label('images', 'Bilder')));
+            parts.push(formatBytes(total));
+            if (shrunk) {
+                parts.push(shrunk + ' ' + label('shrunk', 'verkleinert'));
+            }
+        }
+        setStatus(parts.join(' · '));
+    }
+
+    function renderList(focusUrl, focusField) {
+        if (!list) {
+            return;
+        }
+        list.innerHTML = '';
+        items.forEach(function (item, index) {
+            var row = document.createElement('li');
+            row.className = 'ww-gallery-row';
+            row.setAttribute('data-url', item.url);
+
+            var thumb = document.createElement('span');
+            thumb.className = 'ww-gallery-thumb';
+            var image = document.createElement('img');
+            image.src = item.url;
+            image.alt = '';
+            image.loading = 'lazy';
+            thumb.appendChild(image);
+
+            var meta = document.createElement('span');
+            meta.className = 'ww-gallery-meta';
+            var size = document.createElement('span');
+            size.className = 'ww-gallery-size';
+            var dims = item.width && item.height ? item.width + ' × ' + item.height + ' · ' : '';
+            size.textContent = dims + formatBytes(item.bytes);
+            if (item.shrunk) {
+                var badge = document.createElement('span');
+                badge.className = 'ww-gallery-badge';
+                badge.textContent = label('shrunk', 'verkleinert');
+                size.appendChild(document.createTextNode(' '));
+                size.appendChild(badge);
+            }
+
+            var caption = document.createElement('input');
+            caption.type = 'text';
+            caption.className = 'ww-gallery-caption';
+            caption.value = item.caption || '';
+            caption.placeholder = label('caption', 'Beschriftung (optional)');
+            caption.setAttribute('aria-label', label('caption', 'Beschriftung (optional)'));
+            caption.addEventListener('input', function () {
+                item.caption = caption.value;
+                // Alt-Text live mitziehen, aber ohne die Liste neu zu bauen –
+                // sonst springt der Cursor bei jedem Buchstaben ans Ende.
+            });
+
+            meta.appendChild(size);
+            meta.appendChild(caption);
+
+            var actions = document.createElement('span');
+            actions.className = 'ww-gallery-row-actions';
+            var up = document.createElement('button');
+            up.type = 'button';
+            up.className = 'ww-gallery-move';
+            up.textContent = '↑';
+            up.title = label('move_up', 'nach vorne');
+            up.setAttribute('aria-label', label('move_up', 'nach vorne'));
+            up.disabled = index === 0 || busy;
+            up.addEventListener('click', function () {
+                var moved = items.splice(index, 1)[0];
+                items.splice(index - 1, 0, moved);
+                renderList(moved.url, 'up');
+            });
+
+            var down = document.createElement('button');
+            down.type = 'button';
+            down.className = 'ww-gallery-move';
+            down.textContent = '↓';
+            down.title = label('move_down', 'nach hinten');
+            down.setAttribute('aria-label', label('move_down', 'nach hinten'));
+            down.disabled = index === items.length - 1 || busy;
+            down.addEventListener('click', function () {
+                var moved = items.splice(index, 1)[0];
+                items.splice(index + 1, 0, moved);
+                renderList(moved.url, 'down');
+            });
+
+            var remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'ww-gallery-remove';
+            remove.textContent = '×';
+            remove.title = label('remove', 'entfernen');
+            remove.setAttribute('aria-label', label('remove', 'entfernen'));
+            remove.disabled = busy;
+            remove.addEventListener('click', function () {
+                items = items.filter(function (entry) { return entry.url !== item.url; });
+                renderList();
+            });
+
+            actions.appendChild(up);
+            actions.appendChild(down);
+            actions.appendChild(remove);
+
+            row.appendChild(thumb);
+            row.appendChild(meta);
+            row.appendChild(actions);
+            list.appendChild(row);
+
+            if (focusUrl && item.url === focusUrl && focusField !== 'up' && focusField !== 'down') {
+                caption.focus();
+            }
+        });
+
+        if (focusUrl && (focusField === 'up' || focusField === 'down')) {
+            var moved = list.querySelector('[data-url="' + (window.CSS && CSS.escape ? CSS.escape(focusUrl) : focusUrl) + '"]');
+            var button = moved ? moved.querySelector('.ww-gallery-move') : null;
+            if (button) {
+                button.focus();
+            }
+        }
+        refreshMeta();
+    }
+
+    function addItem(entry) {
+        if (!entry || !entry.url || exists(entry.url)) {
+            return false;
+        }
+        items.push({
+            url: entry.url,
+            name: entry.name || '',
+            width: Number(entry.width) || 0,
+            height: Number(entry.height) || 0,
+            bytes: Number(entry.bytes) || 0,
+            shrunk: !!entry.shrunk,
+            caption: entry.caption || ''
+        });
+        return true;
+    }
+
+    async function handleFiles(files) {
+        var list_ = Array.prototype.slice.call(files || []);
+        if (!list_.length || busy) {
+            return;
+        }
+        busy = true;
+        insertButton.disabled = true;
+        var added = 0;
+        var failed = 0;
+        for (var index = 0; index < list_.length; index++) {
+            setStatus(label('uploading', 'Bild wird geladen …')
+                .replace('{current}', String(index + 1))
+                .replace('{total}', String(list_.length)));
+            try {
+                var prepared = await prepareFile(list_[index]);
+                var uploaded = await uploadPrepared(prepared);
+                var entry = {
+                    url: uploaded.location,
+                    name: uploaded.name,
+                    width: uploaded.width,
+                    height: uploaded.height,
+                    bytes: uploaded.bytes,
+                    shrunk: prepared.shrunk || !!uploaded.resized
+                };
+                if (addItem(entry)) {
+                    added++;
+                }
+            } catch (error) {
+                failed++;
+                setStatus(String(error && error.message ? error.message : error));
+            }
+            renderList();
+        }
+        busy = false;
+        insertButton.disabled = items.length === 0;
+        refreshMeta();
+        if (failed) {
+            setStatus(label('upload_failed', 'Nicht alle Bilder konnten geladen werden.') + ' (' + failed + ')');
+        } else if (added) {
+            setStatus(label('upload_done', 'Hinzugefügt: {n}').replace('{n}', String(added)));
+        }
+    }
+
+    function collectFromNode(node) {
+        items = [];
+        if (!node) {
+            return;
+        }
+        var figures = node.querySelectorAll('figure');
+        Array.prototype.forEach.call(figures, function (figure) {
+            var image = figure.querySelector('img');
+            if (!image) {
+                return;
+            }
+            var caption = figure.querySelector('figcaption');
+            addItem({
+                url: image.getAttribute('src') || '',
+                name: '',
+                width: image.getAttribute('width') || 0,
+                height: image.getAttribute('height') || 0,
+                bytes: 0,
+                caption: caption ? caption.textContent : ''
+            });
+        });
+    }
+
+    function readOptions(node) {
+        var mode = node ? (node.getAttribute('data-mode') || '') : '';
+        var cols = node ? (node.getAttribute('data-cols') || '') : '';
+        var interval = node ? (node.getAttribute('data-interval') || '') : '';
+        modeSelect.value = mode === 'grid' ? 'grid' : 'slider';
+        colsSelect.value = ['2', '3', '4'].indexOf(cols) !== -1 ? cols : '3';
+        intervalSelect.value = ['0', '4', '6', '9'].indexOf(interval) !== -1 ? interval : '6';
+    }
+
+    function buildHtml() {
+        var mode = modeSelect.value === 'grid' ? 'grid' : 'slider';
+        var attrs = ' class="ww-gallery" data-mode="' + mode + '"';
+        if (mode === 'grid') {
+            attrs += ' data-cols="' + (colsSelect.value || '3') + '"';
+        } else if (intervalSelect.value && intervalSelect.value !== '0') {
+            attrs += ' data-interval="' + intervalSelect.value + '"';
+        }
+        var html = '<div' + attrs + '>';
+        items.forEach(function (item) {
+            var alt = item.caption || '';
+            html += '<figure class="ww-gallery-item">';
+            // Das Bild steckt schon hier in einem Link auf die Datei: ohne
+            // Skript oeffnet ein Klick das Bild, mit Skript wird daraus die
+            // grosse Ansicht.
+            html += '<a class="ww-gallery-open" href="' + escapeHtml(item.url) + '">';
+            html += '<img src="' + escapeHtml(item.url) + '" alt="' + escapeHtml(alt) + '"';
+            if (item.width && item.height) {
+                html += ' width="' + item.width + '" height="' + item.height + '"';
+            }
+            html += ' loading="lazy" decoding="async">';
+            html += '</a>';
+            if (item.caption) {
+                html += '<figcaption>' + escapeHtml(item.caption) + '</figcaption>';
+            }
+            html += '</figure>';
+        });
+        html += '</div>';
+        return html;
+    }
+
+    function open(targetEditor) {
+        editor = targetEditor || (window.tinymce ? window.tinymce.activeEditor : null);
+        if (!editor) {
+            return;
+        }
+        editingNode = editor.dom.getParent(editor.selection.getNode(), '.ww-gallery');
+        items = [];
+        if (editingNode) {
+            collectFromNode(editingNode);
+            readOptions(editingNode);
+            if (insertButton) {
+                insertButton.textContent = label('update', 'Übernehmen');
+            }
+        } else {
+            readOptions(null);
+            var remembered = null;
+            try {
+                remembered = window.localStorage.getItem('ww-gallery-options');
+            } catch (error) {
+                remembered = null;
+            }
+            if (remembered) {
+                try {
+                    var saved = JSON.parse(remembered);
+                    if (saved && saved.mode) {
+                        modeSelect.value = saved.mode === 'grid' ? 'grid' : 'slider';
+                    }
+                    if (saved && saved.cols) {
+                        colsSelect.value = String(saved.cols);
+                    }
+                    if (saved && saved.interval !== undefined) {
+                        intervalSelect.value = String(saved.interval);
+                    }
+                } catch (error) {
+                    /* gespeicherte Wahl ignorieren */
+                }
+            }
+            if (insertButton) {
+                insertButton.textContent = label('insert', 'Einfügen');
+            }
+        }
+        renderList();
+        setStatus('');
+        if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+        } else {
+            dialog.setAttribute('open', 'open');
+        }
+    }
+
+    function close() {
+        if (dialog.open) {
+            dialog.close();
+        } else {
+            dialog.removeAttribute('open');
+        }
+        busy = false;
+    }
+
+    function commit() {
+        if (!editor || items.length === 0) {
+            return;
+        }
+        var html = buildHtml();
+        try {
+            window.localStorage.setItem('ww-gallery-options', JSON.stringify({
+                mode: modeSelect.value,
+                cols: colsSelect.value,
+                interval: intervalSelect.value
+            }));
+        } catch (error) {
+            /* ohne Speicherplatz eben ohne Merken */
+        }
+
+        editor.undoManager.transact(function () {
+            if (editingNode) {
+                var holder = editor.dom.create('div');
+                holder.innerHTML = html;
+                var fresh = holder.firstElementChild;
+                if (fresh) {
+                    editor.dom.replace(fresh, editingNode);
+                }
+            } else {
+                editor.insertContent(html);
+            }
+        });
+        editor.nodeChanged();
+        editor.focus();
+        close();
+    }
+
+    if (fileInput) {
+        fileInput.addEventListener('change', function () {
+            handleFiles(fileInput.files);
+            fileInput.value = '';
+        });
+    }
+
+    if (dropZone) {
+        ['dragenter', 'dragover'].forEach(function (type) {
+            dropZone.addEventListener(type, function (event) {
+                event.preventDefault();
+                dropZone.classList.add('is-over');
+            });
+        });
+        ['dragleave', 'drop'].forEach(function (type) {
+            dropZone.addEventListener(type, function (event) {
+                event.preventDefault();
+                dropZone.classList.remove('is-over');
+            });
+        });
+        dropZone.addEventListener('drop', function (event) {
+            if (event.dataTransfer && event.dataTransfer.files) {
+                handleFiles(event.dataTransfer.files);
+            }
+        });
+    }
+
+    if (library) {
+        library.addEventListener('click', function (event) {
+            var button = event.target.closest('[data-gallery-library]');
+            if (!button || busy) {
+                return;
+            }
+            var url = button.getAttribute('data-url') || '';
+            if (addItem({ url: url, name: button.getAttribute('data-name') || '' })) {
+                renderList();
+                var added = items[items.length - 1];
+                // Masse nachtragen, sobald das Bild geladen ist – sonst fehlen
+                // width/height im eingefuegten HTML und die Seite springt beim
+                // Laden.
+                var probe = new Image();
+                probe.onload = function () {
+                    added.width = probe.naturalWidth;
+                    added.height = probe.naturalHeight;
+                    renderList();
+                };
+                probe.src = url;
+            }
+        });
+    }
+
+    dialog.querySelectorAll('[data-gallery-close]').forEach(function (button) {
+        button.addEventListener('click', close);
+    });
+    dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) {
+            close();
+        }
+    });
+    if (modeSelect) {
+        modeSelect.addEventListener('change', refreshMeta);
+    }
+    if (insertButton) {
+        insertButton.addEventListener('click', commit);
+    }
+
+    window.WWGalleryEditor = { open: open };
+})();

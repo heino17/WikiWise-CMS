@@ -276,6 +276,253 @@ body.sidebar-drawer-open { overflow: hidden; }
   .search-submit { width: 100%; }
 }
 
+/* Bildergalerie.
+   Zwei Betriebsarten, beide ohne JavaScript brauchbar:
+   - Raster: alle Bilder gleich gross, Klick oeffnet die Lightbox.
+   - Slideshow: ein Bild je Seite, seitlich wischbar (scroll-snap). Erst das
+     Skript ergaenzt Pfeile, Punkte und die Automatik.
+   Die Hoehen sind gedeckelt, damit ein Hochkantfoto im Slider nicht die halbe
+   Seite fuellt. */
+.ww-gallery {
+    --ww-gallery-gap: .75rem;
+    margin: 1.25rem 0;
+}
+.ww-gallery[data-mode="grid"] {
+    display: grid;
+    grid-template-columns: repeat(var(--ww-gallery-cols, 3), minmax(0, 1fr));
+    gap: var(--ww-gallery-gap);
+}
+.ww-gallery[data-mode="grid"][data-cols="2"] { --ww-gallery-cols: 2; }
+.ww-gallery[data-mode="grid"][data-cols="4"] { --ww-gallery-cols: 4; }
+.ww-gallery-item {
+    margin: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+}
+.ww-gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: var(--bg-hover, #f0ebe0);
+}
+.ww-gallery[data-mode="grid"] .ww-gallery-item img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+.ww-gallery-item figcaption {
+    font-size: .85rem;
+    line-height: 1.45;
+    color: var(--text-muted, #8b7355);
+}
+/* Slideshow ohne Skript: der Container selbst scrollt. */
+.ww-gallery[data-mode="slider"] {
+    display: flex;
+    gap: var(--ww-gallery-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding-bottom: .35rem;
+}
+.ww-gallery[data-mode="slider"] > .ww-gallery-item {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+}
+/* Ein gemeinsamer Rahmen fuer alle Folien: Sonst bestimmt das hoechste Bild
+   die Hoehe der Spur und unter flachen Bildern bleibt ein leeres Loch.
+   Der Rahmen ist transparent, damit Hoch- und Querformat ohne farbige
+   Balken hineinpassen. */
+.ww-gallery[data-mode="slider"] .ww-gallery-item img,
+.ww-gallery-track .ww-gallery-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 60vh;
+    max-width: 100%;
+    object-fit: contain;
+    background: transparent;
+    margin: 0 auto;
+}
+/* Mit Skript: Figuren wandern in eine Spur, die Pfeile liegen darueber. */
+.ww-gallery.is-enhanced {
+    position: relative;
+    display: block;
+}
+.ww-gallery-track {
+    display: flex;
+    gap: var(--ww-gallery-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+.ww-gallery-track::-webkit-scrollbar { display: none; }
+.ww-gallery-track > .ww-gallery-item {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    align-items: center;
+}
+.ww-gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 50%;
+    background: var(--bg-secondary, #fff);
+    color: var(--text-primary, #3d2f1f);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: .92;
+    box-shadow: 0 2px 8px var(--shadow-color, rgba(0, 0, 0, .16));
+}
+.ww-gallery-nav:hover,
+.ww-gallery-nav:focus-visible { background: var(--bg-hover, #f0ebe0); opacity: 1; }
+.ww-gallery-nav:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
+.ww-gallery-nav[disabled] { opacity: .35; cursor: default; }
+.ww-gallery-nav.prev { left: .4rem; }
+.ww-gallery-nav.next { right: .4rem; }
+.ww-gallery-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin: .55rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.ww-gallery-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--border-color, #d8cbb4);
+    cursor: pointer;
+}
+.ww-gallery-dot[aria-current="true"] { background: var(--accent-color, #b8860b); }
+.ww-gallery-dot:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
+.ww-gallery-play {
+    display: block;
+    margin: .35rem auto 0;
+    padding: .2rem .6rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-muted, #8b7355);
+    font: inherit;
+    font-size: .8rem;
+    cursor: pointer;
+}
+.ww-gallery-play:hover { background: var(--bg-hover, #f0ebe0); color: var(--text-primary, #3d2f1f); }
+.ww-gallery-play:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
+/* Im Raster sind die Bilder Knoepfe: Sie oeffnen die grosse Ansicht. Das
+   Skript macht sie fokussierbar und bedienbar. */
+.ww-gallery a.ww-gallery-open { display: block; border-radius: 8px; }
+.ww-gallery a.ww-gallery-open:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
+
+/* Grosse Ansicht (Lightbox) */
+/* Bewusst dunkel und unabhaengig vom Theme: Bilder wirken auf dunklem Grund
+   besser, und der Kontrast der Bedienelemente ist ueberall gleich. */
+.ww-lightbox {
+    width: min(96vw, 1400px);
+    max-width: none;
+    height: min(94vh, 1000px);
+    max-height: none;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: #141414;
+    color: #f2f2f2;
+    overflow: hidden;
+}
+.ww-lightbox::backdrop { background: rgba(0, 0, 0, .82); }
+.ww-lightbox-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: .75rem;
+}
+.ww-lightbox-figure {
+    flex: 1 1 auto;
+    margin: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+}
+.ww-lightbox-figure img {
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+.ww-lightbox-caption {
+    margin: 0;
+    max-width: 70ch;
+    text-align: center;
+    font-size: .9rem;
+    color: #cfcac2;
+}
+.ww-lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .25rem .1rem 0;
+}
+.ww-lightbox-count { font-size: .85rem; color: #cfcac2; }
+.ww-lightbox-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 .6rem;
+    border: 1px solid #4a4a4a;
+    border-radius: 6px;
+    background: #262626;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.ww-lightbox-btn:hover,
+.ww-lightbox-btn:focus-visible { background: #333; }
+.ww-lightbox-btn:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
+.ww-lightbox-btn[disabled] { opacity: .4; cursor: default; }
+.ww-lightbox-nav { display: flex; gap: .4rem; }
+
+@media (max-width: 720px) {
+    .ww-gallery[data-mode="grid"] { --ww-gallery-cols: 2; }
+    .ww-gallery-nav { width: 34px; height: 34px; font-size: 1rem; }
+    .ww-gallery[data-mode="slider"] .ww-gallery-item img,
+    .ww-gallery-track .ww-gallery-item img { max-height: 48vh; }
+}
+@media (max-width: 480px) {
+    .ww-gallery[data-mode="grid"] { --ww-gallery-cols: 1; }
+    .ww-lightbox { width: 100vw; height: 100vh; border-radius: 0; }
+}
+/* Im Druck stoeren Pfeile und Knoepfe; die Bilder bleiben. */
+@media print {
+    .ww-gallery-nav,
+    .ww-gallery-dots,
+    .ww-gallery-play { display: none !important; }
+}
+
 /* Header menu */
 .site-nav.header-nav { display: flex; align-items: center; gap: .5rem 1rem; flex: 1 1 auto; min-width: 0; justify-content: flex-start; flex-wrap: wrap; }
 .nav-right-wrap { margin-left: auto; display: flex; align-items: center; gap: .5rem; flex: 0 0 auto; position: relative; z-index: 120; }

@@ -183,6 +183,9 @@
     if (!features.mediaLibrary) {
         plugins = plugins.filter(function (plugin) { return plugin !== 'media'; });
     }
+    if (!features.gallery) {
+        plugins = plugins.filter(function (plugin) { return plugin !== 'wwgallery'; });
+    }
 
     let toolbar = Array.isArray(cfg.toolbar) ? cfg.toolbar.slice() : String(cfg.toolbar || '');
     if (!features.typography && Array.isArray(toolbar)) {
@@ -191,6 +194,12 @@
     if (Array.isArray(toolbar)) {
         if (!features.extras || !features.mediaLibrary) {
             toolbar = toolbar.map(cleanToolbarRow);
+        }
+        if (features.gallery) {
+            // Direkt neben dem Bild-Knopf: Dort sucht man eine Galerie.
+            toolbar = toolbar.map(function (row) {
+                return String(row).replace(/\bimage\b/, 'image wwgallery');
+            });
         }
     }
 
@@ -264,6 +273,24 @@
     if (features.mediaLibrary) {
         init.file_picker_types = 'file image media';
         init.file_picker_callback = openMediaPicker;
+    }
+
+    // Galerie-Knopf: oeffnet den eigenen Dialog (Bilder verkleinern, anordnen,
+    // Beschriftungen). Das HTML entsteht erst dort, der Editor bekommt nur
+    // fertiges Markup.
+    if (features.gallery) {
+        init.setup = function (editor) {
+            editor.ui.registry.addIcon('wwgallery', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="11" rx="1.5"></rect><path d="M3 13l3.5-3 3 2.5"></path><rect x="8" y="9" width="13" height="10" rx="1.5"></rect></svg>');
+            editor.ui.registry.addButton('wwgallery', {
+                icon: 'wwgallery',
+                tooltip: cfg.galleryLabels && cfg.galleryLabels.title ? cfg.galleryLabels.title : 'Galerie',
+                onAction: function () {
+                    if (window.WWGalleryEditor) {
+                        window.WWGalleryEditor.open(editor);
+                    }
+                }
+            });
+        };
     }
 
     tinymce.init(init);

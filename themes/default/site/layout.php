@@ -651,6 +651,7 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
 <script src="<?= e(url('assets/js/page-tree.js')) ?>"></script>
 <script src="<?= e(url('assets/js/header-offset.js')) ?>"></script>
 <script src="<?= e(url('assets/js/nav-right.js')) ?>"></script>
+<?= gallery_assets() ?>
 <script src="<?= e(url('assets/js/to-top.js')) ?>"></script>
 </body>
 </html>

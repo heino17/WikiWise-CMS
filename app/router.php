@@ -458,6 +458,12 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_upload();
         exit;
     }
+    // Galerie-Bilder aus dem Editor: eigene Grenzen (1920 x 1080, kleine
+    // Dateien), damit im Seiteninhalt keine 8-MB-Fotos landen.
+    if ($sub === 'gallery/upload') {
+        gallery_handle_upload();
+        exit;
+    }
     if ($sub === 'files') {
         handle_admin_files();
         exit;
