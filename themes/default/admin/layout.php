@@ -66,6 +66,7 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
                 <?php endif; ?>
                 <a href="<?= e(url('admin/settings')) ?>"><?= e(t('settings')) ?></a>
                 <a href="<?= e(url('admin/backups')) ?>"><?= e(t('backups')) ?></a>
+                <a href="<?= e(url('admin/security')) ?>"><?= e(t('security')) ?></a>
             <?php endif; ?>
             <a href="<?= e(url('/')) ?>"><?= e(t('view_site')) ?></a>
         </nav>

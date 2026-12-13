@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.16.2
+- **Version:** 1.17.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -50,7 +50,8 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 | `data/users.json` | Benutzer mit Passwort-Hash, Rolle, E-Mail, Sperrstatus |
 | `data/menus.json` | Menü-Zuordnung und Labels (Header/Sidebar/Footer) |
 | `data/settings.json` | Globale Einstellungen |
-| `data/ratelimit.json` | Login-Versuche pro IP (Laufzeitdaten) |
+| `data/ratelimit.json` | Fehlversuche beim Login pro IP-Kennung (Laufzeitdaten, IP nur als Hash) |
+| `data/login-log.json` | Anmeldeversuche der letzten 30 Tage (Laufzeitdaten, IP nur als Hash) |
 | `data/uploads/` | Medien & Dateien (mit schützender `.htaccess`) |
 | `data/snapshots/` | Server-Snapshots (ZIP, per `.htaccess` gesperrt) |
 | `demos/` | Mitgelieferte Demo-Archive (`*.zip`), erscheinen als Auswahlliste; Details in `demos/README.md` |
@@ -94,9 +95,11 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 
 **Login** (`/admin/login`)
 - Benutzername + Passwort, CSRF-geschützt.
-- **Rate-Limit:** max. 5 Fehlversuche pro IP in 15 Minuten; danach „Zu viele Versuche“.
+- **Rate-Limit:** max. 5 Fehlversuche pro IP in 15 Minuten; danach „Zu viele Versuche“. Gezählt werden nur Fehlversuche, eine erfolgreiche Anmeldung setzt den Zähler zurück.
 - Gesperrte Konten werden mit eigener Meldung abgewiesen.
 - Nach erfolgreichem Login Begrüßungs-Flash und Weiterleitung ins Dashboard.
+- **Anmeldeprotokoll:** Jeder Versuch landet mit Zeitpunkt, versuchtem Namen, Ergebnis (`Angemeldet`, `Fehlversuch`, `Konto gesperrt`, `Abgewiesen`) und Browser in `data/login-log.json`; die IP steht nur als Hash darin. Die Datei hält 30 Tage bzw. höchstens 500 Einträge und gehört nicht in Sicherungen.
+- **Seite „Sicherheit“** (`/admin/security`, nur Admins): Kennzahlen der letzten 24 Stunden, letzte Anmeldung, gerade gesperrte Zugänge mit Restzeit und das Protokoll; „Protokoll leeren“ räumt es mit Rückfrage auf.
 
 **Logout** (`/admin/logout`) beendet die Sitzung, startet eine frische anonyme Session (damit die Abmelde-Meldung erscheint) und leitet auf die Startseite.
 
@@ -476,7 +479,7 @@ Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
 - Vor jeder Wiederherstellung wird automatisch ein **Sicherheits-Snapshot** des Ist-Stands angelegt. Schlägt das Schreiben fehl, wird zurückgerollt.
 
 ### Daten-Backup (Download)
-- ZIP mit `data/`-Präfix: Seiten, Benutzer, Menüs, Einstellungen, Nachrichten, Uploads – **ohne** Snapshots, Backup-Lock, temporäre Restore-Ordner sowie `mail.json`, `install-size.json` und `ratelimit.json`.
+- ZIP mit `data/`-Präfix: Seiten, Benutzer, Menüs, Einstellungen, Nachrichten, Uploads – **ohne** Snapshots, Backup-Lock, temporäre Restore-Ordner sowie `mail.json`, `install-size.json`, `ratelimit.json` und `login-log.json`.
 
 ### Komplett-Backup (Download)
 - ZIP des **gesamten Projektordners** (Code, Themes, Assets, `data/`) – ohne `.git/`, `data/snapshots/` und `data/.backup.lock`.
@@ -492,7 +495,7 @@ Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
   - Pflichtdateien `pages.json`, `users.json`, `menus.json`, `settings.json`,
   - gültiges JSON, mindestens ein gültiger Admin-Benutzer,
   - Grenzen: max. 5.000 Dateien, 2 GB entpackt, 64 MB pro JSON, 128 MB JSON gesamt.
-- **Nicht im Archiv / nicht eingespielt:** `mail.json` (SMTP-Zugangsdaten), `install-size.json` und `ratelimit.json` (Laufzeitdaten). `uploads/.htaccess` bleibt immer erhalten.
+- **Nicht im Archiv / nicht eingespielt:** `mail.json` (SMTP-Zugangsdaten), `install-size.json`, `ratelimit.json` und `login-log.json` (Laufzeitdaten). `uploads/.htaccess` bleibt immer erhalten.
 - Enthält das Archiv **keinen** `uploads/`-Ordner, bleiben die vorhandenen Uploads unangetastet.
 - Nach der Wiederherstellung wird die Sitzung gegen die neue Benutzerliste geprüft; fehlt der Benutzer, ist eine erneute Anmeldung nötig.
 - Ein **Backup-Lock** verhindert parallele Sicherungen/Wiederherstellungen.
@@ -611,7 +614,7 @@ add_filter('site_footer_text', function (string $text): string {
 ## 21. Sicherheitsverhalten (Kurzfassung)
 
 - **CSRF-Token** in allen Admin-Formularen und JSON-Endpunkten.
-- **Passwörter** mit `password_hash()` (PASSWORD_DEFAULT), Login-Rate-Limit.
+- **Passwörter** mit `password_hash()` (PASSWORD_DEFAULT), Login-Rate-Limit (nur Fehlversuche zählen), Anmeldeprotokoll mit gehashter IP.
 - **Sessions:** HttpOnly, SameSite=Lax, Secure bei HTTPS, Session-ID-Regeneration nach Login/Logout/Restore.
 - **Seiteninhalte:** serverseitige HTML-Allowlist beim Schreiben **und** Lesen; entfernt Skripte, Styles, SVGs, Formulare, Event-Handler, `data-mce-*`, gefährliche URLs; Iframes nur von erlaubten Video-Hosts, mit `sandbox`/`referrerpolicy`.
 - **Uploads:** MIME-Prüfung, Größenlimits, Zufalls-/Sicherheitsnamen, aktive Formate gesperrt, `.htaccess`-Schutz.

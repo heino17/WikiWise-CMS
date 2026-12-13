@@ -1422,3 +1422,135 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     .settings-contact-box .settings-row-cookie .settings-cookie-hint { margin-top: .1rem; }
     .settings-contact-menu { align-items: stretch; }
 }
+
+/* ------------------------------------------------- Sicherheit: Anmeldungen */
+/* Drei Zahlen oben, darunter das Protokoll. Die Tabelle teilt sich die
+   Kartenansicht mit dem Dateimanager, damit auf schmalen Fenstern nichts
+   seitlich wegkippt. */
+.security-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: .75rem;
+    margin: 1rem 0;
+}
+.security-stat {
+    padding: .8rem .9rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 8px;
+    background: var(--bg-secondary, #fff);
+}
+.security-stat.has-fails { border-color: var(--danger-color, #c0392b); }
+.security-stat-num {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+.security-stat.has-fails .security-stat-num { color: var(--danger-color, #c0392b); }
+.security-stat-num-small {
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: .3rem 0 .2rem;
+    overflow-wrap: anywhere;
+}
+.security-stat-label {
+    display: block;
+    font-size: .86rem;
+    color: var(--text-secondary, #6b5744);
+}
+.security-stat-meta {
+    display: block;
+    margin-top: .15rem;
+    font-size: .8rem;
+    color: var(--text-muted, #8b7355);
+    overflow-wrap: anywhere;
+}
+.security-table .messages-date { display: block; white-space: nowrap; }
+.security-table .messages-age { display: block; font-size: .78rem; color: var(--text-muted, #8b7355); }
+.security-table code {
+    font-size: .8rem;
+    overflow-wrap: anywhere;
+}
+.security-result {
+    display: inline-block;
+    padding: .1rem .5rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    background: var(--bg-hover, #f0ebe0);
+    white-space: nowrap;
+}
+.security-result.is-ok {
+    border-color: var(--success-color, #1e6b3a);
+    color: var(--success-color, #1e6b3a);
+}
+.security-result.is-fail,
+.security-result.is-blocked {
+    border-color: var(--danger-color, #c0392b);
+    color: var(--danger-color, #c0392b);
+}
+.security-result.is-locked { color: var(--text-secondary, #6b5744); }
+.security-agent {
+    display: block;
+    max-width: 24rem;
+    font-size: .78rem;
+    color: var(--text-muted, #8b7355);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.security-blocked-box {
+    margin: 1rem 0;
+    padding: .85rem 1rem;
+    border: 1px solid var(--danger-color, #c0392b);
+    border-radius: 8px;
+    background: var(--bg-secondary, #fff);
+}
+.security-blocked-box h2 { margin: 0 0 .5rem; font-size: 1rem; }
+.security-blocked {
+    list-style: none;
+    display: grid;
+    gap: .35rem;
+    margin: 0 0 .5rem;
+    padding: 0;
+}
+.security-blocked li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .6rem;
+    align-items: baseline;
+    padding: .45rem .6rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 6px;
+    background: var(--bg-primary, #f7f2e9);
+}
+.security-blocked code { font-size: .82rem; }
+.security-blocked-wait { font-weight: 600; }
+.security-blocked-count { font-size: .8rem; color: var(--text-muted, #8b7355); }
+.security-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.25rem;
+}
+.security-foot .hint { margin: 0; flex: 1 1 20rem; }
+.security-foot form { margin: 0; }
+.security-foot button {
+    padding: .4rem .8rem;
+    font: inherit;
+    font-size: .9rem;
+    color: var(--danger-color, #c0392b);
+    background: transparent;
+    border: 1px solid var(--danger-color, #c0392b);
+    border-radius: 6px;
+    cursor: pointer;
+}
+.security-foot button:hover { background: var(--bg-hover, #f0ebe0); }
+
+@media (max-width: 800px) {
+    /* In der Kartenansicht braucht "Benutzername" mehr Platz als die 5,5rem
+       des Dateimanagers, sonst bricht das Wort mitten im Wort. */
+    .security-table tbody td::before { flex-basis: 7.25rem; }
+}

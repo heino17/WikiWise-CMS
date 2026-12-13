@@ -7,6 +7,30 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.17.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Seite „Sicherheit“** (`/admin/security`, nur Admins): Fehlversuche der
+  letzten 24 Stunden, letzte Anmeldung, gerade gesperrte Zugänge mit Restzeit
+  und das Protokoll der Anmeldeversuche. Ein Knopf leert das Protokoll
+  (CSRF-geschützt, mit Rückfrage).
+- **Anmeldeprotokoll** in `data/login-log.json`: Zeitpunkt, versuchter
+  Benutzername, Ergebnis (`ok`, `fail`, `locked`, `blocked`) und Browser.
+  Aufbewahrung 30 Tage, höchstens 500 Einträge; aus Sicherungen und
+  Demo-Exporten ausgenommen. Die IP-Adresse steht nur als HMAC-Hash mit
+  eigenem Salz (`login_salt`) darin – wie beim Kontaktformular.
+
+### Behoben
+
+- **Selbstsperre beim Login:** Der Zähler lief vor der Prüfung und zählte auch
+  erfolgreiche Anmeldungen; fünf Logins in 15 Minuten sperrten den Zugang.
+  Jetzt zählen nur Fehlversuche, eine erfolgreiche Anmeldung setzt den Zähler
+  zurück.
+- **Postfach-Tabelle:** bekam denselben Tabellen-Grundstil wie Datei- und
+  Seitenliste (Innenabstand, Kopfzeile). Auf breiten Fenstern klebten die
+  Spalten vorher aneinander.
+
 ## [1.16.2] – 2026-12-13
 
 ### Behoben
