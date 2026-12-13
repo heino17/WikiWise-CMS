@@ -123,7 +123,7 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
             <dd>
                 <code>upload_max_filesize: <?= e($si['upload_max']) ?></code> ·
                 <code>post_max_size: <?= e($si['post_max']) ?></code> ·
-                max <?= (int)$si['effective_upload_mb'] ?> MB
+                <?= (int)$si['effective_upload_mb'] > 0 ? 'max ' . (int)$si['effective_upload_mb'] . ' MB' : e(t('files_max_unlimited')) ?>
                 (<?= e($si['max_file_uploads']) ?> Files)
             </dd>
         </div>

@@ -572,7 +572,10 @@ function dashboard_data(): array
                 ? number_format($freeBytes / 1073741824, 1, '.', '') . ' GB'
                 : number_format($freeBytes / 1048576, 0, '.', '') . ' MB';
         }
-        $effectiveUploadMb = max(1, (int)floor(admin_files_effective_max_size(admin_files_config()) / 1048576));
+        $effectiveUploadBytes = admin_files_effective_max_size(admin_files_config());
+        $effectiveUploadMb = $effectiveUploadBytes > 0
+            ? max(1, (int)floor($effectiveUploadBytes / 1048576))
+            : 0;
         $serverInfo = [
             'php_version' => PHP_VERSION,
             'sapi' => PHP_SAPI,
@@ -1616,7 +1619,10 @@ function handle_upload(): void
 function admin_files_config(): array
 {
     $default = [
-        'maxSize' => 50 * 1024 * 1024,
+        // 0 = keine eigene Obergrenze: Es gelten allein die PHP-Grenzen
+        // (upload_max_filesize/post_max_size). Wer mehr erlaubt, muss nur die
+        // php.ini anfassen; ein Filter kann bei Bedarf kleiner begrenzen.
+        'maxSize' => 0,
         'blockedExtensions' => [
             'php', 'php3', 'php4', 'php5', 'php6', 'php7', 'php8', 'phtml', 'pht',
             'phar', 'phps', 'cgi', 'pl', 'py', 'rb', 'sh', 'bash', 'zsh', 'ksh',
@@ -1647,34 +1653,25 @@ function admin_files_config(): array
         }
         $config[$key] = array_values(array_map('strtolower', array_map('strval', $config[$key])));
     }
-    $config['maxSize'] = isset($config['maxSize']) ? max(1, (int)$config['maxSize']) : $default['maxSize'];
+    // 0 bleibt 0: „keine eigene Obergrenze“, nur die PHP-Werte zaehlen.
+    $config['maxSize'] = isset($config['maxSize']) ? max(0, (int)$config['maxSize']) : (int)$default['maxSize'];
     return $config;
 }
 
 function admin_files_ini_bytes(string $raw): int
 {
-    $val = trim($raw);
-    if ($val === '' || $val === '0' || $val === '-1') {
-        return 0;
-    }
-    $unit = strtolower(substr($val, -1));
-    $num = (float)$val;
-    if ($unit === 'g') {
-        $num *= 1073741824;
-    } elseif ($unit === 'm') {
-        $num *= 1048576;
-    } elseif ($unit === 'k') {
-        $num *= 1024;
-    }
-    return max(0, (int)round($num));
+    return ini_bytes($raw);
 }
 
 function admin_files_effective_max_size(array $config): int
 {
-    $limit = max(1, (int)($config['maxSize'] ?? (50 * 1048576)));
+    // Eigene Obergrenze nur, wenn gesetzt (> 0). Danach zieht jede kleinere
+    // PHP-Grenze die effektive Groesse nach unten. Rueckgabe 0 heisst: keine
+    // feste Grenze bekannt (beide ini-Werte unbegrenzt) – Aufrufer pruefen das.
+    $limit = max(0, (int)($config['maxSize'] ?? 0));
     foreach (['upload_max_filesize', 'post_max_size'] as $iniKey) {
         $bytes = admin_files_ini_bytes((string)ini_get($iniKey));
-        if ($bytes > 0 && $bytes < $limit) {
+        if ($bytes > 0 && ($limit === 0 || $bytes < $limit)) {
             $limit = $bytes;
         }
     }
@@ -1810,8 +1807,13 @@ function admin_files_store(array $file, array $config): array
 {
     $err = (int)($file['error'] ?? UPLOAD_ERR_NO_FILE);
     $effectiveMax = admin_files_effective_max_size($config);
+    // Beschriftung der Fehlermeldung: die effektive Grenze, ersatzweise der
+    // Wert aus der php.ini (falls beide ini-Werte unbegrenzt sind).
+    $maxMb = $effectiveMax > 0
+        ? max(1, (int)floor($effectiveMax / 1048576))
+        : max(1, (int)floor(admin_files_ini_bytes((string)ini_get('upload_max_filesize')) / 1048576));
     if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) {
-        return ['ok' => false, 'error' => sprintf(t('files_too_large'), max(1, (int)floor($effectiveMax / 1048576)))];
+        return ['ok' => false, 'error' => sprintf(t('files_too_large'), $maxMb)];
     }
     if ($err !== UPLOAD_ERR_OK) {
         return ['ok' => false, 'error' => t('upload_error')];
@@ -1820,8 +1822,8 @@ function admin_files_store(array $file, array $config): array
     if ($tmp === '' || !is_uploaded_file($tmp)) {
         return ['ok' => false, 'error' => t('upload_error')];
     }
-    if ((int)($file['size'] ?? 0) > $effectiveMax) {
-        return ['ok' => false, 'error' => sprintf(t('files_too_large'), max(1, (int)floor($effectiveMax / 1048576)))];
+    if ($effectiveMax > 0 && (int)($file['size'] ?? 0) > $effectiveMax) {
+        return ['ok' => false, 'error' => sprintf(t('files_too_large'), $maxMb)];
     }
 
     $finfo = new finfo(FILEINFO_MIME_TYPE);
