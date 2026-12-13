@@ -234,7 +234,7 @@ return [
     'contact_subject_prefix' => 'Betreff-Präfix',
     'contact_subject_prefix_placeholder' => 'z. B. [Website]',
     'contact_privacy_url' => 'Link zur Datenschutzerklärung',
-    'contact_privacy_url_hint' => 'Relativer Pfad wie /datenschutz oder vollständige Adresse. Leer = Einwilligungstext ohne Link.',
+    'contact_privacy_url_hint' => 'Pfad innerhalb der Installation wie /datenschutz (der Unterordner wird automatisch ergänzt) oder vollständige Adresse. Leer = Einwilligungstext ohne Link.',
     'contact_menu_label' => 'In Menüs anzeigen',
     'menu_header' => 'Header',
     'menu_sidebar' => 'Sidebar',

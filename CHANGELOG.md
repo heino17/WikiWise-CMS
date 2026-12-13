@@ -7,6 +7,19 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.16.2] – 2026-12-13
+
+### Behoben
+
+- **Datenschutz-Link auf der Kontaktseite:** Ein Pfad wie
+  `/datenschutzerklaerung` wurde nackt in den `href` geschrieben. Liegt das CMS
+  in einem Unterordner, zeigte der Link damit auf das Serverdach
+  (`/datenschutzerklaerung`) statt auf die Installation
+  (`/cms-wikiwise/datenschutzerklaerung`). Pfade werden jetzt um den
+  Installationsordner ergänzt; vollständige Adressen, protokollrelative
+  Angaben, Anker und `mailto:` bleiben unverändert, und ein bereits
+  mitgetippter Unterordner wird nicht doppelt vorangestellt.
+
 ## [1.16.1] – 2026-12-13
 
 ### Behoben

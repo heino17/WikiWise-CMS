@@ -225,7 +225,7 @@ return [
     'contact_subject_prefix' => 'Subject prefix',
     'contact_subject_prefix_placeholder' => 'e.g. [Website]',
     'contact_privacy_url' => 'Link to privacy policy',
-    'contact_privacy_url_hint' => 'Relative path such as /privacy or a full URL. Empty = consent text without link.',
+    'contact_privacy_url_hint' => 'Path inside the installation such as /privacy (the subfolder is added automatically) or a full URL. Empty = consent text without link.',
     'contact_menu_label' => 'Show in menus',
     'menu_header' => 'Header',
     'menu_sidebar' => 'Sidebar',
