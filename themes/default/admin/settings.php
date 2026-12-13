@@ -417,6 +417,36 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             <?php endif; ?>
         </fieldset>
 
+        <fieldset class="settings-contact-box">
+            <legend><?= e(t('settings_contact_auto_legend')) ?></legend>
+            <div class="settings-row settings-row-cookie">
+                <label class="switch-label settings-cookie"><?= e(t('contact_autoreply')) ?>
+                    <span class="switch">
+                        <input type="checkbox" name="contact_autoreply" value="1" <?= !empty($settings['contact_autoreply']) ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <p class="hint settings-cookie-hint"><?= e(t('contact_autoreply_hint')) ?></p>
+            </div>
+
+            <div class="settings-row">
+                <label class="settings-contact-privacy"><?= e(t('contact_autoreply_subject')) ?>
+                    <input type="text" name="contact_autoreply_subject" value="<?= e($settings['contact_autoreply_subject'] ?? '') ?>" maxlength="160" placeholder="<?= e(t('contact_autoreply_subject_placeholder')) ?>">
+                </label>
+            </div>
+            <label class="settings-contact-autotext"><?= e(t('contact_autoreply_text')) ?>
+                <textarea name="contact_autoreply_text" rows="5" maxlength="4000" placeholder="<?= e(t('contact_autoreply_text_placeholder')) ?>"><?= e($settings['contact_autoreply_text'] ?? '') ?></textarea>
+            </label>
+            <p class="hint"><?= e(t('contact_autoreply_placeholders')) ?></p>
+
+            <div class="settings-row">
+                <label class="settings-contact-retention"><?= e(t('contact_retention_days')) ?>
+                    <input type="number" name="contact_retention_days" min="0" max="3650" step="1" value="<?= (int)($settings['contact_retention_days'] ?? 0) ?>">
+                </label>
+            </div>
+            <p class="hint"><?= e(t('contact_retention_hint')) ?></p>
+        </fieldset>
+
         <details class="settings-mail" <?= $mailReady ? '' : 'open' ?>>
             <summary><?= e(t('settings_mail_legend')) ?><?= $mailReady ? ' · ' . e(t('settings_mail_ready')) : '' ?></summary>
             <div class="settings-row">

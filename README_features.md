@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.15.0
+- **Version:** 1.16.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -126,6 +126,7 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 - **Dateien (/uploads):** Anzahl, Link zur Dateiverwaltung.
 - **Server-Snapshots:** Anzahl, Link zur Sicherung.
 - **Benutzer:** Anzahl, Link zur Benutzerverwaltung.
+- **Postfach** (nur Admin): ungelesene Nachrichten als große Zahl, dazu Gesamtzahl und Spam-Anteil; Link „Postfach öffnen“. Die Karte erscheint, sobald das Kontaktformular aktiv ist oder Nachrichten vorliegen.
 - **Gesamtgröße:** Summe aller Dateien im Projektordner (ohne `.git`), dazu Dateizahl und Upload-Anteil; Knopf „↻ Neu messen“. Der Wert wird 10 Minuten zwischengespeichert (`data/install-size.json`) und nach Uploads, Löschungen und Snapshots verworfen – so misst das Dashboard nicht bei jedem Aufruf den ganzen Ordner. Bei unlesbaren Unterordnern erscheint „teilweise (Ordner nicht lesbar)“.
 - **Demo-Inhalte** (nur Admin): Demo-Archiv wählen oder hochladen. Lässt sich unter Einstellungen → Extras ausblenden.
 
@@ -639,10 +640,27 @@ Einstellungen → **Kontakt** (nur Admin). Der Schalter legt je aktiver Sprache 
 - Die IP-Adresse wird nur als HMAC-Hash mit `contact_salt` gespeichert.
 
 ### Postfach
-- `/admin/messages` (nur Admin): Filter Alle/Neu/Gelesen/Spam, Detailansicht, „Kein Spam“, Löschen und Antworten über das Mailprogramm.
-- Öffnen markiert eine Nachricht als gelesen; ungelesene Nachrichten erscheinen als Zähler an „Nachrichten“ in der Sidebar.
+- `/admin/messages` (nur Admin): Filter Alle/Neu/Gelesen/Beantwortet/Spam, Detailansicht, „Kein Spam“, Löschen, CSV-Export und Antworten direkt aus dem CMS.
+- Öffnen markiert eine Nachricht als gelesen; ungelesene Nachrichten erscheinen als Zähler an „Nachrichten“ in der Sidebar und als Karte im Dashboard.
 - Nachrichten liegen in `data/messages.json`; die Mail ist nur eine Benachrichtigung. Fällt der Versand aus, bleibt die Nachricht im Postfach und zeigt „nicht gesendet“.
-- Aufbewahrung: maximal 2.000 Nachrichten; ältere fallen am Ende heraus.
+- Aufbewahrung: maximal 2.000 Nachrichten; ältere fallen am Ende heraus. Zusätzlich gilt die Löschfrist aus den Einstellungen (siehe unten).
+
+### Antworten aus dem CMS
+- Das Formular in der Detailansicht verschickt eine Mail an die Besucheradresse. Der Betreff ist mit `Re: …` vorbelegt, wenn die Nachricht einen Betreff hatte.
+- Die Originalnachricht wird als Zitat mit Datum und Absender angehängt; `Reply-To` ist die eigene Empfängeradresse, damit die Antwort des Besuchers wieder bei dir landet.
+- Nach erfolgreichem Versand steht die Nachricht auf **Beantwortet** und der Verlauf zeigt alle Antworten mit Zeitpunkt und Benutzername.
+- Scheitert der Versand, wird der Text trotzdem gespeichert und mit der Fehlermeldung angezeigt; der Status bleibt unverändert. So geht kein geschriebener Text verloren.
+- Ist kein Versand eingerichtet („Nur Postfach“), ist der Knopf gesperrt und ein Hinweis führt zu Einstellungen → Kontakt. „Im Mailprogramm antworten“ funktioniert weiterhin.
+
+### Eingangsbestätigung
+- Einstellungen → Kontakt → **Automatik und Aufbewahrung**: Schalter „Eingangsbestätigung senden“, eigener Betreff und Text.
+- Platzhalter: `%name%` (voller Name), `%vorname%` bzw. `%firstname%` (erstes Wort), `%site%` (Seitentitel), `%subject%` (Betreff der Nachricht).
+- Leere Felder nutzen eine Vorgabe in der Sprache der Seite (Deutsch oder Englisch). Spam erhält keine Bestätigung; ohne eingerichteten Versand wird nichts verschickt.
+
+### Löschfrist und CSV
+- **Aufbewahrung (Tage):** `0` bedeutet nie löschen. Die Frist greift beim Öffnen des Postfachs und sofort nach dem Speichern der Einstellungen – ein Cronjob ist nicht nötig. Ein Hinweis meldet, wie viele Nachrichten entfernt wurden.
+- **CSV exportieren:** Der Knopf über der Liste exportiert die aktuelle Auswahl (der Filter wird übernommen). Die Datei ist ein Semikolon-CSV mit UTF-8-BOM, damit Excel sie ohne Importdialog öffnet; Spalten sind Eingang, Name, E-Mail, Betreff, Nachricht, Status, Sprache, Seite und Antwortzahl.
+- Zellen, die mit `=`, `+`, `-` oder `@` beginnen, bekommen ein vorangestelltes `'`, damit Excel sie nicht als Formel ausführt (Formel-Injection-Schutz).
 
 ### Zugangsdaten
 - SMTP-Zugangsdaten stehen in `data/mail.json` (Rechte 0600), nicht in `settings.json`, und sind aus Backups, Snapshots und Demo-Exporten ausgenommen.

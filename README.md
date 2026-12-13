@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
 > [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.15.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.16.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Was WikiWise kann
 
@@ -30,6 +30,7 @@ Server ist ein Dateikopiervorgang.
 - Optionaler Nach-oben-Knopf im Frontend mit Fortschrittsring (erscheint beim Scrollen, Einstellungen → Darstellung)
 - Mehrsprachige Seiten mit Übersetzungsverweisen und Sprachumschalter
 - Kontaktformular als echte Seite je Sprache (`/kontakt`, `/contact`), mit Pflichtfeldern und Datenschutz-Einwilligung
+- Postfach-Karte im Dashboard mit ungelesenen Nachrichten, Gesamtzahl und Spam-Anteil
 
 **Verwalten**
 - Rollen: **Admin** (alles) und **Editor** (Seiten, Schlagworte, Markdown)
@@ -38,7 +39,7 @@ Server ist ein Dateikopiervorgang.
 - Einstellungen für Titel, Slogan, Logo, Startseite, Layoutbreiten, Theme, Sprachen und Extras
 - Sicherung: Server-Snapshots, Daten- und Komplett-Backup als ZIP, Wiederherstellung per Upload
 - Offline-Schalter: Frontend für Besucher gesperrt, Adminbereich und Vorschau bleiben nutzbar
-- Kontakt-Postfach mit Filtern (Neu/Gelesen/Spam), Ungelesen-Zähler und Antworten per Mailprogramm
+- Kontakt-Postfach mit Filtern (Neu/Gelesen/Beantwortet/Spam), Ungelesen-Zähler, Antworten direkt aus dem CMS, Eingangsbestätigung, Löschfrist und CSV-Export
 - Mailversand über Hoster-SMTP (STARTTLS/SSL) oder PHP `mail()`, inklusive Testmail
 - Erweiterbar über Plugins mit Actions und Filtern, eigene Themes ohne Core-Änderungen
 
