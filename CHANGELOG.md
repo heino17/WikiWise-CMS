@@ -7,6 +7,20 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.14.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Karte „Gesamtgröße“ im Dashboard:** summiert alle Dateien im Projektordner
+  (ohne `.git`, Symlinks werden übersprungen) inklusive GB-/TB-Anzeige,
+  Dateizahl und Upload-Anteil (Snapshots, wenn vorhanden). Unlesbare
+  Unterordner werden als „teilweise“ gemeldet statt den Wert zu verfälschen.
+- **Zwischenspeicher mit 10 Minuten Haltbarkeit:** Der Wert liegt in
+  `data/install-size.json`; das Dashboard liest ihn in Bruchteilen einer
+  Millisekunde. Der Knopf „↻ Neu messen“ (POST mit CSRF) erzwingt eine sofortige
+  Messung, Uploads, Löschungen und Snapshots verwerfen den Zwischenspeicher
+  automatisch.
+
 ## [1.13.0] – 2026-12-13
 
 ### Hinzugefügt

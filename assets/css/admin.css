@@ -124,6 +124,20 @@ a { color: var(--accent-color, #b8860b); }
 .card-label { color: var(--text-muted, #8b7355); margin-top: .2rem; font-size: .92rem; }
 .card-meta { color: var(--text-secondary, #6b5744); font-size: .82rem; margin-top: .3rem; }
 .card a { display: inline-block; margin-top: auto; padding-top: .65rem; font-size: .9rem; }
+/* Auffrischen-Knopf in der Größen-Karte: sieht aus wie ein Link, ist aber ein
+   Formular-Knopf (POST mit CSRF), damit nur ein Klick den Wert neu misst. */
+.card-refresh-form { margin: auto 0 0; padding-top: .65rem; }
+.card-refresh {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent-color, #b8860b);
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+}
+.card-refresh:hover { text-decoration: underline; }
+.card-refresh:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
 .card-server { margin: 1.25rem 0 0; text-align: left; }
 .card-server-title { margin: 0 0 .85rem; font-size: 1.05rem; color: var(--text-primary, #3d2f1f); }
 .card-demo { margin: 1.25rem 0 0; text-align: left; }

@@ -1016,3 +1016,158 @@ function current_dark_mode(): bool
     $settings = function_exists('read_settings') ? read_settings() : [];
     return !empty($settings['dark_mode']);
 }
+
+/**
+ * Dateigröße lesbar machen. Anders als admin_files_human_size() auch im
+ * GB-Bereich, weil eine Installation mit vielen Uploads schnell dort landet.
+ */
+function format_bytes(int $bytes): string
+{
+    if ($bytes >= 1099511627776) {
+        return round($bytes / 1099511627776, 1) . ' TB';
+    }
+    if ($bytes >= 1073741824) {
+        return round($bytes / 1073741824, 1) . ' GB';
+    }
+    if ($bytes >= 1048576) {
+        return round($bytes / 1048576, 1) . ' MB';
+    }
+    if ($bytes >= 1024) {
+        return round($bytes / 1024, 1) . ' KB';
+    }
+    return $bytes . ' B';
+}
+
+/** Zwischenspeicher für die Installationsgröße (Laufzeitdatei in data/). */
+function install_size_cache_file(): string
+{
+    return data_path('install-size.json');
+}
+
+/**
+ * Verzeichnis durchlaufen und Bytes/Dateien zählen. Symlinks werden
+ * übersprungen: Sie zeigen auf bereits gezählte Dateien und würden doppelt
+ * landen. `.git` bleibt außen vor – Versionsverwaltung ist nicht Teil der
+ * Installation. Unlesbare Verzeichnisse setzen `$partial`.
+ */
+function install_size_walk(string $dir, array &$stats, bool $isRoot = false): void
+{
+    $handle = @opendir($dir);
+    if ($handle === false) {
+        $stats['partial'] = true;
+        return;
+    }
+    while (($entry = readdir($handle)) !== false) {
+        if ($entry === '.' || $entry === '..') {
+            continue;
+        }
+        $path = $dir . '/' . $entry;
+        if ($isRoot && in_array($entry, ['.git', '.svn', '.hg'], true)) {
+            continue;
+        }
+        if (is_link($path)) {
+            continue;
+        }
+        if (is_dir($path)) {
+            install_size_walk($path, $stats);
+            continue;
+        }
+        $size = @filesize($path);
+        if ($size === false) {
+            $stats['partial'] = true;
+            continue;
+        }
+        $stats['bytes'] += (int)$size;
+        $stats['files']++;
+        // Zwei Posten, die man getrennt im Blick behalten will.
+        if (strpos($path, DATA_DIR . '/uploads/') === 0) {
+            $stats['uploadsBytes'] += (int)$size;
+        } elseif (strpos($path, DATA_DIR . '/snapshots/') === 0) {
+            $stats['snapshotsBytes'] += (int)$size;
+        }
+    }
+    closedir($handle);
+}
+
+/** Größe wirklich neu messen (ohne Zwischenspeicher). */
+function install_size_scan(): array
+{
+    $stats = [
+        'bytes' => 0,
+        'files' => 0,
+        'uploadsBytes' => 0,
+        'snapshotsBytes' => 0,
+        'partial' => false,
+    ];
+    install_size_walk(ROOT, $stats, true);
+    $result = [
+        'bytes' => $stats['bytes'],
+        'files' => $stats['files'],
+        'uploadsBytes' => $stats['uploadsBytes'],
+        'snapshotsBytes' => $stats['snapshotsBytes'],
+        'partial' => $stats['partial'],
+        'computed' => time(),
+    ];
+    // Der Zwischenspeicher selbst zählt nicht mit; er liegt in data/ und wird
+    // hier geschrieben, damit das Dashboard ihn nicht bei jedem Aufruf misst.
+    @file_put_contents(
+        install_size_cache_file(),
+        (string)json_encode($result, JSON_UNESCAPED_UNICODE),
+        LOCK_EX
+    );
+    return $result + ['cached' => false];
+}
+
+/**
+ * Installationsgröße, standardmäßig aus dem Zwischenspeicher.
+ *
+ * Ein Durchlauf über den ganzen Ordner kostet bei ein paar hundert Dateien
+ * rund 10 ms, mit vielen Uploads entsprechend mehr. Das Dashboard wird
+ * häufig geöffnet – deshalb wird das Ergebnis 10 Minuten behalten; der
+ * Knopf in der Karte misst sofort neu ($force).
+ */
+function install_size(int $ttl = 600, bool $force = false): array
+{
+    $empty = [
+        'bytes' => 0, 'files' => 0, 'uploadsBytes' => 0, 'snapshotsBytes' => 0,
+        'partial' => false, 'computed' => 0, 'cached' => false,
+    ];
+    if (!$force) {
+        $raw = @file_get_contents(install_size_cache_file());
+        if ($raw !== false && $raw !== '') {
+            $data = json_decode($raw, true);
+            if (is_array($data) && isset($data['bytes'], $data['files'], $data['computed'])) {
+                $age = time() - (int)$data['computed'];
+                if ($age >= 0 && $age < $ttl) {
+                    return array_merge($empty, $data, ['cached' => true]);
+                }
+            }
+        }
+    }
+    return install_size_scan();
+}
+
+/** Zwischenspeicher verwerfen, z. B. nach Uploads oder Snapshots. */
+function install_size_forget(): void
+{
+    $file = install_size_cache_file();
+    if (is_file($file)) {
+        @unlink($file);
+    }
+}
+
+/** „gerade eben“, „vor 4 Min.“, „vor 2 Std.“, „vor 3 Tagen“. */
+function relative_time_label(int $timestamp): string
+{
+    $age = max(0, time() - $timestamp);
+    if ($age < 60) {
+        return t('time_just_now');
+    }
+    if ($age < 3600) {
+        return sprintf(t('time_minutes_ago'), (int)floor($age / 60));
+    }
+    if ($age < 86400) {
+        return sprintf(t('time_hours_ago'), (int)floor($age / 3600));
+    }
+    return sprintf(t('time_days_ago'), (int)floor($age / 86400));
+}

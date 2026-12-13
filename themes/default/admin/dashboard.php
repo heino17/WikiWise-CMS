@@ -71,6 +71,30 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
             <a href="<?= e(url('admin/users')) ?>"><?= e(t('manage')) ?></a>
         <?php endif; ?>
     </div>
+
+    <?php
+    // Installationsgroesse: Summe aller Dateien im Projektordner ohne .git.
+    $size = is_array($install_size ?? null) ? $install_size : [];
+    $sizeBytes = (int)($size['bytes'] ?? 0);
+    $sizeFiles = (int)($size['files'] ?? 0);
+    $sizeUploads = (int)($size['uploadsBytes'] ?? 0);
+    $sizeComputed = (int)($size['computed'] ?? 0);
+    $sizeSnapshots = (int)($size['snapshotsBytes'] ?? 0);
+    ?>
+    <div class="card card-size">
+        <div class="card-num" title="<?= e(number_format($sizeBytes, 0, ',', '.')) ?> Bytes"><?= e(format_bytes($sizeBytes)) ?></div>
+        <div class="card-label"><?= e(t('install_size')) ?></div>
+        <div class="card-meta"><?= e(sprintf(t('install_size_files'), $sizeFiles)) ?></div>
+        <div class="card-meta"><?= e(t('install_size_uploads')) ?>: <?= e(format_bytes($sizeUploads)) ?><?php if ($sizeSnapshots > 0): ?> · <?= e(t('install_size_snapshots')) ?>: <?= e(format_bytes($sizeSnapshots)) ?><?php endif; ?></div>
+        <?php if ($sizeComputed > 0): ?>
+            <div class="card-meta"><?= e(t('install_size_measured')) ?> <?= e(relative_time_label($sizeComputed)) ?><?= !empty($size['partial']) ? ' · ' . e(t('install_size_partial')) : '' ?></div>
+        <?php endif; ?>
+
+        <form method="post" action="<?= e(url('admin/size/refresh')) ?>" class="card-refresh-form">
+            <?= csrf_field() ?>
+            <button type="submit" class="card-refresh" title="<?= e(t('install_size_refresh_hint')) ?>"><span aria-hidden="true">↻</span> <?= e(t('install_size_refresh')) ?></button>
+        </form>
+    </div>
 </div>
 
 <?php // Demo-Karte nur zeigen, wenn die Demo-Funktion in den Einstellungen aktiv ist. ?>

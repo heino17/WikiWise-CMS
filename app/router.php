@@ -425,6 +425,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_files_upload();
         exit;
     }
+    if ($sub === 'size/refresh') {
+        handle_admin_size_refresh();
+        exit;
+    }
     if ($sub === 'files/delete') {
         handle_admin_files_delete();
         exit;
@@ -561,6 +565,9 @@ function dashboard_data(): array
     }
 
     $uploadCount = count(admin_files_entries());
+    // Installationsgroesse: aus dem Zwischenspeicher (10 Minuten), damit das
+    // Dashboard nicht bei jedem Aufruf den ganzen Ordner durchlaeuft.
+    $installSize = install_size();
     $snapshotCount = function_exists('backup_list_snapshots') ? count(backup_list_snapshots()) : 0;
 
     $serverInfo = null;
@@ -611,6 +618,7 @@ function dashboard_data(): array
         'menu_total' => $menuTotal,
         'menu_by_lang' => $menuByLang,
         'upload_count' => $uploadCount,
+        'install_size' => $installSize,
         'snapshot_count' => $snapshotCount,
         'server_info' => $serverInfo,
         'settings' => $settings,
@@ -1622,6 +1630,9 @@ function handle_upload(): void
     }
 
     $location = url('data/uploads/' . $name);
+    // Die Karte auf dem Dashboard zeigt die Groesse; nach einem Upload ist der
+    // gemerkte Wert veraltet.
+    install_size_forget();
     if ($ajax) {
         header('Content-Type: application/json');
         echo json_encode(['location' => $location]);
@@ -1938,6 +1949,7 @@ function handle_admin_files_upload(): void
     }
 
     if ($ok !== []) {
+        install_size_forget();
         $list = implode(', ', array_slice($ok, 0, 8));
         if (count($ok) > 8) {
             $list .= ' …';
@@ -1948,6 +1960,23 @@ function handle_admin_files_upload(): void
         flash('error', t('files_upload_failed') . ' ' . implode(' ', array_unique(array_slice($errors, 0, 3))));
     }
     redirect(url('admin/files'));
+}
+
+/**
+ * Installationsgroesse sofort neu messen. POST mit CSRF, damit ein
+ * versehentlicher Klick oder ein Link-Vorabruf den Zwischenspeicher nicht
+ * loescht; danach zurueck aufs Dashboard.
+ */
+function handle_admin_size_refresh(): void
+{
+    if (!is_post()) {
+        redirect(url('admin'));
+        return;
+    }
+    require_csrf();
+    install_size(0, true);
+    flash('success', t('install_size_refreshed'));
+    redirect(url('admin'));
 }
 
 function handle_admin_files_delete(): void
@@ -1971,6 +2000,7 @@ function handle_admin_files_delete(): void
         return;
     }
     if (@unlink($realFile)) {
+        install_size_forget();
         flash('success', t('files_deleted') . ' ' . $name);
     } else {
         flash('error', t('files_delete_failed'));
