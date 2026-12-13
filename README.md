@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
 > [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.22.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.23.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Was WikiWise kann
 
@@ -30,6 +30,7 @@ Server ist ein Dateikopiervorgang.
 - Optionaler Nach-oben-Knopf im Frontend mit Fortschrittsring (erscheint beim Scrollen, Einstellungen → Darstellung)
 - Mehrsprachige Seiten mit Übersetzungsverweisen und Sprachumschalter
 - Kontaktformular als echte Seite je Sprache (`/kontakt`, `/contact`), mit Pflichtfeldern und Datenschutz-Einwilligung
+- Bildergalerie im Editor: Bilder werden beim Einfügen auf 1920 × 1080 Pixel verkleinert, als Raster oder Slideshow; große Ansicht mit Pfeilen und Tastaturbedienung
 - Postfach-Karte im Dashboard mit ungelesenen Nachrichten, Gesamtzahl und Spam-Anteil
 
 **Verwalten**

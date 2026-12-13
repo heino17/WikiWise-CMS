@@ -929,6 +929,231 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .ww-media-meta { font-size: .75rem; color: var(--text-muted, #8b7355); }
 .ww-media-empty { margin: 0; padding: 2rem 1.25rem; text-align: center; color: var(--text-muted, #8b7355); }
 
+/* ------------------------------------------------------------- Galerie-Dialog */
+/* Eigener Dialog im Seiten-Editor: Bilder auswaehlen, verkleinern lassen,
+   beschriften, anordnen. Optik folgt dem Medien-Dialog, damit beide gleich
+   zu bedienen sind. */
+.ww-gallery-dialog {
+    width: min(880px, 94vw);
+    max-width: 94vw;
+    max-height: 90vh;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 12px;
+    background: var(--bg-secondary, #fff);
+    color: var(--text-primary, #3d2f1f);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .3);
+}
+.ww-gallery-dialog[open] { display: flex; flex-direction: column; }
+.ww-gallery-dialog::backdrop { background: rgba(0, 0, 0, .55); }
+/* Das hidden-Attribut muss hier gewinnen: die allgemeine label-Regel setzt
+   display:block und wuerde ausgeblendete Zeilen sonst wieder zeigen. */
+.ww-gallery-dialog [hidden] { display: none !important; }
+.ww-gallery-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color, #e0d8c8);
+}
+.ww-gallery-head h2 { margin: 0; font-size: 1.1rem; }
+.ww-gallery-close {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 6px;
+    background: var(--bg-primary, #f7f2e9);
+    color: var(--text-primary, #3d2f1f);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.ww-gallery-close:hover { background: var(--bg-hover, #f0ebe0); }
+.ww-gallery-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 1rem 1.5rem;
+    padding: 1rem 1.25rem;
+    overflow-y: auto;
+}
+.ww-gallery-body h3 { margin: 0 0 .45rem; font-size: .95rem; }
+.ww-gallery-options { grid-column: 1 / -1; padding-top: .25rem; border-top: 1px solid var(--border-color, #e0d8c8); }
+.ww-gallery-hint { margin: 0 0 .6rem; font-size: .8rem; color: var(--text-muted, #8b7355); }
+.ww-gallery-drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .45rem;
+    padding: 1rem;
+    text-align: center;
+    border: 2px dashed var(--border-color, #e0d8c8);
+    border-radius: 10px;
+    background: var(--bg-primary, #f7f2e9);
+    transition: border-color .15s ease, background-color .15s ease;
+}
+.ww-gallery-drop.is-over { border-color: var(--accent-color, #b8860b); background: var(--bg-hover, #f0ebe0); }
+.ww-gallery-file {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: .45rem .9rem;
+    border: 1px solid var(--accent-color, #b8860b);
+    border-radius: 6px;
+    background: var(--accent-color, #b8860b);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.ww-gallery-file:hover { filter: brightness(1.06); }
+.ww-gallery-file:focus-within { outline: 2px solid var(--text-primary, #3d2f1f); outline-offset: 2px; }
+.ww-gallery-file input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+.ww-gallery-drop-text { font-size: .85rem; color: var(--text-muted, #8b7355); }
+.ww-gallery-library { margin: .75rem 0 0; }
+.ww-gallery-library summary { cursor: pointer; font-size: .85rem; font-weight: 600; }
+.ww-gallery-library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+    gap: .35rem;
+    max-height: 24vh;
+    margin-top: .5rem;
+    padding: .35rem;
+    overflow-y: auto;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 8px;
+    background: var(--bg-primary, #f7f2e9);
+}
+.ww-gallery-library-item {
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 6px;
+    background: var(--bg-active, #e8e0d0);
+    cursor: pointer;
+}
+.ww-gallery-library-item:hover { border-color: var(--accent-color, #b8860b); }
+.ww-gallery-library-item img { display: block; width: 100%; height: 52px; object-fit: cover; }
+.ww-gallery-count {
+    display: inline-block;
+    min-width: 1.4rem;
+    padding: .05rem .4rem;
+    border-radius: 999px;
+    background: var(--bg-active, #e8e0d0);
+    color: var(--text-secondary, #6b5744);
+    font-size: .8rem;
+    text-align: center;
+}
+.ww-gallery-empty { margin: .25rem 0; font-size: .85rem; color: var(--text-muted, #8b7355); }
+.ww-gallery-list { max-height: 34vh; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.ww-gallery-row {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .4rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 8px;
+    background: var(--bg-primary, #f7f2e9);
+}
+.ww-gallery-row + .ww-gallery-row { margin-top: .4rem; }
+.ww-gallery-thumb { flex: none; width: 54px; height: 54px; overflow: hidden; border-radius: 6px; background: var(--bg-active, #e8e0d0); }
+.ww-gallery-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ww-gallery-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+.ww-gallery-size { font-size: .75rem; color: var(--text-muted, #8b7355); }
+.ww-gallery-badge {
+    display: inline-block;
+    margin-left: .2rem;
+    padding: 0 .3rem;
+    border-radius: 3px;
+    background: var(--bg-active, #e8e0d0);
+    color: var(--text-secondary, #6b5744);
+    font-size: .7rem;
+}
+.ww-gallery-caption {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: .25rem .4rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 5px;
+    background: var(--bg-secondary, #fff);
+    color: var(--text-primary, #3d2f1f);
+    font: inherit;
+    font-size: .85rem;
+}
+.ww-gallery-row-actions { flex: none; display: flex; gap: .25rem; }
+.ww-gallery-move,
+.ww-gallery-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 5px;
+    background: var(--bg-secondary, #fff);
+    color: var(--text-primary, #3d2f1f);
+    font-size: .9rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.ww-gallery-move:hover,
+.ww-gallery-remove:hover { background: var(--bg-hover, #f0ebe0); border-color: var(--accent-color, #b8860b); }
+.ww-gallery-move:disabled,
+.ww-gallery-remove:disabled { opacity: .35; cursor: default; }
+.ww-gallery-remove { color: #a4211c; }
+.ww-gallery-option-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.ww-gallery-option-row label { flex: 1 1 10rem; min-width: 0; margin: 0; font-size: .8rem; color: var(--text-muted, #8b7355); }
+.ww-gallery-option-row select {
+    display: block;
+    width: 100%;
+    margin-top: .2rem;
+    padding: .35rem .45rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 6px;
+    background: var(--bg-primary, #f7f2e9);
+    color: var(--text-primary, #3d2f1f);
+    font: inherit;
+    font-size: .9rem;
+}
+.ww-gallery-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: .85rem 1.25rem;
+    border-top: 1px solid var(--border-color, #e0d8c8);
+    background: var(--bg-primary, #f7f2e9);
+}
+.ww-gallery-status { flex: 1 1 14rem; min-height: 1.2em; margin: 0; font-size: .82rem; color: var(--text-secondary, #6b5744); }
+.ww-gallery-actions { display: flex; gap: .5rem; margin-left: auto; }
+@media (max-width: 760px) {
+    .ww-gallery-dialog { width: 96vw; max-height: 92vh; }
+    .ww-gallery-head, .ww-gallery-body, .ww-gallery-foot { padding-left: .8rem; padding-right: .8rem; }
+    .ww-gallery-body { grid-template-columns: minmax(0, 1fr); }
+    .ww-gallery-list { max-height: 28vh; }
+}
+/* Auf schmalen Geraeten bekommt die Beschriftung die ganze Zeile und die
+   Knoepfe ruecken darunter – sonst bleibt vom Eingabefeld kaum etwas uebrig. */
+@media (max-width: 560px) {
+    .ww-gallery-row { flex-wrap: wrap; }
+    .ww-gallery-meta { flex-basis: calc(100% - 54px - .6rem); }
+    .ww-gallery-row-actions { flex-basis: 100%; justify-content: flex-end; }
+}
+
 /* Admin-Dateien: allgemeine Uploads und die Dateiliste. */
 .files-upload {
     margin: 1rem 0;

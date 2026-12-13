@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.22.0
+- **Version:** 1.23.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -251,6 +251,16 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - **Duplikaterkennung:** identische Dateien (SHA-256) werden nicht doppelt abgelegt; der vorhandene Dateiname wird wiederverwendet.
 - Dateinamen werden zufällig vergeben (keine Originalnamen im Editor-Upload).
 
+**Bildergalerie (Toolbar-Knopf „Bildergalerie“, direkt hinter „Bild“)**
+- Eigener Dialog: Bilder per Dateiauswahl oder Drag & Drop aufnehmen oder aus der Medienbibliothek wählen.
+- **Verkleinerung schon im Browser** auf höchstens **1920 × 1080 Pixel**, proportional und ohne Beschnitt; zusätzlich wird die Datei handlich (Ziel unter 900 KB). Ein 14-MB-Kamerafoto landet so mit wenigen hundert Kilobyte in `data/uploads/`. Kleinere Bilder bleiben unverändert.
+- **Serverseitig dasselbe Limit** als Sicherheitsnetz, sofern PHP die Erweiterung **GD** hat. Ohne GD wird das bereits vorverkleinerte Bild unverändert gespeichert; die Antwort meldet das ehrlich (`server_resize: false`).
+- Grenzen: **8 MB je Bild**, Formate JPG, PNG, WebP, GIF. Alles andere wird mit klarer Meldung abgelehnt.
+- Je Bild eine **Beschriftung** (dient zugleich als Alt-Text), Reihenfolge mit ↑/↓, Entfernen mit ×.
+- **Darstellung:** Raster mit 2, 3 oder 4 Spalten – oder Slideshow mit Weiterschalten (aus / 4 / 6 / 9 Sekunden). Die letzte Wahl merkt sich der Browser.
+- Gespeichert wird **normales HTML** (`div.ww-gallery` mit `figure`, `img`, `figcaption`) – keine zweite Datenquelle. Die Bilder erscheinen im Dateimanager und in jeder Sicherung. Zum Ändern in die Galerie klicken und den Knopf erneut öffnen.
+- Grenzen per Filter `gallery_max_width` und `gallery_max_height` anpassbar.
+
 **Sicherheits-Härtung im Editor:** `sandbox_iframes`, `convert_unsafe_embeds`, `xss_sanitization` aktiv; `invalid_elements` blockt script/style/svg/form-Elemente usw. Details in `SECURITY.md`.
 
 ## 7. Schlagworte
@@ -447,6 +457,13 @@ Ein „Zum Inhalt springen“-Link ist der erste Tab-Stopp; Details unter [Barri
 - **Suchmaschinen:** Die Suchseite sendet `X-Robots-Tag: noindex`.
 - **Grenze:** Ohne Datenbank läuft jede Suche durch alle Seiten. Bei einigen hundert Seiten ist das unkritisch, bei einigen tausend wäre ein Index nötig.
 
+### Bildergalerie
+- **Raster:** alle Bilder gleich groß (4:3, mittig zugeschnitten), Klick öffnet die große Ansicht.
+- **Slideshow:** ein Bild je Fläche, seitlich wischbar. Mit JavaScript zusätzlich Pfeile, Punkte und – wenn eingestellt – die Automatik; sie pausiert beim Darüberfahren, bei Tastaturfokus und nach eigenem Blättern.
+- **Große Ansicht:** dunkler Dialog mit Zähler, Beschriftung, Pfeilen und Schließen. ←/→ blättern, Escape schließt, der Fokus kehrt zum angeklickten Bild zurück.
+- **Ohne JavaScript** bleibt beides nutzbar: Das Raster zeigt alle Bilder, die Slideshow lässt sich scrollen, ein Klick öffnet die Bilddatei direkt. Bei `prefers-reduced-motion` startet keine Automatik.
+- Die Galerie bringt eigenes CSS und ein kleines Skript mit (`assets/css/site.css`, `assets/js/gallery.js`); Themes müssen nichts ergänzen.
+
 ### Seitenleiste
 - Zeigt das **Sidebar-Menü** (veröffentlichte Seiten mit `show_in_sidebar`, aktuelle Sprache, verschachtelt).
 - **Angemeldete Admins** sehen stattdessen den **kompletten Seitenbaum** der aktuellen Sprache und können ihn direkt per Drag & Drop/Alt+Pfeile umsortieren (Autosave).
@@ -638,6 +655,8 @@ Unter **Einstellungen → Allgemein → Seite offline** (grün = online, rot = o
 |---|---|---|
 | `site_footer_text` | `$text` | Copyright-/Footer-Text |
 | `admin_editor_config` | `$config, $page` | Komplette TinyMCE-Konfiguration (Plugins, Toolbar, Features) |
+| `gallery_max_width` | `$breite` | Größte Breite eines Galerie-Bildes (Standard 1920) |
+| `gallery_max_height` | `$hoehe` | Größte Höhe eines Galerie-Bildes (Standard 1080) |
 | `admin_files_config` | `$config` | Upload-Policy des Dateimanagers (`maxSize` = 0 für „nur PHP-Limits“, Sperrlisten) |
 | `page_html_iframe_hosts` | `$hosts` | Erlaubte Iframe-Hosts in Seiteninhalten |
 
@@ -738,6 +757,7 @@ Einstellungen → **Kontakt** (nur Admin). Der Schalter legt je aktiver Sprache 
 **Harte Grenzen im Code**
 - Editor-Upload: nur `upload_max_filesize` / `post_max_size` (keine eigene Grenze im Code)
 - Dateimanager: nur `upload_max_filesize` / `post_max_size` (keine eigene Grenze im Code)
+- Galerie: 1920 × 1080 Pixel und 8 MB je Bild; Verkleinerung im Browser (serverseitig nur mit GD)
 - Backup-Upload: 256 MB bzw. effektives PHP-Limit; 5.000 Dateien, 2 GB entpackt
 - Markdown-Import: 50 Dateien, 1 MB je Datei
 - Medienbibliothek im Editor: max. 200 Einträge

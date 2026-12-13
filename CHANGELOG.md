@@ -7,6 +7,38 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.23.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Bildergalerie im Seiten-Editor.** Toolbar-Knopf „Bildergalerie“ direkt
+  neben „Bild“: Bilder auswählen, hierher ziehen oder aus der
+  Medienbibliothek nehmen, beschriften, mit ↑/↓ sortieren.
+- **Echte Verkleinerung beim Einfügen:** Der Browser bringt jedes Bild auf
+  höchstens 1920 × 1080 Pixel (proportional, ohne Beschnitt) und eine
+  handliche Dateigröße – aus einem 14-MB-Foto werden wenige hundert
+  Kilobyte. Kleinere Bilder bleiben unangetastet.
+- Serverseitig dieselbe Grenze als Sicherheitsnetz, falls GD vorhanden ist;
+  ohne GD wird das vorverkleinerte Bild unverändert gespeichert. Höchstens
+  8 MB je Bild, Formate JPG, PNG, WebP, GIF.
+- **Zwei Darstellungen:** Raster (2/3/4 Spalten) oder Slideshow
+  (Weiterschalten aus/4/6/9 s). Die Wahl merkt sich der Browser.
+- **Frontend:** große Ansicht als dunkler Dialog mit Zähler, Beschriftung,
+  Pfeilen und Tastaturbedienung (←/→, Escape); ohne JavaScript öffnet der
+  Klick die Bilddatei, Raster und Slideshow bleiben nutzbar. Automatik
+  pausiert bei Mausberührung, Tastaturfokus und nach eigenem Blättern,
+  `prefers-reduced-motion` schaltet sie ab.
+- Galerie ist normales HTML (`div.ww-gallery` mit `figure`/`img`/`figcaption`)
+  in `data/uploads` – keine zweite Datenquelle, Bilder erscheinen im
+  Dateimanager und in jeder Sicherung. Grenzen per Filter
+  `gallery_max_width` / `gallery_max_height` anpassbar.
+
+### Behoben
+
+- Der Slider reserviert für alle Folien denselben Rahmen, damit hohe Bilder
+  keine Lücken unter flacheren hinterlassen; die große Ansicht setzt die
+  Beschriftung unter das Bild statt daneben.
+
 ## [1.22.0] – 2026-12-13
 
 ### Hinzugefügt
