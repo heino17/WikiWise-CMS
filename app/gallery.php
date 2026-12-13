@@ -292,6 +292,13 @@ function gallery_resize_file(string $source, string $mime, string $targetBase): 
         }
     }
 
+    // Palette-Bilder (GIF, indizierte PNGs) kann imagewebp() nicht schreiben:
+    // Es meldet Erfolg und legt eine leere Datei an. Vor dem Bearbeiten in
+    // Echttfarben umwandeln, sonst entstehen 0-Byte-Bilder.
+    if (!imageistruecolor($image) && function_exists('imagepalettetotruecolor')) {
+        imagepalettetotruecolor($image);
+    }
+
     $sourceWidth = imagesx($image);
     $sourceHeight = imagesy($image);
     [$fitWidth, $fitHeight] = gallery_fit_size($sourceWidth, $sourceHeight, $maxWidth, $maxHeight);
@@ -344,7 +351,10 @@ function gallery_resize_file(string $source, string $mime, string $targetBase): 
             'png' => @imagepng($canvas, $path),
             default => @imagejpeg($canvas, $path, (int)$quality),
         };
-        if (!$ok) {
+        // filesize() pruefen: imagewebp() meldet auch dann true, wenn es
+        // nichts geschrieben hat (z. B. bei einem nicht unterstuetzten Bild).
+        if (!$ok || (int)@filesize($path) <= 0) {
+            @unlink($path);
             break;
         }
         $written = $path;
@@ -360,10 +370,11 @@ function gallery_resize_file(string $source, string $mime, string $targetBase): 
             }
             $path = $targetBase . '.' . $format;
             $ok = $format === 'png' ? @imagepng($canvas, $path) : @imagejpeg($canvas, $path, 82);
-            if ($ok) {
+            if ($ok && (int)@filesize($path) > 0) {
                 $written = $path;
                 break;
             }
+            @unlink($path);
         }
     }
 
