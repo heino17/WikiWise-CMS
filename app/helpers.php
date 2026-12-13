@@ -235,6 +235,110 @@ function now_iso(): string
     return (new DateTimeImmutable('now'))->format(DateTimeInterface::ATOM);
 }
 
+/* ------------------------------------------------- Veröffentlichungs-Zeiten */
+
+/**
+ * Liest einen Zeitwert aus dem Formular oder aus pages.json.
+ *
+ * Gespeichert wird bewusst die Ortszeit ohne Zone ("2026-12-15T09:00"), weil
+ * das genau das ist, was im Feld steht: Wer "9 Uhr" einträgt, meint 9 Uhr im
+ * Kalender seines Servers. Ein Umrechnen in UTC würde nur Fehler erzeugen,
+ * wenn Server-Zeitzone und Kopf des Redakteurs auseinanderliegen.
+ *
+ * Akzeptiert werden "<input type=datetime-local>" (2026-12-15T09:00) und die
+ * bequeme Form "2026-12-15 09:00". Alles andere gilt als "nicht gesetzt".
+ */
+function page_schedule_parse(mixed $value): ?DateTimeImmutable
+{
+    $raw = trim((string)$value);
+    if ($raw === '') {
+        return null;
+    }
+    foreach (['Y-m-d\TH:i', 'Y-m-d H:i', 'Y-m-d\TH:i:s', 'Y-m-d H:i:s'] as $format) {
+        $dt = DateTimeImmutable::createFromFormat('!' . $format, $raw);
+        if ($dt instanceof DateTimeImmutable) {
+            return $dt;
+        }
+    }
+    return null;
+}
+
+/** Zeitwert für das Formularfeld (datetime-local) bzw. leer. */
+function page_schedule_value(mixed $value): string
+{
+    $dt = page_schedule_parse($value);
+    return $dt !== null ? $dt->format('Y-m-d\TH:i') : '';
+}
+
+/**
+ * Zustand einer Seite zu einem Zeitpunkt.
+ *
+ * Rückgabe:
+ *   visible  – gilt die Seite gerade als veröffentlicht?
+ *   pending  – Veröffentlichung ist angesetzt, aber noch nicht erreicht
+ *   expired  – die Seite wurde per Zeitplan auf Entwurf zurückgestellt
+ *   publish  – angesetzter Zeitpunkt (DateTimeImmutable|null)
+ *   draft    – Zeitpunkt der Rückstellung (DateTimeImmutable|null)
+ *
+ * Der Schalter "Status" bleibt die Grundentscheidung; die Zeiten verschieben
+ * ihn nur. Eine Seite, die als Entwurf gespeichert ist, wird also nie allein
+ * durch ein Datum öffentlich.
+ */
+function page_schedule_state(array $page, ?DateTimeImmutable $now = null): array
+{
+    $now ??= new DateTimeImmutable('now');
+    $publish = page_schedule_parse($page['publish_at'] ?? '');
+    $draft = page_schedule_parse($page['draft_at'] ?? '');
+    $published = (string)($page['status'] ?? 'draft') === 'published';
+    $pending = $publish !== null && $now < $publish;
+    // Gleiche Minute gilt als erreicht: Wer 9:00 einträgt, erwartet die Seite
+    // um 9:00 und nicht erst um 9:01.
+    $expired = $draft !== null && $now >= $draft;
+    return [
+        'visible' => $published && !$pending && !$expired,
+        'pending' => $pending,
+        'expired' => $expired,
+        'publish' => $publish,
+        'draft' => $draft,
+    ];
+}
+
+/** Kurzform für die vielen Stellen, die nur "ist die Seite öffentlich?" brauchen. */
+function page_is_published(?array $page): bool
+{
+    if (!is_array($page)) {
+        return false;
+    }
+    return page_schedule_state($page)['visible'];
+}
+
+/** Anzeigename des Zustands, für Seitenliste, Baum und Editor. */
+function page_status_label(array $page): string
+{
+    $state = page_schedule_state($page);
+    if ($state['pending']) {
+        return t('scheduled');
+    }
+    if ($state['expired']) {
+        return t('draft');
+    }
+    return t((string)($page['status'] ?? 'draft'));
+}
+
+/** Zusatzzeile zum Zustand ("ab 15.12.2026, 09:00") oder leer. */
+function page_status_note(array $page): string
+{
+    $state = page_schedule_state($page);
+    $fmt = static fn(DateTimeImmutable $dt): string => $dt->format('d.m.Y, H:i');
+    if ($state['pending']) {
+        return sprintf(t('scheduled_from'), $fmt($state['publish']));
+    }
+    if ($state['expired']) {
+        return sprintf(t('draft_since'), $fmt($state['draft']));
+    }
+    return '';
+}
+
 function render(string $template, array $data = [], string $layout = 'themes/site/layout.php'): void
 {
     extract($data, EXTR_SKIP);
@@ -493,7 +597,7 @@ function menu_pages(string $area, ?string $lang = null): array
     $key = 'show_in_' . $area;
     $items = [];
     foreach (read_pages() as $slug => $p) {
-        if (($p['status'] ?? '') !== 'published') {
+        if (!page_is_published($p)) {
             continue;
         }
         if (empty($p[$key])) {
@@ -538,7 +642,7 @@ function menus_from_pages(array $pages, array $existing = []): array
         }
         $items = [];
         foreach ($pages as $slug => $page) {
-            if (!is_array($page) || (string)($page['status'] ?? '') !== 'published') {
+            if (!page_is_published($page)) {
                 continue;
             }
             if (empty($page['show_in_' . $area])) {
@@ -584,7 +688,7 @@ function apply_menus_to_pages(array $menus, array $pages): array
         }
     }
     foreach ($pages as $slug => $page) {
-        if (!is_array($page) || (string)($page['status'] ?? '') !== 'published') {
+        if (!page_is_published($page)) {
             continue;
         }
         foreach (menu_areas() as $area) {
@@ -781,7 +885,8 @@ function render_page_tree(array $items, string $mode = 'admin', string $activeSl
             ? '<span class="tree-title">' . e($title) . '</span>'
             : '<span class="tree-title"><a href="' . e($href) . '"' . ($isActive ? ' aria-current="page"' : '') . '>' . e($title) . '</a></span>';
         if ($mode === 'admin') {
-            $html .= '<span class="tree-meta">' . e((string)($p['status'] ?? '')) . ' · ' . e((string)($p['lang'] ?? '')) . '</span>';
+            $metaStatus = page_status_label($p);
+            $html .= '<span class="tree-meta">' . e($metaStatus) . ' · ' . e((string)($p['lang'] ?? '')) . '</span>';
         }
         $html .= '</li>';
     }
@@ -996,17 +1101,17 @@ function home_slug_for_lang(string $lang): ?string
     $settings = function_exists('read_settings') ? read_settings() : [];
     $home = (string)($settings['home_slug'] ?? 'home');
     $pages = read_pages();
-    if (isset($pages[$home]) && (string)($pages[$home]['lang'] ?? 'de') === $lang && ($pages[$home]['status'] ?? '') === 'published') {
+    if (isset($pages[$home]) && (string)($pages[$home]['lang'] ?? 'de') === $lang && page_is_published($pages[$home])) {
         return $home;
     }
     if (isset($pages[$home]['translations'][$lang])) {
         $trSlug = (string)$pages[$home]['translations'][$lang];
-        if (isset($pages[$trSlug]) && (string)($pages[$trSlug]['lang'] ?? '') === $lang && ($pages[$trSlug]['status'] ?? '') === 'published') {
+        if (isset($pages[$trSlug]) && (string)($pages[$trSlug]['lang'] ?? '') === $lang && page_is_published($pages[$trSlug])) {
             return $trSlug;
         }
     }
     foreach ($pages as $slug => $p) {
-        if (($p['status'] ?? '') === 'published' && (string)($p['lang'] ?? 'de') === $lang) {
+        if (page_is_published($p) && (string)($p['lang'] ?? 'de') === $lang) {
             return (string)$slug;
         }
     }

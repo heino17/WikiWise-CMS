@@ -784,6 +784,54 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     .preview-link-row button { width: 100%; justify-content: center; }
 }
 
+/* Zeitplan im Editor: eigene Gruppe unter den Menue-Schaltern, damit die
+   Felder nicht wie Menueoptionen aussehen. */
+.publish-schedule { margin-top: 1rem; }
+.publish-schedule .form-row { margin-top: .5rem; }
+.publish-schedule input[type="datetime-local"] { max-width: 100%; }
+.schedule-state {
+    display: inline-block;
+    margin: .5rem 0 0;
+    padding: .35rem .6rem;
+    border-radius: 6px;
+    font-size: .85rem;
+    background: var(--bg-hover, #f0ebe0);
+    color: var(--text-muted, #8b7355);
+}
+.schedule-state.is-pending {
+    background: color-mix(in srgb, var(--accent-color, #b8860b) 14%, transparent);
+    color: var(--text-primary, #3d2f1f);
+}
+.schedule-state.is-expired {
+    background: color-mix(in srgb, var(--danger-color, #c0392b) 12%, transparent);
+    color: var(--danger-color, #c0392b);
+}
+.status-hint { display: block; margin-top: .3rem; }
+
+/* Seitenliste: Status als kleine Plakette, darunter die Zeitangabe. */
+.status-pill {
+    display: inline-block;
+    padding: .1rem .5rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    background: var(--bg-hover, #f0ebe0);
+    color: var(--text-primary, #3d2f1f);
+}
+.status-pill.is-scheduled {
+    background: color-mix(in srgb, var(--accent-color, #b8860b) 16%, transparent);
+    color: var(--text-primary, #3d2f1f);
+}
+.status-pill.is-expired {
+    background: color-mix(in srgb, var(--danger-color, #c0392b) 14%, transparent);
+    color: var(--danger-color, #c0392b);
+}
+.status-note {
+    display: block;
+    margin-top: .15rem;
+    font-size: .75rem;
+    color: var(--text-muted, #8b7355);
+}
+
 /* TinyMCE: Medienbibliothek und zweizeilige Toolbar. */
 .tox-tinymce { max-width: 100%; }
 .ww-media-dialog {
