@@ -7,6 +7,20 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.26.3] – 2026-12-14
+
+### Behoben
+
+- **Schatten in der Slideshow.** Die Slideshow zeigt das Foto in einem festen
+  16:10-Rahmen und passt es darin ein. Der bisherige Schatten zeichnete
+  deshalb den leeren Rahmen statt des Fotos und lag neben dem Bild. Jetzt
+  liegt er als Schlagschatten direkt an der Fotokante – bei Hoch-, Quer- und
+  flachen Formaten gleichermaßen. Auf dunklem Grund sorgt zusätzlich eine
+  feine helle Kante für die Abgrenzung, im Druck entfällt der Schatten.
+- **Der Schatten wurde außerdem abgeschnitten.** Die Spur der Slideshow
+  scrollt seitlich und schnitt alles außerhalb ihres Kastens ab, auch den
+  Schatten unter dem Foto. Sie hat jetzt oben und unten Platz dafür.
+
 ## [1.26.2] – 2026-12-13
 
 ### Geändert
