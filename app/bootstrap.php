@@ -7,7 +7,46 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.21.0');
+define('WIKIWISE_VERSION', '1.21.1');
+
+/**
+ * Zeitzone übernehmen.
+ *
+ * PHP laeuft auf vielen Hostern auf UTC, waehrend Server und Redakteur in
+ * Ortszeit denken. Fuer Zeitplaene (publish_at/draft_at) und Zeitstempel waere
+ * das eine feste Verschiebung. Darum gilt die Zone des Betriebssystems, solange
+ * php.ini keine eigene Vorgabe macht (UTC ist die Voreinstellung von PHP und
+ * sagt nichts darueber, wo der Server steht).
+ */
+(static function (): void {
+    $current = date_default_timezone_get();
+    if ($current !== '' && strtoupper($current) !== 'UTC') {
+        return; // bewusst gesetzte Zone in php.ini bleibt unangetastet
+    }
+    $candidates = [];
+    $env = (string)(getenv('TZ') ?: '');
+    if ($env !== '') {
+        $candidates[] = $env;
+    }
+    $link = @readlink('/etc/localtime');
+    if (is_string($link) && preg_match('~/zoneinfo/(.+)$~', $link, $m)) {
+        $candidates[] = $m[1];
+    }
+    $zoneFile = '/etc/timezone';
+    if (is_readable($zoneFile)) {
+        $raw = trim((string)@file_get_contents($zoneFile));
+        if ($raw !== '') {
+            $candidates[] = $raw;
+        }
+    }
+    $known = timezone_identifiers_list();
+    foreach ($candidates as $candidate) {
+        if (in_array($candidate, $known, true)) {
+            date_default_timezone_set($candidate);
+            return;
+        }
+    }
+})();
 
 if (!is_dir(DATA_DIR)) {
     mkdir(DATA_DIR, 0755, true);

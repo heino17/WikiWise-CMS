@@ -404,6 +404,7 @@ return [
     'schedule_draft' => 'Zurück auf Entwurf am',
     'schedule_none' => 'Kein Zeitplan – es gilt allein der Status oben.',
     'schedule_clear_hint' => 'Feld leeren hebt den Zeitplan auf. Wirksam beim nächsten Seitenaufruf; ein Hintergrunddienst ist nicht nötig.',
+    'schedule_clock' => 'Es gilt die Serverzeit: %s (%s). Liegt deine eigene Uhr anders, rechne den Termin entsprechend.',
     'schedule_invalid' => 'Die Zeitangabe war ungültig und wurde nicht übernommen. Bitte Datum und Uhrzeit im Feld auswählen.',
     'preview_banner_title' => 'Vorschau',
     'preview_banner_text' => 'So sieht die Seite aus, wenn sie veröffentlicht wird – nicht öffentlich, nicht in Suchmaschinen.',
