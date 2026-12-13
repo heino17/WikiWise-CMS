@@ -125,6 +125,7 @@ $bodyStyle .= ($bodyStyle !== '' ? '; ' : '') . '--sidebar-width: ' . $sidebarWi
 $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
 ?>
 <body class="<?= e($bodyClass) ?>" style="<?= e($bodyStyle) ?>">
+<a class="skip-link" href="#main"><?= e(t('skip_to_content')) ?></a>
 <?php if ($hasBg): ?>
 <div class="sw-bg-bild" style="background-image: url('<?= e(url('data/uploads/' . $bgImage)) ?>');"></div>
 <div class="sw-bg-schleier" style="opacity: <?= e((string)((100 - $bgOpacity) / 100)) ?>;"></div>
@@ -239,7 +240,7 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
         </aside>
         <div class="sidebar-backdrop" aria-hidden="true"></div>
         <?php endif; ?>
-        <main class="site-content">
+        <main class="site-content" id="main" tabindex="-1">
             <?php if ($msg = flash('success')): ?>
                 <div class="flash success"><?= e($msg) ?></div>
             <?php endif; ?>

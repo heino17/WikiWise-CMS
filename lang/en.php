@@ -369,6 +369,8 @@ return [
     'security_retention' => 'Retention: %d days, at most %d entries. The IP address is stored only as a hash.',
     'security_more_entries' => 'Showing the latest %d of %d entries.',
     'security_open' => 'View sign-ins',
+    // Accessibility
+    'skip_to_content' => 'Skip to content',
     'security_card_blocked' => '%d sign-in blocked right now',
     'security_card_blocked_plural' => '%d sign-ins blocked right now',
     // System page

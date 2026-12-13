@@ -10,6 +10,26 @@ body.admin-body {
     color: var(--text-primary, #3d2f1f);
 }
 a { color: var(--accent-color, #b8860b); }
+/* Sprunglink im Admin: identisch zur Website, nur auf dem Admin-Hintergrund.
+   Ohne ihn fuehren 13 Tab-Schritte durch die Seitenleiste, bevor der Inhalt
+   an der Reihe ist. */
+.skip-link {
+    position: fixed;
+    top: .75rem;
+    left: .75rem;
+    z-index: 1000;
+    padding: .55rem 1rem;
+    border: 2px solid var(--accent-color, #b8860b);
+    border-radius: 6px;
+    background: var(--bg-secondary, #fff);
+    color: var(--accent-color, #b8860b);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+.admin-main:focus { outline: none; }
 
 /* Sidebar: gleiche Farbwelt wie der Rest, nur mit einer Trennlinie.
    Sticky + feste Viewport-Höhe, damit die unteren Bedienelemente (Modus/Sprache)
