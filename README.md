@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
 > [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.11.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.12.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Was WikiWise kann
 
@@ -185,7 +185,7 @@ Sicherheitsgrenze. Details und Restrisiko: [`SECURITY.md`](SECURITY.md).
 
 | Bereich | Limit |
 |---|---|
-| Editor-Upload | 5 MB (Bild/PDF), 50 MB (Video) |
+| Editor-Upload | nur durch `upload_max_filesize` / `post_max_size` begrenzt |
 | Dateimanager | nur durch `upload_max_filesize` / `post_max_size` begrenzt |
 | Backup-Upload | 256 MB, 5.000 Dateien, 2 GB entpackt |
 | Markdown-Import | 50 Dateien, 1 MB je Datei |

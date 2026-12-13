@@ -103,6 +103,16 @@
         });
     }
 
+    // Kurze Textantwort (z. B. „Die Anfrage war zu groß …“) durchreichen,
+    // sonst wenigstens den Statuscode nennen.
+    function textOrStatus(xhr) {
+        const text = String(xhr.responseText || '').trim();
+        if (text && text.charAt(0) !== '<' && text.length <= 300) {
+            return text;
+        }
+        return 'HTTP ' + xhr.status;
+    }
+
     function uploadHandler(blobInfo, progress) {
         return new Promise(function (resolve, reject) {
             const xhr = new XMLHttpRequest();
@@ -115,15 +125,20 @@
                 };
             }
             xhr.onload = function () {
-                if (xhr.status < 200 || xhr.status >= 300) {
-                    reject('HTTP ' + xhr.status);
-                    return;
-                }
-                let json;
+                let json = null;
                 try {
                     json = JSON.parse(xhr.responseText);
                 } catch (error) {
-                    reject('Invalid JSON');
+                    json = null;
+                }
+                // Bei 413/419 schickt der Server eine lesbare Meldung. Steht sie
+                // als Text da, ist das hilfreicher als nur „HTTP 413“.
+                if (xhr.status < 200 || xhr.status >= 300) {
+                    reject(json && json.error ? json.error : textOrStatus(xhr));
+                    return;
+                }
+                if (!json) {
+                    reject(textOrStatus(xhr));
                     return;
                 }
                 if (!json || typeof json.location !== 'string') {
