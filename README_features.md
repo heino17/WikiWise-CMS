@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.10.0
+- **Version:** 1.10.1
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -308,9 +308,9 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 | **Breite Textspalte (px)** | 320–2400 px, zentrierte Artikelbreite. |
 | **Header sticky** | Header bleibt beim Scrollen oben; beim Scrollen legt sich ein milchiger „Frost“ über den Header. Auf dem Phone nicht sticky. |
 | **Seitentitel im Seiteninhalt anzeigen** | Globaler Standard; pro Seite übersteuerbar. |
-| **Nach-oben-Knopf anzeigen** | Runder Pfeil unten rechts im Frontend mit Fortschrittsring; erscheint erst nach dem Scrollen (Standard: an). |
 | **Seitenleiste anzeigen** | Global an/aus. Ohne veröffentlichte Sidebar-Menüpunkte (und ohne Admin-Login) erscheint sie nicht. |
 | **Beim ersten Besuch geöffnet** | Standard-Zustand für Besucher ohne gespeicherte Wahl; Phone startet immer eingeklappt. |
+| **Nach-oben-Knopf anzeigen** | Runder Pfeil unten rechts im Frontend mit Fortschrittsring; erscheint erst nach dem Scrollen (Standard: an). |
 | **Theme** | Auswahl aller Ordner unter `themes/`. |
 
 ### Tab „Farben / Hintergrund“
