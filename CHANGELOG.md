@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.10.1] – 2026-12-13
+
+### Dokumentation
+
+- `README.md` nennt den Nach-oben-Knopf jetzt auch im Abschnitt *Frontend*.
+- In `README_features.md` steht der Schalter in der Darstellungs-Tabelle an der
+  Stelle, an der er im Formular erscheint (unter der Seitenleisten-Zeile).
+
 ## [1.10.0] – 2026-12-13
 
 ### Hinzugefügt
