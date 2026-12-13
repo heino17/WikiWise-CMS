@@ -385,6 +385,17 @@ return [
     'preview_link_created' => 'Preview link created.',
     'preview_link_rotated' => 'New preview link created. The old one no longer works.',
     'preview_link_removed' => 'Preview link revoked.',
+    // Schedule (publish / back to draft)
+    'scheduled' => 'Scheduled',
+    'scheduled_from' => 'Appears automatically on %s.',
+    'draft_since' => 'Automatically set back to draft on %s.',
+    'schedule_title' => 'Scheduled publishing',
+    'schedule_hint' => 'Both fields are optional. If “Publish on” lies in the future, the page counts as scheduled until then and becomes visible afterwards. Setting a publish date also switches the status to “Published”.',
+    'schedule_publish' => 'Publish on',
+    'schedule_draft' => 'Back to draft on',
+    'schedule_none' => 'No schedule – only the status above applies.',
+    'schedule_clear_hint' => 'Clearing a field removes the schedule. It takes effect on the next page view; no background service is needed.',
+    'schedule_invalid' => 'The date was invalid and has not been applied. Please pick date and time in the field.',
     'preview_banner_title' => 'Preview',
     'preview_banner_text' => 'This is how the page looks once published – not public, not in search engines.',
 

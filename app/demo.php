@@ -375,7 +375,7 @@ function demo_pick_home(array $demoPages, string $preferred, string $lang, strin
             if (!is_array($page)) {
                 continue;
             }
-            if ((string)($page['status'] ?? '') !== 'published') {
+            if (!page_is_published($page)) {
                 continue;
             }
             if ($wantedLang !== '' && (string)($page['lang'] ?? '') !== $wantedLang) {

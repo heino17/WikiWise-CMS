@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.20.0
+- **Version:** 1.21.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -179,13 +179,14 @@ Mit der Tastatur ist der erste Stopp der Sprunglink „Zum Inhalt springen“. O
 | **Titel** | Pflicht. Ohne Slug wird daraus der Slug erzeugt. |
 | **Slug (URL)** | URL-Kürzel; leer = aus Titel. Wird normalisiert (klein, Bindestriche). `fluss` ist reserviert. |
 | **Übergeordnete Seite** | Slug der Elternseite (Vorschlagsliste, gefiltert nach gewählter Sprache). Leer = oberste Ebene. |
-| **Status** | Entwurf / Veröffentlicht. Entwürfe sind öffentlich 404, für Angemeldete sichtbar. |
+| **Status** | Entwurf / Veröffentlicht. Entwürfe und geplante Seiten sind öffentlich 404, für Angemeldete sichtbar. |
 | **Sprache** | Seite gehört zu einer aktiven Sprache. |
 | **Seitentitel im Inhalt** | Standard (Einstellungen) / Immer anzeigen / Ausblenden. |
 | **Übersetzung (je andere Sprache)** | Slug der übersetzten Seite; Vorschlagsliste je Zielsprache. |
 | **Schlagworte** | Kommagetrennt; Pillen-Editor mit Vorschlägen (nach Sprache), Enter/Komma übernimmt, × entfernt. Max. 50 Zeichen je Tag, max. 30 je Seite. |
 | **Inhalt** | TinyMCE-Editor (siehe Abschnitt 6). |
 | **In Menü anzeigen** | Schalter für **Header**, **Sidebar**, **Footer** (steuert die Menüzugehörigkeit). |
+| **Veröffentlichen nach Zeitplan** | Direkt unter den Menüschaltern: „Veröffentlichen am“ und „Zurück auf Entwurf am“, beide optional (siehe unten). |
 | **Reihenfolge** | Wird über die Seitenstruktur/Drag & Drop gepflegt (verstecktes Feld). |
 
 **Aktionen unten**
@@ -201,6 +202,16 @@ Mit der Tastatur ist der erste Stopp der Sprunglink „Zum Inhalt springen“. O
 - Neue Seiten ohne Reihenfolge bekommen `max + 10`.
 
 **Vorschau / Bearbeiten im Frontend:** Angemeldete Nutzer sehen Entwürfe und einen Link „Seite bearbeiten“ am Seitenende.
+
+### Veröffentlichen nach Zeitplan
+Unter den Menüschaltern liegen zwei freiwillige Zeitfelder. Fehlt eine Angabe, bleibt es beim reinen Status-Schalter.
+
+- **Veröffentlichen am:** Die Seite gilt bis zu diesem Zeitpunkt als **geplant** (`Geplant`) und ist öffentlich 404 – danach erscheint sie von selbst. Ein Datum in der Zukunft setzt den Status automatisch auf „Veröffentlicht“; sonst wäre das Feld wirkungslos.
+- **Zurück auf Entwurf am:** Ab diesem Zeitpunkt verschwindet die Seite wieder (404) und die Seitenliste zeigt „Seit … automatisch auf Entwurf gestellt“. Der gespeicherte Status bleibt „Veröffentlicht“ – das Feld lässt sich jederzeit leeren, dann gilt wieder der Schalter.
+- **Kein Hintergrunddienst:** Die Prüfung passiert bei jedem Seitenaufruf, Menü, Fluss-Ansicht und Startseiten-Ermittlung inklusive. Es gibt keinen Cronjob, den ein Hoster einrichten müsste.
+- **Zeitzone:** Gespeichert wird die Ortszeit des Servers, also genau das, was im Feld steht. Ein Umrechnen nach UTC findet nicht statt.
+- **Wirkung:** Geplante und zurückgestellte Seiten verschwinden auch aus Menüs, der Seitenstruktur, dem Fluss und dem Demo-Export. Angemeldete Redakteure sehen sie weiterhin.
+- **Grenzen:** Beide Zeiten sind unabhängig; ist „Zurück auf Entwurf“ früher als „Veröffentlichen“, bleibt die Seite zu. Ein ungültiger Wert wird verworfen und als Meldung angezeigt, die übrigen Eingaben bleiben gespeichert.
 
 ### Vorschau-Link für Entwürfe
 Im Editor, zwischen Schlagworten und Inhalt, sitzt eine eigene Box **Vorschau-Link**. Sie gilt nur für die gerade bearbeitete Seite.

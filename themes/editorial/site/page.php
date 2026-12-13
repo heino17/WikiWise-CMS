@@ -15,7 +15,7 @@ $readingMinutes = max(1, (int)ceil($wordCount / 200));
 // Uebergeordnete Seite (fuer dezente Rubrik/Breadcrumb-Zeile).
 $parentCrumb = null;
 $parentSlug = (string)($page['parent'] ?? '');
-if ($parentSlug !== '' && isset($allPages[$parentSlug]) && ($allPages[$parentSlug]['status'] ?? '') === 'published') {
+if ($parentSlug !== '' && isset($allPages[$parentSlug]) && page_is_published($allPages[$parentSlug])) {
     $parentCrumb = [
         'slug' => $parentSlug,
         'title' => (string)($allPages[$parentSlug]['title'] ?? $parentSlug),
@@ -25,7 +25,7 @@ if ($parentSlug !== '' && isset($allPages[$parentSlug]) && ($allPages[$parentSlu
 // Vorherige / Naechste Seite in derselben Sprache (veroeffentlicht, nach Baum-Reihenfolge).
 $langPublished = [];
 foreach ($allPages as $pSlug => $pRow) {
-    if (($pRow['status'] ?? '') !== 'published') {
+    if (!page_is_published($pRow)) {
         continue;
     }
     if ((string)($pRow['lang'] ?? $currentLang) !== $currentLang) {

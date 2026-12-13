@@ -876,6 +876,15 @@ function ww_page_to_markdown(array $page, string $slug): string
     if ($parent !== '') {
         $front[] = 'parent: ' . $quote($parent);
     }
+    // Zeitplan mitschreiben, damit ein Export nichts verschweigt. Der Import
+    // liest nur Titel, Slug, Sprache, Schlagworte und Inhalt – er legt immer
+    // einen Entwurf an.
+    foreach (['publish_at', 'draft_at'] as $scheduleKey) {
+        $scheduleValue = page_schedule_value($page[$scheduleKey] ?? '');
+        if ($scheduleValue !== '') {
+            $front[] = $scheduleKey . ': ' . $quote($scheduleValue);
+        }
+    }
     if ($tags !== []) {
         $tagItems = [];
         foreach ($tags as $tag) {

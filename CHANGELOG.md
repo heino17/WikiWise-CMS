@@ -7,6 +7,23 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.21.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Veröffentlichen nach Zeitplan.** Im Editor unter den Menüschaltern zwei
+  optionale Felder: „Veröffentlichen am“ und „Zurück auf Entwurf am“. Geplante
+  Seiten sind bis zum Stichtag öffentlich 404, danach sichtbar; zurückgestellte
+  verschwinden zum Termin wieder. Kein Cronjob – geprüft wird bei jedem
+  Seitenaufruf.
+- Ein Veröffentlichungsdatum in der Zukunft setzt den Status automatisch auf
+  „Veröffentlicht“.
+- Seitenliste und Seitenstruktur zeigen **Geplant** bzw. „automatisch auf
+  Entwurf gestellt“ samt Zeitpunkt.
+- Menüs, Seitenstruktur, Fluss-Ansicht, Startseiten-Ermittlung und Demo-Export
+  folgen dem Zeitplan (`page_is_published()` ersetzt die verstreuten
+  Statusvergleiche).
+
 ## [1.20.0] – 2026-12-13
 
 ### Hinzugefügt

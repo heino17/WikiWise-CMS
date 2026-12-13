@@ -49,7 +49,7 @@ $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
                 <thead><tr><th>Seite</th><th>Aufnehmen</th><th>Label</th></tr></thead>
                 <tbody>
                 <?php foreach ($pages as $slug => $p): ?>
-                    <?php if (($p['status'] ?? '') !== 'published') continue; ?>
+                    <?php if (!page_is_published($p)) continue; ?>
                     <?php
                     // Die Checkbox folgt demselben Schalter wie das Seitenformular.
                     $checked = !empty($p['show_in_' . $pos]);

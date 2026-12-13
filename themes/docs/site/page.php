@@ -14,7 +14,7 @@ $parentSlug = (string)($page['parent'] ?? '');
 while ($parentSlug !== '' && isset($allPages[$parentSlug]) && !isset($seenCrumb[$parentSlug])) {
     $seenCrumb[$parentSlug] = true;
     $pRow = $allPages[$parentSlug];
-    if (($pRow['status'] ?? '') === 'published') {
+    if (page_is_published($pRow)) {
         $breadcrumbs[] = ['slug' => $parentSlug, 'title' => (string)($pRow['title'] ?? $parentSlug)];
     }
     $parentSlug = (string)($pRow['parent'] ?? '');

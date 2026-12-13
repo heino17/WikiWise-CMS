@@ -394,6 +394,17 @@ return [
     'preview_link_created' => 'Vorschau-Link erzeugt.',
     'preview_link_rotated' => 'Neuer Vorschau-Link erzeugt. Der alte funktioniert nicht mehr.',
     'preview_link_removed' => 'Vorschau-Link entzogen.',
+    // Zeitplan (Veröffentlichen / Zurück auf Entwurf)
+    'scheduled' => 'Geplant',
+    'scheduled_from' => 'Erscheint automatisch am %s.',
+    'draft_since' => 'Seit %s automatisch auf Entwurf gestellt.',
+    'schedule_title' => 'Veröffentlichen nach Zeitplan',
+    'schedule_hint' => 'Beide Felder sind freiwillig. Liegt „Veröffentlichen am“ in der Zukunft, gilt die Seite bis dahin als geplant und wird dann sichtbar. Ein Veröffentlichungsdatum setzt den Status automatisch auf „Veröffentlicht“.',
+    'schedule_publish' => 'Veröffentlichen am',
+    'schedule_draft' => 'Zurück auf Entwurf am',
+    'schedule_none' => 'Kein Zeitplan – es gilt allein der Status oben.',
+    'schedule_clear_hint' => 'Feld leeren hebt den Zeitplan auf. Wirksam beim nächsten Seitenaufruf; ein Hintergrunddienst ist nicht nötig.',
+    'schedule_invalid' => 'Die Zeitangabe war ungültig und wurde nicht übernommen. Bitte Datum und Uhrzeit im Feld auswählen.',
     'preview_banner_title' => 'Vorschau',
     'preview_banner_text' => 'So sieht die Seite aus, wenn sie veröffentlicht wird – nicht öffentlich, nicht in Suchmaschinen.',
 

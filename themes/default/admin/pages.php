@@ -53,7 +53,8 @@ $lower = static function (string $value): string {
         $pageLang = (string)($p['lang'] ?? 'de');
         $pageLangName = $pageLangNames[$pageLang] ?? $pageLang;
         $pageTitle = (string)($p['title'] ?? $slug);
-        $statusLabel = t((string)($p['status'] ?? ''));
+        $statusLabel = page_status_label($p);
+        $statusNote = page_status_note($p);
         $menuLabel = !empty($p['in_menu']) ? t('yes') : t('no');
         $isHome = $homeSlug !== '' && (string)$slug === $homeSlug;
         $searchText = $lower(implode(' ', array_filter([
@@ -61,6 +62,7 @@ $lower = static function (string $value): string {
             (string)$slug,
             $pageLangName,
             $statusLabel,
+            $statusNote,
             $menuLabel,
             (string)($p['menu_label'] ?? ''),
             $isHome ? t('pages_home') : '',
@@ -87,7 +89,12 @@ $lower = static function (string $value): string {
             </td>
             <td data-label="<?= e(t('slug')) ?>"><?= e($slug) ?></td>
             <td class="page-lang" data-label="<?= e(t('language')) ?>"><span title="<?= e($pageLangName) ?>" aria-label="<?= e($pageLangName) ?>"><?= $pageLangFlags[$pageLang] ?? '' ?></span></td>
-            <td data-label="<?= e(t('status')) ?>"><?= e($statusLabel) ?></td>
+            <td data-label="<?= e(t('status')) ?>">
+                <span class="status-pill <?= page_schedule_state($p)['pending'] ? 'is-scheduled' : (page_schedule_state($p)['expired'] ? 'is-expired' : '') ?>"><?= e($statusLabel) ?></span>
+                <?php if ($statusNote !== ''): ?>
+                    <span class="status-note"><?= e($statusNote) ?></span>
+                <?php endif; ?>
+            </td>
             <td data-label="<?= e(t('menu')) ?>"><?= e($menuLabel) ?></td>
             <td class="page-col-actions" data-label="<?= e(t('actions')) ?>">
                 <div class="table-icon-actions">

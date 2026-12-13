@@ -7,7 +7,7 @@ $sidebarAutoOpen = !empty($settings['sidebar_auto_open']);
 $toTopEnabled = !isset($settings['to_top_enabled']) || !empty($settings['to_top_enabled']);
 $sidebarMenuCount = 0;
 foreach ($allPages as $p) {
-    if (($p['status'] ?? '') === 'published' && !empty($p['show_in_sidebar'])) {
+    if (page_is_published($p) && !empty($p['show_in_sidebar'])) {
         $sidebarMenuCount++;
     }
 }

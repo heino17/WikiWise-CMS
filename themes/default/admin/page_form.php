@@ -115,7 +115,7 @@ foreach ($tagLangs as $l) {
     $editorLinksByLang[$l] = [];
 }
 foreach (($pages ?? []) as $s => $pp) {
-    if ($s === $currentSlug || ($pp['status'] ?? '') !== 'published') {
+    if ($s === $currentSlug || !page_is_published($pp)) {
         continue;
     }
     $linkLang = (string)($pp['lang'] ?? $defaultLang);
@@ -221,6 +221,10 @@ if ($editorJson === false) {
                 <option value="draft" <?= (($page['status'] ?? '') === 'draft') ? 'selected' : '' ?>><?= e(t('draft')) ?></option>
                 <option value="published" <?= (($page['status'] ?? '') === 'published') ? 'selected' : '' ?>><?= e(t('published')) ?></option>
             </select>
+            <?php $statusNoteNow = page_status_note(is_array($page) ? $page : []); ?>
+            <?php if ($statusNoteNow !== ''): ?>
+                <span class="form-hint status-hint"><?= e($statusNoteNow) ?></span>
+            <?php endif; ?>
         </label>
 
         <label><?= e(t('language')) ?>
@@ -327,6 +331,35 @@ if ($editorJson === false) {
         </div>
         <input type="hidden" name="order" value="<?= (int)($page['order'] ?? 0) ?>">
     </fieldset>
+
+    <?php if (!$systemPage): ?>
+    <?php
+    // Zeitplan: beide Felder sind optional. Angezeigt wird, was gerade gilt –
+    // auch wenn der Status-Schalter etwas anderes sagt ("Entwurf", aber der
+    // Stichtag liegt in der Zukunft).
+    $scheduleState = page_schedule_state(is_array($page) ? $page : []);
+    ?>
+    <fieldset class="publish-schedule">
+        <legend><?= e(t('schedule_title')) ?></legend>
+        <p class="hint"><?= e(t('schedule_hint')) ?></p>
+        <div class="form-row">
+            <label><?= e(t('schedule_publish')) ?>
+                <input type="datetime-local" name="publish_at" value="<?= e(page_schedule_value($page['publish_at'] ?? '')) ?>">
+            </label>
+            <label><?= e(t('schedule_draft')) ?>
+                <input type="datetime-local" name="draft_at" value="<?= e(page_schedule_value($page['draft_at'] ?? '')) ?>">
+            </label>
+        </div>
+        <?php if ($scheduleState['pending']): ?>
+            <p class="schedule-state is-pending"><?= e(page_status_note(is_array($page) ? $page : [])) ?></p>
+        <?php elseif ($scheduleState['expired']): ?>
+            <p class="schedule-state is-expired"><?= e(page_status_note(is_array($page) ? $page : [])) ?></p>
+        <?php else: ?>
+            <p class="schedule-state"><?= e(t('schedule_none')) ?></p>
+        <?php endif; ?>
+        <p class="form-hint"><?= e(t('schedule_clear_hint')) ?></p>
+    </fieldset>
+    <?php endif; ?>
 
     <div class="form-actions">
         <button type="submit" name="save_action" value="stay"><?= e(t('save')) ?></button>

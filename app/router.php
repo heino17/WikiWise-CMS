@@ -56,7 +56,7 @@ if ($path === '/lang/switch') {
         if (is_string($translation) && $translation !== ''
             && isset($pages[$translation])
             && (string)($pages[$translation]['lang'] ?? 'de') === $to
-            && ($pages[$translation]['status'] ?? '') === 'published') {
+            && page_is_published($pages[$translation])) {
             $redirectSlug = $translation;
         }
     }
@@ -509,8 +509,9 @@ function show_page(string $slug): void
         render(theme_path('site', '404'), ['settings' => $settings], theme_path('site', 'layout'));
         return;
     }
-    $status = (string)($page['status'] ?? 'draft');
-    if ($status !== 'published' && !is_logged_in()) {
+    // Geplante Seiten sind bis zum Stichtag ebenfalls nicht oeffentlich,
+    // zeitlich zurueckgestellte ebenso – fuer Angemeldete bleiben sie sichtbar.
+    if (!page_is_published($page) && !is_logged_in()) {
         http_response_code(404);
         render(theme_path('site', '404'), ['settings' => $settings], theme_path('site', 'layout'));
         return;
@@ -591,7 +592,7 @@ function show_river(): void
         if (!is_array($p)) {
             continue;
         }
-        if (($p['status'] ?? '') !== 'published') {
+        if (!page_is_published($p)) {
             continue;
         }
         if ((string)($p['lang'] ?? 'de') !== $lang) {
@@ -657,7 +658,7 @@ function dashboard_data(): array
     }
     $menuTotal = 0;
     foreach ($pages as $p) {
-        if (!is_array($p) || ($p['status'] ?? '') !== 'published') {
+        if (!is_array($p) || !page_is_published($p)) {
             continue;
         }
         $inMenu = !empty($p['show_in_header']) || !empty($p['show_in_sidebar']) || !empty($p['show_in_footer']);
@@ -1082,6 +1083,44 @@ function handle_admin_page_save(): void
         return;
     }
 
+    // Zeitplan: beide Felder sind optional und dürfen fehlen (altes Formular,
+    // Systemseiten). Ein ungültiger Wert wird verworfen und gemeldet, statt die
+    // ganze Seite nicht zu speichern.
+    $scheduleError = '';
+    $publishRaw = array_key_exists('publish_at', $_POST) ? (string)$_POST['publish_at'] : ($existingPage['publish_at'] ?? '');
+    $draftRaw = array_key_exists('draft_at', $_POST) ? (string)$_POST['draft_at'] : ($existingPage['draft_at'] ?? '');
+    $publishAt = '';
+    $draftAt = '';
+    if (trim((string)$publishRaw) !== '') {
+        $parsed = page_schedule_parse($publishRaw);
+        if ($parsed === null) {
+            $scheduleError = t('schedule_invalid');
+            // Alter Zeitplan bleibt stehen: Eine kaputte Eingabe soll nicht
+            // stillschweigend einen gueltigen Termin loeschen.
+            $publishAt = page_schedule_value($existingPage['publish_at'] ?? '');
+        } else {
+            $publishAt = $parsed->format('Y-m-d\TH:i');
+        }
+    }
+    if (trim((string)$draftRaw) !== '') {
+        $parsed = page_schedule_parse($draftRaw);
+        if ($parsed === null) {
+            $scheduleError = t('schedule_invalid');
+            $draftAt = page_schedule_value($existingPage['draft_at'] ?? '');
+        } else {
+            $draftAt = $parsed->format('Y-m-d\TH:i');
+        }
+    }
+    // Ein Veröffentlichungsdatum in der Zukunft ist die Ansage "bitte planen".
+    // Steht der Schalter noch auf Entwurf, wird er deshalb mitgesetzt – sonst
+    // bliebe die Seite für immer unsichtbar und das Feld wirkungslos.
+    if ($publishAt !== '' && $status === 'draft') {
+        $publishDate = page_schedule_parse($publishAt);
+        if ($publishDate !== null && $publishDate > new DateTimeImmutable('now')) {
+            $status = 'published';
+        }
+    }
+
     $showTitle = trim((string)($_POST['show_title'] ?? ($existingPage['show_title'] ?? 'default')));
     if (!in_array($showTitle, ['default', 'show', 'hide'], true)) {
         $showTitle = 'default';
@@ -1105,12 +1144,20 @@ function handle_admin_page_save(): void
         'created' => $created,
         'updated' => $now,
     ];
+    if ($publishAt !== '') {
+        $pages[$slug]['publish_at'] = $publishAt;
+    }
+    if ($draftAt !== '') {
+        $pages[$slug]['draft_at'] = $draftAt;
+    }
     if ($systemKey !== '') {
         $pages[$slug]['system'] = $systemKey;
     }
     if (write_pages($pages)) {
         do_action('page_saved', $slug, $pages[$slug] ?? []);
-        flash('success', t('page_saved'));
+        // Ungueltige Zeitangabe: Seite ist gespeichert, aber der Zeitplan wurde
+        // nicht uebernommen – das muss sichtbar sein, sonst wirkt das Feld kaputt.
+        flash($scheduleError !== '' ? 'error' : 'success', $scheduleError !== '' ? $scheduleError : t('page_saved'));
         if ($closeAfterSave) {
             redirect(url('admin/pages'));
         }
