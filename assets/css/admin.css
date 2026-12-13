@@ -976,12 +976,26 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .ww-gallery-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    /* Die obere Zeile nimmt den ganzen Platz, die Darstellung darunter bleibt
+       so hoch wie noetig. So hat die Bildliste eine echte Hoehe zum Fuellen. */
+    grid-template-rows: minmax(0, 1fr) auto;
     gap: 1rem 1.5rem;
     padding: 1rem 1.25rem;
-    overflow-y: auto;
+    /* Gescrollt wird in der Bildliste und in der Bibliothek, nicht im ganzen
+       Dialog. Ein scrollender Dialogkoerper wuerde Kopf und Fuss mitschieben. */
+    overflow: hidden;
+    flex: 1 1 auto;
+    min-height: 0;
 }
 .ww-gallery-body h3 { margin: 0 0 .45rem; font-size: .95rem; }
 .ww-gallery-options { grid-column: 1 / -1; padding-top: .25rem; border-top: 1px solid var(--border-color, #e0d8c8); }
+/* Beide Spalten geben Platz nach innen ab, statt ihn zu sprengen. */
+.ww-gallery-pick, .ww-gallery-chosen {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.ww-gallery-pick { overflow-y: auto; }
 .ww-gallery-hint { margin: 0 0 .6rem; font-size: .8rem; color: var(--text-muted, #8b7355); }
 .ww-gallery-drop {
     display: flex;
@@ -1056,7 +1070,10 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     text-align: center;
 }
 .ww-gallery-empty { margin: .25rem 0; font-size: .85rem; color: var(--text-muted, #8b7355); }
-.ww-gallery-list { max-height: 34vh; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+/* Die Liste fuellt ihren Bereich. Frueher endete sie nach 34vh und darunter
+   blieb eine leere Flaeche stehen; bei vielen Bildern scrollt sie jetzt in
+   sich selbst. */
+.ww-gallery-list { flex: 1 1 auto; min-height: 3rem; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
 .ww-gallery-row {
     display: flex;
     align-items: center;
@@ -1143,7 +1160,14 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 @media (max-width: 760px) {
     .ww-gallery-dialog { width: 96vw; max-height: 92vh; }
     .ww-gallery-head, .ww-gallery-body, .ww-gallery-foot { padding-left: .8rem; padding-right: .8rem; }
-    .ww-gallery-body { grid-template-columns: minmax(0, 1fr); }
+    /* Auf einer Spalte steht alles untereinander – dann scrollt der Dialog
+       wieder als Ganzes und die Liste bleibt auf 28vh begrenzt. */
+    .ww-gallery-body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        overflow-y: auto;
+    }
+    .ww-gallery-pick { overflow: visible; }
     .ww-gallery-list { max-height: 28vh; }
 }
 /* Auf schmalen Geraeten bekommt die Beschriftung die ganze Zeile und die
