@@ -73,6 +73,32 @@ function ini_bytes(string $raw): int
 }
 
 /**
+ * Kleinere der beiden PHP-Upload-Grenzen in Bytes; 0 = unbegrenzt.
+ * Gilt fuer Editor-Upload und Dateimanager gleichermassen.
+ */
+function upload_ini_max_size(): int
+{
+    $limit = 0;
+    foreach (['upload_max_filesize', 'post_max_size'] as $key) {
+        $bytes = ini_bytes((string)ini_get($key));
+        if ($bytes > 0 && ($limit === 0 || $bytes < $limit)) {
+            $limit = $bytes;
+        }
+    }
+    return $limit;
+}
+
+/** Grenze in MB fuer Meldungen; bei unbegrenzt der Wert aus upload_max_filesize. */
+function upload_ini_max_mb(): int
+{
+    $bytes = upload_ini_max_size();
+    if ($bytes === 0) {
+        $bytes = ini_bytes((string)ini_get('upload_max_filesize'));
+    }
+    return $bytes > 0 ? max(1, (int)floor($bytes / 1048576)) : 0;
+}
+
+/**
  * Hat PHP den Request-Body verworfen, weil er groesser als post_max_size war?
  * Dann sind $_POST und $_FILES leer, obwohl der Browser Daten geschickt hat.
  */
@@ -93,13 +119,30 @@ function require_csrf(): void
         // PHP hat die Formulardaten verworfen, bevor wir sie sehen konnten.
         if (request_body_too_large()) {
             http_response_code(413);
-            echo t('request_too_large');
+            echo error_body(t('request_too_large'));
             exit;
         }
         http_response_code(419);
-        echo t('csrf_mismatch');
+        echo error_body(t('csrf_mismatch'));
         exit;
     }
+}
+
+/**
+ * Fehlertext fuer Formulare und AJAX-Aufrufe. Der Editor und andere Skripte
+ * erwarten JSON; fuer sie waere reiner Text nicht lesbar. Merker: ?ajax=1 in
+ * der URL, weil $_POST bei verworfenem Body leer ist.
+ */
+function error_body(string $message): string
+{
+    $ajax = isset($_GET['ajax'])
+        || (isset($_POST['ajax']) && $_POST['ajax'] !== '')
+        || isset($_SERVER['HTTP_X_REQUESTED_WITH']);
+    if ($ajax) {
+        header('Content-Type: application/json; charset=utf-8');
+        return (string)json_encode(['error' => $message], JSON_UNESCAPED_UNICODE);
+    }
+    return $message;
 }
 
 function slugify(string $text): string

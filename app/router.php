@@ -1541,7 +1541,13 @@ function handle_upload(): void
         $fail(t('no_file'));
     }
     $file = $_FILES['file'];
-    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+    $fileError = (int)($file['error'] ?? UPLOAD_ERR_NO_FILE);
+    // PHP lehnt zu grosse Dateien selbst ab; dann die echte Grenze nennen
+    // statt eines allgemeinen Upload-Fehlers.
+    if ($fileError === UPLOAD_ERR_INI_SIZE || $fileError === UPLOAD_ERR_FORM_SIZE) {
+        $fail(sprintf(t('file_too_large'), upload_ini_max_mb()));
+    }
+    if ($fileError !== UPLOAD_ERR_OK) {
         $fail(t('upload_error'));
     }
 
@@ -1563,13 +1569,11 @@ function handle_upload(): void
         $fail(t('file_type_not_allowed'));
     }
 
-    // Videos duerfen groesser sein als Bilder/PDFs. Die PHP-Grenzen
-    // (upload_max_filesize/post_max_size) gelten natuerlich weiterhin.
-    $videoMimes = ['video/mp4', 'video/webm', 'video/ogg', 'application/ogg', 'video/quicktime'];
-    $isVideo = in_array($mime, $videoMimes, true);
-    $maxSize = $isVideo ? 50 * 1024 * 1024 : 5 * 1024 * 1024;
-    if (($file['size'] ?? 0) > $maxSize) {
-        $fail($isVideo ? t('file_too_large_video') : t('file_too_large'));
+    // Grosse gilt allein aus der php.ini (upload_max_filesize/post_max_size).
+    // Eine eigene Grenze im Code waere nur eine zweite Stelle zum Pflegen.
+    $maxSize = upload_ini_max_size();
+    if ($maxSize > 0 && (int)($file['size'] ?? 0) > $maxSize) {
+        $fail(sprintf(t('file_too_large'), upload_ini_max_mb()));
     }
 
     $ext = $allowed[$mime];

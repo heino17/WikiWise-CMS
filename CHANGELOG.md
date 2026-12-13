@@ -7,6 +7,18 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.12.0] – 2026-12-13
+
+### Geändert
+
+- **Auch der Editor-Upload folgt jetzt allein der `php.ini`:** Die festen Werte
+  5 MB für Bilder/PDF und 50 MB für Videos sind entfallen. Es gilt der kleinere
+  Wert aus `upload_max_filesize` und `post_max_size` – dieselbe Grenze wie im
+  Dateimanager. Damit gibt es nur noch eine Stelle zum Einstellen.
+- Die Fehlermeldung nennt die tatsächlich geltende Grenze („Datei zu groß
+  (max 100 MB)“) statt eines festen Werts, auch wenn PHP die Datei schon vor dem
+  CMS abweist (`UPLOAD_ERR_INI_SIZE`).
+
 ## [1.11.0] – 2026-12-13
 
 ### Geändert

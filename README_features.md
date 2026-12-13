@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.11.0
+- **Version:** 1.12.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -214,7 +214,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 **Upload im Editor**
 - Upload-Button im Editor lädt über `/admin/upload?ajax=1` hoch (CSRF-geschützt, Fortschrittsanzeige).
 - Erlaubt: JPG, PNG, GIF, WebP, PDF, MP4, WebM, OGV, MOV.
-- Limit: **Bilder/PDF max. 5 MB**, **Videos max. 50 MB** (zusätzlich gelten die PHP-Limits).
+- Limit: allein `upload_max_filesize` / `post_max_size` aus der `php.ini` – kein eigener Wert im Code. Bei einem Fehler nennt die Meldung die tatsächlich geltende Grenze.
 - **Duplikaterkennung:** identische Dateien (SHA-256) werden nicht doppelt abgelegt; der vorhandene Dateiname wird wiederverwendet.
 - Dateinamen werden zufällig vergeben (keine Originalnamen im Editor-Upload).
 
@@ -626,7 +626,7 @@ add_filter('site_footer_text', function (string $text): string {
 - Schreibrechte auf `data/` und `data/uploads/`
 
 **Harte Grenzen im Code**
-- Editor-Upload: 5 MB (Bild/PDF), 50 MB (Video)
+- Editor-Upload: nur `upload_max_filesize` / `post_max_size` (keine eigene Grenze im Code)
 - Dateimanager: nur `upload_max_filesize` / `post_max_size` (keine eigene Grenze im Code)
 - Backup-Upload: 256 MB bzw. effektives PHP-Limit; 5.000 Dateien, 2 GB entpackt
 - Markdown-Import: 50 Dateien, 1 MB je Datei
