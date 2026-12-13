@@ -420,6 +420,8 @@ return [
     'custom_palette_hint' => 'The custom world starts with the selected template. “Copy from a world” fills in all colors for both modes; you can then adjust them individually. Use “Save” to keep them.',
     'page_tree' => 'Page structure',
     'tree_hint' => 'Order: drag a row by ⠿ (line before/after = same level, bar = make it a child) or use Alt + ↑/↓ to move and Alt + →/← to indent/outdent',
+    'tree_toggle_label' => 'Expand or collapse subpages',
+    'tree_keyboard_hint' => 'With the keyboard: ←/→ collapses and expands subpages; in the admin area, Enter on a row does the same.',
     'tree_saved' => 'Page structure saved.',
     'tree_failed' => 'Page structure could not be saved.',
     'tree_autosave_hint' => 'Dragging or Alt + arrow keys save the structure immediately. “Save” below only applies menu selection and labels.',

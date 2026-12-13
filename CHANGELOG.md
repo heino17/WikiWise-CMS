@@ -7,6 +7,24 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.19.1] – 2026-12-13
+
+### Behoben
+
+- **Seitenstruktur: zwei Tab-Stopps pro Zeile.** In der Seitenleiste standen
+  Zeile und Titel-Link beide in der Tab-Reihe, im Admin zusätzlich der
+  Aufklapp-Pfeil. Jede Zeile ist jetzt genau ein Stopp: der Link (Seitenleiste)
+  bzw. die Zeile selbst (Admin).
+- **Sackgasse im Admin:** Die Zeile war fokussierbar, aber `Enter` tat nichts.
+  Jetzt klappen `Enter` und `Leertaste` Unterbäume auf und zu.
+- **Fokusring im Baum:** Der Ring am Titel-Link wurde von `overflow: hidden`
+  oben und unten abgeschnitten; jetzt zeichnet die ganze Zeile den Ring.
+
+### Ergänzt
+
+- `aria-expanded` am Aufklapp-Pfeil, `aria-current="page"` am aktiven Eintrag
+  und ein kurzer Tastatur-Hinweis unter der Seitenstruktur.
+
 ## [1.19.0] – 2026-12-13
 
 ### Hinzugefügt

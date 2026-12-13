@@ -17,6 +17,7 @@ $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
 <fieldset>
     <legend><?= e(t('page_tree')) ?></legend>
     <p class="hint"><?= e(t('tree_hint')) ?></p>
+    <p class="hint"><?= e(t('tree_keyboard_hint')) ?></p>
     <p class="hint"><?= e(t('tree_autosave_hint')) ?></p>
     <?php if (count($treeLangs) > 1): ?>
     <div class="tree-toolbar">

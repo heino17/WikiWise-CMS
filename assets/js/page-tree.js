@@ -90,8 +90,12 @@
                 row.classList.toggle('sprach-versteckt', !matchesLang(row));
                 var toggle = row.querySelector('.tree-toggle');
                 if (toggle && toggle.tagName === 'BUTTON') {
-                    toggle.textContent = collapsed[row.dataset.slug] ? '▸' : '▾';
-                    row.classList.toggle('zugeklappt', !!collapsed[row.dataset.slug]);
+                    var zu = !!collapsed[row.dataset.slug];
+                    toggle.textContent = zu ? '▸' : '▾';
+                    // Screenreader sollen den Zustand mithoeren, auch wenn der
+                    // Knopf selbst kein Tab-Stopp mehr ist.
+                    toggle.setAttribute('aria-expanded', zu ? 'false' : 'true');
+                    row.classList.toggle('zugeklappt', zu);
                 }
             });
             document.querySelectorAll('[data-menu-lang-row]').forEach(function (tr) {
@@ -270,6 +274,17 @@
             var row = e.target.closest ? e.target.closest('.tree-row') : null;
             if (!row || !root.contains(row)) return;
             var slug = row.dataset.slug;
+            // Admin: Die Zeile ist der Tab-Stopp (es gibt keinen Link darin).
+            // Enter und Leertaste klappen deshalb auf und zu, statt ins Leere
+            // zu laufen.
+            if (!e.altKey && (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar')) {
+                if (row.querySelector('.tree-toggle') && !(e.target.closest && e.target.closest('a[href], button'))) {
+                    e.preventDefault();
+                    collapsed[slug] = !collapsed[slug];
+                    refresh();
+                }
+                return;
+            }
             if (!e.altKey) {
                 if (e.key === 'ArrowRight' && collapsed[slug]) {
                     e.preventDefault();

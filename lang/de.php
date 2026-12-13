@@ -430,6 +430,8 @@ return [
     'custom_palette_hint' => 'Die eigene Welt startet mit der gewählten Vorlage. „Aus Welt übernehmen“ kopiert alle Farben beider Modi in die Felder; danach kannst du sie einzeln anpassen. Mit „Speichern“ dauerhaft übernehmen.',
     'page_tree' => 'Seitenstruktur',
     'tree_hint' => 'Reihenfolge: Zeile am ⠿ ziehen (Linie davor/danach = gleiche Ebene, Balken = als Unterseite) oder Alt + ↑/↓ verschieben und Alt + →/← ein-/ausrücken',
+    'tree_toggle_label' => 'Unterseiten ein- oder ausklappen',
+    'tree_keyboard_hint' => 'Mit der Tastatur: ←/→ klappt Unterseiten zu und auf, im Admin klappt Enter auf der Zeile.',
     'tree_saved' => 'Seitenstruktur gespeichert.',
     'tree_failed' => 'Seitenstruktur konnte nicht gespeichert werden.',
     'tree_autosave_hint' => 'Ziehen oder Alt + Pfeiltasten speichern die Struktur sofort. „Speichern“ unten übernimmt nur Menü-Auswahl und Beschriftungen.',

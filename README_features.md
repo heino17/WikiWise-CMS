@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.19.0
+- **Version:** 1.19.1
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -258,7 +258,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
   - obere/dritte Zone einer Zeile = davor/danach auf gleicher Ebene,
   - mittlere Zone = als **Unterseite** der Zielzeile.
   - Der gesamte Unterbaum wandert mit.
-- **Tastatur:** `Alt + ↑/↓` verschieben, `Alt + →` einrücken, `Alt + ←` ausrücken; ohne Alt klappen ←/→ Unterbäume ein/aus.
+- **Tastatur:** `Alt + ↑/↓` verschieben, `Alt + →` einrücken, `Alt + ←` ausrücken; ohne Alt klappen ←/→ Unterbäume ein/aus, und `Enter` oder `Leertaste` auf einer Zeile tut dasselbe wie der Pfeil daneben. Jede Zeile ist **ein** Tab-Stopp; der Aufklapp-Pfeil selbst ist keiner mehr.
 - **Autosave:** Jede Änderung wird sofort per `POST /admin/page-tree` gespeichert (CSRF, Statusanzeige „gespeichert/fehlgeschlagen“).
 - **Sprachfilter** im Baum (Auswahl wird im Browser gespeichert).
 - **Zyklusschutz:** Eine Seite kann nicht in den eigenen Unterbaum verschoben werden; ein Kreis wird serverseitig abgelehnt.
@@ -638,9 +638,10 @@ add_filter('site_footer_text', function (string $text): string {
 - **Dialoge:** Medienauswahl und Datei-Vorschau nutzen `<dialog>` mit `showModal()`. Der Fokus wird darin gefangen und landet beim Schließen wieder auf dem auslösenden Knopf.
 - **Versteckte Bereiche:** Zugeklappte Menüzweige, die „Nach oben“-Schaltfläche vor dem Scrollen und nicht gewählte Einstellungs-Tabs sind aus der Tab-Reihenfolge heraus (`display: none` bzw. `visibility: hidden`).
 - **Formulare:** Pflichtfelder sind als `required` markiert, Fehler tragen `role="alert"`, Zähler (Treffer, Schlagworte) nutzen `aria-live="polite"`.
-- **Seitenstruktur (Seitenleiste):** Jede Zeile ist per Tab erreichbar; ←/→ klappt Unterseiten auf und zu. Einen eigenen Eintrag pro Zeile gibt es zusätzlich über den Link im Titel.
+- **Seitenstruktur:** Jede Zeile ist genau **ein** Tab-Stopp. In der Seitenleiste ist das der Link im Titel, im Admin die Zeile selbst – dort klappen `Enter` und `Leertaste` auf und zu, ←/→ ebenso. Der Aufklapp-Pfeil bleibt für die Maus klickbar, liegt aber nicht mehr in der Tab-Reihe (`tabindex="-1"`), und `aria-expanded` meldet Screenreadern den Zustand. Der aktive Eintrag trägt `aria-current="page"`.
+- **Fokusring im Baum:** Weil der Titel `overflow: hidden` trägt (Auslassungspunkte), zeichnet die ganze Zeile den Ring, sobald der Link darin per Tastatur den Fokus hat. Nach einem Mausklick erscheint kein Ring.
 
-**Bekannte Grenzen:** Kontraste werden nicht automatisch geprüft (die Farbwelten sind von Hand abgestimmt), und die Seitenstruktur kostet pro Eintrag zwei Tab-Schritte (Zeile und Link). Wer nur wenige Seiten hat, merkt davon nichts; bei vielen Seiten ist der Sprunglink der schnellere Weg.
+**Bekannte Grenzen:** Kontraste werden nicht automatisch geprüft (die Farbwelten sind von Hand abgestimmt). In der klassischen Menüliste (Einstellungen → Darstellung → „Seitenstruktur“ aus) bleibt der Aufklapp-Pfeil ein eigener Tab-Stopp, weil es dort keine Pfeiltasten-Bedienung gibt – das betrifft nur Seiten mit Unterseiten und nur diese Ansicht.
 
 ---
 
