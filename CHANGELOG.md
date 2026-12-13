@@ -7,6 +7,23 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.26.2] – 2026-12-13
+
+### Geändert
+
+- **Text über und unter einer Galerie.** Im Editor nahm eine Galerie bisher den
+  ganzen Platz ein – jedes Bild stand in Originalgröße untereinander, sechs
+  Fotos ergaben mehrere tausend Pixel Höhe, und ein Schreibplatz darüber oder
+  darunter war nicht zu erreichen. Jetzt erscheint die Galerie im Editor als
+  kompaktes Raster mit kleinen Vorschaubildern (am Handy zwei Spalten), sodass
+  die Absätze davor und dahinter sichtbar bleiben.
+- **Die Galerie ist im Editor ein Stück.** Ein Klick hinein setzt keinen Cursor
+  mehr zwischen die Bilder; getippter Text landet nicht mehr als loses Stück
+  mitten in der Galerie. Steht sie am Ende der Seite, legt der Editor einen
+  leeren Absatz dahinter als Schreibziel an und entfernt ihn beim Speichern
+  wieder, solange er leer ist – gespeichert wird unverändertes HTML.
+- **Doppelklick öffnet die Galerie** zum Bearbeiten, genau wie bei einem Bild.
+
 ## [1.26.1] – 2026-12-13
 
 ### Geändert

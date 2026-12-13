@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.26.1
+- **Version:** 1.26.2
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -260,7 +260,9 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - Grenzen: die **PHP-Upload-Grenzen** (`upload_max_filesize` / `post_max_size` der jeweiligen Installation), **60 Megapixel** je Bild und die Formate JPG, PNG, WebP, GIF. Alles andere wird mit klarer Meldung abgelehnt; zu viele Bildpunkte werden getrennt gemeldet, weil sie den Speicher belasten, nicht die Leitung.
 - Je Bild eine **Beschriftung** (dient zugleich als Alt-Text), Reihenfolge mit ↑/↓, Entfernen mit ×.
 - **Darstellung:** Raster mit 2, 3 oder 4 Spalten – oder Slideshow mit Weiterschalten (aus / 4 / 6 / 9 Sekunden). Die letzte Wahl merkt sich der Browser.
-- Gespeichert wird **normales HTML** (`div.ww-gallery` mit `figure`, `img`, `figcaption`) – keine zweite Datenquelle. Die Bilder erscheinen im Dateimanager und in jeder Sicherung. Zum Ändern in die Galerie klicken und den Knopf erneut öffnen.
+- Gespeichert wird **normales HTML** (`div.ww-gallery` mit `figure`, `img`, `figcaption`) – keine zweite Datenquelle. Die Bilder erscheinen im Dateimanager und in jeder Sicherung. Zum Ändern die Galerie **doppelklicken** (oder in sie klicken und den Knopf erneut öffnen).
+- **Text darüber und darunter:** einfach in den Absatz vor oder nach der Galerie klicken und losschreiben – die Absätze bleiben erhalten. Im Editor zeigt sich die Galerie dafür als **kompaktes Raster** aus kleinen Vorschaubildern (am Handy zwei Spalten), sodass Text und Galerie zusammen in den Blick passen.
+- Die Galerie gilt im Editor als **ein Stück**: Ein Klick hinein wählt sie aus, statt den Cursor zwischen die Bilder zu setzen. Steht sie am Ende der Seite, entsteht hinter ihr automatisch ein leerer Absatz als Schreibplatz; beim Speichern verschwindet er wieder, falls er leer ist. Gespeichert wird also genau das, was auch im Frontend steht.
 - Grenzen per Filter `gallery_max_width` und `gallery_max_height` anpassbar.
 
 **Sicherheits-Härtung im Editor:** `sandbox_iframes`, `convert_unsafe_embeds`, `xss_sanitization` aktiv; `invalid_elements` blockt script/style/svg/form-Elemente usw. Details in `SECURITY.md`.

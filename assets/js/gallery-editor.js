@@ -758,8 +758,24 @@
                 editor.insertContent(html);
             }
         });
+        // Die frische Galerie als ein Stueck markieren und – wenn sie am Ende
+        // steht – einen Schreibplatz dahinter anlegen. Der Cursor wandert
+        // gleich dorthin: Wer eine Galerie einfuegt, will meist darunter
+        // weiterschreiben.
+        var body = editor.getBody();
+        markGalleries(body);
+        var filler = ensureSpaceAfter(body);
         editor.nodeChanged();
         editor.focus();
+        var after = filler;
+        if (!after) {
+            var node = editor.selection.getNode();
+            var gallery = node && node.closest ? node.closest('.ww-gallery') : null;
+            after = gallery ? gallery.nextElementSibling : null;
+        }
+        if (after) {
+            editor.selection.setCursorLocation(after, 0);
+        }
         close();
     }
 
@@ -860,5 +876,83 @@
         insertButton.addEventListener('click', commit);
     }
 
-    window.WWGalleryEditor = { open: open };
+    /* ------------------------------------------------------- Im Editor */
+
+    // Eine Galerie ist im Editor ein Stueck. Ohne das setzt ein Klick den
+    // Cursor zwischen die Bilder, und getippter Text landet als loses Stueck
+    // mitten in der Galerie – dort, wo er niemand haben will.
+    function markGalleries(root) {
+        if (!root || !root.querySelectorAll) {
+            return;
+        }
+        Array.prototype.forEach.call(root.querySelectorAll('.ww-gallery'), function (gallery) {
+            if (gallery.getAttribute('contenteditable') !== 'false') {
+                gallery.setAttribute('contenteditable', 'false');
+            }
+        });
+    }
+
+    // Steht die Galerie am Ende des Inhalts, braucht der Cursor ein Ziel
+    // dahinter – sonst landet neuer Text davor. Diesen Platzhalter entfernt
+    // cleanForSave() beim Speichern, solange er leer ist.
+    function ensureSpaceAfter(root) {
+        var last = root ? root.lastElementChild : null;
+        if (!last || !last.classList || !last.classList.contains('ww-gallery')) {
+            return null;
+        }
+        var filler = document.createElement('p');
+        filler.setAttribute('data-ww-filler', '1');
+        filler.appendChild(document.createElement('br'));
+        root.appendChild(filler);
+        return filler;
+    }
+
+    // Vor dem Speichern: Platzhalter und Editor-Markierungen herausnehmen.
+    // Der gespeicherte Inhalt bleibt so reines HTML wie zuvor.
+    function cleanForSave(root) {
+        if (!root || !root.querySelectorAll) {
+            return;
+        }
+        Array.prototype.forEach.call(root.querySelectorAll('[data-ww-filler]'), function (node) {
+            var text = (node.textContent || '').replace(/\u00a0/g, ' ').trim();
+            if (text === '' && !node.querySelector('img, video, audio, iframe')) {
+                node.parentNode.removeChild(node);
+                return;
+            }
+            node.removeAttribute('data-ww-filler');
+        });
+        Array.prototype.forEach.call(root.querySelectorAll('.ww-gallery'), function (gallery) {
+            gallery.removeAttribute('contenteditable');
+        });
+    }
+
+    function decorate(editor) {
+        var body = editor.getBody();
+        markGalleries(body);
+        ensureSpaceAfter(body);
+    }
+
+    function attach(editor) {
+        if (!editor || editor.__wwGalleryReady) {
+            return;
+        }
+        editor.__wwGalleryReady = true;
+        editor.on('init', function () { decorate(editor); });
+        editor.on('SetContent', function () { decorate(editor); });
+        editor.on('PreProcess', function (event) {
+            if (event && event.node) {
+                cleanForSave(event.node);
+            }
+        });
+        // Doppelklick auf die Galerie oeffnet sie – wie bei einem Bild.
+        editor.on('dblclick', function (event) {
+            var target = event.target;
+            var gallery = target && target.closest ? target.closest('.ww-gallery') : null;
+            if (gallery) {
+                open(editor);
+            }
+        });
+    }
+
+    window.WWGalleryEditor = { open: open, attach: attach };
 })();

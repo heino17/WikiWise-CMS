@@ -290,6 +290,11 @@
                     }
                 }
             });
+            // Galerien werden im Editor als ein Stueck behandelt: Klick waehlt
+            // die Galerie, Schreibplatz dahinter, Doppelklick oeffnet sie.
+            if (window.WWGalleryEditor && window.WWGalleryEditor.attach) {
+                window.WWGalleryEditor.attach(editor);
+            }
         };
     }
 

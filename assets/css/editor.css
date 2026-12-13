@@ -16,3 +16,57 @@ th, td { border: 1px solid var(--border-color, #e0d8c8); padding: .4rem .6rem; }
 th { background: var(--table-header-bg, var(--bg-hover, #f0ebe0)); }
 img, video { max-width: 100%; height: auto; }
 iframe, audio { max-width: 100%; }
+
+/* Bildergalerie im Editor.
+   Ohne diese Regeln steht jedes Bild in seiner Originalgroesse untereinander –
+   sechs Fotos fuellen dann den ganzen Editor, und Text darueber oder darunter
+   ist nicht mehr zu erreichen. Hier wird die Galerie so gezeigt, wie sie
+   spaeter aussieht: ein Raster aus kleinen Vorschaubildern. */
+.ww-gallery {
+    --ww-editor-cols: 3;
+    display: grid;
+    grid-template-columns: repeat(var(--ww-editor-cols), minmax(0, 1fr));
+    gap: .5rem;
+    margin: 1rem 0;
+}
+.ww-gallery[data-cols="2"] { --ww-editor-cols: 2; }
+.ww-gallery[data-cols="4"] { --ww-editor-cols: 4; }
+.ww-gallery .ww-gallery-item {
+    margin: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+}
+.ww-gallery .ww-gallery-item > a { display: block; }
+.ww-gallery .ww-gallery-item img {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-color, #e0d8c8);
+    background: var(--bg-hover, #f0ebe0);
+}
+.ww-gallery .ww-gallery-item figcaption {
+    font-size: .72rem;
+    line-height: 1.35;
+    color: var(--text-muted, #8b7355);
+}
+.ww-gallery .ww-gallery-item figcaption:empty { display: none; }
+/* Slideshow: alle Bilder nebeneinander, seitlich scrollbar. */
+.ww-gallery[data-mode="slider"] {
+    display: flex;
+    overflow-x: auto;
+    gap: .5rem;
+}
+.ww-gallery[data-mode="slider"] .ww-gallery-item { flex: 0 0 auto; width: 190px; }
+
+/* Schmaler Editor (Handy, schmales Fenster): zwei Spalten statt drei,
+   damit die Vorschaubilder noch erkennbar sind. */
+@media (max-width: 520px) {
+    .ww-gallery,
+    .ww-gallery[data-cols="2"],
+    .ww-gallery[data-cols="3"],
+    .ww-gallery[data-cols="4"] { --ww-editor-cols: 2; }
+}
