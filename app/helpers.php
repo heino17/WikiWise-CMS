@@ -52,9 +52,50 @@ function csrf_verify(): bool
     return isset($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $token);
 }
 
+/** PHP-Wert wie „8M“, „512K“ oder „1G“ in Bytes; 0 = unbegrenzt. */
+function ini_bytes(string $raw): int
+{
+    $value = trim($raw);
+    if ($value === '' || $value === '0' || $value === '-1') {
+        return 0;
+    }
+    $unit = strtolower(substr($value, -1));
+    $number = (float)$value;
+    $factor = 1;
+    if ($unit === 'g') {
+        $factor = 1073741824;
+    } elseif ($unit === 'm') {
+        $factor = 1048576;
+    } elseif ($unit === 'k') {
+        $factor = 1024;
+    }
+    return (int)round($number * $factor);
+}
+
+/**
+ * Hat PHP den Request-Body verworfen, weil er groesser als post_max_size war?
+ * Dann sind $_POST und $_FILES leer, obwohl der Browser Daten geschickt hat.
+ */
+function request_body_too_large(): bool
+{
+    $length = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+    if ($length <= 0) {
+        return false;
+    }
+    $postMax = ini_bytes((string)ini_get('post_max_size'));
+    return $postMax > 0 && $length > $postMax;
+}
+
 function require_csrf(): void
 {
     if (!csrf_verify()) {
+        // Ein zu grosser Body sieht wie ein CSRF-Fehler aus, ist aber keiner:
+        // PHP hat die Formulardaten verworfen, bevor wir sie sehen konnten.
+        if (request_body_too_large()) {
+            http_response_code(413);
+            echo t('request_too_large');
+            exit;
+        }
         http_response_code(419);
         echo t('csrf_mismatch');
         exit;

@@ -7,6 +7,25 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.11.0] – 2026-12-13
+
+### Geändert
+
+- **Dateimanager ohne eigene Größenbremse:** `/admin/files` hat keine feste
+  50-MB-Grenze mehr; es gelten allein `upload_max_filesize` und `post_max_size`
+  aus der `php.ini`. Angezeigt und geprüft wird immer der kleinere der beiden
+  Werte. Wer mehr erlauben will, ändert nur noch eine Stelle – den Filter
+  `admin_files_config` mit `maxSize` bleibt für den umgekehrten Fall (kleiner
+  begrenzen, Standard `0` = nur PHP-Limits).
+
+### Behoben
+
+- **Klare Meldung bei zu großen Anfragen:** Überschreitet ein Upload
+  `post_max_size`, verwirft PHP Formular und Datei, bevor das CMS sie sieht –
+  bisher erschien dann „CSRF token mismatch“. Jetzt antwortet der Server mit
+  HTTP 413 und dem Hinweis, eine kleinere Datei zu wählen oder `post_max_size`
+  zu erhöhen. Das gilt für alle Formulare, nicht nur den Dateimanager.
+
 ## [1.10.1] – 2026-12-13
 
 ### Dokumentation

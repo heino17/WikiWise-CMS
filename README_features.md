@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.10.1
+- **Version:** 1.11.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -273,11 +273,11 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 ### Hochladen
 - **Drag-&-Drop-Zone** oder Dateiauswahl; **mehrere Dateien** gleichzeitig.
-- Angezeigt wird das **effektive Limit**: `min(50 MB, upload_max_filesize, post_max_size)`.
+- Angezeigt wird das **effektive Limit**: `min(upload_max_filesize, post_max_size)`. Eine eigene Obergrenze im Code gibt es nicht – wer mehr erlauben will, ändert nur die `php.ini`.
 - Dateinamen werden bereinigt (keine Pfade/Sonderzeichen, max. 120 Zeichen); Kollisionen bekommen einen Zufallssuffix.
 - **Duplikate** werden per SHA-256 erkannt und nicht erneut gespeichert.
 - **Gesperrt** sind aktive Formate: u. a. PHP/PHTML/PHAR, CGI/Perl/Python/Ruby/Shell, JSP/ASP, EXE/DLL/SO, JS/MJS, HTML/HTM/XHTML, SVG, XML/XSL. Zusätzlich blockt `data/uploads/.htaccess` die Ausführung dieser Typen und setzt `X-Content-Type-Options: nosniff`.
-- Die Sperrlisten und `maxSize` sind über den Filter `admin_files_config` erweiterbar.
+- Die Sperrlisten sind über den Filter `admin_files_config` erweiterbar; `maxSize` begrenzt bei Bedarf zusätzlich (Standard `0` = nur PHP-Limits).
 
 ### Liste
 - Spalten: Datei (mit Thumbnail bzw. Typ-Icon), Typ (Bild/Video/PDF/Datei), Größe, Änderungsdatum, Aktionen.
@@ -589,7 +589,7 @@ Unter **Einstellungen → Allgemein → Seite offline** (grün = online, rot = o
 |---|---|---|
 | `site_footer_text` | `$text` | Copyright-/Footer-Text |
 | `admin_editor_config` | `$config, $page` | Komplette TinyMCE-Konfiguration (Plugins, Toolbar, Features) |
-| `admin_files_config` | `$config` | Upload-Policy des Dateimanagers (`maxSize`, Sperrlisten) |
+| `admin_files_config` | `$config` | Upload-Policy des Dateimanagers (`maxSize` = 0 für „nur PHP-Limits“, Sperrlisten) |
 | `page_html_iframe_hosts` | `$hosts` | Erlaubte Iframe-Hosts in Seiteninhalten |
 
 **Minimales Plugin**
@@ -627,13 +627,14 @@ add_filter('site_footer_text', function (string $text): string {
 
 **Harte Grenzen im Code**
 - Editor-Upload: 5 MB (Bild/PDF), 50 MB (Video)
-- Dateimanager: 50 MB bzw. effektives PHP-Limit
+- Dateimanager: nur `upload_max_filesize` / `post_max_size` (keine eigene Grenze im Code)
 - Backup-Upload: 256 MB bzw. effektives PHP-Limit; 5.000 Dateien, 2 GB entpackt
 - Markdown-Import: 50 Dateien, 1 MB je Datei
 - Medienbibliothek im Editor: max. 200 Einträge
 - Tags: 50 Zeichen, 30 je Seite
 - Snapshots: 20 Stück
 - Login: 5 Versuche / 15 Minuten pro IP
+- Upload-Anfrage über `post_max_size` hinaus: HTTP 413 mit Hinweis (PHP verwirft den Body, bevor das Formular ankommt)
 
 **Bedienhinweise / Eigenheiten**
 - Wird eine Seite gelöscht oder ihr Slug geändert, bleiben `parent`-Verweise von Unterseiten auf den alten Slug zeigen; diese Seiten erscheinen dann als Wurzeleinträge. Vor Umbenennen/Löschen die Struktur prüfen.
