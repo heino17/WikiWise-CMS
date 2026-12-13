@@ -468,6 +468,8 @@ body.sidebar-drawer-open { overflow: hidden; }
     align-items: center;
     justify-content: center;
     gap: .5rem;
+    /* Wischen zur Seite nimmt das Skript; hoch/runter bleibt der Seite. */
+    touch-action: pan-y;
 }
 .ww-lightbox-figure img {
     max-width: 100%;
@@ -477,7 +479,11 @@ body.sidebar-drawer-open { overflow: hidden; }
     height: auto;
     object-fit: contain;
     border-radius: 6px;
+    -webkit-user-drag: none;
+    user-select: none;
+    cursor: grab;
 }
+.ww-lightbox.is-dragging .ww-lightbox-figure img { cursor: grabbing; }
 .ww-lightbox-caption {
     margin: 0;
     max-width: 70ch;

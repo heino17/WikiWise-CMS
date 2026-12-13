@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.25.3
+- **Version:** 1.26.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -462,7 +462,7 @@ Ein „Zum Inhalt springen“-Link ist der erste Tab-Stopp; Details unter [Barri
 ### Bildergalerie
 - **Raster:** alle Bilder gleich groß (4:3, mittig zugeschnitten), Klick öffnet die große Ansicht.
 - **Slideshow:** ein Bild je Fläche, seitlich wischbar. Mit JavaScript zusätzlich Pfeile, Punkte und – wenn eingestellt – die Automatik; sie pausiert beim Darüberfahren, bei Tastaturfokus und nach eigenem Blättern.
-- **Große Ansicht:** dunkler Dialog mit Zähler, Beschriftung, Pfeilen und Schließen. ←/→ blättern, Escape schließt, der Fokus kehrt zum angeklickten Bild zurück.
+- **Große Ansicht:** dunkler Dialog mit Zähler, Beschriftung, Pfeilen und Schließen. ←/→ blättern, Escape schließt, der Fokus kehrt zum angeklickten Bild zurück. **Wischen** wechselt ebenfalls: mit Finger, Maus oder Stift das Bild nach links ziehen (nächstes) oder nach rechts (vorheriges). Ein kurzer Schwung genügt, das Bild folgt dabei leicht dem Zeiger; am ersten und letzten Bild gibt es nur ein kurzes Nachgeben. Senkrechtes Scrollen bleibt unberührt, und ein Wisch schließt die Ansicht nicht.
 - **Ohne JavaScript** bleibt beides nutzbar: Das Raster zeigt alle Bilder, die Slideshow lässt sich scrollen, ein Klick öffnet die Bilddatei direkt. Bei `prefers-reduced-motion` startet keine Automatik.
 - Die Galerie bringt eigenes CSS und ein kleines Skript mit (`assets/css/site.css`, `assets/js/gallery.js`); Themes müssen nichts ergänzen.
 

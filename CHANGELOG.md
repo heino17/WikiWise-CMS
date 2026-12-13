@@ -7,6 +7,20 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.26.0] – 2026-12-13
+
+### Neu
+
+- **Wischen in der großen Ansicht.** Bilder lassen sich in der Lightbox mit
+  Finger, Maus oder Stift zur Seite ziehen: nach links zum nächsten, nach
+  rechts zum vorherigen – derselbe Schritt wie mit den Pfeilen. Das Bild folgt
+  dem Zeiger leicht, ein kurzer Schwung genügt; am ersten und letzten Bild
+  gibt es nur ein kurzes Nachgeben, gewechselt wird dort nicht. Senkrechte
+  Bewegungen bleiben der Seite überlassen (`touch-action: pan-y`), das
+  Nachbarbild wird vorgeladen, und bei `prefers-reduced-motion` entfällt die
+  Bewegung. Ein Wisch schließt die Ansicht nicht mehr versehentlich: Der
+  Klick, der auf ein Ziehen folgt, wird kurz ignoriert.
+
 ## [1.25.3] – 2026-12-13
 
 ### Behoben
