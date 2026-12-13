@@ -7,6 +7,20 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.16.1] – 2026-12-13
+
+### Behoben
+
+- **Einstellungen → Kontakt:** Hinweis und nächste Zeile lagen mit `1rem` und
+  `.75rem` doppelt übereinander und wirkten dadurch luftig. Die Kontakt-Boxen
+  folgen jetzt demselben dichten Rhythmus wie die übrigen Tabs.
+- **Einstellungen auf schmalen Fenstern (bis 670 px):** Dort stehen die Felder
+  untereinander, und `flex-basis` wirkt dabei als **Höhe**. Aus den Basisbreiten
+  der Felder (`16rem`, `18rem`, `10rem`) wurden so bis zu 288 px Leerraum
+  zwischen zwei Eingaben – sichtbar in Darstellung, Kontakt und beim Versand.
+  Die Felder stehen jetzt dicht untereinander; die Schalterzeilen richten sich
+  linksbündig aus.
+
 ## [1.16.0] – 2026-12-13
 
 ### Hinzugefügt
