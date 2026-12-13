@@ -7,6 +7,15 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.24.1] – 2026-12-13
+
+### Behoben
+
+- **Aus der Medienbibliothek ließ sich nur das erste Bild wählen.** Der
+  Klick-Lauscher hing am ersten Bibliotheks-Knopf statt am ganzen Dialog;
+  alle weiteren Klicks liefen ins Leere. Jetzt nimmt der Dialog die Klicks
+  entgegen, sodass jedes Bild ankommt – auch nach dem Leeren der Liste.
+
 ## [1.24.0] – 2026-12-13
 
 ### Hinzugefügt
