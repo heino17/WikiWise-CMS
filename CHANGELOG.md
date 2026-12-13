@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.25.1] – 2026-12-13
+
+### Behoben
+
+- **Die Bildliste füllte ihren Bereich nicht.** Sie endete nach 34 vh, egal wie
+  viel Platz daneben frei war – darunter blieb eine leere Fläche. Jetzt nimmt
+  die Liste die volle Höhe der Spalte ein und scrollt bei vielen Bildern in
+  sich selbst. Der Dialog bleibt dabei stabil: Kopf, Darstellung und die
+  Knöpfe unten stehen fest, nur die Liste und die Bibliothek scrollen.
+
 ## [1.25.0] – 2026-12-13
 
 ### Hinzugefügt
