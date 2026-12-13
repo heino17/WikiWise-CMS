@@ -7,6 +7,21 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.25.2] – 2026-12-13
+
+### Behoben
+
+- **Die Medienbibliothek füllte ihren Platz nicht.** Sie blieb bei 24 vh
+  stehen, während rechts die Bildliste bis unten reichte – darunter lag eine
+  leere Fläche. Jetzt wächst das Bildraster mit und scrollt bei vielen Bildern
+  in sich. Chrome verpackt den Inhalt von `<details>` in eine eigene Box
+  (`::details-content`); ohne eigene Regel blieb das Raster darin stecken.
+- Bildreihen behalten ihre Höhe, auch wenn wenig Platz ist: vorher quetschte
+  das Raster sie in schmalen Fenstern zu Streifen zusammen.
+- Auf einer Spalte (schmale Fenster, Handy) stehen die Bereiche wieder
+  untereinander in ihrer eigenen Höhe und der Dialog scrollt als Ganzes;
+  vorher lief der Inhalt unter der Kante weiter.
+
 ## [1.25.1] – 2026-12-13
 
 ### Behoben
