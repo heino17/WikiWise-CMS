@@ -80,6 +80,9 @@ $lower = static function (string $value): string {
                     <?php if ($isHome): ?>
                         <span class="page-home-badge" title="<?= e(t('home_slug')) ?>"><span aria-hidden="true">🏠</span> <?= e(t('pages_home')) ?></span>
                     <?php endif; ?>
+                    <?php if ((string)($p['system'] ?? '') !== ''): ?>
+                        <span class="page-home-badge page-system-badge" title="<?= e(t('page_system_title')) ?>"><span aria-hidden="true">✉️</span> <?= e(t('page_system_short')) ?></span>
+                    <?php endif; ?>
                 </span>
             </td>
             <td data-label="<?= e(t('slug')) ?>"><?= e($slug) ?></td>

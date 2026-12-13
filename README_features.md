@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.14.0
+- **Version:** 1.15.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -32,7 +32,8 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 19. [Markdown-Import & -Export](#19-markdown-import---export)
 20. [Plugins, Hooks & Filter](#20-plugins-hooks--filter)
 21. [Sicherheitsverhalten (Kurzfassung)](#21-sicherheitsverhalten-kurzfassung)
-22. [Voraussetzungen & Grenzen](#22-voraussetzungen--grenzen)
+22. [Kontaktformular & Postfach](#22-kontaktformular--postfach)
+23. [Voraussetzungen & Grenzen](#23-voraussetzungen--grenzen)
 
 ---
 
@@ -474,7 +475,7 @@ Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
 - Vor jeder Wiederherstellung wird automatisch ein **Sicherheits-Snapshot** des Ist-Stands angelegt. Schlägt das Schreiben fehl, wird zurückgerollt.
 
 ### Daten-Backup (Download)
-- ZIP mit `data/`-Präfix: Seiten, Benutzer, Menüs, Einstellungen, Uploads – **ohne** Snapshots, Backup-Lock und temporäre Restore-Ordner.
+- ZIP mit `data/`-Präfix: Seiten, Benutzer, Menüs, Einstellungen, Nachrichten, Uploads – **ohne** Snapshots, Backup-Lock, temporäre Restore-Ordner sowie `mail.json`, `install-size.json` und `ratelimit.json`.
 
 ### Komplett-Backup (Download)
 - ZIP des **gesamten Projektordners** (Code, Themes, Assets, `data/`) – ohne `.git/`, `data/snapshots/` und `data/.backup.lock`.
@@ -490,13 +491,13 @@ Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
   - Pflichtdateien `pages.json`, `users.json`, `menus.json`, `settings.json`,
   - gültiges JSON, mindestens ein gültiger Admin-Benutzer,
   - Grenzen: max. 5.000 Dateien, 2 GB entpackt, 64 MB pro JSON, 128 MB JSON gesamt.
-- **Erhalten bleiben immer:** `ratelimit.json` und `uploads/.htaccess`.
+- **Nicht im Archiv / nicht eingespielt:** `mail.json` (SMTP-Zugangsdaten), `install-size.json` und `ratelimit.json` (Laufzeitdaten). `uploads/.htaccess` bleibt immer erhalten.
 - Enthält das Archiv **keinen** `uploads/`-Ordner, bleiben die vorhandenen Uploads unangetastet.
 - Nach der Wiederherstellung wird die Sitzung gegen die neue Benutzerliste geprüft; fehlt der Benutzer, ist eine erneute Anmeldung nötig.
 - Ein **Backup-Lock** verhindert parallele Sicherungen/Wiederherstellungen.
 
 ### Demo-Daten (Export und Import)
-Ein Demo-Archiv zeigt Einsteigern eine eingerichtete Seite statt eines leeren Blatts. Es ist ein normales ZIP-Archiv mit einer zusätzlichen `demo.json` im Wurzelverzeichnis; diese Markierung schaltet beim Import die Demo-Regeln ein. Nur Admins.
+Ein Demo-Archiv zeigt Einsteigern eine eingerichtete Seite statt eines leeren Blatts. Systemseiten wie das Kontaktformular werden nicht mit exportiert; sie entstehen beim Aktivieren neu. Es ist ein normales ZIP-Archiv mit einer zusätzlichen `demo.json` im Wurzelverzeichnis; diese Markierung schaltet beim Import die Demo-Regeln ein. Nur Admins.
 
 Die ganze Demo-Funktion lässt sich unter Einstellungen → **Extras** abschalten (siehe Abschnitt 10); dann verschwinden Karte und Sicherungs-Abschnitt, und nur die normale Sicherung bleibt übrig.
 
@@ -619,7 +620,36 @@ add_filter('site_footer_text', function (string $text): string {
 
 ---
 
-## 22. Voraussetzungen & Grenzen
+## 22. Kontaktformular & Postfach
+
+Einstellungen → **Kontakt** (nur Admin). Der Schalter legt je aktiver Sprache eine echte Seite an und veröffentlicht sie: Deutsch unter `/kontakt`, andere Sprachen unter `/contact` (auch künftige Sprachen nutzen `contact`). Titel, Einleitungstext und Schlagworte bearbeitest du im Seiten-Editor; Slug, Sprache, Status, Übersetzungen und Menüpunkte bleiben dort gesperrt. Beim Ausschalten werden die Seiten Entwurf, `/kontakt` antwortet mit 404, die Menüpunkte fallen weg. Die Inhalte bleiben für ein späteres Einschalten erhalten.
+
+### Einstellungen
+- **Kontaktformular aktiv:** aus = Entwurf und 404; an = veröffentlicht und in den gewählten Menüs sichtbar.
+- **Empfängeradresse:** Ziel der Benachrichtigung. Bleibt sie leer, wird nur ins Postfach gespeichert.
+- **Betreff-Präfix:** etwa `[Website]`, wird dem Betreff vorangestellt.
+- **Link zur Datenschutzerklärung:** relativer Pfad wie `/datenschutz` oder vollständige Adresse; leer = Einwilligungstext ohne Link.
+- **In Menüs anzeigen:** Header, Sidebar, Footer. Dieselben Einträge erscheinen unter Menüs.
+- **Zustellung per E-Mail:** SMTP (STARTTLS 587 oder SSL 465, AUTH LOGIN/PLAIN), PHP `mail()` oder „Nur Postfach“. Der Absender bleibt die eigene Domain (SPF/DMARC), die Besucher-Adresse steht in `Reply-To`. **Testmail senden** speichert zuerst und schickt dann an die Empfängeradresse.
+
+### Formular
+- Pflichtfelder: Name (mindestens 2 Zeichen), gültige E-Mail-Adresse, Nachricht (mindestens 10 Zeichen) und das Datenschutz-Häkchen. Der Betreff ist optional.
+- Spam-Schutz ohne Captcha: unsichtbarer Honeypot, Zeitfalle (Absenden unter 2 Sekunden), Rate-Limit (8 pro IP und Stunde, 3 pro Adresse) und eine Prüfung auf viele Links bzw. typische Spam-Wörter.
+- Verdächtige Nachrichten werden als **Spam** gespeichert, nicht verworfen – ein falsch positiver Treffer lässt sich im Postfach zurückholen.
+- Die IP-Adresse wird nur als HMAC-Hash mit `contact_salt` gespeichert.
+
+### Postfach
+- `/admin/messages` (nur Admin): Filter Alle/Neu/Gelesen/Spam, Detailansicht, „Kein Spam“, Löschen und Antworten über das Mailprogramm.
+- Öffnen markiert eine Nachricht als gelesen; ungelesene Nachrichten erscheinen als Zähler an „Nachrichten“ in der Sidebar.
+- Nachrichten liegen in `data/messages.json`; die Mail ist nur eine Benachrichtigung. Fällt der Versand aus, bleibt die Nachricht im Postfach und zeigt „nicht gesendet“.
+- Aufbewahrung: maximal 2.000 Nachrichten; ältere fallen am Ende heraus.
+
+### Zugangsdaten
+- SMTP-Zugangsdaten stehen in `data/mail.json` (Rechte 0600), nicht in `settings.json`, und sind aus Backups, Snapshots und Demo-Exporten ausgenommen.
+- Die Umgebungsvariable `WW_SMTP_PASSWORD` hat Vorrang und hält das Passwort ganz aus dem Projektordner.
+- Ein leeres Passwortfeld lässt das gespeicherte Passwort unverändert; „Passwort löschen“ entfernt es.
+
+## 23. Voraussetzungen & Grenzen
 
 **Benötigt**
 - PHP 8.1+ (7.4+ möglich)

@@ -183,7 +183,15 @@ if ($editorJson === false) {
     $editorJson = '{}';
 }
 ?>
+<?php $systemPage = (string)($page['system'] ?? '') !== ''; ?>
 <h1><?= $page ? 'Seite bearbeiten' : 'Neue Seite' ?></h1>
+<?php if ($systemPage): ?>
+    <div class="system-page-note">
+        <strong><?= e(t('page_system_title')) ?></strong>
+        <p><?= e(t('page_system_contact_notice')) ?></p>
+        <p><a href="<?= e(url('admin/settings#contact')) ?>"><?= e(t('page_system_to_settings')) ?></a></p>
+    </div>
+<?php endif; ?>
 <form method="post" action="<?= e(url('admin/pages/save')) ?>">
     <?= csrf_field() ?>
     <input type="hidden" name="original_slug" value="<?= e($page['slug'] ?? '') ?>">
@@ -194,7 +202,7 @@ if ($editorJson === false) {
         </label>
 
         <label><?= e(t('slug')) ?>, leer = aus Titel
-            <input type="text" name="slug" value="<?= e($page['slug'] ?? '') ?>">
+            <input type="text" name="slug" value="<?= e($page['slug'] ?? '') ?>"<?= $systemPage ? ' readonly' : '' ?>>
         </label>
 
         <label><?= e(t('parent_page')) ?>
@@ -209,14 +217,14 @@ if ($editorJson === false) {
 
     <div class="form-row">
         <label><?= e(t('status')) ?>
-            <select name="status">
+            <select name="status"<?= $systemPage ? ' disabled' : '' ?>>
                 <option value="draft" <?= (($page['status'] ?? '') === 'draft') ? 'selected' : '' ?>><?= e(t('draft')) ?></option>
                 <option value="published" <?= (($page['status'] ?? '') === 'published') ? 'selected' : '' ?>><?= e(t('published')) ?></option>
             </select>
         </label>
 
         <label><?= e(t('language')) ?>
-            <select name="lang">
+            <select name="lang"<?= $systemPage ? ' disabled' : '' ?>>
                 <?php
                 $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
                 foreach (($settings['languages'] ?? ['de','en']) as $l):
@@ -239,7 +247,7 @@ if ($editorJson === false) {
             <?php if ($l === ($page['lang'] ?? ($settings['default_lang'] ?? 'de'))) continue; ?>
             <?php $translationListId = 'translation-' . preg_replace('/[^a-z0-9_-]/i', '-', $l) . '-slugs'; ?>
             <label>Übersetzung (<?= e($l) ?>)
-                <input type="text" name="translations[<?= e($l) ?>]" value="<?= e($page['translations'][$l] ?? '') ?>" list="<?= e($translationListId) ?>" autocomplete="off">
+                <input type="text" name="translations[<?= e($l) ?>]" value="<?= e($page['translations'][$l] ?? '') ?>" list="<?= e($translationListId) ?>" autocomplete="off"<?= $systemPage ? ' readonly' : '' ?>>
                 <datalist id="<?= e($translationListId) ?>">
                     <?php foreach (($pagesByLang[$l] ?? []) as $item): ?>
                         <option value="<?= e($item['slug']) ?>"><?= e($item['title']) ?></option>
@@ -269,19 +277,19 @@ if ($editorJson === false) {
         <div class="form-row menu-switches">
             <label class="switch-label">Header
                 <span class="switch">
-                    <input type="checkbox" name="show_in_header" value="1" <?= !empty($page['show_in_header']) ? 'checked' : '' ?>>
+                    <input type="checkbox" name="show_in_header" value="1" <?= !empty($page['show_in_header']) ? 'checked' : '' ?><?= $systemPage ? ' disabled' : '' ?>>
                     <span class="slider"></span>
                 </span>
             </label>
             <label class="switch-label">Sidebar
                 <span class="switch">
-                    <input type="checkbox" name="show_in_sidebar" value="1" <?= !empty($page['show_in_sidebar']) ? 'checked' : '' ?>>
+                    <input type="checkbox" name="show_in_sidebar" value="1" <?= !empty($page['show_in_sidebar']) ? 'checked' : '' ?><?= $systemPage ? ' disabled' : '' ?>>
                     <span class="slider"></span>
                 </span>
             </label>
             <label class="switch-label">Footer
                 <span class="switch">
-                    <input type="checkbox" name="show_in_footer" value="1" <?= !empty($page['show_in_footer']) ? 'checked' : '' ?>>
+                    <input type="checkbox" name="show_in_footer" value="1" <?= !empty($page['show_in_footer']) ? 'checked' : '' ?><?= $systemPage ? ' disabled' : '' ?>>
                     <span class="slider"></span>
                 </span>
             </label>

@@ -573,3 +573,66 @@ body.no-sidebar .site-footer { margin-left: 0; }
   .footer-cookie-btn,
   .to-top { display: none !important; }
 }
+
+/* Kontaktformular: eigene Seite mit Formular unter dem Einleitungstext.
+   Die Farben kommen aus der Palette, damit hell/dunkel und eigene Welten
+   ohne Zusatzarbeit passen. */
+.ww-contact-form { margin: 1.25rem 0 0; max-width: 46rem; }
+.ww-contact-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; }
+.ww-contact-field { margin: 0 0 1rem; display: flex; flex-direction: column; gap: .3rem; }
+.ww-contact-field > label { font-weight: 600; font-size: .95rem; }
+.ww-contact-field input[type="text"],
+.ww-contact-field input[type="email"],
+.ww-contact-field textarea {
+    width: 100%;
+    padding: .55rem .65rem;
+    font: inherit;
+    color: var(--text-primary, #3d2f1f);
+    background: var(--bg-secondary, #fff);
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 6px;
+}
+.ww-contact-field textarea { resize: vertical; min-height: 9rem; }
+.ww-contact-field input:focus,
+.ww-contact-field textarea:focus {
+    outline: 2px solid var(--accent-color, #b8860b);
+    outline-offset: 1px;
+}
+.ww-contact-field.is-invalid input,
+.ww-contact-field.is-invalid textarea { border-color: var(--danger-color, #c0392b); }
+.ww-contact-req { color: var(--danger-color, #c0392b); }
+.ww-contact-optional { font-weight: 400; font-size: .85rem; color: var(--text-muted, #8b7355); }
+.ww-contact-error { color: var(--danger-color, #c0392b); font-size: .85rem; }
+.ww-contact-hint { margin: .25rem 0 1rem; font-size: .85rem; color: var(--text-muted, #8b7355); }
+.ww-contact-check { display: flex; gap: .55rem; align-items: flex-start; font-weight: 400; cursor: pointer; }
+.ww-contact-check input { margin-top: .2rem; flex: none; }
+.ww-contact-actions button {
+    padding: .6rem 1.2rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--on-accent, #fff);
+    background: var(--accent-color, #b8860b);
+    border: 1px solid var(--accent-color, #b8860b);
+    border-radius: 6px;
+    cursor: pointer;
+}
+.ww-contact-actions button:hover { filter: brightness(1.06); }
+.ww-contact-actions button:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
+.ww-contact-alert {
+    margin: 1rem 0 0;
+    padding: .7rem .9rem;
+    border-left: 3px solid var(--danger-color, #c0392b);
+    background: var(--bg-secondary, #fff);
+    color: var(--danger-color, #c0392b);
+    border-radius: 0 6px 6px 0;
+}
+/* Honeypot: aus dem Blick, aber nicht display:none – manche Bots ueberspringen
+   genau solche Felder. Fuer Screenreader und Tastatur ist es unsichtbar. */
+.ww-contact-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+.ww-contact-intro { margin-bottom: .5rem; }

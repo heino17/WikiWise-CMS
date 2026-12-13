@@ -429,6 +429,18 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_size_refresh();
         exit;
     }
+    if ($sub === 'messages') {
+        handle_admin_messages();
+        exit;
+    }
+    if ($sub === 'messages/view') {
+        handle_admin_messages_view();
+        exit;
+    }
+    if ($sub === 'messages/action') {
+        handle_admin_messages_action();
+        exit;
+    }
     if ($sub === 'files/delete') {
         handle_admin_files_delete();
         exit;
@@ -470,6 +482,26 @@ function show_page(string $slug): void
         return;
     }
     $menus = read_menus();
+    // Systemseiten: Die Kontaktseite ist eine echte Seite, damit Menues und
+    // Sprachumschalter ohne Sonderweg funktionieren – nur die Ausgabe kommt
+    // aus einem anderen Template, das Formular unter dem Inhalt ergaenzt.
+    if ((string)($page['system'] ?? '') === WW_CONTACT_SYSTEM) {
+        if (!contact_enabled()) {
+            http_response_code(404);
+            render(theme_path('site', '404'), ['settings' => $settings, 'menus' => $menus], theme_path('site', 'layout'));
+            return;
+        }
+        if (is_post()) {
+            contact_handle_submit($page);
+            return; // contact_handle_submit() leitet weiter.
+        }
+        render(theme_path('site', 'contact'), [
+            'page' => $page,
+            'settings' => $settings,
+            'menus' => $menus,
+        ], theme_path('site', 'layout'));
+        return;
+    }
     render(theme_path('site', 'page'), [
         'page' => $page,
         'settings' => $settings,
@@ -832,6 +864,7 @@ function handle_admin_page_save(): void
     $existingPage = ($originalSlug !== '' && isset($pages[$originalSlug]) && is_array($pages[$originalSlug]))
         ? $pages[$originalSlug]
         : null;
+    $systemKey = $existingPage !== null ? (string)($existingPage['system'] ?? '') : '';
     // Fehlt das Sprachfeld (z. B. bei einem alten/abgeschnittenen Formular),
     // bleibt die Sprache der Seite erhalten statt auf Deutsch zurueckzufallen.
     $langFallback = $existingPage !== null
@@ -891,6 +924,24 @@ function handle_admin_page_save(): void
         }
     }
 
+    // Systemseiten behalten Slug, Sprache, Status und Menuepunkte: Sie werden
+    // ueber den Schalter in den Einstellungen gesteuert, damit Formular und
+    // Menue nie auseinanderlaufen. Titel, Inhalt und Schlagworte bleiben
+    // bearbeitbar.
+    if ($systemKey !== '') {
+        $slug = $originalSlug;
+        $lang = (string)($existingPage['lang'] ?? $lang);
+        // Der Status haengt am Schalter: Ist das Formular aus, bleibt die
+        // Systemseite Entwurf, auch wenn nur der Titel geaendert wurde.
+        $status = contact_enabled() ? 'published' : 'draft';
+        $showHeader = !empty($existingPage['show_in_header']);
+        $showSidebar = !empty($existingPage['show_in_sidebar']);
+        $showFooter = !empty($existingPage['show_in_footer']);
+        $parent = $existingPage['parent'] ?? null;
+        $order = (int)($existingPage['order'] ?? 0);
+        $translations = is_array($existingPage['translations'] ?? null) ? $existingPage['translations'] : [];
+    }
+
     $now = now_iso();
     if ($originalSlug === '' && $order <= 0) {
         $max = 0;
@@ -940,6 +991,9 @@ function handle_admin_page_save(): void
         'created' => $created,
         'updated' => $now,
     ];
+    if ($systemKey !== '') {
+        $pages[$slug]['system'] = $systemKey;
+    }
     if (write_pages($pages)) {
         do_action('page_saved', $slug, $pages[$slug] ?? []);
         flash('success', t('page_saved'));
@@ -962,6 +1016,11 @@ function handle_admin_page_duplicate(): void
     require_csrf();
     $slug = trim((string)($_POST['slug'] ?? ''));
     $pages = read_pages();
+    if ($slug !== '' && isset($pages[$slug]) && (string)($pages[$slug]['system'] ?? '') !== '') {
+        flash('error', t('page_system_locked'));
+        redirect(url('admin/pages'));
+        return;
+    }
     $newSlug = duplicate_page($pages, $slug);
     if ($newSlug === null) {
         flash('error', t('page_not_found'));
@@ -1210,6 +1269,11 @@ function handle_admin_page_delete(): void
     require_csrf();
     $slug = trim((string)($_POST['slug'] ?? ''));
     $pages = read_pages();
+    if ($slug !== '' && isset($pages[$slug]) && (string)($pages[$slug]['system'] ?? '') !== '') {
+        flash('error', t('page_system_locked'));
+        redirect(url('admin/pages'));
+        return;
+    }
     if ($slug !== '' && isset($pages[$slug])) {
         unset($pages[$slug]);
         write_pages($pages);
@@ -1508,7 +1572,50 @@ function handle_admin_settings_save(): void
     // die Demo-Handler lehnen dann auch direkte POSTs ab.
     $settings['demo_enabled'] = isset($_POST['demo_enabled']);
 
+    // Kontaktformular: Schalter, Empfaenger, Texte und Menuepunkte. Die Seite
+    // selbst legt contact_sync() an bzw. veroeffentlicht sie.
+    $settings['contact_enabled'] = isset($_POST['contact_enabled']);
+    $recipient = trim((string)($_POST['contact_recipient'] ?? ''));
+    $settings['contact_recipient'] = filter_var($recipient, FILTER_VALIDATE_EMAIL) ? $recipient : '';
+    $settings['contact_subject_prefix'] = function_exists('contact_clip')
+        ? contact_clip((string)($_POST['contact_subject_prefix'] ?? ''), 60)
+        : trim((string)($_POST['contact_subject_prefix'] ?? ''));
+    $privacyUrl = trim((string)($_POST['contact_privacy_url'] ?? ''));
+    // Nur http(s) oder ein Pfad im eigenen Projekt – kein javascript:.
+    if ($privacyUrl !== '' && !preg_match('#^(https?://|/)#i', $privacyUrl)) {
+        $privacyUrl = '';
+    }
+    $settings['contact_privacy_url'] = $privacyUrl;
+    $settings['contact_menu_header'] = isset($_POST['contact_menu_header']);
+    $settings['contact_menu_sidebar'] = isset($_POST['contact_menu_sidebar']);
+    $settings['contact_menu_footer'] = isset($_POST['contact_menu_footer']);
+
+    // Versand: eigene Datei (data/mail.json), damit Zugangsdaten nicht in
+    // settings.json und damit in keinem Backup landen.
+    $mailError = '';
+    if (array_key_exists('mail_mode', $_POST) || array_key_exists('mail_host', $_POST)) {
+        $mailCfg = [
+            'mode' => (string)($_POST['mail_mode'] ?? 'smtp'),
+            'host' => (string)($_POST['mail_host'] ?? ''),
+            'port' => (int)($_POST['mail_port'] ?? 587),
+            'secure' => (string)($_POST['mail_secure'] ?? 'tls'),
+            'user' => (string)($_POST['mail_user'] ?? ''),
+            'pass' => (string)($_POST['mail_pass'] ?? ''),
+            'from' => (string)($_POST['mail_from'] ?? ''),
+            'from_name' => (string)($_POST['mail_from_name'] ?? ''),
+            'verify' => isset($_POST['mail_verify']),
+            'pass_clear' => isset($_POST['mail_pass_clear']),
+        ];
+        if (!mail_config_write($mailCfg)) {
+            $mailError = t('mail_save_failed');
+        }
+    }
+    $testRequested = ((string)($_POST['mail_action'] ?? '') === 'test');
+
     if (write_settings($settings)) {
+        if (function_exists('contact_sync')) {
+            contact_sync();
+        }
         // Falls die aktuell gewaehlte Sitzungs-Sprache deaktiviert wurde,
         // sofort auf die neue Standardsprache wechseln.
         if (isset($_SESSION['lang']) && !in_array((string)$_SESSION['lang'], $enabledLangs, true)) {
@@ -1519,6 +1626,21 @@ function handle_admin_settings_save(): void
         flash('success', t('settings_saved'));
     } else {
         flash('error', t('save_failed'));
+    }
+    if ($mailError !== '') {
+        flash('error', $mailError);
+    }
+    if ($testRequested) {
+        $testTo = (string)($settings['contact_recipient'] ?? '');
+        if ($testTo === '') {
+            $testTo = mail_from_address();
+        }
+        $result = mail_send_test($testTo);
+        if (!empty($result['ok'])) {
+            flash('success', sprintf(t('mail_test_ok'), $testTo));
+        } else {
+            flash('error', sprintf(t('mail_test_failed'), (string)($result['error'] ?? '')));
+        }
     }
     redirect(url('admin/settings'));
 }
@@ -1977,6 +2099,102 @@ function handle_admin_size_refresh(): void
     install_size(0, true);
     flash('success', t('install_size_refreshed'));
     redirect(url('admin'));
+}
+
+/* ------------------------------------------------------- Kontakt-Postfach */
+
+function handle_admin_messages(): void
+{
+    require_role('admin');
+    $filter = (string)($_GET['filter'] ?? 'all');
+    if (!in_array($filter, ['all', 'new', 'read', 'spam'], true)) {
+        $filter = 'all';
+    }
+    $all = contact_messages();
+    $shown = [];
+    foreach ($all as $message) {
+        $status = (string)($message['status'] ?? 'new');
+        if ($filter === 'all' || $status === $filter) {
+            $shown[] = $message;
+        }
+    }
+    render(theme_path('admin', 'messages'), [
+        'messages' => $shown,
+        'filter' => $filter,
+        'counts' => [
+            'all' => count($all),
+            'new' => contact_message_count('new'),
+            'read' => contact_message_count('read'),
+            'spam' => contact_message_count('spam'),
+        ],
+        'contactEnabled' => contact_enabled(),
+        'settings' => read_settings(),
+    ], theme_path('admin', 'layout'));
+}
+
+function handle_admin_messages_view(): void
+{
+    require_role('admin');
+    $id = trim((string)($_GET['id'] ?? ''));
+    $message = $id !== '' ? contact_message($id) : null;
+    if ($message === null) {
+        flash('error', t('messages_not_found'));
+        redirect(url('admin/messages'));
+        return;
+    }
+    // Beim Oeffnen gilt die Nachricht als gelesen – wie im Mailprogramm.
+    if ((string)($message['status'] ?? '') === 'new') {
+        contact_message_set_status($id, 'read');
+        $message['status'] = 'read';
+    }
+    render(theme_path('admin', 'message'), [
+        'message' => $message,
+        'settings' => read_settings(),
+        'contactEnabled' => contact_enabled(),
+    ], theme_path('admin', 'layout'));
+}
+
+function handle_admin_messages_action(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/messages'));
+        return;
+    }
+    require_csrf();
+    $id = trim((string)($_POST['id'] ?? ''));
+    $action = (string)($_POST['action'] ?? '');
+    $filter = (string)($_POST['filter'] ?? '');
+    $back = url('admin/messages' . (in_array($filter, ['new', 'read', 'spam'], true) ? '?filter=' . $filter : ''));
+
+    if ($id === '' || contact_message($id) === null) {
+        flash('error', t('messages_not_found'));
+        redirect($back);
+        return;
+    }
+
+    if ($action === 'delete') {
+        if (contact_message_delete($id)) {
+            flash('success', t('messages_deleted'));
+        } else {
+            flash('error', t('save_failed'));
+        }
+    } elseif ($action === 'spam') {
+        if (contact_message_set_status($id, 'spam')) {
+            flash('success', t('messages_marked_spam'));
+        } else {
+            flash('error', t('save_failed'));
+        }
+    } elseif ($action === 'ham') {
+        if (contact_message_set_status($id, 'read')) {
+            flash('success', t('messages_marked_ham'));
+        } else {
+            flash('error', t('save_failed'));
+        }
+    } elseif ($action === 'read') {
+        contact_message_set_status($id, 'read');
+    }
+    redirect($back);
 }
 
 function handle_admin_files_delete(): void

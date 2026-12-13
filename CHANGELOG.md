@@ -7,6 +7,43 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.15.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Kontaktformular mit eigenem Postfach:** Der Schalter unter
+  Einstellungen → Kontakt legt je Sprache eine echte Seite an (Deutsch
+  `/kontakt`, andere Sprachen `/contact`), veröffentlicht sie und setzt die
+  Menüpunkte für Header, Sidebar und Footer. Beim Ausschalten werden die Seiten
+  zu Entwürfen und antworten mit 404; Titel, Einleitungstext und Schlagworte
+  bleiben erhalten.
+- **Pflichtfelder und Spam-Schutz:** Name, E-Mail, Nachricht und die
+  Datenschutz-Einwilligung sind Pflicht. Honeypot, Zeitfalle, Rate-Limit pro IP
+  und Adresse sowie eine Link-/Wortprüfung halten Bots fern; Verdächtiges landet
+  als Spam im Postfach statt im Nirwana.
+- **Postfach im Admin:** `/admin/messages` mit Filtern Alle/Neu/Gelesen/Spam,
+  Detailansicht, „Kein Spam“, Löschen und Antworten über das Mailprogramm.
+  Ungelesene Nachrichten erscheinen als Zähler an „Nachrichten“ in der Sidebar.
+- **Versand über Hoster-SMTP:** STARTTLS (587) oder SSL (465) mit AUTH
+  LOGIN/PLAIN, alternativ PHP `mail()` oder nur Postfach. Der Absender bleibt die
+  eigene Domain, die Besucher-Adresse steht in `Reply-To`; ein Knopf verschickt
+  eine Testmail.
+- **Systemseiten sind im Editor gesperrt:** Slug, Sprache, Status,
+  Übersetzungen und Menüpunkte der Kontaktseite steuert der Schalter in den
+  Einstellungen; Titel, Inhalt und Schlagworte bleiben frei. Löschen und
+  Duplizieren sind blockiert.
+
+### Geändert
+
+- Daten-Backups und Snapshots lassen zusätzlich `mail.json`,
+  `install-size.json` und `ratelimit.json` aus; `messages.json` ist enthalten.
+- Die SMTP-Zugangsdaten liegen in `data/mail.json` (Rechte 0600) und sind aus
+  Sicherungen und Demo-Exporten ausgenommen. `WW_SMTP_PASSWORD` hat Vorrang.
+- Der „Gelesen“-Zähler im Postfach wird korrekt berechnet; die Aktionsspalte
+  bleibt einzeilig.
+- Demo-Exporte lassen Systemseiten (Kontakt) weg; sie entstehen beim Aktivieren
+  der Funktion neu.
+
 ## [1.14.0] – 2026-12-13
 
 ### Hinzugefügt

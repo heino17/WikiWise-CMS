@@ -29,6 +29,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         <button type="button" role="tab" class="settings-tab" id="tab-appearance" aria-controls="panel-appearance" aria-selected="false" data-settings-tab="appearance"><?= e(t('settings_tab_appearance')) ?></button>
         <button type="button" role="tab" class="settings-tab" id="tab-colors" aria-controls="panel-colors" aria-selected="false" data-settings-tab="colors"><?= e(t('settings_tab_colors')) ?></button>
         <button type="button" role="tab" class="settings-tab" id="tab-languages" aria-controls="panel-languages" aria-selected="false" data-settings-tab="languages"><?= e(t('settings_tab_languages')) ?></button>
+        <button type="button" role="tab" class="settings-tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" data-settings-tab="contact"><?= e(t('settings_tab_contact')) ?></button>
         <button type="button" role="tab" class="settings-tab" id="tab-extras" aria-controls="panel-extras" aria-selected="false" data-settings-tab="extras"><?= e(t('settings_tab_extras')) ?></button>
     </div>
 
@@ -337,6 +338,157 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             </label>
             <p class="hint settings-lang-hint"><?= e(t('show_lang_switcher_hint')) ?></p>
         </div>
+    </section>
+
+    <section class="settings-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" data-settings-panel="contact" hidden>
+        <?php
+        $contactOn = !empty($settings['contact_enabled']);
+        $contactPages = function_exists('contact_pages') ? contact_pages($allPages) : [];
+        $mailCfg = function_exists('mail_config') ? mail_config() : [];
+        $mailReady = function_exists('mail_ready') ? mail_ready($mailCfg) : false;
+        ?>
+        <fieldset class="settings-contact-box">
+            <legend><?= e(t('settings_contact_legend')) ?></legend>
+            <div class="settings-row settings-row-cookie">
+                <label class="switch-label settings-cookie"><?= e(t('settings_contact_toggle')) ?>
+                    <span class="switch">
+                        <input type="checkbox" name="contact_enabled" value="1" <?= $contactOn ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <p class="hint settings-cookie-hint"><?= e(t('settings_contact_toggle_hint')) ?></p>
+            </div>
+
+            <div class="settings-row">
+                <label class="settings-contact-recipient"><?= e(t('contact_recipient')) ?>
+                    <input type="email" name="contact_recipient" value="<?= e($settings['contact_recipient'] ?? '') ?>" placeholder="name@example.com" autocomplete="off">
+                </label>
+                <label class="settings-contact-prefix"><?= e(t('contact_subject_prefix')) ?>
+                    <input type="text" name="contact_subject_prefix" value="<?= e($settings['contact_subject_prefix'] ?? '') ?>" maxlength="60" placeholder="<?= e(t('contact_subject_prefix_placeholder')) ?>">
+                </label>
+            </div>
+            <p class="hint"><?= e(t('contact_recipient_hint')) ?></p>
+
+            <div class="settings-row">
+                <label class="settings-contact-privacy"><?= e(t('contact_privacy_url')) ?>
+                    <input type="text" name="contact_privacy_url" value="<?= e($settings['contact_privacy_url'] ?? '') ?>" placeholder="/datenschutz" autocomplete="off">
+                </label>
+            </div>
+            <p class="hint"><?= e(t('contact_privacy_url_hint')) ?></p>
+
+            <div class="settings-row settings-contact-menu">
+                <span class="settings-contact-menu-label"><?= e(t('contact_menu_label')) ?></span>
+                <label class="switch-label"><?= e(t('menu_header')) ?>
+                    <span class="switch">
+                        <input type="checkbox" name="contact_menu_header" value="1" <?= !empty($settings['contact_menu_header']) ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="switch-label"><?= e(t('menu_sidebar')) ?>
+                    <span class="switch">
+                        <input type="checkbox" name="contact_menu_sidebar" value="1" <?= !empty($settings['contact_menu_sidebar']) ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="switch-label"><?= e(t('menu_footer')) ?>
+                    <span class="switch">
+                        <input type="checkbox" name="contact_menu_footer" value="1" <?= !empty($settings['contact_menu_footer']) ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+            </div>
+            <p class="hint"><?= e(t('contact_menu_hint')) ?></p>
+
+            <?php if ($contactPages !== []): ?>
+                <ul class="settings-contact-links">
+                    <?php foreach ($contactPages as $contactPage): ?>
+                        <li>
+                            <a href="<?= e(url('admin/pages/edit?slug=' . urlencode((string)$contactPage['slug']))) ?>"><?= e(t('contact_edit_page')) ?>: <?= e((string)($contactPage['title'] ?? '')) ?></a>
+                            <span class="settings-contact-url">/<?= e((string)$contactPage['slug']) ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+                <p class="hint"><?= e(t('contact_page_hint')) ?></p>
+                <?php if (contact_message_count() > 0 || $contactOn): ?>
+                    <p class="settings-contact-inbox"><a href="<?= e(url('admin/messages')) ?>"><?= e(t('contact_open_inbox')) ?></a></p>
+                <?php endif; ?>
+            <?php else: ?>
+                <p class="hint"><?= e(t('contact_pages_pending')) ?></p>
+            <?php endif; ?>
+        </fieldset>
+
+        <details class="settings-mail" <?= $mailReady ? '' : 'open' ?>>
+            <summary><?= e(t('settings_mail_legend')) ?><?= $mailReady ? ' · ' . e(t('settings_mail_ready')) : '' ?></summary>
+            <div class="settings-row">
+                <label class="settings-mail-mode"><?= e(t('mail_mode')) ?>
+                    <select name="mail_mode">
+                        <option value="smtp" <?= (($mailCfg['mode'] ?? 'smtp') === 'smtp') ? 'selected' : '' ?>><?= e(t('mail_mode_smtp')) ?></option>
+                        <option value="mail" <?= (($mailCfg['mode'] ?? '') === 'mail') ? 'selected' : '' ?>><?= e(t('mail_mode_mail')) ?></option>
+                        <option value="none" <?= (($mailCfg['mode'] ?? '') === 'none') ? 'selected' : '' ?>><?= e(t('mail_mode_none')) ?></option>
+                    </select>
+                </label>
+                <label class="settings-mail-host"><?= e(t('mail_host')) ?>
+                    <input type="text" name="mail_host" value="<?= e($mailCfg['host'] ?? '') ?>" placeholder="mail.example.com" autocomplete="off">
+                </label>
+                <label class="settings-mail-port"><?= e(t('mail_port')) ?>
+                    <input type="number" name="mail_port" min="1" max="65535" value="<?= (int)($mailCfg['port'] ?? 587) ?>">
+                </label>
+                <label class="settings-mail-secure"><?= e(t('mail_secure')) ?>
+                    <select name="mail_secure">
+                        <option value="tls" <?= (($mailCfg['secure'] ?? 'tls') === 'tls') ? 'selected' : '' ?>>STARTTLS (587)</option>
+                        <option value="ssl" <?= (($mailCfg['secure'] ?? '') === 'ssl') ? 'selected' : '' ?>>SSL (465)</option>
+                        <option value="none" <?= (($mailCfg['secure'] ?? '') === 'none') ? 'selected' : '' ?>><?= e(t('mail_secure_none')) ?></option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="settings-row">
+                <label class="settings-mail-user"><?= e(t('mail_user')) ?>
+                    <input type="text" name="mail_user" value="<?= e($mailCfg['user'] ?? '') ?>" autocomplete="off" placeholder="postfach@example.com">
+                </label>
+                <label class="settings-mail-pass"><?= e(t('mail_pass')) ?>
+                    <input type="password" name="mail_pass" value="" autocomplete="new-password"
+                           placeholder="<?= !empty($mailCfg['pass']) ? e(t('mail_pass_saved')) : '' ?>">
+                </label>
+            </div>
+            <p class="hint"><?= e(t('mail_pass_hint')) ?><?= !empty($mailCfg['pass_from_env']) ? ' ' . e(t('mail_pass_env')) : '' ?></p>
+            <?php if (!empty($mailCfg['pass']) && empty($mailCfg['pass_from_env'])): ?>
+                <p class="settings-mail-clear">
+                    <label class="switch-label"><?= e(t('mail_pass_clear')) ?>
+                        <span class="switch">
+                            <input type="checkbox" name="mail_pass_clear" value="1">
+                            <span class="slider"></span>
+                        </span>
+                    </label>
+                </p>
+            <?php endif; ?>
+
+            <div class="settings-row">
+                <label class="settings-mail-from"><?= e(t('mail_from')) ?>
+                    <input type="email" name="mail_from" value="<?= e($mailCfg['from'] ?? '') ?>" autocomplete="off" placeholder="noreply@example.com">
+                </label>
+                <label class="settings-mail-from-name"><?= e(t('mail_from_name')) ?>
+                    <input type="text" name="mail_from_name" value="<?= e($mailCfg['from_name'] ?? '') ?>" maxlength="80" autocomplete="off" placeholder="<?= e((string)($settings['site_title'] ?? '')) ?>">
+                </label>
+            </div>
+            <p class="hint"><?= e(t('mail_from_hint')) ?></p>
+
+            <div class="settings-row settings-row-cookie">
+                <label class="switch-label settings-cookie"><?= e(t('mail_verify')) ?>
+                    <span class="switch">
+                        <input type="checkbox" name="mail_verify" value="1" <?= !empty($mailCfg['verify']) ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <p class="hint settings-cookie-hint"><?= e(t('mail_verify_hint')) ?></p>
+            </div>
+
+            <p class="hint"><?= e(t('mail_security_hint')) ?></p>
+            <p class="settings-mail-test">
+                <button type="submit" name="mail_action" value="test" class="btn secondary"><?= e(t('mail_test')) ?></button>
+                <span class="hint"><?= e(t('mail_test_hint')) ?></span>
+            </p>
+        </details>
     </section>
 
     <section class="settings-panel" role="tabpanel" id="panel-extras" aria-labelledby="tab-extras" data-settings-panel="extras" hidden>

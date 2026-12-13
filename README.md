@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
 > [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.14.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.15.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Was WikiWise kann
 
@@ -29,6 +29,7 @@ Server ist ein Dateikopiervorgang.
 - Cookie-Hinweis mit notwendigen und optionalen Kategorien
 - Optionaler Nach-oben-Knopf im Frontend mit Fortschrittsring (erscheint beim Scrollen, Einstellungen → Darstellung)
 - Mehrsprachige Seiten mit Übersetzungsverweisen und Sprachumschalter
+- Kontaktformular als echte Seite je Sprache (`/kontakt`, `/contact`), mit Pflichtfeldern und Datenschutz-Einwilligung
 
 **Verwalten**
 - Rollen: **Admin** (alles) und **Editor** (Seiten, Schlagworte, Markdown)
@@ -37,6 +38,8 @@ Server ist ein Dateikopiervorgang.
 - Einstellungen für Titel, Slogan, Logo, Startseite, Layoutbreiten, Theme, Sprachen und Extras
 - Sicherung: Server-Snapshots, Daten- und Komplett-Backup als ZIP, Wiederherstellung per Upload
 - Offline-Schalter: Frontend für Besucher gesperrt, Adminbereich und Vorschau bleiben nutzbar
+- Kontakt-Postfach mit Filtern (Neu/Gelesen/Spam), Ungelesen-Zähler und Antworten per Mailprogramm
+- Mailversand über Hoster-SMTP (STARTTLS/SSL) oder PHP `mail()`, inklusive Testmail
 - Erweiterbar über Plugins mit Actions und Filtern, eigene Themes ohne Core-Änderungen
 
 ## Installation
@@ -175,7 +178,8 @@ bekannte Video-Anbieter beschränkt; weitere Hosts lassen sich über den Filter
 Hinzu kommen CSRF-Token in allen Admin-Formularen, `password_hash()` für Passwörter,
 ein Login-Rate-Limit (5 Versuche pro IP in 15 Minuten), gehärtete Session-Cookies und
 eine `.htaccess`, die `data/` sperrt und in `uploads/` die Ausführung aktiver Formate
-verhindert.
+verhindert. SMTP-Zugangsdaten liegen getrennt in `data/mail.json` (0600) und werden
+weder in Sicherungen noch in Demo-Exporten aufgenommen.
 
 TinyMCE ist lokal als 6.8.5 gebündelt und gepatcht; die 6.x-Reihe erhält keine
 Sicherheitsupdates mehr. Die serverseitige Allowlist ist deshalb die eigentliche
@@ -194,7 +198,7 @@ Sicherheitsgrenze. Details und Restrisiko: [`SECURITY.md`](SECURITY.md).
 | Snapshots | 20 Stück |
 
 Weitere Eigenheiten (etwa verwaiste Unterseiten nach dem Umbenennen eines Slugs)
-stehen in [`README_features.md`](README_features.md#22-voraussetzungen--grenzen).
+stehen in [`README_features.md`](README_features.md#23-voraussetzungen--grenzen).
 
 ## Erweiterungen
 

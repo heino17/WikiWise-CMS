@@ -192,6 +192,12 @@ function demo_write_zip(string $zipPath, ?string &$error = null): bool
     }
 
     $pages = read_pages();
+    // Systemseiten (etwa das Kontaktformular) gehoeren nicht in eine Demo:
+    // Sie entstehen beim Aktivieren der Funktion neu und wuerden sonst als
+    // Entwurf mitreisen.
+    $pages = array_filter($pages, static function ($page): bool {
+        return !is_array($page) || (string)($page['system'] ?? '') === '';
+    });
     if ($pages === []) {
         $error = 'demo_no_pages';
         return false;
