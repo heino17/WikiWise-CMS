@@ -268,6 +268,37 @@ if ($editorJson === false) {
         <p class="form-hint"><?= e(t('tags_hint')) ?></p>
     </div>
 
+    <?php if (!$systemPage): ?>
+    <?php $hasSlug = !empty($page['slug']); ?>
+    <div class="preview-link-box">
+        <div class="preview-link-head">
+            <strong><?= e(t('preview_link_title')) ?></strong>
+            <?php if (($page['status'] ?? 'draft') !== 'published'): ?>
+                <span class="preview-link-badge"><?= e(t('draft')) ?></span>
+            <?php endif; ?>
+        </div>
+        <?php if (!empty($previewLink)): ?>
+            <p class="form-hint"><?= e(t('preview_link_hint')) ?></p>
+            <div class="preview-link-row">
+                <input type="text" class="preview-link-input" value="<?= e($previewLink) ?>" readonly aria-label="<?= e(t('preview_link_title')) ?>" data-preview-link>
+                <button type="button" class="btn secondary" data-copy-preview><?= e(t('preview_copy')) ?></button>
+                <a class="btn secondary preview-open" href="<?= e($previewLink) ?>" target="_blank" rel="noopener"><?= e(t('preview_open')) ?></a>
+            </div>
+            <div class="preview-link-actions">
+                <button type="submit" class="btn-link" form="page-preview-form" name="action" value="rotate"><?= e(t('preview_rotate')) ?></button>
+                <button type="submit" class="btn-link danger" form="page-preview-form" name="action" value="remove"><?= e(t('preview_remove')) ?></button>
+            </div>
+        <?php elseif ($hasSlug): ?>
+            <p class="form-hint"><?= e(t('preview_link_empty')) ?></p>
+            <div class="preview-link-actions">
+                <button type="submit" class="btn secondary" form="page-preview-form" name="action" value="create"><?= e(t('preview_create')) ?></button>
+            </div>
+        <?php else: ?>
+            <p class="form-hint"><?= e(t('preview_link_new_page')) ?></p>
+        <?php endif; ?>
+    </div>
+    <?php endif; ?>
+
     <label>Inhalt
         <textarea name="content" id="content" rows="18"><?= e($page['content'] ?? '') ?></textarea>
     </label>
@@ -312,6 +343,14 @@ if ($editorJson === false) {
         <input type="hidden" name="slug" value="<?= e($page['slug']) ?>">
     </form>
 <?php endif; ?>
+<?php if (!empty($page['slug']) && !$systemPage): ?>
+    <?php // Eigene Form fuer den Vorschau-Link: Sie liegt ausserhalb des grossen
+          // Formulars, die Knoepfe darin haengen per form="..." hieran. ?>
+    <form id="page-preview-form" method="post" action="<?= e(url('admin/pages/preview')) ?>" onsubmit="return !event.submitter || event.submitter.value !== 'remove' || confirm(<?= e(json_encode(t('preview_remove_confirm'), JSON_UNESCAPED_UNICODE)) ?>);">
+        <?= csrf_field() ?>
+        <input type="hidden" name="slug" value="<?= e($page['slug']) ?>">
+    </form>
+<?php endif; ?>
 
 <script>
 // Slug-Vorschlaege im Parent-Feld folgen der gewaehlten Seitensprache.
@@ -335,6 +374,32 @@ if ($editorJson === false) {
 </script>
 
 <?php require ROOT . '/' . theme_path('admin', 'editor_media_picker'); ?>
+<script>
+// Vorschau-Link kopieren. clipboard.writeText() gibt es nur im sicheren
+// Kontext (https oder localhost); sonst wird der Text markiert, damit er mit
+// Strg+C kopiert werden kann.
+(function () {
+    var btn = document.querySelector('[data-copy-preview]');
+    if (!btn) return;
+    var input = document.querySelector('[data-preview-link]');
+    if (!input) return;
+    var label = btn.textContent;
+    var done = <?= json_encode(t('preview_copied'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    btn.addEventListener('click', function () {
+        function mark() {
+            input.focus();
+            input.select();
+            btn.textContent = done;
+            setTimeout(function () { btn.textContent = label; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(input.value).then(mark, mark);
+        } else {
+            mark();
+        }
+    });
+})();
+</script>
 <script src="<?= e(url('assets/tinymce/tinymce.min.js')) ?>"></script>
 <script>window.WW_EDITOR_CONFIG = <?= $editorJson ?>;</script>
 <script src="<?= e(url('assets/js/admin-editor.js')) ?>"></script>

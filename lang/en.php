@@ -371,6 +371,23 @@ return [
     'security_open' => 'View sign-ins',
     // Accessibility
     'skip_to_content' => 'Skip to content',
+    'preview_link_title' => 'Preview link',
+    'preview_link_hint' => 'Anyone with this link can see the page, even as a draft – no sign-in, no menu entry. Meant for review by colleagues, not for the public.',
+    'preview_link_empty' => 'No preview link yet. It only applies to this page and can be renewed at any time.',
+    'preview_link_new_page' => 'The preview link becomes available once the page has been saved for the first time.',
+    'preview_create' => 'Create preview link',
+    'preview_rotate' => 'Create new link',
+    'preview_remove' => 'Revoke link',
+    'preview_remove_confirm' => 'Revoke the preview link? Links already sent will stop working.',
+    'preview_open' => 'Open',
+    'preview_copy' => 'Copy',
+    'preview_copied' => 'Copied',
+    'preview_link_created' => 'Preview link created.',
+    'preview_link_rotated' => 'New preview link created. The old one no longer works.',
+    'preview_link_removed' => 'Preview link revoked.',
+    'preview_banner_title' => 'Preview',
+    'preview_banner_text' => 'This is how the page looks once published – not public, not in search engines.',
+
     'security_card_blocked' => '%d sign-in blocked right now',
     'security_card_blocked_plural' => '%d sign-ins blocked right now',
     // System page

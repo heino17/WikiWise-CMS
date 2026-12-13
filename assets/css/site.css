@@ -33,6 +33,27 @@ a:focus-visible { color: var(--accent-hover, #9a7209); }
     transform: translateY(-200%);
 }
 .skip-link:focus { transform: none; }
+.skip-link:focus { transform: none; }
+/* Vorschau-Band: liegt ueber dem Kopfbereich, nicht darueber – es schiebt die
+   Seite nach unten, damit nichts verdeckt wird. Erscheint nur ueber einen
+   Vorschau-Link, nie auf der oeffentlichen Seite. */
+.preview-banner {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    flex-wrap: wrap;
+    padding: .6rem 1.25rem;
+    background: var(--accent-color, #b8860b);
+    color: var(--on-accent, #fff);
+    font-size: .9rem;
+    position: relative;
+    z-index: 999;
+}
+.preview-banner strong {
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: .78rem;
+}
 /* Das Sprungziel selbst bekommt keinen Rahmen: Der Fokus landet dort nur
    programmatisch, der naechste Tab geht normal weiter. */
 .site-content:focus { outline: none; }

@@ -380,6 +380,23 @@ return [
     'security_open' => 'Anmeldungen ansehen',
     // Barrierefreiheit
     'skip_to_content' => 'Zum Inhalt springen',
+    'preview_link_title' => 'Vorschau-Link',
+    'preview_link_hint' => 'Wer diesen Link hat, sieht die Seite auch als Entwurf – ohne Anmeldung und ohne Menüeintrag. Für die Abnahme an Kollegen gedacht, nicht für die Öffentlichkeit.',
+    'preview_link_empty' => 'Noch kein Vorschau-Link. Er gilt nur für diese Seite und lässt sich jederzeit erneuern.',
+    'preview_link_new_page' => 'Den Vorschau-Link gibt es, sobald die Seite zum ersten Mal gespeichert ist.',
+    'preview_create' => 'Vorschau-Link erzeugen',
+    'preview_rotate' => 'Neuen Link erzeugen',
+    'preview_remove' => 'Link entziehen',
+    'preview_remove_confirm' => 'Vorschau-Link entziehen? Bereits verschickte Links funktionieren danach nicht mehr.',
+    'preview_open' => 'Öffnen',
+    'preview_copy' => 'Kopieren',
+    'preview_copied' => 'Kopiert',
+    'preview_link_created' => 'Vorschau-Link erzeugt.',
+    'preview_link_rotated' => 'Neuer Vorschau-Link erzeugt. Der alte funktioniert nicht mehr.',
+    'preview_link_removed' => 'Vorschau-Link entzogen.',
+    'preview_banner_title' => 'Vorschau',
+    'preview_banner_text' => 'So sieht die Seite aus, wenn sie veröffentlicht wird – nicht öffentlich, nicht in Suchmaschinen.',
+
     'security_card_blocked' => '%d Zugang gerade gesperrt',
     'security_card_blocked_plural' => '%d Zugänge gerade gesperrt',
     // Systemseite

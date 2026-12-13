@@ -7,6 +7,19 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.20.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Vorschau-Link für Entwürfe.** Im Editor erzeugt ein Knopf einen Link
+  `/vorschau/<slug>?t=…`, der die Seite auch als Entwurf zeigt – ohne
+  Anmeldung. Die Vorschau trägt ein Band „Vorschau“, sendet `noindex` und
+  `no-store` und verschickt keine Formulare. Der Link lässt sich erneuern
+  (alter Link wird ungültig) oder entziehen und wandert beim Umbenennen des
+  Slugs mit.
+- Schlüssel liegen in `data/preview.json`; Sicherungen und Demo-Exporte lassen
+  die Datei aus.
+
 ## [1.19.1] – 2026-12-13
 
 ### Behoben
