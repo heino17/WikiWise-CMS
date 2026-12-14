@@ -603,6 +603,113 @@ body.dark-mode .ww-gallery {
     .ww-gallery-item img { box-shadow: none !important; filter: none !important; }
 }
 
+/* Hinweis-Bloecke (Info, Tipp, Warnung).
+   Reines HTML: div.ww-note mit einer Klasse fuer die Art. Die Farbe steht in
+   zwei Variablen, sodass sie sich je Art und je Farbwelt aendern laesst. Das
+   Symbol kommt aus dem Stylesheet – im gespeicherten Text steht nur der
+   Inhalt, kein Deko-Zeichen. */
+.ww-note {
+    --ww-note-accent: #2f6f9f;
+    --ww-note-bg: rgba(47, 111, 159, .08);
+    --ww-note-icon: "ℹ️";
+    position: relative;
+    margin: 1.25rem 0;
+    padding: .8rem 1rem .8rem 2.9rem;
+    border-left: 4px solid var(--ww-note-accent);
+    border-radius: 6px;
+    background: var(--ww-note-bg);
+}
+.ww-note::before {
+    content: var(--ww-note-icon);
+    position: absolute;
+    left: .95rem;
+    top: .72rem;
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+.ww-note > :first-child { margin-top: 0; }
+.ww-note > :last-child { margin-bottom: 0; }
+.ww-note-tip {
+    --ww-note-accent: #3f7d3a;
+    --ww-note-bg: rgba(63, 125, 58, .09);
+    --ww-note-icon: "💡";
+}
+.ww-note-warning {
+    --ww-note-accent: #a8641a;
+    --ww-note-bg: rgba(168, 100, 26, .10);
+    --ww-note-icon: "⚠️";
+}
+body.dark-mode .ww-note {
+    --ww-note-accent: #7fb0d8;
+    --ww-note-bg: rgba(127, 176, 216, .14);
+}
+body.dark-mode .ww-note-tip {
+    --ww-note-accent: #8cc487;
+    --ww-note-bg: rgba(140, 196, 135, .14);
+}
+body.dark-mode .ww-note-warning {
+    --ww-note-accent: #e0b170;
+    --ww-note-bg: rgba(224, 177, 112, .15);
+}
+
+/* Aufklapp-Block: normales details/summary, nur gestaltet. Der Text bleibt
+   auch ohne Skript und ohne Gestaltung lesbar. */
+.ww-collapse,
+.mce-accordion {
+    margin: 1.25rem 0;
+    padding: .15rem .95rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 8px;
+    background: var(--bg-hover, #f7f2e6);
+}
+.ww-collapse > summary,
+.mce-accordion > summary {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .7rem 0;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+.ww-collapse > summary::-webkit-details-marker,
+.mce-accordion > summary::-webkit-details-marker { display: none; }
+.ww-collapse > summary::before,
+.mce-accordion > summary::before {
+    content: "";
+    flex: none;
+    width: .42rem;
+    height: .42rem;
+    margin-top: -.15rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform .18s ease;
+}
+.ww-collapse[open] > summary::before,
+.mce-accordion[open] > summary::before {
+    transform: rotate(45deg);
+    margin-top: -.28rem;
+}
+.ww-collapse > summary:focus-visible,
+.mce-accordion > summary:focus-visible {
+    outline: 2px solid var(--accent-color, #b8860b);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+.ww-collapse > :last-child,
+.mce-accordion > :last-child { margin-bottom: .8rem; }
+@media (prefers-reduced-motion: reduce) {
+    .ww-collapse > summary::before,
+    .mce-accordion > summary::before { transition: none; }
+}
+@media print {
+    /* Der Pfeil gehoert zur Bedienung, nicht aufs Papier. Ob ein Block
+       ausgeklappt ist, entscheidet weiterhin der Leser im Browser. */
+    .ww-collapse > summary::before,
+    .mce-accordion > summary::before { display: none; }
+}
+
 /* Header menu */
 .site-nav.header-nav { display: flex; align-items: center; gap: .5rem 1rem; flex: 1 1 auto; min-width: 0; justify-content: flex-start; flex-wrap: wrap; }
 .nav-right-wrap { margin-left: auto; display: flex; align-items: center; gap: .5rem; flex: 0 0 auto; position: relative; z-index: 120; }

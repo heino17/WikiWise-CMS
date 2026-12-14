@@ -201,6 +201,12 @@
                 return String(row).replace(/\bimage\b/, 'image wwgallery');
             });
         }
+        if (features.notes) {
+            // Direkt neben dem Tabellen-Knopf: Beides sind Block-Bausteine.
+            toolbar = toolbar.map(function (row) {
+                return String(row).replace(/\btable\b/, 'table wwhint');
+            });
+        }
     }
 
     const init = {
@@ -275,12 +281,19 @@
         init.file_picker_callback = openMediaPicker;
     }
 
+    // Knöpfe, die eigene Inhalte einfügen. Jeder Knopf bringt seinen eigenen
+    // setup-Beitrag mit; TinyMCE erlaubt nur einen, deshalb werden sie
+    // gesammelt und nacheinander ausgeführt.
+    const setupHooks = [];
+
     // Galerie-Knopf: oeffnet den eigenen Dialog (Bilder verkleinern, anordnen,
     // Beschriftungen). Das HTML entsteht erst dort, der Editor bekommt nur
     // fertiges Markup.
     if (features.gallery) {
-        init.setup = function (editor) {
-            editor.ui.registry.addIcon('wwgallery', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="11" rx="1.5"></rect><path d="M3 13l3.5-3 3 2.5"></path><rect x="8" y="9" width="13" height="10" rx="1.5"></rect></svg>');
+        setupHooks.push(function (editor) {
+            // TinyMCE setzt fill:currentColor auf das svg; ohne fill="none" an
+            // jeder Form wuerden die Flaechen zugekleistert.
+            editor.ui.registry.addIcon('wwgallery', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="11" rx="1.5" fill="none"></rect><path d="M3 13l3.5-3 3 2.5" fill="none"></path><rect x="8" y="9" width="13" height="10" rx="1.5" fill="none"></rect></svg>');
             editor.ui.registry.addButton('wwgallery', {
                 icon: 'wwgallery',
                 tooltip: cfg.galleryLabels && cfg.galleryLabels.title ? cfg.galleryLabels.title : 'Galerie',
@@ -295,6 +308,81 @@
             if (window.WWGalleryEditor && window.WWGalleryEditor.attach) {
                 window.WWGalleryEditor.attach(editor);
             }
+        });
+    }
+
+    // Hinweis-Bloecke: ein Knopf mit vier Einträgen. Der eingefügte Text ist
+    // gleich markiert, sodass man einfach losschreiben kann.
+    if (features.notes) {
+        setupHooks.push(function (editor) {
+            const labels = cfg.noteLabels || {};
+            const escapeHtml = function (value) {
+                return String(value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            };
+            const insertNote = function (kind) {
+                const text = escapeHtml(labels.text || 'Text');
+                // Kurze Kennung am neuen Block: Der Editor baut beim Klick auf
+                // die Leiste vorhandene Bloecke neu auf, ein Vergleich vorher/
+                // nachher greift deshalb daneben. Die Kennung wird gleich wieder
+                // entfernt und landet nie im gespeicherten Text.
+                const draft = 'wwdraft' + Math.random().toString(36).slice(2, 9);
+                const html = kind === 'accordion'
+                    ? '<details id="' + draft + '" class="ww-collapse" open="open"><summary>'
+                        + escapeHtml(labels.summary || 'Heading')
+                        + '</summary><p>' + text + '</p></details>'
+                    : '<div id="' + draft + '" class="ww-note ww-note-' + kind + '"><p>' + text + '</p></div>';
+                editor.undoManager.transact(function () {
+                    editor.insertContent(html);
+                });
+                const selector = '.ww-note, details.ww-collapse, details.mce-accordion';
+                const inserted = editor.getBody().querySelector('[id="' + draft + '"]');
+                if (inserted) {
+                    inserted.removeAttribute('id');
+                    // Stand der Cursor in einem Hinweis- oder Aufklapp-Block, ist
+                    // der neue Block darin gelandet. Er soll aber daneben stehen,
+                    // sonst stecken Hinweise ineinander. Also nach jedem
+                    // umschliessenden Block herausheben.
+                    let parent = inserted.parentNode;
+                    while (parent && parent.nodeType === 1 && editor.dom.is(parent, selector)) {
+                        editor.dom.insertAfter(inserted, parent);
+                        parent = inserted.parentNode;
+                    }
+                }
+                // Den Platzhalter markieren: Tippen ersetzt ihn sofort.
+                const target = inserted
+                    ? inserted.querySelector(kind === 'accordion' ? 'summary' : 'p')
+                    : null;
+                if (target) {
+                    editor.selection.select(target, true);
+                }
+                editor.nodeChanged();
+                editor.focus();
+            };
+            editor.ui.registry.addIcon('wwhint', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none"></rect><path d="M12 10.5v6" fill="none"></path><circle cx="12" cy="7.6" r=".95" fill="currentColor" stroke="none"></circle></svg>');
+            editor.ui.registry.addMenuButton('wwhint', {
+                icon: 'wwhint',
+                tooltip: labels.title || 'Hinweis-Block',
+                fetch: function (callback) {
+                    callback([
+                        { type: 'menuitem', text: 'ℹ️ ' + (labels.info || 'Hinweis'), onAction: function () { insertNote('info'); } },
+                        { type: 'menuitem', text: '💡 ' + (labels.tip || 'Tipp'), onAction: function () { insertNote('tip'); } },
+                        { type: 'menuitem', text: '⚠️ ' + (labels.warning || 'Warnung'), onAction: function () { insertNote('warning'); } },
+                        { type: 'menuitem', text: '▸ ' + (labels.accordion || 'Aufklapp-Block'), onAction: function () { insertNote('accordion'); } }
+                    ]);
+                }
+            });
+        });
+    }
+
+    if (setupHooks.length > 0) {
+        init.setup = function (editor) {
+            setupHooks.forEach(function (hook) {
+                hook(editor);
+            });
         };
     }
 

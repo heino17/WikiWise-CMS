@@ -155,6 +155,7 @@ $defaultEditorConfig = [
         'typography' => true,
         'extras' => true,
         'gallery' => true,
+        'notes' => true,
     ],
     'plugins' => ['lists', 'link', 'image', 'table', 'media', 'code', 'fullscreen', 'help', 'wordcount'],
     'toolbar' => [
@@ -190,6 +191,17 @@ $defaultEditorConfig = [
     ],
     'uploadUrl' => url('admin/upload') . '?ajax=1',
     'csrf' => csrf_token(),
+    // Hinweis-Blöcke (Info/Tipp/Warnung) und Aufklapp-Blöcke. Reines HTML,
+    // damit der Inhalt auch ohne Skript und nach einem Theme-Wechsel steht.
+    'noteLabels' => [
+        'title' => t('note_title'),
+        'info' => t('note_info'),
+        'tip' => t('note_tip'),
+        'warning' => t('note_warning'),
+        'accordion' => t('note_accordion'),
+        'text' => t('note_text'),
+        'summary' => t('note_summary'),
+    ],
 ];
 if (!empty($defaultEditorConfig['features']['extras'])) {
     $defaultEditorConfig['plugins'] = array_merge($defaultEditorConfig['plugins'], [

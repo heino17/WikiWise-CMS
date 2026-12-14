@@ -710,5 +710,12 @@ return [
     'gallery_start' => 'Automatik starten',
     'gallery_stop' => 'Automatik anhalten',
     'gallery_dots' => 'Bilder',
+    'note_title' => 'Hinweis-Block',
+    'note_info' => 'Hinweis',
+    'note_tip' => 'Tipp',
+    'note_warning' => 'Warnung',
+    'note_accordion' => 'Aufklapp-Block',
+    'note_text' => 'Dein Text …',
+    'note_summary' => 'Überschrift',
     'version' => 'Version',
 ];

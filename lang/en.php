@@ -700,5 +700,12 @@ return [
     'gallery_start' => 'Start slideshow',
     'gallery_stop' => 'Pause slideshow',
     'gallery_dots' => 'Images',
+    'note_title' => 'Notice block',
+    'note_info' => 'Note',
+    'note_tip' => 'Tip',
+    'note_warning' => 'Warning',
+    'note_accordion' => 'Collapsible block',
+    'note_text' => 'Your text …',
+    'note_summary' => 'Heading',
     'version' => 'Version',
 ];
