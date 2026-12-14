@@ -8,34 +8,35 @@
 (function () {
     'use strict';
 
-    var cfg = window.WW_EDITOR_CONFIG || {};
+    var cfg = window.WW_EDITOR_CONFIG || window.WW_GALLERY_MANAGER_CONFIG || {};
     var dialog = document.getElementById('ww-gallery-dialog');
-    if (!dialog) {
+    var managerUpload = document.querySelector('[data-gallery-manager-upload]');
+    if (!dialog && !managerUpload) {
         return;
     }
 
-    var list = dialog.querySelector('[data-gallery-list]');
-    var empty = dialog.querySelector('[data-gallery-empty]');
-    var countBadge = dialog.querySelector('[data-gallery-count]');
-    var status = dialog.querySelector('[data-gallery-status]');
-    var fileInput = dialog.querySelector('[data-gallery-file]');
-    var dropZone = dialog.querySelector('[data-gallery-drop]');
-    var modeSelect = dialog.querySelector('[data-gallery-mode]');
-    var colsSelect = dialog.querySelector('[data-gallery-cols]');
-    var intervalSelect = dialog.querySelector('[data-gallery-interval]');
-    var colsWrap = dialog.querySelector('[data-gallery-cols-wrap]');
-    var intervalWrap = dialog.querySelector('[data-gallery-interval-wrap]');
-    var insertButton = dialog.querySelector('[data-gallery-insert]');
-    var folderSelect = dialog.querySelector('[data-gallery-folder]');
-    var folderToggle = dialog.querySelector('[data-gallery-folder-toggle]');
-    var folderNewWrap = dialog.querySelector('[data-gallery-folder-new-wrap]');
-    var folderInput = dialog.querySelector('[data-gallery-folder-input]');
-    var folderCreateBtn = dialog.querySelector('[data-gallery-folder-create]');
-    var libraryGrid = dialog.querySelector('[data-gallery-library-grid]');
-    var libraryCount = dialog.querySelector('[data-gallery-library-count]');
-    var libraryEmpty = dialog.querySelector('[data-gallery-library-empty]');
-    var libraryActions = dialog.querySelector('[data-gallery-library-actions]');
-    var addAllBtn = dialog.querySelector('[data-gallery-add-all]');
+    var list = dialog ? dialog.querySelector('[data-gallery-list]') : null;
+    var empty = dialog ? dialog.querySelector('[data-gallery-empty]') : null;
+    var countBadge = dialog ? dialog.querySelector('[data-gallery-count]') : null;
+    var status = dialog ? dialog.querySelector('[data-gallery-status]') : null;
+    var fileInput = dialog ? dialog.querySelector('[data-gallery-file]') : null;
+    var dropZone = dialog ? dialog.querySelector('[data-gallery-drop]') : null;
+    var modeSelect = dialog ? dialog.querySelector('[data-gallery-mode]') : null;
+    var colsSelect = dialog ? dialog.querySelector('[data-gallery-cols]') : null;
+    var intervalSelect = dialog ? dialog.querySelector('[data-gallery-interval]') : null;
+    var colsWrap = dialog ? dialog.querySelector('[data-gallery-cols-wrap]') : null;
+    var intervalWrap = dialog ? dialog.querySelector('[data-gallery-interval-wrap]') : null;
+    var insertButton = dialog ? dialog.querySelector('[data-gallery-insert]') : null;
+    var folderSelect = dialog ? dialog.querySelector('[data-gallery-folder]') : null;
+    var folderToggle = dialog ? dialog.querySelector('[data-gallery-folder-toggle]') : null;
+    var folderNewWrap = dialog ? dialog.querySelector('[data-gallery-folder-new-wrap]') : null;
+    var folderInput = dialog ? dialog.querySelector('[data-gallery-folder-input]') : null;
+    var folderCreateBtn = dialog ? dialog.querySelector('[data-gallery-folder-create]') : null;
+    var libraryGrid = dialog ? dialog.querySelector('[data-gallery-library-grid]') : null;
+    var libraryCount = dialog ? dialog.querySelector('[data-gallery-library-count]') : null;
+    var libraryEmpty = dialog ? dialog.querySelector('[data-gallery-library-empty]') : null;
+    var libraryActions = dialog ? dialog.querySelector('[data-gallery-library-actions]') : null;
+    var addAllBtn = dialog ? dialog.querySelector('[data-gallery-add-all]') : null;
 
     var MAX_WIDTH = Number(cfg.galleryMaxWidth || 1920);
     var MAX_HEIGHT = Number(cfg.galleryMaxHeight || 1080);
@@ -49,7 +50,7 @@
         folders: Array.isArray(rawCatalog.folders) ? rawCatalog.folders.slice() : [{ name: '', count: 0 }],
         images: Array.isArray(rawCatalog.images) ? rawCatalog.images.slice() : []
     };
-    var activeFolder = '';
+    var activeFolder = String(cfg.activeFolder || '');
 
     var items = [];
     var editor = null;
@@ -297,6 +298,83 @@
             throw new Error((json && json.error) || ('HTTP ' + response.status));
         }
         return json;
+    }
+
+    // Standalone-Modus im Dateimanager (/admin/files?tab=gallery): nutzt
+    // exakt dieselbe Browser-Verkleinerung und denselben Upload-Endpoint.
+    if (!dialog && managerUpload) {
+        var mgrInput = managerUpload.querySelector('[data-gallery-file]');
+        var mgrDrop = managerUpload.querySelector('[data-gallery-drop]');
+        var mgrStatus = managerUpload.querySelector('[data-gallery-manager-status]');
+        var mgrBusy = false;
+
+        function setMgrStatus(text) {
+            if (mgrStatus) {
+                mgrStatus.textContent = text || '';
+            }
+        }
+
+        async function handleManagerFiles(files) {
+            var list_ = Array.prototype.slice.call(files || []);
+            if (!list_.length || mgrBusy) {
+                return;
+            }
+            mgrBusy = true;
+            var uploadedCount = 0;
+            var failedCount = 0;
+            var lastError = '';
+            for (var i = 0; i < list_.length; i++) {
+                setMgrStatus(label('uploading', 'Bild wird geladen …')
+                    .replace('{current}', String(i + 1))
+                    .replace('{total}', String(list_.length)));
+                try {
+                    var prepared = await prepareFile(list_[i]);
+                    await uploadPrepared(prepared);
+                    uploadedCount++;
+                } catch (err) {
+                    failedCount++;
+                    lastError = String(err && err.message ? err.message : err);
+                    setMgrStatus(lastError);
+                }
+            }
+            mgrBusy = false;
+            if (uploadedCount > 0 && failedCount === 0) {
+                setMgrStatus(label('upload_done', 'Hinzugefügt: {n}').replace('{n}', String(uploadedCount)));
+                window.location.reload();
+            } else if (uploadedCount > 0) {
+                setMgrStatus(label('upload_failed', 'Nicht alle Bilder konnten geladen werden.') + ' (' + failedCount + ')');
+                window.location.reload();
+            } else if (failedCount > 0) {
+                setMgrStatus(lastError || label('upload_failed', 'Nicht alle Bilder konnten geladen werden.'));
+            }
+        }
+
+        if (mgrInput) {
+            mgrInput.addEventListener('change', function () {
+                handleManagerFiles(mgrInput.files);
+                mgrInput.value = '';
+            });
+        }
+        if (mgrDrop) {
+            ['dragenter', 'dragover'].forEach(function (type) {
+                mgrDrop.addEventListener(type, function (event) {
+                    event.preventDefault();
+                    mgrDrop.classList.add('is-over');
+                });
+            });
+            ['dragleave', 'drop'].forEach(function (type) {
+                mgrDrop.addEventListener(type, function (event) {
+                    event.preventDefault();
+                    mgrDrop.classList.remove('is-over');
+                });
+            });
+            mgrDrop.addEventListener('drop', function (event) {
+                if (event.dataTransfer && event.dataTransfer.files) {
+                    handleManagerFiles(event.dataTransfer.files);
+                }
+            });
+        }
+        return;
     }
 
     // Ein Bild aus der Medienbibliothek ist nur ein Verweis auf eine Datei,
