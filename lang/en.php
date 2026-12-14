@@ -375,7 +375,7 @@ return [
     'security_col_user' => 'Username',
     'security_col_ip' => 'IP tag',
     'security_col_agent' => 'Browser',
-    'security_result_ok' => 'Signed in',
+    'security_result_ok' => 'Login successful',
     'security_result_fail' => 'Failed',
     'security_result_locked' => 'Account locked',
     'security_result_blocked' => 'Rejected',

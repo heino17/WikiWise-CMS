@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.29.2] – 2026-12-14
+
+### Geändert
+
+- Im Anmeldeprotokoll (`/admin/security`) heißt das grüne Ergebnis jetzt
+  **„Login erfolgreich“** (EN: „Login successful“) statt „Angemeldet“, damit es
+  nicht mit einem aktuell aktiven Sitzungsstatus verwechselt wird.
+
 ## [1.29.1] – 2026-12-14
 
 ### Behoben
