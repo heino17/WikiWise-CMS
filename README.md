@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.32.2 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.32.3 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
@@ -245,4 +245,5 @@ Die Versionsgeschichte steht in [`CHANGELOG.md`](CHANGELOG.md) (Keep a Changelog
 
 ## 📄 Lizenz
 
-MIT
+Dieses Projekt steht unter der [MIT-Lizenz](LICENSE.md).
+Eingebundene Drittkomponente: TinyMCE 6.8.5 (ebenfalls MIT, siehe [`assets/tinymce/license.txt`](assets/tinymce/license.txt)).
