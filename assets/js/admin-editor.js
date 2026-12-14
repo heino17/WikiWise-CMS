@@ -286,6 +286,30 @@
     // gesammelt und nacheinander ausgeführt.
     const setupHooks = [];
 
+    // Seitensprache im Editor-Iframe synchronisieren, damit CJK-Schriften (:lang(...))
+    // auch dann greifen, wenn der Admin in einer anderen Sprache laeuft.
+    setupHooks.push(function (editor) {
+        const langSelect = document.querySelector('select[name="lang"]');
+        function applyLang(code) {
+            const body = editor.getBody();
+            if (!body) return;
+            const c = String(code || '').trim();
+            if (c) {
+                body.setAttribute('lang', c);
+            } else {
+                body.removeAttribute('lang');
+            }
+        }
+        editor.on('init', function () {
+            applyLang(langSelect ? langSelect.value : (cfg.pageLang || ''));
+        });
+        if (langSelect) {
+            langSelect.addEventListener('change', function () {
+                applyLang(langSelect.value);
+            });
+        }
+    });
+
     // Galerie-Knopf: oeffnet den eigenen Dialog (Bilder verkleinern, anordnen,
     // Beschriftungen). Das HTML entsteht erst dort, der Editor bekommt nur
     // fertiges Markup.

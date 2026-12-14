@@ -26,3 +26,4 @@ SOFTWARE.
 
 - **TinyMCE 6.8.5** (`assets/tinymce/`) — MIT License, Copyright (c) 2022 Ephox Corporation DBA Tiny Technologies, Inc. (full license text in [`assets/tinymce/license.txt`](assets/tinymce/license.txt); local security patches documented in [`assets/tinymce/PATCHES.md`](assets/tinymce/PATCHES.md)).
 - **TinyMCE 6 language packs** (`assets/tinymce/langs/*.js`) — TinyMCE community language packs (MIT License).
+- **Adobe Source Han Serif Variable Fonts (CN, JP, KR)** (`assets/fonts/SourceHanSerif*-VF.otf.woff2`) — SIL Open Font License 1.1, Copyright © Adobe.
