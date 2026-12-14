@@ -7,12 +7,9 @@
  * ueberhaupt HTML in den Editor geht. Ohne JavaScript bleibt das Formular
  * unveraendert benutzbar – dann gibt es eben keine Galerie.
  */
-$galleryImages = [];
-foreach (($editorMediaItems ?? []) as $item) {
-    if (($item['type'] ?? '') === 'image') {
-        $galleryImages[] = $item;
-    }
-}
+$galleryCatalog = gallery_catalog();
+$galleryFolders = $galleryCatalog['folders'];
+$galleryRootImages = gallery_list_images('');
 ?>
 <dialog id="ww-gallery-dialog" class="ww-gallery-dialog" aria-labelledby="ww-gallery-title">
     <div class="ww-gallery-head">
@@ -23,6 +20,23 @@ foreach (($editorMediaItems ?? []) as $item) {
     <div class="ww-gallery-body">
         <section class="ww-gallery-pick">
             <h3><?= e(t('gallery_add')) ?></h3>
+            <div class="ww-gallery-folder-bar">
+                <label class="ww-gallery-folder-select-wrap">
+                    <span><?= e(t('gallery_folder')) ?></span>
+                    <select data-gallery-folder>
+                        <?php foreach ($galleryFolders as $gf): ?>
+                            <?php $gfName = (string)$gf['name']; ?>
+                            <option value="<?= e($gfName) ?>"><?= e($gfName === '' ? t('gallery_folder_root') : $gfName) ?> (<?= (int)$gf['count'] ?>)</option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <button type="button" class="btn secondary ww-gallery-folder-btn" data-gallery-folder-toggle><?= e(t('gallery_folder_new')) ?></button>
+            </div>
+            <div class="ww-gallery-folder-new" data-gallery-folder-new-wrap hidden>
+                <input type="text" data-gallery-folder-input maxlength="64" placeholder="<?= e(t('gallery_folder_placeholder')) ?>" aria-label="<?= e(t('gallery_folder_new')) ?>">
+                <button type="button" class="btn ww-gallery-folder-btn" data-gallery-folder-create><?= e(t('gallery_folder_create')) ?></button>
+            </div>
+
             <p class="ww-gallery-hint"><?= e(sprintf(t('gallery_add_hint'), gallery_max_width(), gallery_max_height())) ?></p>
             <div class="ww-gallery-drop" data-gallery-drop>
                 <label class="ww-gallery-file">
@@ -32,23 +46,25 @@ foreach (($editorMediaItems ?? []) as $item) {
                 <span class="ww-gallery-drop-text"><?= e(t('gallery_drop')) ?></span>
             </div>
 
-            <?php if ($galleryImages): ?>
-                <details class="ww-gallery-library">
-                    <summary><?= e(t('gallery_from_library')) ?> (<?= count($galleryImages) ?>)</summary>
-                    <div class="ww-gallery-library-grid">
-                        <?php foreach ($galleryImages as $image): ?>
-                            <button type="button" class="ww-gallery-library-item"
-                                    data-gallery-library
-                                    data-url="<?= e($image['url']) ?>"
-                                    data-name="<?= e($image['name']) ?>"
-                                    data-bytes="<?= (int)($image['size'] ?? 0) ?>"
-                                    title="<?= e($image['name']) ?>">
-                                <img src="<?= e($image['url']) ?>" alt="" loading="lazy">
-                            </button>
-                        <?php endforeach; ?>
-                    </div>
-                </details>
-            <?php endif; ?>
+            <details class="ww-gallery-library" open>
+                <summary><?= e(t('gallery_from_folder')) ?> (<span data-gallery-library-count><?= count($galleryRootImages) ?></span>)</summary>
+                <div class="ww-gallery-library-actions" data-gallery-library-actions<?= $galleryRootImages === [] ? ' hidden' : '' ?>>
+                    <button type="button" class="btn secondary ww-gallery-add-all" data-gallery-add-all><?= e(t('gallery_add_all')) ?></button>
+                </div>
+                <p class="ww-gallery-library-empty" data-gallery-library-empty<?= $galleryRootImages !== [] ? ' hidden' : '' ?>><?= e(t('gallery_folder_empty')) ?></p>
+                <div class="ww-gallery-library-grid" data-gallery-library-grid>
+                    <?php foreach ($galleryRootImages as $image): ?>
+                        <button type="button" class="ww-gallery-library-item"
+                                data-gallery-library
+                                data-url="<?= e($image['url']) ?>"
+                                data-name="<?= e($image['name']) ?>"
+                                data-bytes="<?= (int)($image['size'] ?? 0) ?>"
+                                title="<?= e($image['name']) ?>">
+                            <img src="<?= e($image['url']) ?>" alt="" loading="lazy">
+                        </button>
+                    <?php endforeach; ?>
+                </div>
+            </details>
         </section>
 
         <section class="ww-gallery-chosen">
