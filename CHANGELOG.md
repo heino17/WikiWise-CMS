@@ -7,6 +7,32 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.28.0] – 2026-12-14
+
+### Neu
+
+- **`sitemap.xml`.** Liegt unter `/sitemap.xml` und wird bei jedem Abruf frisch
+  aus den Seiten gebaut – keine Datei, kein Knopf, nichts, was veralten kann.
+  Enthält alle veröffentlichten Seiten aller Sprachen, die Startseite der
+  Standardsprache als `/`, `lastmod` aus dem Änderungsdatum und die
+  Sprachfassungen als `xhtml:link` (inkl. `x-default`). Entwürfe und geplante
+  Seiten fehlen, `changefreq` und `priority` ebenfalls (wertet niemand aus).
+  Mit `Cache-Control` (eine Stunde), `Last-Modified` und `304 Not Modified`;
+  im Offline-Modus antwortet sie mit einer leeren Liste.
+- Die `robots.txt` nennt die Sitemap jetzt mit `Sitemap: …` – als volle
+  Adresse, damit es auch bei einer Installation im Unterordner passt.
+- Block **„Sitemap“** unten auf „Seiten“: Adresse zum Ansehen, Zahl der
+  enthaltenen Seiten und die jüngste Änderung. Bewusst ohne Auslöser-Knopf.
+
+### Geändert
+
+- `canonical` und `og:url` der Startseite zeigen jetzt auf `/` statt auf
+  `/home`. Vorher standen dort zwei Adressen für denselben Inhalt.
+- `hreflang`-Verweise nutzen dieselbe kanonische Adresse wie `canonical`, damit
+  Seitenkopf und Sitemap dasselbe Paar nennen.
+- `home_slug_for_lang()` nimmt optional eine schon gelesene Seitenliste
+  entgegen; die Sitemap liest `pages.json` dadurch nur einmal.
+
 ## [1.27.0] – 2026-12-14
 
 ### Neu

@@ -295,6 +295,21 @@ $lower = static function (string $value): string {
     <p class="hint"><?= e(t('markdown_export_hint')) ?></p>
 </details>
 
+<?php $sitemapPages = (int)($sitemapCount ?? 0); ?>
+<details class="files-upload sitemap-block"<?= $sitemapPages > 0 ? '' : ' open' ?>>
+    <summary><?= e(t('sitemap')) ?><?= $sitemapPages > 0 ? ' (' . $sitemapPages . ' ' . e(t('sitemap_pages')) . ')' : '' ?></summary>
+    <p class="hint"><?= e(t('sitemap_hint')) ?></p>
+    <p class="sitemap-link-row">
+        <a href="<?= e($sitemapUrl ?? url('sitemap.xml')) ?>" target="_blank" rel="noopener"><?= e($sitemapUrl ?? url('sitemap.xml')) ?></a>
+        <?php if (!empty($sitemapStamp)): ?>
+            <span class="sitemap-stamp"><?= e(sprintf(t('sitemap_newest'), date('d.m.Y', (int)$sitemapStamp))) ?></span>
+        <?php endif; ?>
+    </p>
+    <?php if ($sitemapPages === 0): ?>
+        <p class="hint"><?= e(t('sitemap_empty')) ?></p>
+    <?php endif; ?>
+</details>
+
 <?php $redirectList = is_array($redirects ?? null) ? $redirects : []; ?>
 <details class="files-upload redirects-block"<?= $redirectList === [] ? '' : ' open' ?>>
     <summary><?= e(t('redirects')) ?><?= $redirectList === [] ? '' : ' (' . count($redirectList) . ')' ?></summary>

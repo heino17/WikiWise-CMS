@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.27.0
+- **Version:** 1.28.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -34,7 +34,7 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 21. [Sicherheitsverhalten (Kurzfassung)](#21-sicherheitsverhalten-kurzfassung)
 22. [Barrierefreiheit](#22-barrierefreiheit)
 23. [Kontaktformular & Postfach](#23-kontaktformular--postfach)
-24. [Suchmaschinen & Weiterleitungen](#24-suchmaschinen--weiterleitungen)
+24. [Suchmaschinen, Sitemap & Weiterleitungen](#24-suchmaschinen-sitemap--weiterleitungen)
 25. [Voraussetzungen & Grenzen](#25-voraussetzungen--grenzen)
 
 ---
@@ -761,7 +761,7 @@ Einstellungen → **Kontakt** (nur Admin). Der Schalter legt je aktiver Sprache 
 - Die Umgebungsvariable `WW_SMTP_PASSWORD` hat Vorrang und hält das Passwort ganz aus dem Projektordner.
 - Ein leeres Passwortfeld lässt das gespeicherte Passwort unverändert; „Passwort löschen“ entfernt es.
 
-## 24. Suchmaschinen & Weiterleitungen
+## 24. Suchmaschinen, Sitemap & Weiterleitungen
 
 WikiWise erzeugt die Angaben für Suchmaschinen und fürs Teilen bei jedem
 Aufruf frisch aus den vorhandenen Daten. Es gibt keinen zweiten Speicher, der
@@ -792,9 +792,37 @@ selbst bleibt erreichbar, sonst käme die Sperre nie an.
 > Pfade `/cms-wikiwise/admin` usw. – dann muss dieselbe Datei zusätzlich im
 > Wurzelverzeichnis liegen (z. B. `https://example.org/robots.txt`) und auf die
 > erzeugte Fassung verweisen. Der Inhalt lässt sich unter
-> `https://example.org/cms-wikiwise/robots.txt` ansehen und kopieren.
+> `https://example.org/cms-wikiwise/robots.txt` ansehen und kopieren. Dasselbe
+> gilt für die Sitemap: Die Zeile `Sitemap:` darin nennt die volle Adresse, die
+> auch aus einem Unterordner heraus funktioniert.
 
-Eine `sitemap.xml` gibt es derzeit nicht.
+### sitemap.xml
+
+Liegt unter `/sitemap.xml` und wird – wie `robots.txt` – bei jedem Abruf frisch
+gebaut. Es gibt **keine Datei zum Nachpflegen und keinen Knopf**: Wird eine
+Seite umbenannt, gelöscht, veröffentlicht oder per Zeitplan freigeschaltet, ist
+die Sitemap im nächsten Abruf schon richtig.
+
+- **Inhalt:** alle veröffentlichten Seiten aller Sprachen, die Startseite der
+  Standardsprache als `/`. Entwürfe und geplante Seiten fehlen, weil sie für
+  Besucher 404 sind.
+- **`lastmod`** kommt aus dem Änderungsdatum der Seite (W3C-Datumsformat).
+- **Sprachfassungen** stehen als `xhtml:link` bei jeder Adresse – dieselben
+  Paare wie die `hreflang`-Angaben im Seitenkopf, dazu `x-default`.
+- **`changefreq` und `priority`** fehlen bewusst; Suchmaschinen werten sie nicht
+  mehr aus, und geraten wäre geraten.
+- **Zwischenspeicher:** eine Stunde (`Cache-Control`), dazu `Last-Modified` aus
+  der jüngsten Änderung. Kennt ein Crawler den Stand schon, antwortet der
+  Server mit `304 Not Modified`. Trotzdem ist der Inhalt nie veraltet, weil
+  jede Änderung ein neues `Last-Modified` ergibt.
+- **Offline-Modus:** Die Datei antwortet weiter, liefert dann aber eine leere
+  Liste – so wie `robots.txt` dann `Disallow: /` meldet.
+
+**Finden lassen:** In der `robots.txt` steht die Zeile `Sitemap: …`, das genügt
+den meisten Crawlern. Zusätzlich lässt sich die Adresse in der Google Search
+Console und bei Bing eintragen. Auf **Seiten** steht unten der Block „Sitemap“
+mit der Adresse, der Zahl der enthaltenen Seiten und der jüngsten Änderung –
+zum Nachsehen, nicht zum Anstoßen.
 
 ### Beschreibung je Seite
 

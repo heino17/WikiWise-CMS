@@ -93,11 +93,28 @@ function seo_description(array $page, array $settings = []): string
     return trim((string)($settings['site_title'] ?? ''));
 }
 
-/** Kanonische Adresse einer Seite. */
-function seo_canonical_url(array $page): string
+/**
+ * Kanonische Adresse einer Seite.
+ *
+ * Die Startseite der Standardsprache laeuft unter "/" – dort landet der Besuch,
+ * und genau das soll auch im canonical stehen, sonst zeigten "/" und "/home"
+ * als zwei Adressen auf denselben Inhalt.
+ */
+function seo_canonical_url(array $page, ?array $pages = null): string
 {
     $slug = trim((string)($page['slug'] ?? ''));
-    return $slug !== '' ? url($slug) : url('/');
+    if ($slug === '') {
+        return url('/');
+    }
+    $settings = read_settings();
+    $defaultLang = (string)($settings['default_lang'] ?? '');
+    if ($defaultLang !== '' && (string)($page['lang'] ?? '') === $defaultLang) {
+        $home = home_slug_for_lang($defaultLang, $pages);
+        if ($home !== null && $home === $slug) {
+            return url('/');
+        }
+    }
+    return url($slug);
 }
 
 /**
@@ -107,7 +124,7 @@ function seo_canonical_url(array $page): string
  * Wer nur auf einer Seite den Verweis setzt, bekommt trotzdem eine saubere
  * Verbindung. Nur veroeffentlichte Fassungen zaehlen.
  */
-function seo_alternates(array $page): array
+function seo_alternates(array $page, ?array $pages = null): array
 {
     $slug = trim((string)($page['slug'] ?? ''));
     $lang = trim((string)($page['lang'] ?? ''));
@@ -115,7 +132,7 @@ function seo_alternates(array $page): array
         return [];
     }
     $byLang = [$lang => $slug];
-    $pages = read_pages();
+    $pages = $pages ?? read_pages();
     foreach ((array)($page['translations'] ?? []) as $tlang => $tslug) {
         $tlang = trim((string)$tlang);
         $tslug = trim((string)$tslug);
@@ -152,7 +169,11 @@ function seo_alternates(array $page): array
 
     $links = [];
     foreach ($byLang as $code => $targetSlug) {
-        $links[] = ['lang' => (string)$code, 'href' => url((string)$targetSlug)];
+        $target = $pages[(string)$targetSlug] ?? null;
+        $href = is_array($target)
+            ? seo_canonical_url($target, $pages)
+            : url((string)$targetSlug);
+        $links[] = ['lang' => (string)$code, 'href' => $href];
     }
     return $links;
 }
@@ -247,5 +268,163 @@ function seo_robots_txt(): string
     $lines[] = 'Disallow: ' . $base . '/search';
     $lines[] = 'Disallow: ' . $base . '/lang';
     $lines[] = 'Disallow: ' . $base . '/theme';
+    // Damit Crawler die Sitemap auch ohne Anmeldung in der Search Console finden.
+    $lines[] = 'Sitemap: ' . url('sitemap.xml');
     return implode("\n", $lines) . "\n";
+}
+
+/** Text fuer XML: Ampersand, spitze Klammern und Anfuehrungszeichen entschaerfen. */
+function seo_xml_escape(string $text): string
+{
+    return htmlspecialchars($text, ENT_QUOTES | ENT_XML1, 'UTF-8');
+}
+
+/**
+ * Zeitstempel fuer <lastmod>: W3C-Datetime, wie Suchmaschinen sie erwarten.
+ * Unbrauchbare Werte (altes Format, leer) werden zu null statt zu Unsinn.
+ */
+function seo_lastmod(string $raw): ?string
+{
+    $raw = trim($raw);
+    if ($raw === '') {
+        return null;
+    }
+    $stamp = strtotime($raw);
+    if ($stamp === false) {
+        return null;
+    }
+    return date('c', $stamp);
+}
+
+/**
+ * Alle Adressen fuer die Sitemap – Startseite zuerst, dann in der Reihenfolge
+ * der Seitenliste. Nur veroeffentlichte Seiten; geplante und Entwuerfe sind fuer
+ * Besucher 404 und haben in einer Sitemap nichts zu suchen.
+ *
+ * Jeder Eintrag bringt seine Sprachfassungen als xhtml:link mit. Die Liste
+ * entsteht bei jedem Abruf neu aus pages.json – es gibt keine Datei, die
+ * veralten koennte.
+ */
+function seo_sitemap_entries(?array $pages = null): array
+{
+    $pages = $pages ?? read_pages();
+    $settings = read_settings();
+    $defaultLang = (string)($settings['default_lang'] ?? 'de');
+    $rootSlug = home_slug_for_lang($defaultLang, $pages) ?? '';
+
+    $home = [];
+    $rest = [];
+    foreach ($pages as $slug => $page) {
+        if (!is_array($page) || !page_is_published($page)) {
+            continue;
+        }
+        $slug = (string)$slug;
+        $loc = seo_canonical_url($page, $pages);
+        if ($loc === '') {
+            continue;
+        }
+        $entry = [
+            'loc' => $loc,
+            'lastmod' => seo_lastmod((string)(($page['updated'] ?? '') !== '' ? $page['updated'] : ($page['created'] ?? ''))),
+            'alternates' => seo_alternates($page, $pages),
+        ];
+        if ($slug === $rootSlug) {
+            $home[] = $entry;
+        } else {
+            $rest[] = $entry;
+        }
+    }
+    return array_merge($home, $rest);
+}
+
+/** Sitemap als fertiges XML. */
+function seo_sitemap_xml(?array $pages = null): string
+{
+    $settings = read_settings();
+    $defaultLang = (string)($settings['default_lang'] ?? '');
+    $out = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    $out .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
+    // Im Offline-Modus ist das Frontend gesperrt: eine leere Sitemap sagt das
+    // ehrlich, statt Adressen anzubieten, die nur 503 liefern.
+    if (empty($settings['site_offline'])) {
+        foreach (seo_sitemap_entries($pages) as $entry) {
+            $out .= '  <url>' . "\n";
+            $out .= '    <loc>' . seo_xml_escape($entry['loc']) . '</loc>' . "\n";
+            if ($entry['lastmod'] !== null) {
+                $out .= '    <lastmod>' . seo_xml_escape($entry['lastmod']) . '</lastmod>' . "\n";
+            }
+            // Sprachfassungen nur, wenn es mehr als eine gibt – sonst waere der
+            // Verweis nur die Seite selbst.
+            if (count($entry['alternates']) > 1) {
+                foreach ($entry['alternates'] as $alt) {
+                    $out .= '    <xhtml:link rel="alternate" hreflang="' . seo_xml_escape((string)$alt['lang'])
+                        . '" href="' . seo_xml_escape((string)$alt['href']) . '"/>' . "\n";
+                }
+                $defaultHref = seo_sitemap_default_href($entry['alternates'], $defaultLang);
+                if ($defaultHref !== '') {
+                    $out .= '    <xhtml:link rel="alternate" hreflang="x-default" href="' . seo_xml_escape($defaultHref) . '"/>' . "\n";
+                }
+            }
+            $out .= '  </url>' . "\n";
+        }
+    }
+    $out .= '</urlset>' . "\n";
+    return $out;
+}
+
+/** Adresse fuer x-default: Standardsprache, sonst die erste Fassung. */
+function seo_sitemap_default_href(array $alternates, string $defaultLang): string
+{
+    foreach ($alternates as $alt) {
+        if ((string)$alt['lang'] === $defaultLang) {
+            return (string)$alt['href'];
+        }
+    }
+    return (string)($alternates[0]['href'] ?? '');
+}
+
+/**
+ * Kopfzeilen fuer eine frisch erzeugte Textdatei: eine Stunde zwischenspeichern.
+ * Die Sitzung hat vorher "nicht zwischenspeichern" gesetzt – das gilt fuer
+ * angemeldete Besucher, nicht fuer Crawler.
+ */
+function seo_cache_headers(int $seconds = 3600): void
+{
+    header('Cache-Control: public, max-age=' . $seconds);
+    header('Expires: ' . gmdate('D, d M Y H:i:s', time() + $seconds) . ' GMT');
+    header_remove('Pragma');
+}
+
+/**
+ * Sitemap ausliefern: Kopfzeilen setzen, auf "unveraendert" antworten, wenn der
+ * Crawler den Stand schon kennt, sonst das XML schicken.
+ */
+function seo_send_sitemap(): void
+{
+    header('Content-Type: application/xml; charset=utf-8');
+    seo_cache_headers();
+
+    $pages = read_pages();
+    $newest = 0;
+    foreach ($pages as $page) {
+        if (!is_array($page)) {
+            continue;
+        }
+        $stamp = strtotime((string)(($page['updated'] ?? '') !== '' ? $page['updated'] : ($page['created'] ?? '')));
+        if ($stamp !== false && $stamp > $newest) {
+            $newest = $stamp;
+        }
+    }
+    if ($newest > 0) {
+        header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $newest) . ' GMT');
+        $since = (string)($_SERVER['HTTP_IF_MODIFIED_SINCE'] ?? '');
+        if ($since !== '') {
+            $sinceStamp = strtotime($since);
+            if ($sinceStamp !== false && $sinceStamp >= $newest) {
+                http_response_code(304);
+                return;
+            }
+        }
+    }
+    echo seo_sitemap_xml($pages);
 }
