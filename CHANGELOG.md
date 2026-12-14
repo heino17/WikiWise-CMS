@@ -7,6 +7,22 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.33.0] – 2026-12-14
+
+### Hinzugefügt
+
+- **Russisch (`ru`):** Vollständige russische Oberfläche (`lang/ru.php`, 750
+  Schlüssel), lokales TinyMCE-6-Sprachpaket (`assets/tinymce/langs/ru.js`),
+  Kontaktseite unter `/kontakty` („Контакты“) und `og:locale` = `ru_RU`.
+- **Kyrillisch-Transliteration in `slugify()`:** Russische Seitentitel werden
+  automatisch sauber in lateinische URL-Slugs übertragen (z. B. „Контакты“ →
+  `kontakty`, „О нас“ → `o-nas`).
+- **Zentrale Sprach-Helfer (`app/helpers.php`):** Feste Sprach-Reihenfolge
+  (`de`, `en`, `ru`, `es`, `fr`, `ja`, `ko`, `zh-CN`) sowie `lang_short()`,
+  `lang_flag()` und `lang_name()` – nach außen wird bei Englisch überall
+  konsistent `🇺🇸` / `US` angezeigt; dynamisches Laden lokaler
+  TinyMCE-Sprachpakete in `themes/default/admin/page_form.php`.
+
 ## [1.32.3] – 2026-12-14
 
 ### Hinzugefügt

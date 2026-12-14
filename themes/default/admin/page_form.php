@@ -6,12 +6,29 @@ $editorCustom = palette_css_vars($settings, $editorDark, true, $editorPalette);
 $editorStyle = $editorCustom !== '' ? 'body.custom-palette { ' . $editorCustom . ' }' : '';
 
 // Die TinyMCE-Oberflaeche folgt der Admin-Sprache. Englisch ist im Core
-// enthalten, Deutsch kommt aus dem lokalen Community-Sprachpaket.
+// enthalten, weitere Sprachen kommen aus lokalen Community-Sprachpaketen.
 $editorLang = current_lang();
-if (!in_array($editorLang, ['de', 'en'], true)) {
+$tinymceLangMap = [
+    'de'    => 'de',
+    'ru'    => 'ru',
+    'es'    => 'es',
+    'fr'    => 'fr_FR',
+    'ja'    => 'ja',
+    'ko'    => 'ko_KR',
+    'zh-CN' => 'zh_CN',
+];
+$editorLangUrl = '';
+if (isset($tinymceLangMap[$editorLang])) {
+    $tmCode = $tinymceLangMap[$editorLang];
+    if (is_file(ROOT . '/assets/tinymce/langs/' . $tmCode . '.js')) {
+        $editorLang = $tmCode;
+        $editorLangUrl = url('assets/tinymce/langs/' . $tmCode . '.js');
+    } else {
+        $editorLang = 'en';
+    }
+} else {
     $editorLang = 'en';
 }
-$editorLangUrl = $editorLang === 'de' ? url('assets/tinymce/langs/de.js') : '';
 
 // Schlagworte dieser Seite und die Vorschlaege je Sprache. Beim Umschalten
 // der Sprache im Formular wechselt die Vorschlagsliste sofort mit.
@@ -132,7 +149,10 @@ foreach ($editorLinksByLang as &$editorLinkList) {
 }
 unset($editorLinkList);
 
-$editorLangLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
+$editorLangLabels = [];
+foreach (installed_langs() as $l) {
+    $editorLangLabels[$l] = lang_label($l);
+}
 
 $defaultEditorConfig = [
     'selector' => '#content',
@@ -280,10 +300,14 @@ if ($editorJson === false) {
         <label><?= e(t('language')) ?>
             <select name="lang"<?= $systemPage ? ' disabled' : '' ?>>
                 <?php
-                $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
-                foreach (($settings['languages'] ?? ['de','en']) as $l):
+                $formLangs = available_langs();
+                $curPageLang = (string)($page['lang'] ?? ($settings['default_lang'] ?? 'de'));
+                if ($curPageLang !== '' && !in_array($curPageLang, $formLangs, true)) {
+                    $formLangs[] = $curPageLang;
+                }
+                foreach ($formLangs as $l):
                 ?>
-                    <option value="<?= e($l) ?>" <?= (($page['lang'] ?? ($settings['default_lang'] ?? 'de')) === $l) ? 'selected' : '' ?>><?= e($langLabels[$l] ?? $l) ?></option>
+                    <option value="<?= e($l) ?>" <?= ($curPageLang === $l) ? 'selected' : '' ?>><?= e(lang_label($l)) ?></option>
                 <?php endforeach; ?>
             </select>
         </label>
@@ -297,10 +321,10 @@ if ($editorJson === false) {
             </select>
         </label>
 
-        <?php foreach (($settings['languages'] ?? ['de','en']) as $l): ?>
-            <?php if ($l === ($page['lang'] ?? ($settings['default_lang'] ?? 'de'))) continue; ?>
+        <?php foreach ($formLangs as $l): ?>
+            <?php if ($l === $curPageLang) continue; ?>
             <?php $translationListId = 'translation-' . preg_replace('/[^a-z0-9_-]/i', '-', $l) . '-slugs'; ?>
-            <label>Übersetzung (<?= e($l) ?>)
+            <label><?= e(t('translation')) ?> (<?= e(lang_short($l)) ?>)
                 <input type="text" name="translations[<?= e($l) ?>]" value="<?= e($page['translations'][$l] ?? '') ?>" list="<?= e($translationListId) ?>" autocomplete="off"<?= $systemPage ? ' readonly' : '' ?>>
                 <datalist id="<?= e($translationListId) ?>">
                     <?php foreach (($pagesByLang[$l] ?? []) as $item): ?>

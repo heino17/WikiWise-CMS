@@ -32,7 +32,7 @@ function search_enabled(): bool
  */
 function search_path_for(string $lang): string
 {
-    return $lang === 'en' ? 'search' : 'suche';
+    return $lang === 'de' ? 'suche' : 'search';
 }
 
 /** Link zur Suche, optional mit Suchbegriff. */

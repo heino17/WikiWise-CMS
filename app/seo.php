@@ -230,7 +230,16 @@ function seo_og_image(array $page, array $settings = []): string
 /** og:locale erwartet Sprache_REGION; wir kennen nur die Sprache. */
 function seo_og_locale(string $lang): string
 {
-    $map = ['de' => 'de_DE', 'en' => 'en_US'];
+    $map = [
+        'de'    => 'de_DE',
+        'en'    => 'en_US',
+        'ru'    => 'ru_RU',
+        'es'    => 'es_ES',
+        'fr'    => 'fr_FR',
+        'ja'    => 'ja_JP',
+        'ko'    => 'ko_KR',
+        'zh-cn' => 'zh_CN',
+    ];
     $lang = strtolower(trim($lang));
     if ($lang === '') {
         return '';
