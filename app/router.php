@@ -295,6 +295,11 @@ if (preg_match('#^/([a-z0-9][a-z0-9-]*)$#', $path, $m)) {
 }
 
 // Admin routes
+if ($path === '/puzzle/refresh') {
+    puzzle_handle_refresh();
+    exit;
+}
+
 if ($path === '/admin/login') {
     if (is_logged_in()) {
         redirect(url('admin'));
@@ -310,6 +315,11 @@ if ($path === '/admin/login') {
         if (login_is_blocked($ipHash)) {
             login_log_add($username, 'blocked');
             flash('error', t('too_many_attempts'));
+            redirect(url('admin/login'));
+            exit;
+        }
+        if (puzzle_enabled('login') && !puzzle_verify('login')) {
+            flash('error', t('puzzle_error'));
             redirect(url('admin/login'));
             exit;
         }
@@ -453,6 +463,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
     }
     if ($sub === 'security/revoke-remember') {
         handle_admin_security_revoke_remember();
+        exit;
+    }
+    if ($sub === 'security/puzzle') {
+        handle_admin_security_puzzle();
         exit;
     }
     if ($sub === 'backups') {
@@ -3047,7 +3061,28 @@ function handle_admin_security(): void
         'remember_min_days' => WW_REMEMBER_MIN_DAYS,
         'remember_max_days' => WW_REMEMBER_MAX_DAYS,
         'remember_count' => remember_active_count(),
+        'login_puzzle' => puzzle_enabled('login'),
+        'contact_puzzle' => puzzle_enabled('contact'),
     ], theme_path('admin', 'layout'));
+}
+
+function handle_admin_security_puzzle(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        return;
+    }
+    require_csrf();
+    $settings = read_settings();
+    $settings['login_puzzle'] = !empty($_POST['login_puzzle']);
+    $settings['contact_puzzle'] = !empty($_POST['contact_puzzle']);
+    if (write_settings($settings)) {
+        flash('success', t('security_puzzle_saved'));
+    } else {
+        flash('error', t('save_failed'));
+    }
+    redirect(url('admin/security'));
 }
 
 function handle_admin_security_remember(): void

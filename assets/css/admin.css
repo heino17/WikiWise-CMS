@@ -2168,6 +2168,26 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 }
 .security-remember-box h2 { margin: 0 0 .35rem; font-size: 1rem; }
 .security-remember-box .hint { margin: 0 0 .75rem; }
+.security-puzzle-form {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+}
+.security-puzzle-check {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+.security-puzzle-check input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+.security-puzzle-actions {
+    margin-top: .25rem;
+}
 .security-remember-row {
     display: flex;
     flex-wrap: wrap;
