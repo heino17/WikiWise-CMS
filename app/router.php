@@ -535,6 +535,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_files_gallery_folder_create();
         exit;
     }
+    if ($sub === 'files/gallery/folder-rename') {
+        handle_admin_files_gallery_folder_rename();
+        exit;
+    }
     if ($sub === 'files/gallery/folder-delete') {
         handle_admin_files_gallery_folder_delete();
         exit;
@@ -2560,6 +2564,34 @@ function handle_admin_files_gallery_folder_create(): void
     $folder = (string)$res['folder'];
     flash('success', str_replace('{name}', $folder, t('gallery_folder_created')));
     redirect(url('admin/files') . '?tab=gallery&folder=' . rawurlencode($folder));
+}
+
+function handle_admin_files_gallery_folder_rename(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/files') . '?tab=gallery');
+        return;
+    }
+    require_csrf();
+    $oldFolder = trim((string)($_POST['folder'] ?? ''));
+    $newName = (string)($_POST['new_name'] ?? '');
+    $res = gallery_rename_folder($oldFolder, $newName);
+    if (empty($res['ok'])) {
+        flash('error', (string)($res['error'] ?? t('save_failed')));
+        $qs = '?tab=gallery' . ($oldFolder !== '' ? '&folder=' . rawurlencode($oldFolder) : '');
+        redirect(url('admin/files') . $qs);
+        return;
+    }
+    $newFolder = (string)$res['folder'];
+    $updatedPages = (int)($res['updated_pages'] ?? 0);
+    $tpl = $updatedPages > 0 ? t('gallery_folder_renamed_pages') : t('gallery_folder_renamed');
+    flash('success', str_replace(
+        ['{old}', '{new}', '{n}'],
+        [$oldFolder, $newFolder, (string)$updatedPages],
+        $tpl
+    ));
+    redirect(url('admin/files') . '?tab=gallery&folder=' . rawurlencode($newFolder));
 }
 
 function handle_admin_files_gallery_folder_delete(): void

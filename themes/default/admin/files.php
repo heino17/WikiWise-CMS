@@ -52,6 +52,14 @@ $typeLabels = [
     </form>
 
     <?php if ($activeGalleryFolder !== ''): ?>
+        <form method="post" action="<?= e(url('admin/files/gallery/folder-rename')) ?>">
+            <?= csrf_field() ?>
+            <input type="hidden" name="folder" value="<?= e($activeGalleryFolder) ?>">
+            <label><?= e(t('gallery_folder_rename')) ?>
+                <input type="text" name="new_name" maxlength="64" required value="<?= e($activeGalleryFolder) ?>">
+            </label>
+            <button type="submit" class="btn secondary"><?= e(t('gallery_folder_rename_btn')) ?></button>
+        </form>
         <span class="gallery-manager-spacer"></span>
         <form method="post" action="<?= e(url('admin/files/gallery/folder-delete')) ?>" data-files-delete data-confirm="<?= e(sprintf(t('gallery_folder_delete_confirm'), $activeGalleryFolder, count($galleryImages))) ?>">
             <?= csrf_field() ?>
