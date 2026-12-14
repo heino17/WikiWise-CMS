@@ -7,6 +7,18 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.31.5] – 2026-12-14
+
+### Geändert
+
+- **Bildergalerie (Lightbox-Wischen):** Wischen, Pfeile und Pfeiltasten in der
+  großen Ansicht (`assets/js/gallery.js`) nutzen jetzt einen weichen
+  Zwei-Phasen-Übergang (`transitionTo()`): beim Ziehen folgt das Bild direkter
+  (`0.85×`) mit leichtem Scale und Fade, beim Loslassen gleitet es mit Schwung
+  aus dem Bild und das nächste Bild schwebt ohne Rückwärts-Sprung von der
+  Gegenseite ein (`cubic-bezier(0.22, 1, 0.36, 1)`). `prefers-reduced-motion`
+  schaltet weiterhin sofort um.
+
 ## [1.31.4] – 2026-12-14
 
 ### Behoben
