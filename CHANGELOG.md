@@ -7,6 +7,18 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.40.1] – 2026-12-14
+
+### Hinzugefügt
+
+- **Galerie-Upload direkt im Dateimanager (`/admin/files?tab=gallery`):**
+  - Eigene Dropzone (`[data-gallery-manager-upload]`) im Tab „Galerien“, die
+    dieselben Browser-Verkleinerungs- und WebP-Funktionen aus
+    `assets/js/gallery-editor.js` nutzt (max. 1920 × 1080, Zielgröße ≤ 900 KB)
+    und direkt in den gerade ausgewählten Galerie-Ordner hochlädt.
+  - Hinweistexte `gallery_folder_empty` und `gallery_manager_hint` in allen
+    8 Sprachdateien entsprechend angepasst.
+
 ## [1.40.0] – 2026-12-14
 
 ### Hinzugefügt
