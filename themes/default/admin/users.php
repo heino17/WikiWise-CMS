@@ -31,7 +31,7 @@
     </form>
 </details>
 
-<h2>Vorhandene Benutzer</h2>
+<h2><?= e(t('existing_users')) ?></h2>
 <table class="table users-table">
     <thead><tr><th><?= e(t('username')) ?></th><th><?= e(t('role')) ?></th><th><?= e(t('email')) ?></th><th><?= e(t('lock')) ?></th><th><?= e(t('actions')) ?></th></tr></thead>
     <tbody>
@@ -39,7 +39,8 @@
         <?php $isAdmin = (($u['role'] ?? '') === 'admin'); ?>
         <tr>
             <td data-label="<?= e(t('username')) ?>"><?= e($uname) ?></td>
-            <td data-label="<?= e(t('role')) ?>"><?= e($u['role'] ?? '') ?></td>
+            <?php $roleKey = (string)($u['role'] ?? ''); ?>
+            <td data-label="<?= e(t('role')) ?>"><?= e(in_array($roleKey, ['admin', 'editor'], true) ? t($roleKey) : $roleKey) ?></td>
             <td data-label="<?= e(t('email')) ?>"><?= e($u['email'] ?? '') ?></td>
             <td data-label="<?= e(t('lock')) ?>">
                 <?php if ($isAdmin): ?>
@@ -75,11 +76,11 @@
                         <option value="admin" <?= (($u['role'] ?? '') === 'admin') ? 'selected' : '' ?>><?= e(t('admin')) ?></option>
                     </select>
                     <input type="email" name="email" value="<?= e($u['email'] ?? '') ?>" placeholder="<?= e(t('email')) ?>">
-                    <input type="password" name="password" aria-label="<?= e(t('password')) ?>" placeholder="<?= e(t('password')) ?> (optional)">
+                    <input type="password" name="password" aria-label="<?= e(t('password')) ?>" placeholder="<?= e(t('password') . ' ' . t('contact_optional')) ?>">
                     <button type="submit"><?= e(t('save')) ?></button>
                 </form>
                 <?php if ($uname !== (current_user()['username'] ?? '')): ?>
-                <form method="post" action="<?= e(url('admin/users/delete')) ?>" style="display:inline" onsubmit="return confirm('Benutzer löschen?');">
+                <form method="post" action="<?= e(url('admin/users/delete')) ?>" style="display:inline" onsubmit="return confirm(<?= e(json_encode(t('user_delete_confirm'), JSON_UNESCAPED_UNICODE)) ?>);">
                     <?= csrf_field() ?>
                     <input type="hidden" name="username" value="<?= e($uname) ?>">
                     <button type="submit" class="link-btn"><?= e(t('delete')) ?></button>

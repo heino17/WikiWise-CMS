@@ -106,10 +106,10 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
 
     <section class="settings-panel" role="tabpanel" id="panel-appearance" aria-labelledby="tab-appearance" data-settings-panel="appearance" hidden>
         <div class="settings-row">
-            <label class="settings-sidebar" title="Breite der Seitenleiste im Frontend in Pixeln (160–480)"><?= e(t('sidebar_width')) ?>
+            <label class="settings-sidebar" title="<?= e(t('sidebar_width_hint')) ?>"><?= e(t('sidebar_width')) ?>
                 <input type="number" name="sidebar_width" min="160" max="480" step="10" inputmode="numeric" value="<?= (int)($settings['sidebar_width'] ?? 250) ?>">
             </label>
-            <label class="settings-page-width" title="Breite der Textspalte im Frontend in Pixeln (320–2400)"><?= e(t('page_width')) ?>
+            <label class="settings-page-width" title="<?= e(t('page_width_hint')) ?>"><?= e(t('page_width')) ?>
                 <input type="number" name="page_width" min="320" max="2400" step="1" inputmode="numeric" value="<?= (int)($settings['page_width'] ?? 1169) ?>">
             </label>
             <label class="switch-label settings-sticky"><?= e(t('sticky_header')) ?>
@@ -221,13 +221,13 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             <?php endforeach; ?>
         </details>
     </div>
-    <p class="hint">Die Auswahl wird sofort als Vorschau angezeigt; mit „Speichern“ dauerhaft übernehmen. Sie ist der Standard für neue Besucher; der 🎨-Umschalter im Frontend wechselt nur lokal in diesem Browser. Der Hell-/Dunkel-Umschalter steht unten in der Admin-Sidebar.</p>
+    <p class="hint"><?= e(t('palette_preview_hint')) ?></p>
 
     <fieldset>
-        <legend>Hintergrundbild (Dateiname aus data/uploads)</legend>
+        <legend><?= e(t('bg_image_section')) ?></legend>
         <div class="bg-row">
-            <label class="bg-name">Hell – Dateiname
-                <input type="text" name="bg_light" id="bg_light" value="<?= e($settings['bg_light'] ?? '') ?>" placeholder="z. B. bild.jpg">
+            <label class="bg-name"><?= e(t('bg_light_file')) ?>
+                <input type="text" name="bg_light" id="bg_light" value="<?= e($settings['bg_light'] ?? '') ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
             </label>
             <div class="bg-upload-row">
                 <input type="file" class="bg-file" data-target="bg_light" accept="image/*">
@@ -237,7 +237,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     <img class="bg-preview" data-target="bg_light" src="" alt="" style="display:none">
                 <?php endif; ?>
             </div>
-            <label class="bg-opacity">Hell – Deckkraft (%)
+            <label class="bg-opacity"><?= e(t('bg_light_opacity')) ?>
                 <span class="bg-opacity-control">
                     <input type="range" name="bg_light_opacity" id="bg_light_opacity" min="0" max="100" step="1"
                            value="<?= (int)($settings['bg_light_opacity'] ?? 100) ?>"
@@ -248,8 +248,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         </div>
 
         <div class="bg-row">
-            <label class="bg-name">Dunkel – Dateiname
-                <input type="text" name="bg_dark" id="bg_dark" value="<?= e($settings['bg_dark'] ?? '') ?>" placeholder="z. B. bild.jpg">
+            <label class="bg-name"><?= e(t('bg_dark_file')) ?>
+                <input type="text" name="bg_dark" id="bg_dark" value="<?= e($settings['bg_dark'] ?? '') ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
             </label>
             <div class="bg-upload-row">
                 <input type="file" class="bg-file" data-target="bg_dark" accept="image/*">
@@ -259,7 +259,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     <img class="bg-preview" data-target="bg_dark" src="" alt="" style="display:none">
                 <?php endif; ?>
             </div>
-            <label class="bg-opacity">Dunkel – Deckkraft (%)
+            <label class="bg-opacity"><?= e(t('bg_dark_opacity')) ?>
                 <span class="bg-opacity-control">
                     <input type="range" name="bg_dark_opacity" id="bg_dark_opacity" min="0" max="100" step="1"
                            value="<?= (int)($settings['bg_dark_opacity'] ?? 100) ?>"
@@ -268,7 +268,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 </span>
             </label>
         </div>
-        <p class="hint">Die Regler zeigen die Wirkung sofort im aktiven Hell- bzw. Dunkel-Modus. Mit „Speichern“ wird der Wert dauerhaft übernommen.</p>
+        <p class="hint"><?= e(t('bg_opacity_hint')) ?></p>
     </fieldset>
 
     <fieldset>
