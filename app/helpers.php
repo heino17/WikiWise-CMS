@@ -1043,7 +1043,7 @@ function available_langs(): array
 
 function available_palettes(): array
 {
-    return [
+    $defaults = [
         'pergament' => 'Pergament',
         'nord' => 'Nord',
         'wacholder' => 'Wacholder',
@@ -1054,6 +1054,16 @@ function available_palettes(): array
         'daemmerung' => 'Dämmerung',
         'eigene' => 'Eigene',
     ];
+    if (!function_exists('t')) {
+        return $defaults;
+    }
+    $result = [];
+    foreach ($defaults as $id => $fallback) {
+        $key = 'palette_' . $id;
+        $label = t($key);
+        $result[$id] = ($label !== $key) ? $label : $fallback;
+    }
+    return $result;
 }
 
 function built_in_palettes(): array
