@@ -19,6 +19,8 @@ return [
     'save' => 'Speichern',
     'cancel' => 'Abbrechen',
     'save_close' => 'Speichern/schließen',
+    'page_actions_pin' => 'Oben anheften',
+    'page_actions_pin_hint' => 'Aktionsleiste beim Scrollen oben fixieren',
     'title' => 'Titel',
     'slug' => 'Slug (URL)',
     'status' => 'Status',

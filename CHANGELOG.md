@@ -7,6 +7,17 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.32.0] – 2026-12-14
+
+### Neu
+
+- **Seiten-Editor (`/admin/pages/edit`, `/admin/pages/new`):** Die
+  Aktionsleiste (`.form-actions` mit *Speichern & Schließen*, *Speichern*,
+  *Abbrechen*, *Duplizieren*) sitzt jetzt oben im Formular und bleibt beim
+  Scrollen standardmäßig oben fixiert (`position: sticky`). Ganz rechts in der
+  Leiste schaltet **„Oben anheften“** die Fixierung jederzeit ein oder aus
+  (Zustand im Browser über `localStorage` gespeichert).
+
 ## [1.31.7] – 2026-12-14
 
 ### Geändert
