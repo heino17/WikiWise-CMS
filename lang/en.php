@@ -9,6 +9,8 @@ return [
     'save' => 'Save',
     'cancel' => 'Cancel',
     'save_close' => 'Save & close',
+    'page_actions_pin' => 'Pin to top',
+    'page_actions_pin_hint' => 'Keep the action bar fixed at the top while scrolling',
     'delete' => 'Delete',
     'edit' => 'Edit',
     'view' => 'View',

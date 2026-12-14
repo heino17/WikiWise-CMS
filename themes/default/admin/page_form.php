@@ -230,6 +230,22 @@ if ($editorJson === false) {
     <?= csrf_field() ?>
     <input type="hidden" name="original_slug" value="<?= e($page['slug'] ?? '') ?>">
 
+    <div class="form-actions page-form-actions is-sticky" data-page-actions>
+        <button type="submit" name="save_action" value="stay"><?= e(t('save')) ?></button>
+        <button type="submit" name="save_action" value="close" class="btn secondary save-close"><?= e(t('save_close')) ?></button>
+        <a href="<?= e(url('admin/pages')) ?>"><?= e(t('cancel')) ?></a>
+        <?php if (!empty($page['slug'])): ?>
+            <button type="submit" form="page-duplicate-form" class="btn secondary"><?= e(t('duplicate_page')) ?></button>
+        <?php endif; ?>
+        <label class="page-actions-pin" title="<?= e(t('page_actions_pin_hint')) ?>">
+            <span><?= e(t('page_actions_pin')) ?></span>
+            <span class="switch">
+                <input type="checkbox" data-page-actions-pin checked>
+                <span class="slider"></span>
+            </span>
+        </label>
+    </div>
+
     <div class="form-row">
         <label><?= e(t('title')) ?>
             <input type="text" name="title" value="<?= e($page['title'] ?? '') ?>" required id="title">
@@ -418,16 +434,31 @@ if ($editorJson === false) {
         <?php endif; ?>
     </div>
     <?php endif; ?>
-
-    <div class="form-actions">
-        <button type="submit" name="save_action" value="stay"><?= e(t('save')) ?></button>
-        <button type="submit" name="save_action" value="close" class="btn secondary save-close"><?= e(t('save_close')) ?></button>
-        <a href="<?= e(url('admin/pages')) ?>"><?= e(t('cancel')) ?></a>
-        <?php if (!empty($page['slug'])): ?>
-            <button type="submit" form="page-duplicate-form" class="btn secondary"><?= e(t('duplicate_page')) ?></button>
-        <?php endif; ?>
-    </div>
 </form>
+
+<script>
+(function () {
+    var bar = document.querySelector('[data-page-actions]');
+    var pin = document.querySelector('[data-page-actions-pin]');
+    if (!bar || !pin) return;
+    var storageKey = 'ww_page_actions_sticky';
+    function apply(sticky) {
+        bar.classList.toggle('is-sticky', sticky);
+        pin.checked = sticky;
+    }
+    var initial = true;
+    try {
+        var saved = window.localStorage.getItem(storageKey);
+        if (saved === '0') initial = false;
+        else if (saved === '1') initial = true;
+    } catch (e) {}
+    apply(initial);
+    pin.addEventListener('change', function () {
+        apply(pin.checked);
+        try { window.localStorage.setItem(storageKey, pin.checked ? '1' : '0'); } catch (e) {}
+    });
+})();
+</script>
 <?php if (!empty($page['slug'])): ?>
     <form id="page-duplicate-form" method="post" action="<?= e(url('admin/pages/duplicate')) ?>" onsubmit="return confirm(<?= e(json_encode(t('page_duplicate_confirm'), JSON_UNESCAPED_UNICODE)) ?>);">
         <?= csrf_field() ?>
