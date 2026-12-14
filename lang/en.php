@@ -109,7 +109,7 @@ return [
     'tag_suggestions' => 'Existing tags',
     'tags_hint' => 'Separate multiple tags with commas; Enter adds one, × removes it. Without JavaScript this stays a comma-separated field.',
     'tag_remove' => 'Remove tag',
-    'page_description' => 'Description',
+    'page_description' => 'Meta description for search engines',
     'page_description_placeholder' => 'What is this page about? One sentence is enough …',
     'page_description_counter' => 'of 155 characters –',
     'page_description_hint' => 'appears in search results below the title and when sharing in chats. Leave it empty to use the beginning of the page text instead.',

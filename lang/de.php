@@ -118,7 +118,7 @@ return [
     'tag_suggestions' => 'Vorhandene Schlagworte',
     'tags_hint' => 'Mehrere Schlagworte mit Komma trennen; Enter nimmt eines auf, × entfernt es. Ohne JavaScript bleibt es ein kommagetrenntes Feld.',
     'tag_remove' => 'Schlagwort entfernen',
-    'page_description' => 'Beschreibung',
+    'page_description' => 'Meta-Beschreibung für Suchmaschinen',
     'page_description_placeholder' => 'Worum geht es auf dieser Seite? ein Satz genügt …',
     'page_description_counter' => 'von 155 Zeichen –',
     'page_description_hint' => 'erscheint bei Google unter dem Titel und beim Teilen in Chats. Leer lassen: dann nimmt die Seite ihren Textanfang.',
