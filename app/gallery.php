@@ -442,6 +442,64 @@ function gallery_delete_folder(string $folder): array
     return ['ok' => true, 'deleted_files' => $deleted];
 }
 
+/**
+ * Benennt einen Galerie-Unterordner um und aktualisiert bestehende Bild-URLs
+ * in pages.json, damit bereits eingebundene Galerien auf Seiten intakt bleiben.
+ *
+ * @return array{ok:bool,folder?:string,updated_pages?:int,error?:string}
+ */
+function gallery_rename_folder(string $oldFolder, string $rawNewName): array
+{
+    $oldFolder = trim($oldFolder);
+    if ($oldFolder === '' || !gallery_is_valid_folder($oldFolder)) {
+        return ['ok' => false, 'error' => t('gallery_folder_invalid')];
+    }
+    $newSlug = gallery_normalize_folder($rawNewName);
+    if ($newSlug === '' || !gallery_is_valid_folder($newSlug)) {
+        return ['ok' => false, 'error' => t('gallery_folder_invalid')];
+    }
+    if ($newSlug === $oldFolder) {
+        return ['ok' => false, 'error' => t('gallery_folder_exists')];
+    }
+    $oldDir = gallery_folder_dir($oldFolder);
+    if (!is_dir($oldDir) || is_link($oldDir)) {
+        return ['ok' => false, 'error' => t('gallery_folder_not_found')];
+    }
+    $newDir = gallery_folder_dir($newSlug);
+    if (is_dir($newDir) || file_exists($newDir)) {
+        return ['ok' => false, 'error' => t('gallery_folder_exists')];
+    }
+    if (!@rename($oldDir, $newDir)) {
+        return ['ok' => false, 'error' => t('save_failed')];
+    }
+
+    // Eingebundene Galerie-URLs in allen Seiten automatisch auf den neuen Ordner zeigen lassen.
+    $oldNeedle = 'data/uploads/gallery/' . $oldFolder . '/';
+    $newNeedle = 'data/uploads/gallery/' . $newSlug . '/';
+    $updatedPages = 0;
+    if (function_exists('read_pages') && function_exists('write_pages')) {
+        $pages = read_pages();
+        $changed = false;
+        foreach ($pages as &$page) {
+            if (!is_array($page)) {
+                continue;
+            }
+            $content = (string)($page['content'] ?? '');
+            if ($content !== '' && strpos($content, $oldNeedle) !== false) {
+                $page['content'] = str_replace($oldNeedle, $newNeedle, $content);
+                $updatedPages++;
+                $changed = true;
+            }
+        }
+        unset($page);
+        if ($changed) {
+            write_pages($pages);
+        }
+    }
+
+    return ['ok' => true, 'folder' => $newSlug, 'updated_pages' => $updatedPages];
+}
+
 /** JSON-Endpoint: neuen Galerie-Ordner direkt aus dem Editor-Dialog anlegen. */
 function gallery_handle_folder_create(): void
 {

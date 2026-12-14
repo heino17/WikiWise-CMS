@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.42.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Galerie-Ordner umbenennen (`/admin/files?tab=gallery`):** Gewählte Galerie-Unterordner können jetzt direkt in der Ordner-Leiste umbenannt werden (`gallery_rename_folder()` in `app/gallery.php`, Route `/admin/files/gallery/folder-rename` in `app/router.php`). Bereits in Seiten eingebundene Bild-URLs (`data/uploads/gallery/<alt>/`) werden dabei automatisch in `data/pages.json` auf den neuen Ordnernamen angepasst; 4 neue Sprachschlüssel in allen 8 Sprachen (818 eindeutige Schlüssel je Sprache).
+
 ## [1.41.3] – 2026-12-15
 
 ### Hinzugefügt
