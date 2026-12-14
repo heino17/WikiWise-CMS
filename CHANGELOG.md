@@ -7,6 +7,17 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.31.1] – 2026-12-14
+
+### Behoben
+
+- **Übersetzungs-Übersicht (`/admin/translations`):** Der Sprung-Link zu den
+  Sprach-Einstellungen zeigte auf `admin/settings#tab-languages` statt
+  `admin/settings#languages`, wodurch in den Einstellungen zwar der Tab-Knopf
+  fokussiert, aber das Panel „Allgemein“ angezeigt wurde. Der Link zeigt jetzt
+  auf `#languages`, und das Tab-Skript in `themes/default/admin/settings.php`
+  akzeptiert zusätzlich auch `#tab-…` und `#panel-…`.
+
 ## [1.31.0] – 2026-12-14
 
 ### Neu
