@@ -217,6 +217,7 @@ return [
     'user_not_found' => 'Utilisateur introuvable.',
     'menus_saved' => 'Menus enregistrés.',
     'menus_hint' => 'La sélection ici correspond aux interrupteurs de menu du formulaire de page. Les modifications s’appliquent aux deux vues.',
+    'menus_table_hint' => 'Choisissez ici quelles pages publiées apparaissent dans l’en-tête, la barre latérale ou le pied de page, ainsi que leur libellé de menu. Cliquez sur « Enregistrer » en bas pour appliquer les modifications.',
     'menu_include' => 'Inclure',
     'menu_label' => 'Libellé',
     'settings_saved' => 'Paramètres enregistrés.',

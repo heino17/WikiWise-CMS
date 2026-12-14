@@ -217,6 +217,7 @@ return [
     'user_not_found' => 'Benutzer nicht gefunden.',
     'menus_saved' => 'Menüs gespeichert.',
     'menus_hint' => 'Die Auswahl hier entspricht den Menü-Schaltern im Seitenformular. Änderungen gelten für beide Ansichten.',
+    'menus_table_hint' => 'Lege hier fest, welche veröffentlichten Seiten im Header, in der Sidebar oder im Footer erscheinen und unter welchem Menütitel. Änderungen unten mit „Speichern“ übernehmen.',
     'menu_include' => 'Aufnehmen',
     'menu_label' => 'Beschriftung',
     'settings_saved' => 'Einstellungen gespeichert.',

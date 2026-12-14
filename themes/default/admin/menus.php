@@ -39,6 +39,7 @@ foreach ($pages as $p) {
 
 <form method="post" action="<?= e(url('admin/menus/save')) ?>">
     <?= csrf_field() ?>
+    <p class="hint"><?= e(t('menus_table_hint')) ?></p>
     <?php foreach ($positions as $pos => $label): ?>
         <?php
         $selected = [];

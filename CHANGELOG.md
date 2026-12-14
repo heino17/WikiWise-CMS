@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.40.2] – 2026-12-14
+
+### Geändert
+
+- **Menü-Verwaltung (`/admin/menus`):** Kurzer Hinweistext (`menus_table_hint` in allen 8 Sprachen, jetzt 804 eindeutige Schlüssel je Sprache) direkt über den Tabellen **Header** / **Sidebar** / **Footer**, der klar erklärt, was die Tabellen steuern und dass Änderungen unten über „Speichern“ übernommen werden.
+
 ## [1.40.1] – 2026-12-14
 
 ### Hinzugefügt
