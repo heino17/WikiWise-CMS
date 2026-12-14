@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.41.1] – 2026-12-14
+
+### Geändert
+
+- **Tier-Rätsel auf `/admin/login`:** `.auth-box .ww-puzzle` in `assets/css/puzzle.css` horizontal zentriert.
+
 ## [1.41.0] – 2026-12-14
 
 ### Hinzugefügt
