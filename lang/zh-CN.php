@@ -217,6 +217,7 @@ return [
     'user_not_found' => '未找到用户。',
     'menus_saved' => '菜单已保存。',
     'menus_hint' => '此处的勾选与页面编辑表单中的菜单开关保持同步，修改会同时生效。',
+    'menus_table_hint' => '在此选择哪些已发布页面显示在页眉、侧边栏或页脚中，并设置菜单显示名称。修改后请点击底部的“保存”使其生效。',
     'menu_include' => '包含',
     'menu_label' => '显示名称',
     'settings_saved' => '设置已保存。',

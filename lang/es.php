@@ -217,6 +217,7 @@ return [
     'user_not_found' => 'Usuario no encontrado.',
     'menus_saved' => 'Menús guardados.',
     'menus_hint' => 'La selección aquí corresponde a los interruptores de menú del formulario de página. Los cambios se aplican a ambas vistas.',
+    'menus_table_hint' => 'Elige aquí qué páginas publicadas aparecen en la cabecera, la barra lateral o el pie de página y con qué título de menú. Pulsa «Guardar» abajo para aplicar los cambios.',
     'menu_include' => 'Incluir',
     'menu_label' => 'Etiqueta',
     'settings_saved' => 'Configuración guardada.',
