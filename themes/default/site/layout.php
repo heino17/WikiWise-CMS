@@ -181,7 +181,8 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                         <?php endif; ?>
                         <button type="submit" class="new-page-btn kopf-fluss" title="<?= e($riverActive ? $riverCloseLabel : $riverOpenLabel) ?>" aria-label="<?= e($riverActive ? $riverCloseLabel : $riverOpenLabel) ?>" aria-pressed="<?= $riverActive ? 'true' : 'false' ?>">🌊 <span class="kopf-text"><?= e(t('river_button')) ?></span></button>
                     </form>
-                    <a class="theme-toggle" href="<?= e(url('theme/mode?to=' . ($isDark ? 'light' : 'dark') . '&from=' . urlencode($fromSlug))) ?>" title="Hell/Dunkel umschalten">
+                    <?php $modeToggleLabel = $isDark ? t('switch_to_light') : t('switch_to_dark'); ?>
+                    <a class="theme-toggle" href="<?= e(url('theme/mode?to=' . ($isDark ? 'light' : 'dark') . '&from=' . urlencode($fromSlug))) ?>" title="<?= e($modeToggleLabel) ?>" aria-label="<?= e($modeToggleLabel) ?>">
                         <?= $isDark ? '🌙' : '☀️' ?>
                     </a>
                     <?php $paletteLabel = available_palettes()[$palette] ?? $palette; ?>
@@ -229,7 +230,11 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
     <div class="site-layout">
         <?php $activeSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
         <?php if ($sidebarShown): ?>
-        <?php $sidebarToggleLabel = ($sidebarTree ? 'Seitenstruktur' : 'Inhaltsverzeichnis') . ($sidebarCollapsed ? ' ausklappen' : ' einklappen'); ?>
+        <?php
+        $sidebarExpandLabel = $sidebarTree ? t('sidebar_tree_expand') : t('sidebar_toc_expand');
+        $sidebarCollapseLabel = $sidebarTree ? t('sidebar_tree_collapse') : t('sidebar_toc_collapse');
+        $sidebarToggleLabel = $sidebarCollapsed ? $sidebarExpandLabel : $sidebarCollapseLabel;
+        ?>
         <aside class="site-sidebar">
             <button type="button" class="sidebar-toggle" aria-label="<?= e($sidebarToggleLabel) ?>" title="<?= e($sidebarToggleLabel) ?>" aria-expanded="<?= $sidebarCollapsed ? 'false' : 'true' ?>"><span class="sidebar-toggle-burger" aria-hidden="true"><span></span><span></span><span></span></span></button>
             <div class="sidebar-content">
@@ -341,8 +346,8 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         var keys = { wide: 'ww-sidebar-collapsed', narrow: 'ww-sidebar-collapsed-narrow' };
         // Standard aus dem Admin-Schalter; das Phone startet immer zu.
         var serverCollapsed = <?= $sidebarCollapsed ? 'true' : 'false' ?>;
-        var hasTree = root.getAttribute('data-sidebar-tree') === '1';
-        var baseLabel = hasTree ? 'Seitenstruktur' : 'Inhaltsverzeichnis';
+        var labelExpand = <?= json_encode($sidebarExpandLabel ?? '', JSON_UNESCAPED_UNICODE) ?>;
+        var labelCollapse = <?= json_encode($sidebarCollapseLabel ?? '', JSON_UNESCAPED_UNICODE) ?>;
         var keyFor = function (narrow) { return narrow ? keys.narrow : keys.wide; };
         var isCollapsed = function () { return root.classList.contains('sb-collapsed'); };
         function readKey(narrow) {
@@ -353,7 +358,7 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         }
         function updateToggle() {
             var collapsed = isCollapsed();
-            var label = baseLabel + (collapsed ? ' ausklappen' : ' einklappen');
+            var label = collapsed ? labelExpand : labelCollapse;
             btn.setAttribute('aria-label', label);
             btn.title = label;
             btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');

@@ -779,5 +779,12 @@ return [
     'note_accordion' => 'Collapsible block',
     'note_text' => 'Your text …',
     'note_summary' => 'Heading',
+    'sidebar_tree_expand' => 'Expand page structure',
+    'sidebar_tree_collapse' => 'Collapse page structure',
+    'sidebar_toc_expand' => 'Expand table of contents',
+    'sidebar_toc_collapse' => 'Collapse table of contents',
+    'not_found_message' => 'The requested page does not exist.',
+    'back_to_home' => 'Back to homepage',
+    'page_delete_confirm' => 'Really delete this page?',
     'version' => 'Version',
 ];

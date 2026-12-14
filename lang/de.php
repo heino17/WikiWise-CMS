@@ -779,5 +779,12 @@ return [
     'note_accordion' => 'Aufklapp-Block',
     'note_text' => 'Dein Text …',
     'note_summary' => 'Überschrift',
+    'sidebar_tree_expand' => 'Seitenstruktur ausklappen',
+    'sidebar_tree_collapse' => 'Seitenstruktur einklappen',
+    'sidebar_toc_expand' => 'Inhaltsverzeichnis ausklappen',
+    'sidebar_toc_collapse' => 'Inhaltsverzeichnis einklappen',
+    'not_found_message' => 'Die angeforderte Seite existiert nicht.',
+    'back_to_home' => 'Zur Startseite',
+    'page_delete_confirm' => 'Seite wirklich löschen?',
     'version' => 'Version',
 ];

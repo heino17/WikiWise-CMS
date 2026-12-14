@@ -779,5 +779,12 @@ return [
     'note_accordion' => '折りたたみブロック',
     'note_text' => 'ここにテキストを入力…',
     'note_summary' => '見出し',
+    'sidebar_tree_expand' => 'ページ階層を展開',
+    'sidebar_tree_collapse' => 'ページ階層を折りたたむ',
+    'sidebar_toc_expand' => '目次を展開',
+    'sidebar_toc_collapse' => '目次を折りたたむ',
+    'not_found_message' => 'お探しのページは見つかりませんでした。',
+    'back_to_home' => 'トップページへ戻る',
+    'page_delete_confirm' => 'このページを本当に削除しますか？',
     'version' => 'バージョン',
 ];

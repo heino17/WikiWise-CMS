@@ -779,5 +779,12 @@ return [
     'note_accordion' => 'Bloc dépliable',
     'note_text' => 'Votre texte …',
     'note_summary' => 'Titre',
+    'sidebar_tree_expand' => 'Déplier la structure des pages',
+    'sidebar_tree_collapse' => 'Replier la structure des pages',
+    'sidebar_toc_expand' => 'Déplier la table des matières',
+    'sidebar_toc_collapse' => 'Replier la table des matières',
+    'not_found_message' => 'La page demandée n’existe pas.',
+    'back_to_home' => 'Retour à l’accueil',
+    'page_delete_confirm' => 'Supprimer vraiment cette page ?',
     'version' => 'Version',
 ];

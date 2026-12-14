@@ -120,6 +120,6 @@ $describedBy = static function (string $key) use ($errors): string {
     </form>
 
     <?php if (is_logged_in()): ?>
-        <p class="edit-link"><a href="<?= e(url('admin/pages/edit?slug=' . urlencode((string)($page['slug'] ?? '')))) ?>">Seite bearbeiten</a></p>
+        <p class="edit-link"><a href="<?= e(url('admin/pages/edit?slug=' . urlencode((string)($page['slug'] ?? '')))) ?>"><?= e(t('edit_page')) ?></a></p>
     <?php endif; ?>
 </article>
