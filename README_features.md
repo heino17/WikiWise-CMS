@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.26.4
+- **Version:** 1.26.5
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -233,7 +233,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 - **Sprache** der Editor-Oberfläche folgt der Admin-Sprache (Deutsch/Englisch); Deutsch über lokales Sprachpaket.
 - **Skin** folgt dem aktiven Hell/Dunkel-Modus (oxide / oxide-dark).
-- **Zwei Toolbar-Zeilen:** Undo/Redo · Formate · Fett/Kursiv/Unterstrichen · Ausrichtung · Listen · Link/Unlink · Bild · Media · Tabelle; zweite Zeile Schriftart/-größe, Text-/Hintergrundfarbe, Format entfernen, Suchen/Ersetzen, Sonderzeichen, Emoticons, Datum, Code, Vollbild.
+- **Zwei Toolbar-Zeilen:** Undo/Redo · Formate · Fett/Kursiv/Unterstrichen · Ausrichtung · Listen · Link/Unlink · Bild · Galerie · Media · Tabelle · Hinweis-Block; zweite Zeile Schriftart/-größe, Text-/Hintergrundfarbe, Format entfernen, Suchen/Ersetzen, Sonderzeichen, Emoticons, Datum, Code, Vollbild.
 - **Plugins:** lists, link, image, table, media, code, fullscreen, help, wordcount sowie accordion, charmap, emoticons, insertdatetime, searchreplace.
 
 **Medienbibliothek (Bild/Media-Button)**
@@ -264,6 +264,15 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - **Text darüber und darunter:** einfach in den Absatz vor oder nach der Galerie klicken und losschreiben – die Absätze bleiben erhalten. Im Editor zeigt sich die Galerie dafür als **kompaktes Raster** aus kleinen Vorschaubildern (am Handy zwei Spalten), sodass Text und Galerie zusammen in den Blick passen.
 - Die Galerie gilt im Editor als **ein Stück**: Ein Klick hinein wählt sie aus, statt den Cursor zwischen die Bilder zu setzen. Steht sie am Ende der Seite, entsteht hinter ihr automatisch ein leerer Absatz als Schreibplatz; beim Speichern verschwindet er wieder, falls er leer ist. Gespeichert wird also genau das, was auch im Frontend steht.
 - Grenzen per Filter `gallery_max_width` und `gallery_max_height` anpassbar.
+
+**Hinweis- und Aufklapp-Blöcke (Toolbar-Knopf „Hinweis-Block“, direkt hinter „Tabelle“)**
+- Ein Knopf mit vier Einträgen: **ℹ️ Hinweis** (blau), **💡 Tipp** (grün), **⚠️ Warnung** (orange) und **▸ Aufklapp-Block**.
+- Nach dem Einfügen ist der Platzhalter (`Dein Text …` bzw. `Überschrift`) **markiert** – einfach losschreiben, er verschwindet dabei. Beim Aufklapp-Block lässt sich zuerst die Überschrift tippen, der Text darunter kommt in den Kasten.
+- Gespeichert wird **reines HTML**: `div.ww-note` mit einer Klasse für die Art (`ww-note-info`, `ww-note-tip`, `ww-note-warning`) bzw. `details.ww-collapse` mit `summary`. Keine zweite Datenquelle, kein Skript nötig – der Inhalt bleibt lesbar, auch wenn ein Theme die Gestaltung nicht kennt.
+- Das **Symbol** zeichnet das Stylesheet (über `--ww-note-icon`), es steht nicht im Text. Damit bleibt der Inhalt sauber und die Deko lässt sich je Theme austauschen.
+- Steht der Cursor beim Einfügen schon in einem Hinweis- oder Aufklapp-Block, landet der neue Block **daneben** statt darin – so stapeln sich keine Hinweise ineinander.
+- **Farben** stehen in `assets/css/site.css` als `--ww-note-accent` und `--ww-note-bg` je Art; `body.dark-mode` hat eigene, hellere Töne. Der Aufklapp-Pfeil dreht sich beim Öffnen (entfällt bei `prefers-reduced-motion`), im Druck erscheint er nicht.
+- Gestaltung im Editor (`assets/css/editor.css`) und im Frontend (`assets/css/site.css`) sind bewusst gleich, damit man schon beim Schreiben sieht, was später auf der Seite steht.
 
 **Sicherheits-Härtung im Editor:** `sandbox_iframes`, `convert_unsafe_embeds`, `xss_sanitization` aktiv; `invalid_elements` blockt script/style/svg/form-Elemente usw. Details in `SECURITY.md`.
 

@@ -7,6 +7,30 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.26.5] – 2026-12-14
+
+### Neu
+
+- **Hinweis- und Aufklapp-Blöcke im Editor.** Neuer Knopf in der Toolbar,
+  direkt hinter „Tabelle“: Hinweis (blau), Tipp (grün), Warnung (orange) und
+  Aufklapp-Block. Der Platzhalter ist nach dem Einfügen markiert, sodass man
+  sofort losschreiben kann.
+- Gespeichert wird **reines HTML** (`div.ww-note` mit `ww-note-info`,
+  `ww-note-tip` oder `ww-note-warning`; `details.ww-collapse` mit `summary`).
+  Das Symbol zeichnet das Stylesheet, im Inhalt steht nur der Text. Gestaltung
+  in `assets/css/site.css` und `assets/css/editor.css`, inklusive dunkler
+  Farbwelt, `prefers-reduced-motion` und Druck.
+- Sprachtexte `note_*` in `lang/de.php` und `lang/en.php`, Konfiguration über
+  `features.notes` und `noteLabels` in `themes/default/admin/page_form.php`.
+
+### Behoben
+
+- Ein neuer Block landet nicht mehr **im** vorigen: Steht der Cursor schon in
+  einem Hinweis- oder Aufklapp-Block, wird der neue Block daneben gesetzt.
+- Die eigenen Toolbar-Symbole (Galerie, Hinweis-Block) wurden als gefüllte
+  Flächen gezeichnet, weil der Editor `fill: currentColor` auf das SVG setzt –
+  jede Form trägt jetzt `fill="none"`.
+
 ## [1.26.4] – 2026-12-14
 
 ### Geändert
