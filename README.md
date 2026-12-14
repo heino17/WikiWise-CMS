@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
 > [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.31.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.31.1 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Was WikiWise kann
 

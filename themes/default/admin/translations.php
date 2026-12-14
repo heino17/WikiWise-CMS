@@ -26,7 +26,7 @@ $lower = static function (string $value): string {
 
 <p class="pages-actions">
     <a class="btn secondary" href="<?= e(url('admin/pages')) ?>"><?= e(t('back_to_pages')) ?></a>
-    <a class="btn secondary" href="<?= e(url('admin/settings#tab-languages')) ?>">
+    <a class="btn secondary" href="<?= e(url('admin/settings#languages')) ?>">
         <?= e($fallbackEnabled ? t('translations_fallback_on') : t('translations_fallback_off')) ?>
     </a>
 </p>

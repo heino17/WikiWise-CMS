@@ -659,7 +659,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         }
 
         var initial = '';
-        var hash = (window.location.hash || '').replace(/^#/, '');
+        var hash = (window.location.hash || '').replace(/^#(?:tab-|panel-)?/, '');
         if (hash) initial = hash;
         if (!initial) {
             try { initial = sessionStorage.getItem(storageKey) || ''; } catch (e) {}
