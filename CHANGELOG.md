@@ -7,6 +7,24 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.29.0] – 2026-12-14
+
+### Neu
+
+- **„Angemeldet bleiben“ im Login.** Optionale Checkbox unter `/admin/login`
+  (standardmäßig abgewählt), umgesetzt per Split-Token (Selector + Validator)
+  in `data/remember.json` mit SHA-256-Hash, `HttpOnly`/`SameSite=Lax`-Cookie
+  (`wwcms_remember`, `Secure` bei HTTPS, begrenzt auf den Installationsordner)
+  und automatischer Token-Rotation bei Wiederanmeldung.
+- **Verwaltung unter „Sicherheit“ (`/admin/security`).** Einstellbare Dauer in
+  Tagen (`0`–`365`, Standard `30`; `0` blendet die Option im Login aus und
+  meldet bestehende Geräte ab), Anzeige der aktiven gemerkten Geräte und
+  Knopf **„Alle gemerkten Geräte abmelden“**.
+- Abmelden löscht das aktuelle Gerät; Passwortwechsel, Sperrung oder Löschen
+  eines Benutzers widerrufen sofort alle gemerkten Geräte dieses Kontos.
+  `data/remember.json` ist wie `login-log.json` und `preview.json` von
+  Sicherungen und Demo-Exporten ausgenommen.
+
 ## [1.28.0] – 2026-12-14
 
 ### Neu
