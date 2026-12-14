@@ -251,9 +251,14 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
         <h2 id="files-preview-title" data-preview-title><?= e(t('files_preview_title')) ?></h2>
         <button type="button" class="ww-media-close" data-preview-close aria-label="<?= e(t('editor_media_close')) ?>">×</button>
     </div>
-    <div class="files-preview-body" data-preview-body></div>
+    <div class="files-preview-stage">
+        <button type="button" class="files-preview-nav files-preview-prev" data-preview-prev aria-label="<?= e(t('gallery_prev')) ?>" title="<?= e(t('gallery_prev')) ?>" hidden>‹</button>
+        <div class="files-preview-body" data-preview-body></div>
+        <button type="button" class="files-preview-nav files-preview-next" data-preview-next aria-label="<?= e(t('gallery_next')) ?>" title="<?= e(t('gallery_next')) ?>" hidden>›</button>
+    </div>
     <div class="files-preview-foot">
         <span class="files-preview-meta" data-preview-meta></span>
+        <span class="files-preview-count" data-preview-count hidden></span>
         <a class="files-preview-open" href="#" target="_blank" rel="noopener" data-preview-open><?= e(t('files_preview_new_tab')) ?></a>
     </div>
 </dialog>
@@ -357,9 +362,43 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
     const previewTitle = preview ? preview.querySelector('[data-preview-title]') : null;
     const previewBody = preview ? preview.querySelector('[data-preview-body]') : null;
     const previewMeta = preview ? preview.querySelector('[data-preview-meta]') : null;
+    const previewCount = preview ? preview.querySelector('[data-preview-count]') : null;
     const previewOpen = preview ? preview.querySelector('[data-preview-open]') : null;
     const previewClose = preview ? preview.querySelector('[data-preview-close]') : null;
+    const previewPrev = preview ? preview.querySelector('[data-preview-prev]') : null;
+    const previewNext = preview ? preview.querySelector('[data-preview-next]') : null;
     const inlineUnavailable = <?= json_encode(t('files_preview_inline_unavailable'), JSON_UNESCAPED_UNICODE) ?>;
+    let previewItems = [];
+    let previewIndex = -1;
+
+    function collectPreviewItems() {
+        const list = [];
+        document.querySelectorAll('[data-file-row]').forEach(function (row) {
+            if (row.hidden) return;
+            const trigger = row.querySelector('[data-preview-url]');
+            if (trigger) {
+                list.push(trigger);
+            }
+        });
+        return list;
+    }
+
+    function syncPreviewNav() {
+        const hasNav = previewItems.length > 1 && previewIndex >= 0;
+        if (preview) {
+            preview.classList.toggle('has-nav', hasNav);
+        }
+        if (previewPrev) {
+            previewPrev.hidden = !hasNav;
+        }
+        if (previewNext) {
+            previewNext.hidden = !hasNav;
+        }
+        if (previewCount) {
+            previewCount.hidden = !hasNav;
+            previewCount.textContent = hasNav ? (previewIndex + 1) + ' / ' + previewItems.length : '';
+        }
+    }
 
     function clearPreview() {
         if (previewBody) {
@@ -373,14 +412,10 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
         }
     }
 
-    function openPreview(trigger) {
+    function renderPreviewItem(trigger) {
         const url = trigger.dataset.previewUrl || '';
         const type = trigger.dataset.previewType || 'file';
         const name = trigger.dataset.previewName || '';
-        if (!preview || typeof preview.showModal !== 'function' || !previewBody) {
-            window.open(url, '_blank', 'noopener');
-            return;
-        }
 
         clearPreview();
         if (previewTitle) {
@@ -398,7 +433,6 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
             media = document.createElement('img');
             media.src = url;
             media.alt = name;
-            media.loading = 'lazy';
         } else if (type === 'video') {
             media = document.createElement('video');
             media.src = url;
@@ -438,7 +472,38 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
         }
 
         previewBody.append(media);
-        preview.showModal();
+        syncPreviewNav();
+    }
+
+    function openPreview(trigger) {
+        const url = trigger.dataset.previewUrl || '';
+        if (!preview || typeof preview.showModal !== 'function' || !previewBody) {
+            window.open(url, '_blank', 'noopener');
+            return;
+        }
+
+        previewItems = collectPreviewItems();
+        const row = trigger.closest('[data-file-row]');
+        const rowTrigger = row ? row.querySelector('[data-preview-url]') : trigger;
+        previewIndex = previewItems.indexOf(rowTrigger);
+        if (previewIndex < 0 && url) {
+            previewIndex = previewItems.findIndex(function (item) {
+                return (item.dataset.previewUrl || '') === url;
+            });
+        }
+
+        renderPreviewItem(trigger);
+        if (!preview.open) {
+            preview.showModal();
+        }
+    }
+
+    function stepPreview(delta) {
+        if (!preview || !preview.open || previewItems.length < 2 || previewIndex < 0) {
+            return;
+        }
+        previewIndex = (previewIndex + delta + previewItems.length) % previewItems.length;
+        renderPreviewItem(previewItems[previewIndex]);
     }
 
     document.querySelectorAll('[data-preview-url]').forEach(function (trigger) {
@@ -447,6 +512,12 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
             openPreview(trigger);
         });
     });
+    if (previewPrev) {
+        previewPrev.addEventListener('click', function () { stepPreview(-1); });
+    }
+    if (previewNext) {
+        previewNext.addEventListener('click', function () { stepPreview(1); });
+    }
     if (previewClose) {
         previewClose.addEventListener('click', closePreview);
     }
@@ -456,7 +527,25 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                 closePreview();
             }
         });
-        preview.addEventListener('close', clearPreview);
+        preview.addEventListener('keydown', function (event) {
+            if (!preview.open || previewItems.length < 2) return;
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
+            const tag = event.target && event.target.tagName ? event.target.tagName.toUpperCase() : '';
+            if (tag === 'AUDIO' || tag === 'VIDEO' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                stepPreview(-1);
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                stepPreview(1);
+            }
+        });
+        preview.addEventListener('close', function () {
+            previewItems = [];
+            previewIndex = -1;
+            syncPreviewNav();
+            clearPreview();
+        });
     }
 })();
 </script>
