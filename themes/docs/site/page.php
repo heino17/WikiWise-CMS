@@ -24,6 +24,7 @@ $isHomePage = ($currentSlug === $homeSlug || $currentSlug === 'home');
 ?>
 <div class="docs-shell" data-docs-shell>
     <article class="page docs-page">
+        <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
         <nav class="docs-breadcrumb" aria-label="Breadcrumb">
             <?php if (!$isHomePage): ?>
                 <a href="<?= e(url('/')) ?>"><?= e(t('home_breadcrumb')) ?></a>

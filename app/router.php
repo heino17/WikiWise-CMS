@@ -49,19 +49,19 @@ if ($path === '/lang/switch') {
     $pages = read_pages();
     $redirectSlug = null;
     if ($from !== '' && isset($pages[$from])) {
-        $translation = $pages[$from]['translations'][$to] ?? null;
-        // Nur auf eine Uebersetzung springen, die wirklich in der Zielsprache
-        // veroeffentlicht ist. Sonst landete man z. B. auf einer deutschen
-        // Seite, waehrend die Oberflaeche auf Englisch steht.
-        if (is_string($translation) && $translation !== ''
-            && isset($pages[$translation])
-            && (string)($pages[$translation]['lang'] ?? 'de') === $to
-            && page_is_published($pages[$translation])) {
-            $redirectSlug = $translation;
-        }
+        $redirectSlug = translation_target_for_lang($pages, $from, $to);
     }
     if ($redirectSlug === null) {
-        $redirectSlug = home_slug_for_lang($to);
+        if (translation_fallback_enabled() && $from !== '' && isset($pages[$from]) && page_is_published($pages[$from])) {
+            // Bei aktivem Sprach-Fallback bleibt der Besucher auf dem Inhalt
+            // und sieht die vorhandene Fassung samt Hinweis-Balken.
+            $redirectSlug = $from;
+        } else {
+            $redirectSlug = home_slug_for_lang($to, $pages);
+            if ($redirectSlug === null && translation_fallback_enabled()) {
+                $redirectSlug = home_slug_for_lang(translation_default_lang(), $pages);
+            }
+        }
     }
 
     // Gibt es in der Zielsprache keine Seite, bleibt die Sprache unveraendert.
@@ -388,6 +388,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
     }
     if ($sub === 'pages/preview') {
         handle_admin_page_preview_link();
+        exit;
+    }
+    if ($sub === 'translations') {
+        handle_admin_translations();
         exit;
     }
     if ($sub === 'tags') {
@@ -1079,6 +1083,21 @@ function handle_admin_tags_delete(): void
     redirect(url('admin/tags'));
 }
 
+function handle_admin_translations(): void
+{
+    $pages = read_pages();
+    $langs = translation_all_langs($pages);
+    $groups = translation_groups($pages, $langs);
+    $stats = translation_lang_stats($groups, $langs);
+    render(theme_path('admin', 'translations'), [
+        'settings' => read_settings(),
+        'langs' => $langs,
+        'groups' => $groups,
+        'stats' => $stats,
+        'fallback_enabled' => translation_fallback_enabled(),
+    ], theme_path('admin', 'layout'));
+}
+
 function handle_admin_page_form(): void
 {
     $slug = trim((string)($_GET['slug'] ?? ''));
@@ -1086,8 +1105,42 @@ function handle_admin_page_form(): void
     $page = null;
     if ($slug !== '' && isset($pages[$slug])) {
         $page = $pages[$slug];
+    } else {
+        // Direktstart aus der Uebersetzungs-Uebersicht (?lang=fr&translate_from=ueber-uns):
+        // Zielsprache und alle vorhandenen Verknuepfungen der Gruppe vorbelegen.
+        $prefillLang = trim((string)($_GET['lang'] ?? ''));
+        $fromSlug = trim((string)($_GET['translate_from'] ?? ''));
+        if ($prefillLang !== '' || ($fromSlug !== '' && isset($pages[$fromSlug]))) {
+            $prefillTranslations = [];
+            $source = ($fromSlug !== '' && isset($pages[$fromSlug]) && is_array($pages[$fromSlug])) ? $pages[$fromSlug] : null;
+            if ($source !== null) {
+                $srcLang = (string)($source['lang'] ?? translation_default_lang());
+                if ($srcLang !== '' && $srcLang !== $prefillLang) {
+                    $prefillTranslations[$srcLang] = $fromSlug;
+                }
+                foreach (translation_groups($pages) as $g) {
+                    if (isset($g['by_lang'][$srcLang]) && (string)($g['by_lang'][$srcLang]['slug'] ?? '') === $fromSlug) {
+                        foreach ($g['by_lang'] as $gl => $gp) {
+                            if ($gl !== $prefillLang && !empty($gp['slug'])) {
+                                $prefillTranslations[$gl] = (string)$gp['slug'];
+                            }
+                        }
+                        break;
+                    }
+                }
+            }
+            $page = [
+                'slug' => '',
+                'lang' => $prefillLang !== '' ? $prefillLang : translation_default_lang(),
+                'translations' => $prefillTranslations,
+                'show_in_header' => $source !== null ? !empty($source['show_in_header']) : false,
+                'show_in_sidebar' => $source !== null ? !empty($source['show_in_sidebar']) : false,
+                'show_in_footer' => $source !== null ? !empty($source['show_in_footer']) : false,
+                'order' => $source !== null ? (int)($source['order'] ?? 0) : 0,
+            ];
+        }
     }
-    $previewToken = $page !== null ? preview_token((string)($page['slug'] ?? '')) : '';
+    $previewToken = ($page !== null && !empty($page['slug'])) ? preview_token((string)$page['slug']) : '';
     render(theme_path('admin', 'page_form'), [
         'page' => $page,
         'pages' => $pages,
@@ -1943,6 +1996,7 @@ function handle_admin_settings_save(): void
     $settings['default_lang'] = $defaultLang;
     $settings['languages'] = $enabledLangs;
     $settings['show_lang_switcher'] = isset($_POST['show_lang_switcher']);
+    $settings['lang_fallback'] = isset($_POST['lang_fallback']);
 
     // Extras: Demo-Funktion ein-/ausschalten. Fehlt die Checkbox (Schalter
     // aus), verschwinden Export, Import und die Bibliothek aus dem Admin;

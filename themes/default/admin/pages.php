@@ -18,6 +18,7 @@ $lower = static function (string $value): string {
 <h1><?= e(t('pages')) ?></h1>
 <p class="pages-actions">
     <a class="btn" href="<?= e(url('admin/pages/new')) ?>"><?= e(t('new_page')) ?></a>
+    <a class="btn secondary" href="<?= e(url('admin/translations')) ?>"><?= e(t('translations_overview')) ?></a>
     <?php if ($hasTags): ?>
         <a class="btn secondary" href="<?= e(url('admin/tags')) ?>"><?= e(t('edit_tags')) ?></a>
     <?php endif; ?>

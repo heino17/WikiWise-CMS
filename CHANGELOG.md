@@ -7,6 +7,25 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.31.0] – 2026-12-14
+
+### Neu
+
+- **Übersetzungs-Übersicht (`/admin/translations`).** Eigene Verwaltungsseite
+  (erreichbar über den Knopf „Übersetzungen“ auf `/admin/pages`) für zwei bis
+  acht oder mehr Sprachen: oben klickbare Sprach-Karten mit Fortschrittsbalken,
+  darunter kompakte Badge-Zeilen je Seitengruppe (grün veröffentlicht,
+  sandfarben Entwurf/Geplant, gestrichelt `+ XX` zum direkten Neuanlegen mit
+  vorausgewählter Sprache und vorverknüpften Übersetzungen via
+  `?lang=…&translate_from=…`), Filter „Nur unvollständige“ und Suche.
+- **Sprach-Fallback im Frontend.** Optionaler Schalter **„Sprach-Fallback
+  aktivieren“** unter Einstellungen → Sprachen (`lang_fallback` in
+  `settings.json`). Fehlt eine Übersetzung, bleibt der Besucher beim
+  Sprachwechsel auf dem Inhalt und sieht die Fassung der Standardsprache mit
+  einem dezenten Hinweis-Balken, während Oberfläche und Menüs in der gewählten
+  Sprache bleiben. Noch unübersetzte Seiten der Standardsprache tauchen im Menü
+  mit einem dezenten Sprach-Kürzel (`DE`) als Fallback auf.
+
 ## [1.30.1] – 2026-12-14
 
 ### Geändert

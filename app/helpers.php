@@ -595,8 +595,9 @@ function menu_pages(string $area, ?string $lang = null): array
         }
     }
     $key = 'show_in_' . $area;
+    $allPages = read_pages();
     $items = [];
-    foreach (read_pages() as $slug => $p) {
+    foreach ($allPages as $slug => $p) {
         if (!page_is_published($p)) {
             continue;
         }
@@ -611,6 +612,9 @@ function menu_pages(string $area, ?string $lang = null): array
             $p['menu_label'] = $labels[$pageSlug];
         }
         $items[] = $p;
+    }
+    if (function_exists('translation_menu_fallback_pages')) {
+        $items = translation_menu_fallback_pages($area, (string)$lang, $items, $allPages, $labels);
     }
     usort($items, fn($a, $b) => ($a['order'] ?? 0) <=> ($b['order'] ?? 0));
     return $items;
@@ -749,7 +753,14 @@ function render_menu_tree(array $pages, ?string $parent, bool $admin = false, st
         } else {
             $html .= '<span class="menu-toggle-placeholder"></span>';
         }
-        $html .= '<a class="menu-title" href="' . e($href) . '">' . e($label) . '</a>';
+        $fallbackBadge = '';
+        if (!$admin && !empty($p['is_fallback'])) {
+            $fbCode = strtoupper((string)($p['fallback_lang'] ?? $p['lang'] ?? ''));
+            if ($fbCode !== '') {
+                $fallbackBadge = ' <span class="menu-lang-fallback" title="' . e(t('lang_fallback_menu_hint')) . '">' . e($fbCode) . '</span>';
+            }
+        }
+        $html .= '<a class="menu-title" href="' . e($href) . '">' . e($label) . $fallbackBadge . '</a>';
         $nested = render_menu_tree($pages, $slug, $admin, $activeSlug, $depth + 1, $collapsedByDefault);
         if ($nested !== '') {
             $html .= '<div class="menu-children">' . $nested . '</div>';

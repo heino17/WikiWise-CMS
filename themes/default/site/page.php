@@ -4,6 +4,7 @@ $showPageTitle = $titleMode === 'show'
     || ($titleMode !== 'hide' && (!isset($settings['show_page_title']) || !empty($settings['show_page_title'])));
 ?>
 <article class="page">
+    <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
     <?php if ($showPageTitle): ?>
         <h1><?= e($page['title'] ?? '') ?></h1>
     <?php endif; ?>
