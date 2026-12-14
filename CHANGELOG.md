@@ -7,6 +7,22 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.26.4] – 2026-12-14
+
+### Geändert
+
+- **Der Schatten in der Slideshow ist kleiner und leiser.** Er liegt jetzt
+  dicht am Foto (rund 6 Pixel Verlauf statt 26) und dunkelt deutlich weniger
+  ab – ein großes Foto wirkt damit aufgelegt statt aufgesetzt. Die Bildbreite
+  bleibt unverändert.
+
+### Behoben
+
+- **Keine harte Kante mehr an den Seiten.** War das Foto so breit wie die
+  Galerie, schnitt der Rand den Schatten links und rechts ab. Die Spur hat
+  jetzt rundum Platz dafür – der negative Außenabstand nimmt ihn dem Foto
+  wieder weg, sodass die Größe gleich bleibt.
+
 ## [1.26.3] – 2026-12-14
 
 ### Behoben
