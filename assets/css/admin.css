@@ -682,9 +682,12 @@ input[type="checkbox"], input[type="radio"] { width: auto; padding: 0; }
 
 /* Beschreibung fuer Suchmaschinen und beim Teilen: eine Zeile Text unter
    Titel und Schlagworten, mit Zeichenzaehler darunter. */
-.description-field-row { margin: 1rem 0; }
-.description-field-row label { display: block; }
-.description-field-row textarea {
+.description-field-row,
+.page-note-row { margin: 1rem 0; }
+.description-field-row label,
+.page-note-row label { display: block; }
+.description-field-row textarea,
+.page-note-row textarea {
     width: 100%;
     resize: vertical;
     min-height: 3.2rem;

@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.30.0] – 2026-12-14
+
+### Neu
+
+- **Interne Notiz pro Seite.** Im Seiten-Editor (`/admin/pages/edit`) liegt
+  zwischen dem Veröffentlichungs-Zeitplan und dem Vorschau-Link ein zweizeiliges
+  Feld **„Interne Notiz“** (`note` in `pages.json`, bis 1000 Zeichen). Es ist
+  ausschließlich im Admin sichtbar und erscheint nirgends auf der öffentlichen
+  Website.
+
 ## [1.29.2] – 2026-12-14
 
 ### Geändert
