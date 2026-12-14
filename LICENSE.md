@@ -25,4 +25,4 @@ SOFTWARE.
 ## Third-Party Components
 
 - **TinyMCE 6.8.5** (`assets/tinymce/`) — MIT License, Copyright (c) 2022 Ephox Corporation DBA Tiny Technologies, Inc. (full license text in [`assets/tinymce/license.txt`](assets/tinymce/license.txt); local security patches documented in [`assets/tinymce/PATCHES.md`](assets/tinymce/PATCHES.md)).
-- **TinyMCE 6 German language pack** (`assets/tinymce/langs/de.js`) — TinyMCE community language pack (MIT License).
+- **TinyMCE 6 language packs** (`assets/tinymce/langs/*.js`) — TinyMCE community language packs (MIT License).

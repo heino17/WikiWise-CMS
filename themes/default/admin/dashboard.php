@@ -37,7 +37,7 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
                 <?php
                 $parts = [];
                 foreach ($menuByLang as $l => $cnt) {
-                    $parts[] = strtoupper((string)$l) . ': ' . (int)$cnt;
+                    $parts[] = lang_short((string)$l) . ': ' . (int)$cnt;
                 }
                 echo e(implode(' · ', $parts));
                 ?>

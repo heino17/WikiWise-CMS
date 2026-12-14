@@ -151,6 +151,24 @@ function slugify(string $text): string
     if ($text === '') {
         return '';
     }
+    // Kyrillisch vor iconv sauber ins Lateinische uebertragen, da glibc/C-Locale
+    // sonst nicht-lateinische Buchstaben ersatzlos verwirft.
+    $text = strtr($text, [
+        'А' => 'A',  'Б' => 'B',  'В' => 'V',  'Г' => 'G',  'Д' => 'D',
+        'Е' => 'E',  'Ё' => 'Yo', 'Ж' => 'Zh', 'З' => 'Z',  'И' => 'I',
+        'Й' => 'Y',  'К' => 'K',  'Л' => 'L',  'М' => 'M',  'Н' => 'N',
+        'О' => 'O',  'П' => 'P',  'Р' => 'R',  'С' => 'S',  'Т' => 'T',
+        'У' => 'U',  'Ф' => 'F',  'Х' => 'Kh', 'Ц' => 'Ts', 'Ч' => 'Ch',
+        'Ш' => 'Sh', 'Щ' => 'Shch','Ъ' => '',  'Ы' => 'Y',  'Ь' => '',
+        'Э' => 'E',  'Ю' => 'Yu', 'Я' => 'Ya',
+        'а' => 'a',  'б' => 'b',  'в' => 'v',  'г' => 'g',  'д' => 'd',
+        'е' => 'e',  'ё' => 'yo', 'ж' => 'zh', 'з' => 'z',  'и' => 'i',
+        'й' => 'y',  'к' => 'k',  'л' => 'l',  'м' => 'm',  'н' => 'n',
+        'о' => 'o',  'п' => 'p',  'р' => 'r',  'с' => 's',  'т' => 't',
+        'у' => 'u',  'ф' => 'f',  'х' => 'kh', 'ц' => 'ts', 'ч' => 'ch',
+        'ш' => 'sh', 'щ' => 'shch','ъ' => '',  'ы' => 'y',  'ь' => '',
+        'э' => 'e',  'ю' => 'yu', 'я' => 'ya',
+    ]);
     if (function_exists('iconv')) {
         $converted = @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $text);
         if ($converted !== false) {
@@ -755,7 +773,8 @@ function render_menu_tree(array $pages, ?string $parent, bool $admin = false, st
         }
         $fallbackBadge = '';
         if (!$admin && !empty($p['is_fallback'])) {
-            $fbCode = strtoupper((string)($p['fallback_lang'] ?? $p['lang'] ?? ''));
+            $fbRaw = (string)($p['fallback_lang'] ?? $p['lang'] ?? '');
+            $fbCode = function_exists('lang_short') ? lang_short($fbRaw) : strtoupper($fbRaw);
             if ($fbCode !== '') {
                 $fallbackBadge = ' <span class="menu-lang-fallback" title="' . e(t('lang_fallback_menu_hint')) . '">' . e($fbCode) . '</span>';
             }
@@ -918,9 +937,9 @@ function installed_langs(): array
     if (empty($langs)) {
         return ['de', 'en'];
     }
-    // Bekannte Kernsprachen in vertrauter Reihenfolge voranstellen.
+    // Bekannte Kernsprachen in fester Reihenfolge voranstellen.
     $ordered = [];
-    foreach (['de', 'en'] as $preferred) {
+    foreach (['de', 'en', 'ru', 'es', 'fr', 'ja', 'ko', 'zh-CN'] as $preferred) {
         if (in_array($preferred, $langs, true)) {
             $ordered[] = $preferred;
         }
@@ -937,10 +956,64 @@ function installed_langs(): array
 function lang_label(string $code): string
 {
     $labels = [
-        'de' => '🇩🇪 Deutsch',
-        'en' => '🇺🇸 American',
+        'de'    => '🇩🇪 Deutsch',
+        'en'    => '🇺🇸 American',
+        'ru'    => '🇷🇺 Русский',
+        'es'    => '🇪🇸 Español',
+        'fr'    => '🇫🇷 Français',
+        'ja'    => '🇯🇵 日本語',
+        'ko'    => '🇰🇷 한국어',
+        'zh-CN' => '🇨🇳 简体中文',
     ];
     return $labels[$code] ?? strtoupper($code);
+}
+
+/** Flaggen-Emoji je Sprache (fuer kompakte Tabellen-Spalten). */
+function lang_flag(string $code): string
+{
+    $flags = [
+        'de'    => '🇩🇪',
+        'en'    => '🇺🇸',
+        'ru'    => '🇷🇺',
+        'es'    => '🇪🇸',
+        'fr'    => '🇫🇷',
+        'ja'    => '🇯🇵',
+        'ko'    => '🇰🇷',
+        'zh-CN' => '🇨🇳',
+    ];
+    return $flags[$code] ?? lang_short($code);
+}
+
+/** Sprachname ohne Flagge (z. B. fuer Sortierung, Tooltips, aria-label). */
+function lang_name(string $code): string
+{
+    $names = [
+        'de'    => 'Deutsch',
+        'en'    => 'American',
+        'ru'    => 'Русский',
+        'es'    => 'Español',
+        'fr'    => 'Français',
+        'ja'    => '日本語',
+        'ko'    => '한국어',
+        'zh-CN' => '简体中文',
+    ];
+    return $names[$code] ?? lang_short($code);
+}
+
+/** Kurzes Sprach-Kuerzel fuer Badges (zeigt bei Englisch bewusst US statt EN). */
+function lang_short(string $code): string
+{
+    $short = [
+        'de'    => 'DE',
+        'en'    => 'US',
+        'ru'    => 'RU',
+        'es'    => 'ES',
+        'fr'    => 'FR',
+        'ja'    => 'JP',
+        'ko'    => 'KR',
+        'zh-CN' => 'zh-CN',
+    ];
+    return $short[$code] ?? strtoupper($code);
 }
 
 function available_langs(): array
@@ -952,17 +1025,18 @@ function available_langs(): array
         $default = $installed[0] ?? 'de';
     }
     $raw = $settings['languages'] ?? $installed;
-    $langs = [];
+    $enabled = [];
     if (is_array($raw)) {
         foreach ($raw as $l) {
-            $l = (string)$l;
-            if (in_array($l, $installed, true) && !in_array($l, $langs, true)) {
-                $langs[] = $l;
-            }
+            $enabled[(string)$l] = true;
         }
     }
-    if (!in_array($default, $langs, true)) {
-        array_unshift($langs, $default);
+    $enabled[$default] = true;
+    $langs = [];
+    foreach ($installed as $l) {
+        if (isset($enabled[$l])) {
+            $langs[] = $l;
+        }
     }
     return $langs;
 }

@@ -38,10 +38,10 @@ $lower = static function (string $value): string {
 <?php else: ?>
     <div class="trans-lang-grid" role="group" aria-label="<?= e(t('translations_filter_by_lang')) ?>">
         <?php foreach ($langs as $code): ?>
-            <?php $st = $stats[$code] ?? ['code' => $code, 'label' => strtoupper($code), 'is_default' => false, 'total' => 0, 'published' => 0, 'missing' => 0, 'draft' => 0, 'incomplete' => 0, 'percent' => 100]; ?>
+            <?php $st = $stats[$code] ?? ['code' => $code, 'label' => lang_short($code), 'is_default' => false, 'total' => 0, 'published' => 0, 'missing' => 0, 'draft' => 0, 'incomplete' => 0, 'percent' => 100]; ?>
             <button type="button" class="trans-lang-card" data-trans-lang="<?= e($code) ?>" aria-pressed="false">
                 <span class="trans-lang-head">
-                    <strong><?= e(strtoupper($code)) ?></strong>
+                    <strong><?= e(lang_short($code)) ?></strong>
                     <span><?= (int)$st['percent'] ?> %</span>
                 </span>
                 <span class="trans-lang-name"><?= e((string)$st['label']) ?></span>
@@ -106,7 +106,7 @@ $lower = static function (string $value): string {
                 <div class="trans-badges">
                     <?php foreach ($langs as $code): ?>
                         <?php
-                        $codeUpper = strtoupper($code);
+                        $codeUpper = lang_short($code);
                         $langName = function_exists('lang_label') ? lang_label($code) : $codeUpper;
                         if (isset($byLang[$code])) {
                             $lp = $byLang[$code];

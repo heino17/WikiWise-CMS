@@ -1,6 +1,4 @@
 <?php
-$pageLangFlags = ['de' => '🇩🇪', 'en' => '🇺🇸'];
-$pageLangNames = ['de' => 'Deutsch', 'en' => 'American'];
 $homeSlug = (string)($settings['home_slug'] ?? '');
 $pageCount = count($pages ?? []);
 $hasTags = !empty(all_page_tags($pages ?? []));
@@ -52,7 +50,7 @@ $lower = static function (string $value): string {
         <?php foreach (($pages ?? []) as $slug => $p): ?>
         <?php
         $pageLang = (string)($p['lang'] ?? 'de');
-        $pageLangName = $pageLangNames[$pageLang] ?? $pageLang;
+        $pageLangName = lang_name($pageLang);
         $pageTitle = (string)($p['title'] ?? $slug);
         $statusLabel = page_status_label($p);
         $statusNote = page_status_note($p);
@@ -89,7 +87,7 @@ $lower = static function (string $value): string {
                 </span>
             </td>
             <td data-label="<?= e(t('slug')) ?>"><?= e($slug) ?></td>
-            <td class="page-lang" data-label="<?= e(t('language')) ?>"><span title="<?= e($pageLangName) ?>" aria-label="<?= e($pageLangName) ?>"><?= $pageLangFlags[$pageLang] ?? '' ?></span></td>
+            <td class="page-lang" data-label="<?= e(t('language')) ?>"><span title="<?= e($pageLangName) ?>" aria-label="<?= e($pageLangName) ?>"><?= e(lang_flag($pageLang)) ?></span></td>
             <td data-label="<?= e(t('status')) ?>">
                 <span class="status-pill <?= page_schedule_state($p)['pending'] ? 'is-scheduled' : (page_schedule_state($p)['expired'] ? 'is-expired' : '') ?>"><?= e($statusLabel) ?></span>
                 <?php if ($statusNote !== ''): ?>

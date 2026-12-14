@@ -47,12 +47,21 @@ function contact_enabled(): bool
 }
 
 /**
- * Slug je Sprache: Deutsch bekommt `kontakt`, alles andere `contact`. Kuenftige
- * Sprachen landen damit automatisch auf dem englischen Slug.
+ * Slug je Sprache fuer die automatische Kontaktseite.
  */
 function contact_slug_for_lang(string $lang): string
 {
-    return $lang === 'de' ? 'kontakt' : 'contact';
+    $slugs = [
+        'de'    => 'kontakt',
+        'en'    => 'contact',
+        'ru'    => 'kontakty',
+        'es'    => 'contacto',
+        'fr'    => 'contact-fr',
+        'ja'    => 'contact-jp',
+        'ko'    => 'contact-kr',
+        'zh-CN' => 'contact-zh',
+    ];
+    return $slugs[$lang] ?? 'contact';
 }
 
 /** Alle Seiten mit dem Kontakt-Marker, Schluessel ist der Slug. */
@@ -80,7 +89,16 @@ function contact_page_for_lang(string $lang, array $pages = []): ?array
 
 function contact_page_title(string $lang): string
 {
-    $titles = ['de' => 'Kontakt', 'en' => 'Contact'];
+    $titles = [
+        'de'    => 'Kontakt',
+        'en'    => 'Contact',
+        'ru'    => 'Контакты',
+        'es'    => 'Contacto',
+        'fr'    => 'Contact',
+        'ja'    => 'お問い合わせ',
+        'ko'    => '문의하기',
+        'zh-CN' => '联系我们',
+    ];
     if (isset($titles[$lang])) {
         return $titles[$lang];
     }

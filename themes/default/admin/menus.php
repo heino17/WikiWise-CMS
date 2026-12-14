@@ -9,7 +9,6 @@ foreach ($pages as $p) {
         $treeLangs[] = $pLang;
     }
 }
-$langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
 ?>
 <h1><?= e(t('menus')) ?></h1>
 <p class="hint"><?= e(t('menus_hint')) ?></p>
@@ -25,7 +24,7 @@ $langLabels = ['de' => '🇩🇪 Deutsch', 'en' => '🇺🇸 American'];
         <select id="tree-lang-filter" class="tree-lang-filter" data-tree-lang-filter>
             <option value=""><?= e(t('tree_lang_all')) ?></option>
             <?php foreach ($treeLangs as $l): ?>
-                <option value="<?= e($l) ?>"><?= e($langLabels[$l] ?? strtoupper($l)) ?></option>
+                <option value="<?= e($l) ?>"><?= e(lang_label($l)) ?></option>
             <?php endforeach; ?>
         </select>
     </div>
