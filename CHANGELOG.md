@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.41.2] – 2026-12-14
+
+### Geändert
+
+- **Sitemap-Block auf `/admin/pages`:** Zeigt neben dem Datum jetzt auch die Uhrzeit (`d.m.Y H:i`) der jüngsten veröffentlichten Änderung an.
+
 ## [1.41.1] – 2026-12-14
 
 ### Geändert
