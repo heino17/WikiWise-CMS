@@ -1096,11 +1096,11 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
     return implode('; ', $parts);
 }
 
-function home_slug_for_lang(string $lang): ?string
+function home_slug_for_lang(string $lang, ?array $pages = null): ?string
 {
     $settings = function_exists('read_settings') ? read_settings() : [];
     $home = (string)($settings['home_slug'] ?? 'home');
-    $pages = read_pages();
+    $pages = $pages ?? read_pages();
     if (isset($pages[$home]) && (string)($pages[$home]['lang'] ?? 'de') === $lang && page_is_published($pages[$home])) {
         return $home;
     }

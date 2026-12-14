@@ -218,7 +218,15 @@ if (!users_exist()) {
 // auch dann erreichbar sein, wenn sie "alles sperren" meldet.
 if ($path === '/robots.txt') {
     header('Content-Type: text/plain; charset=utf-8');
+    seo_cache_headers();
     echo seo_robots_txt();
+    exit;
+}
+
+// sitemap.xml: alle veroeffentlichten Seiten, bei jedem Abruf frisch gebaut.
+// Bewusst vor der Offline-Sperre, damit sie auch dann antwortet (dann leer).
+if ($path === '/sitemap.xml') {
+    seo_send_sitemap();
     exit;
 }
 
@@ -860,11 +868,22 @@ function dashboard_data(): array
 function handle_admin_pages_list(): void
 {
     $pages = read_pages();
+    $sitemapEntries = seo_sitemap_entries($pages);
+    $sitemapStamp = 0;
+    foreach ($sitemapEntries as $entry) {
+        $stamp = $entry['lastmod'] !== null ? (int)strtotime((string)$entry['lastmod']) : 0;
+        if ($stamp > $sitemapStamp) {
+            $sitemapStamp = $stamp;
+        }
+    }
     render(theme_path('admin', 'pages'), [
         'pages' => $pages,
         'settings' => read_settings(),
         'menus' => read_menus(),
         'redirects' => read_redirects(),
+        'sitemapUrl' => url('sitemap.xml'),
+        'sitemapCount' => count($sitemapEntries),
+        'sitemapStamp' => $sitemapStamp > 0 ? $sitemapStamp : null,
     ], theme_path('admin', 'layout'));
 }
 
