@@ -7,6 +7,22 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.38.0] – 2026-12-14
+
+### Hinzugefügt
+
+- **Mehrsprachigkeit (Vereinfachtes Chinesisch `zh-CN`):**
+  - Vollständige chinesische Sprachdatei `lang/zh-CN.php` (774 Schlüssel,
+    0 Duplikate) für Admin-Oberfläche, Installer, Login, Editor, Galerie,
+    Kontaktformular, Suche, Sicherheit, Sicherungen, Demo-Daten, Menüs,
+    404-Seite und Übersetzungs-Übersicht.
+  - Lokales TinyMCE-Sprachpaket `assets/tinymce/langs/zh_CN.js` (self-hosted,
+    automatisch aktiv bei ausgewählter Admin-Sprache `zh-CN`).
+  - Chinesische Metadaten (`🇨🇳 简体中文` / `zh-CN`), Kontaktseite
+    (`/contact-zh`, „联系我们“) und `og:locale` (`zh_CN`).
+  - Damit sind alle 8 Zielsprachen (`🇩🇪 DE`, `🇺🇸 US`, `🇷🇺 RU`, `🇪🇸 ES`,
+    `🇫🇷 FR`, `🇯🇵 JP`, `🇰🇷 KR`, `🇨🇳 zh-CN`) vollständig enthalten.
+
 ## [1.37.1] – 2026-12-14
 
 ### Behoben
