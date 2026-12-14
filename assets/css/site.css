@@ -299,10 +299,10 @@ body.sidebar-drawer-open { overflow: hidden; }
 /* Auf dunklem Grund verschwindet ein schwarzer Schatten. Dort zeichnet eine
    feine helle Kante die Bildgrenze, darunter ein tieferer Schatten. */
 body.dark-mode .ww-gallery {
-    --ww-gallery-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 2px 10px rgba(0, 0, 0, .45);
-    --ww-gallery-shadow-hover: 0 0 0 1px rgba(255, 255, 255, .12), 0 6px 20px rgba(0, 0, 0, .55);
-    --ww-gallery-drop: drop-shadow(0 0 1px rgba(255, 255, 255, .26)) drop-shadow(0 2px 9px rgba(0, 0, 0, .70));
-    --ww-gallery-drop-hover: drop-shadow(0 0 1px rgba(255, 255, 255, .32)) drop-shadow(0 3px 11px rgba(0, 0, 0, .78));
+    --ww-gallery-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 4px 16px rgba(0, 0, 0, .32);
+    --ww-gallery-shadow-hover: 0 0 0 1px rgba(255, 255, 255, .10), 0 8px 24px rgba(0, 0, 0, .40);
+    --ww-gallery-drop: drop-shadow(0 0 1px rgba(255, 255, 255, .16)) drop-shadow(0 3px 13px rgba(0, 0, 0, .42));
+    --ww-gallery-drop-hover: drop-shadow(0 0 1px rgba(255, 255, 255, .22)) drop-shadow(0 5px 16px rgba(0, 0, 0, .50));
 }
 .ww-gallery[data-mode="grid"] {
     display: grid;

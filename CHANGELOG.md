@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.31.3] – 2026-12-14
+
+### Geändert
+
+- **Bildergalerie (Dark Mode):** Schlagschatten für Raster und Slideshow in
+  `body.dark-mode .ww-gallery` dezenter und weicher abgestimmt (niedrigere
+  Deckkraft, größerer Weichzeichner, dezentere helle Haarlinie).
+
 ## [1.31.2] – 2026-12-14
 
 ### Behoben
