@@ -8,6 +8,10 @@
     background: var(--bg-secondary, rgba(128, 128, 128, .05));
     box-sizing: border-box;
 }
+.auth-box .ww-puzzle {
+    margin-left: auto;
+    margin-right: auto;
+}
 .ww-puzzle.is-invalid {
     border-color: #c0392b;
 }
