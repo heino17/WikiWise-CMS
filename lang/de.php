@@ -384,7 +384,7 @@ return [
     'security_col_user' => 'Benutzername',
     'security_col_ip' => 'IP-Kennung',
     'security_col_agent' => 'Browser',
-    'security_result_ok' => 'Angemeldet',
+    'security_result_ok' => 'Login erfolgreich',
     'security_result_fail' => 'Fehlversuch',
     'security_result_locked' => 'Konto gesperrt',
     'security_result_blocked' => 'Abgewiesen',
