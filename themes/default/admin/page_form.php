@@ -189,9 +189,11 @@ $defaultEditorConfig = [
     'linkLabels' => $editorLangLabels,
     'defaultLang' => $defaultLang,
     'mediaItems' => $editorMediaItems,
-    // Galerie: eigener Dialog mit Bildverkleinerung im Browser. Die Grenzen
-    // stehen in app/gallery.php und koennen per Filter angepasst werden.
+    // Galerie: eigener Dialog mit Bildverkleinerung im Browser und eigenen
+    // Ordnern unter data/uploads/gallery/.
     'galleryUrl' => url('admin/gallery/upload'),
+    'galleryFolderCreateUrl' => url('admin/gallery/folder/create'),
+    'galleryCatalog' => gallery_catalog(),
     'galleryMaxWidth' => gallery_max_width(),
     'galleryMaxHeight' => gallery_max_height(),
     'galleryLabels' => [
@@ -209,6 +211,10 @@ $defaultEditorConfig = [
         'move_up' => t('gallery_move_up'),
         'move_down' => t('gallery_move_down'),
         'remove' => t('gallery_remove'),
+        'folder_root' => t('gallery_folder_root'),
+        'folder_created' => t('gallery_folder_created'),
+        'folder_empty' => t('gallery_folder_empty'),
+        'add_all_done' => t('gallery_add_all_done'),
     ],
     'uploadUrl' => url('admin/upload') . '?ajax=1',
     'csrf' => csrf_token(),

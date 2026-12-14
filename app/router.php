@@ -505,12 +505,28 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         gallery_handle_upload();
         exit;
     }
+    if ($sub === 'gallery/folder/create') {
+        gallery_handle_folder_create();
+        exit;
+    }
     if ($sub === 'files') {
         handle_admin_files();
         exit;
     }
     if ($sub === 'files/upload') {
         handle_admin_files_upload();
+        exit;
+    }
+    if ($sub === 'files/gallery/folder-create') {
+        handle_admin_files_gallery_folder_create();
+        exit;
+    }
+    if ($sub === 'files/gallery/folder-delete') {
+        handle_admin_files_gallery_folder_delete();
+        exit;
+    }
+    if ($sub === 'files/gallery/delete') {
+        handle_admin_files_gallery_delete();
         exit;
     }
     if ($sub === 'size/refresh') {
@@ -2487,11 +2503,87 @@ function admin_files_store(array $file, array $config): array
 function handle_admin_files(): void
 {
     require_role('admin');
+    $tab = (string)($_GET['tab'] ?? '') === 'gallery' ? 'gallery' : 'files';
+    $galleryFolders = gallery_list_folders();
+    $galleryTotal = 0;
+    $validFolderNames = [];
+    foreach ($galleryFolders as $gf) {
+        $galleryTotal += (int)$gf['count'];
+        $validFolderNames[] = (string)$gf['name'];
+    }
+    $activeFolder = trim((string)($_GET['folder'] ?? ''));
+    if (!in_array($activeFolder, $validFolderNames, true)) {
+        $activeFolder = '';
+    }
+    $galleryImages = $tab === 'gallery' ? gallery_list_images($activeFolder) : [];
+
     render(theme_path('admin', 'files'), [
         'settings' => read_settings(),
         'files' => admin_files_entries(),
         'config' => admin_files_config(),
+        'activeTab' => $tab,
+        'galleryFolders' => $galleryFolders,
+        'galleryTotal' => $galleryTotal,
+        'activeGalleryFolder' => $activeFolder,
+        'galleryImages' => $galleryImages,
     ], theme_path('admin', 'layout'));
+}
+
+function handle_admin_files_gallery_folder_create(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/files') . '?tab=gallery');
+        return;
+    }
+    require_csrf();
+    $res = gallery_create_folder((string)($_POST['name'] ?? ''));
+    if (empty($res['ok'])) {
+        flash('error', (string)($res['error'] ?? t('save_failed')));
+        redirect(url('admin/files') . '?tab=gallery');
+        return;
+    }
+    $folder = (string)$res['folder'];
+    flash('success', str_replace('{name}', $folder, t('gallery_folder_created')));
+    redirect(url('admin/files') . '?tab=gallery&folder=' . rawurlencode($folder));
+}
+
+function handle_admin_files_gallery_folder_delete(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/files') . '?tab=gallery');
+        return;
+    }
+    require_csrf();
+    $folder = trim((string)($_POST['folder'] ?? ''));
+    $res = gallery_delete_folder($folder);
+    if (empty($res['ok'])) {
+        flash('error', (string)($res['error'] ?? t('gallery_folder_delete_failed')));
+        redirect(url('admin/files') . '?tab=gallery&folder=' . rawurlencode($folder));
+        return;
+    }
+    flash('success', sprintf(t('gallery_folder_deleted'), $folder, (int)($res['deleted_files'] ?? 0)));
+    redirect(url('admin/files') . '?tab=gallery');
+}
+
+function handle_admin_files_gallery_delete(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/files') . '?tab=gallery');
+        return;
+    }
+    require_csrf();
+    $folder = trim((string)($_POST['folder'] ?? ''));
+    $name = basename((string)($_POST['name'] ?? ''));
+    if (gallery_delete_image($folder, $name)) {
+        flash('success', t('files_deleted') . ' ' . $name);
+    } else {
+        flash('error', t('files_delete_failed'));
+    }
+    $qs = '?tab=gallery' . ($folder !== '' ? '&folder=' . rawurlencode($folder) : '');
+    redirect(url('admin/files') . $qs);
 }
 
 function handle_admin_files_upload(): void

@@ -250,24 +250,40 @@ function demo_write_zip(string $zipPath, ?string &$error = null): bool
         }
     }
 
-    // Uploads komplett, aber ohne die schuetzende .htaccess und ohne Dotfiles.
+    // Uploads komplett (inkl. Unterordner wie gallery/), aber ohne .htaccess und Dotfiles.
     $uploads = DATA_DIR . '/uploads';
     if (is_dir($uploads)) {
-        $entries = scandir($uploads) ?: [];
-        foreach ($entries as $entry) {
-            if ($entry === '' || $entry[0] === '.') {
-                continue;
+        $walkUploads = static function (string $dir, string $relPrefix) use (&$walkUploads, $zip, $zipPath, &$error): bool {
+            $entries = scandir($dir) ?: [];
+            foreach ($entries as $entry) {
+                if ($entry === '' || $entry[0] === '.') {
+                    continue;
+                }
+                $path = $dir . '/' . $entry;
+                if (is_link($path)) {
+                    continue;
+                }
+                $rel = $relPrefix === '' ? $entry : ($relPrefix . '/' . $entry);
+                if (is_dir($path)) {
+                    if (!$walkUploads($path, $rel)) {
+                        return false;
+                    }
+                    continue;
+                }
+                if (!is_file($path)) {
+                    continue;
+                }
+                if (!$zip->addFile($path, 'uploads/' . $rel)) {
+                    @$zip->close();
+                    @unlink($zipPath);
+                    $error = 'zip_write';
+                    return false;
+                }
             }
-            $path = $uploads . '/' . $entry;
-            if (!is_file($path) || is_link($path)) {
-                continue;
-            }
-            if (!$zip->addFile($path, 'uploads/' . $entry)) {
-                @$zip->close();
-                @unlink($zipPath);
-                $error = 'zip_write';
-                return false;
-            }
+            return true;
+        };
+        if (!$walkUploads($uploads, '')) {
+            return false;
         }
     }
 

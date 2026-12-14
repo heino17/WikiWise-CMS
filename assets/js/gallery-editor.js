@@ -26,6 +26,16 @@
     var colsWrap = dialog.querySelector('[data-gallery-cols-wrap]');
     var intervalWrap = dialog.querySelector('[data-gallery-interval-wrap]');
     var insertButton = dialog.querySelector('[data-gallery-insert]');
+    var folderSelect = dialog.querySelector('[data-gallery-folder]');
+    var folderToggle = dialog.querySelector('[data-gallery-folder-toggle]');
+    var folderNewWrap = dialog.querySelector('[data-gallery-folder-new-wrap]');
+    var folderInput = dialog.querySelector('[data-gallery-folder-input]');
+    var folderCreateBtn = dialog.querySelector('[data-gallery-folder-create]');
+    var libraryGrid = dialog.querySelector('[data-gallery-library-grid]');
+    var libraryCount = dialog.querySelector('[data-gallery-library-count]');
+    var libraryEmpty = dialog.querySelector('[data-gallery-library-empty]');
+    var libraryActions = dialog.querySelector('[data-gallery-library-actions]');
+    var addAllBtn = dialog.querySelector('[data-gallery-add-all]');
 
     var MAX_WIDTH = Number(cfg.galleryMaxWidth || 1920);
     var MAX_HEIGHT = Number(cfg.galleryMaxHeight || 1080);
@@ -33,6 +43,13 @@
     // Neukodieren heisst keine sichtbaren Qualitaetsverluste.
     var KEEP_BYTES = 420 * 1024;
     var labels = cfg.galleryLabels || {};
+
+    var rawCatalog = cfg.galleryCatalog || {};
+    var catalog = {
+        folders: Array.isArray(rawCatalog.folders) ? rawCatalog.folders.slice() : [{ name: '', count: 0 }],
+        images: Array.isArray(rawCatalog.images) ? rawCatalog.images.slice() : []
+    };
+    var activeFolder = '';
 
     var items = [];
     var editor = null;
@@ -260,6 +277,7 @@
         endpoint += (endpoint.indexOf('?') === -1 ? '?' : '&') + 'ajax=1';
         var data = new FormData();
         data.append('file', new File([prepared.blob], prepared.name, { type: prepared.blob.type || 'application/octet-stream' }));
+        data.append('folder', activeFolder || '');
         data.append('csrf', cfg.csrf || '');
         data.append('ajax', '1');
 
@@ -585,6 +603,7 @@
                     bytes: uploaded.bytes,
                     shrunk: prepared.shrunk || !!uploaded.resized
                 };
+                rememberUploadedInCatalog(uploaded);
                 if (addItem(entry)) {
                     added++;
                     lastUrl = entry.url;
@@ -671,6 +690,203 @@
         return html;
     }
 
+    function imagesInFolder(folder) {
+        var target = String(folder || '');
+        return catalog.images.filter(function (img) {
+            return String(img.folder || '') === target;
+        });
+    }
+
+    function ensureFolderEntry(name) {
+        var target = String(name || '');
+        var exists_ = catalog.folders.some(function (f) { return String(f.name || '') === target; });
+        if (!exists_) {
+            catalog.folders.push({ name: target, count: 0 });
+        }
+    }
+
+    function recountFolders() {
+        catalog.folders.forEach(function (f) {
+            f.count = imagesInFolder(f.name).length;
+        });
+    }
+
+    function renderFolderSelect() {
+        if (!folderSelect) {
+            return;
+        }
+        recountFolders();
+        folderSelect.innerHTML = '';
+        catalog.folders.forEach(function (f) {
+            var opt = document.createElement('option');
+            var name = String(f.name || '');
+            opt.value = name;
+            opt.textContent = (name === '' ? label('folder_root', 'Allgemein (gallery/)') : name) + ' (' + f.count + ')';
+            if (name === activeFolder) {
+                opt.selected = true;
+            }
+            folderSelect.appendChild(opt);
+        });
+    }
+
+    function renderLibrary() {
+        var imgs = imagesInFolder(activeFolder);
+        if (libraryCount) {
+            libraryCount.textContent = String(imgs.length);
+        }
+        if (libraryEmpty) {
+            libraryEmpty.hidden = imgs.length > 0;
+        }
+        if (libraryActions) {
+            libraryActions.hidden = imgs.length === 0;
+        }
+        if (!libraryGrid) {
+            return;
+        }
+        libraryGrid.innerHTML = '';
+        imgs.forEach(function (img) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ww-gallery-library-item';
+            btn.setAttribute('data-gallery-library', '');
+            btn.setAttribute('data-url', img.url || '');
+            btn.setAttribute('data-name', img.name || '');
+            btn.setAttribute('data-bytes', String(Number(img.size || img.bytes || 0)));
+            btn.title = img.name || '';
+            var el = document.createElement('img');
+            el.src = img.url || '';
+            el.alt = '';
+            el.loading = 'lazy';
+            btn.appendChild(el);
+            libraryGrid.appendChild(btn);
+        });
+    }
+
+    function rememberUploadedInCatalog(uploaded) {
+        if (!uploaded || !uploaded.location) {
+            return;
+        }
+        var folder = String(uploaded.folder || activeFolder || '');
+        ensureFolderEntry(folder);
+        var duplicate = catalog.images.some(function (img) {
+            return img.url === uploaded.location;
+        });
+        if (!duplicate) {
+            catalog.images.unshift({
+                name: uploaded.name || '',
+                folder: folder,
+                url: uploaded.location,
+                size: Number(uploaded.bytes) || 0
+            });
+        }
+        renderFolderSelect();
+        renderLibrary();
+    }
+
+    function detectFolderFromItems() {
+        for (var i = 0; i < items.length; i++) {
+            var m = String(items[i].url || '').match(/\/data\/uploads\/gallery\/(?:([^\/]+)\/)?[^\/]+$/);
+            if (m) {
+                var f = m[1] ? decodeURIComponent(m[1]) : '';
+                if (catalog.folders.some(function (entry) { return String(entry.name || '') === f; })) {
+                    return f;
+                }
+            }
+        }
+        return null;
+    }
+
+    async function createFolder() {
+        if (!folderInput || busy) {
+            return;
+        }
+        var raw = String(folderInput.value || '').trim();
+        if (!raw) {
+            folderInput.focus();
+            return;
+        }
+        busy = true;
+        if (folderCreateBtn) {
+            folderCreateBtn.disabled = true;
+        }
+        try {
+            var endpoint = String(cfg.galleryFolderCreateUrl || 'admin/gallery/folder/create');
+            var data = new FormData();
+            data.append('name', raw);
+            data.append('csrf', cfg.csrf || '');
+            data.append('ajax', '1');
+            var response = await fetch(endpoint, {
+                method: 'POST',
+                body: data,
+                credentials: 'same-origin',
+                headers: { 'X-Requested-With': 'fetch' }
+            });
+            var json = null;
+            try {
+                json = await response.json();
+            } catch (e) {
+                json = null;
+            }
+            if (!response.ok || !json || !json.ok || !json.folder) {
+                throw new Error((json && json.error) || ('HTTP ' + response.status));
+            }
+            if (Array.isArray(json.folders)) {
+                catalog.folders = json.folders;
+            } else {
+                ensureFolderEntry(json.folder);
+            }
+            activeFolder = String(json.folder);
+            folderInput.value = '';
+            if (folderNewWrap) {
+                folderNewWrap.hidden = true;
+            }
+            renderFolderSelect();
+            renderLibrary();
+            setStatus(label('folder_created', 'Ordner angelegt: {name}').replace('{name}', activeFolder));
+        } catch (error) {
+            setStatus(String(error && error.message ? error.message : error));
+        } finally {
+            busy = false;
+            if (folderCreateBtn) {
+                folderCreateBtn.disabled = false;
+            }
+        }
+    }
+
+    function addAllFromFolder() {
+        if (busy) {
+            return;
+        }
+        var imgs = imagesInFolder(activeFolder);
+        var added = 0;
+        var lastUrl = '';
+        imgs.forEach(function (img) {
+            if (addItem({
+                url: img.url,
+                name: img.name || '',
+                bytes: Number(img.size || img.bytes || 0)
+            })) {
+                var ref = items[items.length - 1];
+                added++;
+                lastUrl = ref.url;
+                var probe = new Image();
+                probe.onload = function () {
+                    ref.width = probe.naturalWidth;
+                    ref.height = probe.naturalHeight;
+                    renderList();
+                };
+                probe.src = ref.url;
+            }
+        });
+        if (added > 0) {
+            renderList();
+            if (lastUrl) {
+                revealRow(lastUrl);
+            }
+            setStatus(label('add_all_done', '{n} Bilder aus dem Ordner übernommen').replace('{n}', String(added)));
+        }
+    }
+
     function open(targetEditor) {
         editor = targetEditor || (window.tinymce ? window.tinymce.activeEditor : null);
         if (!editor) {
@@ -712,6 +928,12 @@
                 insertButton.textContent = label('insert', 'Einfügen');
             }
         }
+        var detected = editingNode ? detectFolderFromItems() : null;
+        if (detected !== null) {
+            activeFolder = detected;
+        }
+        renderFolderSelect();
+        renderLibrary();
         renderList();
         // renderList schreibt die Zusammenfassung schon; ein zusaetzliches
         // Leeren liess die Zeile bei bestehenden Galerien leer.
@@ -871,6 +1093,34 @@
     });
     if (modeSelect) {
         modeSelect.addEventListener('change', refreshMeta);
+    }
+    if (folderSelect) {
+        folderSelect.addEventListener('change', function () {
+            activeFolder = String(folderSelect.value || '');
+            renderLibrary();
+        });
+    }
+    if (folderToggle && folderNewWrap) {
+        folderToggle.addEventListener('click', function () {
+            folderNewWrap.hidden = !folderNewWrap.hidden;
+            if (!folderNewWrap.hidden && folderInput) {
+                folderInput.focus();
+            }
+        });
+    }
+    if (folderCreateBtn) {
+        folderCreateBtn.addEventListener('click', createFolder);
+    }
+    if (folderInput) {
+        folderInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                createFolder();
+            }
+        });
+    }
+    if (addAllBtn) {
+        addAllBtn.addEventListener('click', addAllFromFolder);
     }
     if (insertButton) {
         insertButton.addEventListener('click', commit);

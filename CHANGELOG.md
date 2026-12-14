@@ -7,6 +7,34 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.40.0] – 2026-12-14
+
+### Hinzugefügt
+
+- **Galerie-Ordner (`data/uploads/gallery/`) & Galerie-Tab im Dateimanager:**
+  - Neue Galerie-Uploads und verkleinerte `.webp`-Bilder landen jetzt sauber
+    getrennt von allgemeinen Dateien unter `data/uploads/gallery/` (und
+    beliebigen Unterordnern wie `data/uploads/gallery/sommerfest/`), inklusive
+    Duplikat-Prüfung je Zielordner (`app/gallery.php`). Bestehende Galerien
+    bleiben vollständig kompatibel.
+  - **Galerie-Dialog im Seiten-Editor** (`themes/default/admin/editor_gallery.php`,
+    `assets/js/gallery-editor.js`, `/admin/gallery/folder/create`):
+    - Ordner-Auswahl (*Allgemein (`gallery/`)* sowie eigene Unterordner) +
+      direktes Anlegen neuer Ordner im Dialog.
+    - Die Bildauswahl zeigt ausschließlich den Inhalt des gewählten
+      Galerie-Ordners (statt der allgemeinen Medienbibliothek) und aktualisiert
+      sich sofort nach jedem Upload.
+    - Neuer 1-Klick-Knopf **„Alle aus Ordner übernehmen“** sowie automatische
+      Ordner-Erkennung beim Bearbeiten bestehender Galerien.
+  - **Dateimanager (`/admin/files`):**
+    - Neue Tab-Leiste **„Dateien“** / **„Galerien“** (`themes/default/admin/files.php`,
+      `app/router.php`) mit Ordner-Auswahl, Ordner anlegen, Ordner samt Inhalt
+      löschen, Bild-Vorschau und Einzelbild-Löschung.
+  - **Demo-Export (`app/demo.php`):** Rekursives Einpacken von `data/uploads/`,
+    damit Galerie-Unterordner in Demo-Archiven mitgesichert werden.
+  - 20 neue Sprachschlüssel in allen 8 Sprachdateien (`de`, `en`, `ru`, `es`,
+    `fr`, `ja`, `ko`, `zh-CN`; jetzt 803 eindeutige Schlüssel je Sprache).
+
 ## [1.39.1] – 2026-12-14
 
 ### Geändert

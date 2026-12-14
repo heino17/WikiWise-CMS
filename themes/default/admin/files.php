@@ -1,6 +1,11 @@
 <?php
 $files = $files ?? [];
 $config = $config ?? admin_files_config();
+$activeTab = ($activeTab ?? 'files') === 'gallery' ? 'gallery' : 'files';
+$galleryFolders = $galleryFolders ?? gallery_list_folders();
+$galleryTotal = (int)($galleryTotal ?? 0);
+$activeGalleryFolder = (string)($activeGalleryFolder ?? '');
+$galleryImages = $galleryImages ?? [];
 $typeLabels = [
     'image' => t('editor_media_image'),
     'video' => t('editor_media_video'),
@@ -11,6 +16,117 @@ $typeLabels = [
 ?>
 <h1><?= e(t('files')) ?></h1>
 
+<nav class="files-tabs" aria-label="<?= e(t('files')) ?>">
+    <a class="files-tab<?= $activeTab === 'files' ? ' is-active' : '' ?>" href="<?= e(url('admin/files')) ?>"<?= $activeTab === 'files' ? ' aria-current="page"' : '' ?>>
+        <span><?= e(t('files_tab_files')) ?></span>
+        <span class="files-tab-badge">(<?= count($files) ?>)</span>
+    </a>
+    <a class="files-tab<?= $activeTab === 'gallery' ? ' is-active' : '' ?>" href="<?= e(url('admin/files') . '?tab=gallery') ?>"<?= $activeTab === 'gallery' ? ' aria-current="page"' : '' ?>>
+        <span><?= e(t('files_tab_galleries')) ?></span>
+        <span class="files-tab-badge">(<?= $galleryTotal ?>)</span>
+    </a>
+</nav>
+
+<?php if ($activeTab === 'gallery'): ?>
+<div class="gallery-manager-bar">
+    <form method="get" action="<?= e(url('admin/files')) ?>">
+        <input type="hidden" name="tab" value="gallery">
+        <label><?= e(t('gallery_folder')) ?>
+            <select name="folder" onchange="this.form.submit()">
+                <?php foreach ($galleryFolders as $gf): ?>
+                    <?php $gfName = (string)$gf['name']; ?>
+                    <option value="<?= e($gfName) ?>"<?= $gfName === $activeGalleryFolder ? ' selected' : '' ?>>
+                        <?= e($gfName === '' ? t('gallery_folder_root') : $gfName) ?> (<?= (int)$gf['count'] ?>)
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+    </form>
+
+    <form method="post" action="<?= e(url('admin/files/gallery/folder-create')) ?>">
+        <?= csrf_field() ?>
+        <label><?= e(t('gallery_folder_new')) ?>
+            <input type="text" name="name" maxlength="64" required placeholder="<?= e(t('gallery_folder_placeholder')) ?>">
+        </label>
+        <button type="submit" class="btn secondary"><?= e(t('gallery_folder_create')) ?></button>
+    </form>
+
+    <?php if ($activeGalleryFolder !== ''): ?>
+        <span class="gallery-manager-spacer"></span>
+        <form method="post" action="<?= e(url('admin/files/gallery/folder-delete')) ?>" data-files-delete data-confirm="<?= e(sprintf(t('gallery_folder_delete_confirm'), $activeGalleryFolder, count($galleryImages))) ?>">
+            <?= csrf_field() ?>
+            <input type="hidden" name="folder" value="<?= e($activeGalleryFolder) ?>">
+            <button type="submit" class="btn danger"><?= e(t('gallery_folder_delete')) ?></button>
+        </form>
+    <?php endif; ?>
+</div>
+
+<p class="hint"><?= e(t('gallery_manager_hint')) ?></p>
+
+<div class="files-tools">
+    <label class="files-search"><?= e(t('files_search')) ?>
+        <input type="search" data-files-search placeholder="<?= e(t('files_search')) ?>">
+    </label>
+    <span class="files-count" data-files-count data-label="<?= e(t('files_count')) ?>"><?= count($galleryImages) ?> <?= e(t('files_count')) ?></span>
+</div>
+
+<table class="table users-table files-table" data-files-table>
+    <thead>
+        <tr>
+            <th><?= e(t('files_name')) ?></th>
+            <th><?= e(t('files_type')) ?></th>
+            <th><?= e(t('files_size')) ?></th>
+            <th><?= e(t('files_date')) ?></th>
+            <th><?= e(t('files_actions')) ?></th>
+        </tr>
+    </thead>
+    <tbody>
+    <?php if ($galleryImages === []): ?>
+        <tr><td colspan="5"><?= e(t('gallery_folder_empty')) ?></td></tr>
+    <?php else: ?>
+        <?php foreach ($galleryImages as $file): ?>
+            <?php
+            $name = (string)$file['name'];
+            $previewMeta = $typeLabels['image'] . ' · ' . $file['sizeLabel'];
+            ?>
+            <tr data-file-row data-name="<?= e($name) ?>">
+                <td data-label="<?= e(t('files_name')) ?>">
+                    <span class="files-name-cell">
+                        <img class="files-thumb" src="<?= e($file['url']) ?>" alt="" loading="lazy">
+                        <a href="<?= e($file['url']) ?>" target="_blank" rel="noopener"
+                           data-preview-url="<?= e($file['url']) ?>"
+                           data-preview-type="image"
+                           data-preview-name="<?= e($name) ?>"
+                           data-preview-meta="<?= e($previewMeta) ?>"><?= e($name) ?></a>
+                    </span>
+                </td>
+                <td data-label="<?= e(t('files_type')) ?>"><?= e($typeLabels['image']) ?></td>
+                <td data-label="<?= e(t('files_size')) ?>"><?= e($file['sizeLabel']) ?></td>
+                <td data-label="<?= e(t('files_date')) ?>"><?= e(date('Y-m-d H:i', (int)$file['modified'])) ?></td>
+                <td data-label="<?= e(t('files_actions')) ?>">
+                    <div class="table-icon-actions">
+                        <a class="icon-action" href="<?= e($file['url']) ?>" target="_blank" rel="noopener"
+                           title="<?= e(t('view')) ?>" aria-label="<?= e(t('view')) ?>: <?= e($name) ?>"
+                           data-preview-url="<?= e($file['url']) ?>"
+                           data-preview-type="image"
+                           data-preview-name="<?= e($name) ?>"
+                           data-preview-meta="<?= e($previewMeta) ?>"><span aria-hidden="true">👁️</span></a>
+                        <form method="post" action="<?= e(url('admin/files/gallery/delete')) ?>" data-files-delete data-confirm="<?= e(t('files_delete_confirm')) ?>">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="folder" value="<?= e($activeGalleryFolder) ?>">
+                            <input type="hidden" name="name" value="<?= e($name) ?>">
+                            <button type="submit" class="icon-action icon-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($name) ?>"><span aria-hidden="true">🗑️</span></button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    <?php endif; ?>
+    </tbody>
+</table>
+<p class="ww-media-empty" data-files-no-results hidden><?= e(t('files_no_results')) ?></p>
+
+<?php else: ?>
 <details class="files-upload" open>
     <summary><?= e(t('files_upload')) ?></summary>
     <form method="post" action="<?= e(url('admin/files/upload')) ?>" enctype="multipart/form-data" class="files-upload-form">
@@ -99,6 +215,7 @@ $typeLabels = [
     </tbody>
 </table>
 <p class="ww-media-empty" data-files-no-results hidden><?= e(t('files_no_results')) ?></p>
+<?php endif; ?>
 
 <dialog id="files-preview" class="ww-media-dialog files-preview" aria-labelledby="files-preview-title">
     <div class="ww-media-head">

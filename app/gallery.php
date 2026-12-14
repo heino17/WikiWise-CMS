@@ -201,15 +201,281 @@ function gallery_assets(): string
  * haeufen sich identische Dateien. Rueckgabe: Name der vorhandenen Datei
  * oder null.
  */
-function gallery_same_file_exists(string $path): ?string
+/** Basisordner fuer alle Galerie-Bilder (getrennt von allgemeinen Uploads). */
+function gallery_base_dir(): string
+{
+    return DATA_DIR . '/uploads/gallery';
+}
+
+/**
+ * Normalisiert einen gewuenschten Ordnernamen zu einem sicheren Slug.
+ * Leerzeichen und Umlaute werden ueber slugify() bereinigt; leere Eingabe
+ * bedeutet den Haupt-Galerieordner (data/uploads/gallery/).
+ */
+function gallery_normalize_folder(string $raw): string
+{
+    $raw = trim($raw);
+    if ($raw === '') {
+        return '';
+    }
+    $slug = function_exists('slugify') ? slugify($raw) : strtolower($raw);
+    $slug = preg_replace('/[^a-z0-9_-]+/', '-', strtolower($slug)) ?? '';
+    $slug = trim($slug, '-_');
+    if (strlen($slug) > 64) {
+        $slug = rtrim(substr($slug, 0, 64), '-_');
+    }
+    return $slug;
+}
+
+/** Prueft, ob ein (bereits normalisierter) Galerie-Ordnername zulaessig ist. */
+function gallery_is_valid_folder(string $folder): bool
+{
+    if ($folder === '') {
+        return true;
+    }
+    return preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $folder) === 1;
+}
+
+/** Absoluter Dateisystempfad eines Galerie-Ordners ('' = Basisordner). */
+function gallery_folder_dir(string $folder = ''): string
+{
+    $base = gallery_base_dir();
+    if ($folder === '' || !gallery_is_valid_folder($folder)) {
+        return $base;
+    }
+    return $base . '/' . $folder;
+}
+
+/** Relativer URL-Praefix (ohne fuehrenden Slash) fuer einen Galerie-Ordner. */
+function gallery_folder_url_prefix(string $folder = ''): string
+{
+    if ($folder === '' || !gallery_is_valid_folder($folder)) {
+        return 'data/uploads/gallery/';
+    }
+    return 'data/uploads/gallery/' . $folder . '/';
+}
+
+/** Prueft, ob eine Dateiendung zu den erlaubten Galerie-Bildformaten gehoert. */
+function gallery_is_image_filename(string $name): bool
+{
+    $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+    return in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true);
+}
+
+/**
+ * Listet alle Bilder in einem einzelnen Galerie-Ordner (neueste zuerst).
+ *
+ * @return array<int, array{name:string,folder:string,url:string,size:int,sizeLabel:string,modified:int,ext:string}>
+ */
+function gallery_list_images(string $folder = ''): array
+{
+    if (!gallery_is_valid_folder($folder)) {
+        return [];
+    }
+    $dir = gallery_folder_dir($folder);
+    if (!is_dir($dir)) {
+        return [];
+    }
+    $prefix = gallery_folder_url_prefix($folder);
+    $items = [];
+    $entries = scandir($dir) ?: [];
+    foreach ($entries as $entry) {
+        if ($entry === '' || $entry[0] === '.') {
+            continue;
+        }
+        $path = $dir . '/' . $entry;
+        if (!is_file($path) || is_link($path) || !gallery_is_image_filename($entry)) {
+            continue;
+        }
+        $size = (int)(@filesize($path) ?: 0);
+        $mtime = (int)(@filemtime($path) ?: 0);
+        $ext = strtolower(pathinfo($entry, PATHINFO_EXTENSION));
+        $items[] = [
+            'name' => $entry,
+            'folder' => $folder,
+            'url' => url($prefix . rawurlencode($entry)),
+            'size' => $size,
+            'sizeLabel' => function_exists('format_bytes') ? format_bytes($size) : ($size . ' B'),
+            'modified' => $mtime,
+            'ext' => $ext,
+        ];
+    }
+    usort($items, static function (array $a, array $b): int {
+        if ($a['modified'] === $b['modified']) {
+            return strcasecmp($a['name'], $b['name']);
+        }
+        return $b['modified'] <=> $a['modified'];
+    });
+    return $items;
+}
+
+/**
+ * Listet alle Galerie-Ordner (zuerst '' fuer Allgemein, dann Unterordner A–Z)
+ * jeweils mit Bildanzahl.
+ *
+ * @return array<int, array{name:string,count:int}>
+ */
+function gallery_list_folders(): array
+{
+    $base = gallery_base_dir();
+    $rootCount = count(gallery_list_images(''));
+    $folders = [['name' => '', 'count' => $rootCount]];
+    if (!is_dir($base)) {
+        return $folders;
+    }
+    $sub = [];
+    foreach (scandir($base) ?: [] as $entry) {
+        if ($entry === '' || $entry[0] === '.' || !gallery_is_valid_folder($entry)) {
+            continue;
+        }
+        $path = $base . '/' . $entry;
+        if (!is_dir($path) || is_link($path)) {
+            continue;
+        }
+        $sub[] = $entry;
+    }
+    natcasesort($sub);
+    foreach ($sub as $name) {
+        $folders[] = [
+            'name' => $name,
+            'count' => count(gallery_list_images($name)),
+        ];
+    }
+    return $folders;
+}
+
+/**
+ * Kompletter Katalog aller Galerie-Ordner und -Bilder fuer Dialog & Dateimanager.
+ *
+ * @return array{folders:array<int,array{name:string,count:int}>,images:array<int,array<string,mixed>>}
+ */
+function gallery_catalog(): array
+{
+    $folders = gallery_list_folders();
+    $images = [];
+    foreach ($folders as $f) {
+        foreach (gallery_list_images((string)$f['name']) as $img) {
+            $images[] = $img;
+        }
+    }
+    return [
+        'folders' => $folders,
+        'images' => $images,
+    ];
+}
+
+/**
+ * Legt einen neuen Unterordner unter data/uploads/gallery/ an.
+ *
+ * @return array{ok:bool,folder?:string,error?:string}
+ */
+function gallery_create_folder(string $rawName): array
+{
+    $slug = gallery_normalize_folder($rawName);
+    if ($slug === '' || !gallery_is_valid_folder($slug)) {
+        return ['ok' => false, 'error' => t('gallery_folder_invalid')];
+    }
+    $base = gallery_base_dir();
+    if (!is_dir($base) && !@mkdir($base, 0755, true)) {
+        return ['ok' => false, 'error' => t('save_failed')];
+    }
+    $target = $base . '/' . $slug;
+    if (is_dir($target)) {
+        return ['ok' => false, 'error' => t('gallery_folder_exists')];
+    }
+    if (!@mkdir($target, 0755, true)) {
+        return ['ok' => false, 'error' => t('save_failed')];
+    }
+    return ['ok' => true, 'folder' => $slug];
+}
+
+/** Loescht ein einzelnes Bild in einem Galerie-Ordner. */
+function gallery_delete_image(string $folder, string $name): bool
+{
+    $folder = trim($folder);
+    $name = basename($name);
+    if (!gallery_is_valid_folder($folder) || $name === '' || $name[0] === '.') {
+        return false;
+    }
+    $path = gallery_folder_dir($folder) . '/' . $name;
+    if (!is_file($path) || is_link($path)) {
+        return false;
+    }
+    if (!@unlink($path)) {
+        return false;
+    }
+    install_size_forget();
+    return true;
+}
+
+/**
+ * Loescht einen Galerie-Unterordner (niemals den Basisordner '') samt Inhalt.
+ *
+ * @return array{ok:bool,deleted_files?:int,error?:string}
+ */
+function gallery_delete_folder(string $folder): array
+{
+    $folder = trim($folder);
+    if ($folder === '' || !gallery_is_valid_folder($folder)) {
+        return ['ok' => false, 'error' => t('gallery_folder_invalid')];
+    }
+    $dir = gallery_folder_dir($folder);
+    if (!is_dir($dir) || is_link($dir)) {
+        return ['ok' => false, 'error' => t('gallery_folder_not_found')];
+    }
+    $deleted = 0;
+    foreach (scandir($dir) ?: [] as $entry) {
+        if ($entry === '.' || $entry === '..') {
+            continue;
+        }
+        $path = $dir . '/' . $entry;
+        if (is_file($path) || is_link($path)) {
+            if (@unlink($path)) {
+                $deleted++;
+            }
+        }
+    }
+    if (!@rmdir($dir)) {
+        return ['ok' => false, 'error' => t('gallery_folder_delete_failed')];
+    }
+    install_size_forget();
+    return ['ok' => true, 'deleted_files' => $deleted];
+}
+
+/** JSON-Endpoint: neuen Galerie-Ordner direkt aus dem Editor-Dialog anlegen. */
+function gallery_handle_folder_create(): void
+{
+    header('Content-Type: application/json; charset=utf-8');
+    if (!is_post()) {
+        http_response_code(405);
+        echo json_encode(['error' => t('save_failed')], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    require_csrf();
+    $res = gallery_create_folder((string)($_POST['name'] ?? ''));
+    if (empty($res['ok'])) {
+        http_response_code(400);
+        echo json_encode(['error' => (string)($res['error'] ?? t('save_failed'))], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    echo json_encode([
+        'ok' => true,
+        'folder' => $res['folder'],
+        'folders' => gallery_list_folders(),
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+function gallery_same_file_exists(string $path, ?string $dir = null): ?string
 {
     $bytes = (int)@filesize($path);
     $hash = @hash_file('sha256', $path);
     if ($bytes <= 0 || $hash === false) {
         return null;
     }
+    $searchDir = $dir ?? dirname($path);
     $self = basename($path);
-    foreach (glob(DATA_DIR . '/uploads/*') ?: [] as $existing) {
+    foreach (glob($searchDir . '/*') ?: [] as $existing) {
         if (!is_file($existing) || basename($existing) === $self) {
             continue;
         }
@@ -275,7 +541,15 @@ function gallery_handle_upload(): void
         $fail(sprintf(t('gallery_upload_too_many_pixels'), (int)round(gallery_max_pixels() / 1_000_000)));
     }
 
-    $uploadDir = DATA_DIR . '/uploads';
+    $folder = trim((string)($_POST['folder'] ?? ''));
+    if ($folder !== '') {
+        $folder = gallery_normalize_folder($folder);
+        if ($folder === '' || !gallery_is_valid_folder($folder)) {
+            $fail(t('gallery_folder_invalid'));
+        }
+    }
+
+    $uploadDir = gallery_folder_dir($folder);
     if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0755, true);
     }
@@ -316,7 +590,7 @@ function gallery_handle_upload(): void
     // Doppelte Dateien vermeiden: Liegt dieselbe Datei schon im Ordner, bleibt
     // die vorhandene stehen und die neue wird verworfen. Die Seiten verweisen
     // dann alle auf eine Datei.
-    $alreadyThere = gallery_same_file_exists($path);
+    $alreadyThere = gallery_same_file_exists($path, $uploadDir);
     if ($alreadyThere !== null) {
         @unlink($path);
         $name = $alreadyThere;
@@ -327,8 +601,9 @@ function gallery_handle_upload(): void
     install_size_forget();
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode([
-        'location' => url('data/uploads/' . $name),
+        'location' => url(gallery_folder_url_prefix($folder) . rawurlencode($name)),
         'name' => $name,
+        'folder' => $folder,
         'width' => $width,
         'height' => $height,
         'bytes' => $bytes,
