@@ -7,7 +7,7 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.40.2');
+define('WIKIWISE_VERSION', '1.41.0');
 
 /**
  * Zeitzone übernehmen.
@@ -80,6 +80,8 @@ require APP_DIR . '/auth.php';
 require APP_DIR . '/remember.php';
 // Anmeldeversuche: protokolliert Fehlversuche und sperrt nach zu vielen.
 require APP_DIR . '/loginlog.php';
+// Tier-Raetsel (3x3 Emoji-Auswahl) fuer Login und Kontaktformular.
+require APP_DIR . '/puzzle.php';
 // Vorschau-Links fuer Entwuerfe (eigene Datei data/preview.json).
 require APP_DIR . '/preview.php';
 require APP_DIR . '/search.php';

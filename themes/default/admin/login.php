@@ -14,6 +14,7 @@
                 <span><?= e(t('remember_me')) ?></span>
             </label>
         <?php endif; ?>
+        <?= puzzle_render('login') ?>
         <button type="submit"><?= e(t('login_title')) ?></button>
     </form>
 </div>

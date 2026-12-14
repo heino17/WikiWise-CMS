@@ -15,6 +15,8 @@ $rememberDays = (int)($remember_days ?? WW_REMEMBER_DEFAULT_DAYS);
 $rememberMinDays = (int)($remember_min_days ?? WW_REMEMBER_MIN_DAYS);
 $rememberMaxDays = (int)($remember_max_days ?? WW_REMEMBER_MAX_DAYS);
 $rememberCount = (int)($remember_count ?? 0);
+$loginPuzzle = !empty($login_puzzle);
+$contactPuzzle = !empty($contact_puzzle);
 $total = (int)($total ?? count($entries));
 $lastOk = is_array($stats['last_ok'] ?? null) ? $stats['last_ok'] : null;
 $lastFail = is_array($stats['last_fail'] ?? null) ? $stats['last_fail'] : null;
@@ -104,6 +106,25 @@ $wait = static function (int $seconds): string {
             </button>
         </form>
     </div>
+</section>
+
+<section class="security-remember-box security-puzzle-box" aria-labelledby="security-puzzle-heading">
+    <h2 id="security-puzzle-heading"><?= e(t('security_puzzle_title')) ?></h2>
+    <p class="hint"><?= e(t('security_puzzle_hint')) ?></p>
+    <form method="post" action="<?= e(url('admin/security/puzzle')) ?>" class="security-puzzle-form">
+        <?= csrf_field() ?>
+        <label class="security-puzzle-check">
+            <input type="checkbox" name="login_puzzle" value="1" <?= $loginPuzzle ? 'checked' : '' ?>>
+            <span><?= e(t('security_puzzle_login')) ?></span>
+        </label>
+        <label class="security-puzzle-check">
+            <input type="checkbox" name="contact_puzzle" value="1" <?= $contactPuzzle ? 'checked' : '' ?>>
+            <span><?= e(t('security_puzzle_contact')) ?></span>
+        </label>
+        <div class="security-puzzle-actions">
+            <button type="submit"><?= e(t('save')) ?></button>
+        </div>
+    </form>
 </section>
 
 <?php if ($blocked !== []): ?>

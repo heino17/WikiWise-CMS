@@ -1,0 +1,134 @@
+/* Tier-Raetsel (3x3 Emoji-Auswahl) fuer Login & Kontaktformular */
+.ww-puzzle {
+    margin: .9rem 0 1rem;
+    padding: .75rem .85rem;
+    max-width: 21rem;
+    border: 1px solid var(--border-color, #d6d3cc);
+    border-radius: 10px;
+    background: var(--bg-secondary, rgba(128, 128, 128, .05));
+    box-sizing: border-box;
+}
+.ww-puzzle.is-invalid {
+    border-color: #c0392b;
+}
+.ww-puzzle.is-ready {
+    border-color: var(--accent-color, #2563eb);
+}
+.ww-puzzle.is-shaking {
+    animation: ww-puzzle-shake .36s ease-in-out;
+}
+@keyframes ww-puzzle-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ww-puzzle.is-shaking { animation: none; }
+}
+
+.ww-puzzle-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin: 0 0 .55rem;
+}
+.ww-puzzle-task {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--text-primary, inherit);
+}
+.ww-puzzle-refresh {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--border-color, #d6d3cc);
+    border-radius: 6px;
+    background: var(--bg-primary, transparent);
+    color: var(--text-primary, inherit);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.ww-puzzle-refresh:hover {
+    border-color: var(--accent-color, #2563eb);
+    color: var(--accent-color, #2563eb);
+}
+
+.ww-puzzle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .45rem;
+}
+.ww-puzzle-tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: .5rem 0;
+    border: 2px solid var(--border-color, #d6d3cc);
+    border-radius: 8px;
+    background: var(--bg-primary, #fff);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .14s ease, background-color .14s ease, transform .1s ease;
+}
+body.dark-mode .ww-puzzle-tile {
+    background: rgba(255, 255, 255, .04);
+}
+.ww-puzzle-tile:hover {
+    border-color: var(--accent-color, #2563eb);
+}
+.ww-puzzle-tile:active {
+    transform: scale(.96);
+}
+.ww-puzzle-tile:focus-within {
+    outline: 2px solid var(--accent-color, #2563eb);
+    outline-offset: 2px;
+}
+.ww-puzzle-tile input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+}
+.ww-puzzle-tile.is-selected,
+.ww-puzzle-tile:has(input:checked) {
+    border-color: var(--accent-color, #2563eb);
+    background: color-mix(in srgb, var(--accent-color, #2563eb) 14%, transparent);
+    box-shadow: inset 0 0 0 1px var(--accent-color, #2563eb);
+}
+.ww-puzzle-emoji {
+    font-size: 1.65rem;
+    line-height: 1.1;
+}
+
+.ww-puzzle-foot {
+    margin: .5rem 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: .82rem;
+    color: var(--text-muted, #666);
+}
+.ww-puzzle.is-ready .ww-puzzle-status {
+    color: var(--accent-color, #2563eb);
+    font-weight: 600;
+}
+.ww-puzzle-error {
+    display: block;
+    margin-top: .4rem;
+    font-size: .84rem;
+    color: #c0392b;
+    font-weight: 600;
+}

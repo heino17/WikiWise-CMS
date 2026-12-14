@@ -729,6 +729,9 @@ function contact_handle_submit(array $page): void
     if (!$privacy) {
         $errors['privacy'] = t('contact_err_privacy');
     }
+    if (puzzle_enabled('contact', $settings) && !puzzle_verify('contact')) {
+        $errors['puzzle'] = t('puzzle_error');
+    }
     if ($postedTs <= 0 || ($knownTs !== null && $knownTs !== [] && !in_array($postedTs, $knownTs, true))) {
         // Ohne passenden Zeitstempel stammt das Absenden nicht von dieser Seite.
         // Ist die Sitzung abgelaufen, wird der Zeitstempel nicht mehr geprueft –

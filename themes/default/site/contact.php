@@ -112,6 +112,8 @@ $describedBy = static function (string $key) use ($errors): string {
             <?php endif; ?>
         </p>
 
+        <?= puzzle_render('contact', $errors['puzzle'] ?? null) ?>
+
         <p class="ww-contact-hint"><?= e(t('contact_required_hint')) ?></p>
 
         <p class="ww-contact-actions">

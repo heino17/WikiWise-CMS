@@ -7,6 +7,27 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.41.0] – 2026-12-14
+
+### Hinzugefügt
+
+- **Tier-Rätsel (3×3-Emoji-Bot-Schutz) für Login & Kontaktformular:**
+  - Neues Modul `app/puzzle.php` mit serverseitiger Prüfung in der PHP-Session
+    (Einmal-Token + genaue Index-Prüfung, Lösung landet niemals im HTML),
+    eigenem Stylesheet (`assets/css/puzzle.css`), progressivem Skript
+    (`assets/js/puzzle.js` mit Live-Zähler, Schüttel-Feedback und
+    `/puzzle/refresh` ohne Seitenwechsel) und vollständigem No-JS-Fallback
+    über echte Checkboxen.
+  - **Zwei unabhängige Schalter unter `/admin/security`** (`/admin/security/puzzle`):
+    *Tier-Rätsel beim Admin-Login anzeigen* (`login_puzzle`) und
+    *Tier-Rätsel im Kontaktformular anzeigen* (`contact_puzzle`), beide
+    standardmäßig aus und jederzeit einzeln schaltbar.
+  - Eingebunden in `/admin/login` (`themes/default/admin/login.php`,
+    `app/router.php`) sowie im Kontaktformular (`themes/default/site/contact.php`,
+    `app/contact.php`).
+  - 10 neue Sprachschlüssel in allen 8 Sprachen (jetzt 814 eindeutige Schlüssel
+    je Sprache).
+
 ## [1.40.2] – 2026-12-14
 
 ### Geändert
