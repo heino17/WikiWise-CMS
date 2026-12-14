@@ -7,6 +7,15 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.31.7] – 2026-12-14
+
+### Geändert
+
+- **Seiten-Übersicht (`/admin/pages`):** Die Blöcke **Markdown-Import** und
+  **Markdown-Export** starten jetzt standardmäßig eingeklappt (ohne `open`) und
+  merken sich ihren Aufklapp-Zustand im Browser (`localStorage` über
+  `data-remember-details`).
+
 ## [1.31.6] – 2026-12-14
 
 ### Behoben
