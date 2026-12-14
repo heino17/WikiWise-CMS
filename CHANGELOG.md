@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.41.3] – 2026-12-15
+
+### Hinzugefügt
+
+- **Dateimanager-Vorschau (`/admin/files` & `/admin/files?tab=gallery`):** Im Vorschau-Modal (`#files-preview`) lassen sich alle aktuell sichtbaren Dateien/Bilder jetzt direkt über Vor-/Zurück-Pfeile (`‹`/`›`) sowie die Pfeiltasten `←`/`→` zyklisch durchblättern, inklusive Positionszähler (`n / gesamt`).
+
 ## [1.41.2] – 2026-12-14
 
 ### Geändert
