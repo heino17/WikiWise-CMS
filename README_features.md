@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.26.5
+- **Version:** 1.27.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -34,7 +34,8 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 21. [Sicherheitsverhalten (Kurzfassung)](#21-sicherheitsverhalten-kurzfassung)
 22. [Barrierefreiheit](#22-barrierefreiheit)
 23. [Kontaktformular & Postfach](#23-kontaktformular--postfach)
-24. [Voraussetzungen & Grenzen](#24-voraussetzungen--grenzen)
+24. [Suchmaschinen & Weiterleitungen](#24-suchmaschinen--weiterleitungen)
+25. [Voraussetzungen & Grenzen](#25-voraussetzungen--grenzen)
 
 ---
 
@@ -760,7 +761,99 @@ Einstellungen → **Kontakt** (nur Admin). Der Schalter legt je aktiver Sprache 
 - Die Umgebungsvariable `WW_SMTP_PASSWORD` hat Vorrang und hält das Passwort ganz aus dem Projektordner.
 - Ein leeres Passwortfeld lässt das gespeicherte Passwort unverändert; „Passwort löschen“ entfernt es.
 
-## 24. Voraussetzungen & Grenzen
+## 24. Suchmaschinen & Weiterleitungen
+
+WikiWise erzeugt die Angaben für Suchmaschinen und fürs Teilen bei jedem
+Aufruf frisch aus den vorhandenen Daten. Es gibt keinen zweiten Speicher, der
+veralten könnte.
+
+### robots.txt
+
+Liegt unter `/robots.txt` und wird vom Router erzeugt (keine Datei im
+Projektordner). Gesperrt sind Verwaltung, Vorschau-Links, Suche und die
+Umschalter für Sprache und Farbwelt:
+
+```
+User-agent: *
+Disallow: /admin
+Disallow: /vorschau
+Disallow: /suche
+Disallow: /search
+Disallow: /lang
+Disallow: /theme
+```
+
+Bilder unter `data/uploads/` bleiben erlaubt, damit sie in der Bildersuche
+auftauchen. Ist der **Offline-Modus** aktiv, steht dort `Disallow: /`; die Datei
+selbst bleibt erreichbar, sonst käme die Sperre nie an.
+
+> **Unterordner-Installation:** Crawler lesen `robots.txt` nur im
+> Wurzelverzeichnis der Domain. Liegt das CMS in `/cms-wikiwise`, lauten die
+> Pfade `/cms-wikiwise/admin` usw. – dann muss dieselbe Datei zusätzlich im
+> Wurzelverzeichnis liegen (z. B. `https://example.org/robots.txt`) und auf die
+> erzeugte Fassung verweisen. Der Inhalt lässt sich unter
+> `https://example.org/cms-wikiwise/robots.txt` ansehen und kopieren.
+
+Eine `sitemap.xml` gibt es derzeit nicht.
+
+### Beschreibung je Seite
+
+Im Seiten-Editor steht unter den Schlagworten das Feld **Beschreibung**. Es
+erscheint bei Google unter dem Titel und beim Teilen in Chats. Gespeichert
+werden bis zu 300 Zeichen, der Zähler darunter zeigt den Stand („x von 155
+Zeichen“) – rund 155 Zeichen passen in eine Suchergebnis-Zeile.
+
+Bleibt das Feld leer, nimmt die Seite automatisch ihren **Textanfang** (155
+Zeichen, an der Wortgrenze gekürzt, mit „…“). Gibt es auch keinen Text, greift
+der Slogan aus den Einstellungen.
+
+### Kopfdaten im Frontend
+
+Alle vier mitgelieferten Themes binden dieselbe Datei ein
+(`themes/default/site/head_meta.php`), direkt nach dem `<title>`:
+
+- `<meta name="description">` – eigene Beschreibung oder Textanfang
+- `<link rel="canonical">` – die aktuelle Adresse der Seite
+- `<link rel="alternate" hreflang="…">` – die Sprachfassungen, sobald es
+  mindestens zwei gibt, dazu `x-default` auf die Standardsprache. Neben den
+  eingetragenen Übersetzungen wird auch die Gegenrichtung gesucht: Wer nur auf
+  einer Seite den Verweis setzt, bekommt trotzdem eine saubere Verbindung.
+  Nur veröffentlichte Fassungen zählen.
+- `og:site_name`, `og:title`, `og:description`, `og:url`, `og:type`,
+  `og:locale` und `twitter:card`, `twitter:title`, `twitter:description`
+- `og:image` und `twitter:image`: das **erste Bild** der Seite, sonst das
+  aktive Logo. Ist beides nicht vorhanden, bleibt die Zeile weg – ein leeres
+  Bild würde nur eine kaputte Vorschau erzeugen.
+
+Vorschau-Links, Suche und 404-Seite bekommen **keine** dieser Angaben; sie
+tragen ohnehin einen `noindex`-Kopf.
+
+### Weiterleitungen (301)
+
+Wird der Slug einer Seite geändert, bleibt die alte Adresse gültig und führt
+dauerhaft auf die neue. Das gilt auch für Lesezeichen und Suchtreffer.
+Gemerkt wird das in `data/redirects.json`:
+
+```json
+{
+    "alte-adresse": { "to": "neue-adresse", "created": "2026-12-14T02:07:26+01:00" }
+}
+```
+
+- **Ketten** entstehen nicht: Zeigten schon Einträge auf die alte Adresse,
+  werden sie gleich auf das neue Ziel umgebogen (`a → b`, dann `b → c` ergibt
+  `a → c` und `b → c`).
+- Ein **Ziel muss veröffentlicht** sein. Zeigt eine Weiterleitung auf einen
+  Entwurf oder eine gelöschte Seite, bleibt es beim 404 statt bei einer
+  Weiterleitung ins Nichts.
+- Beim **Löschen** einer Seite räumt das CMS ihre Einträge weg – sowohl die von
+  ihr ausgehenden als auch die auf sie zeigenden.
+- Anfrage-Parameter wandern mit (`?utm_source=…` bleibt erhalten).
+- Unten auf **Seiten** steht der Block „Weiterleitungen“ mit alter Adresse,
+  Ziel und Datum. Der Papierkorb entfernt einen Eintrag; die alte Adresse
+  liefert danach wieder „nicht gefunden“.
+
+## 25. Voraussetzungen & Grenzen
 
 **Benötigt**
 - PHP 8.1+ (7.4+ möglich)
@@ -781,7 +874,7 @@ Einstellungen → **Kontakt** (nur Admin). Der Schalter legt je aktiver Sprache 
 - Upload-Anfrage über `post_max_size` hinaus: HTTP 413 mit Hinweis (PHP verwirft den Body, bevor das Formular ankommt)
 
 **Bedienhinweise / Eigenheiten**
-- Wird eine Seite gelöscht oder ihr Slug geändert, bleiben `parent`-Verweise von Unterseiten auf den alten Slug zeigen; diese Seiten erscheinen dann als Wurzeleinträge. Vor Umbenennen/Löschen die Struktur prüfen.
+- Wird eine Seite gelöscht oder ihr Slug geändert, bleiben `parent`-Verweise von Unterseiten auf den alten Slug zeigen; diese Seiten erscheinen dann als Wurzeleinträge. Vor Umbenennen/Löschen die Struktur prüfen. **Die alte Adresse selbst bleibt nach einer Umbenennung als 301 erreichbar** (siehe Kapitel 24), Unterseiten-Verweise ziehen aber nicht automatisch mit.
 - Entwürfe und geplante Seiten erscheinen nie in Menüs/Fluss und sind für Besucher 404 – direkte URLs funktionieren nur angemeldet.
 - Die Suche liest bei jedem Aufruf alle Seiten; ein Index existiert nicht.
 - Das Footer-Menü ist flach; verschachtelte Menüs gibt es in Header und Sidebar.

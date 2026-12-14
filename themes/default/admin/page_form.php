@@ -306,6 +306,16 @@ if ($editorJson === false) {
         <p class="form-hint"><?= e(t('tags_hint')) ?></p>
     </div>
 
+    <div class="description-field-row">
+        <label for="page-description"><?= e(t('page_description')) ?>
+            <textarea name="description" id="page-description" rows="2" maxlength="300" placeholder="<?= e(t('page_description_placeholder')) ?>" aria-describedby="page-description-hint"><?= e($page['description'] ?? '') ?></textarea>
+        </label>
+        <p class="form-hint" id="page-description-hint">
+            <span data-desc-count>0</span> <?= e(t('page_description_counter')) ?>
+            <?= e(t('page_description_hint')) ?>
+        </p>
+    </div>
+
     <label>Inhalt
         <textarea name="content" id="content" rows="18"><?= e($page['content'] ?? '') ?></textarea>
     </label>
@@ -675,5 +685,19 @@ if ($editorJson === false) {
     if (input.value.trim() !== '') add(input.value, true);
     input.value = '';
     close();
+})();
+</script>
+<script>
+// Zeichenzaehler an der Beschreibung: So sieht man beim Schreiben, ob die
+// Zeile bei Google noch vollstaendig erscheint (rund 155 Zeichen).
+(function () {
+    var field = document.getElementById('page-description');
+    var counter = document.querySelector('[data-desc-count]');
+    if (!field || !counter) return;
+    var update = function () {
+        counter.textContent = String(field.value.trim().length);
+    };
+    field.addEventListener('input', update);
+    update();
 })();
 </script>

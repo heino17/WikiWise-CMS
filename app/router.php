@@ -213,6 +213,15 @@ if (!users_exist()) {
     exit;
 }
 
+// robots.txt: sagt Crawlern, was sie nicht brauchen (Verwaltung, Vorschau,
+// Suche, Umschalter). Liegt bewusst vor der Offline-Sperre – die Datei muss
+// auch dann erreichbar sein, wenn sie "alles sperren" meldet.
+if ($path === '/robots.txt') {
+    header('Content-Type: text/plain; charset=utf-8');
+    echo seo_robots_txt();
+    exit;
+}
+
 // Offline-Modus: Frontend fuer Besucher sperren. Admin, Login und
 // Einstellungen bleiben erreichbar; angemeldete Nutzer sehen die Seite
 // weiterhin als Vorschau, damit sie offline gefahrlos bearbeitet werden kann.
@@ -269,6 +278,9 @@ if (preg_match('#^/([a-z0-9][a-z0-9-]*)$#', $path, $m)) {
     $slug = $m[1];
     // admin paths handled below; but /admin handled separately
     if ($slug !== 'admin') {
+        // Umbenannte Seite? Dann dauerhaft auf die neue Adresse (301),
+        // bevor die 404-Seite greift.
+        send_page_redirect($slug);
         show_page($slug);
         exit;
     }
@@ -355,6 +367,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
     }
     if ($sub === 'pages/delete') {
         handle_admin_page_delete();
+        exit;
+    }
+    if ($sub === 'redirects/delete') {
+        handle_admin_redirect_delete();
         exit;
     }
     if ($sub === 'pages/preview') {
@@ -848,7 +864,31 @@ function handle_admin_pages_list(): void
         'pages' => $pages,
         'settings' => read_settings(),
         'menus' => read_menus(),
+        'redirects' => read_redirects(),
     ], theme_path('admin', 'layout'));
+}
+
+/**
+ * Eine gemerkte Weiterleitung wieder entfernen (z. B. wenn der Umzug ein
+ * Versehen war). Die alte Adresse liefert danach wieder 404.
+ */
+function handle_admin_redirect_delete(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/pages'));
+        return;
+    }
+    require_csrf();
+    $from = strtolower(trim((string)($_POST['from'] ?? '')));
+    $map = read_redirects();
+    if ($from !== '' && isset($map[$from])) {
+        unset($map[$from]);
+        write_redirects($map);
+        flash('success', t('redirect_removed'));
+    } else {
+        flash('error', t('redirect_not_found'));
+    }
+    redirect(url('admin/pages'));
 }
 
 function handle_admin_tags(): void
@@ -1143,6 +1183,11 @@ function handle_admin_page_save(): void
     $tags = array_key_exists('tags', $_POST)
         ? normalize_tags($_POST['tags'])
         : normalize_tags($existingPage['tags'] ?? []);
+    // Beschreibung für Suchmaschinen und beim Teilen. Wie bei den
+    // Schlagworten: fehlt das Feld, bleibt die bisherige Beschreibung stehen.
+    $description = array_key_exists('description', $_POST)
+        ? seo_clean_description((string)$_POST['description'])
+        : seo_clean_description((string)($existingPage['description'] ?? ''));
     if ($originalSlug !== '' && $originalSlug !== $slug) {
         unset($pages[$originalSlug]);
         // Ein verschickter Vorschau-Link haengt am Slug. Beim Umbenennen wandert
@@ -1228,10 +1273,18 @@ function handle_admin_page_save(): void
     if ($draftAt !== '') {
         $pages[$slug]['draft_at'] = $draftAt;
     }
+    if ($description !== '') {
+        $pages[$slug]['description'] = $description;
+    }
     if ($systemKey !== '') {
         $pages[$slug]['system'] = $systemKey;
     }
     if (write_pages($pages)) {
+        // Neue Adresse, alte bleibt erreichbar: Der Umzug wird als 301
+        // gemerkt, damit Lesezeichen und Suchtreffer nicht ins Leere laufen.
+        if ($originalSlug !== '' && $originalSlug !== $slug) {
+            redirect_remember($originalSlug, $slug);
+        }
         do_action('page_saved', $slug, $pages[$slug] ?? []);
         // Ungueltige Zeitangabe: Seite ist gespeichert, aber der Zeitplan wurde
         // nicht uebernommen – das muss sichtbar sein, sonst wirkt das Feld kaputt.
@@ -1517,6 +1570,8 @@ function handle_admin_page_delete(): void
         unset($pages[$slug]);
         write_pages($pages);
         preview_token_forget($slug);
+        // Weiterleitungen auf eine geloeschte Seite wuerden ins Nichts zeigen.
+        redirect_forget_page($slug);
         do_action('page_deleted', $slug);
         flash('success', t('page_deleted'));
     } else {
