@@ -301,7 +301,7 @@ $lower = static function (string $value): string {
     <p class="sitemap-link-row">
         <a href="<?= e($sitemapUrl ?? url('sitemap.xml')) ?>" target="_blank" rel="noopener"><?= e($sitemapUrl ?? url('sitemap.xml')) ?></a>
         <?php if (!empty($sitemapStamp)): ?>
-            <span class="sitemap-stamp"><?= e(sprintf(t('sitemap_newest'), date('d.m.Y', (int)$sitemapStamp))) ?></span>
+            <span class="sitemap-stamp"><?= e(sprintf(t('sitemap_newest'), date('d.m.Y H:i', (int)$sitemapStamp))) ?></span>
         <?php endif; ?>
     </p>
     <?php if ($sitemapPages === 0): ?>
