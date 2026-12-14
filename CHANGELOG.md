@@ -7,6 +7,19 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.35.0] – 2026-12-14
+
+### Hinzugefügt
+
+- **Mehrsprachigkeit (Französisch `fr`):**
+  - Vollständige französische Sprachdatei `lang/fr.php` (765 Schlüssel, 0 Duplikate)
+    für Admin-Oberfläche, Installer, Login, Editor, Galerie, Kontaktformular,
+    Suche, Sicherheit, Sicherungen, Demo-Daten und Übersetzungs-Übersicht.
+  - Lokales TinyMCE-Sprachpaket `assets/tinymce/langs/fr_FR.js` (self-hosted,
+    automatisch aktiv bei ausgewählter Admin-Sprache Französisch).
+  - Französische Metadaten (`🇫🇷 Français` / `FR`), Kontaktseite (`/contact-fr`,
+    „Contact“) und `og:locale` (`fr_FR`).
+
 ## [1.34.0] – 2026-12-14
 
 ### Hinzugefügt
