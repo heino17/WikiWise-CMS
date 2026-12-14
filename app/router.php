@@ -315,6 +315,11 @@ if ($path === '/admin/login') {
         }
         $loginError = null;
         if (login_user($username, $password, $loginError)) {
+            if (!empty($_POST['remember']) && remember_enabled()) {
+                remember_issue($username);
+            } else {
+                remember_clear_current();
+            }
             login_clear_failures($ipHash);
             login_log_add($username, 'ok');
             flash('success', sprintf(t('welcome_user'), $username));
@@ -436,6 +441,14 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
     }
     if ($sub === 'security/clear') {
         handle_admin_security_clear();
+        exit;
+    }
+    if ($sub === 'security/remember') {
+        handle_admin_security_remember();
+        exit;
+    }
+    if ($sub === 'security/revoke-remember') {
+        handle_admin_security_revoke_remember();
         exit;
     }
     if ($sub === 'backups') {
@@ -2872,7 +2885,52 @@ function handle_admin_security(): void
         'window_minutes' => (int)(WW_LOGIN_FAIL_WINDOW / 60),
         'retention_days' => WW_LOGIN_LOG_DAYS,
         'max_entries' => WW_LOGIN_LOG_MAX,
+        'remember_days' => remember_days(),
+        'remember_min_days' => WW_REMEMBER_MIN_DAYS,
+        'remember_max_days' => WW_REMEMBER_MAX_DAYS,
+        'remember_count' => remember_active_count(),
     ], theme_path('admin', 'layout'));
+}
+
+function handle_admin_security_remember(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        return;
+    }
+    require_csrf();
+    $raw = trim((string)($_POST['remember_days'] ?? ''));
+    $days = is_numeric($raw) ? (int)$raw : WW_REMEMBER_DEFAULT_DAYS;
+    if ($days < WW_REMEMBER_MIN_DAYS) {
+        $days = WW_REMEMBER_MIN_DAYS;
+    } elseif ($days > WW_REMEMBER_MAX_DAYS) {
+        $days = WW_REMEMBER_MAX_DAYS;
+    }
+    $settings = read_settings();
+    $settings['remember_days'] = $days;
+    if (write_settings($settings)) {
+        if ($days === 0) {
+            remember_revoke_all();
+        }
+        flash('success', t('security_remember_saved'));
+    } else {
+        flash('error', t('security_remember_save_failed'));
+    }
+    redirect(url('admin/security'));
+}
+
+function handle_admin_security_revoke_remember(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        return;
+    }
+    require_csrf();
+    $count = remember_revoke_all();
+    flash('success', $count > 0 ? sprintf(t('security_remember_revoked'), $count) : t('security_remember_revoked_none'));
+    redirect(url('admin/security'));
 }
 
 function handle_admin_security_clear(): void

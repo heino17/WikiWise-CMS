@@ -7,7 +7,7 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.28.0');
+define('WIKIWISE_VERSION', '1.29.0');
 
 /**
  * Zeitzone übernehmen.
@@ -76,6 +76,8 @@ require APP_DIR . '/storage.php';
 require APP_DIR . '/backup.php';
 require APP_DIR . '/demo.php';
 require APP_DIR . '/auth.php';
+// „Angemeldet bleiben“ per Split-Token (eigene Datei data/remember.json).
+require APP_DIR . '/remember.php';
 // Anmeldeversuche: protokolliert Fehlversuche und sperrt nach zu vielen.
 require APP_DIR . '/loginlog.php';
 // Vorschau-Links fuer Entwuerfe (eigene Datei data/preview.json).
@@ -100,5 +102,8 @@ if (is_dir($pluginDir)) {
         require $pluginFile;
     }
 }
+
+// Abgelaufene Sitzung ueber ein gueltiges Remember-Me-Cookie wiederherstellen.
+remember_auto_login();
 
 require APP_DIR . '/router.php';

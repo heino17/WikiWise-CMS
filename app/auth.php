@@ -94,6 +94,9 @@ function login_user(string $username, string $password, ?string &$error = null):
 
 function logout_user(): void
 {
+    if (function_exists('remember_clear_current')) {
+        remember_clear_current();
+    }
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
         $params = session_get_cookie_params();
@@ -138,14 +141,19 @@ function update_user(string $username, array $data): bool
     if (!isset($users[$username])) {
         return false;
     }
+    $revokeRemember = false;
     if (isset($data['password']) && $data['password'] !== '') {
         $users[$username]['password'] = password_hash((string)$data['password'], PASSWORD_DEFAULT);
+        $revokeRemember = true;
     }
     if (isset($data['role']) && in_array($data['role'], ['admin', 'editor'], true)) {
         $users[$username]['role'] = $data['role'];
     }
     if (array_key_exists('locked', $data)) {
         $users[$username]['locked'] = (bool)$data['locked'];
+        if ($users[$username]['locked']) {
+            $revokeRemember = true;
+        }
     }
     // Administratoren bleiben immer entsperrt.
     if (($users[$username]['role'] ?? '') === 'admin') {
@@ -154,7 +162,11 @@ function update_user(string $username, array $data): bool
     if (isset($data['email'])) {
         $users[$username]['email'] = (string)$data['email'];
     }
-    return write_users($users);
+    $ok = write_users($users);
+    if ($ok && $revokeRemember && function_exists('remember_revoke_user')) {
+        remember_revoke_user($username);
+    }
+    return $ok;
 }
 
 function delete_user(string $username): bool
@@ -174,7 +186,11 @@ function delete_user(string $username): bool
         return false;
     }
     unset($users[$username]);
-    return write_users($users);
+    $ok = write_users($users);
+    if ($ok && function_exists('remember_revoke_user')) {
+        remember_revoke_user($username);
+    }
+    return $ok;
 }
 
 function rate_limit_check(string $key, int $max = 5, int $window = 900): bool

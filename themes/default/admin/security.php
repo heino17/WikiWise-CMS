@@ -11,6 +11,10 @@ $maxFails = (int)($max_fails ?? 5);
 $windowMinutes = (int)($window_minutes ?? 15);
 $retentionDays = (int)($retention_days ?? 30);
 $maxEntries = (int)($max_entries ?? 500);
+$rememberDays = (int)($remember_days ?? WW_REMEMBER_DEFAULT_DAYS);
+$rememberMinDays = (int)($remember_min_days ?? WW_REMEMBER_MIN_DAYS);
+$rememberMaxDays = (int)($remember_max_days ?? WW_REMEMBER_MAX_DAYS);
+$rememberCount = (int)($remember_count ?? 0);
 $total = (int)($total ?? count($entries));
 $lastOk = is_array($stats['last_ok'] ?? null) ? $stats['last_ok'] : null;
 $lastFail = is_array($stats['last_fail'] ?? null) ? $stats['last_fail'] : null;
@@ -65,6 +69,42 @@ $wait = static function (int $seconds): string {
         </span>
     </div>
 </div>
+
+<section class="security-remember-box" aria-labelledby="security-remember-heading">
+    <h2 id="security-remember-heading"><?= e(t('security_remember_title')) ?></h2>
+    <p class="hint"><?= e(t('security_remember_hint')) ?></p>
+    <div class="security-remember-row">
+        <form method="post" action="<?= e(url('admin/security/remember')) ?>" class="security-remember-form">
+            <?= csrf_field() ?>
+            <label for="remember-days"><?= e(t('security_remember_days')) ?></label>
+            <input
+                type="number"
+                id="remember-days"
+                name="remember_days"
+                min="<?= $rememberMinDays ?>"
+                max="<?= $rememberMaxDays ?>"
+                step="1"
+                value="<?= $rememberDays ?>"
+                required
+            >
+            <button type="submit"><?= e(t('save')) ?></button>
+        </form>
+        <form
+            method="post"
+            action="<?= e(url('admin/security/revoke-remember')) ?>"
+            class="security-remember-revoke"
+            onsubmit="return confirm(<?= e(json_encode(t('security_remember_revoke_confirm'), JSON_UNESCAPED_UNICODE)) ?>);"
+        >
+            <?= csrf_field() ?>
+            <span class="security-remember-count">
+                <?= e($rememberCount === 1 ? t('security_remember_active_one') : sprintf(t('security_remember_active_many'), $rememberCount)) ?>
+            </span>
+            <button type="submit" class="button-danger"<?= $rememberCount === 0 ? ' disabled' : '' ?>>
+                <?= e(t('security_remember_revoke_all')) ?>
+            </button>
+        </form>
+    </div>
+</section>
 
 <?php if ($blocked !== []): ?>
     <section class="security-blocked-box" aria-labelledby="security-blocked-heading">
