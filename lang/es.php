@@ -779,5 +779,12 @@ return [
     'note_accordion' => 'Bloque desplegable',
     'note_text' => 'Tu texto …',
     'note_summary' => 'Encabezado',
+    'sidebar_tree_expand' => 'Desplegar estructura de páginas',
+    'sidebar_tree_collapse' => 'Contraer estructura de páginas',
+    'sidebar_toc_expand' => 'Desplegar índice',
+    'sidebar_toc_collapse' => 'Contraer índice',
+    'not_found_message' => 'La página solicitada no existe.',
+    'back_to_home' => 'Volver al inicio',
+    'page_delete_confirm' => '¿Eliminar realmente esta página?',
     'version' => 'Versión',
 ];

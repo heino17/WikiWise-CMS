@@ -777,5 +777,12 @@ return [
     'note_accordion' => 'Раскрывающийся блок',
     'note_text' => 'Ваш текст …',
     'note_summary' => 'Заголовок',
+    'sidebar_tree_expand' => 'Развернуть структуру страниц',
+    'sidebar_tree_collapse' => 'Свернуть структуру страниц',
+    'sidebar_toc_expand' => 'Развернуть оглавление',
+    'sidebar_toc_collapse' => 'Свернуть оглавление',
+    'not_found_message' => 'Запрошенная страница не существует.',
+    'back_to_home' => 'На главную',
+    'page_delete_confirm' => 'Удалить эту страницу?',
     'version' => 'Версия',
 ];

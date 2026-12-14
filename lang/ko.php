@@ -779,5 +779,12 @@ return [
     'note_accordion' => '접기/펼치기 상자',
     'note_text' => '여기에 텍스트를 입력하세요 …',
     'note_summary' => '제목',
+    'sidebar_tree_expand' => '페이지 계층 구조 펼치기',
+    'sidebar_tree_collapse' => '페이지 계층 구조 접기',
+    'sidebar_toc_expand' => '목차 펼치기',
+    'sidebar_toc_collapse' => '목차 접기',
+    'not_found_message' => '요청하신 페이지가 존재하지 않습니다.',
+    'back_to_home' => '홈으로 돌아가기',
+    'page_delete_confirm' => '이 페이지를 정말 삭제할까요?',
     'version' => '버전',
 ];

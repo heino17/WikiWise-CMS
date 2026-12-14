@@ -24,6 +24,6 @@ $showPageTitle = $titleMode === 'show'
         ?>
     </div>
     <?php if (is_logged_in()): ?>
-        <p class="edit-link"><a href="<?= e(url('admin/pages/edit?slug=' . urlencode($page['slug']))) ?>">Seite bearbeiten</a></p>
+        <p class="edit-link"><a href="<?= e(url('admin/pages/edit?slug=' . urlencode($page['slug']))) ?>"><?= e(t('edit_page')) ?></a></p>
     <?php endif; ?>
 </article>

@@ -7,6 +7,15 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.37.1] – 2026-12-14
+
+### Behoben
+
+- **i18n-Aufräumen in allen 4 Themes (`default`, `docs`, `editorial`, `minimal`) & `app/helpers.php`:**
+  - `Hell/Dunkel umschalten` in allen 4 Site-Layouts auf `t('switch_to_light')`/`t('switch_to_dark')` (inkl. `aria-label`) umgestellt.
+  - Sidebar-Umschalter (`Seitenstruktur` / `Inhaltsverzeichnis` ein-/ausklappen) in PHP und JS aller 4 Site-Layouts auf `t('sidebar_tree_expand')`/`t('sidebar_tree_collapse')`/`t('sidebar_toc_expand')`/`t('sidebar_toc_collapse')` umgestellt.
+  - `themes/default/site/404.php` (`not_found_message`, `back_to_home`), `themes/default/site/page.php` & `contact.php` (`edit_page`), `themes/default/admin/pages.php` (`page_delete_confirm`) und `app/helpers.php` (`tree_toggle_label`) auf `t(…)` umgestellt (774 eindeutige Schlüssel in DE/EN/RU/ES/FR/JA/KO).
+
 ## [1.37.0] – 2026-12-14
 
 ### Hinzugefügt

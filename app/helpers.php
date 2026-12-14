@@ -767,7 +767,7 @@ function render_menu_tree(array $pages, ?string $parent, bool $admin = false, st
             $html .= '<span class="menu-grip">☰</span>';
         }
         if ($hasChildren) {
-            $html .= '<button type="button" class="menu-toggle" aria-label="Unterseiten ein- oder ausklappen">▾</button>';
+            $html .= '<button type="button" class="menu-toggle" aria-label="' . e(t('tree_toggle_label')) . '">▾</button>';
         } else {
             $html .= '<span class="menu-toggle-placeholder"></span>';
         }

@@ -99,7 +99,7 @@ $lower = static function (string $value): string {
                 <div class="table-icon-actions">
                     <a class="icon-action" href="<?= e(url($slug)) ?>" target="_blank" rel="noopener" title="<?= e(t('view')) ?>" aria-label="<?= e(t('view')) ?>: <?= e($pageTitle) ?>"><span aria-hidden="true">👁️</span></a>
                     <a class="icon-action" href="<?= e(url('admin/pages/edit?slug=' . urlencode($slug))) ?>" title="<?= e(t('edit')) ?>" aria-label="<?= e(t('edit')) ?>: <?= e($pageTitle) ?>"><span aria-hidden="true">⚙️</span></a>
-                    <form method="post" action="<?= e(url('admin/pages/delete')) ?>" onsubmit="return confirm('Seite löschen?');">
+                    <form method="post" action="<?= e(url('admin/pages/delete')) ?>" onsubmit="return confirm(<?= e(json_encode(t('page_delete_confirm'), JSON_UNESCAPED_UNICODE)) ?>);">
                         <?= csrf_field() ?>
                         <input type="hidden" name="slug" value="<?= e($slug) ?>">
                         <button type="submit" class="icon-action icon-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($pageTitle) ?>"><span aria-hidden="true">🗑️</span></button>
