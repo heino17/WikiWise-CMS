@@ -217,6 +217,8 @@ return [
     'user_not_found' => 'Utilisateur introuvable.',
     'menus_saved' => 'Menus enregistrés.',
     'menus_hint' => 'La sélection ici correspond aux interrupteurs de menu du formulaire de page. Les modifications s’appliquent aux deux vues.',
+    'menu_include' => 'Inclure',
+    'menu_label' => 'Libellé',
     'settings_saved' => 'Paramètres enregistrés.',
     'no_file' => 'Aucun fichier.',
     'upload_error' => 'Erreur de téléversement.',

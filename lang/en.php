@@ -216,6 +216,8 @@ return [
     'user_unlocked' => 'User unlocked: %s',
     'user_not_found' => 'User not found.',
     'menus_saved' => 'Menus saved.',
+    'menu_include' => 'Include',
+    'menu_label' => 'Label',
     'menus_hint' => 'The selection here matches the menu switches on the page form. Changes apply to both views.',
     'settings_saved' => 'Settings saved.',
     'no_file' => 'No file.',
