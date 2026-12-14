@@ -109,8 +109,7 @@
                 image.alt = img.getAttribute('alt') || '';
             }
             // Reste eines Wischers nicht in den naechsten Schritt tragen.
-            image.style.transition = '';
-            image.style.transform = '';
+            clearImageStyle();
             // Die Nachbarn schon holen: Dann sitzt das naechste Bild beim
             // Wischen bereit und erscheint ohne Nachladen.
             preload(state.index - 1);
@@ -138,20 +137,20 @@
                 dialog.close();
             }
             if (event.target.closest('[data-lb-prev]')) {
-                show(state.index - 1);
+                transitionTo(state.index - 1, -1);
             }
             if (event.target.closest('[data-lb-next]')) {
-                show(state.index + 1);
+                transitionTo(state.index + 1, 1);
             }
         });
 
         dialog.addEventListener('keydown', function (event) {
             if (event.key === 'ArrowLeft') {
                 event.preventDefault();
-                show(state.index - 1);
+                transitionTo(state.index - 1, -1);
             } else if (event.key === 'ArrowRight') {
                 event.preventDefault();
-                show(state.index + 1);
+                transitionTo(state.index + 1, 1);
             }
         });
 
@@ -162,7 +161,8 @@
         // derselbe Schritt wie mit den Pfeilen, nur ohne Zielen. Senkrechte
         // Bewegungen bleiben der Seite ueberlassen.
         var drag = null;
-        var styleToken = 0;
+        var animToken = 0;
+        var animTimer = 0;
         // Zeitpunkt des letzten Wischers: Der Klick, der auf ein Ziehen folgt,
         // darf die grosse Ansicht nicht schliessen.
         var dragEndedAt = 0;
@@ -170,39 +170,88 @@
         function clearImageStyle() {
             image.style.transition = '';
             image.style.transform = '';
+            image.style.opacity = '';
+            image.style.willChange = '';
         }
 
-        // Das Bild aus der gezogenen Lage zurueckfuehren – oder die neue
-        // Fassung sanft an ihren Platz setzen. Ohne Bewegungsfreude passiert
-        // das sofort.
-        function settleImage(from, to) {
-            var token = ++styleToken;
+        // Das gezogene Bild sanft wieder in die Mitte zurueckfedern lassen.
+        function snapBack() {
+            var token = ++animToken;
+            window.clearTimeout(animTimer);
             if (reduceMotion()) {
                 clearImageStyle();
                 return;
             }
-            image.style.transition = 'transform .18s ease-out';
-            image.style.transform = 'translateX(' + from + 'px)';
-            window.requestAnimationFrame(function () {
-                window.requestAnimationFrame(function () {
-                    if (token === styleToken) {
-                        image.style.transform = 'translateX(' + to + 'px)';
-                    }
-                });
-            });
-            window.setTimeout(function () {
-                if (token === styleToken) {
+            image.style.willChange = 'transform, opacity';
+            image.style.transition = 'transform .24s cubic-bezier(0.22, 1, 0.36, 1), opacity .2s ease-out';
+            image.style.transform = 'translate3d(0, 0, 0) scale(1)';
+            image.style.opacity = '1';
+            animTimer = window.setTimeout(function () {
+                if (token === animToken) {
                     clearImageStyle();
                 }
-            }, 220);
+            }, 260);
         }
 
-        // Wie weit folgt das Bild dem Zeiger? Am Anfang und am Ende gibt es
-        // kein weiteres Bild – dort nur ein kurzes Nachgeben.
+        // Zweistufiger Schwung-Uebergang: erst gleitet das aktuelle Bild in
+        // Wischrichtung aus dem Bild, danach schwebt das neue von der
+        // Gegenseite weich ein. Ohne Bewegungsfreude sofortiger Wechsel.
+        function transitionTo(targetIndex, dir) {
+            var total = state.items.length;
+            if (!total) {
+                return;
+            }
+            var clamped = Math.max(0, Math.min(total - 1, targetIndex));
+            if (clamped === state.index) {
+                snapBack();
+                return;
+            }
+            var token = ++animToken;
+            window.clearTimeout(animTimer);
+            if (reduceMotion()) {
+                show(clamped);
+                return;
+            }
+            var width = dialog.clientWidth || 600;
+            var exitX = -dir * Math.min(220, Math.max(110, width * 0.22));
+            var enterX = dir * Math.min(140, Math.max(70, width * 0.14));
+
+            image.style.willChange = 'transform, opacity';
+            image.style.transition = 'transform .13s cubic-bezier(0.4, 0, 1, 1), opacity .12s ease-in';
+            image.style.transform = 'translate3d(' + exitX.toFixed(1) + 'px, 0, 0) scale(0.95)';
+            image.style.opacity = '0';
+
+            animTimer = window.setTimeout(function () {
+                if (token !== animToken) {
+                    return;
+                }
+                show(clamped);
+                // Startlage ohne Transition setzen und Reflow erzwingen, damit
+                // das neue Bild sauber von der Gegenseite einschwebt.
+                image.style.willChange = 'transform, opacity';
+                image.style.transition = 'none';
+                image.style.transform = 'translate3d(' + enterX.toFixed(1) + 'px, 0, 0) scale(0.965)';
+                image.style.opacity = '0';
+                void image.offsetWidth;
+
+                image.style.transition = 'transform .25s cubic-bezier(0.22, 1, 0.36, 1), opacity .22s ease-out';
+                image.style.transform = 'translate3d(0, 0, 0) scale(1)';
+                image.style.opacity = '1';
+
+                animTimer = window.setTimeout(function () {
+                    if (token === animToken) {
+                        clearImageStyle();
+                    }
+                }, 270);
+            }, 130);
+        }
+
+        // Wie weit folgt das Bild dem Zeiger? Auf freien Strecken fast direkt,
+        // am Anfang und am Ende mit kurzem Gummiband-Widerstand.
         function followFactor(dx) {
             var atStart = dx > 0 && state.index === 0;
             var atEnd = dx < 0 && state.index === state.items.length - 1;
-            return atStart || atEnd ? 0.14 : 0.34;
+            return atStart || atEnd ? 0.18 : 0.85;
         }
 
         dialog.addEventListener('pointerdown', function (event) {
@@ -239,6 +288,8 @@
                     return;
                 }
                 drag.pulled = true;
+                animToken++;
+                window.clearTimeout(animTimer);
                 dialog.classList.add('is-dragging');
                 try {
                     dialog.setPointerCapture(event.pointerId);
@@ -251,8 +302,15 @@
                 event.preventDefault();
             }
             drag.dx = dx;
-            image.style.transition = '';
-            image.style.transform = 'translateX(' + (dx * followFactor(dx)).toFixed(1) + 'px)';
+            var offset = dx * followFactor(dx);
+            var span = Math.max(180, (dialog.clientWidth || 600) * 0.45);
+            var progress = Math.min(1, Math.abs(offset) / span);
+            var scale = 1 - progress * 0.04;
+            var opacity = 1 - progress * 0.35;
+            image.style.willChange = 'transform, opacity';
+            image.style.transition = 'none';
+            image.style.transform = 'translate3d(' + offset.toFixed(1) + 'px, 0, 0) scale(' + scale.toFixed(3) + ')';
+            image.style.opacity = opacity.toFixed(3);
         });
 
         function endDrag(event) {
@@ -263,7 +321,6 @@
             var pulled = drag.pulled;
             // Ein kurzer Schwung zaehlt weniger weit als ein langes Ziehen.
             var threshold = Date.now() - drag.time < 260 ? 34 : 70;
-            var offset = dx * followFactor(dx);
             drag = null;
             dialog.classList.remove('is-dragging');
             if (!pulled) {
@@ -271,16 +328,18 @@
             }
             dragEndedAt = Date.now();
             var target = null;
+            var dir = 0;
             if (dx <= -threshold) {
                 target = state.index + 1;
+                dir = 1;
             } else if (dx >= threshold) {
                 target = state.index - 1;
+                dir = -1;
             }
             if (target !== null && target >= 0 && target < state.items.length) {
-                show(target);
-                settleImage(dx < 0 ? 26 : -26, 0);
+                transitionTo(target, dir);
             } else {
-                settleImage(offset, 0);
+                snapBack();
             }
         }
 
@@ -289,10 +348,9 @@
             if (!drag || event.pointerId !== drag.id) {
                 return;
             }
-            var offset = drag.dx * followFactor(drag.dx);
             drag = null;
             dialog.classList.remove('is-dragging');
-            settleImage(offset, 0);
+            snapBack();
         });
 
         // Das native Ziehen eines <img> wuerde den Zug abwuergen.
@@ -302,11 +360,11 @@
 
         dialog.addEventListener('close', function () {
             image.removeAttribute('src');
-            image.style.transition = '';
-            image.style.transform = '';
+            clearImageStyle();
             dialog.classList.remove('is-dragging');
             drag = null;
-            styleToken++;
+            animToken++;
+            window.clearTimeout(animTimer);
             if (state.opener && state.opener.focus) {
                 state.opener.focus();
             }
