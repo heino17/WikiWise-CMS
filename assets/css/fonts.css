@@ -1,0 +1,94 @@
+/* WikiWise CMS — Selbst gehostete CJK-Schriftarten (Adobe Source Han Serif VF, SIL OFL 1.1)
+   Werden ueber :lang(ja), :lang(ko) und :lang(zh-CN) erst geladen, wenn die jeweilige
+   Sprache wirklich angezeigt wird (0 Bytes Overhead fuer DE/EN/RU/ES/FR). */
+
+@font-face {
+    font-family: 'Source Han Serif JP';
+    src: url('../fonts/SourceHanSerifJP-VF.otf.woff2') format('woff2');
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Source Han Serif KR';
+    src: url('../fonts/SourceHanSerifKR-VF.otf.woff2') format('woff2');
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Source Han Serif CN';
+    src: url('../fonts/SourceHanSerifCN-VF.otf.woff2') format('woff2');
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Japanisch (ja) */
+html:lang(ja),
+html:lang(ja) body,
+html:lang(ja) body.theme-editorial,
+html:lang(ja) body.theme-editorial .brand-title,
+html:lang(ja) body.theme-editorial .site-nav,
+html:lang(ja) body.theme-editorial .site-sidebar,
+html:lang(ja) body.theme-editorial .site-footer,
+html:lang(ja) body.theme-editorial .editorial-meta,
+html:lang(ja) body.theme-editorial .editorial-pager-label,
+html:lang(ja) body.theme-editorial .page-tags,
+html:lang(ja) body.theme-editorial .cookie-banner,
+html:lang(ja) body.theme-docs,
+body:lang(ja) {
+    font-family: 'Source Han Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', serif;
+}
+
+/* Koreanisch (ko) */
+html:lang(ko),
+html:lang(ko) body,
+html:lang(ko) body.theme-editorial,
+html:lang(ko) body.theme-editorial .brand-title,
+html:lang(ko) body.theme-editorial .site-nav,
+html:lang(ko) body.theme-editorial .site-sidebar,
+html:lang(ko) body.theme-editorial .site-footer,
+html:lang(ko) body.theme-editorial .editorial-meta,
+html:lang(ko) body.theme-editorial .editorial-pager-label,
+html:lang(ko) body.theme-editorial .page-tags,
+html:lang(ko) body.theme-editorial .cookie-banner,
+html:lang(ko) body.theme-docs,
+body:lang(ko) {
+    font-family: 'Source Han Serif KR', 'AppleMyungjo', 'Batang', 'Noto Serif CJK KR', serif;
+}
+
+/* Vereinfachtes Chinesisch (zh-CN) */
+html:lang(zh-CN),
+html:lang(zh-CN) body,
+html:lang(zh-CN) body.theme-editorial,
+html:lang(zh-CN) body.theme-editorial .brand-title,
+html:lang(zh-CN) body.theme-editorial .site-nav,
+html:lang(zh-CN) body.theme-editorial .site-sidebar,
+html:lang(zh-CN) body.theme-editorial .site-footer,
+html:lang(zh-CN) body.theme-editorial .editorial-meta,
+html:lang(zh-CN) body.theme-editorial .editorial-pager-label,
+html:lang(zh-CN) body.theme-editorial .page-tags,
+html:lang(zh-CN) body.theme-editorial .cookie-banner,
+html:lang(zh-CN) body.theme-docs,
+body:lang(zh-CN) {
+    font-family: 'Source Han Serif CN', 'Songti SC', 'SimSun', 'Noto Serif CJK SC', serif;
+}
+
+/* Formularelemente in CJK-Sprachen uebernehmen die jeweilige CJK-Schrift */
+html:lang(ja) button,
+html:lang(ja) input,
+html:lang(ja) select,
+html:lang(ja) textarea,
+html:lang(ko) button,
+html:lang(ko) input,
+html:lang(ko) select,
+html:lang(ko) textarea,
+html:lang(zh-CN) button,
+html:lang(zh-CN) input,
+html:lang(zh-CN) select,
+html:lang(zh-CN) textarea {
+    font-family: inherit;
+}

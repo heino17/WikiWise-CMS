@@ -7,6 +7,23 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.39.0] – 2026-12-14
+
+### Hinzugefügt
+
+- **Selbst gehostete CJK-Schriftarten (`Source Han Serif` VF, SIL OFL 1.1):**
+  - Drei Variable-Font-Dateien (`SourceHanSerifJP-VF.otf.woff2`,
+    `SourceHanSerifKR-VF.otf.woff2`, `SourceHanSerifCN-VF.otf.woff2`) unter
+    `assets/fonts/` integriert (100 % offline, ohne externe Requests).
+  - Neue zentrale `assets/css/fonts.css` bindet die Schriften über `:lang(ja)`,
+    `:lang(ko)` und `:lang(zh-CN)` mit `font-display: swap` ein — Besucher in
+    lateinischen/kyrillischen Sprachen laden 0 Bytes CJK-Fonts.
+  - Eingebunden in allen vier Site-Themes (`default`, `docs`, `editorial`,
+    `minimal`), im Admin-Layout sowie im TinyMCE-Editor (`contentCss` plus
+    automatische Synchronisation der Seitensprache im Editor-Iframe in
+    `assets/js/admin-editor.js`).
+  - SIL-OFL-1.1-Hinweis für Adobe Source Han Serif in `LICENSE.md` ergänzt.
+
 ## [1.38.0] – 2026-12-14
 
 ### Hinzugefügt

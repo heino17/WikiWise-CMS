@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin – <?= e($settings['site_title'] ?? 'WikiWise CMS') ?></title>
     <link rel="stylesheet" href="<?= e(url('assets/css/admin.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/fonts.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/palettes.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/background.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/tree.css')) ?>">

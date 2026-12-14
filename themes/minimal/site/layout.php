@@ -43,6 +43,7 @@ $riverOpenLabel = t('river_open');
     <title><?= e($settings['site_title'] ?? 'WikiWise CMS') ?><?php if (isset($page['title'])): ?> – <?= e($page['title']) ?><?php elseif ($riverActive): ?> – <?= e(t('river_title')) ?><?php endif; ?></title>
     <?php require ROOT . '/' . theme_path('site', 'head_meta'); ?>
     <link rel="stylesheet" href="<?= e(url('assets/css/site.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/fonts.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/palettes.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/background.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/tree.css')) ?>">
