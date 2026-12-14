@@ -11,6 +11,61 @@ function is_logged_in(): bool
     return current_user() !== null;
 }
 
+/**
+ * Aktuelle Sitzungs-Kennung aus settings.json. Wird bei „Alle Geräte abmelden“
+ * neu gewuerfelt, sodass alle offenen PHP-Sessions beim naechsten Klick sofort
+ * ungueltig sind.
+ */
+function auth_session_epoch(): string
+{
+    $settings = read_settings();
+    return (string)($settings['session_epoch'] ?? '');
+}
+
+/** Zwingt alle offenen Sitzungen in allen Browsern zur Neuanmeldung. */
+function auth_rotate_session_epoch(): string
+{
+    $settings = read_settings();
+    $epoch = bin2hex(random_bytes(8));
+    $settings['session_epoch'] = $epoch;
+    write_settings($settings);
+    return $epoch;
+}
+
+/**
+ * Verwirft eine laufende PHP-Session sofort, wenn „Alle Geräte abmelden“
+ * gedrueckt wurde oder sich das Passwort geaendert hat.
+ */
+function auth_check_session_validity(): void
+{
+    $user = current_user();
+    if ($user === null) {
+        return;
+    }
+    $currentEpoch = auth_session_epoch();
+    $sessionEpoch = (string)($user['epoch'] ?? '');
+    if ($currentEpoch !== '' && !hash_equals($currentEpoch, $sessionEpoch)) {
+        unset($_SESSION['user']);
+        if (function_exists('remember_clear_current')) {
+            remember_clear_current();
+        }
+        return;
+    }
+    $username = (string)($user['username'] ?? '');
+    $sessionPwTag = (string)($user['pw'] ?? '');
+    if ($username !== '' && $sessionPwTag !== '') {
+        $users = read_users();
+        $pwHash = (string)($users[$username]['password'] ?? '');
+        $expectedPwTag = $pwHash !== '' ? substr(hash('sha256', $pwHash), 0, 16) : '';
+        if ($expectedPwTag === '' || !hash_equals($expectedPwTag, $sessionPwTag)) {
+            unset($_SESSION['user']);
+            if (function_exists('remember_clear_current')) {
+                remember_clear_current();
+            }
+        }
+    }
+}
+
 function require_auth(): void
 {
     if (!is_logged_in()) {
@@ -23,6 +78,31 @@ function require_auth(): void
     $users = read_users();
     if ($username === '' || !isset($users[$username]) || !is_array($users[$username])) {
         unset($_SESSION['user']);
+        flash('error', t('login_required'));
+        redirect(url('admin/login'));
+        exit;
+    }
+    // Globaler Sitzungs-Widerruf ("Alle Geraete abmelden") wirkt sofort.
+    $currentEpoch = auth_session_epoch();
+    $sessionEpoch = (string)($user['epoch'] ?? '');
+    if ($currentEpoch !== '' && !hash_equals($currentEpoch, $sessionEpoch)) {
+        unset($_SESSION['user']);
+        if (function_exists('remember_clear_current')) {
+            remember_clear_current();
+        }
+        flash('error', t('login_required'));
+        redirect(url('admin/login'));
+        exit;
+    }
+    // Passwortwechsel beendet auch bereits laufende Sitzungen sofort.
+    $pwHash = (string)($users[$username]['password'] ?? '');
+    $expectedPwTag = $pwHash !== '' ? substr(hash('sha256', $pwHash), 0, 16) : '';
+    $sessionPwTag = (string)($user['pw'] ?? '');
+    if ($sessionPwTag !== '' && $expectedPwTag !== '' && !hash_equals($expectedPwTag, $sessionPwTag)) {
+        unset($_SESSION['user']);
+        if (function_exists('remember_clear_current')) {
+            remember_clear_current();
+        }
         flash('error', t('login_required'));
         redirect(url('admin/login'));
         exit;
@@ -84,10 +164,13 @@ function login_user(string $username, string $password, ?string &$error = null):
         write_users($users);
     }
     session_regenerate_id(true);
+    $finalHash = (string)($users[$username]['password'] ?? '');
     $_SESSION['user'] = [
         'username' => $username,
         'role' => (string)($users[$username]['role'] ?? 'editor'),
         'email' => (string)($users[$username]['email'] ?? ''),
+        'epoch' => auth_session_epoch(),
+        'pw' => $finalHash !== '' ? substr(hash('sha256', $finalHash), 0, 16) : '',
     ];
     return true;
 }

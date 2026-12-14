@@ -404,10 +404,9 @@ return [
     'security_remember_save_failed' => 'Die Einstellung konnte nicht gespeichert werden.',
     'security_remember_active_one' => '1 gemerktes Gerät aktiv',
     'security_remember_active_many' => '%d gemerkte Geräte aktiv',
-    'security_remember_revoke_all' => 'Alle gemerkten Geräte abmelden',
-    'security_remember_revoke_confirm' => 'Wirklich alle gemerkten Geräte abmelden? Danach ist auf jedem Gerät eine neue Anmeldung nötig.',
-    'security_remember_revoked' => '%d gemerkte Geräte abgemeldet.',
-    'security_remember_revoked_none' => 'Es waren keine gemerkten Geräte aktiv.',
+    'security_remember_revoke_all' => 'Alle Geräte abmelden',
+    'security_remember_revoke_confirm' => 'Wirklich alle Geräte und offenen Sitzungen abmelden? Danach ist auf jedem Gerät – auch hier – eine neue Anmeldung nötig.',
+    'security_remember_revoked_all' => 'Alle Geräte und Sitzungen wurden abgemeldet.',
     // Barrierefreiheit
     'skip_to_content' => 'Zum Inhalt springen',
     'preview_link_title' => 'Vorschau-Link',

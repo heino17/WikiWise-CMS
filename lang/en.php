@@ -395,10 +395,9 @@ return [
     'security_remember_save_failed' => 'Could not save the setting.',
     'security_remember_active_one' => '1 remembered device active',
     'security_remember_active_many' => '%d remembered devices active',
-    'security_remember_revoke_all' => 'Sign out all remembered devices',
-    'security_remember_revoke_confirm' => 'Sign out all remembered devices? Every device will need to sign in again.',
-    'security_remember_revoked' => 'Signed out %d remembered devices.',
-    'security_remember_revoked_none' => 'There were no active remembered devices.',
+    'security_remember_revoke_all' => 'Sign out all devices',
+    'security_remember_revoke_confirm' => 'Sign out all devices and active sessions? Every device — including this one — will need to sign in again.',
+    'security_remember_revoked_all' => 'All devices and active sessions have been signed out.',
     // Accessibility
     'skip_to_content' => 'Skip to content',
     'preview_link_title' => 'Preview link',
