@@ -7,6 +7,19 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.34.0] – 2026-12-14
+
+### Hinzugefügt
+
+- **Mehrsprachigkeit (Spanisch `es`):**
+  - Vollständige spanische Sprachdatei `lang/es.php` (765 Schlüssel, 0 Duplikate)
+    für Admin-Oberfläche, Installer, Login, Editor, Galerie, Kontaktformular,
+    Suche, Sicherheit, Sicherungen, Demo-Daten und Übersetzungs-Übersicht.
+  - Lokales TinyMCE-Sprachpaket `assets/tinymce/langs/es.js` (self-hosted,
+    automatisch aktiv bei ausgewählter Admin-Sprache Spanisch).
+  - Spanische Metadaten (`🇪🇸 Español` / `ES`), Kontaktseite (`/contacto`,
+    „Contacto“) und `og:locale` (`es_ES`).
+
 ## [1.33.2] – 2026-12-14
 
 ### Behoben
