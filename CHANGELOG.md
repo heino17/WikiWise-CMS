@@ -7,6 +7,19 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.33.1] – 2026-12-14
+
+### Behoben
+
+- **Seiten-Editor (`themes/default/admin/page_form.php`):** Letzte hart-codierte
+  deutsche Texte („Seite bearbeiten“, „Neue Seite“, „leer = aus Titel“,
+  „Inhalt“, „In Menü anzeigen“, „Header“/„Sidebar“/„Footer“) auf `t(…)`
+  umgestellt (`edit_page`, `slug_from_title` ergänzt).
+- **Sprachdateien (`lang/de.php`, `lang/en.php`, `lang/ru.php`):** Doppelte
+  Array-Schlüssel bereinigt und den Eingabe-Hinweis im Seiten-Editor als
+  eigenen Schlüssel `tags_input_hint` von `tags_hint` (Schlagwort-Verwaltung)
+  getrennt (je 753 eindeutige Schlüssel, 0 Duplikate).
+
 ## [1.33.0] – 2026-12-14
 
 ### Hinzugefügt

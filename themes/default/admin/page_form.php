@@ -238,7 +238,7 @@ if ($editorJson === false) {
 }
 ?>
 <?php $systemPage = (string)($page['system'] ?? '') !== ''; ?>
-<h1><?= !empty($page['slug']) ? 'Seite bearbeiten' : 'Neue Seite' ?></h1>
+<h1><?= e(!empty($page['slug']) ? t('edit_page') : t('new_page')) ?></h1>
 <?php if ($systemPage): ?>
     <div class="system-page-note">
         <strong><?= e(t('page_system_title')) ?></strong>
@@ -271,7 +271,7 @@ if ($editorJson === false) {
             <input type="text" name="title" value="<?= e($page['title'] ?? '') ?>" required id="title">
         </label>
 
-        <label><?= e(t('slug')) ?>, leer = aus Titel
+        <label><?= e(t('slug')) ?>, <?= e(t('slug_from_title')) ?>
             <input type="text" name="slug" value="<?= e($page['slug'] ?? '') ?>"<?= $systemPage ? ' readonly' : '' ?>>
         </label>
 
@@ -343,7 +343,7 @@ if ($editorJson === false) {
                 <ul class="tag-vorschlaege" id="tag-suggestions" role="listbox" aria-label="<?= e(t('tag_suggestions')) ?>" hidden></ul>
             </span>
         </div>
-        <p class="form-hint"><?= e(t('tags_hint')) ?></p>
+        <p class="form-hint"><?= e(t('tags_input_hint')) ?></p>
     </div>
 
     <div class="description-field-row">
@@ -356,26 +356,26 @@ if ($editorJson === false) {
         </p>
     </div>
 
-    <label>Inhalt
+    <label><?= e(t('content')) ?>
         <textarea name="content" id="content" rows="18"><?= e($page['content'] ?? '') ?></textarea>
     </label>
 
     <fieldset>
-        <legend>In Menü anzeigen</legend>
+        <legend><?= e(t('in_menu_show')) ?></legend>
         <div class="form-row menu-switches">
-            <label class="switch-label">Header
+            <label class="switch-label"><?= e(t('menu_header')) ?>
                 <span class="switch">
                     <input type="checkbox" name="show_in_header" value="1" <?= !empty($page['show_in_header']) ? 'checked' : '' ?><?= $systemPage ? ' disabled' : '' ?>>
                     <span class="slider"></span>
                 </span>
             </label>
-            <label class="switch-label">Sidebar
+            <label class="switch-label"><?= e(t('menu_sidebar')) ?>
                 <span class="switch">
                     <input type="checkbox" name="show_in_sidebar" value="1" <?= !empty($page['show_in_sidebar']) ? 'checked' : '' ?><?= $systemPage ? ' disabled' : '' ?>>
                     <span class="slider"></span>
                 </span>
             </label>
-            <label class="switch-label">Footer
+            <label class="switch-label"><?= e(t('menu_footer')) ?>
                 <span class="switch">
                     <input type="checkbox" name="show_in_footer" value="1" <?= !empty($page['show_in_footer']) ? 'checked' : '' ?><?= $systemPage ? ' disabled' : '' ?>>
                     <span class="slider"></span>
