@@ -391,19 +391,23 @@ body.dark-mode .ww-gallery {
     filter: var(--ww-gallery-drop);
     transition: filter .18s ease;
 }
-/* Platz fuer den Schatten. Die Spur scrollt und schneidet dabei alles ab, was
-   ausserhalb ihres Kastens liegt – ohne diesen Innenabstand fehlte der
-   Schatten unten und an den Seiten. Der negative Aussenabstand nimmt der
-   Spur genau diesen Platz wieder weg: Das Foto bleibt so breit wie zuvor,
-   der Schatten bekommt aber rundum Luft. Unten etwas mehr, weil er nach
-   unten wandert. */
+/* Platz fuer den Schatten. Die Scroll-Spur schneidet alles ab, was ausserhalb
+   ihres Kastens liegt. Darum bringt jede einzelne Folie rundum eigenen
+   Innenabstand fuer den Weichzeichner mit, und die Spur gleicht die seitlichen
+   16 px ueber einen negativen Aussenabstand wieder aus – das Foto bleibt so
+   breit wie die Textspalte, beruehrt aber nie die Schnittkante der Spur. */
 .ww-gallery-track {
-    padding: 9px 10px 13px;
-    margin: 0 -10px;
+    padding: 0;
+    margin: 0 -16px;
 }
 .ww-gallery[data-mode="slider"]:not(.is-enhanced) {
-    padding: 9px 10px 13px;
-    margin: 0 -10px;
+    gap: 0;
+    padding: 0;
+    margin: 0 -16px;
+}
+.ww-gallery[data-mode="slider"]:not(.is-enhanced) > .ww-gallery-item {
+    box-sizing: border-box;
+    padding: 12px 16px 18px;
 }
 @media (hover: hover) {
     .ww-gallery[data-mode="slider"] .ww-gallery-item > a:hover img,
@@ -415,14 +419,18 @@ body.dark-mode .ww-gallery {
     .ww-gallery[data-mode="slider"] .ww-gallery-item img,
     .ww-gallery-track .ww-gallery-item img { transition: none; }
 }
-/* Mit Skript: Figuren wandern in eine Spur, die Pfeile liegen darueber. */
+/* Mit Skript: Figuren wandern in eine Spur, die Pfeile liegen darueber.
+   overflow: visible hebt das overflow-x: auto des Fallback-Sliders wieder auf,
+   damit der negative Aussenabstand der Spur nicht abgeschnitten wird. */
 .ww-gallery.is-enhanced {
     position: relative;
     display: block;
+    overflow: visible;
+    padding-bottom: 0;
 }
 .ww-gallery-track {
     display: flex;
-    gap: var(--ww-gallery-gap);
+    gap: 0;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -431,6 +439,8 @@ body.dark-mode .ww-gallery {
 .ww-gallery-track::-webkit-scrollbar { display: none; }
 .ww-gallery-track > .ww-gallery-item {
     flex: 0 0 100%;
+    box-sizing: border-box;
+    padding: 12px 16px 18px;
     scroll-snap-align: center;
     align-items: center;
 }
