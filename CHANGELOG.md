@@ -7,6 +7,17 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.32.3] – 2026-12-14
+
+### Hinzugefügt
+
+- **Lizenz (`LICENSE.md`):** MIT-Lizenzdatei samt Drittkomponenten-Hinweis für
+  TinyMCE 6.8.5 (ebenfalls MIT) angelegt und in `README.md` verlinkt.
+
+### Entfernt
+
+- Überflüssige Test-Datei `i.html` aus dem Projektordner entfernt.
+
 ## [1.32.2] – 2026-12-14
 
 ### Geändert
