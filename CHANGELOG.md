@@ -7,6 +7,15 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.31.6] – 2026-12-14
+
+### Behoben
+
+- **Übersetzungs-Übersicht (`/admin/translations`):** `.trans-row[hidden]` und
+  `.trans-reset[hidden]` auf `display: none` gesetzt, weil `.trans-row { display: grid }`
+  sonst das HTML-Attribut `hidden` überschrieb und die Filter („Nur
+  unvollständige“, Sprach-Karten und Suche) Zeilen sichtbar ließen.
+
 ## [1.31.5] – 2026-12-14
 
 ### Geändert
