@@ -7,6 +7,19 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.36.0] – 2026-12-14
+
+### Hinzugefügt
+
+- **Mehrsprachigkeit (Japanisch `ja`):**
+  - Vollständige japanische Sprachdatei `lang/ja.php` (765 Schlüssel, 0 Duplikate)
+    für Admin-Oberfläche, Installer, Login, Editor, Galerie, Kontaktformular,
+    Suche, Sicherheit, Sicherungen, Demo-Daten und Übersetzungs-Übersicht.
+  - Lokales TinyMCE-Sprachpaket `assets/tinymce/langs/ja.js` (self-hosted,
+    automatisch aktiv bei ausgewählter Admin-Sprache Japanisch).
+  - Japanische Metadaten (`🇯🇵 日本語` / `JP`), Kontaktseite (`/contact-jp`,
+    „お問い合わせ“) und `og:locale` (`ja_JP`).
+
 ## [1.35.0] – 2026-12-14
 
 ### Hinzugefügt
