@@ -217,6 +217,8 @@ return [
     'user_not_found' => 'Usuario no encontrado.',
     'menus_saved' => 'Menús guardados.',
     'menus_hint' => 'La selección aquí corresponde a los interruptores de menú del formulario de página. Los cambios se aplican a ambas vistas.',
+    'menu_include' => 'Incluir',
+    'menu_label' => 'Etiqueta',
     'settings_saved' => 'Configuración guardada.',
     'no_file' => 'Ningún archivo.',
     'upload_error' => 'Error de subida.',

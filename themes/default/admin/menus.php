@@ -1,7 +1,11 @@
 <?php
 $pages = $pages ?? [];
 $menus = $menus ?? [];
-$positions = ['header' => 'Header', 'sidebar' => 'Sidebar', 'footer' => 'Footer'];
+$positions = [
+    'header' => t('menu_header'),
+    'sidebar' => t('menu_sidebar'),
+    'footer' => t('menu_footer'),
+];
 $treeLangs = available_langs();
 foreach ($pages as $p) {
     $pLang = (string)($p['lang'] ?? '');
@@ -45,7 +49,7 @@ foreach ($pages as $p) {
         <fieldset>
             <legend><?= e($label) ?></legend>
             <table class="table">
-                <thead><tr><th>Seite</th><th>Aufnehmen</th><th>Label</th></tr></thead>
+                <thead><tr><th><?= e(t('page')) ?></th><th><?= e(t('menu_include')) ?></th><th><?= e(t('menu_label')) ?></th></tr></thead>
                 <tbody>
                 <?php foreach ($pages as $slug => $p): ?>
                     <?php if (!page_is_published($p)) continue; ?>

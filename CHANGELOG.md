@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.36.1] – 2026-12-14
+
+### Behoben
+
+- **Menüs (`themes/default/admin/menus.php`):** Letzte hart-codierte deutsche
+  Texte (`Header`/`Sidebar`/`Footer` sowie die Tabellenköpfe `Seite`,
+  `Aufnehmen` und `Label`) auf `t(…)` umgestellt (`menu_include` und
+  `menu_label` in allen 6 Sprachdateien DE/EN/RU/ES/FR/JA ergänzt; 767
+  eindeutige Schlüssel).
+
 ## [1.36.0] – 2026-12-14
 
 ### Hinzugefügt

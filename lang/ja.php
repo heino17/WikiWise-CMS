@@ -217,6 +217,8 @@ return [
     'user_not_found' => 'ユーザーが見つかりません。',
     'menus_saved' => 'メニューを保存しました。',
     'menus_hint' => 'ここでの選択はページ編集画面のメニュースイッチと連動しています。変更は両方に反映されます。',
+    'menu_include' => '表示',
+    'menu_label' => 'ラベル',
     'settings_saved' => '設定を保存しました。',
     'no_file' => 'ファイルがありません。',
     'upload_error' => 'アップロードエラー。',
