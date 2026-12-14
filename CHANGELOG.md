@@ -7,6 +7,18 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.32.2] – 2026-12-14
+
+### Geändert
+
+- **Dokumentation (`README.md`):** Komplett auf den aktuellen Stand gebracht und
+  mit UTF-8-Icons aufgelockert – inklusive aller Highlights (Zeitplan,
+  Entwurfs-Vorschau, Hinweis-/Aufklapp-Blöcke, Redaktionsnotizen, fixierbare
+  Editor-Leiste, Galerie-Wischen, Volltextsuche, Übersetzungs-Übersicht &
+  Sprach-Fallback, SEO/Sitemap/robots.txt/301-Weiterleitungen, Sicherheits-Bereich,
+  „Angemeldet bleiben“ & „Alle Geräte abmelden“, Barrierefreiheit) sowie
+  korrigierter Tab-Anzahl (6) und Anker-Link (`#25-voraussetzungen--grenzen`).
+
 ## [1.32.1] – 2026-12-14
 
 ### Geändert
