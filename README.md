@@ -1,4 +1,4 @@
-# 📚 WikiWise CMS
+# 🐦‍🔥 WikiWise CMS
 
 Ein leichtgewichtiges, dateibasiertes CMS in purem PHP — **ohne Datenbank**.
 Alle Inhalte, Benutzer und Einstellungen liegen in einem einzigen Ordner. Kopieren
