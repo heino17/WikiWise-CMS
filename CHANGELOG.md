@@ -7,6 +7,19 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.29.1] – 2026-12-14
+
+### Behoben
+
+- **„Alle Geräte abmelden“ beendet jetzt auch laufende Browser-Sitzungen sofort.**
+  Bisher löschte der Knopf unter `/admin/security` nur `data/remember.json`,
+  sodass bereits offene PHP-Sessions in anderen Browsern weiterliefen. Über
+  eine zentrale Sitzungs-Kennung (`session_epoch` in `settings.json`, geprüft
+  durch `auth_check_session_validity()` und `require_auth()`) sowie einen
+  Passwort-Fingerabdruck in der Session fliegen nun alle offenen Sitzungen
+  (inklusive der aktuellen) sofort heraus; der Knopf ist auch bei 0 gemerkten
+  Geräten nutzbar.
+
 ## [1.29.0] – 2026-12-14
 
 ### Neu

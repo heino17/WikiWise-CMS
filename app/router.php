@@ -2928,9 +2928,14 @@ function handle_admin_security_revoke_remember(): void
         return;
     }
     require_csrf();
-    $count = remember_revoke_all();
-    flash('success', $count > 0 ? sprintf(t('security_remember_revoked'), $count) : t('security_remember_revoked_none'));
-    redirect(url('admin/security'));
+    remember_revoke_all();
+    auth_rotate_session_epoch();
+    $msg = t('security_remember_revoked_all');
+    logout_user();
+    session_start();
+    session_regenerate_id(true);
+    flash('success', $msg);
+    redirect(url('admin/login'));
 }
 
 function handle_admin_security_clear(): void

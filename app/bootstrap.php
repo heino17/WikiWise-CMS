@@ -7,7 +7,7 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.29.0');
+define('WIKIWISE_VERSION', '1.29.1');
 
 /**
  * Zeitzone übernehmen.
@@ -103,7 +103,9 @@ if (is_dir($pluginDir)) {
     }
 }
 
-// Abgelaufene Sitzung ueber ein gueltiges Remember-Me-Cookie wiederherstellen.
+// Widerrufene Sitzungen sofort beenden, danach ggf. per Remember-Me-Cookie
+// eine gueltige Sitzung wiederherstellen.
+auth_check_session_validity();
 remember_auto_login();
 
 require APP_DIR . '/router.php';

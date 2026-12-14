@@ -240,10 +240,13 @@ function remember_auto_login(): bool
     if (session_status() === PHP_SESSION_ACTIVE) {
         session_regenerate_id(true);
     }
+    $pwHash = (string)($users[$username]['password'] ?? '');
     $_SESSION['user'] = [
         'username' => $username,
         'role' => (string)($users[$username]['role'] ?? 'editor'),
         'email' => (string)($users[$username]['email'] ?? ''),
+        'epoch' => function_exists('auth_session_epoch') ? auth_session_epoch() : '',
+        'pw' => $pwHash !== '' ? substr(hash('sha256', $pwHash), 0, 16) : '',
     ];
 
     // Neues Token mit beibehaltener Restlaufzeit ausgeben.

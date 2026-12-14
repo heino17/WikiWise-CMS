@@ -99,7 +99,7 @@ $wait = static function (int $seconds): string {
             <span class="security-remember-count">
                 <?= e($rememberCount === 1 ? t('security_remember_active_one') : sprintf(t('security_remember_active_many'), $rememberCount)) ?>
             </span>
-            <button type="submit" class="button-danger"<?= $rememberCount === 0 ? ' disabled' : '' ?>>
+            <button type="submit" class="button-danger">
                 <?= e(t('security_remember_revoke_all')) ?>
             </button>
         </form>
