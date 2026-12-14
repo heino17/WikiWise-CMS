@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.30.1] – 2026-12-14
+
+### Geändert
+
+- Im Seiten-Editor (`/admin/pages/edit`) trägt das Beschreibungsfeld jetzt das
+  eindeutige Label **„Meta-Beschreibung für Suchmaschinen“** (EN: „Meta
+  description for search engines“) statt nur „Beschreibung“.
+
 ## [1.30.0] – 2026-12-14
 
 ### Neu
