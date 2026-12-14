@@ -44,6 +44,7 @@ $riverOpenLabel = t('river_open');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($settings['site_title'] ?? 'WikiWise CMS') ?><?php if (isset($page['title'])): ?> – <?= e($page['title']) ?><?php elseif ($riverActive): ?> – <?= e(t('river_title')) ?><?php endif; ?></title>
+    <?php require ROOT . '/' . theme_path('site', 'head_meta'); ?>
     <link rel="stylesheet" href="<?= e(url('assets/css/site.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/palettes.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/background.css')) ?>">

@@ -593,6 +593,39 @@ label { display: block; margin: .5rem 0; }
     }
     .pages-table tbody td.page-col-actions .table-icon-actions { gap: .45rem; }
     .pages-table tbody tr.pages-empty-row td { display: block; padding: .25rem 0; }
+
+    /* Weiterleitungen: auf schmalen Fenstern dieselbe Kartenform, nur kompakter
+       – die Tabelle hat weniger Spalten als die Seitenliste. */
+    .redirects-table { display: block; width: 100%; }
+    .redirects-table thead { display: none; }
+    .redirects-table tbody { display: block; width: 100%; }
+    .redirects-table tbody tr {
+        display: block;
+        width: 100%;
+        margin: .5rem 0;
+        padding: .55rem .75rem;
+        background: var(--bg-secondary, #fff);
+        border: 1px solid var(--border-color, #e0d8c8);
+        border-radius: 8px;
+    }
+    .redirects-table tbody td {
+        display: flex;
+        align-items: baseline;
+        gap: .5rem;
+        width: 100%;
+        padding: .16rem 0;
+        border: none;
+        overflow-wrap: anywhere;
+    }
+    .redirects-table tbody td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 4.6rem;
+        font-weight: 600;
+        font-size: .82rem;
+        color: var(--text-muted, #8b7355);
+    }
+    .redirects-table tbody td.page-col-actions { padding-top: .3rem; }
+    .redirects-table tbody td.page-col-actions form { margin-left: auto; }
 }
 
 /* Toggle switches */
@@ -634,10 +667,20 @@ input[type="color"] { padding: .15rem; }
    Beschriftung ans rechte Ende (z. B. in der Demo-Karte). */
 input[type="checkbox"], input[type="radio"] { width: auto; padding: 0; }
 
+/* Beschreibung fuer Suchmaschinen und beim Teilen: eine Zeile Text unter
+   Titel und Schlagworten, mit Zeichenzaehler darunter. */
+.description-field-row { margin: 1rem 0; }
+.description-field-row label { display: block; }
+.description-field-row textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 3.2rem;
+    font: inherit;
+}
+
 /* Schlagworte im Seiten-Editor: das Feld bleibt ein normales Textfeld
    (kommagetrennt), JavaScript macht daraus Pillen mit Vorschlagsliste. */
-.tag-field-row { margin: 1rem 0; }
-.tag-field-label { display: block; margin: 0 0 .35rem; }
+.tag-field-row { margin: 1rem 0; }.tag-field-label { display: block; margin: 0 0 .35rem; }
 .tags-editor { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .tag-pill {
     display: inline-flex;

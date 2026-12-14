@@ -7,7 +7,7 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.26.5');
+define('WIKIWISE_VERSION', '1.27.0');
 
 /**
  * Zeitzone übernehmen.
@@ -82,6 +82,10 @@ require APP_DIR . '/loginlog.php';
 require APP_DIR . '/preview.php';
 require APP_DIR . '/search.php';
 require APP_DIR . '/gallery.php';
+// Suchmaschinen-Angaben (Beschreibung, canonical, robots.txt) und dauerhafte
+// Weiterleitungen umbenannter Seiten (data/redirects.json).
+require APP_DIR . '/seo.php';
+require APP_DIR . '/redirects.php';
 require APP_DIR . '/i18n.php';
 // Mailversand und Kontaktformular. Die Reihenfolge ist relevant: contact.php
 // nutzt rate_limit_check() aus auth.php.

@@ -7,6 +7,42 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.27.0] – 2026-12-14
+
+### Neu
+
+- **`robots.txt`.** Wird vom Router unter `/robots.txt` erzeugt (keine Datei im
+  Projektordner) und sperrt Verwaltung, Vorschau-Links, Suche und die
+  Umschalter für Sprache und Farbwelt. Bilder unter `data/uploads/` bleiben
+  erlaubt. Im Offline-Modus steht `Disallow: /`. Bei einer Installation im
+  Unterordner tragen die Pfade den Ordnernamen – die Datei muss dann zusätzlich
+  im Wurzelverzeichnis der Domain liegen (steht so in der Doku).
+- **Beschreibung je Seite.** Neues Feld „Beschreibung“ im Seiten-Editor unter
+  den Schlagworten, mit Zeichenzähler („x von 155 Zeichen“). Fehlt sie, nimmt
+  die Seite den Textanfang (155 Zeichen, an der Wortgrenze gekürzt), sonst den
+  Slogan. Gespeichert wird als Feld `description` in `pages.json`.
+- **Kopfdaten für Suchmaschinen und zum Teilen.** Alle vier Themes binden
+  gemeinsam `themes/default/site/head_meta.php` ein: `description`,
+  `canonical`, `hreflang` (aus beiden Richtungen gesucht, `x-default` auf die
+  Standardsprache, erst ab zwei Sprachfassungen), `og:site_name`,
+  `og:title`, `og:description`, `og:url`, `og:type`, `og:locale`, `og:image`,
+  `og:image:alt` sowie `twitter:card`, `twitter:title`,
+  `twitter:description` und `twitter:image`. `og:image` ist das erste Bild der
+  Seite, sonst das aktive Logo; fehlt beides, bleibt die Zeile weg.
+- **Dauerhafte Weiterleitungen (301).** Wird ein Slug geändert, bleibt die alte
+  Adresse erreichbar und führt auf die neue (`data/redirects.json`). Ketten
+  werden aufgelöst, Anfrage-Parameter wandern mit, ein Ziel muss veröffentlicht
+  sein, und beim Löschen einer Seite verschwinden ihre Einträge. Einträge in der
+  Datei, die keine gültigen Adressen sind, werden ignoriert. Unten auf
+  „Seiten“ steht der Block „Weiterleitungen“ mit altem Ziel, Datum und einem
+  Papierkorb je Eintrag.
+
+### Geändert
+
+- Vorschau-Links, Suche und 404-Seite geben bewusst keine Meta- und
+  OG-Angaben aus; für Vorschau-Entwürfe gilt das auch für die allgemeinen
+  (`og:site_name`, `og:title`).
+
 ## [1.26.5] – 2026-12-14
 
 ### Neu

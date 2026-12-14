@@ -294,3 +294,50 @@ $lower = static function (string $value): string {
     </form>
     <p class="hint"><?= e(t('markdown_export_hint')) ?></p>
 </details>
+
+<?php $redirectList = is_array($redirects ?? null) ? $redirects : []; ?>
+<details class="files-upload redirects-block"<?= $redirectList === [] ? '' : ' open' ?>>
+    <summary><?= e(t('redirects')) ?><?= $redirectList === [] ? '' : ' (' . count($redirectList) . ')' ?></summary>
+    <p class="hint"><?= e(t('redirects_hint')) ?></p>
+    <?php if ($redirectList === []): ?>
+        <p class="hint"><?= e(t('redirects_empty')) ?></p>
+    <?php else: ?>
+        <table class="table redirects-table">
+            <thead>
+                <tr>
+                    <th scope="col"><?= e(t('redirect_from')) ?></th>
+                    <th scope="col"><?= e(t('redirect_to')) ?></th>
+                    <th scope="col"><?= e(t('redirect_created')) ?></th>
+                    <th scope="col"><?= e(t('actions')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($redirectList as $from => $info): ?>
+                    <?php
+                    $toSlug = (string)($info['to'] ?? '');
+                    $createdRaw = (string)($info['created'] ?? '');
+                    $createdLabel = '';
+                    if ($createdRaw !== '') {
+                        $stamp = strtotime($createdRaw);
+                        if ($stamp !== false) {
+                            $createdLabel = date('d.m.Y', $stamp);
+                        }
+                    }
+                    ?>
+                    <tr>
+                        <td data-label="<?= e(t('redirect_from')) ?>"><code><?= e($from) ?></code> <span aria-hidden="true">→</span></td>
+                        <td data-label="<?= e(t('redirect_to')) ?>"><code><?= e($toSlug) ?></code></td>
+                        <td data-label="<?= e(t('redirect_created')) ?>"><?= e($createdLabel) ?></td>
+                        <td class="page-col-actions" data-label="<?= e(t('actions')) ?>">
+                            <form method="post" action="<?= e(url('admin/redirects/delete')) ?>">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="from" value="<?= e($from) ?>">
+                                <button type="submit" class="icon-action icon-action-danger" title="<?= e(t('redirect_remove')) ?>" aria-label="<?= e(t('redirect_remove')) ?>: <?= e($from) ?>"><span aria-hidden="true">🗑️</span></button>
+                            </form>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</details>
