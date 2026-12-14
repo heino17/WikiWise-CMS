@@ -7,6 +7,19 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.37.0] – 2026-12-14
+
+### Hinzugefügt
+
+- **Mehrsprachigkeit (Koreanisch `ko`):**
+  - Vollständige koreanische Sprachdatei `lang/ko.php` (767 Schlüssel, 0 Duplikate)
+    für Admin-Oberfläche, Installer, Login, Editor, Galerie, Kontaktformular,
+    Suche, Sicherheit, Sicherungen, Demo-Daten, Menüs und Übersetzungs-Übersicht.
+  - Lokales TinyMCE-Sprachpaket `assets/tinymce/langs/ko_KR.js` (self-hosted,
+    automatisch aktiv bei ausgewählter Admin-Sprache Koreanisch).
+  - Koreanische Metadaten (`🇰🇷 한국어` / `KR`), Kontaktseite (`/contact-kr`,
+    „문의하기“) und `og:locale` (`ko_KR`).
+
 ## [1.36.1] – 2026-12-14
 
 ### Behoben
