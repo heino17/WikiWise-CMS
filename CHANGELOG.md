@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.32.1] – 2026-12-14
+
+### Geändert
+
+- **Seiten-Editor (`/admin/pages/edit`):** In der Aktionsleiste sitzt
+  **Speichern** jetzt wieder ganz links vor **Speichern/schließen**
+  (`.form-actions .save-close { order: -1; }` entfernt).
+
 ## [1.32.0] – 2026-12-14
 
 ### Neu
