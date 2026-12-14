@@ -7,6 +7,17 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.33.2] – 2026-12-14
+
+### Behoben
+
+- **Benutzer & Einstellungen (`themes/default/admin/users.php`, `settings.php`):**
+  Letzte hart-codierte deutsche Texte auf `t(…)` umgestellt (`existing_users`,
+  `user_delete_confirm`, übersetzte Rollen, `sidebar_width_hint`,
+  `page_width_hint`, `palette_preview_hint`, `bg_image_section`,
+  `bg_light_file`/`bg_light_opacity`, `bg_dark_file`/`bg_dark_opacity`,
+  `bg_image_placeholder`, `bg_opacity_hint`; alle 765 Schlüssel in DE/EN/RU).
+
 ## [1.33.1] – 2026-12-14
 
 ### Behoben
