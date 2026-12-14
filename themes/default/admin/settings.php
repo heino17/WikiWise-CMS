@@ -348,6 +348,16 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             </label>
             <p class="hint settings-lang-hint"><?= e(t('show_lang_switcher_hint')) ?></p>
         </div>
+
+        <div class="settings-row settings-row-lang-fallback">
+            <label class="switch-label settings-lang-fallback"><?= e(t('lang_fallback')) ?>
+                <span class="switch">
+                    <input type="checkbox" name="lang_fallback" id="settings_lang_fallback" value="1" <?= !empty($settings['lang_fallback']) ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
+            <p class="hint settings-lang-hint"><?= e(t('lang_fallback_hint')) ?></p>
+        </div>
     </section>
 
     <section class="settings-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" data-settings-panel="contact" hidden>

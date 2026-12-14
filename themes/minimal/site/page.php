@@ -49,6 +49,7 @@ foreach ($allPages as $cSlug => $cPage) {
 usort($childCards, static fn(array $a, array $b): int => $a['order'] <=> $b['order']);
 ?>
 <article class="page minimal-page">
+    <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
     <?php if (!empty($breadcrumbs)): ?>
         <nav class="minimal-breadcrumb" aria-label="Breadcrumb">
             <?php foreach ($breadcrumbs as $crumb): ?>

@@ -49,6 +49,7 @@ foreach ($orderedItems as $idx => $item) {
 }
 ?>
 <article class="page editorial-page">
+    <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
     <div class="editorial-meta">
         <?php if ($parentCrumb !== null): ?>
             <a href="<?= e(url($parentCrumb['slug'])) ?>"><?= e($parentCrumb['title']) ?></a>

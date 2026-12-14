@@ -218,7 +218,7 @@ if ($editorJson === false) {
 }
 ?>
 <?php $systemPage = (string)($page['system'] ?? '') !== ''; ?>
-<h1><?= $page ? 'Seite bearbeiten' : 'Neue Seite' ?></h1>
+<h1><?= !empty($page['slug']) ? 'Seite bearbeiten' : 'Neue Seite' ?></h1>
 <?php if ($systemPage): ?>
     <div class="system-page-note">
         <strong><?= e(t('page_system_title')) ?></strong>

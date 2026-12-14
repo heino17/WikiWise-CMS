@@ -2,9 +2,7 @@
 // Sprache: auf der Fluss-Seite gibt es keine Einzelseite; dort kommt sie
 // aus den Render-Daten. Sonst gilt die Sprache der Seite bzw. der Standard.
 $riverLang = isset($riverLang) ? (string)$riverLang : '';
-$GLOBALS['WW_CURRENT_LANG'] = $riverLang !== ''
-    ? $riverLang
-    : ((isset($page) && is_array($page)) ? (string)($page['lang'] ?? current_lang()) : current_lang());
+$GLOBALS['WW_CURRENT_LANG'] = translation_display_lang($riverLang, $page ?? null);
 
 // Frontend-Seitenleiste: global an/aus und Standard beim ersten Besuch.
 // Der Admin-Baum bleibt immer offen, das Phone startet immer eingeklappt
