@@ -7,6 +7,18 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.31.2] – 2026-12-14
+
+### Behoben
+
+- **Bildergalerie (Slideshow-Schatten):** `.ww-gallery.is-enhanced` setzt jetzt
+  `overflow: visible` (vorher blieb `overflow-x: auto` aus dem Fallback-Slider
+  aktiv und schnitt den negativen Außenabstand von `.ww-gallery-track` links
+  und rechts ab). Der Schatten-Platz (`padding: 12px 16px 18px`) wandert von
+  der Spur direkt auf jede einzelne Folie (`.ww-gallery-item`), kombiniert mit
+  `margin: 0 -16px` und `gap: 0` an `.ww-gallery-track` – so laufen die
+  Schatten bei voller Bildbreite an allen vier Seiten frei aus.
+
 ## [1.31.1] – 2026-12-14
 
 ### Behoben
