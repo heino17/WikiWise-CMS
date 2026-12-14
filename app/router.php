@@ -1220,6 +1220,15 @@ function handle_admin_page_save(): void
     $description = array_key_exists('description', $_POST)
         ? seo_clean_description((string)$_POST['description'])
         : seo_clean_description((string)($existingPage['description'] ?? ''));
+    // Interne Redaktionsnotiz (nur im Admin sichtbar). Fehlt das POST-Feld,
+    // bleibt die bisherige Notiz unveraendert erhalten.
+    $noteRaw = array_key_exists('note', $_POST)
+        ? (string)$_POST['note']
+        : (string)($existingPage['note'] ?? '');
+    $note = trim(str_replace(["\r\n", "\r"], "\n", $noteRaw));
+    if ($note !== '') {
+        $note = function_exists('mb_substr') ? mb_substr($note, 0, 1000, 'UTF-8') : substr($note, 0, 1000);
+    }
     if ($originalSlug !== '' && $originalSlug !== $slug) {
         unset($pages[$originalSlug]);
         // Ein verschickter Vorschau-Link haengt am Slug. Beim Umbenennen wandert
@@ -1307,6 +1316,9 @@ function handle_admin_page_save(): void
     }
     if ($description !== '') {
         $pages[$slug]['description'] = $description;
+    }
+    if ($note !== '') {
+        $pages[$slug]['note'] = $note;
     }
     if ($systemKey !== '') {
         $pages[$slug]['system'] = $systemKey;

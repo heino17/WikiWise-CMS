@@ -381,6 +381,13 @@ if ($editorJson === false) {
     </fieldset>
     <?php endif; ?>
 
+    <div class="page-note-row">
+        <label for="page-note"><?= e(t('page_note')) ?>
+            <textarea name="note" id="page-note" rows="2" maxlength="1000" placeholder="<?= e(t('page_note_placeholder')) ?>" aria-describedby="page-note-hint"><?= e((string)($page['note'] ?? '')) ?></textarea>
+        </label>
+        <p class="form-hint" id="page-note-hint"><?= e(t('page_note_hint')) ?></p>
+    </div>
+
     <?php if (!$systemPage): ?>
     <?php $hasSlug = !empty($page['slug']); ?>
     <div class="preview-link-box">
