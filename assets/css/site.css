@@ -401,7 +401,7 @@ body.dark-mode .ww-gallery {
     margin: 0 -16px;
 }
 .ww-gallery[data-mode="slider"]:not(.is-enhanced) {
-    gap: 0;
+    gap: 2.5rem;
     padding: 0;
     margin: 0 -16px;
 }
@@ -430,7 +430,7 @@ body.dark-mode .ww-gallery {
 }
 .ww-gallery-track {
     display: flex;
-    gap: 0;
+    gap: 2.5rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;

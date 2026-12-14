@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.31.4] – 2026-12-14
+
+### Behoben
+
+- **Bildergalerie (Slideshow):** Zwischen den Folien wieder `gap: 2.5rem`
+  eingefügt, damit der weiche Schlagschatten der Nachbarfolie nicht als dunkler
+  Schleier hinter dem Weiter-/Zurück-Pfeil ins Sichtfeld hineinragt.
+
 ## [1.31.3] – 2026-12-14
 
 ### Geändert
