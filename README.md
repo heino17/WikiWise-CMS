@@ -1,50 +1,50 @@
-# WikiWise CMS
+# 📚 WikiWise CMS
 
 Ein leichtgewichtiges, dateibasiertes CMS in purem PHP — **ohne Datenbank**.
 Alle Inhalte, Benutzer und Einstellungen liegen in einem einzigen Ordner. Kopieren
 des Ordners ist damit ein vollständiges Backup, und ein Umzug auf einen anderen
 Server ist ein Dateikopiervorgang.
 
-> **Ausführliche Dokumentation:** Jede Funktion und ihre Bedienung im Detail steht in
-> [`README_features.md`](README_features.md). Das Sicherheitsmodell beschreibt
-> [`SECURITY.md`](SECURITY.md).
+> 📖 **Ausführliche Dokumentation:** Jede Funktion und ihre Bedienung im Detail steht in
+> [`README_features.md`](README_features.md).
+> 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.32.1 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.32.2 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
-## Was WikiWise kann
+## ✨ Was WikiWise kann
 
-**Inhalte pflegen**
-- Seiten anlegen, bearbeiten, duplizieren, als Entwurf speichern oder veröffentlichen
-- WYSIWYG-Editor (TinyMCE 6, lokal gebündelt – keine externen Aufrufe)
-- Bilder, Videos, Audio und PDFs direkt im Editor hochladen, Medienbibliothek und interner Seiten-Link-Picker
-- Schlagworte pro Seite, zentral umbenennen, zusammenführen und entfernen
-- Seitenbaum per Drag & Drop oder Tastatur umsortieren (Autosave), beliebige Verschachtelung
-- Markdown-Import (mehrere `.md`-Dateien) und Markdown-Export als ZIP
+### ✍️ Inhalte pflegen
+- 📄 **Seiten & Entwürfe:** Seiten anlegen, bearbeiten, duplizieren, als Entwurf speichern oder veröffentlichen – mit **fixierbarer Aktionsleiste** oben im Editor (Schalter „Oben anheften“).
+- 🖊️ **WYSIWYG-Editor:** TinyMCE 6 (lokal gebündelt – keine externen Aufrufe) inklusive Toolbar-Button für **Hinweis- und Aufklapp-Blöcke** (Hinweis, Tipp, Warnung, `<details>`).
+- 🖼️ **Bildergalerie:** Bilder werden beim Einfügen auf 1920 × 1080 Pixel verkleinert (passende bleiben unverändert), Darstellung als Raster oder Slideshow; große Ansicht mit **Wischen (Touch & Maus)**, Pfeilen und Tastaturbedienung.
+- 📎 **Medien & interne Links:** Bilder, Videos, Audio und PDFs direkt im Editor hochladen, Medienbibliothek und interner Seiten-Link-Picker.
+- ⏰ **Zeitplan & Entwurfs-Vorschau:** Seiten zeitgesteuert veröffentlichen oder zurückziehen (ganz ohne Cronjob) und unveröffentlichte Entwürfe über geheime Vorschau-Links (`/vorschau/<slug>?t=…`) teilen.
+- 🗒️ **Redaktionsnotizen & Schlagworte:** Interne Notizen pro Seite (nur im Admin sichtbar) sowie zentrale Schlagwort-Verwaltung (umbenennen, zusammenführen, entfernen).
+- 🌳 **Seitenbaum & Markdown:** Beliebig verschachtelbarer Baum per Drag & Drop oder Tastatur (Autosave), plus Markdown-Import (mehrere `.md`-Dateien) und Markdown-Export als ZIP.
 
-**Darstellen**
-- Menüs für Header, Sidebar und Footer, sprachabhängig und verschachtelbar
-- 4 mitgelieferte Themes: `default`, `minimal`, `editorial`, `docs`
-- 8 Farbwelten plus eigene Farben, Hell/Dunkel-Umschalter, Hintergrundbilder, Texturen
-- Fluss-Ansicht: alle veröffentlichten Seiten einer Sprache hintereinander, filterbar nach Schlagwort, druckbar
-- Cookie-Hinweis mit notwendigen und optionalen Kategorien
-- Optionaler Nach-oben-Knopf im Frontend mit Fortschrittsring (erscheint beim Scrollen, Einstellungen → Darstellung)
-- Mehrsprachige Seiten mit Übersetzungsverweisen und Sprachumschalter
-- Kontaktformular als echte Seite je Sprache (`/kontakt`, `/contact`), mit Pflichtfeldern und Datenschutz-Einwilligung
-- Bildergalerie im Editor: Bilder werden beim Einfügen auf 1920 × 1080 Pixel verkleinert (was schon passt, bleibt unverändert), als Raster oder Slideshow; große Ansicht mit Pfeilen und Tastaturbedienung
-- Postfach-Karte im Dashboard mit ungelesenen Nachrichten, Gesamtzahl und Spam-Anteil
+### 🎨 Darstellen & Frontend
+- 🧭 **Menüs & Themes:** Sprachabhängige, verschachtelbare Menüs für Header, Sidebar und Footer sowie 4 mitgelieferte Themes (`default`, `minimal`, `editorial`, `docs`).
+- 🎨 **Farbwelten & Dark Mode:** 8 Farbwelten plus eigene Farben, Hell/Dunkel-Umschalter, Hintergrundbilder und Texturen.
+- 🔎 **Volltextsuche:** Eingebaute Suche im Frontend (`/suche` bzw. `/search`), optional direkt im Header; beim Sprachwechsel bleibt der Suchbegriff erhalten.
+- 📜 **Fluss-Ansicht & Nach-oben-Knopf:** Alle veröffentlichten Seiten einer Sprache hintereinander (filterbar nach Schlagwort, druckbar) und optionaler Nach-oben-Knopf mit Lesefortschrittsring.
+- 🌍 **Mehrsprachigkeit & Sprach-Fallback:** Übersetzungsverweise, Sprachumschalter, zentrale **Übersetzungs-Übersicht** (`/admin/translations`) und optionaler Sprach-Fallback mit Hinweis-Balken.
+- ✉️ **Kontaktformular:** Echte Seite je Sprache (`/kontakt`, `/contact`) mit Pflichtfeldern, Honeypot und Datenschutz-Einwilligung.
+- ♿ **Barrierefreiheit & Cookie-Hinweis:** Sprunglink „Zum Inhalt springen“, Tastatur-Navigation im Seitenbaum, `prefers-reduced-motion` und Cookie-Banner mit notwendigen und optionalen Kategorien.
 
-**Verwalten**
-- Rollen: **Admin** (alles) und **Editor** (Seiten, Schlagworte, Markdown)
-- Benutzerverwaltung mit Kontosperre und Schutz des letzten Admins
-- Dateiverwaltung für alle Uploads inklusive Vorschau und Suche
-- Einstellungen für Titel, Slogan, Logo, Startseite, Layoutbreiten, Theme, Sprachen und Extras
-- Sicherung: Server-Snapshots, Daten- und Komplett-Backup als ZIP, Wiederherstellung per Upload
-- Offline-Schalter: Frontend für Besucher gesperrt, Adminbereich und Vorschau bleiben nutzbar
-- Kontakt-Postfach mit Filtern (Neu/Gelesen/Beantwortet/Spam), Ungelesen-Zähler, Antworten direkt aus dem CMS, Eingangsbestätigung, Löschfrist und CSV-Export
-- Mailversand über Hoster-SMTP (STARTTLS/SSL) oder PHP `mail()`, inklusive Testmail
-- Erweiterbar über Plugins mit Actions und Filtern, eigene Themes ohne Core-Änderungen
+### 🔍 Suchmaschinen & Technik
+- 🏷️ **Meta-Daten & Social Previews:** Meta-Beschreibung pro Seite (mit Zeichenzähler und automatischem Fallback), `canonical`, `hreflang`, Open Graph und Twitter Cards.
+- 🗺️ **Sitemap & robots.txt:** Automatische `/sitemap.xml` (inklusive Sprachfassungen und Cache-Headern) sowie `/robots.txt` ohne manuelle Pflege.
+- ↪️ **301-Weiterleitungen:** Bei Slug-Änderungen merkt sich WikiWise die alte Adresse und leitet automatisch per 301 auf die neue Seite weiter (übersichtlich verwaltbar unter `/admin/pages`).
 
-## Installation
+### ⚙️ Verwalten & Sicherheit
+- 👥 **Rollen & Kontosperre:** **Admin** (alles) und **Editor** (Seiten, Schlagworte, Markdown), sofort wirkende Kontosperre und Schutz des letzten Admins.
+- 🛡️ **Sicherheits-Bereich & Geräteverwaltung:** Anmeldeprotokoll (`/admin/security`), Dashboard-Karte „Sicherheit“, optionales **„Angemeldet bleiben“** (einstellbare Dauer) und **„Alle Geräte abmelden“** für das sofortige Beenden aller Sitzungen.
+- 📬 **Kontakt-Postfach & SMTP:** Filter (Neu/Gelesen/Beantwortet/Spam), Ungelesen-Zähler, direktes Antworten aus dem CMS, Eingangsbestätigung, Löschfrist, CSV-Export und Postfach-Karte im Dashboard; Mailversand über Hoster-SMTP (STARTTLS/SSL) oder PHP `mail()` inkl. Testmail.
+- 🗂️ **Dateiverwaltung & Gesamtgröße:** Upload-Manager für alle Dateien mit Suche und Vorschau (inkl. Audio) sowie Dashboard-Karte zur Gesamtgröße der Installation.
+- 💾 **Sicherung & Demo-Daten:** Server-Snapshots, Daten- und Komplett-Backup als ZIP, Wiederherstellung per Upload und exportierbare Demo-Archive.
+- 🚧 **Offline-Modus & Erweiterungen:** Frontend für Besucher sperren bei vollem Admin-Zugriff; erweiterbar über Plugins (Actions & Filter) und eigene Themes ohne Core-Änderungen.
+
+## 🚀 Installation
 
 1. Projektordner in den Webroot kopieren (z. B. `/cms-wikiwise/`).
 2. Die URL im Browser öffnen. Solange kein Benutzer existiert, erscheint automatisch der Installer.
@@ -56,45 +56,48 @@ Server ist ein Dateikopiervorgang.
 Der Installer erzeugt zusätzlich eine veröffentlichte Startseite `home` und ein
 passendes Header-Menü. Danach ist er nicht mehr erreichbar.
 
-**Wenn der erste Login scheitert:** Für den Webserver muss `data/` beschreibbar
-sein. Nach dem Kopieren des Ordners gehört es oft noch dem eigenen Benutzer:
+> ⚠️ **Wenn der erste Login scheitert:** Für den Webserver muss `data/` beschreibbar
+> sein. Nach dem Kopieren des Ordners gehört es oft noch dem eigenen Benutzer:
+>
+> ```bash
+> chgrp -R www-data data
+> chmod -R g+w data
+> ```
+>
+> Der Installer prüft das vorab und meldet fehlende Rechte ausdrücklich.
 
-```bash
-chgrp -R www-data data
-chmod -R g+w data
-```
+## 🧭 Erste Schritte
 
-Der Installer prüft das vorab und meldet fehlende Rechte ausdrücklich.
+- 📊 **Dashboard** (`/admin`): Status der Website, Seiten, Menüpunkte, Dateien, Snapshots, Benutzer, Postfach, Sicherheit und Gesamtgröße; für Admins zusätzlich PHP- und Serverinformationen.
+- 📄 **Seiten** (`/admin/pages`): Liste mit Suche, Sprachfilter und Sortierung. Von hier aus neue Seiten anlegen, bearbeiten, löschen sowie Markdown importieren/exportieren, Sitemap prüfen und 301-Weiterleitungen verwalten.
+- 🌍 **Übersetzungen** (`/admin/translations`): Fortschritt je Sprache, Filter für unvollständige Seiten und Direkt-Anlegen fehlender Sprachfassungen.
+- 🌳 **Seitenstruktur & Menüs** (`/admin/menus`): Baum sortieren und festlegen, welche Seiten in Header, Sidebar und Footer erscheinen.
+- 🏷️ **Schlagworte** (`/admin/tags`): Tags alphabetisch gruppiert verwalten; erscheint, sobald Tags vergeben sind.
+- 🗂️ **Dateien** (`/admin/files`): Uploads per Drag & Drop, Suche, Vorschau (inkl. Audio) und Löschen.
+- 📬 **Postfach** (`/admin/messages`): Eingehende Kontaktanfragen filtern, direkt beantworten oder als CSV exportieren.
+- 🛡️ **Sicherheit** (`/admin/security`): Anmeldeprotokoll, gesperrte Zugänge, „Angemeldet bleiben“-Dauer und „Alle Geräte abmelden“.
+- ⚙️ **Einstellungen** (`/admin/settings`): sechs Tabs für Allgemein, Darstellung, Farben/Hintergrund, Sprachen, Kontakt und Extras.
+- 💾 **Sicherung** (`/admin/backups`): Snapshots, ZIP-Backups und Demo-Daten.
+- 👁️ **Seite ansehen**: öffnet das Frontend; angemeldete Nutzer sehen auch Entwürfe und einen Bearbeiten-Link.
 
-## Erste Schritte
-
-- **Dashboard** (`/admin`): Status der Website, Anzahl Seiten, Menüpunkte, Dateien, Snapshots und Benutzer; für Admins zusätzlich PHP- und Serverinformationen.
-- **Seiten** (`/admin/pages`): Liste mit Suche, Sprachfilter und Sortierung. Von hier aus neue Seiten anlegen, bearbeiten, löschen sowie Markdown importieren und exportieren.
-- **Seitenstruktur & Menüs** (`/admin/menus`): Baum sortieren und festlegen, welche Seiten in Header, Sidebar und Footer erscheinen.
-- **Schlagworte** (`/admin/tags`): Tags alphabetisch gruppiert verwalten; erscheint, sobald Tags vergeben sind.
-- **Dateien** (`/admin/files`): Uploads per Drag & Drop, Suche, Vorschau und Löschen.
-- **Einstellungen** (`/admin/settings`): fünf Tabs für Allgemein, Darstellung, Farben/Hintergrund, Sprachen und Extras.
-- **Sicherung** (`/admin/backups`): Snapshots und ZIP-Backups.
-- **Seite ansehen**: öffnet das Frontend; angemeldete Nutzer sehen auch Entwürfe und einen Bearbeiten-Link.
-
-## Rollen
+## 👥 Rollen
 
 | Rolle | Rechte |
 |---|---|
-| **Admin** | Alle Bereiche: Seiten, Schlagworte, Menüs, Benutzer, Dateien, Einstellungen, Sicherung |
-| **Editor** | Seiten anlegen/bearbeiten/löschen, Schlagworte, Markdown-Import/-Export; kein Zugriff auf Menüs, Benutzer, Dateien, Einstellungen oder Sicherung |
+| **Admin** | Alle Bereiche: Seiten, Übersetzungen, Schlagworte, Menüs, Benutzer, Dateien, Postfach, Sicherheit, Einstellungen, Sicherung |
+| **Editor** | Seiten anlegen/bearbeiten/löschen, Übersetzungen, Schlagworte, Markdown-Import/-Export; kein Zugriff auf Menüs, Benutzer, Dateien, Postfach, Sicherheit, Einstellungen oder Sicherung |
 
 Admins können nicht gesperrt werden, der letzte Admin und das eigene Konto können
 nicht gelöscht werden. Eine Sperre wirkt sofort, auch für laufende Sitzungen.
 
-## Frontend
+## 🎨 Frontend
 
 Der Header enthält Logo, Seitentitel, Slogan und das Header-Menü. Rechts sitzen die
-Werkzeuge: Fluss-Ansicht, Hell/Dunkel, Farbwelt, Sprachumschalter (bei mehreren
-aktiven Sprachen) und – angemeldet – der Admin-Link. Die Seitenleiste zeigt das
-Sidebar-Menü; angemeldete Admins sehen dort den kompletten Seitenbaum und können ihn
-direkt bearbeiten. Der Footer nimmt das flache Footer-Menü, den Copyright-Text und
-optional den Cookie-Button auf.
+Werkzeuge: Suchfeld (optional), Fluss-Ansicht, Hell/Dunkel, Farbwelt, Sprachumschalter
+(bei mehreren aktiven Sprachen) und – angemeldet – der Admin-Link. Die Seitenleiste
+zeigt das Sidebar-Menü; angemeldete Admins sehen dort den kompletten Seitenbaum und
+können ihn direkt bearbeiten. Der Footer nimmt das flache Footer-Menü, den
+Copyright-Text und optional den Cookie-Button auf.
 
 Unten rechts erscheint beim Scrollen ein runder Nach-oben-Knopf; sein Rand zeigt den
 Lesefortschritt der Seite. Abschaltbar unter **Einstellungen → Darstellung**.
@@ -102,7 +105,7 @@ Lesefortschritt der Seite. Abschaltbar unter **Einstellungen → Darstellung**.
 Farbwelt und Hell/Dunkel werden pro Browser gemerkt; die Seitenleiste speichert ihren
 Zustand getrennt für Desktop und Phone.
 
-## Themes
+## 🖼️ Themes
 
 Themes liegen unter `themes/<name>/` mit einem `site/`-Ordner und optional `admin/`.
 Fehlt eine Template-Datei, wird automatisch die Variante aus `themes/default/`
@@ -117,37 +120,49 @@ verwendet – ein Theme muss also nur die Dateien mitbringen, die es wirklich ä
 
 Die Auswahl erfolgt unter **Einstellungen → Darstellung**.
 
-## Mehrsprachigkeit
+## 🌍 Mehrsprachigkeit
 
 Jede Seite gehört zu genau einer Sprache; im Seitenformular wird je weiterer Sprache
-der Slug der Übersetzung hinterlegt. Der Sprachumschalter springt auf die
-veröffentlichte Übersetzung, sonst auf die Startseite der Zielsprache. Menüs,
-Sidebar, Fluss und Schlagworte werden nach der aktuellen Sprache gefiltert.
+der Slug der Übersetzung hinterlegt. Die **Übersetzungs-Übersicht** (`/admin/translations`)
+zeigt auf einen Blick, welche Seiten in welcher Sprache noch fehlen, und legt fehlende
+Fassungen mit einem Klick verknüpft an.
+
+Der Sprachumschalter springt auf die veröffentlichte Übersetzung, sonst auf die
+Startseite der Zielsprache. Optional lässt sich unter **Einstellungen → Sprachen** ein
+**Sprach-Fallback** aktivieren: Dann bleiben unübersetzte Seiten über Menüs und Links
+mit einem Hinweis-Balken in der Originalsprache lesbar.
 
 Aktuell sind Deutsch und Englisch enthalten. Eine weitere Sprache wird als
 `lang/<code>.php` angelegt und anschließend in den Einstellungen aktiviert.
 
-## Backup und Wiederherstellung
+## 🔍 Suchmaschinen & Weiterleitungen
+
+- **Meta-Tags:** Jede Seite kann eine eigene Meta-Beschreibung tragen (sonst automatisch aus dem Textanfang). Canonical-Links, `hreflang`-Verweise zwischen Sprachfassungen sowie Open-Graph- und Twitter-Cards werden automatisch ausgegeben.
+- **Sitemap & robots.txt:** `/sitemap.xml` listet alle veröffentlichten Seiten samt Sprachfassungen und Änderungsdatum; `/robots.txt` sperrt Admin, Vorschau und Suche automatisch (bei Offline-Modus die gesamte Website).
+- **301-Weiterleitungen:** Wird der Slug einer Seite geändert, legt WikiWise automatisch eine 301-Weiterleitung von der alten auf die neue Adresse an. Aktive Weiterleitungen lassen sich unter **Seiten** einsehen und entfernen.
+
+## 💾 Backup & Wiederherstellung
 
 Den Ordner `data/` zu kopieren oder zu zippen sichert alle Inhalte, Benutzer,
 Einstellungen und Uploads. Bequemer geht es unter **Admin → Sicherung**:
 
-- **Snapshot erstellen**: ZIP in `data/snapshots/`; die letzten 20 bleiben erhalten.
-- **Snapshot wiederherstellen**: ersetzt Inhalte und Uploads, vorher wird automatisch ein Sicherheits-Snapshot angelegt und bei Schreibfehlern zurückgerollt.
-- **Daten-Backup**: ZIP von `data/` zum Herunterladen.
-- **Komplett-Backup**: ZIP des gesamten Projektordners für Umzug oder Notfall.
-- **Wiederherstellung per Upload**: spielt ein `wikiwise-backup-*.zip` ein (max. 256 MB).
-- **Demo-Daten**: exportiert die eigene Installation als Demo-Archiv – mit Seiten, Menüs, Titel, Slogan, Logo, Uploads und Aussehen, aber ohne Benutzerkonten. Einspielbar beim ersten Start, im Dashboard oder unter Sicherung; Archive in `demos/` erscheinen dabei als Auswahlliste. Abschaltbar unter **Einstellungen → Extras**, wenn die Seite steht.
+- 📸 **Snapshot erstellen**: ZIP in `data/snapshots/`; die letzten 20 bleiben erhalten.
+- ♻️ **Snapshot wiederherstellen**: ersetzt Inhalte und Uploads, vorher wird automatisch ein Sicherheits-Snapshot angelegt und bei Schreibfehlern zurückgerollt.
+- 📦 **Daten-Backup**: ZIP von `data/` zum Herunterladen.
+- 🧳 **Komplett-Backup**: ZIP des gesamten Projektordners für Umzug oder Notfall.
+- ⬆️ **Wiederherstellung per Upload**: spielt ein `wikiwise-backup-*.zip` ein (max. 256 MB).
+- 🎁 **Demo-Daten**: exportiert die eigene Installation als Demo-Archiv – mit Seiten, Menüs, Titel, Slogan, Logo, Uploads und Aussehen, aber ohne Benutzerkonten. Einspielbar beim ersten Start, im Dashboard oder unter Sicherung; Archive in `demos/` erscheinen dabei als Auswahlliste. Abschaltbar unter **Einstellungen → Extras**, wenn die Seite steht.
 
-Beim Einspielen bleiben `ratelimit.json`, `login-log.json` und `uploads/.htaccess` immer erhalten.
+Beim Einspielen bleiben Laufzeit- und Zugangsdaten (`ratelimit.json`, `login-log.json`,
+`remember.json`, `preview.json`, `mail.json` und `uploads/.htaccess`) immer unangetastet.
 Aktive Dateitypen (PHP, HTML, JavaScript, SVG usw.), unsichere Pfade, Symlinks und
 übergroße Archive werden abgelehnt. Fehlt im Archiv ein `uploads/`-Ordner, bleiben
-die vorhandenen Uploads unangetastet.
+die vorhandenen Uploads erhalten.
 
 Snapshots liegen auf derselben Festplatte und schützen nicht vor Server- oder
 Plattenverlust – die ZIP-Downloads sind die eigentliche Notfall-Absicherung.
 
-## Offline-Modus
+## 🚧 Offline-Modus
 
 Unter **Einstellungen → Allgemein → Seite offline** lässt sich das Frontend für
 Besucher sperren. Öffentliche Seiten antworten dann mit HTTP 503 und einer kurzen
@@ -155,21 +170,21 @@ Offline-Seite; Assets wie CSS und Uploads bleiben erreichbar. Adminbereich, Logi
 Einstellungen funktionieren weiter, angemeldete Nutzer sehen das Frontend als
 Vorschau. Zum Freischalten den Schalter wieder ausschalten (grün = online, rot = offline).
 
-## Markdown
+## 📝 Markdown
 
 Unter **Seiten** lassen sich mehrere `.md`-Dateien gleichzeitig importieren
 (max. 1 MB je Datei, 50 Dateien). Dateiname wird zu Titel und Slug, jede Datei wird
 als Entwurf in der Standardsprache angelegt; YAML-Front-Matter wird entfernt. Der
 Export liefert ein ZIP mit einer `.md`-Datei pro Seite inklusive Front-Matter.
 
-## Anforderungen
+## ⚙️ Anforderungen
 
 - PHP 8.1+ (7.4+ möglich)
 - `ext-dom` (HTML-Bereinigung, Markdown), `ext-mbstring` (UTF-8), `ext-zip` (Backups, Export), `ext-fileinfo` (MIME-Prüfung)
 - Apache mit `mod_rewrite` oder `FallbackResource`
 - Schreibrechte auf `data/` und `data/uploads/`
 
-## Sicherheit
+## 🛡️ Sicherheit
 
 Seiteninhalte laufen vor dem Speichern und beim Lesen durch eine serverseitige
 HTML-Allowlist. Aktive Elemente (`script`, `style`, `object`, `embed`, `svg`,
@@ -178,16 +193,17 @@ bekannte Video-Anbieter beschränkt; weitere Hosts lassen sich über den Filter
 `page_html_iframe_hosts` ergänzen.
 
 Hinzu kommen CSRF-Token in allen Admin-Formularen, `password_hash()` für Passwörter,
-ein Login-Rate-Limit (5 Versuche pro IP in 15 Minuten), gehärtete Session-Cookies und
-eine `.htaccess`, die `data/` sperrt und in `uploads/` die Ausführung aktiver Formate
-verhindert. SMTP-Zugangsdaten liegen getrennt in `data/mail.json` (0600) und werden
-weder in Sicherungen noch in Demo-Exporten aufgenommen.
+ein Login-Rate-Limit (5 Fehlversuche pro IP in 15 Minuten), ein Anmeldeprotokoll mit
+gehashten IPs, Split-Token-Cookies für „Angemeldet bleiben“, sofortiges Abmelden aller
+Geräte und eine `.htaccess`, die `data/` sperrt und in `uploads/` die Ausführung
+aktiver Formate verhindert. SMTP-Zugangsdaten liegen getrennt in `data/mail.json`
+(0600) und werden weder in Sicherungen noch in Demo-Exporten aufgenommen.
 
 TinyMCE ist lokal als 6.8.5 gebündelt und gepatcht; die 6.x-Reihe erhält keine
 Sicherheitsupdates mehr. Die serverseitige Allowlist ist deshalb die eigentliche
 Sicherheitsgrenze. Details und Restrisiko: [`SECURITY.md`](SECURITY.md).
 
-## Grenzen
+## 📏 Grenzen
 
 | Bereich | Limit |
 |---|---|
@@ -200,14 +216,14 @@ Sicherheitsgrenze. Details und Restrisiko: [`SECURITY.md`](SECURITY.md).
 | Snapshots | 20 Stück |
 
 Weitere Eigenheiten (etwa verwaiste Unterseiten nach dem Umbenennen eines Slugs)
-stehen in [`README_features.md`](README_features.md#23-voraussetzungen--grenzen).
+stehen in [`README_features.md`](README_features.md#25-voraussetzungen--grenzen).
 
-## Erweiterungen
+## 🧩 Erweiterungen
 
 - **Themes:** neuer Ordner unter `themes/<name>/`; nur abweichende Templates anlegen, der Rest fällt auf `default` zurück.
 - **Plugins:** Unterordner in `plugins/` mit `plugin.php`, wird beim Start automatisch geladen.
   - Actions: `page_saved`, `page_deleted`, `user_saved`, `user_deleted`, `menus_saved`, `settings_saved`, `pages_reordered`
-  - Filter: `site_footer_text`, `admin_editor_config`, `admin_files_config`, `page_html_iframe_hosts`
+  - Filter: `site_footer_text`, `admin_editor_config`, `admin_files_config`, `page_html_iframe_hosts`, `gallery_max_width`, `gallery_max_height`, `gallery_max_pixels`
 
 Ein minimales Plugin:
 
@@ -220,13 +236,13 @@ add_filter('site_footer_text', function (string $text): string {
 });
 ```
 
-## Version
+## 🏷️ Version
 
 Die aktuelle Version steht zentral als `WIKIWISE_VERSION` in `app/bootstrap.php` und
 wird unten in der Admin-Sidebar angezeigt. Sie folgt [SemVer](https://semver.org/lang/de/):
 Major für inkompatible Änderungen, Minor für neue Funktionen, Patch für Fehlerbehebungen.
 Die Versionsgeschichte steht in [`CHANGELOG.md`](CHANGELOG.md) (Keep a Changelog).
 
-## Lizenz
+## 📄 Lizenz
 
 MIT
