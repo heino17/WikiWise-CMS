@@ -205,7 +205,7 @@ $lower = static function (string $value): string {
 })();
 </script>
 
-<details class="files-upload markdown-import" open>
+<details class="files-upload markdown-import" data-remember-details="ww_pages_md_import">
     <summary><?= e(t('markdown_import')) ?></summary>
     <form method="post" action="<?= e(url('admin/pages/import')) ?>" enctype="multipart/form-data" class="files-upload-form">
         <?= csrf_field() ?>
@@ -285,7 +285,7 @@ $lower = static function (string $value): string {
 })();
 </script>
 
-<details class="files-upload markdown-export" open>
+<details class="files-upload markdown-export" data-remember-details="ww_pages_md_export">
     <summary><?= e(t('markdown_export')) ?></summary>
     <form method="post" action="<?= e(url('admin/pages/export')) ?>" class="files-upload-form">
         <?= csrf_field() ?>
@@ -357,3 +357,20 @@ $lower = static function (string $value): string {
         </table>
     <?php endif; ?>
 </details>
+
+<script>
+(function () {
+    document.querySelectorAll('details[data-remember-details]').forEach(function (el) {
+        var key = el.getAttribute('data-remember-details');
+        if (!key) return;
+        try {
+            var saved = window.localStorage.getItem(key);
+            if (saved === '1') el.open = true;
+            else if (saved === '0') el.open = false;
+        } catch (e) {}
+        el.addEventListener('toggle', function () {
+            try { window.localStorage.setItem(key, el.open ? '1' : '0'); } catch (e) {}
+        });
+    });
+})();
+</script>
