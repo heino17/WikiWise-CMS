@@ -7,6 +7,19 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.39.1] – 2026-12-14
+
+### Geändert
+
+- **Farbwelt-Namen mehrsprachig (`available_palettes()`):**
+  - Die 9 Namen der Farbpaletten (`palette_pergament` bis `palette_eigene`)
+    werden jetzt zentral über `t()` aus den 8 Sprachdateien (`de`, `en`, `ru`,
+    `es`, `fr`, `ja`, `ko`, `zh-CN`; jetzt 783 eindeutige Schlüssel je Sprache)
+    geladen — damit erscheinen sie in `/admin/settings` (`<select name="palette">`
+    und Vorlagen-Auswahl), in der Admin-Sidebar und im 🎨-Umschalter aller vier
+    Site-Themes in der gewählten Sprache (`Nord`, `Sol` und `Flexoki` bleiben
+    als internationale Eigennamen unverändert; interne IDs unverändert).
+
 ## [1.39.0] – 2026-12-14
 
 ### Hinzugefügt
