@@ -871,6 +871,8 @@ return [
     'stats_enabled_hint' => 'Cookiefreie Zählung der Seitenaufrufe (ohne Cookies, ohne IP-Adressen, ohne externe Dienste). Beim Ausschalten wird nichts gezählt; bereits aufgezeichnete Werte bleiben erhalten.',
     'feed_enabled' => 'RSS-/Atom-Feed',
     'feed_enabled_hint' => 'Veröffentlicht die Seiten als RSS-2.0- und Atom-Feed unter /feed.xml und /atom.xml und verlinkt beide im Seitenkopf.',
+    'feed_button' => 'RSS-Knopf',
+    'feed_button_hint' => 'Zeigt den Feed-Knopf in der Werkzeugleiste. Ausgeblendet verschwindet nur der Knopf – /feed.xml und die Verweise im Seitenkopf bleiben erreichbar. Ist der Feed unter Extras aus, bleibt der Knopf immer weg.',
     'feed_subscribe' => 'RSS-Feed abonnieren',
     'stats_open' => 'Statistik öffnen',
     'revisions' => 'Versionen',

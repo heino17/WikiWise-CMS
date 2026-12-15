@@ -110,6 +110,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         $navPaletteToggle = !isset($settings['nav_palette_toggle']) || !empty($settings['nav_palette_toggle']);
         $riverEnabled = !isset($settings['river_enabled']) || !empty($settings['river_enabled']);
         $tagsEnabled = !isset($settings['tags_enabled']) || !empty($settings['tags_enabled']);
+        $feedButton = !isset($settings['feed_button']) || !empty($settings['feed_button']);
         ?>
         <div class="settings-appearance-grid">
             <fieldset class="settings-card">
@@ -230,6 +231,16 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     </span>
                     <span class="switch">
                         <input type="checkbox" name="tags_enabled" id="tags_enabled" value="1" <?= $tagsEnabled ? 'checked' : '' ?><?= !$riverEnabled ? ' disabled' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('feed_button')) ?></span>
+                        <span class="hint"><?= e(t('feed_button_hint')) ?></span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="feed_button" id="feed_button" value="1" <?= $feedButton ? 'checked' : '' ?>>
                         <span class="slider"></span>
                     </span>
                 </label>

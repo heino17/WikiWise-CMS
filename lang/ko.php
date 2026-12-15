@@ -871,6 +871,8 @@ return [
     'stats_enabled_hint' => '쿠키 없는 페이지 조회수 집계(쿠키, IP 주소, 외부 서비스 없음). 끄면 아무것도 집계되지 않으며, 이미 기록된 데이터는 유지됩니다.',
     'feed_enabled' => 'RSS/Atom 피드',
     'feed_enabled_hint' => '페이지를 RSS 2.0 및 Atom 피드로 /feed.xml과 /atom.xml에 게시하고 페이지 head에 연결합니다.',
+    'feed_button' => 'RSS 버튼',
+    'feed_button_hint' => '도구 모음에 피드 버튼을 표시합니다. 숨겨도 버튼만 사라지며 /feed.xml과 페이지 head의 링크는 계속 사용할 수 있습니다. 추가 설정에서 피드가 꺼져 있으면 버튼은 표시되지 않습니다.',
     'feed_subscribe' => 'RSS 피드 구독',
     'stats_open' => '통계 열기',
     'revisions' => '버전',
