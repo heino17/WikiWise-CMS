@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.50.0
+- **Version:** 1.51.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -394,6 +394,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 | **Farbwelt-Umschalter** | Zeigt den 🎨-Knopf in der Werkzeugleiste (Standard: an). Ausgeblendet bleibt die gewählte Farbwelt erhalten. |
 | **Fluss im Frontend** | Zeigt den Fluss-Knopf im Kopf und die Seite `/fluss`; ausgeschaltet ist `/fluss` 404 und Schlagworte werden im Frontend ausgeblendet (Standard: an). |
 | **Schlagworte im Frontend** | Zeigt Schlagwort-Links unter Seiten/Kontakt/Suchtreffern und den Filter im Fluss. Im Admin bleiben Schlagworte immer bearbeitbar. Ohne Fluss ausgegraut und wirkungslos (Standard: an). |
+| **RSS-Knopf** | Zeigt den Feed-Knopf in der Werkzeugleiste (Standard: an). Ausgeblendet verschwindet nur der Knopf – `/feed.xml` und die Verweise im Seitenkopf bleiben erreichbar. Ist der Feed unter Extras aus, bleibt der Knopf immer weg. |
 | **Theme** | Auswahl aller Ordner unter `themes/`. |
 
 ### Tab „Farben / Hintergrund“
@@ -878,7 +879,9 @@ gebaut, ohne eigene Datei.
   kleiner Feed-Knopf (📡-Symbol) mit dem Titel „RSS-Feed abonnieren“. Er öffnet
   `/feed.xml` in der Sprache der gerade geöffneten Seite in einem neuen Tab;
   Feed-Leser und Mailprogramme erkennen die Adresse daran. Ausgeschalteter Feed
-  oder Offline-Modus blenden den Knopf aus.
+  oder Offline-Modus blenden den Knopf aus. Unter **Einstellungen → Darstellung
+  → „RSS-Knopf“** lässt sich der Knopf zusätzlich allein aus-/einblenden – der
+  Feed selbst und die Kopfdaten bleiben davon unberührt.
 - **Zwischenspeicher & Offline:** eine Stunde `Cache-Control`, `Last-Modified`
   aus der jüngsten Änderung und `304 Not Modified` über
   `If-Modified-Since`. Im Offline-Modus bleiben die Feeds erreichbar, liefern

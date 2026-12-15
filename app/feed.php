@@ -20,6 +20,18 @@ function feed_enabled(?array $settings = null): bool
     return !isset($settings['feed_enabled']) || !empty($settings['feed_enabled']);
 }
 
+/**
+ * Soll der Feed-Knopf in der Werkzeugleiste erscheinen? Standard an, eigener
+ * Schalter unter Einstellungen -> Darstellung. Ist der Feed selbst aus, bleibt
+ * der Knopf natuerlich weg – die Feed-Adressen und die Kopfdaten sind davon
+ * unabhaengig.
+ */
+function feed_button_enabled(?array $settings = null): bool
+{
+    $settings = $settings ?? read_settings();
+    return feed_enabled($settings) && (!isset($settings['feed_button']) || !empty($settings['feed_button']));
+}
+
 /** Wie viele Seiten hoechstens in den Feed kommen (1–200, per Filter aenderbar). */
 function feed_limit(): int
 {

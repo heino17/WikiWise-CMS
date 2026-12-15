@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.51.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **RSS-Knopf einzeln schaltbar:** Unter Einstellungen → Darstellung → „Werkzeugleiste im Kopf“ gibt es den Schalter „RSS-Knopf“ (`feed_button`, Standard: an). Ausgeschaltet verschwindet nur der Knopf in der Werkzeugleiste; `/feed.xml`, `/atom.xml` und die `<link rel="alternate">`-Einträge im Seitenkopf bleiben erreichbar. Ist der Feed unter Extras aus, bleibt der Knopf unabhängig davon weg (`feed_button_enabled()` in `app/feed.php`, alle vier Site-Layouts). Zwei neue Sprachschlüssel `feed_button` und `feed_button_hint` in allen 8 Sprachen (876 eindeutige Schlüssel je Sprache).
+
 ## [1.50.0] – 2026-12-15
 
 ### Hinzugefügt

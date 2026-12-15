@@ -2086,6 +2086,9 @@ function handle_admin_settings_save(): void
     $settings['tags_enabled'] = $settings['river_enabled']
         ? isset($_POST['tags_enabled'])
         : !empty($current['tags_enabled']);
+    // RSS-Knopf in der Werkzeugleiste: reine Darstellung, standardmaessig an.
+    // Der Feed selbst bleibt davon unberuehrt (Schalter unter Extras).
+    $settings['feed_button'] = isset($_POST['feed_button']);
     $settings['cookie_banner_enabled'] = isset($_POST['cookie_banner_enabled']);
     $settings['dark_mode'] = ((string)($_POST['dark_mode'] ?? '0') === '1');
     // Offline-Schalter: Checkbox ohne verstecktes Feld, fehlt sie, ist die

@@ -46,7 +46,7 @@ $showLangSwitcher = !isset($settings['show_lang_switcher']) || !empty($settings[
 $langSwitcherShown = $showLangSwitcher && count($langs) > 1;
 $searchBoxShown = !$isOfflineView && search_enabled();
 // RSS-Knopf im Kopf: nur wenn der Feed an ist und nicht der Offline-Modus laeuft.
-$feedShown = !$isOfflineView && function_exists('feed_enabled') && feed_enabled($settings);
+$feedShown = !$isOfflineView && function_exists('feed_button_enabled') && feed_button_enabled($settings);
 $navToolsVisible = $searchBoxShown || $riverEnabled || $navModeToggle || $navPaletteToggle || $langSwitcherShown || $feedShown;
 ?>
 <!DOCTYPE html>
