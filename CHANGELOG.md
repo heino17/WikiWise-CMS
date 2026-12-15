@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.45.1] – 2026-12-15
+
+### Geändert
+
+- **Einstellungen → Darstellung aufgeräumt:** Die Felder stehen jetzt in zwei Karten im Stil der Sprachliste („Seite & Seitenleiste“ mit Breiten, Theme, Sticky-Header, Seitentitel, Seitenleiste, Nach-oben-Knopf; „Werkzeugleiste im Kopf“ mit Suche, Hell/Dunkel, Farbwelt, Fluss und Schlagworten). Jede Karte ist eine Liste aus Schalter-Zeilen mit Trennlinie und Schalter rechts; auf Desktop stehen die Karten nebeneinander, unter 900 px untereinander. Neuer Sprachschlüssel `appearance_layout_legend` in allen 8 Sprachen (832 eindeutige Schlüssel je Sprache).
+
 ## [1.45.0] – 2026-12-15
 
 ### Hinzugefügt

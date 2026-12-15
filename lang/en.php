@@ -490,6 +490,7 @@ return [
     'search_multiple_hint' => 'Results that contain only some of the words appear further down.',
     'search_enabled' => 'Frontend search',
     'search_enabled_hint' => 'Shows a search field in the header and the page /search (German: /suche). Without this switch both return 404.',
+    'appearance_layout_legend' => 'Page & sidebar',
     'nav_tools_legend' => 'Header toolbar (frontend)',
     'nav_mode_toggle' => 'Light/dark toggle',
     'nav_mode_toggle_hint' => 'Shows the sun/moon button in the toolbar. Hiding it only removes the button – saved settings and direct links keep working.',

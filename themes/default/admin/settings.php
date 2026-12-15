@@ -105,121 +105,135 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
     </section>
 
     <section class="settings-panel" role="tabpanel" id="panel-appearance" aria-labelledby="tab-appearance" data-settings-panel="appearance" hidden>
-        <div class="settings-row">
-            <label class="settings-sidebar" title="<?= e(t('sidebar_width_hint')) ?>"><?= e(t('sidebar_width')) ?>
-                <input type="number" name="sidebar_width" min="160" max="480" step="10" inputmode="numeric" value="<?= (int)($settings['sidebar_width'] ?? 250) ?>">
-            </label>
-            <label class="settings-page-width" title="<?= e(t('page_width_hint')) ?>"><?= e(t('page_width')) ?>
-                <input type="number" name="page_width" min="320" max="2400" step="1" inputmode="numeric" value="<?= (int)($settings['page_width'] ?? 1169) ?>">
-            </label>
-            <label class="switch-label settings-sticky"><?= e(t('sticky_header')) ?>
-                <span class="switch">
-                    <input type="checkbox" name="sticky_header" value="1" <?= !empty($settings['sticky_header']) ? 'checked' : '' ?>>
-                    <span class="slider"></span>
-                </span>
-            </label>
-            <label class="switch-label settings-page-title"><?= e(t('show_page_title')) ?>
-                <span class="switch">
-                    <input type="checkbox" name="show_page_title" value="1" <?= !isset($settings['show_page_title']) || !empty($settings['show_page_title']) ? 'checked' : '' ?>>
-                    <span class="slider"></span>
-                </span>
-            </label>
-        </div>
-
-        <div class="settings-row settings-row-sidebar">
-            <label class="switch-label settings-sidebar-on"><?= e(t('sidebar_enabled')) ?>
-                <span class="switch">
-                    <input type="checkbox" name="sidebar_enabled" id="sidebar_enabled" value="1" <?= $sidebarEnabled ? 'checked' : '' ?>>
-                    <span class="slider"></span>
-                </span>
-            </label>
-            <label class="switch-label settings-sidebar-auto" id="sidebar_auto_label"><?= e(t('sidebar_auto_open')) ?>
-                <span class="switch">
-                    <input type="checkbox" name="sidebar_auto_open" id="sidebar_auto_open" value="1" <?= $sidebarAutoOpen ? 'checked' : '' ?>>
-                    <span class="slider"></span>
-                </span>
-            </label>
-            <p class="hint settings-sidebar-hint">
-                <?= e(sprintf(t('sidebar_menu_count'), $sidebarMenuCount)) ?>
-                <?= e(t('sidebar_hint')) ?>
-            </p>
-        </div>
-
-        <div class="settings-row settings-row-to-top">
-            <label class="switch-label settings-to-top"><?= e(t('to_top_enabled')) ?>
-                <span class="switch">
-                    <input type="checkbox" name="to_top_enabled" id="to_top_enabled" value="1" <?= $toTopEnabled ? 'checked' : '' ?>>
-                    <span class="slider"></span>
-                </span>
-            </label>
-            <p class="hint settings-to-top-hint"><?= e(t('to_top_hint')) ?></p>
-        </div>
-
-        <div class="settings-row settings-row-search">
-            <label class="switch-label settings-search"><?= e(t('search_enabled')) ?>
-                <span class="switch">
-                    <input type="checkbox" name="search_enabled" id="search_enabled" value="1" <?= !empty($settings['search_enabled']) ? 'checked' : '' ?>>
-                    <span class="slider"></span>
-                </span>
-            </label>
-            <p class="hint settings-search-hint"><?= e(t('search_enabled_hint')) ?></p>
-        </div>
-
         <?php
         $navModeToggle = !isset($settings['nav_mode_toggle']) || !empty($settings['nav_mode_toggle']);
         $navPaletteToggle = !isset($settings['nav_palette_toggle']) || !empty($settings['nav_palette_toggle']);
         $riverEnabled = !isset($settings['river_enabled']) || !empty($settings['river_enabled']);
         $tagsEnabled = !isset($settings['tags_enabled']) || !empty($settings['tags_enabled']);
         ?>
-        <fieldset class="settings-nav-box">
-            <legend><?= e(t('nav_tools_legend')) ?></legend>
-            <div class="settings-row settings-row-nav">
-                <label class="switch-label settings-nav-toggle"><?= e(t('nav_mode_toggle')) ?>
+        <div class="settings-appearance-grid">
+            <fieldset class="settings-card">
+                <legend><?= e(t('appearance_layout_legend')) ?></legend>
+                <div class="settings-card-fields">
+                    <label title="<?= e(t('sidebar_width_hint')) ?>"><?= e(t('sidebar_width')) ?>
+                        <input type="number" name="sidebar_width" min="160" max="480" step="10" inputmode="numeric" value="<?= (int)($settings['sidebar_width'] ?? 250) ?>">
+                    </label>
+                    <label title="<?= e(t('page_width_hint')) ?>"><?= e(t('page_width')) ?>
+                        <input type="number" name="page_width" min="320" max="2400" step="1" inputmode="numeric" value="<?= (int)($settings['page_width'] ?? 1169) ?>">
+                    </label>
+                </div>
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('sticky_header')) ?></span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="sticky_header" value="1" <?= !empty($settings['sticky_header']) ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('show_page_title')) ?></span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="show_page_title" value="1" <?= !isset($settings['show_page_title']) || !empty($settings['show_page_title']) ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('sidebar_enabled')) ?></span>
+                        <span class="hint"><?= e(sprintf(t('sidebar_menu_count'), $sidebarMenuCount)) ?> <?= e(t('sidebar_hint')) ?></span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="sidebar_enabled" id="sidebar_enabled" value="1" <?= $sidebarEnabled ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="switch-label settings-toggle-row<?= !$sidebarEnabled ? ' is-disabled' : '' ?>" id="sidebar_auto_label">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('sidebar_auto_open')) ?></span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="sidebar_auto_open" id="sidebar_auto_open" value="1" <?= $sidebarAutoOpen ? 'checked' : '' ?><?= !$sidebarEnabled ? ' disabled' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('to_top_enabled')) ?></span>
+                        <span class="hint"><?= e(t('to_top_hint')) ?></span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="to_top_enabled" id="to_top_enabled" value="1" <?= $toTopEnabled ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <div class="settings-card-select">
+                    <label><?= e(t('theme')) ?>
+                        <select name="theme">
+                            <?php foreach (glob(ROOT . '/themes/*', GLOB_ONLYDIR) ?: [] as $dir): ?>
+                                <?php $name = basename($dir); ?>
+                                <option value="<?= e($name) ?>" <?= (($settings['theme'] ?? 'default') === $name) ? 'selected' : '' ?>><?= e($name) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset class="settings-card">
+                <legend><?= e(t('nav_tools_legend')) ?></legend>
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('search_enabled')) ?></span>
+                        <span class="hint"><?= e(t('search_enabled_hint')) ?></span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="search_enabled" id="search_enabled" value="1" <?= !empty($settings['search_enabled']) ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('nav_mode_toggle')) ?></span>
+                        <span class="hint"><?= e(t('nav_mode_toggle_hint')) ?></span>
+                    </span>
                     <span class="switch">
                         <input type="checkbox" name="nav_mode_toggle" id="nav_mode_toggle" value="1" <?= $navModeToggle ? 'checked' : '' ?>>
                         <span class="slider"></span>
                     </span>
                 </label>
-                <p class="hint settings-nav-hint"><?= e(t('nav_mode_toggle_hint')) ?></p>
-            </div>
-            <div class="settings-row settings-row-nav">
-                <label class="switch-label settings-nav-toggle"><?= e(t('nav_palette_toggle')) ?>
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('nav_palette_toggle')) ?></span>
+                        <span class="hint"><?= e(t('nav_palette_toggle_hint')) ?></span>
+                    </span>
                     <span class="switch">
                         <input type="checkbox" name="nav_palette_toggle" id="nav_palette_toggle" value="1" <?= $navPaletteToggle ? 'checked' : '' ?>>
                         <span class="slider"></span>
                     </span>
                 </label>
-                <p class="hint settings-nav-hint"><?= e(t('nav_palette_toggle_hint')) ?></p>
-            </div>
-            <div class="settings-row settings-row-nav">
-                <label class="switch-label settings-nav-toggle"><?= e(t('river_enabled')) ?>
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('river_enabled')) ?></span>
+                        <span class="hint"><?= e(t('river_enabled_hint')) ?></span>
+                    </span>
                     <span class="switch">
                         <input type="checkbox" name="river_enabled" id="river_enabled" value="1" <?= $riverEnabled ? 'checked' : '' ?>>
                         <span class="slider"></span>
                     </span>
                 </label>
-                <p class="hint settings-nav-hint"><?= e(t('river_enabled_hint')) ?></p>
-            </div>
-            <div class="settings-row settings-row-nav">
-                <label class="switch-label settings-nav-toggle<?= !$riverEnabled ? ' is-disabled' : '' ?>"><?= e(t('tags_enabled')) ?>
+                <label class="switch-label settings-toggle-row<?= !$riverEnabled ? ' is-disabled' : '' ?>">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('tags_enabled')) ?></span>
+                        <span class="hint"><?= e(t('tags_enabled_hint')) ?></span>
+                    </span>
                     <span class="switch">
                         <input type="checkbox" name="tags_enabled" id="tags_enabled" value="1" <?= $tagsEnabled ? 'checked' : '' ?><?= !$riverEnabled ? ' disabled' : '' ?>>
                         <span class="slider"></span>
                     </span>
                 </label>
-                <p class="hint settings-nav-hint"><?= e(t('tags_enabled_hint')) ?></p>
-            </div>
-        </fieldset>
-
-        <div class="settings-row">
-            <label><?= e(t('theme')) ?>
-                <select name="theme">
-                    <?php foreach (glob(ROOT . '/themes/*', GLOB_ONLYDIR) ?: [] as $dir): ?>
-                        <?php $name = basename($dir); ?>
-                        <option value="<?= e($name) ?>" <?= (($settings['theme'] ?? 'default') === $name) ? 'selected' : '' ?>><?= e($name) ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </label>
+            </fieldset>
         </div>
     </section>
 

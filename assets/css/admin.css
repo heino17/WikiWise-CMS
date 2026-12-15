@@ -321,10 +321,6 @@ label { display: block; margin: .5rem 0; }
 .settings-row .settings-title { flex: 1 1 14rem; min-width: 0; }
 .settings-row .settings-slogan { flex: 1 1 16rem; min-width: 0; }
 .settings-row .settings-slug { flex: 0 1 14rem; min-width: 0; }
-.settings-row .settings-sidebar { flex: 0 0 10rem; min-width: 0; }
-.settings-row .settings-page-width { flex: 0 0 10rem; min-width: 0; }
-.settings-row .settings-sticky,
-.settings-row .settings-page-title,
 .settings-row .settings-cookie,
 .settings-row .settings-offline { flex: 0 0 auto; padding-bottom: .55rem; }
 .settings-row-cookie { align-items: center; }
@@ -356,23 +352,38 @@ label { display: block; margin: .5rem 0; }
 .settings-row-lang-switcher { align-items: center; }
 .settings-row-lang-switcher .settings-lang-switcher { flex: 0 0 auto; padding-bottom: 0; }
 .settings-offline-hint { margin: -.25rem 0 .75rem; }
-.settings-row .settings-sidebar-on,
-.settings-row .settings-sidebar-auto { flex: 0 0 auto; padding-bottom: .55rem; }
-.settings-row .settings-sidebar-hint { flex: 1 1 16rem; margin: 0 0 .55rem; }
-/* Nach-oben-Knopf: eine Zeile unter der Seitenleisten-Zeile. */
-.settings-row-to-top { align-items: center; }
-.settings-row-to-top .settings-to-top { flex: 0 0 auto; }
-.settings-row-to-top .settings-to-top-hint { margin: 0; flex: 1 1 20rem; }
-/* Suche im Frontend: gleiche Zeile wie der Nach-oben-Knopf. */
-.settings-row-search { align-items: center; }
-.settings-row-search .settings-search { flex: 0 0 auto; }
-.settings-row-search .settings-search-hint { margin: 0; flex: 1 1 20rem; }
-/* Werkzeugleiste im Kopf: vier Schalter in einem eigenen Kasten. */
-.settings-nav-box { margin-top: .5rem; max-width: 44rem; }
-.settings-nav-box .settings-row { margin: .25rem 0; }
-.settings-row-nav { align-items: center; }
-.settings-row-nav .settings-nav-toggle { flex: 0 0 auto; padding-bottom: 0; }
-.settings-row-nav .settings-nav-hint { margin: 0; flex: 1 1 20rem; }
+/* Darstellung: zwei gleichrangige Karten nebeneinander (wie die Sprachliste),
+   auf schmalen Fenstern untereinander. Jede Karte ist eine Liste aus
+   Schalter-Zeilen mit Trennlinie; der Schalter sitzt rechts. */
+.settings-appearance-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+    max-width: 70rem;
+    margin: .5rem 0 1rem;
+}
+.settings-appearance-grid > fieldset { margin: 0; min-width: 0; }
+.settings-card-fields { display: flex; gap: 1rem; flex-wrap: wrap; margin: .25rem 0 .5rem; }
+.settings-card-fields > label { flex: 1 1 8rem; min-width: 0; margin: 0; }
+.settings-toggle-row {
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .55rem .25rem;
+    border-bottom: 1px solid var(--border-color, #e0d8c8);
+    cursor: pointer;
+}
+.settings-toggle-row:last-child { border-bottom: none; }
+.settings-toggle-text { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.settings-toggle-name { font-weight: 500; }
+.settings-toggle-row .hint { margin: 0; font-size: .8rem; line-height: 1.4; }
+.settings-toggle-row .switch { flex: none; }
+.settings-card-select { margin-top: .25rem; padding: .75rem .25rem 0; border-top: 1px solid var(--border-color, #e0d8c8); }
+.settings-card-select label { margin: 0; }
+@media (max-width: 900px) {
+    .settings-appearance-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .settings-row-palette { align-items: flex-start; }
 .settings-row-palette .settings-palette { flex: 0 1 18rem; min-width: 0; }
 .settings-row-palette .settings-default-mode { flex: 0 1 15rem; min-width: 0; }
@@ -489,26 +500,12 @@ label { display: block; margin: .5rem 0; }
     .bg-row { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
     .settings-row .settings-sticky,
     .settings-row .settings-offline { padding-bottom: 0; }
-    .settings-row .settings-sidebar-on,
-    .settings-row .settings-sidebar-auto { padding-bottom: 0; }
-    .settings-row .settings-sidebar-hint { flex: 1 1 auto; margin-top: .25rem; }
     /* In der Spalte duerfen die Desktop-flex-basics keine Hoehen werden. */
     .settings-row .settings-title,
     .settings-row .settings-slogan,
     .settings-row .settings-slug,
-    .settings-row .settings-sidebar,
     .settings-row .settings-sticky,
     .settings-row .settings-offline,
-    .settings-row .settings-sidebar-on,
-    .settings-row .settings-sidebar-auto,
-    .settings-row-to-top .settings-to-top,
-    .settings-row-to-top .settings-to-top-hint,
-    .settings-row-to-top .settings-to-top,
-    .settings-row-to-top .settings-to-top-hint,
-    .settings-row-search .settings-search,
-    .settings-row-search .settings-search-hint,
-    .settings-row-nav .settings-nav-toggle,
-    .settings-row-nav .settings-nav-hint,
     .settings-row-palette .settings-palette,
     .settings-row-palette .settings-default-mode,
     .settings-row-palette .custom-colors,

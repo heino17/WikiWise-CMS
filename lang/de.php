@@ -490,6 +490,7 @@ return [
     'search_multiple_hint' => 'Treffer, die nur einen Teil der Wörter enthalten, stehen weiter unten.',
     'search_enabled' => 'Suche im Frontend',
     'search_enabled_hint' => 'Zeigt ein Suchfeld im Kopfbereich und die Seite /suche (englisch: /search). Ohne diesen Schalter ist beides 404.',
+    'appearance_layout_legend' => 'Seite & Seitenleiste',
     'nav_tools_legend' => 'Werkzeugleiste im Kopf (Frontend)',
     'nav_mode_toggle' => 'Hell/Dunkel-Umschalter',
     'nav_mode_toggle_hint' => 'Zeigt den Sonne-/Mond-Knopf in der Werkzeugleiste. Ausgeblendet verschwindet nur der Knopf – gespeicherte Einstellungen und direkte Links funktionieren weiter.',
