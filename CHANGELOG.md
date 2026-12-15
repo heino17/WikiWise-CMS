@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.54.0] – 2026-12-15
+
+### Geändert
+
+- **Hintergrundbild-Karten in den Einstellungen:** Der Block unter Einstellungen → Farben / Hintergrund ist jetzt in zwei Karten aufgeteilt (Hell zuerst, dann Dunkel) mit eigenem Symbol, Dateiname, Upload samt Vorschau und Deckkraft-Regler (`themes/default/admin/settings.php`, Stile `.settings-bg-*` in `assets/css/admin.css`). Auf dem Desktop stehen die Karten nebeneinander, unter 900 px untereinander. 2 neue Sprachschlüssel `bg_filename_label` und `bg_opacity_label` in allen 8 Sprachen; die alten vier `bg_light_file`/`bg_light_opacity`/`bg_dark_file`/`bg_dark_opacity` entfernt (888 eindeutige Schlüssel je Sprache).
+
 ## [1.53.0] – 2026-12-15
 
 ### Hinzugefügt
