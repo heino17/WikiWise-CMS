@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.55.1] – 2026-12-15
+
+### Behoben
+
+- **„Erneut prüfen“ unter Sicherheit:** Der Knopf lädt `/admin/security` jetzt wirklich neu, statt nur zum Anker `#integrity` zu springen. Der Link trägt einen eindeutigen `?recheck=…`-Parameter, dadurch holt der Browser die Seite frisch; die Uhrzeit der Integritätsprüfung zeigt jetzt Sekunden (`d.m.Y H:i:s`), sodass auch ein schneller Klick die Aktualisierung sichtbar macht (`themes/default/admin/security.php`, `themes/default/admin/backup.php`).
+
 ## [1.55.0] – 2026-12-15
 
 ### Hinzugefügt

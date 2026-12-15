@@ -47,7 +47,9 @@ $wait = static function (int $seconds): string {
 <section class="integrity-box<?= $integrityOk ? ' is-ok' : ' is-bad' ?>" id="integrity" aria-labelledby="integrity-heading">
     <div class="integrity-box-head">
         <h2 id="integrity-heading"><?= e(t('integrity_title')) ?></h2>
-        <a class="btn integrity-recheck" href="<?= e(url('admin/security')) ?>#integrity"><?= e(t('integrity_recheck')) ?></a>
+        <?php // Eindeutiger Parameter: erzwingt beim Klick einen echten Seiten-Reload,
+              // damit die geprüfte Uhrzeit sichtbar neu geladen wird. ?>
+        <a class="btn integrity-recheck" href="<?= e(url('admin/security') . '?recheck=' . date('Ymd-His') . '-' . bin2hex(random_bytes(3)) . '#integrity') ?>"><?= e(t('integrity_recheck')) ?></a>
     </div>
     <p class="hint"><?= e(t('integrity_hint')) ?></p>
     <p class="integrity-status-line">
@@ -59,7 +61,7 @@ $wait = static function (int $seconds): string {
         </span>
         <span class="integrity-meta"><?= e(sprintf(
             t('integrity_checked'),
-            date('d.m.Y H:i', (int)($integrity['checked_at'] ?? time())),
+            date('d.m.Y H:i:s', (int)($integrity['checked_at'] ?? time())),
             (int)($integrity['total'] ?? 0)
         )) ?></span>
     </p>
