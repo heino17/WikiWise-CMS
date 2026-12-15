@@ -923,4 +923,11 @@ return [
     'integrity_copies_title' => 'Saved damaged versions',
     'integrity_copies_hint' => 'When a damaged file is detected, its previous content is stored under data/corrupt/ (up to 20 copies per file).',
     'integrity_recheck' => 'Check again',
+    'upload_inuse_used_in' => 'Used in: %s',
+    'upload_inuse_settings' => 'Settings (%s)',
+    'upload_inuse_field_site_logo' => 'Logo',
+    'upload_inuse_field_bg_light' => 'Background image light',
+    'upload_inuse_field_bg_dark' => 'Background image dark',
+    'upload_delete_inuse' => 'Cannot delete: %s. Remove the reference first.',
+    'upload_delete_folder_inuse' => 'Cannot delete folder: these images are still in use: %s. Remove the references first.',
 ];

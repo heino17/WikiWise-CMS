@@ -923,4 +923,11 @@ return [
     'integrity_copies_title' => '保存された破損版',
     'integrity_copies_hint' => '破損したファイルを検出すると、以前の内容が data/corrupt/ に保存されます（1 ファイルあたり最大 20 件）。',
     'integrity_recheck' => '再確認',
+    'upload_inuse_used_in' => '使用先: %s',
+    'upload_inuse_settings' => '設定（%s）',
+    'upload_inuse_field_site_logo' => 'ロゴ',
+    'upload_inuse_field_bg_light' => '背景画像（ライト）',
+    'upload_inuse_field_bg_dark' => '背景画像（ダーク）',
+    'upload_delete_inuse' => '削除できません: %s。先に参照を外してください。',
+    'upload_delete_folder_inuse' => 'フォルダーを削除できません: 次の画像がまだ使用されています: %s。先に参照を外してください。',
 ];

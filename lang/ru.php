@@ -921,4 +921,11 @@ return [
     'integrity_copies_title' => 'Сохранённые повреждённые версии',
     'integrity_copies_hint' => 'При обнаружении повреждённого файла его прежнее содержимое сохраняется в data/corrupt/ (не более 20 копий на файл).',
     'integrity_recheck' => 'Проверить снова',
+    'upload_inuse_used_in' => 'Используется в: %s',
+    'upload_inuse_settings' => 'Настройки (%s)',
+    'upload_inuse_field_site_logo' => 'Логотип',
+    'upload_inuse_field_bg_light' => 'Фоновое изображение (светлая)',
+    'upload_inuse_field_bg_dark' => 'Фоновое изображение (тёмная)',
+    'upload_delete_inuse' => 'Удаление невозможно: %s. Сначала удалите ссылку.',
+    'upload_delete_folder_inuse' => 'Папку удалить нельзя: эти изображения ещё используются: %s. Сначала удалите ссылки.',
 ];

@@ -923,4 +923,11 @@ return [
     'integrity_copies_title' => 'Gesicherte beschädigte Fassungen',
     'integrity_copies_hint' => 'Wird eine beschädigte Datei erkannt, landet ihr bisheriger Inhalt unter data/corrupt/ (höchstens 20 Kopien je Datei).',
     'integrity_recheck' => 'Erneut prüfen',
+    'upload_inuse_used_in' => 'Verwendet in: %s',
+    'upload_inuse_settings' => 'Einstellungen (%s)',
+    'upload_inuse_field_site_logo' => 'Logo',
+    'upload_inuse_field_bg_light' => 'Hintergrundbild hell',
+    'upload_inuse_field_bg_dark' => 'Hintergrundbild dunkel',
+    'upload_delete_inuse' => 'Löschen nicht möglich: %s. Entferne zuerst die Einbindung.',
+    'upload_delete_folder_inuse' => 'Ordner nicht löschbar: Diese Bilder werden noch verwendet: %s. Entferne zuerst die Einbindung.',
 ];

@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.55.1
+- **Version:** 1.56.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -365,6 +365,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - **Vorschau** öffnet einen Dialog: Bild, Video (mit Steuerung), Audio (eigener Player mit Notenzeichen), PDF (iframe) oder Hinweis bei nicht inline darstellbaren Dateien; Link „In neuem Tab öffnen“.
 - **Audio-Formate** werden am Typ erkannt und im Player abgespielt: MP3, M4A/M4B, AAC, AIFF, CAF, WAV, FLAC, OGA, OPUS, WMA – also auch das, was iPhone, iPad und Mac liefern. Die Wiedergabe selbst übernimmt der Browser; exotische Codecs (etwa WMA im Firefox) bleiben je nach Browser stumm.
 - **Löschen** mit Bestätigung; Pfad wird serverseitig gegen den Upload-Ordner geprüft.
+- **Schutz eingebundener Dateien:** Dateien, die in einem Seiteninhalt oder in den Einstellungen (Logo, helles/dunkles Hintergrundbild) referenziert sind, tragen ein 🔒 mit Verwendungs-Hinweis; Löschen ist blockiert, bis die Referenz entfernt ist. Das gilt auch für Galeriebilder und ganze Galerie-Ordner mit verwendeten Bildern.
 - Öffentliche URL: `data/uploads/<dateiname>`.
 
 ---

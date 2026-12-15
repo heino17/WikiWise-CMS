@@ -923,4 +923,11 @@ return [
     'integrity_copies_title' => 'Versions endommagées conservées',
     'integrity_copies_hint' => 'Lorsqu’un fichier endommagé est détecté, son contenu précédent est conservé dans data/corrupt/ (jusqu’à 20 copies par fichier).',
     'integrity_recheck' => 'Vérifier à nouveau',
+    'upload_inuse_used_in' => 'Utilisé dans : %s',
+    'upload_inuse_settings' => 'Réglages (%s)',
+    'upload_inuse_field_site_logo' => 'Logo',
+    'upload_inuse_field_bg_light' => 'Image de fond claire',
+    'upload_inuse_field_bg_dark' => 'Image de fond sombre',
+    'upload_delete_inuse' => 'Suppression impossible : %s. Retirez d’abord la référence.',
+    'upload_delete_folder_inuse' => 'Impossible de supprimer le dossier : ces images sont encore utilisées : %s. Retirez d’abord les références.',
 ];
