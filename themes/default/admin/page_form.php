@@ -244,6 +244,39 @@ if ($editorJson === false) {
     $editorJson = '{}';
 }
 ?>
+<?php
+// Vorschau fuer die Google-Suche: Titel, Adresse und Beschreibung untereinander,
+// wie sie in den Suchergebnissen erscheinen. Das Skript unten zieht sie beim
+// Tippen live nach; die Ausgangswerte stehen schon hier, damit ohne JavaScript
+// nichts leer bleibt.
+$serpSiteTitle = trim((string)($settings['site_title'] ?? 'WikiWise CMS'));
+if ($serpSiteTitle === '') {
+    $serpSiteTitle = 'WikiWise CMS';
+}
+$serpPageTitle = trim((string)($page['title'] ?? ''));
+$serpTitle = $serpPageTitle !== '' ? $serpSiteTitle . ' – ' . $serpPageTitle : $serpSiteTitle;
+$serpUrlRaw = (is_array($page) && trim((string)($page['slug'] ?? '')) !== '')
+    ? seo_canonical_url($page, $pages ?? null)
+    : url('/');
+$serpUrlText = trim((string)preg_replace('#^https?://#i', '', $serpUrlRaw), '/');
+$serpUrlText = str_replace('/', ' › ', $serpUrlText);
+$serpOwnDesc = trim((string)($page['description'] ?? ''));
+$serpDesc = is_array($page) ? seo_truncate(seo_description($page, $settings), 155) : '';
+$serpHomes = [];
+foreach ($tagLangs as $serpLangCode) {
+    $serpHomes[$serpLangCode] = (string)(home_slug_for_lang($serpLangCode, $pages ?? []) ?? '');
+}
+$serpHomesJson = json_encode((object)$serpHomes, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);
+if ($serpHomesJson === false) {
+    $serpHomesJson = '{}';
+}
+$serpLen = static function (string $text): int {
+    return function_exists('mb_strlen') ? mb_strlen($text, 'UTF-8') : strlen($text);
+};
+$serpInitial = function_exists('mb_substr') ? mb_substr($serpSiteTitle, 0, 1, 'UTF-8') : substr($serpSiteTitle, 0, 1);
+$serpCountTemplate = t('serp_preview_counts');
+$serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOwnDesc));
+?>
 <?php $systemPage = (string)($page['system'] ?? '') !== ''; ?>
 <h1><?= e(!empty($page['slug']) ? t('edit_page') : t('new_page')) ?></h1>
 <?php if ($systemPage): ?>
@@ -361,6 +394,30 @@ if ($editorJson === false) {
             <span data-desc-count>0</span> <?= e(t('page_description_counter')) ?>
             <?= e(t('page_description_hint')) ?>
         </p>
+        <div class="serp-preview-box">
+            <p class="serp-preview-label"><?= e(t('serp_preview_title')) ?></p>
+            <div class="serp-preview" data-serp-preview
+                data-site-title="<?= e($serpSiteTitle) ?>"
+                data-site-slogan="<?= e(trim((string)($settings['site_slogan'] ?? ''))) ?>"
+                data-base-url="<?= e(base_url()) ?>"
+                data-default-lang="<?= e($defaultLang) ?>"
+                data-home-slugs="<?= e($serpHomesJson) ?>"
+                data-empty-desc="<?= e(t('serp_preview_empty_desc')) ?>"
+                data-count-template="<?= e($serpCountTemplate) ?>">
+                <div class="serp-site">
+                    <span class="serp-favicon" aria-hidden="true"><?= e($serpInitial) ?></span>
+                    <span class="serp-site-text">
+                        <span class="serp-site-name"><?= e($serpSiteTitle) ?></span>
+                        <span class="serp-url" data-serp-url><?= e($serpUrlText) ?></span>
+                    </span>
+                </div>
+                <div class="serp-title" data-serp-title><?= e(seo_truncate($serpTitle, 60)) ?></div>
+                <div class="serp-desc<?= $serpDesc === '' ? ' is-empty' : '' ?>" data-serp-desc><?= e($serpDesc !== '' ? $serpDesc : t('serp_preview_empty_desc')) ?></div>
+            </div>
+            <p class="form-hint serp-preview-hint">
+                <span data-serp-counts><?= e($serpCounts) ?></span> – <?= e(t('serp_preview_hint')) ?>
+            </p>
+        </div>
     </div>
 
     <label><?= e(t('content')) ?>
@@ -767,6 +824,119 @@ if ($editorJson === false) {
         counter.textContent = String(field.value.trim().length);
     };
     field.addEventListener('input', update);
+    update();
+})();
+</script>
+<script>
+// Vorschau fuer die Google-Suche: Titel, Adresse und Beschreibung live
+// nachziehen, waehrend Titel, Slug, Sprache, Beschreibung oder Inhalt
+// geaendert werden. Ohne eigene Beschreibung wird der Textanfang genommen,
+// ohne Text der Slogan – genau wie in head_meta.php.
+(function () {
+    var box = document.querySelector('[data-serp-preview]');
+    if (!box) return;
+    var form = box.form || document;
+    var titleInput = document.getElementById('title');
+    var slugInput = form.querySelector('input[name="slug"]');
+    var langSelect = form.querySelector('select[name="lang"]');
+    var descInput = document.getElementById('page-description');
+    var contentArea = document.getElementById('content');
+    var urlEl = box.querySelector('[data-serp-url]');
+    var titleEl = box.querySelector('[data-serp-title]');
+    var descEl = box.querySelector('[data-serp-desc]');
+    var countsEl = document.querySelector('[data-serp-counts]');
+    if (!urlEl || !titleEl || !descEl) return;
+
+    var siteTitle = box.getAttribute('data-site-title') || '';
+    var slogan = box.getAttribute('data-site-slogan') || '';
+    var baseUrl = (box.getAttribute('data-base-url') || '').replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+    var defaultLang = box.getAttribute('data-default-lang') || '';
+    var emptyDesc = box.getAttribute('data-empty-desc') || '';
+    var countTemplate = box.getAttribute('data-count-template') || '%s/%s';
+    var homes = {};
+    try { homes = JSON.parse(box.getAttribute('data-home-slugs') || '{}') || {}; } catch (e) {}
+
+    function truncate(text, limit) {
+        text = String(text || '').replace(/\s+/g, ' ').trim();
+        if (text.length <= limit) return text;
+        var cut = text.slice(0, limit);
+        var space = cut.lastIndexOf(' ');
+        if (space > limit * 0.6) cut = cut.slice(0, space);
+        return cut.replace(/[\s.,;:!?–-]+$/, '') + ' …';
+    }
+
+    function plainFromHtml(html) {
+        var holder = document.createElement('div');
+        holder.innerHTML = html || '';
+        return (holder.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function contentText() {
+        if (window.tinymce) {
+            var ed = tinymce.get('content');
+            if (ed && !ed.removed) {
+                try { return plainFromHtml(ed.getContent() || ''); } catch (e) {}
+            }
+        }
+        return contentArea ? plainFromHtml(contentArea.value || '') : '';
+    }
+
+    function update() {
+        var pageTitle = titleInput ? titleInput.value.trim() : '';
+        var fullTitle = pageTitle ? siteTitle + ' – ' + pageTitle : siteTitle;
+        titleEl.textContent = truncate(fullTitle, 60);
+
+        var lang = langSelect ? langSelect.value : defaultLang;
+        var slug = slugInput ? slugInput.value.trim() : '';
+        var path = '';
+        if (slug !== '' && !(lang === defaultLang && slug === (homes[lang] || ''))) {
+            path = '/' + slug;
+        }
+        var parts = (baseUrl + path).split('/').filter(function (part) { return part !== ''; });
+        urlEl.textContent = parts.join(' › ');
+
+        var own = descInput ? descInput.value.trim() : '';
+        var source = own;
+        if (!source) {
+            source = contentText() || slogan;
+        }
+        var previewDesc = source ? truncate(source, 155) : '';
+        if (previewDesc) {
+            descEl.textContent = previewDesc;
+            descEl.classList.remove('is-empty');
+        } else {
+            descEl.textContent = emptyDesc;
+            descEl.classList.add('is-empty');
+        }
+
+        if (countsEl) {
+            countsEl.textContent = countTemplate
+                .replace('%s', String(fullTitle.length))
+                .replace('%s', String(own.length));
+        }
+    }
+
+    [titleInput, slugInput, langSelect, descInput, contentArea].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+    });
+
+    function bindEditor(ed) {
+        if (!ed) return;
+        ed.on('input keyup change undo redo ExecCommand SetContent', update);
+    }
+    if (window.tinymce) {
+        var current = tinymce.get('content');
+        if (current) {
+            bindEditor(current);
+        } else if (typeof tinymce.on === 'function') {
+            tinymce.on('AddEditor', function (event) {
+                if (event.editor && event.editor.id === 'content') bindEditor(event.editor);
+            });
+        }
+    }
+
     update();
 })();
 </script>

@@ -100,3 +100,9 @@ echo '    <meta name="twitter:title" content="' . e($metaTitle) . '">' . "\n";
 if ($metaDescription !== '') {
     echo '    <meta name="twitter:description" content="' . e($metaDescription) . '">' . "\n";
 }
+if ($metaPage !== null) {
+    $metaJsonLd = seo_json_ld($metaPage, $metaSettings);
+    if ($metaJsonLd !== '') {
+        echo '    <script type="application/ld+json">' . $metaJsonLd . '</script>' . "\n";
+    }
+}

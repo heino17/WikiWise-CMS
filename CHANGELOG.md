@@ -7,6 +7,18 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.47.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **SERP-Vorschau im Seiten-Editor:** Unter dem Beschreibungsfeld zeigt eine Karte Titel, Adresse und Beschreibung so, wie sie in der Google-Suche erscheinen. Sie zieht beim Tippen live nach (Titel, Slug, Sprache, Beschreibung, TinyMCE-Inhalt) – ohne eigene Beschreibung mit dem Textanfang, ohne Text mit dem Slogan. Dazu ein Zähler („Titel x/60 · Beschreibung y/155 Zeichen“); die Karte bleibt auch im dunklen Admin hell. Stile `.serp-preview*` in `assets/css/admin.css`.
+- **JSON-LD (strukturierte Daten):** `themes/default/site/head_meta.php` gibt pro veröffentlichter Seite ein `<script type="application/ld+json">` aus – ein `@graph` aus `Organization` (Name, Adresse, Logo), `WebSite` (Name, Sprache, bei aktiver Suche mit `SearchAction`) und `WebPage` (Titel, Beschreibung, Adresse, Sprache, Datum, Bild, Schlagworte). Funktion `seo_json_ld()` in `app/seo.php`, nutzt dieselben Daten wie die Meta-Angaben, entschärft für `<script>` (`JSON_HEX_TAG`); Vorschau, Suche und 404 bekommen nichts.
+- 4 neue Sprachschlüssel (`serp_preview_*`) in allen 8 Sprachen (858 eindeutige Schlüssel je Sprache).
+
+### Geändert
+
+- `seo_logo_url()` in `app/seo.php` bündelt die Logo-Adresse für `og:image` und JSON-LD.
+
 ## [1.46.0] – 2026-12-15
 
 ### Hinzugefügt
