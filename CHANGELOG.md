@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.43.1] – 2026-12-15
+
+### Geändert
+
+- **Ursachenangabe zum Rotstich bei verkleinerten Bildern (1.25.3) korrigiert:** Nicht der WebP-Encoder von Firefox 153/Waterfox 153 verfälscht die Farben, sondern ein aktiver Canvas-Fingerprint-Schutz wie **Canvas Defender** verändert die Canvas-Pixel vor dem Export (fester Rauschwert je Kanal, beim Umweg über `toBlob` doppelt angewendet). Der Kommentar in `assets/js/gallery-editor.js` nennt jetzt diesen Grund; die Schutzprüfung `webpIsSafe()` selbst bleibt unverändert sinnvoll.
+
 ## [1.43.0] – 2026-12-15
 
 ### Hinzugefügt
@@ -611,14 +617,17 @@ in [`README_features.md`](README_features.md).
 
 ### Behoben
 
-- **Rotstich bei verkleinerten Bildern.** Firefox 153 schreibt beim Kodieren
-  von Canvas-Bildern ein WebP mit Magenta-Stich und einem halb durchsichtigen
-  Alphakanal – eine graue Katze wurde pink, obwohl die Vorlage stimmte. Der
-  Galerie-Dialog prüft den WebP-Schreiber jetzt einmal mit einer winzigen
-  grauen Fläche (als PNG hinein, zeichnen, als WebP kodieren, wieder einlesen
-  und die Farbe vergleichen). Stimmt sie nicht, wird JPEG genommen; bei
-  wirklich durchsichtigen Stellen PNG. Ob ein Bild Transparenz hat, wird dafür
-  an den Pixeln geprüft statt an der Dateiendung.
+- **Rotstich bei verkleinerten Bildern.** Ursache war nicht der WebP-Encoder
+  des Browsers, sondern ein aktiver Canvas-Fingerprint-Schutz (im konkreten
+  Fall **Canvas Defender**): Die Erweiterung addiert auf jedes Canvas-Pixel
+  einen festen Rauschwert, beim Umweg über `toBlob` doppelt, und erzeugt so
+  ein WebP mit Magenta-Stich und halb durchsichtigem Alphakanal (Wert 245) –
+  eine graue Katze wurde pink, obwohl die Vorlage stimmte. Der Galerie-Dialog
+  prüft die Canvas-/WebP-Ausgabe jetzt einmal mit einer winzigen grauen Fläche
+  (als PNG hinein, zeichnen, als WebP kodieren, wieder einlesen und die Farbe
+  vergleichen). Stimmt sie nicht, wird JPEG genommen; bei wirklich
+  durchsichtigen Stellen PNG. Ob ein Bild Transparenz hat, wird dafür an den
+  Pixeln geprüft statt an der Dateiendung.
 - **Doppelte Dateien in `data/uploads`.** Wird dieselbe Datei noch einmal
   hochgeladen – etwa dasselbe große Bibliotheksbild in einem neuen Dialog –,
   legt der Server keine zweite Kopie an, sondern verweist auf die vorhandene.

@@ -91,11 +91,14 @@
             .replace(/"/g, '&quot;');
     }
 
-    // WebP ist klein und kann Transparenz – aber nicht jeder Browser kodiert
-    // es richtig. Firefox 153 zum Beispiel schreibt einen Rotstich und einen
-    // halb durchsichtigen Alpha-Kanal in die Datei. Deshalb einmal eine
-    // winzige graue Flaeche kodieren, wieder einlesen und die Farbe
-    // vergleichen: Stimmt sie nicht, bleibt es bei JPEG bzw. PNG.
+    // WebP ist klein und kann Transparenz – aber Erweiterungen mit
+    // Canvas-Fingerprint-Schutz (z. B. Canvas Defender) oder andere Eingriffe
+    // in Canvas koennen die Pixel vor dem Kodieren veraendern: Sie addieren
+    // einen festen Rauschwert auf jedes Pixel, beim Umweg ueber toBlob
+    // doppelt, und erzeugen so einen Rot-/Magenta-Stich samt halb
+    // durchsichtigem Alpha-Kanal. Deshalb einmal eine winzige graue Flaeche
+    // kodieren, wieder einlesen und die Farbe vergleichen: Stimmt sie nicht,
+    // bleibt es bei JPEG bzw. PNG.
     function decodeBlob(blob) {
         return new Promise(function (resolve, reject) {
             if (typeof createImageBitmap === 'function') {
