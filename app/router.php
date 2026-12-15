@@ -403,6 +403,14 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_page_preview_link();
         exit;
     }
+    if ($sub === 'pages/revisions') {
+        handle_admin_page_revisions();
+        exit;
+    }
+    if ($sub === 'pages/revisions/restore') {
+        handle_admin_page_revision_restore();
+        exit;
+    }
     if ($sub === 'translations') {
         handle_admin_translations();
         exit;
@@ -1211,6 +1219,7 @@ function handle_admin_page_form(): void
         'settings' => read_settings(),
         'menus' => read_menus(),
         'previewLink' => $previewToken !== '' ? preview_url((string)$page['slug']) : '',
+        'revisionsCount' => ($page !== null && !empty($page['slug'])) ? revisions_count((string)$page['slug']) : 0,
     ], theme_path('admin', 'layout'));
 }
 
@@ -1441,6 +1450,14 @@ function handle_admin_page_save(): void
         $pages[$slug]['system'] = $systemKey;
     }
     if (write_pages($pages)) {
+        // Fruehere Fassung ablegen, bevor die neue gilt. Nur wenn sich wirklich
+        // etwas geaendert hat – sonst entstehen beim reinen Speichern Dubletten.
+        if ($existingPage !== null && revisions_changed($existingPage, $pages[$slug] ?? [])) {
+            revisions_record($originalSlug !== '' ? $originalSlug : $slug, $existingPage);
+            if ($originalSlug !== '' && $originalSlug !== $slug) {
+                revisions_move($originalSlug, $slug);
+            }
+        }
         // Neue Adresse, alte bleibt erreichbar: Der Umzug wird als 301
         // gemerkt, damit Lesezeichen und Suchtreffer nicht ins Leere laufen.
         if ($originalSlug !== '' && $originalSlug !== $slug) {
@@ -1731,6 +1748,7 @@ function handle_admin_page_delete(): void
         unset($pages[$slug]);
         write_pages($pages);
         preview_token_forget($slug);
+        revisions_forget($slug);
         // Weiterleitungen auf eine geloeschte Seite wuerden ins Nichts zeigen.
         redirect_forget_page($slug);
         do_action('page_deleted', $slug);
@@ -1773,6 +1791,65 @@ function handle_admin_page_preview_link(): void
     }
     preview_token_ensure($slug);
     flash('success', t('preview_link_created'));
+    redirect($back);
+}
+
+/** Versionen einer Seite anzeigen (nur angemeldete Redakteure/Admins). */
+function handle_admin_page_revisions(): void
+{
+    $slug = trim((string)($_GET['slug'] ?? ''));
+    $pages = read_pages();
+    if ($slug === '' || !isset($pages[$slug])) {
+        flash('error', t('page_not_found'));
+        redirect(url('admin/pages'));
+        return;
+    }
+    render(theme_path('admin', 'revisions'), [
+        'slug' => $slug,
+        'page' => $pages[$slug],
+        'revisions' => revisions_for($slug),
+        'settings' => read_settings(),
+        'menus' => read_menus(),
+    ], theme_path('admin', 'layout'));
+}
+
+/** Eine fruehere Fassung wiederherstellen. Die aktuelle wird vorher abgelegt. */
+function handle_admin_page_revision_restore(): void
+{
+    if (!is_post()) {
+        redirect(url('admin/pages'));
+        return;
+    }
+    require_csrf();
+    $slug = trim((string)($_POST['slug'] ?? ''));
+    $revisionId = trim((string)($_POST['revision'] ?? ''));
+    $pages = read_pages();
+    if ($slug === '' || !isset($pages[$slug])) {
+        flash('error', t('page_not_found'));
+        redirect(url('admin/pages'));
+        return;
+    }
+    $back = url('admin/pages/revisions') . '?slug=' . urlencode($slug);
+    $revision = revisions_find($slug, $revisionId);
+    if ($revision === null || !is_array($revision['page'] ?? null)) {
+        flash('error', t('revisions_not_found'));
+        redirect($back);
+        return;
+    }
+    $current = $pages[$slug];
+    $restored = revisions_prepare_restore($revision['page'], $current, $slug);
+    $pages[$slug] = $restored;
+    if (write_pages($pages)) {
+        // Die bisherige Fassung bleibt erhalten: Eine Wiederherstellung ist
+        // damit genauso umkehrbar wie jedes normale Speichern.
+        if (revisions_changed($current, $restored)) {
+            revisions_record($slug, $current);
+        }
+        do_action('page_saved', $slug, $pages[$slug] ?? []);
+        flash('success', t('revisions_restored'));
+        redirect(url('admin/pages/edit') . '?slug=' . urlencode($slug));
+    }
+    flash('error', t('save_failed'));
     redirect($back);
 }
 

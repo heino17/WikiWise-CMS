@@ -928,6 +928,47 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     .preview-link-row .btn,
     .preview-link-row button { width: 100%; justify-content: center; }
 }
+/* Versionen-Box im Editor und Liste der frueheren Fassungen. */
+.revisions-box .preview-link-actions { align-items: center; margin-top: .2rem; }
+.revisions-open { display: inline-flex; align-items: center; }
+.revisions-table td form { margin: 0; }
+.revisions-table .revisions-restore { padding: .4rem .75rem; font-size: .85rem; white-space: nowrap; }
+.revisions-empty { margin-top: 1rem; }
+@media (max-width: 800px) {
+    /* Versionen: auf schmalen Fenstern Karten wie bei den Weiterleitungen. */
+    .revisions-table { display: block; width: 100%; background: transparent; border-radius: 0; overflow: visible; }
+    .revisions-table thead { display: none; }
+    .revisions-table tbody { display: block; width: 100%; }
+    .revisions-table tbody tr {
+        display: block;
+        width: 100%;
+        margin: .6rem 0;
+        padding: .6rem .75rem;
+        background: var(--bg-secondary, #fff);
+        border: 1px solid var(--border-color, #e0d8c8);
+        border-radius: 8px;
+    }
+    .revisions-table tbody td {
+        display: flex;
+        align-items: baseline;
+        gap: .5rem;
+        width: 100%;
+        padding: .2rem 0;
+        border: none;
+        overflow-wrap: anywhere;
+    }
+    .revisions-table tbody td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 6.4rem;
+        font-weight: 600;
+        font-size: .82rem;
+        color: var(--text-muted, #8b7355);
+    }
+    .revisions-table tbody td.page-col-actions { padding-top: .45rem; margin-top: .3rem; border-top: 1px solid var(--border-color, #e0d8c8); }
+    .revisions-table tbody td.page-col-actions::before { display: none; }
+    .revisions-table tbody td.page-col-actions form { margin-left: auto; }
+    .revisions-table tbody td.page-lang { font-size: 1.1rem; }
+}
 
 /* Zeitplan im Editor: eigene Gruppe unter den Menue-Schaltern, damit die
    Felder nicht wie Menueoptionen aussehen. */

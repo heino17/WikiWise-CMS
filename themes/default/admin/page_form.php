@@ -522,6 +522,19 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
         <?php endif; ?>
     </div>
     <?php endif; ?>
+
+    <?php if (!empty($page['slug'])): ?>
+    <div class="preview-link-box revisions-box">
+        <div class="preview-link-head">
+            <strong><?= e(t('revisions')) ?></strong>
+            <span class="preview-link-badge"><?= (int)($revisionsCount ?? 0) ?></span>
+        </div>
+        <p class="form-hint"><?= e(sprintf(t('revisions_saved_count'), (int)($revisionsCount ?? 0))) ?> – <?= e(t('revisions_box_hint')) ?></p>
+        <div class="preview-link-actions">
+            <a class="btn secondary revisions-open" href="<?= e(url('admin/pages/revisions?slug=' . urlencode((string)$page['slug']))) ?>"><?= e(t('revisions_open')) ?></a>
+        </div>
+    </div>
+    <?php endif; ?>
 </form>
 
 <script>
