@@ -4,9 +4,28 @@ $maxUpload = (int)($max_upload ?? 0);
 $retention = (int)($retention ?? 0);
 $zipAvailable = (bool)($zip_available ?? false);
 $snapshotDirReady = (bool)($snapshot_dir_ready ?? false);
+$integrity = is_array($integrity ?? null) ? $integrity : integrity_scan();
+$integrityOk = !empty($integrity['ok']);
 ?>
 <h1><?= e(t('backups')) ?></h1>
 <p class="hint"><?= e(t('backup_intro')) ?></p>
+
+<div class="integrity-status-box<?= $integrityOk ? ' is-ok' : ' is-bad' ?>">
+    <span class="integrity-pill<?= $integrityOk ? ' is-ok' : ' is-bad' ?>">
+        <?= $integrityOk ? '✓' : '✗' ?>
+        <?= e($integrityOk
+            ? t('integrity_status_ok')
+            : sprintf(t('integrity_status_bad'), (int)($integrity['broken'] ?? 0), (int)($integrity['total'] ?? 0))) ?>
+    </span>
+    <span class="integrity-meta"><?= e(sprintf(
+        t('integrity_checked'),
+        date('d.m.Y H:i', (int)($integrity['checked_at'] ?? time())),
+        (int)($integrity['total'] ?? 0)
+    )) ?></span>
+    <?php if (!$integrityOk): ?>
+        <a href="<?= e(url('admin/security#integrity')) ?>"><?= e(t('integrity_open_details')) ?></a>
+    <?php endif; ?>
+</div>
 
 <?php if (!$zipAvailable): ?>
     <div class="flash error"><?= e(t('backup_err_zip_unavailable')) ?></div>

@@ -17,6 +17,13 @@ $rememberMaxDays = (int)($remember_max_days ?? WW_REMEMBER_MAX_DAYS);
 $rememberCount = (int)($remember_count ?? 0);
 $loginPuzzle = !empty($login_puzzle);
 $contactPuzzle = !empty($contact_puzzle);
+$integrity = is_array($integrity ?? null) ? $integrity : integrity_scan(true);
+$integrityCopies = is_array($integrity_copies ?? null) ? $integrity_copies : integrity_copies();
+$integrityOk = !empty($integrity['ok']);
+$integrityBroken = array_values(array_filter(
+    is_array($integrity['files'] ?? null) ? $integrity['files'] : [],
+    static fn(array $f): bool => empty($f['ok'])
+));
 $total = (int)($total ?? count($entries));
 $lastOk = is_array($stats['last_ok'] ?? null) ? $stats['last_ok'] : null;
 $lastFail = is_array($stats['last_fail'] ?? null) ? $stats['last_fail'] : null;
@@ -36,6 +43,87 @@ $wait = static function (int $seconds): string {
 ?>
 <h1><?= e(t('security')) ?></h1>
 <p class="hint"><?= e(sprintf(t('security_hint'), $maxFails, $windowMinutes)) ?></p>
+
+<section class="integrity-box<?= $integrityOk ? ' is-ok' : ' is-bad' ?>" id="integrity" aria-labelledby="integrity-heading">
+    <div class="integrity-box-head">
+        <h2 id="integrity-heading"><?= e(t('integrity_title')) ?></h2>
+        <a class="btn integrity-recheck" href="<?= e(url('admin/security')) ?>#integrity"><?= e(t('integrity_recheck')) ?></a>
+    </div>
+    <p class="hint"><?= e(t('integrity_hint')) ?></p>
+    <p class="integrity-status-line">
+        <span class="integrity-pill<?= $integrityOk ? ' is-ok' : ' is-bad' ?>">
+            <?= $integrityOk ? '✓' : '✗' ?>
+            <?= e($integrityOk
+                ? t('integrity_status_ok')
+                : sprintf(t('integrity_status_bad'), (int)($integrity['broken'] ?? 0), (int)($integrity['total'] ?? 0))) ?>
+        </span>
+        <span class="integrity-meta"><?= e(sprintf(
+            t('integrity_checked'),
+            date('d.m.Y H:i', (int)($integrity['checked_at'] ?? time())),
+            (int)($integrity['total'] ?? 0)
+        )) ?></span>
+    </p>
+
+    <?php if (!$integrityOk): ?>
+        <table class="table files-table integrity-table">
+            <thead>
+                <tr>
+                    <th scope="col"><?= e(t('integrity_col_file')) ?></th>
+                    <th scope="col"><?= e(t('integrity_col_size')) ?></th>
+                    <th scope="col"><?= e(t('integrity_col_time')) ?></th>
+                    <th scope="col"><?= e(t('integrity_col_error')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($integrityBroken as $file): ?>
+                    <tr class="integrity-row is-bad">
+                        <td data-label="<?= e(t('integrity_col_file')) ?>"><code><?= e((string)$file['name']) ?></code></td>
+                        <td data-label="<?= e(t('integrity_col_size')) ?>"><?= e(format_bytes((int)$file['bytes'])) ?></td>
+                        <td data-label="<?= e(t('integrity_col_time')) ?>"><?= e((int)$file['mtime'] > 0 ? date('d.m.Y H:i', (int)$file['mtime']) : '—') ?></td>
+                        <td data-label="<?= e(t('integrity_col_error')) ?>">
+                            <?= e(integrity_reason_label($file)) ?>
+                            <?php if (!empty($file['copy'])): ?>
+                                <span class="integrity-copy-name">data/corrupt/<?= e((string)$file['copy']) ?></span>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+        <p class="hint"><?= e(t('integrity_banner_hint')) ?></p>
+        <p class="integrity-actions"><a class="btn" href="<?= e(url('admin/backups')) ?>"><?= e(t('integrity_open_backups')) ?></a></p>
+    <?php endif; ?>
+
+    <?php if (!empty($integrity['files'])): ?>
+        <details class="integrity-all-files">
+            <summary><?= e(sprintf(t('integrity_all_files'), count($integrity['files']))) ?></summary>
+            <ul>
+                <?php foreach ($integrity['files'] as $file): ?>
+                    <li class="<?= empty($file['ok']) ? 'is-bad' : 'is-ok' ?>">
+                        <span aria-hidden="true"><?= empty($file['ok']) ? '✗' : '✓' ?></span>
+                        <code><?= e((string)$file['name']) ?></code>
+                        <span class="integrity-file-meta"><?= e(format_bytes((int)$file['bytes'])) ?> · <?= e((int)$file['mtime'] > 0 ? date('d.m.Y H:i', (int)$file['mtime']) : '—') ?></span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </details>
+    <?php endif; ?>
+
+    <details class="integrity-copies">
+        <summary><?= e(t('integrity_copies_title')) ?> (<?= count($integrityCopies) ?>)</summary>
+        <p class="hint"><?= e(t('integrity_copies_hint')) ?></p>
+        <?php if ($integrityCopies !== []): ?>
+            <ul>
+                <?php foreach ($integrityCopies as $copy): ?>
+                    <li>
+                        <code><?= e((string)$copy['file']) ?></code>
+                        <span class="integrity-file-meta"><?= e(format_bytes((int)$copy['bytes'])) ?> · <?= e((int)$copy['mtime'] > 0 ? date('d.m.Y H:i', (int)$copy['mtime']) : '—') ?> · data/corrupt/<?= e((string)$copy['name']) ?></span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+    </details>
+</section>
 
 <div class="security-summary">
     <div class="security-stat<?= $stats['fails_24h'] > 0 ? ' has-fails' : '' ?>">

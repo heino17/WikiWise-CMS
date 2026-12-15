@@ -15,11 +15,19 @@ function read_json(string $file, mixed $default = []): mixed
     $raw = stream_get_contents($fp);
     flock($fp, LOCK_UN);
     fclose($fp);
-    if ($raw === false || $raw === '') {
+    if ($raw === false) {
+        return $default;
+    }
+    if (trim($raw) === '') {
+        // Leere Datei: alte (leere) Fassung sichern, bevor sie überschrieben wird.
+        integrity_preserve_corrupt($file, $raw);
         return $default;
     }
     $data = json_decode($raw, true);
     if (json_last_error() !== JSON_ERROR_NONE) {
+        // Kaputtes JSON: die beschädigte Fassung unter data/corrupt/ ablegen,
+        // damit sie beim nächsten Speichern nicht verloren geht.
+        integrity_preserve_corrupt($file, $raw);
         return $default;
     }
     return $data;

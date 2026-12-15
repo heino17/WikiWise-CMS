@@ -2795,3 +2795,129 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 @media (prefers-reduced-motion: reduce) {
     .stats-bar-fill { transition: none; }
 }
+
+/* ------------------------------------------------- Datenintegrität */
+/* Kaputte JSON-Dateien in data/: Warnblock im Admin, Status auf der
+   Sicherungsseite und der Abschnitt „Datenintegrität“ unter Sicherheit. */
+.integrity-alert {
+    margin: 1rem 0;
+    padding: .9rem 1rem;
+    border: 1px solid var(--danger-color, #c0392b);
+    border-left-width: 4px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--danger-color, #c0392b) 8%, var(--bg-secondary, #fff));
+    color: var(--text-primary, #3d2f1f);
+}
+.integrity-alert-title { margin: 0 0 .45rem; font-size: 1rem; color: var(--danger-color, #c0392b); }
+.integrity-alert-list {
+    margin: 0 0 .5rem;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: .25rem;
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+}
+.integrity-alert-hint { margin: .25rem 0 .35rem; font-size: .86rem; }
+.integrity-alert-links { margin: 0; font-size: .9rem; }
+.integrity-alert a { color: var(--accent-color, #b8860b); }
+
+.integrity-box {
+    margin: 1rem 0;
+    padding: .9rem 1rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 8px;
+    background: var(--bg-secondary, #fff);
+}
+.integrity-box.is-bad { border-color: var(--danger-color, #c0392b); }
+.integrity-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+.integrity-box-head h2 { margin: 0; font-size: 1rem; }
+.integrity-box .hint { margin: .3rem 0 .65rem; }
+.integrity-recheck { padding: .35rem .65rem; font-size: .82rem; }
+.integrity-status-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .75rem;
+    margin: 0 0 .5rem;
+}
+.integrity-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color, #e0d8c8);
+    background: var(--bg-hover, #f0ebe0);
+    font-size: .86rem;
+    font-weight: 600;
+}
+.integrity-pill.is-ok { border-color: var(--success-color, #1e6b3a); color: var(--success-color, #1e6b3a); }
+.integrity-pill.is-bad { border-color: var(--danger-color, #c0392b); color: var(--danger-color, #c0392b); }
+.integrity-meta { font-size: .78rem; color: var(--text-muted, #8b7355); }
+.integrity-status-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .75rem;
+    margin: .75rem 0 1rem;
+    padding: .65rem .85rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 8px;
+    background: var(--bg-secondary, #fff);
+}
+.integrity-status-box.is-bad { border-color: var(--danger-color, #c0392b); }
+.integrity-status-box a { margin-left: auto; font-size: .88rem; }
+.integrity-table { margin: .5rem 0 .75rem; }
+.integrity-table td:last-child { white-space: normal; }
+.integrity-table code { overflow-wrap: anywhere; }
+.integrity-copy-name {
+    display: block;
+    margin-top: .2rem;
+    font-size: .78rem;
+    color: var(--text-muted, #8b7355);
+    overflow-wrap: anywhere;
+}
+.integrity-actions { margin: .25rem 0 .5rem; }
+.integrity-all-files,
+.integrity-copies {
+    margin: .6rem 0 0;
+    padding-top: .5rem;
+    border-top: 1px solid var(--border-color, #e0d8c8);
+}
+.integrity-all-files summary,
+.integrity-copies summary { cursor: pointer; font-weight: 600; font-size: .88rem; }
+.integrity-all-files ul,
+.integrity-copies ul {
+    list-style: none;
+    margin: .5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: .3rem;
+}
+.integrity-all-files li,
+.integrity-copies li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .3rem .5rem;
+    padding: .35rem .55rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 6px;
+    background: var(--bg-primary, #f7f2e9);
+    font-size: .86rem;
+    overflow-wrap: anywhere;
+}
+.integrity-all-files li.is-ok > span:first-child { color: var(--success-color, #1e6b3a); }
+.integrity-all-files li.is-bad > span:first-child { color: var(--danger-color, #c0392b); }
+.integrity-file-meta {
+    margin-left: auto;
+    font-size: .78rem;
+    color: var(--text-muted, #8b7355);
+    overflow-wrap: anywhere;
+}

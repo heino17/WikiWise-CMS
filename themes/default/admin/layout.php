@@ -113,6 +113,43 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
         <?php if ($msg = flash('error')): ?>
             <div class="flash error"><?= e($msg) ?></div>
         <?php endif; ?>
+        <?php
+        // Integritätswarnung: kaputte JSON-Dateien in data/ deutlich melden.
+        // Auf der Sicherheits- und Sicherungsseite steht dazu ein eigener Block.
+        $wwIntegrity = (is_logged_in() && function_exists('integrity_scan')) ? integrity_scan() : null;
+        $wwIntegrityPage = request_path();
+        if (is_array($wwIntegrity) && empty($wwIntegrity['ok'])
+            && !in_array($wwIntegrityPage, ['/admin/security', '/admin/backups'], true)):
+            $wwBrokenFiles = array_values(array_filter(
+                $wwIntegrity['files'],
+                static fn(array $f): bool => empty($f['ok'])
+            ));
+        ?>
+            <section class="integrity-alert" role="alert" aria-labelledby="integrity-alert-title">
+                <h2 id="integrity-alert-title" class="integrity-alert-title">
+                    ⚠️ <?= e((int)$wwIntegrity['broken'] === 1
+                        ? t('integrity_broken_one')
+                        : sprintf(t('integrity_broken_many'), (int)$wwIntegrity['broken'])) ?>
+                </h2>
+                <ul class="integrity-alert-list">
+                    <?php foreach ($wwBrokenFiles as $f): ?>
+                        <li>
+                            <code><?= e((string)$f['name']) ?></code>
+                            · <?= e(format_bytes((int)$f['bytes'])) ?>
+                            · <?= e((int)$f['mtime'] > 0 ? date('d.m.Y H:i', (int)$f['mtime']) : '—') ?>
+                            · <?= e(integrity_reason_label($f)) ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+                <p class="integrity-alert-hint"><?= e(t('integrity_banner_hint')) ?></p>
+                <?php if ((current_user()['role'] ?? '') === 'admin'): ?>
+                    <p class="integrity-alert-links">
+                        <a href="<?= e(url('admin/security#integrity')) ?>"><?= e(t('integrity_open_details')) ?></a>
+                        · <a href="<?= e(url('admin/backups')) ?>"><?= e(t('integrity_open_backups')) ?></a>
+                    </p>
+                <?php endif; ?>
+            </section>
+        <?php endif; ?>
         <?= $content ?>
     </main>
 <script>

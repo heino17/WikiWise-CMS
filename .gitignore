@@ -5,6 +5,7 @@
 !/data/uploads/.htaccess
 !/data/.gitkeep
 /data/snapshots/
+/data/corrupt/
 /data/.backup.lock
 /data/.uploads-*
 /data/.restore-*
