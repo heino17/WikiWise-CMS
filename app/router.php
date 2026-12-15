@@ -472,6 +472,14 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_security_puzzle();
         exit;
     }
+    if ($sub === 'stats') {
+        handle_admin_stats();
+        exit;
+    }
+    if ($sub === 'stats/clear') {
+        handle_admin_stats_clear();
+        exit;
+    }
     if ($sub === 'backups') {
         handle_admin_backups();
         exit;
@@ -629,6 +637,7 @@ function show_page(string $slug): void
             contact_handle_submit($page);
             return; // contact_handle_submit() leitet weiter.
         }
+        stats_record_view($slug, $settings);
         render(theme_path('site', 'contact'), [
             'page' => $page,
             'settings' => $settings,
@@ -636,6 +645,7 @@ function show_page(string $slug): void
         ], theme_path('site', 'layout'));
         return;
     }
+    stats_record_view($slug, $settings);
     render(theme_path('site', 'page'), [
         'page' => $page,
         'settings' => $settings,
@@ -863,6 +873,15 @@ function dashboard_data(): array
         ];
     }
 
+    // Besucherstatistik: nur fuer Admins, eine kleine JSON-Datei.
+    $statsToday = 0;
+    $statsMonth = 0;
+    if ((current_user()['role'] ?? '') === 'admin') {
+        $statsData = stats_read();
+        $statsToday = stats_day_views($statsData, 0);
+        $statsMonth = stats_recent_views($statsData, 30);
+    }
+
     $serverInfo = null;
     if ((current_user()['role'] ?? '') === 'admin') {
         $freeBytes = @disk_free_space(DATA_DIR);
@@ -918,6 +937,8 @@ function dashboard_data(): array
         'install_size' => $installSize,
         'snapshot_count' => $snapshotCount,
         'security_info' => $securityInfo,
+        'stats_today' => $statsToday,
+        'stats_30d' => $statsMonth,
         'server_info' => $serverInfo,
         'settings' => $settings,
         'recent' => array_slice($pages, 0, 5, true),
@@ -2055,6 +2076,8 @@ function handle_admin_settings_save(): void
     // aus), verschwinden Export, Import und die Bibliothek aus dem Admin;
     // die Demo-Handler lehnen dann auch direkte POSTs ab.
     $settings['demo_enabled'] = isset($_POST['demo_enabled']);
+    // Besucherstatistik: reine Zaehlung im Frontend, standardmaessig an.
+    $settings['stats_enabled'] = isset($_POST['stats_enabled']);
 
     // Kontaktformular: Schalter, Empfaenger, Texte und Menuepunkte. Die Seite
     // selbst legt contact_sync() an bzw. veroeffentlicht sie.
@@ -3196,6 +3219,59 @@ function handle_admin_security_clear(): void
         flash('error', t('security_clear_failed'));
     }
     redirect(url('admin/security'));
+}
+
+function handle_admin_stats(): void
+{
+    require_role('admin');
+    $data = stats_read();
+    $pages = read_pages();
+    $chart = stats_chart($data, 30);
+    $todayKey = date('Y-m-d');
+    $todayPages = is_array($data['days'][$todayKey]['pages'] ?? null) ? $data['days'][$todayKey]['pages'] : [];
+    $topRows = [];
+    foreach (stats_top_pages($data, 30, 10) as $slug => $views) {
+        $slug = (string)$slug;
+        $page = $pages[$slug] ?? null;
+        $exists = is_array($page) && page_is_published($page);
+        $title = is_array($page) ? trim((string)($page['title'] ?? '')) : '';
+        $topRows[] = [
+            'slug' => $slug,
+            'title' => $title !== '' ? $title : t('stats_page_gone'),
+            'exists' => $exists,
+            'lang' => is_array($page) ? (string)($page['lang'] ?? '') : '',
+            'today' => (int)($todayPages[$slug] ?? 0),
+            'views' => (int)$views,
+        ];
+    }
+    render(theme_path('admin', 'stats'), [
+        'settings' => read_settings(),
+        'today' => stats_day_views($data, 0),
+        'yesterday' => stats_day_views($data, 1),
+        'week' => stats_recent_views($data, 7),
+        'month' => stats_recent_views($data, 30),
+        'total' => (int)($data['total'] ?? 0),
+        'chart' => $chart,
+        'topRows' => $topRows,
+        'retentionDays' => WW_STATS_RETENTION_DAYS,
+        'statsEnabled' => stats_enabled(),
+    ], theme_path('admin', 'layout'));
+}
+
+function handle_admin_stats_clear(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        return;
+    }
+    require_csrf();
+    if (stats_clear()) {
+        flash('success', t('stats_cleared'));
+    } else {
+        flash('error', t('stats_clear_failed'));
+    }
+    redirect(url('admin/stats'));
 }
 
 function handle_admin_backups(): void

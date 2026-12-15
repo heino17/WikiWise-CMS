@@ -7,6 +7,19 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.46.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Besucherstatistik (cookiefrei):** Neue Seite `/admin/stats` (nur Admins, Link in der Admin-Sidebar) mit Kennzahlen (Heute, Gestern, letzte 7/30 Tage, Gesamt), Balkenverlauf der letzten 30 Tage und den zehn beliebtesten Seiten inklusive Aufrufe heute, 30-Tage-Summe und Anteilsbalken; „Statistik zurücksetzen“ mit Rückfrage. Dazu eine Dashboard-Karte mit den Aufrufen von heute und den letzten 30 Tagen.
+- **Zählung ohne Cookies, IP-Adressen oder externe Dienste:** `app/stats.php` speichert nur Tageszahlen je Seite in `data/stats.json` (365 Tage Aufbewahrung, ältere Tage fallen automatisch heraus). Gezählt werden GET-Aufrufe veröffentlichter Seiten in `show_page()` (inkl. Kontaktseite); angemeldete Nutzer, Bots, leere Browser-Kennungen, POST-Anfragen, Vorschauen und Prefetch/Prerender bleiben draußen. Schreibfehler stören die Seitenausgabe nicht.
+- **Schalter unter Einstellungen → Extras:** `stats_enabled` (Standard: an) schaltet die Zählung ab; vorhandene Werte bleiben erhalten, die Statistik-Seite zeigt einen Hinweis.
+- 22 neue Sprachschlüssel (`stats`, `stats_hint`, `stats_*`) in allen 8 Sprachen (854 eindeutige Schlüssel je Sprache).
+
+### Geändert
+
+- `data/stats.json` ist als Laufzeitdatei in `WW_BACKUP_IGNORED_JSON` aufgenommen und damit aus Daten-Backups und Demo-Exporten ausgeschlossen.
+
 ## [1.45.1] – 2026-12-15
 
 ### Geändert

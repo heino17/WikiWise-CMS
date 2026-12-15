@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.45.1
+- **Version:** 1.46.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -54,6 +54,7 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 | `data/settings.json` | Globale Einstellungen |
 | `data/ratelimit.json` | Fehlversuche beim Login pro IP-Kennung (Laufzeitdaten, IP nur als Hash) |
 | `data/login-log.json` | Anmeldeversuche der letzten 30 Tage (Laufzeitdaten, IP nur als Hash) |
+| `data/stats.json` | Besucherstatistik: Aufrufe je Tag und Seite der letzten 365 Tage (Laufzeitdaten, ohne Cookies/IPs) |
 | `data/uploads/` | Medien & Dateien (mit schützender `.htaccess`) |
 | `data/snapshots/` | Server-Snapshots (ZIP, per `.htaccess` gesperrt) |
 | `demos/` | Mitgelieferte Demo-Archive (`*.zip`), erscheinen als Auswahlliste; Details in `demos/README.md` |
@@ -133,6 +134,7 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 - **Benutzer:** Anzahl, Link zur Benutzerverwaltung.
 - **Postfach** (nur Admin): ungelesene Nachrichten als große Zahl, dazu Gesamtzahl und Spam-Anteil; Link „Postfach öffnen“. Die Karte erscheint, sobald das Kontaktformular aktiv ist oder Nachrichten vorliegen.
 - **Gesamtgröße:** Summe aller Dateien im Projektordner (ohne `.git`), dazu Dateizahl und Upload-Anteil; Knopf „↻ Neu messen“. Der Wert wird 10 Minuten zwischengespeichert (`data/install-size.json`) und nach Uploads, Löschungen und Snapshots verworfen – so misst das Dashboard nicht bei jedem Aufruf den ganzen Ordner. Bei unlesbaren Unterordnern erscheint „teilweise (Ordner nicht lesbar)“.
+- **Besucherstatistik** (nur Admin): Aufrufe heute als große Zahl, dazu die Summe der letzten 30 Tage; Link „Statistik öffnen“. Angemeldete Nutzer werden nicht gezählt, daher ändert sich die Karte beim eigenen Besuch nicht.
 - **Sicherheit** (nur Admin): Fehlversuche der letzten 24 Stunden als große Zahl, dazu die letzte Anmeldung mit Benutzername und „vor 2 Std.“ sowie gerade gesperrte Zugänge; Link „Anmeldungen ansehen“. Sobald es Fehlversuche oder eine Sperre gibt, färben sich Zahl und Rahmen rot (`has-fails`). Die Karte steht hinter „Gesamtgröße“.
 - **Demo-Inhalte** (nur Admin): Demo-Archiv wählen oder hochladen. Lässt sich unter Einstellungen → Extras ausblenden.
 
@@ -144,7 +146,15 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 - Schreibbarkeit von `data/` und `data/uploads/`, freier Speicherplatz
 - Verfügbare Erweiterungen: `zip`, `fileinfo`, `mbstring`, `dom`, `gd` (✓/✗)
 
-Die Admin-Sidebar zeigt: Dashboard, Seiten, (Admin:) Menüs, Benutzer, Dateien, Postfach (mit Zähler), Einstellungen, Sicherung, Sicherheit, „Seite ansehen“, Logout, Sprachumschalter und den Hell/Dunkel-Umschalter.
+Die Admin-Sidebar zeigt: Dashboard, Seiten, (Admin:) Menüs, Benutzer, Dateien, Postfach (mit Zähler), **Besucherstatistik**, Einstellungen, Sicherung, Sicherheit, „Seite ansehen“, Logout, Sprachumschalter und den Hell/Dunkel-Umschalter.
+
+**Seite „Besucherstatistik“** (`/admin/stats`, nur Admins)
+- **Cookiefrei:** kein Cookie, keine IP-Adresse, keine externe Abfrage. Gespeichert werden nur Tageszahlen je Seite in `data/stats.json`; Einträge älter als 365 Tage fallen automatisch heraus.
+- **Gezählt wird** jeder echte Seitenaufruf (GET) einer veröffentlichten Seite inklusive Kontaktseite. Nicht gezählt werden angemeldete Nutzer, offensichtliche Bots, leere Browser-Kennungen, POST-Anfragen, Vorschau-Links und Browser-Vorababrufe (Prefetch/Prerender).
+- **Ansicht:** Kennzahlen (Heute, Gestern, letzte 7/30 Tage, Gesamt), Balkenverlauf der letzten 30 Tage und die zehn beliebtesten Seiten der letzten 30 Tage mit Aufrufen heute, Gesamtzahl und Anteilsbalken. Gelöschte Seiten bleiben mit ihrem Slug in der Liste (ohne Link).
+- **Zurücksetzen:** „Statistik zurücksetzen“ leert die Datei nach Rückfrage (CSRF-geschützt).
+- **Aus-Schalter:** Unter Einstellungen → Extras lässt sich die Zählung abschalten (`stats_enabled`, Standard: an). Bereits aufgezeichnete Werte bleiben erhalten, die Seite zeigt dann einen Hinweis.
+- `data/stats.json` gehört zu den Laufzeitdateien und ist von Sicherungen und Demo-Exporten ausgenommen.
 
 Die untere Gruppe sitzt immer am unteren Rand der Sidebar, auch ohne Navigation (Installation, Login). Reihenfolge von oben nach unten: **Farbwelt- und Hell/Dunkel-Umschalter** (mit Abmelden), **Sprachumschalter**, ganz unten die **Versionsnummer**. Lange Navigationslisten scrollen dazwischen.
 
@@ -396,6 +406,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 ### Tab „Extras“
 - **Cookie-Banner aktivieren:** zeigt Cookie-Flyout und Footer-Button (siehe Abschnitt 16).
+- **Besucherstatistik** (Ein/Aus, Standard: an): schaltet die cookiefreie Zählung der Seitenaufrufe ein oder aus. Ausgeschaltet wird nichts gezählt; bereits aufgezeichnete Werte bleiben erhalten.
 - **Demo-Daten-Funktion** (Ein/Aus, Standard: an): schaltet Export, Import und die Demo-Bibliothek ab.
   - Ausgeblendet werden die Demo-Karte im Dashboard und der Abschnitt „Demo-Daten“ unter Sicherung.
   - Abgeschaltet wird auch die Bedienung selbst: direkte POSTs an Demo-Export/-Import werden mit dem Hinweis abgelehnt, dass die Funktion aus ist.
@@ -558,7 +569,7 @@ Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
 - Vor jeder Wiederherstellung wird automatisch ein **Sicherheits-Snapshot** des Ist-Stands angelegt. Schlägt das Schreiben fehl, wird zurückgerollt.
 
 ### Daten-Backup (Download)
-- ZIP mit `data/`-Präfix: Seiten, Benutzer, Menüs, Einstellungen, Nachrichten, Uploads – **ohne** Snapshots, Backup-Lock, temporäre Restore-Ordner sowie `mail.json`, `install-size.json`, `ratelimit.json` und `login-log.json`.
+- ZIP mit `data/`-Präfix: Seiten, Benutzer, Menüs, Einstellungen, Nachrichten, Uploads – **ohne** Snapshots, Backup-Lock, temporäre Restore-Ordner sowie `mail.json`, `install-size.json`, `ratelimit.json`, `login-log.json` und `stats.json`.
 
 ### Komplett-Backup (Download)
 - ZIP des **gesamten Projektordners** (Code, Themes, Assets, `data/`) – ohne `.git/`, `data/snapshots/` und `data/.backup.lock`.
@@ -574,7 +585,7 @@ Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
   - Pflichtdateien `pages.json`, `users.json`, `menus.json`, `settings.json`,
   - gültiges JSON, mindestens ein gültiger Admin-Benutzer,
   - Grenzen: max. 5.000 Dateien, 2 GB entpackt, 64 MB pro JSON, 128 MB JSON gesamt.
-- **Nicht im Archiv / nicht eingespielt:** `mail.json` (SMTP-Zugangsdaten), `install-size.json`, `ratelimit.json` und `login-log.json` (Laufzeitdaten). `uploads/.htaccess` bleibt immer erhalten.
+- **Nicht im Archiv / nicht eingespielt:** `mail.json` (SMTP-Zugangsdaten), `install-size.json`, `ratelimit.json`, `login-log.json` und `stats.json` (Laufzeitdaten). `uploads/.htaccess` bleibt immer erhalten.
 - Enthält das Archiv **keinen** `uploads/`-Ordner, bleiben die vorhandenen Uploads unangetastet.
 - Nach der Wiederherstellung wird die Sitzung gegen die neue Benutzerliste geprüft; fehlt der Benutzer, ist eine erneute Anmeldung nötig.
 - Ein **Backup-Lock** verhindert parallele Sicherungen/Wiederherstellungen.
@@ -702,6 +713,7 @@ add_filter('site_footer_text', function (string $text): string {
 - **Uploads:** MIME-Prüfung, Größenlimits, Zufalls-/Sicherheitsnamen, aktive Formate gesperrt, `.htaccess`-Schutz.
 - **Backups:** Pfad-/Symlink-/Typ-/JSON-/Admin-Prüfungen, Lock, automatischer Sicherheits-Snapshot, Rollback.
 - **Offline-Modus:** 503 + noindex, Admin/Login bleiben erreichbar.
+- **Besucherstatistik:** cookiefrei, ohne IP-Adressen oder externe Dienste; nur Tageszahlen je Seite in `data/stats.json`, 365 Tage Aufbewahrung, nicht in Sicherungen.
 - **TinyMCE 6.8.5** ist lokal gepatcht, aber sicherheitstechnisch abgekündigt; die Server-Allowlist ist die eigentliche Grenze. Details und Restrisiko: `SECURITY.md`.
 
 ---

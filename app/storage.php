@@ -135,6 +135,8 @@ function read_settings(): array
         'tags_enabled' => true,
         // Demo-Export/Import inklusive Bibliothek anzeigen (Einstellungen → Extras).
         'demo_enabled' => true,
+        // Cookiefreie Besucherstatistik (data/stats.json), standardmaessig an.
+        'stats_enabled' => true,
         'theme' => 'default',
         'site_offline' => false,
         'sticky_header' => false,
