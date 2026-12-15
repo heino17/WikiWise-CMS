@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.55.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Integritätsprüfung der JSON-Dateien:** Neues Modul `app/integrity.php` prüft alle `data/*.json` auf Lesbarkeit, leere Dateien und gültiges JSON (`integrity_scan()`, `integrity_copies()`, `integrity_reason_label()`). Beim Lesen einer leeren oder kaputten Datei legt `read_json()` in `app/storage.php` den bisherigen Inhalt bytegenau als `.kaputt`-Kopie unter `data/corrupt/` ab (gleicher Inhalt wird nicht doppelt gesichert, höchstens 20 Kopien je Datei, eigener `.htaccess`-Schutz), bevor ein späteres Speichern die Datei überschreiben kann. `data/corrupt/` ist in `.gitignore` und wird aus Daten-/Komplett-Backups, Snapshots und Demo-Exporten ausgeschlossen (`backup_create_data_zip()`).
+- **Sichtbare Warnung im Admin:** Ist eine JSON-Datei beschädigt, zeigt das Admin-Layout auf allen Seiten außer Sicherheit und Sicherung einen roten Warnblock mit Dateiname, Größe, Änderungszeit und Ursache (`themes/default/admin/layout.php`, `.integrity-alert*` in `assets/css/admin.css`). Unter **Sicherheit → Datenintegrität** (`/admin/security`) gibt es den Prüfstatus, eine Tabelle der beschädigten Dateien, aufklappbare Listen aller geprüften Dateien und der `.kaputt`-Fassungen sowie „Erneut prüfen“; die **Sicherungsseite** (`/admin/backups`) zeigt oben einen kurzen Statusblock. Neue Stile `.integrity-*` in `assets/css/admin.css`. 22 neue Sprachschlüssel `integrity_*` in allen 8 Sprachen (910 eindeutige Schlüssel je Sprache).
+
 ## [1.54.0] – 2026-12-15
 
 ### Geändert

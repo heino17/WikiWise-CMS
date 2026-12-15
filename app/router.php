@@ -3248,6 +3248,8 @@ function handle_admin_security(): void
         'remember_count' => remember_active_count(),
         'login_puzzle' => puzzle_enabled('login'),
         'contact_puzzle' => puzzle_enabled('contact'),
+        'integrity' => integrity_scan(true),
+        'integrity_copies' => integrity_copies(),
     ], theme_path('admin', 'layout'));
 }
 
@@ -3396,6 +3398,7 @@ function handle_admin_backups(): void
         'max_upload' => backup_max_upload_bytes(),
         'retention' => WW_BACKUP_SNAPSHOT_RETENTION,
         'snapshot_dir_ready' => is_dir($snapshotDir) ? is_writable($snapshotDir) : is_writable(DATA_DIR),
+        'integrity' => integrity_scan(true),
     ], theme_path('admin', 'layout'));
 }
 
@@ -3794,6 +3797,8 @@ function handle_admin_backup_full(): void
             if (strpos($relative, '.git/') === 0
                 || strpos($relative, 'data/snapshots/') === 0
                 || $relative === 'data/snapshots'
+                || strpos($relative, 'data/' . WW_INTEGRITY_CORRUPT_DIR . '/') === 0
+                || $relative === 'data/' . WW_INTEGRITY_CORRUPT_DIR
                 || $relative === 'data/.backup.lock') {
                 continue;
             }

@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.54.0
+- **Version:** 1.55.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -44,6 +44,7 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 - Kein Datenbank-Server: Seiten, Benutzer, Menüs, Einstellungen liegen als JSON-Dateien in `data/`.
 - Schreibvorgänge sind atomar (temporäre Datei + `flock` + `rename`), damit bei parallelen Zugriffen keine halben Dateien entstehen.
 - `data/` ist per `.htaccess` gesperrt – **außer** `data/uploads/` (öffentlich lesbar).
+- Kaputte JSON-Dateien werden beim Lesen erkannt und vor dem Überschreiben als `.kaputt`-Kopie unter `data/corrupt/` gesichert (höchstens 20 Kopien je Datei, eigener `.htaccess`-Schutz); siehe Abschnitt 17.
 - Alle Ausgaben werden escaped (`e()`), Seiteninhalte zusätzlich serverseitig bereinigt (HTML-Allowlist).
 
 | Datei / Ordner | Inhalt |
@@ -58,6 +59,7 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 | `data/revisions.json` | Frühere Fassungen der Seiten (je Seite die letzten 20, vollständige Kopie) |
 | `data/uploads/` | Medien & Dateien (mit schützender `.htaccess`) |
 | `data/snapshots/` | Server-Snapshots (ZIP, per `.htaccess` gesperrt) |
+| `data/corrupt/` | Automatische `.kaputt`-Kopien beschädigter JSON-Dateien (per `.htaccess` gesperrt, nicht in Sicherungen) |
 | `demos/` | Mitgelieferte Demo-Archive (`*.zip`), erscheinen als Auswahlliste; Details in `demos/README.md` |
 
 ---
@@ -103,7 +105,7 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 - Gesperrte Konten werden mit eigener Meldung abgewiesen.
 - Nach erfolgreichem Login Begrüßungs-Flash und Weiterleitung ins Dashboard.
 - **Anmeldeprotokoll:** Jeder Versuch landet mit Zeitpunkt, versuchtem Namen, Ergebnis (`Angemeldet`, `Fehlversuch`, `Konto gesperrt`, `Abgewiesen`) und Browser in `data/login-log.json`; die IP steht nur als Hash darin. Die Datei hält 30 Tage bzw. höchstens 500 Einträge und gehört nicht in Sicherungen.
-- **Seite „Sicherheit“** (`/admin/security`, nur Admins): Kennzahlen der letzten 24 Stunden, letzte Anmeldung, gerade gesperrte Zugänge mit Restzeit und das Protokoll; „Protokoll leeren“ räumt es mit Rückfrage auf.
+- **Seite „Sicherheit“** (`/admin/security`, nur Admins): Kennzahlen der letzten 24 Stunden, letzte Anmeldung, gerade gesperrte Zugänge mit Restzeit und das Protokoll; „Protokoll leeren“ räumt es mit Rückfrage auf. Dazu der Abschnitt **Datenintegrität** mit Prüfstatus aller `data/*.json`, Liste beschädigter Dateien (Name, Größe, Änderungszeit, Fehler) und den gesicherten `.kaputt`-Fassungen; „Erneut prüfen“ startet die Prüfung neu.
 
 **Logout** (`/admin/logout`) beendet die Sitzung, startet eine frische anonyme Session (damit die Abmelde-Meldung erscheint) und leitet auf die Startseite.
 
@@ -137,6 +139,7 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 - **Gesamtgröße:** Summe aller Dateien im Projektordner (ohne `.git`), dazu Dateizahl und Upload-Anteil; Knopf „↻ Neu messen“. Der Wert wird 10 Minuten zwischengespeichert (`data/install-size.json`) und nach Uploads, Löschungen und Snapshots verworfen – so misst das Dashboard nicht bei jedem Aufruf den ganzen Ordner. Bei unlesbaren Unterordnern erscheint „teilweise (Ordner nicht lesbar)“.
 - **Besucherstatistik** (nur Admin): Aufrufe heute als große Zahl, dazu die Summe der letzten 30 Tage; Link „Statistik öffnen“. Angemeldete Nutzer werden nicht gezählt, daher ändert sich die Karte beim eigenen Besuch nicht.
 - **Sicherheit** (nur Admin): Fehlversuche der letzten 24 Stunden als große Zahl, dazu die letzte Anmeldung mit Benutzername und „vor 2 Std.“ sowie gerade gesperrte Zugänge; Link „Anmeldungen ansehen“. Sobald es Fehlversuche oder eine Sperre gibt, färben sich Zahl und Rahmen rot (`has-fails`). Die Karte steht hinter „Gesamtgröße“.
+- **Integritätswarnung** (alle Admin-Seiten): Ist eine JSON-Datei in `data/` leer, unlesbar oder kein gültiges JSON, erscheint oben ein roter Warnblock mit Dateiname, Größe, Änderungszeit und Ursache sowie Links zu Details und Sicherungen. Auf den Seiten Sicherheit und Sicherung stehen stattdessen die ausführlichen Blöcke.
 - **Demo-Inhalte** (nur Admin): Demo-Archiv wählen oder hochladen. Lässt sich unter Einstellungen → Extras ausblenden.
 
 **Server & PHP-Umgebung (nur Admin)**
@@ -572,8 +575,16 @@ Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
 
 `/admin/backups` (nur Admin; benötigt `ZipArchive`)
 
+### Integritätsprüfung & `.kaputt`-Sicherungen
+- Geprüft werden alle `data/*.json` auf Lesbarkeit und gültiges JSON (Objekte/Arrays). Fehlende Dateien sind kein Fehler.
+- **Beim Lesen** (`read_json()`) wird eine leere oder syntaktisch kaputte Datei erkannt: Der bisherige Inhalt landet bytegenau als `data/corrupt/<datei>.<JJJJMMTT-HHMMSS>.kaputt` (gleicher Inhalt wird nicht doppelt gesichert, höchstens 20 Kopien je Datei), danach liefert das CMS wie bisher den Standardwert. So kann ein späteres Speichern die kaputte Fassung nicht mehr überschreiben.
+- **Warnung:** Auf allen Admin-Seiten erscheint bei beschädigten Dateien oben ein roter Warnblock mit Dateiname, Größe, Änderungszeit und Ursache; auf `/admin/security` und `/admin/backups` stehen die ausführlichen Blöcke.
+- **Sicherheit → Datenintegrität:** Prüfstatus („Alle JSON-Dateien lesbar“ bzw. „x von y beschädigt“), Tabelle der beschädigten Dateien, aufklappbare Liste aller geprüften Dateien und der gesicherten `.kaputt`-Fassungen, Knopf „Erneut prüfen“.
+- **Sicherung:** Kurzer Statusblock oben (lesbar / beschädigt) mit Link zu den Details.
+- `data/corrupt/` ist per `.htaccess` gesperrt und wird nicht in Daten-/Komplett-Backups, Snapshots oder Demo-Exporte aufgenommen.
+
 ### Server-Snapshots
-- **Snapshot erstellen:** ZIP von `data/` (ohne `data/snapshots/`) in `data/snapshots/`.
+- **Snapshot erstellen:** ZIP von `data/` (ohne `data/snapshots/` und `data/corrupt/`) in `data/snapshots/`.
 - Dateinamen: `wikiwise-snapshot-YYYY-MM-DD-HHMMSS.zip`; vor Wiederherstellungen zusätzlich `wikiwise-pre-restore-…zip`.
 - **Aufbewahrung: 20 Snapshots** insgesamt; ältere werden automatisch gelöscht.
 - Liste zeigt Name, Datum, Größe, Dateianzahl, Markierung „Automatisch vor Wiederherstellung“ und „Nicht lesbar“ bei defekten Archiven.
@@ -581,10 +592,10 @@ Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
 - Vor jeder Wiederherstellung wird automatisch ein **Sicherheits-Snapshot** des Ist-Stands angelegt. Schlägt das Schreiben fehl, wird zurückgerollt.
 
 ### Daten-Backup (Download)
-- ZIP mit `data/`-Präfix: Seiten, Benutzer, Menüs, Einstellungen, Nachrichten, Uploads – **ohne** Snapshots, Backup-Lock, temporäre Restore-Ordner sowie `mail.json`, `install-size.json`, `ratelimit.json`, `login-log.json` und `stats.json`.
+- ZIP mit `data/`-Präfix: Seiten, Benutzer, Menüs, Einstellungen, Nachrichten, Uploads – **ohne** Snapshots, `data/corrupt/`, Backup-Lock, temporäre Restore-Ordner sowie `mail.json`, `install-size.json`, `ratelimit.json`, `login-log.json` und `stats.json`.
 
 ### Komplett-Backup (Download)
-- ZIP des **gesamten Projektordners** (Code, Themes, Assets, `data/`) – ohne `.git/`, `data/snapshots/` und `data/.backup.lock`.
+- ZIP des **gesamten Projektordners** (Code, Themes, Assets, `data/`) – ohne `.git/`, `data/snapshots/`, `data/corrupt/` und `data/.backup.lock`.
 - Gedacht für Serverumzug/Komplettsicherung.
 
 ### Wiederherstellung per Upload
@@ -725,6 +736,7 @@ add_filter('site_footer_text', function (string $text): string {
 - **Seiteninhalte:** serverseitige HTML-Allowlist beim Schreiben **und** Lesen; entfernt Skripte, Styles, SVGs, Formulare, Event-Handler, `data-mce-*`, gefährliche URLs; Iframes nur von erlaubten Video-Hosts, mit `sandbox`/`referrerpolicy`.
 - **Uploads:** MIME-Prüfung, Größenlimits, Zufalls-/Sicherheitsnamen, aktive Formate gesperrt, `.htaccess`-Schutz.
 - **Backups:** Pfad-/Symlink-/Typ-/JSON-/Admin-Prüfungen, Lock, automatischer Sicherheits-Snapshot, Rollback.
+- **Datenintegrität:** Alle `data/*.json` werden auf gültiges JSON geprüft; beschädigte Dateien werden vor dem Überschreiben als `.kaputt`-Kopie unter `data/corrupt/` (gesperrt, nicht in Sicherungen) gesichert und im Admin gemeldet.
 - **Offline-Modus:** 503 + noindex, Admin/Login bleiben erreichbar.
 - **Besucherstatistik:** cookiefrei, ohne IP-Adressen oder externe Dienste; nur Tageszahlen je Seite in `data/stats.json`, 365 Tage Aufbewahrung, nicht in Sicherungen.
 - **TinyMCE 6.8.5** ist lokal gepatcht, aber sicherheitstechnisch abgekündigt; die Server-Allowlist ist die eigentliche Grenze. Details und Restrisiko: `SECURITY.md`.

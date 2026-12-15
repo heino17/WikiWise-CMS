@@ -204,7 +204,10 @@ function backup_create_data_zip(string $zipPath, ?string &$error = null): bool
             $relative = substr($path, strlen($root) + 1);
             $relative = str_replace(DIRECTORY_SEPARATOR, '/', $relative);
             $top = explode('/', $relative)[0];
-            if ($top === '.backup.lock' || strpos($top, '.uploads-') === 0 || strpos($top, '.restore-') === 0) {
+            // Kaputte Kopien (data/corrupt/) gehören nicht in ein Backup; sie
+            // würden die Archivprüfung beim Einspielen ablehnen.
+            if ($top === '.backup.lock' || $top === WW_INTEGRITY_CORRUPT_DIR
+                || strpos($top, '.uploads-') === 0 || strpos($top, '.restore-') === 0) {
                 continue;
             }
             // Zugangsdaten, Messwerte und Sperrlisten gehoeren nicht ins Archiv.

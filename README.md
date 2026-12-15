@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.54.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.55.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
@@ -46,6 +46,7 @@ Server ist ein Dateikopiervorgang.
 - 📬 **Kontakt-Postfach & SMTP:** Filter (Neu/Gelesen/Beantwortet/Spam), Ungelesen-Zähler, direktes Antworten aus dem CMS, Eingangsbestätigung, Löschfrist, CSV-Export und Postfach-Karte im Dashboard; Mailversand über Hoster-SMTP (STARTTLS/SSL) oder PHP `mail()` inkl. Testmail.
 - 🗂️ **Dateiverwaltung & Gesamtgröße:** Upload-Manager für alle Dateien mit Suche und Vorschau (inkl. Audio) sowie Dashboard-Karte zur Gesamtgröße der Installation.
 - 💾 **Sicherung & Demo-Daten:** Server-Snapshots, Daten- und Komplett-Backup als ZIP, Wiederherstellung per Upload und exportierbare Demo-Archive.
+- 🧩 **Integritätsprüfung der JSON-Dateien:** Alle `data/*.json` werden auf Lesbarkeit und gültiges JSON geprüft; beschädigte Dateien werden als `.kaputt`-Kopie unter `data/corrupt/` gesichert, bevor sie überschrieben werden können. Warnung im Admin, Prüfstatus unter Sicherheit und Sicherung.
 - 🚧 **Offline-Modus & Erweiterungen:** Frontend für Besucher sperren bei vollem Admin-Zugriff; erweiterbar über Plugins (Actions & Filter, einzeln ein-/ausschaltbar unter Einstellungen → Plugins) und eigene Themes ohne Core-Änderungen.
 
 ## 🚀 Installation
