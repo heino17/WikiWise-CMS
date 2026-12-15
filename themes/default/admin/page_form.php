@@ -386,10 +386,13 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
         <p class="form-hint"><?= e(t('tags_input_hint')) ?></p>
     </div>
 
-    <div class="description-field-row">
-        <label for="page-description"><?= e(t('page_description')) ?>
-            <textarea name="description" id="page-description" rows="2" maxlength="300" placeholder="<?= e(t('page_description_placeholder')) ?>" aria-describedby="page-description-hint"><?= e($page['description'] ?? '') ?></textarea>
-        </label>
+    <details class="description-field-row description-details">
+        <summary id="page-description-summary">
+            <span><?= e(t('page_description')) ?></span>
+            <span class="preview-link-badge description-summary-badge" data-desc-summary hidden></span>
+        </summary>
+        <div class="description-details-body">
+        <textarea name="description" id="page-description" rows="2" maxlength="300" placeholder="<?= e(t('page_description_placeholder')) ?>" aria-labelledby="page-description-summary" aria-describedby="page-description-hint"><?= e($page['description'] ?? '') ?></textarea>
         <p class="form-hint" id="page-description-hint">
             <span data-desc-count>0</span> <?= e(t('page_description_counter')) ?>
             <?= e(t('page_description_hint')) ?>
@@ -418,7 +421,8 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
                 <span data-serp-counts><?= e($serpCounts) ?></span> – <?= e(t('serp_preview_hint')) ?>
             </p>
         </div>
-    </div>
+        </div>
+    </details>
 
     <label><?= e(t('content')) ?>
         <textarea name="content" id="content" rows="18"><?= e($page['content'] ?? '') ?></textarea>
@@ -832,9 +836,15 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
 (function () {
     var field = document.getElementById('page-description');
     var counter = document.querySelector('[data-desc-count]');
+    var badge = document.querySelector('[data-desc-summary]');
     if (!field || !counter) return;
     var update = function () {
-        counter.textContent = String(field.value.trim().length);
+        var len = field.value.trim().length;
+        counter.textContent = String(len);
+        if (badge) {
+            badge.textContent = String(len);
+            badge.hidden = len === 0;
+        }
     };
     field.addEventListener('input', update);
     update();

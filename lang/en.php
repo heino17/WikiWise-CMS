@@ -871,6 +871,7 @@ return [
     'stats_enabled_hint' => 'Cookie-free page view counting (no cookies, no IP addresses, no external services). While off, nothing is counted; existing records are kept.',
     'feed_enabled' => 'RSS/Atom feed',
     'feed_enabled_hint' => 'Publishes the pages as RSS 2.0 and Atom feeds at /feed.xml and /atom.xml and links both in the page head.',
+    'feed_subscribe' => 'Subscribe to RSS feed',
     'stats_open' => 'Open statistics',
     'revisions' => 'Versions',
     'revisions_heading' => 'Versions: %s',

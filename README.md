@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.49.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.50.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
@@ -36,7 +36,7 @@ Server ist ein Dateikopiervorgang.
 - 🏷️ **Meta-Daten & Social Previews:** Meta-Beschreibung pro Seite (mit Zeichenzähler und automatischem Fallback), `canonical`, `hreflang`, Open Graph und Twitter Cards.
 - 🔎 **SERP-Vorschau & JSON-LD:** Vorschau in der Google-Suche direkt im Seiten-Editor (Titel, Adresse und Beschreibung ziehen live nach) und strukturierte Daten (JSON-LD) für jede veröffentlichte Seite.
 - 🗺️ **Sitemap & robots.txt:** Automatische `/sitemap.xml` (inklusive Sprachfassungen und Cache-Headern) sowie `/robots.txt` ohne manuelle Pflege.
-- 📡 **RSS- & Atom-Feed:** Veröffentlichte Seiten je Sprache als `/feed.xml` (RSS 2.0) und `/atom.xml` (Atom 1.0), automatisch im Seitenkopf verlinkt und unter Einstellungen → Extras abschaltbar.
+- 📡 **RSS- & Atom-Feed:** Veröffentlichte Seiten je Sprache als `/feed.xml` (RSS 2.0) und `/atom.xml` (Atom 1.0), automatisch im Seitenkopf verlinkt, mit RSS-Knopf in der Werkzeugleiste und unter Einstellungen → Extras abschaltbar.
 - ↪️ **301-Weiterleitungen:** Bei Slug-Änderungen merkt sich WikiWise die alte Adresse und leitet automatisch per 301 auf die neue Seite weiter (übersichtlich verwaltbar unter `/admin/pages`).
 
 ### ⚙️ Verwalten & Sicherheit

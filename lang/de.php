@@ -871,6 +871,7 @@ return [
     'stats_enabled_hint' => 'Cookiefreie Zählung der Seitenaufrufe (ohne Cookies, ohne IP-Adressen, ohne externe Dienste). Beim Ausschalten wird nichts gezählt; bereits aufgezeichnete Werte bleiben erhalten.',
     'feed_enabled' => 'RSS-/Atom-Feed',
     'feed_enabled_hint' => 'Veröffentlicht die Seiten als RSS-2.0- und Atom-Feed unter /feed.xml und /atom.xml und verlinkt beide im Seitenkopf.',
+    'feed_subscribe' => 'RSS-Feed abonnieren',
     'stats_open' => 'Statistik öffnen',
     'revisions' => 'Versionen',
     'revisions_heading' => 'Versionen: %s',

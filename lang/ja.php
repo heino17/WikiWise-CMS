@@ -871,6 +871,7 @@ return [
     'stats_enabled_hint' => 'Cookieを使わないページビュー集計（Cookie、IPアドレス、外部サービスなし）。オフの間は何も記録されず、既存のデータは保持されます。',
     'feed_enabled' => 'RSS/Atom フィード',
     'feed_enabled_hint' => 'ページを RSS 2.0 および Atom フィードとして /feed.xml と /atom.xml で公開し、ページの head にリンクします。',
+    'feed_subscribe' => 'RSS フィードを購読',
     'stats_open' => '統計を開く',
     'revisions' => 'バージョン',
     'revisions_heading' => 'バージョン: %s',

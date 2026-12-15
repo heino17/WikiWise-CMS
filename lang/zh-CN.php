@@ -871,6 +871,7 @@ return [
     'stats_enabled_hint' => '无 Cookie 的页面浏览量统计（不使用 Cookie、IP 地址或外部服务）。关闭时不记录任何数据；已记录的数据会保留。',
     'feed_enabled' => 'RSS/Atom 订阅源',
     'feed_enabled_hint' => '将页面发布为 RSS 2.0 和 Atom 订阅源（/feed.xml 和 /atom.xml），并在页面头部添加链接。',
+    'feed_subscribe' => '订阅 RSS 源',
     'stats_open' => '打开统计',
     'revisions' => '版本',
     'revisions_heading' => '版本：%s',

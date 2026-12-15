@@ -175,6 +175,10 @@ body.sidebar-drawer-open { overflow: hidden; }
 .theme-toggle { text-decoration: none; font-size: 1.15rem; line-height: 1; }
 .palette-toggle { opacity: .9; }
 .palette-toggle:hover { opacity: 1; filter: drop-shadow(0 0 3px var(--accent-color)); }
+.feed-toggle { display: inline-flex; align-items: center; justify-content: center; width: 1.45rem; height: 1.45rem; border-radius: 6px; }
+.feed-toggle svg { display: block; }
+.feed-toggle:hover,
+.feed-toggle:focus-visible { color: var(--accent-color, #b8860b); }
 
 /* Fluss-Knopf im Kopf: exakt das Muster aus der Vorlage
    (button.new-page-btn.kopf-fluss). Das Formular drumherum ist nur fuer

@@ -44,7 +44,9 @@ $langs = available_langs();
 $showLangSwitcher = !isset($settings['show_lang_switcher']) || !empty($settings['show_lang_switcher']);
 $langSwitcherShown = $showLangSwitcher && count($langs) > 1;
 $searchBoxShown = !$isOfflineView && search_enabled();
-$navToolsVisible = $searchBoxShown || $riverEnabled || $navModeToggle || $navPaletteToggle || $langSwitcherShown;
+// RSS-Knopf im Kopf: nur wenn der Feed an ist und nicht der Offline-Modus laeuft.
+$feedShown = !$isOfflineView && function_exists('feed_enabled') && feed_enabled($settings);
+$navToolsVisible = $searchBoxShown || $riverEnabled || $navModeToggle || $navPaletteToggle || $langSwitcherShown || $feedShown;
 ?>
 <!DOCTYPE html>
 <html lang="<?= e($GLOBALS['WW_CURRENT_LANG']) ?>"<?= $sidebarCollapsed ? ' class="sb-collapsed"' : '' ?><?= $sidebarTree ? ' data-sidebar-tree="1"' : '' ?>>
@@ -209,6 +211,16 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                     <?php $paletteLabel = available_palettes()[$palette] ?? $palette; ?>
                     <a class="theme-toggle palette-toggle" href="<?= e(url('theme/palette?from=' . urlencode($fromSlug))) ?>" title="<?= e(t('switch_palette')) ?> (<?= e($paletteLabel) ?>)">
                         🎨
+                    </a>
+                    <?php endif; ?>
+                    <?php if ($feedShown): ?>
+                    <?php
+                    $feedLang = (isset($page) && is_array($page) && (string)($page['lang'] ?? '') !== '')
+                        ? (string)$page['lang']
+                        : (string)($GLOBALS['WW_CURRENT_LANG'] ?? current_lang());
+                    ?>
+                    <a class="theme-toggle feed-toggle" href="<?= e(feed_href('rss', $feedLang)) ?>" type="application/rss+xml" title="<?= e(t('feed_subscribe')) ?>" aria-label="<?= e(t('feed_subscribe')) ?>" target="_blank" rel="noopener">
+                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.7" fill="currentColor" stroke="none"/></svg>
                     </a>
                     <?php endif; ?>
                     <?php
