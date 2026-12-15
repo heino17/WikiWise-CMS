@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.58.0
+- **Version:** 1.59.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -631,6 +631,7 @@ Die ganze Demo-Funktion lässt sich unter Einstellungen → **Extras** abschalte
 **README-Seiten aktualisieren** (Sicherung → Demo-Daten)
 - Der Knopf holt `README.md` und `README_features.md` zuerst aus dem öffentlichen GitHub-Repo (`raw.githubusercontent.com/heino17/WikiWise-CMS/main/`, Filter `demo_readme_github_base`), fällt bei fehlendem Netz oder Fehler auf die Dateien im Installationsordner zurück, wandelt sie über den Markdown-Konverter in HTML und ersetzt den Inhalt der Seiten `cms-readme` und `readme-features`.
 - **Fehlende Seiten werden angelegt:** Gibt es `cms-readme` oder `readme-features` noch nicht, entstehen sie in der Standardsprache als veröffentlichte Seiten mit den Titeln „CMS README“ und „CMS README features“, ohne Menüeintrag und mit fortlaufender Reihenfolge. Vorhandene Seiten behalten Titel, Slug, Sprache, Status, Schlagworte, Menüzuordnung und Reihenfolge; bei echten Änderungen wird die bisherige Fassung als Version gesichert.
+- **Links in den konvertierten Seiten:** Relative Links auf Markdown-Dateien werden beim Abgleich umgeschrieben (`demo_readme_rewrite_links()`): Gibt es eine passende Seite (`README.md` → `cms-readme`, `README_features.md` → `readme-features` oder eine veröffentlichte Seite mit passendem Slug), zeigt der Link auf diese Seite samt Anker; übrige `.md`-Dateien wie `SECURITY.md`, `CHANGELOG.md` und `LICENSE.md` zeigen auf `https://github.com/heino17/WikiWise-CMS/blob/main/<datei>` (Filter `demo_readme_github_blob_base`). Anker (`#…`), externe Links und andere Dateien wie `assets/tinymce/license.txt` bleiben unverändert. Der Markdown-Konverter akzeptiert jetzt auch `#`-Anker hinter relativen Zielen; vorher blieb z. B. `README_features.md#…` als Rohtext stehen.
 - Daneben zeigt die Seite je Datei an, ob die Quelle und die Seite vorhanden und ob die Seite aktuell ist („aktuell“, „Aktualisierung verfügbar“, „Seite fehlt – wird angelegt“). Der Abruf von GitHub passiert erst beim Klick, nicht beim Seitenaufruf.
 - Ist weder GitHub noch die lokale Datei erreichbar, meldet der Knopf das.
 

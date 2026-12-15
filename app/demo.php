@@ -432,6 +432,88 @@ function demo_readme_remote_text(string $file): ?string
 }
 
 /**
+ * Basis-Adresse fuer GitHub-Links auf Repo-Dateien, die keine CMS-Seite
+ * haben (etwa SECURITY.md). Per Filter demo_readme_github_blob_base aenderbar.
+ */
+function demo_readme_github_blob_base(): string
+{
+    $base = 'https://github.com/heino17/WikiWise-CMS/blob/main/';
+    if (function_exists('apply_filters')) {
+        $filtered = apply_filters('demo_readme_github_blob_base', $base);
+        $base = is_string($filtered) ? trim($filtered) : '';
+    }
+    if ($base === '' || !preg_match('~^https?://~i', $base)) {
+        return '';
+    }
+    return rtrim($base, '/') . '/';
+}
+
+/**
+ * Relative Links auf Markdown-Dateien in konvertierten README-Seiten umbiegen:
+ * - Ziele mit passender CMS-Seite werden zu Seitenlinks (die beiden
+ *   README-Seiten des Abgleichs sowie veroeffentlichte Seiten mit passendem Slug),
+ * - uebrige .md-Dateien zeigen auf das GitHub-Repo,
+ * - Anker, externe Links und andere Dateien bleiben unveraendert.
+ */
+function demo_readme_rewrite_links(string $html, ?array $pages = null): string
+{
+    if (stripos($html, '.md') === false) {
+        return $html;
+    }
+    $pageSlugs = [];
+    foreach (($pages ?? read_pages()) as $key => $page) {
+        if (!is_array($page)) {
+            continue;
+        }
+        if (function_exists('page_is_published') && !page_is_published($page)) {
+            continue;
+        }
+        $slug = (string)($page['slug'] ?? $key);
+        if ($slug !== '') {
+            $pageSlugs[strtolower($slug)] = $slug;
+        }
+    }
+    $targets = [];
+    foreach (demo_readme_sync_targets() as $slug => $file) {
+        $targets[strtolower($file)] = (string)$slug;
+    }
+    $blobBase = demo_readme_github_blob_base();
+
+    return preg_replace_callback('/<a\b[^>]*>/i', static function (array $tag) use ($pageSlugs, $targets, $blobBase): string {
+        $open = $tag[0];
+        return preg_replace_callback('/(?<=\s)href="([^"]*)"/i', static function (array $match) use ($pageSlugs, $targets, $blobBase): string {
+            $href = html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            if ($href === '' || $href[0] === '#' || $href[0] === '/' || preg_match('~^[a-z][a-z0-9+.-]*:~i', $href)) {
+                return $match[0];
+            }
+            $cut = strcspn($href, '#?');
+            $path = substr($href, 0, $cut);
+            $suffix = substr($href, $cut);
+            if (strlen($path) < 4 || strtolower(substr($path, -3)) !== '.md') {
+                return $match[0];
+            }
+            $clean = preg_replace('~^(?:\./)+~', '', $path) ?? $path;
+            $lookup = strtolower(rawurldecode($clean));
+            $target = $targets[$lookup] ?? null;
+            if ($target === null) {
+                $candidate = basename($lookup);
+                $candidate = str_replace('_', '-', substr($candidate, 0, -3));
+                if ($candidate !== '' && isset($pageSlugs[$candidate])) {
+                    $target = $pageSlugs[$candidate];
+                }
+            }
+            if ($target !== null) {
+                return 'href="' . ww_markdown_attr($target . $suffix) . '"';
+            }
+            if ($blobBase === '') {
+                return $match[0];
+            }
+            return 'href="' . ww_markdown_attr($blobBase . $clean . $suffix) . '"';
+        }, $open, 1);
+    }, $html);
+}
+
+/**
  * README-Markdown in HTML wandeln; NULL bei fehlender/unlesbarer Datei.
  * Zuerst wird GitHub versucht, sonst die lokale Datei genommen. $source
  * enthaelt danach 'github' oder 'local'.
@@ -564,7 +646,7 @@ function demo_readme_sync(): array
             }
         }
 
-        $newContent = sanitize_page_html($html);
+        $newContent = sanitize_page_html(demo_readme_rewrite_links($html, $pages));
         if ($newContent === '') {
             $result['errors'][] = $file;
             continue;
