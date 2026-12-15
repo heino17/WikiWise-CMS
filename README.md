@@ -7,9 +7,11 @@ Server ist ein Dateikopiervorgang.
 
 > 📖 **Ausführliche Dokumentation:** Jede Funktion und ihre Bedienung im Detail steht in
 > [`README_features.md`](README_features.md).
+> 🇬🇧 **English version:** [`README.en.md`](README.en.md) und
+> [`README_features.en.md`](README_features.en.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.59.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.60.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 

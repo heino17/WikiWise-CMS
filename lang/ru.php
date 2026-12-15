@@ -937,7 +937,7 @@ return [
     'demo_export_largest' => 'Самые большие файлы в data/uploads',
     'demo_export_system_pages' => 'Системные страницы (%d) не экспортируются.',
     'readme_sync' => 'Обновить страницы README',
-    'readme_sync_hint' => 'Загружает README.md и README_features.md из репозитория GitHub (при недоступности — из файлов в папке установки), обновляет страницы cms-readme и readme-features и создаёт отсутствующие страницы. Заголовок, язык, статус и меню существующих страниц остаются без изменений.',
+    'readme_sync_hint' => 'Загружает README.md и README_features.md (немецкий), а также README.en.md и README_features.en.md (английский) из репозитория GitHub (при недоступности — из файлов в папке установки), обновляет страницы cms-readme, readme-features, cms-readme-en и readme-features-en и создаёт отсутствующие страницы. Заголовок, язык, статус и меню существующих страниц остаются без изменений.',
     'readme_sync_status_current' => 'актуально',
     'readme_sync_status_stale' => 'доступно обновление',
     'readme_sync_status_no_page' => 'страница отсутствует – будет создана',
