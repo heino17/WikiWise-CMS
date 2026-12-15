@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.59.0] – 2026-12-15
+
+### Geändert
+
+- **Links in den README-Seiten:** `demo_readme_rewrite_links()` in `app/demo.php` biegt beim README-Abgleich relative Links auf Markdown-Dateien um. Gibt es eine passende Seite (`README.md` → `cms-readme`, `README_features.md` → `readme-features` oder eine veröffentlichte Seite mit passendem Slug), zeigt der Link auf diese Seite samt Anker; übrige `.md`-Dateien wie `SECURITY.md`, `CHANGELOG.md` und `LICENSE.md` zeigen auf `https://github.com/heino17/WikiWise-CMS/blob/main/<datei>` (Filter `demo_readme_github_blob_base`). Anker, externe Links und andere Dateien (`assets/tinymce/license.txt`) bleiben unverändert.
+
+### Behoben
+
+- **Markdown-Links mit Anker:** `ww_markdown_safe_url()` in `app/markdown.php` lässt jetzt `#` in relativen Zielen zu. Vorher wurde `README_features.md#…` verworfen und blieb im konvertierten README als Rohtext stehen.
+
 ## [1.58.0] – 2026-12-15
 
 ### Hinzugefügt

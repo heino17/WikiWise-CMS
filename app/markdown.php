@@ -833,7 +833,7 @@ function ww_markdown_safe_url(string $url): ?string
     if ($url[0] === '#' || preg_match('#^(?:\.{1,2}/|/)#', $url)) {
         return $url;
     }
-    if (preg_match('#^[a-zA-Z0-9._~!$&\'()*+,;=:@%/?-]+$#', $url)) {
+    if (preg_match('#^[a-zA-Z0-9._~!$&\'()*+,;=:@%/?\#-]+$#', $url)) {
         return $url;
     }
     return null;
