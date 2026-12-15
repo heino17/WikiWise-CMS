@@ -295,52 +295,56 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
     </div>
     <p class="hint"><?= e(t('palette_preview_hint')) ?></p>
 
-    <fieldset>
+    <fieldset class="settings-bg-box">
         <legend><?= e(t('bg_image_section')) ?></legend>
-        <div class="bg-row">
-            <label class="bg-name"><?= e(t('bg_light_file')) ?>
-                <input type="text" name="bg_light" id="bg_light" value="<?= e($settings['bg_light'] ?? '') ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
-            </label>
-            <div class="bg-upload-row">
-                <input type="file" class="bg-file" data-target="bg_light" accept="image/*">
-                <?php if (!empty($settings['bg_light'])): ?>
-                    <img class="bg-preview" data-target="bg_light" src="<?= e(url('data/uploads/' . $settings['bg_light'])) ?>" alt="">
-                <?php else: ?>
-                    <img class="bg-preview" data-target="bg_light" src="" alt="" style="display:none">
-                <?php endif; ?>
+        <div class="settings-bg-grid">
+            <div class="settings-bg-card settings-bg-card-light">
+                <h3 class="settings-bg-card-title"><span class="settings-bg-card-icon" aria-hidden="true">☀️</span> <?= e(t('light')) ?></h3>
+                <label class="settings-bg-field"><?= e(t('bg_filename_label')) ?>
+                    <input type="text" name="bg_light" id="bg_light" value="<?= e($settings['bg_light'] ?? '') ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
+                </label>
+                <div class="bg-upload-row settings-bg-upload">
+                    <input type="file" class="bg-file" data-target="bg_light" accept="image/*">
+                    <?php if (!empty($settings['bg_light'])): ?>
+                        <img class="bg-preview settings-bg-preview" data-target="bg_light" src="<?= e(url('data/uploads/' . $settings['bg_light'])) ?>" alt="">
+                    <?php else: ?>
+                        <img class="bg-preview settings-bg-preview" data-target="bg_light" src="" alt="" style="display:none">
+                    <?php endif; ?>
+                </div>
+                <label class="bg-opacity settings-bg-field"><?= e(t('bg_opacity_label')) ?>
+                    <span class="bg-opacity-control">
+                        <input type="range" name="bg_light_opacity" id="bg_light_opacity" min="0" max="100" step="1"
+                               value="<?= (int)($settings['bg_light_opacity'] ?? 100) ?>"
+                               data-bg-opacity data-mode="light">
+                        <output for="bg_light_opacity" data-bg-opacity-output><?= (int)($settings['bg_light_opacity'] ?? 100) ?> %</output>
+                    </span>
+                </label>
             </div>
-            <label class="bg-opacity"><?= e(t('bg_light_opacity')) ?>
-                <span class="bg-opacity-control">
-                    <input type="range" name="bg_light_opacity" id="bg_light_opacity" min="0" max="100" step="1"
-                           value="<?= (int)($settings['bg_light_opacity'] ?? 100) ?>"
-                           data-bg-opacity data-mode="light">
-                    <output for="bg_light_opacity" data-bg-opacity-output><?= (int)($settings['bg_light_opacity'] ?? 100) ?> %</output>
-                </span>
-            </label>
-        </div>
 
-        <div class="bg-row">
-            <label class="bg-name"><?= e(t('bg_dark_file')) ?>
-                <input type="text" name="bg_dark" id="bg_dark" value="<?= e($settings['bg_dark'] ?? '') ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
-            </label>
-            <div class="bg-upload-row">
-                <input type="file" class="bg-file" data-target="bg_dark" accept="image/*">
-                <?php if (!empty($settings['bg_dark'])): ?>
-                    <img class="bg-preview" data-target="bg_dark" src="<?= e(url('data/uploads/' . $settings['bg_dark'])) ?>" alt="">
-                <?php else: ?>
-                    <img class="bg-preview" data-target="bg_dark" src="" alt="" style="display:none">
-                <?php endif; ?>
+            <div class="settings-bg-card settings-bg-card-dark">
+                <h3 class="settings-bg-card-title"><span class="settings-bg-card-icon" aria-hidden="true">🌙</span> <?= e(t('dark')) ?></h3>
+                <label class="settings-bg-field"><?= e(t('bg_filename_label')) ?>
+                    <input type="text" name="bg_dark" id="bg_dark" value="<?= e($settings['bg_dark'] ?? '') ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
+                </label>
+                <div class="bg-upload-row settings-bg-upload">
+                    <input type="file" class="bg-file" data-target="bg_dark" accept="image/*">
+                    <?php if (!empty($settings['bg_dark'])): ?>
+                        <img class="bg-preview settings-bg-preview" data-target="bg_dark" src="<?= e(url('data/uploads/' . $settings['bg_dark'])) ?>" alt="">
+                    <?php else: ?>
+                        <img class="bg-preview settings-bg-preview" data-target="bg_dark" src="" alt="" style="display:none">
+                    <?php endif; ?>
+                </div>
+                <label class="bg-opacity settings-bg-field"><?= e(t('bg_opacity_label')) ?>
+                    <span class="bg-opacity-control">
+                        <input type="range" name="bg_dark_opacity" id="bg_dark_opacity" min="0" max="100" step="1"
+                               value="<?= (int)($settings['bg_dark_opacity'] ?? 100) ?>"
+                               data-bg-opacity data-mode="dark">
+                        <output for="bg_dark_opacity" data-bg-opacity-output><?= (int)($settings['bg_dark_opacity'] ?? 100) ?> %</output>
+                    </span>
+                </label>
             </div>
-            <label class="bg-opacity"><?= e(t('bg_dark_opacity')) ?>
-                <span class="bg-opacity-control">
-                    <input type="range" name="bg_dark_opacity" id="bg_dark_opacity" min="0" max="100" step="1"
-                           value="<?= (int)($settings['bg_dark_opacity'] ?? 100) ?>"
-                           data-bg-opacity data-mode="dark">
-                    <output for="bg_dark_opacity" data-bg-opacity-output><?= (int)($settings['bg_dark_opacity'] ?? 100) ?> %</output>
-                </span>
-            </label>
         </div>
-        <p class="hint"><?= e(t('bg_opacity_hint')) ?></p>
+        <p class="hint settings-bg-hint"><?= e(t('bg_opacity_hint')) ?></p>
     </fieldset>
 
     <fieldset>

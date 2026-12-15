@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.53.0
+- **Version:** 1.54.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -405,7 +405,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
   - „Aus Welt übernehmen“ kopiert alle Farben beider Modi,
   - „Zurücksetzen“ leert die Overrides,
   - je Modus (Hell/Dunkel) acht Farben: Hintergrund, Sekundär, Text, Akzent, Akzent-Text, Rahmen, Gefahr, Erfolg.
-- **Hintergrundbild:** je Hell/Dunkel ein Dateiname aus `data/uploads` + Upload + Vorschau, Deckkraft 0–100 % (Schleier).
+- **Hintergrundbild:** je Hell/Dunkel eine eigene Karte (Hell links, Dunkel rechts; auf schmalen Fenstern untereinander) mit Dateiname aus `data/uploads`, Upload, Vorschau und Deckkraft 0–100 % (Schleier).
 - **Oberflächen-Texturen:** Schraffur im Header, Punktraster in Inhalt & Sidebar (folgen der Farbwelt und dem Modus).
 - Änderungen werden im Formular **sofort als Vorschau** angezeigt; dauerhaft erst mit „Speichern“.
 
