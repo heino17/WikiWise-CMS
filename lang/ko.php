@@ -759,6 +759,8 @@ return [
     'gallery_from_library' => '미디어 라이브러리에서 선택',
     'files_tab_files' => '파일',
     'files_tab_galleries' => '갤러리',
+    'files_tinymce_hint' => '이 파일은 편집기의 TinyMCE 도구 모음에 있는 이미지 버튼으로 사용할 수 있습니다.',
+    'gallery_tinymce_hint' => '갤러리는 편집기의 TinyMCE 도구 모음에 있는 갤러리 버튼으로 삽입하며, 이 폴더는 그곳에서 선택합니다.',
     'gallery_folder' => '갤러리 폴더',
     'gallery_folder_root' => '일반 (gallery/)',
     'gallery_folder_new' => '새 폴더',

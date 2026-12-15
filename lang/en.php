@@ -759,6 +759,8 @@ return [
     'gallery_from_library' => 'From the media library',
     'files_tab_files' => 'Files',
     'files_tab_galleries' => 'Galleries',
+    'files_tinymce_hint' => 'You can reach these files in the editor via the image button in the TinyMCE toolbar.',
+    'gallery_tinymce_hint' => 'Insert galleries in the editor via the gallery button in the TinyMCE toolbar – that is where you pick this folder.',
     'gallery_folder' => 'Gallery folder',
     'gallery_folder_root' => 'General (gallery/)',
     'gallery_folder_new' => 'New folder',

@@ -757,6 +757,8 @@ return [
     'gallery_from_library' => 'Из медиабиблиотеки',
     'files_tab_files' => 'Файлы',
     'files_tab_galleries' => 'Галереи',
+    'files_tinymce_hint' => 'Эти файлы доступны в редакторе через кнопку изображения на панели TinyMCE.',
+    'gallery_tinymce_hint' => 'Галереи вставляются в редакторе кнопкой галереи на панели TinyMCE — там вы выбираете эту папку.',
     'gallery_folder' => 'Папка галереи',
     'gallery_folder_root' => 'Общая (gallery/)',
     'gallery_folder_new' => 'Новая папка',

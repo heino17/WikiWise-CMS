@@ -28,6 +28,22 @@ $typeLabels = [
 </nav>
 
 <?php if ($activeTab === 'gallery'): ?>
+<p class="files-tab-hint">
+    <span class="files-tab-hint-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="11" rx="1.5"></rect><path d="M3 13l3.5-3 3 2.5"></path><rect x="8" y="9" width="13" height="10" rx="1.5"></rect></svg>
+    </span>
+    <span><?= e(t('gallery_tinymce_hint')) ?></span>
+</p>
+<?php else: ?>
+<p class="files-tab-hint">
+    <span class="files-tab-hint-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.7" cy="9.7" r="1.5" fill="currentColor" stroke="none"></circle><path d="M4.5 18l4.9-4.9 3.4 3.4 3-3 3.7 4.5"></path></svg>
+    </span>
+    <span><?= e(t('files_tinymce_hint')) ?></span>
+</p>
+<?php endif; ?>
+
+<?php if ($activeTab === 'gallery'): ?>
 <div class="gallery-manager-bar">
     <form method="get" action="<?= e(url('admin/files')) ?>">
         <input type="hidden" name="tab" value="gallery">

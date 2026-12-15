@@ -759,6 +759,8 @@ return [
     'gallery_from_library' => 'メディアライブラリから選ぶ',
     'files_tab_files' => 'ファイル',
     'files_tab_galleries' => 'ギャラリー',
+    'files_tinymce_hint' => 'これらのファイルは、エディターの TinyMCE ツールバーにある画像ボタンから挿入できます。',
+    'gallery_tinymce_hint' => 'ギャラリーは、エディターの TinyMCE ツールバーにあるギャラリーボタンから挿入します。このフォルダーはそこで選びます。',
     'gallery_folder' => 'ギャラリーフォルダ',
     'gallery_folder_root' => '一般 (gallery/)',
     'gallery_folder_new' => '新規フォルダ',
