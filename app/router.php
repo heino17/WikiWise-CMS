@@ -530,6 +530,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_demo_export();
         exit;
     }
+    if ($sub === 'backups/readme-sync') {
+        handle_admin_demo_readme_sync();
+        exit;
+    }
     if ($sub === 'demo-import') {
         handle_admin_demo_import();
         exit;
@@ -3132,6 +3136,11 @@ function handle_admin_backup(): void
 function handle_admin_demo_export(): void
 {
     require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        return;
+    }
+    require_csrf();
     if (!demo_feature_guard()) {
         redirect(url('admin/backups'));
         return;
@@ -3148,10 +3157,16 @@ function handle_admin_demo_export(): void
         redirect(url('admin/backups'));
         return;
     }
+    $theme = active_theme();
+    $demoName = demo_export_sanitize_name((string)($_POST['name'] ?? ''), $theme);
+    $usedOnly = (string)($_POST['used_only'] ?? '1') !== '0';
     $stamp = date('Y-m-d-His');
-    $zipPath = sys_get_temp_dir() . '/wikiwise-demo-' . $stamp . '-' . bin2hex(random_bytes(4)) . '.zip';
+    $zipPath = sys_get_temp_dir() . '/' . $demoName . '-' . $stamp . '-' . bin2hex(random_bytes(4)) . '.zip';
     $error = null;
-    $ok = demo_write_zip($zipPath, $error);
+    $ok = demo_write_zip($zipPath, $error, [
+        'name' => $demoName,
+        'used_only' => $usedOnly,
+    ]);
     backup_release_lock($lock);
     if (!$ok) {
         @unlink($zipPath);
@@ -3163,11 +3178,51 @@ function handle_admin_demo_export(): void
         return;
     }
     header('Content-Type: application/zip');
-    header('Content-Disposition: attachment; filename="wikiwise-demo-' . $stamp . '.zip"');
+    header('Content-Disposition: attachment; filename="' . $demoName . '.zip"');
     header('Content-Length: ' . (string)filesize($zipPath));
     readfile($zipPath);
     @unlink($zipPath);
     exit;
+}
+
+/**
+ * README-Seiten (cms-readme, readme-features) aus README.md und
+ * README_features.md im Installationsordner aktualisieren.
+ */
+function handle_admin_demo_readme_sync(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        http_response_code(405);
+        return;
+    }
+    require_csrf();
+    if (!demo_feature_guard()) {
+        redirect(url('admin/backups'));
+        return;
+    }
+    $result = demo_readme_sync();
+    if (empty($result['ok'])) {
+        $parts = array_merge((array)($result['missing'] ?? []), (array)($result['errors'] ?? []));
+        $message = $parts !== []
+            ? sprintf(t('readme_sync_missing'), implode(', ', array_unique($parts)))
+            : t('readme_sync_failed');
+        flash('error', $message);
+        redirect(url('admin/backups'));
+        return;
+    }
+    $updated = array_values(array_unique((array)($result['updated'] ?? [])));
+    $unchanged = array_values(array_unique((array)($result['unchanged'] ?? [])));
+    $missing = array_values(array_unique(array_merge((array)($result['missing'] ?? []), (array)($result['errors'] ?? []))));
+    if ($updated !== []) {
+        flash('success', sprintf(t('readme_sync_ok'), implode(', ', $updated)));
+    } elseif ($missing === []) {
+        flash('success', t('readme_sync_unchanged'));
+    }
+    if ($missing !== []) {
+        flash('error', sprintf(t('readme_sync_missing'), implode(', ', $missing)));
+    }
+    redirect(url('admin/backups'));
 }
 
 /**
@@ -3411,6 +3466,8 @@ function handle_admin_backups(): void
         'retention' => WW_BACKUP_SNAPSHOT_RETENTION,
         'snapshot_dir_ready' => is_dir($snapshotDir) ? is_writable($snapshotDir) : is_writable(DATA_DIR),
         'integrity' => integrity_scan(true),
+        'demo_preview' => demo_feature_enabled() ? demo_export_preview() : null,
+        'readme_sync' => demo_feature_enabled() ? demo_readme_sync_status() : [],
     ], theme_path('admin', 'layout'));
 }
 

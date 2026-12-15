@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.56.0
+- **Version:** 1.57.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -619,12 +619,20 @@ Ein Demo-Archiv zeigt Einsteigern eine eingerichtete Seite statt eines leeren Bl
 
 Die ganze Demo-Funktion lässt sich unter Einstellungen → **Extras** abschalten (siehe Abschnitt 10); dann verschwinden Karte und Sicherungs-Abschnitt, und nur die normale Sicherung bleibt übrig.
 
-**Export** (Sicherung → Demo-Daten → „Als Demo exportieren“)
-- ZIP `wikiwise-demo-YYYYmmdd-HHMMSS.zip` mit Seiten, Menüs, Uploads, Marke und Aussehen.
-- Übernommen werden: **Seitentitel, Slogan und Logo** (inklusive Ausrichtung, Höhe und An/Aus), Theme, Farbwelt, eigene Farben, Hell/Dunkel, Hintergrundbilder samt Deckkraft, Texturen, Sticky-Header, Titel im Inhalt, Breiten von Sidebar und Textspalte, Sidebar-Verhalten sowie die Startseite.
+**Export** (Sicherung → Demo-Daten)
+- **Demo-Name:** frei wählbar, vorbelegt mit `wikiwise-demo-<theme>` (ohne Datum, z. B. `wikiwise-demo-editorial`). Der Name wird Dateiname (`<name>.zip`) und steht zusammen mit dem Theme und der Version in der `demo.json`.
+- **Vorschau vor dem Export:** Theme, Seitenzahl, Anzahl und Größe der Uploads sowie die fünf größten Dateien in `data/uploads/` (nicht verwendete sind als solche markiert). Systemseiten wie das Kontaktformular werden nicht exportiert.
+- **Nur verwendete Dateien** (Standard an): Übernommen werden nur Uploads, auf die ein Seiteninhalt oder die Einstellungen (`site_logo`, `bg_light`, `bg_dark`) verweisen – auch Galeriebilder unter `gallery/`. Ohne Häkchen landen alle Dateien aus `data/uploads/` im Archiv.
+- Übernommen werden: Seiten, Menüs, Uploads, **Seitentitel, Slogan und Logo** (inklusive Ausrichtung, Höhe und An/Aus), Theme, Farbwelt, eigene Farben, Hell/Dunkel, Hintergrundbilder samt Deckkraft, Texturen, Sticky-Header, Titel im Inhalt, Breiten von Sidebar und Textspalte, Sidebar-Verhalten sowie die Startseite.
 - **Nicht enthalten:** Benutzerkonten, `ratelimit.json`, Offline-Status, Cookie-Hinweis und die Sprachauswahl.
 - Titel und Slogan bleiben UTF-8-sicher – Emoji wie `🐦‍🔥 WikiWise CMS` überstehen Export und Import unbeschadet.
-- Achtung beim Weitergeben: **alle** Dateien aus `data/uploads/` landen im Archiv.
+- Achtung beim Weitergeben: Durchsuchte dennoch alle übernommenen Dateien auf private Inhalte.
+
+**README-Seiten aktualisieren** (Sicherung → Demo-Daten)
+- Der Knopf liest `README.md` und `README_features.md` aus dem Installationsordner, wandelt sie über den Markdown-Konverter in HTML und ersetzt den Inhalt der Seiten `cms-readme` und `readme-features`.
+- Titel, Slug, Sprache, Status, Schlagworte, Menüzuordnung und Reihenfolge bleiben unverändert; bei echten Änderungen wird die bisherige Fassung als Version gesichert.
+- Daneben zeigt die Seite je Datei an, ob die Quelle und die Seite vorhanden und ob die Seite aktuell ist („aktuell“ / „Aktualisierung verfügbar“).
+- Fehlen die Quelldateien, meldet der Knopf das; die Seiten selbst werden nicht automatisch neu angelegt.
 
 **Import** – drei Wege, gleiche Regeln:
 1. **Beim ersten Start**: im Installer unter „Mit Demo-Inhalten starten (optional)“ eine Demo wählen oder eine Datei anhängen – aus einem leeren Blatt wird direkt eine fertige Seite.
@@ -636,11 +644,11 @@ Die ganze Demo-Funktion lässt sich unter Einstellungen → **Extras** abschalte
 - Marke, Seiten, Menüs, Uploads und Aussehen kommen aus der Demo; alles lässt sich per Snapshot zurückholen.
 
 **Bibliothek: der Ordner `demos/`**
-Demo-Archive, die im Projektordner unter `demos/` liegen, erscheinen beim Installieren, in der Dashboard-Karte und auf der Sicherungsseite als Auswahlliste – mit **Dateiname (ohne `.zip`)** und Seitenzahl aus der `demo.json`, ohne dass die Datei entpackt wird. Der Dateiname ist die Kennung, die auch im Ordner steht; nach ihm wird sortiert. Der Upload bleibt als Alternative daneben und hat Vorrang.
+Demo-Archive, die im Projektordner unter `demos/` liegen, erscheinen beim Installieren, in der Dashboard-Karte und auf der Sicherungsseite als Auswahlliste – mit **Dateiname (ohne `.zip`)**, Theme, Seitenzahl und Größe aus der `demo.json`, ohne dass die Datei entpackt wird. Der Dateiname ist die Kennung, die auch im Ordner steht; nach ihm wird sortiert. Der Upload bleibt als Alternative daneben und hat Vorrang.
 
 - Erlaubt sind nur flache `.zip`-Dateien mit einfachem Namen (Buchstaben, Ziffern, Punkt, Unterstrich, Minus).
 - Dateien ohne gültige `demo.json` werden ignoriert und tauchen nicht in der Auswahl auf; Pfad-Ausbrüche wie `../` werden abgewiesen.
-- Empfohlene Namen ohne Datum: `demos/handbuch.zip`, `demos/verein.zip`. Details in `demos/README.md`.
+- Empfohlene Namen ohne Datum, am Theme ausgerichtet: `demos/wikiwise-demo-default.zip`, `demos/wikiwise-demo-docs.zip`, `demos/wikiwise-demo-editorial.zip`, `demos/wikiwise-demo-minimal.zip`. Details in `demos/README.md`.
 - Die Archive sind per HTTP abrufbar (`.zip` ist nicht gesperrt, `Options -Indexes` verhindert das Auflisten) – gedacht zum Weitergeben, also nichts Vertrauliches hineinlegen.
 - Im Repo liegen die Dateien dauerhaft in der Git-Historie; deshalb lieber einmal committen, wenn eine Demo fertig ist, statt bei jedem Zwischenstand.
 - Referenziert die Demo ein Logo, das im Archiv fehlt, wird das Logo abgeschaltet statt ein kaputtes Bild anzuzeigen.

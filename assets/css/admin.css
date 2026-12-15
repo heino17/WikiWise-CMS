@@ -2002,6 +2002,34 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .backup-file input { max-width: 100%; }
 .backup-check { display: flex; align-items: flex-start; gap: .5rem; margin: .25rem 0; max-width: 46rem; }
 .backup-check input { margin-top: .2rem; }
+/* Demo-Export: Name, Vorschau der groessten Dateien und README-Abgleich. */
+.backup-demo-form { margin: .75rem 0 .9rem; max-width: 48rem; }
+.backup-demo-facts { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .9rem; }
+.backup-demo-top {
+    width: 100%;
+    max-width: 36rem;
+    padding: .6rem .75rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 8px;
+    background: var(--bg-active, #f4efe4);
+}
+.backup-demo-top-title { display: block; font-size: .8rem; font-weight: 600; margin-bottom: .35rem; }
+.backup-demo-top ul { list-style: none; margin: 0; padding: 0; }
+.backup-demo-top li {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .15rem 0;
+    font-size: .82rem;
+}
+.backup-demo-top-name { flex: 1 1 auto; overflow-wrap: anywhere; }
+.backup-demo-top-unused { flex: none; font-size: .76rem; color: var(--text-muted, #8b7355); white-space: nowrap; }
+.backup-demo-top-size { flex: none; color: var(--text-muted, #8b7355); white-space: nowrap; }
+.backup-readme-sync { margin-top: .25rem; }
+.backup-readme-states { display: flex; flex-wrap: wrap; gap: .35rem .75rem; font-size: .82rem; }
+.backup-readme-state { color: var(--text-muted, #8b7355); }
+.backup-readme-state.is-stale { color: var(--accent-color, #b8860b); font-weight: 600; }
+.backup-readme-state.is-ok { color: var(--success-color, #2e7d32); }
 @media (max-width: 670px) {
     .backup-item { flex-direction: column; }
     .backup-actions { width: 100%; }
