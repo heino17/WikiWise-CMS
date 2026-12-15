@@ -351,24 +351,125 @@ function demo_readme_source_path(string $file): ?string
     return (is_file($path) && is_readable($path)) ? $path : null;
 }
 
-/** README-Markdown in HTML wandeln; NULL bei fehlender/unlesbarer Datei. */
-function demo_readme_source_html(string $file): ?string
+/**
+ * Basis-Adresse fuer die README-Dateien auf GitHub. Das Repo ist oeffentlich,
+ * daher braucht der Abruf keine Zugangsdaten. Per Filter
+ * demo_readme_github_base laesst sich eine andere Adresse setzen (leer
+ * schaltet den Abruf ab); ohne erreichbares GitHub greifen die lokalen
+ * Dateien im Installationsordner.
+ */
+function demo_readme_remote_base(): string
 {
-    $path = demo_readme_source_path($file);
-    if ($path === null) {
+    $base = 'https://raw.githubusercontent.com/heino17/WikiWise-CMS/main/';
+    if (function_exists('apply_filters')) {
+        $filtered = apply_filters('demo_readme_github_base', $base);
+        $base = is_string($filtered) ? trim($filtered) : '';
+    }
+    if ($base === '' || !preg_match('~^https?://~i', $base)) {
+        return '';
+    }
+    return rtrim($base, '/') . '/';
+}
+
+/** Rohinhalt einer README-Datei von GitHub, NULL wenn nicht erreichbar. */
+function demo_readme_remote_text(string $file): ?string
+{
+    $file = basename($file);
+    if ($file === '' || strpos($file, '.') === false) {
         return null;
     }
-    $limit = 2 * 1024 * 1024;
-    $raw = @file_get_contents($path, false, null, 0, $limit + 1);
-    if (!is_string($raw) || strlen($raw) > $limit) {
+    $base = demo_readme_remote_base();
+    if ($base === '') {
         return null;
+    }
+    $url = $base . rawurlencode($file);
+    $limit = 2 * 1024 * 1024;
+    $userAgent = 'WikiWise-CMS/' . (defined('WIKIWISE_VERSION') ? (string)WIKIWISE_VERSION : 'dev') . ' (README-Sync)';
+    $raw = null;
+
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        if ($ch === false) {
+            return null;
+        }
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_MAXREDIRS => 3,
+            CURLOPT_CONNECTTIMEOUT => 4,
+            CURLOPT_TIMEOUT => 8,
+            CURLOPT_USERAGENT => $userAgent,
+            CURLOPT_HTTPHEADER => ['Accept: text/plain'],
+        ]);
+        $body = curl_exec($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        curl_close($ch);
+        if (is_string($body) && $code === 200 && $body !== '' && strlen($body) <= $limit) {
+            $raw = $body;
+        }
+    } elseif (filter_var(ini_get('allow_url_fopen'), FILTER_VALIDATE_BOOLEAN)) {
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'GET',
+                'timeout' => 8,
+                'follow_location' => 1,
+                'max_redirects' => 3,
+                'ignore_errors' => false,
+                'header' => 'User-Agent: ' . $userAgent . "\r\nAccept: text/plain\r\n",
+            ],
+            'ssl' => [
+                'verify_peer' => true,
+                'verify_peer_name' => true,
+            ],
+        ]);
+        $body = @file_get_contents($url, false, $context, 0, $limit + 1);
+        if (is_string($body) && $body !== '' && strlen($body) <= $limit) {
+            $raw = $body;
+        }
+    }
+
+    return $raw;
+}
+
+/**
+ * README-Markdown in HTML wandeln; NULL bei fehlender/unlesbarer Datei.
+ * Zuerst wird GitHub versucht, sonst die lokale Datei genommen. $source
+ * enthaelt danach 'github' oder 'local'.
+ */
+function demo_readme_source_html(string $file, ?string &$source = null): ?string
+{
+    $source = null;
+    $limit = 2 * 1024 * 1024;
+    $raw = demo_readme_remote_text($file);
+    if ($raw !== null) {
+        $source = 'github';
+    } else {
+        $path = demo_readme_source_path($file);
+        if ($path === null) {
+            return null;
+        }
+        $raw = @file_get_contents($path, false, null, 0, $limit + 1);
+        if (!is_string($raw) || $raw === '' || strlen($raw) > $limit) {
+            return null;
+        }
+        $source = 'local';
     }
     $text = ww_markdown_normalize_text($raw);
     if ($text === null || strpos($text, "\0") !== false) {
         return null;
     }
     $html = ww_markdown_to_html($text);
-    return $html !== '' ? $html : null;
+    if ($html === '' || sanitize_page_html($html) === '') {
+        return null;
+    }
+    return $html;
+}
+
+/** Titel fuer eine neu anzulegende README-Seite. */
+function demo_readme_page_title(string $slug): string
+{
+    $key = $slug === 'readme-features' ? 'readme_sync_page_title_features' : 'readme_sync_page_title_cms';
+    return t($key);
 }
 
 /**
@@ -393,46 +494,61 @@ function demo_readme_sync_status(): array
                 }
             }
         }
+        $remote = demo_readme_remote_base() !== '';
         $sourceTime = ($path !== null) ? (int)@filemtime($path) : 0;
-        $updated = $page !== null ? strtotime((string)($page['updated'] ?? '')) : 0;
+        $updated = $page !== null ? (int)strtotime((string)($page['updated'] ?? '')) : 0;
+        $upToDate = false;
+        if ($page !== null) {
+            // Ohne lokale Datei kaeme die Quelle aus GitHub; ein Netzabruf
+            // nur fuer die Anzeige waere unnoetig langsam.
+            $upToDate = $path !== null ? ($updated > 0 && $sourceTime <= $updated) : true;
+        }
         $out[] = [
             'slug' => $slug,
             'file' => $file,
-            'source_exists' => $path !== null,
+            'source_exists' => $path !== null || $remote,
             'page_exists' => $page !== null,
-            'up_to_date' => $path !== null && $page !== null && $updated > 0 && $sourceTime <= $updated,
+            'up_to_date' => $upToDate,
         ];
     }
     return $out;
 }
 
 /**
- * README-Seiten aus den Dateien im Installationsordner aktualisieren.
+ * README-Seiten aktualisieren und fehlende Seiten anlegen.
  *
- * Rueckgabe: ok, updated, unchanged, missing (Dateien/Seiten), errors.
+ * Quelle ist zuerst GitHub, sonst die Datei im Installationsordner.
+ * Rueckgabe: ok, updated, created, unchanged, missing (Dateien), errors.
  */
 function demo_readme_sync(): array
 {
     $result = [
         'ok' => true,
         'updated' => [],
+        'created' => [],
         'unchanged' => [],
         'missing' => [],
         'errors' => [],
     ];
     $pages = read_pages();
+    $settings = read_settings();
+    $lang = trim((string)($settings['default_lang'] ?? 'de'));
+    if ($lang === '') {
+        $lang = 'de';
+    }
+    $maxOrder = 0;
+    foreach ($pages as $candidate) {
+        if (is_array($candidate)) {
+            $maxOrder = max($maxOrder, (int)($candidate['order'] ?? 0));
+        }
+    }
     $saved = [];
     $now = now_iso();
 
     foreach (demo_readme_sync_targets() as $slug => $file) {
-        $path = demo_readme_source_path($file);
-        if ($path === null) {
-            $result['missing'][] = $file;
-            continue;
-        }
         $html = demo_readme_source_html($file);
         if ($html === null) {
-            $result['errors'][] = $file;
+            $result['missing'][] = $file;
             continue;
         }
 
@@ -447,17 +563,41 @@ function demo_readme_sync(): array
                 }
             }
         }
-        if ($key === null) {
-            $result['missing'][] = $slug;
-            continue;
-        }
 
-        $existing = $pages[$key];
         $newContent = sanitize_page_html($html);
         if ($newContent === '') {
             $result['errors'][] = $file;
             continue;
         }
+
+        if ($key === null) {
+            $title = demo_readme_page_title($slug);
+            $maxOrder++;
+            $pages[$slug] = [
+                'title' => $title,
+                'slug' => $slug,
+                'lang' => $lang,
+                'translations' => [],
+                'content' => $newContent,
+                'tags' => [],
+                'status' => 'published',
+                'show_title' => 'default',
+                'show_in_header' => false,
+                'show_in_sidebar' => false,
+                'show_in_footer' => false,
+                'in_menu' => false,
+                'menu_label' => $title,
+                'order' => $maxOrder,
+                'parent' => null,
+                'created' => $now,
+                'updated' => $now,
+            ];
+            $saved[] = ['key' => $slug, 'old' => null];
+            $result['created'][] = $slug;
+            continue;
+        }
+
+        $existing = $pages[$key];
         if ($newContent === (string)($existing['content'] ?? '')) {
             $result['unchanged'][] = $slug;
             continue;
@@ -475,6 +615,7 @@ function demo_readme_sync(): array
         $result['ok'] = false;
         $result['errors'][] = t('save_failed');
         $result['updated'] = [];
+        $result['created'] = [];
         return $result;
     }
 
@@ -484,8 +625,9 @@ function demo_readme_sync(): array
         if (!is_array($page)) {
             continue;
         }
-        if (function_exists('revisions_changed') && revisions_changed((array)$entry['old'], $page)) {
-            revisions_record($key, (array)$entry['old']);
+        $old = $entry['old'];
+        if (is_array($old) && function_exists('revisions_changed') && revisions_changed($old, $page)) {
+            revisions_record($key, $old);
         }
         do_action('page_saved', $key, $page);
     }
