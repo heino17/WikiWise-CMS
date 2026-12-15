@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.51.0
+- **Version:** 1.52.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -876,12 +876,21 @@ gebaut, ohne eigene Datei.
   `<link rel="alternate" type="application/rss+xml">` bzw.
   `application/atom+xml` – solange der Feed eingeschaltet ist.
 - **RSS-Knopf im Kopf:** In allen vier Themes steht in der Werkzeugleiste ein
-  kleiner Feed-Knopf (📡-Symbol) mit dem Titel „RSS-Feed abonnieren“. Er öffnet
-  `/feed.xml` in der Sprache der gerade geöffneten Seite in einem neuen Tab;
-  Feed-Leser und Mailprogramme erkennen die Adresse daran. Ausgeschalteter Feed
-  oder Offline-Modus blenden den Knopf aus. Unter **Einstellungen → Darstellung
-  → „RSS-Knopf“** lässt sich der Knopf zusätzlich allein aus-/einblenden – der
-  Feed selbst und die Kopfdaten bleiben davon unberührt.
+  kleiner Feed-Knopf (📡-Symbol) mit dem Titel „RSS-Feed abonnieren“. Ein Klick
+  öffnet das Fenster **„Feed abonnieren“** (siehe unten); ohne JavaScript
+  öffnet der Knopf direkt `/feed.xml` in der Sprache der gerade geöffneten
+  Seite in einem neuen Tab. Feed-Leser und Mailprogramme erkennen die Adresse
+  auch an den Kopfdaten. Ausgeschalteter Feed oder Offline-Modus blenden den
+  Knopf aus. Unter **Einstellungen → Darstellung → „RSS-Knopf“** lässt sich der
+  Knopf zusätzlich allein aus-/einblenden – der Feed selbst und die Kopfdaten
+  bleiben davon unberührt.
+- **Fenster „Feed abonnieren“:** Zeigt die RSS- und die Atom-Adresse passend
+  zur Sprache der Seite (bei abweichender Sprache mit `?lang=…`), jeweils mit
+  **Kopieren**-Knopf (kurze Rückmeldung „Kopiert!“; die Adresse wird beim
+  Klick/Fokus komplett markiert, damit sie sich auch von Hand kopieren lässt).
+  Darunter steht ein kurzer Hinweis, dass viele Feed-Leser den Feed auch über
+  die Website-Adresse finden. Schließen per ×, „Schließen“, Esc oder Klick auf
+  den Hintergrund; das Fenster folgt den Farben der Site (hell und dunkel).
 - **Zwischenspeicher & Offline:** eine Stunde `Cache-Control`, `Last-Modified`
   aus der jüngsten Änderung und `304 Not Modified` über
   `If-Modified-Since`. Im Offline-Modus bleiben die Feeds erreichbar, liefern

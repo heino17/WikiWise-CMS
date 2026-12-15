@@ -221,7 +221,7 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                         ? (string)$page['lang']
                         : (string)($GLOBALS['WW_CURRENT_LANG'] ?? current_lang());
                     ?>
-                    <a class="theme-toggle feed-toggle" href="<?= e(feed_href('rss', $feedLang)) ?>" type="application/rss+xml" title="<?= e(t('feed_subscribe')) ?>" aria-label="<?= e(t('feed_subscribe')) ?>" target="_blank" rel="noopener">
+                    <a class="theme-toggle feed-toggle" href="<?= e(feed_href('rss', $feedLang)) ?>" type="application/rss+xml" title="<?= e(t('feed_subscribe')) ?>" aria-label="<?= e(t('feed_subscribe')) ?>" aria-haspopup="dialog" data-feed-open target="_blank" rel="noopener">
                         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.7" fill="currentColor" stroke="none"/></svg>
                     </a>
                     <?php endif; ?>
@@ -366,6 +366,9 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
             <button type="button" class="cookie-btn cookie-btn-primary" data-cookie-accept><?= e(t('cookie_accept_all')) ?></button>
         </div>
     </div>
+    <?php endif; ?>
+    <?php if ($feedShown): ?>
+    <?php require ROOT . '/' . theme_path('site', 'feed_dialog'); ?>
     <?php endif; ?>
 <script>
 window.WW_CSRF = <?= json_encode(csrf_token()) ?>;
