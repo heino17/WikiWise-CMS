@@ -939,7 +939,7 @@ return [
     'demo_export_largest' => 'Fichiers les plus volumineux dans data/uploads',
     'demo_export_system_pages' => '%d pages système ne sont pas exportées.',
     'readme_sync' => 'Mettre à jour les pages README',
-    'readme_sync_hint' => 'Récupère README.md et README_features.md depuis le dépôt GitHub (repli sur les fichiers du dossier d’installation), met à jour les pages cms-readme et readme-features et crée les pages manquantes. Titre, langue, statut et menu des pages existantes restent inchangés.',
+    'readme_sync_hint' => 'Récupère README.md et README_features.md (allemand), ainsi que README.en.md et README_features.en.md (anglais), depuis le dépôt GitHub (repli sur les fichiers du dossier d’installation), met à jour les pages cms-readme, readme-features, cms-readme-en et readme-features-en et crée les pages manquantes. Titre, langue, statut et menu des pages existantes restent inchangés.',
     'readme_sync_status_current' => 'à jour',
     'readme_sync_status_stale' => 'mise à jour disponible',
     'readme_sync_status_no_page' => 'page manquante – sera créée',

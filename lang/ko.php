@@ -939,7 +939,7 @@ return [
     'demo_export_largest' => 'data/uploads의 큰 파일',
     'demo_export_system_pages' => '시스템 페이지 %d개는 내보내지 않습니다.',
     'readme_sync' => 'README 페이지 업데이트',
-    'readme_sync_hint' => 'GitHub 저장소에서 README.md와 README_features.md를 가져와(가져올 수 없으면 설치 폴더의 파일 사용) cms-readme와 readme-features 페이지를 업데이트하고 없는 페이지는 새로 만듭니다. 기존 페이지의 제목, 언어, 상태, 메뉴는 유지됩니다.',
+    'readme_sync_hint' => 'GitHub 저장소에서 README.md와 README_features.md(독일어), README.en.md와 README_features.en.md(영어)를 가져와(가져올 수 없으면 설치 폴더의 파일 사용) cms-readme, readme-features, cms-readme-en, readme-features-en 페이지를 업데이트하고 없는 페이지는 새로 만듭니다. 기존 페이지의 제목, 언어, 상태, 메뉴는 유지됩니다.',
     'readme_sync_status_current' => '최신',
     'readme_sync_status_stale' => '업데이트 가능',
     'readme_sync_status_no_page' => '페이지 없음 – 새로 만듭니다',

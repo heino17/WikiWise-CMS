@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.60.0] – 2026-12-16
+
+### Hinzugefügt
+
+- **Englische README-Seiten:** `README.en.md` und `README_features.en.md` übersetzen die deutsche Dokumentation vollständig. Der README-Abgleich (`demo_readme_sync_targets()` in `app/demo.php`) führt jetzt vier Ziele mit fester Sprache: `README.md` → `cms-readme` (Deutsch), `README_features.md` → `readme-features` (Deutsch), `README.en.md` → `cms-readme-en` (Englisch), `README_features.en.md` → `readme-features-en` (Englisch). Fehlende Seiten werden in der zum Ziel gehörenden Sprache angelegt, unabhängig von `default_lang`; vorhandene Seiten behalten Titel, Sprache, Status und Menü. `demo_readme_page_title()` berücksichtigt die Zielsprache.
+- **Link-Umschreibung für beide Sprachen:** `demo_readme_rewrite_links()` kennt `README.en.md` → `cms-readme-en` und `README_features.en.md` → `readme-features-en` zusätzlich zu den deutschen Zielen; Links zwischen deutscher und englischer Fassung landen auf der passenden Seite, übrige `.md`-Dateien weiter auf GitHub. Statusanzeige und Hinweistext (`readme_sync_hint` in allen 8 Sprachen) nennen die vier Dateien und Seiten; Sprachschlüssel unverändert 940 je Sprache.
+- **Dokumentation:** `README.md` und `README_features.md` verweisen auf die englische Fassung und beschreiben den Abgleich mit vier Zielen; Version 1.60.0.
+
 ## [1.59.0] – 2026-12-15
 
 ### Geändert

@@ -332,16 +332,27 @@ function demo_export_preview(): array
 }
 
 /**
- * README-Seiten, die der Demo-Abgleich aktualisiert: Datei im
- * Installationsordner => Slug der Seite. Titel, Sprache, Status und Menue
- * bleiben dabei unangetastet.
+ * README-Seiten, die der Demo-Abgleich aktualisiert: Slug der Seite =>
+ * Datei im Installationsordner und Sprache fuer neu anzulegende Seiten.
+ * Titel, Sprache, Status und Menue vorhandener Seiten bleiben unangetastet.
  */
 function demo_readme_sync_targets(): array
 {
     return [
-        'cms-readme' => 'README.md',
-        'readme-features' => 'README_features.md',
+        'cms-readme' => ['file' => 'README.md', 'lang' => 'de'],
+        'readme-features' => ['file' => 'README_features.md', 'lang' => 'de'],
+        'cms-readme-en' => ['file' => 'README.en.md', 'lang' => 'en'],
+        'readme-features-en' => ['file' => 'README_features.en.md', 'lang' => 'en'],
     ];
+}
+
+/** Dateiname eines Abgleich-Ziels (auch fuer alte String-Eintraege). */
+function demo_readme_target_file(mixed $target): string
+{
+    if (is_array($target)) {
+        return (string)($target['file'] ?? '');
+    }
+    return (string)$target;
 }
 
 /** Pfad einer README-Quelldatei im Installationsordner, sonst NULL. */
@@ -474,8 +485,11 @@ function demo_readme_rewrite_links(string $html, ?array $pages = null): string
         }
     }
     $targets = [];
-    foreach (demo_readme_sync_targets() as $slug => $file) {
-        $targets[strtolower($file)] = (string)$slug;
+    foreach (demo_readme_sync_targets() as $slug => $target) {
+        $file = demo_readme_target_file($target);
+        if ($file !== '') {
+            $targets[strtolower($file)] = (string)$slug;
+        }
     }
     $blobBase = demo_readme_github_blob_base();
 
@@ -548,10 +562,10 @@ function demo_readme_source_html(string $file, ?string &$source = null): ?string
 }
 
 /** Titel fuer eine neu anzulegende README-Seite. */
-function demo_readme_page_title(string $slug): string
+function demo_readme_page_title(string $slug, ?string $lang = null): string
 {
-    $key = $slug === 'readme-features' ? 'readme_sync_page_title_features' : 'readme_sync_page_title_cms';
-    return t($key);
+    $key = str_starts_with($slug, 'readme-features') ? 'readme_sync_page_title_features' : 'readme_sync_page_title_cms';
+    return t($key, $lang);
 }
 
 /**
@@ -563,7 +577,8 @@ function demo_readme_sync_status(): array
 {
     $pages = read_pages();
     $out = [];
-    foreach (demo_readme_sync_targets() as $slug => $file) {
+    foreach (demo_readme_sync_targets() as $slug => $target) {
+        $file = demo_readme_target_file($target);
         $path = demo_readme_source_path($file);
         $page = null;
         if (isset($pages[$slug]) && is_array($pages[$slug])) {
@@ -614,9 +629,9 @@ function demo_readme_sync(): array
     ];
     $pages = read_pages();
     $settings = read_settings();
-    $lang = trim((string)($settings['default_lang'] ?? 'de'));
-    if ($lang === '') {
-        $lang = 'de';
+    $defaultLang = trim((string)($settings['default_lang'] ?? 'de'));
+    if ($defaultLang === '') {
+        $defaultLang = 'de';
     }
     $maxOrder = 0;
     foreach ($pages as $candidate) {
@@ -627,7 +642,10 @@ function demo_readme_sync(): array
     $saved = [];
     $now = now_iso();
 
-    foreach (demo_readme_sync_targets() as $slug => $file) {
+    foreach (demo_readme_sync_targets() as $slug => $target) {
+        $file = demo_readme_target_file($target);
+        $targetLang = is_array($target) ? trim((string)($target['lang'] ?? '')) : '';
+        $lang = $targetLang !== '' ? $targetLang : $defaultLang;
         $html = demo_readme_source_html($file);
         if ($html === null) {
             $result['missing'][] = $file;
@@ -653,7 +671,7 @@ function demo_readme_sync(): array
         }
 
         if ($key === null) {
-            $title = demo_readme_page_title($slug);
+            $title = demo_readme_page_title($slug, $lang);
             $maxOrder++;
             $pages[$slug] = [
                 'title' => $title,
