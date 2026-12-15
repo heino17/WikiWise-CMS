@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.45.1 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.46.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
@@ -39,6 +39,7 @@ Server ist ein Dateikopiervorgang.
 ### ⚙️ Verwalten & Sicherheit
 - 👥 **Rollen & Kontosperre:** **Admin** (alles) und **Editor** (Seiten, Schlagworte, Markdown), sofort wirkende Kontosperre und Schutz des letzten Admins.
 - 🛡️ **Sicherheits-Bereich & Geräteverwaltung:** Anmeldeprotokoll (`/admin/security`), Dashboard-Karte „Sicherheit“, optionales **„Angemeldet bleiben“** (einstellbare Dauer) und **„Alle Geräte abmelden“** für das sofortige Beenden aller Sitzungen.
+- 📈 **Besucherstatistik (cookiefrei):** Seitenaufrufe ohne Cookies, IP-Adressen oder externe Dienste zählen – mit 30-Tage-Verlauf, beliebtesten Seiten, Dashboard-Karte und Schalter unter Einstellungen → Extras.
 - 📬 **Kontakt-Postfach & SMTP:** Filter (Neu/Gelesen/Beantwortet/Spam), Ungelesen-Zähler, direktes Antworten aus dem CMS, Eingangsbestätigung, Löschfrist, CSV-Export und Postfach-Karte im Dashboard; Mailversand über Hoster-SMTP (STARTTLS/SSL) oder PHP `mail()` inkl. Testmail.
 - 🗂️ **Dateiverwaltung & Gesamtgröße:** Upload-Manager für alle Dateien mit Suche und Vorschau (inkl. Audio) sowie Dashboard-Karte zur Gesamtgröße der Installation.
 - 💾 **Sicherung & Demo-Daten:** Server-Snapshots, Daten- und Komplett-Backup als ZIP, Wiederherstellung per Upload und exportierbare Demo-Archive.
@@ -154,7 +155,7 @@ Einstellungen und Uploads. Bequemer geht es unter **Admin → Sicherung**:
 - 🎁 **Demo-Daten**: exportiert die eigene Installation als Demo-Archiv – mit Seiten, Menüs, Titel, Slogan, Logo, Uploads und Aussehen, aber ohne Benutzerkonten. Einspielbar beim ersten Start, im Dashboard oder unter Sicherung; Archive in `demos/` erscheinen dabei als Auswahlliste. Abschaltbar unter **Einstellungen → Extras**, wenn die Seite steht.
 
 Beim Einspielen bleiben Laufzeit- und Zugangsdaten (`ratelimit.json`, `login-log.json`,
-`remember.json`, `preview.json`, `mail.json` und `uploads/.htaccess`) immer unangetastet.
+`remember.json`, `preview.json`, `stats.json`, `mail.json` und `uploads/.htaccess`) immer unangetastet.
 Aktive Dateitypen (PHP, HTML, JavaScript, SVG usw.), unsichere Pfade, Symlinks und
 übergroße Archive werden abgelehnt. Fehlt im Archiv ein `uploads/`-Ordner, bleiben
 die vorhandenen Uploads erhalten.

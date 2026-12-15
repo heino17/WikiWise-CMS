@@ -68,6 +68,7 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
                 <?php if ($wwInboxShow): ?>
                     <a href="<?= e(url('admin/messages')) ?>"><?= e(t('messages')) ?><?php if ($wwInboxUnread > 0): ?> <span class="admin-nav-count"><?= (int)$wwInboxUnread ?></span><?php endif; ?></a>
                 <?php endif; ?>
+                <a href="<?= e(url('admin/stats')) ?>"><?= e(t('stats')) ?></a>
                 <a href="<?= e(url('admin/settings')) ?>"><?= e(t('settings')) ?></a>
                 <a href="<?= e(url('admin/backups')) ?>"><?= e(t('backups')) ?></a>
                 <a href="<?= e(url('admin/security')) ?>"><?= e(t('security')) ?></a>

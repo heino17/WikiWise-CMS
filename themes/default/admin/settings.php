@@ -623,6 +623,15 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             </label>
             <p class="hint"><?= e(t('settings_demo_toggle_hint')) ?></p>
             <p class="hint"><?= e(t('settings_demo_toggle_off_hint')) ?></p>
+            <?php $statsEnabled = !isset($settings['stats_enabled']) || !empty($settings['stats_enabled']); ?>
+            <label class="switch-label settings-stats-toggle">
+                <span><?= e(t('stats')) ?></span>
+                <span class="switch">
+                    <input type="checkbox" name="stats_enabled" id="settings_stats_enabled" value="1" <?= $statsEnabled ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
+            <p class="hint"><?= e(t('stats_enabled_hint')) ?></p>
         </fieldset>
     </section>
 

@@ -112,6 +112,15 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
         </form>
     </div>
 
+    <?php if ($isAdmin): ?>
+        <div class="card card-stats">
+            <div class="card-num"><?= (int)($stats_today ?? 0) ?></div>
+            <div class="card-label"><?= e(t('stats_views_today')) ?></div>
+            <div class="card-meta"><?= e(sprintf(t('stats_dashboard_meta'), (int)($stats_30d ?? 0))) ?></div>
+            <a href="<?= e(url('admin/stats')) ?>"><?= e(t('stats_open')) ?></a>
+        </div>
+    <?php endif; ?>
+
     <?php
     // Sicherheit: Fehlversuche der letzten 24 Stunden, gesperrte Zugaenge und
     // die letzte Anmeldung. Rot eingefaerbt, sobald etwas auffaellig ist.
