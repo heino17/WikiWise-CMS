@@ -7,7 +7,7 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.48.0');
+define('WIKIWISE_VERSION', '1.49.0');
 
 /**
  * Zeitzone übernehmen.
@@ -91,6 +91,8 @@ require APP_DIR . '/gallery.php';
 // Suchmaschinen-Angaben (Beschreibung, canonical, robots.txt) und dauerhafte
 // Weiterleitungen umbenannter Seiten (data/redirects.json).
 require APP_DIR . '/seo.php';
+// RSS-2.0- und Atom-Feeds (/feed.xml, /atom.xml).
+require APP_DIR . '/feed.php';
 // Cookiefreie Besucherstatistik (data/stats.json, kein Backup-Inhalt).
 require APP_DIR . '/stats.php';
 require APP_DIR . '/redirects.php';

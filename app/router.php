@@ -233,6 +233,20 @@ if ($path === '/sitemap.xml') {
     exit;
 }
 
+// RSS-/Atom-Feed: veroeffentlichte Seiten einer Sprache, bei jedem Abruf
+// frisch gebaut. Ausgeschaltet (Einstellungen -> Extras) gibt es die Adressen
+// nicht. Bewusst vor der Offline-Sperre wie die Sitemap – dann bleibt der
+// Feed leer statt 503.
+if ($path === '/feed.xml' || $path === '/atom.xml') {
+    if (!feed_enabled()) {
+        http_response_code(404);
+        render(theme_path('site', '404'), ['settings' => read_settings(), 'menus' => read_menus()], theme_path('site', 'layout'));
+        exit;
+    }
+    feed_send($path === '/atom.xml' ? 'atom' : 'rss');
+    exit;
+}
+
 // Offline-Modus: Frontend fuer Besucher sperren. Admin, Login und
 // Einstellungen bleiben erreichbar; angemeldete Nutzer sehen die Seite
 // weiterhin als Vorschau, damit sie offline gefahrlos bearbeitet werden kann.
@@ -2155,6 +2169,9 @@ function handle_admin_settings_save(): void
     $settings['demo_enabled'] = isset($_POST['demo_enabled']);
     // Besucherstatistik: reine Zaehlung im Frontend, standardmaessig an.
     $settings['stats_enabled'] = isset($_POST['stats_enabled']);
+    // RSS-/Atom-Feed: standardmaessig an; aus heisst, /feed.xml und /atom.xml
+    // gibt es nicht und der Seitenkopf verlinkt sie nicht.
+    $settings['feed_enabled'] = isset($_POST['feed_enabled']);
 
     // Kontaktformular: Schalter, Empfaenger, Texte und Menuepunkte. Die Seite
     // selbst legt contact_sync() an bzw. veroeffentlicht sie.

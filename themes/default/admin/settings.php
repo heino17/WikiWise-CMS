@@ -632,6 +632,15 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 </span>
             </label>
             <p class="hint"><?= e(t('stats_enabled_hint')) ?></p>
+            <?php $feedEnabled = feed_enabled($settings); ?>
+            <label class="switch-label settings-feed-toggle">
+                <span><?= e(t('feed_enabled')) ?></span>
+                <span class="switch">
+                    <input type="checkbox" name="feed_enabled" id="settings_feed_enabled" value="1" <?= $feedEnabled ? 'checked' : '' ?>>
+                    <span class="slider"></span>
+                </span>
+            </label>
+            <p class="hint"><?= e(t('feed_enabled_hint')) ?></p>
         </fieldset>
     </section>
 

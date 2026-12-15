@@ -869,6 +869,8 @@ return [
     'stats_clear_failed' => '통계를 초기화하지 못했습니다.',
     'stats_page_gone' => '삭제된 페이지',
     'stats_enabled_hint' => '쿠키 없는 페이지 조회수 집계(쿠키, IP 주소, 외부 서비스 없음). 끄면 아무것도 집계되지 않으며, 이미 기록된 데이터는 유지됩니다.',
+    'feed_enabled' => 'RSS/Atom 피드',
+    'feed_enabled_hint' => '페이지를 RSS 2.0 및 Atom 피드로 /feed.xml과 /atom.xml에 게시하고 페이지 head에 연결합니다.',
     'stats_open' => '통계 열기',
     'revisions' => '버전',
     'revisions_heading' => '버전: %s',

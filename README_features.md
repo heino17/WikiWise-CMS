@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.48.0
+- **Version:** 1.49.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -417,6 +417,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 ### Tab „Extras“
 - **Cookie-Banner aktivieren:** zeigt Cookie-Flyout und Footer-Button (siehe Abschnitt 16).
 - **Besucherstatistik** (Ein/Aus, Standard: an): schaltet die cookiefreie Zählung der Seitenaufrufe ein oder aus. Ausgeschaltet wird nichts gezählt; bereits aufgezeichnete Werte bleiben erhalten.
+- **RSS-/Atom-Feed** (Ein/Aus, Standard: an): veröffentlicht die Seiten unter `/feed.xml` (RSS 2.0) und `/atom.xml` (Atom 1.0). Ausgeschaltet antworten beide Adressen mit 404, und der Seitenkopf verlinkt sie nicht mehr.
 - **Demo-Daten-Funktion** (Ein/Aus, Standard: an): schaltet Export, Import und die Demo-Bibliothek ab.
   - Ausgeblendet werden die Demo-Karte im Dashboard und der Abschnitt „Demo-Daten“ unter Sicherung.
   - Abgeschaltet wird auch die Bedienung selbst: direkte POSTs an Demo-Export/-Import werden mit dem Hinweis abgelehnt, dass die Funktion aus ist.
@@ -851,6 +852,35 @@ den meisten Crawlern. Zusätzlich lässt sich die Adresse in der Google Search
 Console und bei Bing eintragen. Auf **Seiten** steht unten der Block „Sitemap“
 mit der Adresse, der Zahl der enthaltenen Seiten und der jüngsten Änderung –
 zum Nachsehen, nicht zum Anstoßen.
+
+### RSS- und Atom-Feed
+
+Unter `/feed.xml` (RSS 2.0) und `/atom.xml` (Atom 1.0) gibt es die
+veröffentlichten Seiten als Feed – bei jedem Abruf frisch aus `pages.json`
+gebaut, ohne eigene Datei.
+
+- **Sprache:** Ohne Angabe erscheint die Standardsprache; mit `?lang=en` (bzw.
+  jedem aktiven Sprachkürzel) die Fassung dieser Sprache. Ein unbekanntes
+  Kürzel fällt auf die Standardsprache zurück. Die Feed-Adressen im Seitenkopf
+  zeigen gleich auf die Sprache der gerade geöffneten Seite.
+- **Inhalt:** nur veröffentlichte Seiten dieser Sprache, neueste Änderung
+  zuerst, höchstens 20 Stück (per Filter `feed_limit`, 1–200). Entwürfe,
+  geplante Seiten und Systemseiten wie das Kontaktformular fehlen.
+- **Je Eintrag:** Titel, feste Adresse (Startseite der Standardsprache als
+  `/`), Beschreibung mit demselben Fallback wie im Frontend, Schlagworte,
+  Erstell- und Änderungsdatum sowie der vollständige Inhalt. Relative Adressen
+  in Bildern und Links werden im Feed absolut gemacht, damit Feed-Leser sie
+  öffnen können; Anker, `mailto:` und `tel:` bleiben, wie sie sind.
+- **Kopfdaten:** Der Seitenkopf verlinkt beide Feeds als
+  `<link rel="alternate" type="application/rss+xml">` bzw.
+  `application/atom+xml` – solange der Feed eingeschaltet ist.
+- **Zwischenspeicher & Offline:** eine Stunde `Cache-Control`, `Last-Modified`
+  aus der jüngsten Änderung und `304 Not Modified` über
+  `If-Modified-Since`. Im Offline-Modus bleiben die Feeds erreichbar, liefern
+  aber keine Einträge mehr.
+- **Schalter:** Unter **Einstellungen → Extras** lässt sich der Feed
+  ausschalten; danach antworten `/feed.xml` und `/atom.xml` mit 404 und der
+  Seitenkopf verlinkt sie nicht mehr.
 
 ### Beschreibung je Seite
 

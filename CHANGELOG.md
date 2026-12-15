@@ -7,6 +7,15 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.49.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **RSS- und Atom-Feed:** `app/feed.php` erzeugt bei jedem Abruf `/feed.xml` (RSS 2.0) und `/atom.xml` (Atom 1.0) aus den veröffentlichten Seiten einer Sprache (Standardsprache, mit `?lang=xx` jede aktive Sprache; unbekannte Kürzel fallen auf die Standardsprache zurück). Neueste Änderung zuerst, höchstens 20 Einträge (Filter `feed_limit`), ohne Entwürfe, geplante Seiten und Systemseiten. Je Eintrag: Titel, kanonische Adresse, Beschreibung, Inhalt (relative Bild-/Link-Adressen absolut, `]]>`-sicher in CDATA), Schlagworte, Erstell-/Änderungsdatum.
+- **Feed-Erkennung im Seitenkopf:** `themes/default/site/head_meta.php` verlinkt RSS und Atom passend zur Sprache der Seite (`<link rel="alternate" type="application/rss+xml|application/atom+xml">`), solange der Feed eingeschaltet ist.
+- **Schalter:** Einstellungen → Extras (`feed_enabled`, Standard an); ausgeschaltet antworten beide Feed-Adressen mit 404 und der Kopf verlinkt sie nicht. Neue Sprachschlüssel `feed_enabled` und `feed_enabled_hint` in allen 8 Sprachen (873 eindeutige Schlüssel je Sprache).
+- **Zwischenspeicher:** eine Stunde `Cache-Control`, `Last-Modified` und `304` über `If-Modified-Since`; im Offline-Modus bleiben die Feeds erreichbar, liefern aber leere Feeds.
+
 ## [1.48.0] – 2026-12-15
 
 ### Hinzugefügt
