@@ -19,7 +19,7 @@ $integrityOk = !empty($integrity['ok']);
     </span>
     <span class="integrity-meta"><?= e(sprintf(
         t('integrity_checked'),
-        date('d.m.Y H:i', (int)($integrity['checked_at'] ?? time())),
+        date('d.m.Y H:i:s', (int)($integrity['checked_at'] ?? time())),
         (int)($integrity['total'] ?? 0)
     )) ?></span>
     <?php if (!$integrityOk): ?>
