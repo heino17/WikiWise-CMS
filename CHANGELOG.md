@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.57.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Demo-Export mit Namen, Vorschau und Upload-Filter:** Unter **Sicherung → Demo-Daten** ersetzt ein Formular den bisherigen Ein-Klick-Export (`themes/default/admin/backup.php`, `handle_admin_demo_export()` in `app/router.php`, `app/demo.php`). Das Feld **Demo-Name** ist mit `wikiwise-demo-<theme>` vorbelegt (abgeleitet vom aktiven Theme über `demo_export_default_name()`, bereinigt über `demo_export_sanitize_name()`) und wird Dateiname sowie `name` und `theme` in `demo.json`. Die Vorschau (`demo_export_preview()`) zeigt Theme, Seitenzahl, ausgelassene Systemseiten, Anzahl und Größe der Uploads sowie die fünf größten Dateien unter `data/uploads/` mit Markierung „nicht verwendet“. **Nur verwendete Dateien** ist standardmäßig angehakt: `demo_used_upload_keys()` wertet Seiteninhalte und Einstellungen (`site_logo`, `bg_light`, `bg_dark`) samt Galeriepfaden aus; ohne Häkchen bleiben alle Uploads im Archiv.
+- **README-Abgleich:** Der Knopf **README-Seiten aktualisieren** auf der Sicherungsseite (`POST /admin/backups/readme-sync`, `handle_admin_demo_readme_sync()`, `demo_readme_sync()`/`demo_readme_sync_status()`) liest `README.md` und `README_features.md` aus dem Installationsordner, wandelt sie über den Markdown-Konverter und ersetzt den Inhalt von `cms-readme` und `readme-features`. Titel, Slug, Sprache, Status, Schlagworte und Menü bleiben unverändert; bei Änderungen wird die bisherige Fassung als Version gesichert. Daneben steht der Zustand je Datei („aktuell“, „Aktualisierung verfügbar“, „Datei/Seite fehlt“).
+- **Demo-Auswahl mit Theme und Größe:** `demo_library_list()` liefert zusätzlich `theme`; `demo_choice_label()` zeigt „Name · Theme · Seiten · Größe“ in Installer, Dashboard und Sicherungsseite. Die Texte `demo_contents`/`demo_privacy` beschreiben den neuen Upload-Filter. 19 neue Sprachschlüssel (`demo_export_*`, `demo_choice_option_theme*`, `readme_sync_*`) in allen 8 Sprachen (936 eindeutige Schlüssel je Sprache). Stile `.backup-demo-*`/`.backup-readme-*` in `assets/css/admin.css`; `demos/README.md`, `README.md` und `README_features.md` aktualisiert.
+
 ## [1.56.0] – 2026-12-15
 
 ### Hinzugefügt

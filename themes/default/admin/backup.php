@@ -6,6 +6,8 @@ $zipAvailable = (bool)($zip_available ?? false);
 $snapshotDirReady = (bool)($snapshot_dir_ready ?? false);
 $integrity = is_array($integrity ?? null) ? $integrity : integrity_scan();
 $integrityOk = !empty($integrity['ok']);
+$demoPreview = is_array($demo_preview ?? null) ? $demo_preview : (demo_feature_enabled() ? demo_export_preview() : null);
+$readmeSync = is_array($readme_sync ?? null) ? $readme_sync : (demo_feature_enabled() ? demo_readme_sync_status() : []);
 ?>
 <h1><?= e(t('backups')) ?></h1>
 <p class="hint"><?= e(t('backup_intro')) ?></p>
@@ -130,12 +132,78 @@ $integrityOk = !empty($integrity['ok']);
     <h2><?= e(t('demo_title')) ?></h2>
     <p class="hint"><?= e(t('demo_intro')) ?></p>
 
-    <div class="backup-toolbar">
-        <form method="post" action="<?= e(url('admin/backups/demo-export')) ?>">
+    <div class="backup-toolbar backup-readme-sync">
+        <form method="post" action="<?= e(url('admin/backups/readme-sync')) ?>">
             <?= csrf_field() ?>
+            <button type="submit" class="btn backup-secondary"><?= e(t('readme_sync')) ?></button>
+        </form>
+        <span class="backup-readme-states">
+            <?php foreach ($readmeSync as $item): ?>
+                <?php
+                $hasSource = !empty($item['source_exists']);
+                $hasPage = !empty($item['page_exists']);
+                $isCurrent = $hasSource && $hasPage && !empty($item['up_to_date']);
+                $stateKey = !$hasSource
+                    ? 'readme_sync_status_no_file'
+                    : (!$hasPage
+                        ? 'readme_sync_status_no_page'
+                        : ($isCurrent ? 'readme_sync_status_current' : 'readme_sync_status_stale'));
+                ?>
+                <span class="backup-readme-state<?= $isCurrent ? ' is-ok' : ' is-stale' ?>"><?= e((string)$item['file']) ?> → <?= e((string)$item['slug']) ?>: <?= e(t($stateKey)) ?></span>
+            <?php endforeach; ?>
+        </span>
+    </div>
+    <p class="hint"><?= e(t('readme_sync_hint')) ?></p>
+
+    <?php if (is_array($demoPreview)): ?>
+        <form method="post" action="<?= e(url('admin/backups/demo-export')) ?>" class="backup-upload-form backup-demo-form">
+            <?= csrf_field() ?>
+            <label class="backup-file">
+                <span><?= e(t('demo_export_name')) ?></span>
+                <input type="text" name="name" value="<?= e((string)$demoPreview['name']) ?>" maxlength="80" required>
+            </label>
+            <p class="hint"><?= e(t('demo_export_name_hint')) ?></p>
+            <div class="backup-demo-facts">
+                <span><strong><?= e(t('theme')) ?>:</strong> <?= e((string)$demoPreview['theme']) ?></span>
+                <span><strong><?= e(t('pages')) ?>:</strong> <?= (int)$demoPreview['pages'] ?></span>
+                <span><strong><?= e(t('files_count')) ?>:</strong> <?= (int)$demoPreview['used_files'] ?> / <?= (int)$demoPreview['all_files'] ?></span>
+            </div>
+            <?php if ((int)$demoPreview['system_pages'] > 0): ?>
+                <p class="hint"><?= e(sprintf(t('demo_export_system_pages'), (int)$demoPreview['system_pages'])) ?></p>
+            <?php endif; ?>
+            <?php if (($demoPreview['top'] ?? []) !== []): ?>
+                <div class="backup-demo-top">
+                    <span class="backup-demo-top-title"><?= e(t('demo_export_largest')) ?></span>
+                    <ul>
+                        <?php foreach ($demoPreview['top'] as $topFile): ?>
+                            <li>
+                                <span class="backup-demo-top-name"><?= e((string)$topFile['name']) ?></span>
+                                <?php if (empty($topFile['used'])): ?>
+                                    <span class="backup-demo-top-unused"><?= e(t('demo_export_unused')) ?></span>
+                                <?php endif; ?>
+                                <span class="backup-demo-top-size"><?= e(format_bytes((int)$topFile['bytes'])) ?></span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+            <input type="hidden" name="used_only" value="0">
+            <label class="backup-check">
+                <input type="checkbox" name="used_only" value="1" checked>
+                <span>
+                    <?= e(t('demo_export_used_only')) ?>
+                    <span class="hint"><?= e(sprintf(
+                        t('demo_export_used_summary'),
+                        (int)$demoPreview['used_files'],
+                        (int)$demoPreview['all_files'],
+                        format_bytes((int)$demoPreview['used_bytes']),
+                        format_bytes((int)$demoPreview['all_bytes'])
+                    )) ?></span>
+                </span>
+            </label>
             <button type="submit" <?= $zipAvailable ? '' : 'disabled' ?>><?= e(t('demo_export')) ?></button>
         </form>
-    </div>
+    <?php endif; ?>
     <p class="hint"><?= e(t('demo_contents')) ?></p>
     <p class="hint"><?= e(t('demo_privacy')) ?></p>
 

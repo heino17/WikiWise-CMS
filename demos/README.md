@@ -3,25 +3,29 @@
 Hier liegen die mitgelieferten Demo-Inhalte. Beim Installieren, in der
 Dashboard-Karte „Demo-Inhalte“ und auf der Sicherungsseite erscheinen sie als
 Auswahlliste – man muss die Datei also nicht erst suchen und hochladen.
-Angezeigt wird der Dateiname ohne `.zip`, dazu die Seitenzahl aus der
-`demo.json`.
+Angezeigt wird der Dateiname ohne `.zip`, dazu Theme, Seitenzahl und Größe aus
+der `demo.json`.
 
 ## Eine Demo ablegen
 
-1. In der Zielinstallation **Sicherung → Demo-Daten → „Als Demo exportieren“**.
-2. Die Datei `wikiwise-demo-YYYYmmdd-HHMMSS.zip` hier ablegen und **umbenennen**:
+1. In der Zielinstallation das gewünschte Theme und die Inhalte einstellen.
+2. **Sicherung → Demo-Daten**: Demo-Name steht schon auf `wikiwise-demo-<theme>`.
+   Vor dem Export zeigt die Seite Größe und größte Dateien; **Nur verwendete
+   Dateien** ist standardmäßig angehakt. Der Export lädt `<name>.zip` herunter.
+3. Die Datei unter dem Theme-Namen hier ablegen. Vorgesehen sind:
 
 ```
-demos/handbuch.zip
-demos/verein.zip
-demos/portfolio.zip
+demos/wikiwise-demo-default.zip
+demos/wikiwise-demo-docs.zip
+demos/wikiwise-demo-editorial.zip
+demos/wikiwise-demo-minimal.zip
 ```
 
 Stabile Namen statt Datum: So bleibt erkennbar, welche Fassung gilt, und ein
 Update ersetzt dieselbe Datei, statt eine zweite anzulegen.
 
-3. Kurz prüfen, ob die Demo erkannt wird – die Auswahlliste zeigt den
-   Dateinamen und die Seitenzahl aus der `demo.json` im Archiv:
+4. Kurz prüfen, ob die Demo erkannt wird – die Auswahlliste zeigt den
+   Dateinamen, das Theme, die Seitenzahl und die Größe aus der `demo.json`:
 
 ```
 unzip -p demos/handbuch.zip demo.json
@@ -37,8 +41,9 @@ unzip -p demos/handbuch.zip demo.json
 - **Klein halten.** Ein paar hundert KB bis etwa 2 MB sind ideal. Git behält
   jede Fassung für immer; eine 2-MB-Demo zehnmal neu exportiert sind 20 MB
   Geschichte. Also lieber einmal committen, wenn die Demo fertig ist.
-- **Inhalt prüfen.** Der Export nimmt *alle* Dateien aus `data/uploads/` mit –
-  auch PDFs. Hier darf nichts Vertrauliches hinein.
+- **Inhalt prüfen.** Der Export nimmt standardmäßig nur Uploads mit, die in
+  Seiten oder Einstellungen verwendet werden; ohne Häkchen sind es alle. Hier
+  darf nichts Vertrauliches hinein.
 
 ## Öffentlich abrufbar
 

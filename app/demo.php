@@ -88,6 +88,7 @@ function demo_library_list(): array
             'title' => $title !== '' ? $title : $entry,
             'pages' => (int)($meta['pages'] ?? 0),
             'version' => (string)($meta['version'] ?? ''),
+            'theme' => trim((string)($meta['theme'] ?? '')),
             'bytes' => (int)@filesize($path),
         ];
     }
@@ -181,9 +182,326 @@ function demo_meta_from_dir(string $dir): array|false|null
 }
 
 /**
- * Baut ein Demo-Archiv aus der aktuellen Installation.
+ * Dateiname aus dem Theme ableiten: wikiwise-demo-<theme>.
  */
-function demo_write_zip(string $zipPath, ?string &$error = null): bool
+function demo_export_default_name(string $theme): string
+{
+    $theme = strtolower(trim($theme));
+    $theme = preg_replace('~[^a-z0-9_-]+~', '-', $theme) ?? 'default';
+    $theme = trim($theme, '-_');
+    return 'wikiwise-demo-' . ($theme !== '' ? $theme : 'default');
+}
+
+/**
+ * Demo-Namen bereinigen: erlaubt sind Buchstaben, Ziffern, Punkt, Unterstrich
+ * und Minus (wie bei den Dateinamen im Ordner demos/). Ein angehaengtes
+ * ".zip" wird entfernt; faellt der Name weg, gilt wikiwise-demo-<theme>.
+ */
+function demo_export_sanitize_name(string $name, string $theme = 'default'): string
+{
+    $name = trim($name);
+    $name = preg_replace('~\.zip$~i', '', $name) ?? $name;
+    $name = basename(str_replace('\\', '/', $name));
+    $name = preg_replace('~[^A-Za-z0-9._-]+~', '-', $name) ?? '';
+    $name = preg_replace('~-{2,}~', '-', $name) ?? $name;
+    $name = trim($name, '-._');
+    if (strlen($name) > 80) {
+        $name = substr($name, 0, 80);
+    }
+    $name = rtrim($name, '-._');
+    return $name !== '' ? $name : demo_export_default_name($theme);
+}
+
+/**
+ * Alle Dateien unter data/uploads/ als Pfad relativ zu uploads/ => Bytes.
+ * Dotfiles und Symlinks bleiben draussen, genau wie beim Demo-Export.
+ *
+ * @return array<string,array{bytes:int}>
+ */
+function demo_upload_files(): array
+{
+    $base = DATA_DIR . '/uploads';
+    if (!is_dir($base)) {
+        return [];
+    }
+    $files = [];
+    $walk = static function (string $dir, string $prefix) use (&$walk, &$files): void {
+        foreach (scandir($dir) ?: [] as $entry) {
+            if ($entry === '' || $entry[0] === '.') {
+                continue;
+            }
+            $path = $dir . '/' . $entry;
+            if (is_link($path)) {
+                continue;
+            }
+            $rel = $prefix === '' ? $entry : ($prefix . '/' . $entry);
+            if (is_dir($path)) {
+                $walk($path, $rel);
+                continue;
+            }
+            if (is_file($path)) {
+                $files[$rel] = ['bytes' => (int)filesize($path)];
+            }
+        }
+    };
+    $walk($base, '');
+    return $files;
+}
+
+/**
+ * Uploads, auf die die uebergebenen Seiten oder die Bild-Einstellungen
+ * verweisen (Pfade relativ zu data/uploads/).
+ *
+ * @return array<int,string>
+ */
+function demo_used_upload_keys(array $pages, array $settings): array
+{
+    $used = [];
+    foreach ($pages as $page) {
+        if (!is_array($page)) {
+            continue;
+        }
+        $content = (string)($page['content'] ?? '');
+        if ($content === '' || stripos($content, 'data/uploads/') === false) {
+            continue;
+        }
+        if (preg_match_all('~data/uploads/([^"\'\\s<>)?#\\\\]+)~i', $content, $m)) {
+            foreach ($m[1] as $raw) {
+                $key = upload_usage_key_from_path((string)$raw);
+                if ($key !== '') {
+                    $used[$key] = true;
+                }
+            }
+        }
+    }
+    foreach (['site_logo', 'bg_light', 'bg_dark'] as $field) {
+        $key = upload_usage_key_from_path(trim((string)($settings[$field] ?? '')));
+        if ($key !== '') {
+            $used[$key] = true;
+        }
+    }
+    return array_keys($used);
+}
+
+/**
+ * Vorschau fuer den Demo-Export: Theme, Seitenzahl, Dateigroessen und die
+ * groessten Uploads, damit man vor dem Export sieht, was im Archiv landet.
+ */
+function demo_export_preview(): array
+{
+    $settings = read_settings();
+    $rawPages = read_pages();
+    $pages = [];
+    foreach ($rawPages as $slug => $page) {
+        if (!is_array($page)) {
+            continue;
+        }
+        if ((string)($page['system'] ?? '') !== '') {
+            continue;
+        }
+        $pages[(string)$slug] = $page;
+    }
+
+    $theme = active_theme();
+    $allFiles = demo_upload_files();
+    $usedKeys = array_flip(demo_used_upload_keys($pages, $settings));
+    $usedFiles = array_intersect_key($allFiles, $usedKeys);
+
+    $sorted = $allFiles;
+    uasort($sorted, static fn(array $a, array $b): int => $b['bytes'] <=> $a['bytes']);
+    $top = [];
+    foreach (array_slice($sorted, 0, 5, true) as $rel => $info) {
+        $top[] = [
+            'name' => (string)$rel,
+            'bytes' => (int)$info['bytes'],
+            'used' => isset($usedKeys[$rel]),
+        ];
+    }
+
+    return [
+        'name' => demo_export_default_name($theme),
+        'theme' => $theme,
+        'pages' => count($pages),
+        'system_pages' => max(0, count($rawPages) - count($pages)),
+        'used_files' => count($usedFiles),
+        'used_bytes' => array_sum(array_column($usedFiles, 'bytes')),
+        'all_files' => count($allFiles),
+        'all_bytes' => array_sum(array_column($allFiles, 'bytes')),
+        'top' => $top,
+    ];
+}
+
+/**
+ * README-Seiten, die der Demo-Abgleich aktualisiert: Datei im
+ * Installationsordner => Slug der Seite. Titel, Sprache, Status und Menue
+ * bleiben dabei unangetastet.
+ */
+function demo_readme_sync_targets(): array
+{
+    return [
+        'cms-readme' => 'README.md',
+        'readme-features' => 'README_features.md',
+    ];
+}
+
+/** Pfad einer README-Quelldatei im Installationsordner, sonst NULL. */
+function demo_readme_source_path(string $file): ?string
+{
+    $path = ROOT . '/' . $file;
+    return (is_file($path) && is_readable($path)) ? $path : null;
+}
+
+/** README-Markdown in HTML wandeln; NULL bei fehlender/unlesbarer Datei. */
+function demo_readme_source_html(string $file): ?string
+{
+    $path = demo_readme_source_path($file);
+    if ($path === null) {
+        return null;
+    }
+    $limit = 2 * 1024 * 1024;
+    $raw = @file_get_contents($path, false, null, 0, $limit + 1);
+    if (!is_string($raw) || strlen($raw) > $limit) {
+        return null;
+    }
+    $text = ww_markdown_normalize_text($raw);
+    if ($text === null || strpos($text, "\0") !== false) {
+        return null;
+    }
+    $html = ww_markdown_to_html($text);
+    return $html !== '' ? $html : null;
+}
+
+/**
+ * Zustand der README-Seiten fuer die Anzeige (Datei da, Seite da, aktuell?).
+ * Fuer die Anzeige wird nur der Zeitstempel verglichen; beim Klick zaehlt
+ * der tatsaechliche Inhalt.
+ */
+function demo_readme_sync_status(): array
+{
+    $pages = read_pages();
+    $out = [];
+    foreach (demo_readme_sync_targets() as $slug => $file) {
+        $path = demo_readme_source_path($file);
+        $page = null;
+        if (isset($pages[$slug]) && is_array($pages[$slug])) {
+            $page = $pages[$slug];
+        } else {
+            foreach ($pages as $key => $candidate) {
+                if (is_array($candidate) && (string)($candidate['slug'] ?? $key) === $slug) {
+                    $page = $candidate;
+                    break;
+                }
+            }
+        }
+        $sourceTime = ($path !== null) ? (int)@filemtime($path) : 0;
+        $updated = $page !== null ? strtotime((string)($page['updated'] ?? '')) : 0;
+        $out[] = [
+            'slug' => $slug,
+            'file' => $file,
+            'source_exists' => $path !== null,
+            'page_exists' => $page !== null,
+            'up_to_date' => $path !== null && $page !== null && $updated > 0 && $sourceTime <= $updated,
+        ];
+    }
+    return $out;
+}
+
+/**
+ * README-Seiten aus den Dateien im Installationsordner aktualisieren.
+ *
+ * Rueckgabe: ok, updated, unchanged, missing (Dateien/Seiten), errors.
+ */
+function demo_readme_sync(): array
+{
+    $result = [
+        'ok' => true,
+        'updated' => [],
+        'unchanged' => [],
+        'missing' => [],
+        'errors' => [],
+    ];
+    $pages = read_pages();
+    $saved = [];
+    $now = now_iso();
+
+    foreach (demo_readme_sync_targets() as $slug => $file) {
+        $path = demo_readme_source_path($file);
+        if ($path === null) {
+            $result['missing'][] = $file;
+            continue;
+        }
+        $html = demo_readme_source_html($file);
+        if ($html === null) {
+            $result['errors'][] = $file;
+            continue;
+        }
+
+        $key = null;
+        if (isset($pages[$slug]) && is_array($pages[$slug])) {
+            $key = $slug;
+        } else {
+            foreach ($pages as $candidateKey => $candidate) {
+                if (is_array($candidate) && (string)($candidate['slug'] ?? $candidateKey) === $slug) {
+                    $key = (string)$candidateKey;
+                    break;
+                }
+            }
+        }
+        if ($key === null) {
+            $result['missing'][] = $slug;
+            continue;
+        }
+
+        $existing = $pages[$key];
+        $newContent = sanitize_page_html($html);
+        if ($newContent === '') {
+            $result['errors'][] = $file;
+            continue;
+        }
+        if ($newContent === (string)($existing['content'] ?? '')) {
+            $result['unchanged'][] = $slug;
+            continue;
+        }
+
+        $updatedPage = $existing;
+        $updatedPage['content'] = $newContent;
+        $updatedPage['updated'] = $now;
+        $pages[$key] = $updatedPage;
+        $saved[] = ['key' => $key, 'old' => $existing];
+        $result['updated'][] = $slug;
+    }
+
+    if ($saved !== [] && !write_pages($pages)) {
+        $result['ok'] = false;
+        $result['errors'][] = t('save_failed');
+        $result['updated'] = [];
+        return $result;
+    }
+
+    foreach ($saved as $entry) {
+        $key = (string)$entry['key'];
+        $page = $pages[$key] ?? null;
+        if (!is_array($page)) {
+            continue;
+        }
+        if (function_exists('revisions_changed') && revisions_changed((array)$entry['old'], $page)) {
+            revisions_record($key, (array)$entry['old']);
+        }
+        do_action('page_saved', $key, $page);
+    }
+
+    return $result;
+}
+
+/**
+ * Baut ein Demo-Archiv aus der aktuellen Installation.
+ *
+ * $options:
+ * - name      Demo-Name (Dateiname ohne .zip, steht auch in demo.json)
+ * - used_only nur Uploads aufnehmen, auf die Seiten oder Einstellungen
+ *             verweisen (Standard an; sonst alle Dateien aus data/uploads)
+ */
+function demo_write_zip(string $zipPath, ?string &$error = null, array $options = []): bool
 {
     $error = null;
     if (!backup_zip_available()) {
@@ -203,6 +521,10 @@ function demo_write_zip(string $zipPath, ?string &$error = null): bool
         return false;
     }
     $settings = read_settings();
+    $theme = active_theme();
+    $demoName = demo_export_sanitize_name((string)($options['name'] ?? ''), $theme);
+    $usedOnly = !array_key_exists('used_only', $options) || (bool)$options['used_only'];
+    $usedKeys = $usedOnly ? array_flip(demo_used_upload_keys($pages, $settings)) : [];
 
     $zip = new ZipArchive();
     if (@$zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
@@ -221,6 +543,8 @@ function demo_write_zip(string $zipPath, ?string &$error = null): bool
         'kind' => 'demo',
         'format' => WW_DEMO_FORMAT,
         'title' => (string)($settings['site_title'] ?? 'WikiWise CMS'),
+        'name' => $demoName,
+        'theme' => $theme,
         'version' => defined('WIKIWISE_VERSION') ? (string)WIKIWISE_VERSION : '',
         'generated' => now_iso(),
         'default_lang' => (string)($settings['default_lang'] ?? 'de'),
@@ -250,10 +574,11 @@ function demo_write_zip(string $zipPath, ?string &$error = null): bool
         }
     }
 
-    // Uploads komplett (inkl. Unterordner wie gallery/), aber ohne .htaccess und Dotfiles.
+    // Uploads (inkl. Unterordner wie gallery/), aber ohne .htaccess und Dotfiles.
+    // Mit used_only bleiben unverwendete Dateien draussen.
     $uploads = DATA_DIR . '/uploads';
     if (is_dir($uploads)) {
-        $walkUploads = static function (string $dir, string $relPrefix) use (&$walkUploads, $zip, $zipPath, &$error): bool {
+        $walkUploads = static function (string $dir, string $relPrefix) use (&$walkUploads, $zip, $zipPath, &$error, $usedOnly, $usedKeys): bool {
             $entries = scandir($dir) ?: [];
             foreach ($entries as $entry) {
                 if ($entry === '' || $entry[0] === '.') {
@@ -271,6 +596,9 @@ function demo_write_zip(string $zipPath, ?string &$error = null): bool
                     continue;
                 }
                 if (!is_file($path)) {
+                    continue;
+                }
+                if ($usedOnly && !isset($usedKeys[$rel])) {
                     continue;
                 }
                 if (!$zip->addFile($path, 'uploads/' . $rel)) {
@@ -365,6 +693,12 @@ function demo_feature_guard(): bool
 function demo_choice_label(array $demo): string
 {
     $pages = (int)($demo['pages'] ?? 0);
+    $theme = trim((string)($demo['theme'] ?? ''));
+    $bytes = (int)($demo['bytes'] ?? 0);
+    if ($theme !== '' && $bytes > 0) {
+        $key = $pages === 1 ? 'demo_choice_option_theme_one' : 'demo_choice_option_theme';
+        return sprintf(t($key), (string)($demo['name'] ?? ''), $theme, $pages, format_bytes($bytes));
+    }
     $key = $pages === 1 ? 'demo_choice_option_one' : 'demo_choice_option';
     return sprintf(t($key), (string)($demo['name'] ?? ''), $pages);
 }
