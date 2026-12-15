@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.53.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Plugin-Verwaltung unter Einstellungen → Plugins:** Neuer Tab in `themes/default/admin/settings.php` mit einer Schalter-Liste aller gefundenen Plugins (`plugins/*/plugin.php`), Name und Beschreibung aus optionaler `plugins/<name>/plugin.json` (auch mehrsprachig, ohne Datei Ordnername). Die Schalter werden in `settings.json` unter `plugins` gespeichert; fehlende Einträge gelten als an, ausgeschaltete Plugins werden beim Start nicht mehr geladen (`app/plugins.php`: `plugin_enabled()`, `plugin_catalog()`, `plugin_load_all()`, Aufruf aus `app/bootstrap.php`). Neue Stile `.settings-plugins-*` in `assets/css/admin.css`. 4 neue Sprachschlüssel `settings_tab_plugins`, `settings_plugins_legend`, `settings_plugins_hint`, `settings_plugins_empty` in allen 8 Sprachen (890 eindeutige Schlüssel je Sprache).
+
+### Geändert
+
+- **Beispiel-Plugin `hello`:** Footer-Zusatz heißt jetzt „Powered by OpenCode & Freecode“; Beschreibung in `plugins/hello/plugin.json` für alle 8 Sprachen ergänzt.
+
 ## [1.52.0] – 2026-12-15
 
 ### Hinzugefügt

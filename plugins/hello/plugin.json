@@ -1,0 +1,13 @@
+{
+    "name": "Hello",
+    "description": {
+        "de": "Beispiel-Plugin: hängt „Powered by OpenCode & Freecode“ an die Fußzeile an und schreibt beim Speichern einer Seite einen Eintrag ins Server-Protokoll.",
+        "en": "Example plugin: appends “Powered by OpenCode & Freecode” to the footer and writes a log entry to the server log when a page is saved.",
+        "ru": "Пример плагина: добавляет «Powered by OpenCode & Freecode» в подвал сайта и записывает строку в журнал сервера при сохранении страницы.",
+        "es": "Plugin de ejemplo: añade «Powered by OpenCode & Freecode» al pie de página y escribe una entrada en el registro del servidor al guardar una página.",
+        "fr": "Plugin d’exemple : ajoute « Powered by OpenCode & Freecode » au pied de page et écrit une entrée dans le journal du serveur lors de l’enregistrement d’une page.",
+        "ja": "サンプルプラグイン：フッターに「Powered by OpenCode & Freecode」を追加し、ページ保存時にサーバーログへ記録します。",
+        "ko": "예제 플러그인: 바닥글에 “Powered by OpenCode & Freecode”를 추가하고 페이지를 저장할 때 서버 로그에 기록합니다.",
+        "zh-CN": "示例插件：在页脚追加“Powered by OpenCode & Freecode”，并在保存页面时写入服务器日志。"
+    }
+}

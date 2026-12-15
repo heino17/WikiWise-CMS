@@ -2175,6 +2175,20 @@ function handle_admin_settings_save(): void
     // RSS-/Atom-Feed: standardmaessig an; aus heisst, /feed.xml und /atom.xml
     // gibt es nicht und der Seitenkopf verlinkt sie nicht.
     $settings['feed_enabled'] = isset($_POST['feed_enabled']);
+    // Plugins: je Plugin ein Schalter (Einstellungen → Plugins). Fehlt die
+    // Checkbox, wird das Plugin beim naechsten Start nicht geladen; neue
+    // Plugins ohne Eintrag bleiben standardmaessig an (plugin_enabled()).
+    if (function_exists('plugin_catalog')) {
+        $postedPlugins = $_POST['plugins'] ?? [];
+        if (!is_array($postedPlugins)) {
+            $postedPlugins = [];
+        }
+        $pluginStates = [];
+        foreach (array_keys(plugin_catalog()) as $pluginSlug) {
+            $pluginStates[$pluginSlug] = !empty($postedPlugins[$pluginSlug]);
+        }
+        $settings['plugins'] = $pluginStates;
+    }
 
     // Kontaktformular: Schalter, Empfaenger, Texte und Menuepunkte. Die Seite
     // selbst legt contact_sync() an bzw. veroeffentlicht sie.

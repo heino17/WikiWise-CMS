@@ -1,6 +1,21 @@
 # Plugins
 
-Jeder Unterordner mit einer `plugin.php` wird automatisch geladen.
+Jeder Unterordner mit einer `plugin.php` ist ein Plugin. Unter Einstellungen → Plugins
+lässt sich jedes Plugin einzeln ein- und ausschalten (Standard: an). Ausgeschaltete
+Plugins werden beim Start nicht geladen; ihre Dateien und Schalter bleiben erhalten.
+
+Optional kann `plugin.json` im Plugin-Ordner Name und Beschreibung für die Liste liefern,
+als einfacher Text oder je Sprache:
+
+```json
+{
+    "name": "Hello",
+    "description": {
+        "de": "Beschreibung auf Deutsch",
+        "en": "Description in English"
+    }
+}
+```
 
 Verfügbare Hooks (Actions):
 - page_saved($slug, $page)
@@ -25,4 +40,4 @@ anpassen oder einzelne Features abschalten.
 (PHP, HTML, JavaScript, SVG und ähnliches) bleiben standardmässig gesperrt, damit
 aus dem öffentlichen Upload-Ordner kein Code ausgefuehrt werden kann.
 
-Das Beispiel-Plugin `hello` haengt an `site_footer_text` die Zeile „Powered by OpenCode“ an.
+Das Beispiel-Plugin `hello` hängt an `site_footer_text` die Zeile „Powered by OpenCode & Freecode“ an.

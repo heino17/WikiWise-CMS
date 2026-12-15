@@ -7,7 +7,7 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.52.0');
+define('WIKIWISE_VERSION', '1.53.0');
 
 /**
  * Zeitzone übernehmen.
@@ -103,14 +103,10 @@ require APP_DIR . '/i18n.php';
 require APP_DIR . '/mailer.php';
 require APP_DIR . '/contact.php';
 require APP_DIR . '/hooks.php';
+require APP_DIR . '/plugins.php';
 
-// Load plugins
-$pluginDir = ROOT . '/plugins';
-if (is_dir($pluginDir)) {
-    foreach (glob($pluginDir . '/*/plugin.php') ?: [] as $pluginFile) {
-        require $pluginFile;
-    }
-}
+// Nur aktive Plugins laden (Schalter unter Einstellungen → Plugins).
+plugin_load_all();
 
 // Widerrufene Sitzungen sofort beenden, danach ggf. per Remember-Me-Cookie
 // eine gueltige Sitzung wiederherstellen.
