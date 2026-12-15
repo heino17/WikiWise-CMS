@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.44.0] – 2026-12-15
+
+### Geändert
+
+- **Automatischer Datei-Upload in `/admin/files`:** Sobald im Datei-Dialog Dateien ausgewählt oder per Drag & Drop auf die Dropzone gezogen werden, schickt das Formular sie sofort selbst ab (`themes/default/admin/files.php`, `data-files-upload-form` inkl. Doppel-Absende-Schutz); der „Dateien hochladen“-Button bleibt als Fallback ohne JavaScript erhalten.
+
 ## [1.43.1] – 2026-12-15
 
 ### Geändert
