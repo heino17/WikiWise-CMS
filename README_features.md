@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.49.0
+- **Version:** 1.50.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -874,6 +874,11 @@ gebaut, ohne eigene Datei.
 - **Kopfdaten:** Der Seitenkopf verlinkt beide Feeds als
   `<link rel="alternate" type="application/rss+xml">` bzw.
   `application/atom+xml` – solange der Feed eingeschaltet ist.
+- **RSS-Knopf im Kopf:** In allen vier Themes steht in der Werkzeugleiste ein
+  kleiner Feed-Knopf (📡-Symbol) mit dem Titel „RSS-Feed abonnieren“. Er öffnet
+  `/feed.xml` in der Sprache der gerade geöffneten Seite in einem neuen Tab;
+  Feed-Leser und Mailprogramme erkennen die Adresse daran. Ausgeschalteter Feed
+  oder Offline-Modus blenden den Knopf aus.
 - **Zwischenspeicher & Offline:** eine Stunde `Cache-Control`, `Last-Modified`
   aus der jüngsten Änderung und `304 Not Modified` über
   `If-Modified-Since`. Im Offline-Modus bleiben die Feeds erreichbar, liefern
@@ -888,6 +893,11 @@ Im Seiten-Editor steht unter den Schlagworten das Feld **Beschreibung**. Es
 erscheint bei Google unter dem Titel und beim Teilen in Chats. Gespeichert
 werden bis zu 300 Zeichen, der Zähler darunter zeigt den Stand („x von 155
 Zeichen“) – rund 155 Zeichen passen in eine Suchergebnis-Zeile.
+
+Der ganze Block (Feld, Hinweis und SERP-Vorschau) ist **standardmäßig
+zugeklappt**, damit der Editor übersichtlich bleibt. Ein Klick auf die
+Kopfzeile „Meta-Beschreibung für Suchmaschinen“ öffnet ihn; ist bereits eine
+Beschreibung gesetzt, steht ihre Zeichenzahl als kleine Marke daneben.
 
 Bleibt das Feld leer, nimmt die Seite automatisch ihren **Textanfang** (155
 Zeichen, an der Wortgrenze gekürzt, mit „…“). Gibt es auch keinen Text, greift

@@ -871,6 +871,7 @@ return [
     'stats_enabled_hint' => 'Comptage des vues de page sans cookies (sans cookies, sans adresses IP, sans services externes). Lorsqu’il est désactivé, rien n’est compté ; les données déjà enregistrées sont conservées.',
     'feed_enabled' => 'Flux RSS/Atom',
     'feed_enabled_hint' => 'Publie les pages sous forme de flux RSS 2.0 et Atom sur /feed.xml et /atom.xml et relie les deux dans l’en-tête de la page.',
+    'feed_subscribe' => 'S’abonner au flux RSS',
     'stats_open' => 'Ouvrir les statistiques',
     'revisions' => 'Versions',
     'revisions_heading' => 'Versions : %s',

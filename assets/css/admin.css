@@ -699,6 +699,38 @@ input[type="checkbox"], input[type="radio"] { width: auto; padding: 0; }
     font: inherit;
 }
 
+/* Beschreibung im Editor: standardmaessig zugeklappt, damit der Editor ruhig
+   bleibt. Der Zaehler steht als kleine Marke in der Kopfzeile, sobald eine
+   Beschreibung gesetzt ist. */
+.description-details {
+    padding: .65rem 1rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 6px;
+    background: var(--bg-secondary, #fff);
+}
+.description-details > summary {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+    font-weight: 600;
+    cursor: pointer;
+}
+.description-details > summary::before {
+    content: '▸';
+    display: inline-block;
+    width: 1em;
+    color: var(--text-muted, #8b7355);
+    transition: transform .15s ease;
+}
+.description-details[open] > summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+    .description-details > summary::before { transition: none; }
+}
+.description-details[open] > summary { margin-bottom: .65rem; }
+.description-details-body { min-width: 0; }
+.description-summary-badge[hidden] { display: none; }
+
 /* SERP-Vorschau im Seiten-Editor: zeigt Titel, Adresse und Beschreibung so,
    wie sie untereinander in der Google-Suche stehen. Immer hell, damit die
    Vorschau dem Suchergebnis entspricht – auch im dunklen Admin. */

@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.50.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **RSS-Knopf in der Werkzeugleiste:** Alle vier Site-Themes (`themes/default|docs|editorial|minimal/site/layout.php`) zeigen bei aktivem Feed einen Feed-Knopf mit dem Symbol und dem Titel „RSS-Feed abonnieren“. Er öffnet `/feed.xml` in der Sprache der gerade geöffneten Seite (`?lang=…` bei abweichender Sprache); ausgeschalteter Feed und Offline-Modus blenden ihn aus. Neuer Sprachschlüssel `feed_subscribe` in allen 8 Sprachen (874 eindeutige Schlüssel je Sprache), Stil `.feed-toggle` in `assets/css/site.css`.
+- **Beschreibung im Seiten-Editor klappbar:** Der komplette Block `description-field-row` (Feld, Hinweis und SERP-Vorschau, `themes/default/admin/page_form.php`) ist jetzt ein `<details>` und standardmäßig geschlossen. Ein Klick auf „Meta-Beschreibung für Suchmaschinen“ öffnet ihn; bei gesetzter Beschreibung zeigt die Kopfzeile die Zeichenzahl als Marke. Aufklapp-Pfeil und Stile (`.description-details`, `.description-summary-badge`) in `assets/css/admin.css` (Pfeildrehung entfällt bei `prefers-reduced-motion`).
+
 ## [1.49.0] – 2026-12-15
 
 ### Hinzugefügt
