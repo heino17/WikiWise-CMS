@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.44.0
+- **Version:** 1.45.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -290,7 +290,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
   - Wird in einen bereits vorhandenen Tag umbenannt, werden beide **ohne Doppelte zusammengeführt**.
   - Alle betroffenen Seiten werden aktualisiert (`updated`-Zeitstempel).
 - **Entfernen** löscht den Tag von **allen** Seiten (Bestätigungsdialog mit Anzahl).
-- Tags auf einer Seite sind Links ins Frontend: `/fluss?tag=…` (Fluss gefiltert).
+- Tags auf einer Seite sind Links ins Frontend: `/fluss?tag=…&from=<seiten-slug>` (Fluss gefiltert, mit Rücksprung zur Seite). Sind Schlagworte oder der Fluss unter Einstellungen → Darstellung ausgeschaltet, verschwinden die Links im Frontend; die Admin-Verwaltung bleibt unverändert.
 - Grenzen: max. 50 Zeichen je Tag, max. 30 Tags je Seite; Trenner sind Komma, Semikolon und Zeilenumbruch.
 
 ---
@@ -370,6 +370,10 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 | **Beim ersten Besuch geöffnet** | Standard-Zustand für Besucher ohne gespeicherte Wahl; Phone startet immer eingeklappt. |
 | **Nach-oben-Knopf anzeigen** | Runder Pfeil unten rechts im Frontend mit Fortschrittsring; erscheint erst nach dem Scrollen (Standard: an). |
 | **Suche im Frontend** | Suchfeld im Kopfbereich und die Suchseite `/suche` bzw. `/search`; ausgeschaltet ist beides 404 (Standard: aus). |
+| **Hell/Dunkel-Umschalter** | Zeigt den Sonne-/Mond-Knopf in der Werkzeugleiste (Standard: an). Ausgeblendet verschwindet nur der Knopf – gespeicherte Einstellungen und direkte Links funktionieren weiter. |
+| **Farbwelt-Umschalter** | Zeigt den 🎨-Knopf in der Werkzeugleiste (Standard: an). Ausgeblendet bleibt die gewählte Farbwelt erhalten. |
+| **Fluss im Frontend** | Zeigt den Fluss-Knopf im Kopf und die Seite `/fluss`; ausgeschaltet ist `/fluss` 404 und Schlagworte werden im Frontend ausgeblendet (Standard: an). |
+| **Schlagworte im Frontend** | Zeigt Schlagwort-Links unter Seiten/Kontakt/Suchtreffern und den Filter im Fluss. Im Admin bleiben Schlagworte immer bearbeitbar. Ohne Fluss ausgegraut und wirkungslos (Standard: an). |
 | **Theme** | Auswahl aller Ordner unter `themes/`. |
 
 ### Tab „Farben / Hintergrund“
@@ -436,9 +440,10 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 - Zeigt **alle veröffentlichten Seiten der aktuellen Sprache** hintereinander.
 - Reihenfolge = **Seitenbaum** (Eltern vor Kindern, Geschwister nach `order`).
-- **Schlagwortfilter** über Dropdown (alle Tags der Sprache); URL: `/fluss?tag=…`.
+- **Schalter:** Einstellungen → Darstellung → „Fluss im Frontend“ (Standard: an). Ausgeschaltet antwortet `/fluss` mit 404 und Schlagworte verschwinden im Frontend.
+- **Schlagwortfilter** über Dropdown (alle Tags der Sprache, nur bei eingeschalteten Schlagworten); URL: `/fluss?tag=…`.
 - **Drucken**-Button (`window.print()`).
-- **Rücksprung:** Wird der Fluss von einer Seite geöffnet, merkt sich `from` die Ausgangsseite; der Fluss-Button führt zurück.
+- **Fluss verlassen:** Knopf im Fluss-Kopf führt zurück auf die Seite, von der das Schlagwort angeklickt wurde (`from` an den Tag-Links); ohne `from` zur Startseite der aktuellen Sprache. Der Fluss-Button im Kopf schließt ebenfalls über `from`.
 - **Sprachwechsel** bleibt im Fluss und nimmt den Tag-Filter mit, sofern der Tag in der Zielsprache existiert.
 - Leerzustände: „Keine Seiten vorhanden“ bzw. „Keine Seite trägt dieses Schlagwort“.
 
@@ -458,6 +463,7 @@ Ein „Zum Inhalt springen“-Link ist der erste Tab-Stopp; Details unter [Barri
   - **Sprachumschalter** (Dropdown, nur bei >1 aktiver Sprache und aktivierter Option),
   - **Admin-Link** (nur angemeldet),
   - **Griff** zum Ein-/Ausklappen der Werkzeugleiste (Desktop standardmäßig offen, Phone zu; Zustand wird pro Breite gespeichert).
+- **Schalter:** Hell/Dunkel, Farbwelt, Fluss und Schlagworte lassen sich unter Einstellungen → Darstellung einzeln abschalten (Standard: an). Sind alle Werkzeuge aus (und keine Sprachwahl sichtbar), entfallen Werkzeugleiste und Griff ganz; der Admin-Link bleibt angemeldet sichtbar.
 
 ### Suche
 - **Schalter:** Einstellungen → Darstellung → „Suche im Frontend“ (Standard: aus). Ohne Schalter gibt es weder Suchfeld noch Suchseite.

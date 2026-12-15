@@ -559,6 +559,39 @@ function page_has_tag(array $page, string $tag): bool
     return false;
 }
 
+/**
+ * Ist der Fluss im Frontend eingeschaltet? Ohne den Schalter gibt es weder
+ * den Knopf im Kopf noch die Seite /fluss (404).
+ */
+function river_enabled(?array $settings = null): bool
+{
+    $settings = $settings ?? read_settings();
+    return !isset($settings['river_enabled']) || !empty($settings['river_enabled']);
+}
+
+/**
+ * Sind Schlagworte im Frontend sichtbar? Sie haengen am Fluss: Ist der Fluss
+ * aus, verschwinden auch die Schlagwort-Links und der Filter.
+ */
+function frontend_tags_enabled(?array $settings = null): bool
+{
+    $settings = $settings ?? read_settings();
+    return river_enabled($settings) && (!isset($settings['tags_enabled']) || !empty($settings['tags_enabled']));
+}
+
+/**
+ * Link zum Fluss, gefiltert nach einem Schlagwort. $fromSlug merkt sich die
+ * Seite, von der der Klick kam – „Fluss verlassen“ springt dorthin zurueck.
+ */
+function tag_river_url(string $tag, string $fromSlug = ''): string
+{
+    $query = ['tag' => $tag];
+    if ($fromSlug !== '') {
+        $query['from'] = $fromSlug;
+    }
+    return url('fluss?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986));
+}
+
 function normalize_page(array $p): array
 {
     if (!isset($p['show_in_header'])) {

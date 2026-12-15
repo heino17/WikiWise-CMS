@@ -64,11 +64,11 @@ usort($childCards, static fn(array $a, array $b): int => $a['order'] <=> $b['ord
         <h1><?= e($page['title'] ?? '') ?></h1>
     <?php endif; ?>
 
-    <?php $pageTags = normalize_tags($page['tags'] ?? []); ?>
+    <?php $pageTags = frontend_tags_enabled(isset($settings) && is_array($settings) ? $settings : null) ? normalize_tags($page['tags'] ?? []) : []; ?>
     <?php if ($pageTags): ?>
         <div class="page-tags">
             <?php foreach ($pageTags as $tag): ?>
-                <a class="page-tag" href="<?= e(url('fluss?tag=' . urlencode($tag))) ?>" title="<?= e(t('tag_open')) ?>"><?= e($tag) ?></a>
+                <a class="page-tag" href="<?= e(tag_river_url($tag, (string)($page['slug'] ?? ''))) ?>" title="<?= e(t('tag_open')) ?>"><?= e($tag) ?></a>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>

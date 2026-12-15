@@ -9,6 +9,7 @@ $searchResults = isset($searchResults) && is_array($searchResults) ? $searchResu
 $searchTotal = (int)($searchTotal ?? 0);
 $searchOtherHits = isset($searchOtherHits) && is_array($searchOtherHits) ? $searchOtherHits : [];
 $searchCount = count($searchResults);
+$searchTagsVisible = frontend_tags_enabled(isset($settings) && is_array($settings) ? $settings : null);
 ?>
 <article class="page search-page">
     <h1 class="search-title">🔍 <?= e(t('search_title')) ?></h1>
@@ -56,7 +57,7 @@ $searchCount = count($searchResults);
                 $resultTitle = (string)($result['title'] ?? '');
                 $resultUrl = (string)($result['url'] ?? '');
                 $resultExcerpt = (string)($result['excerpt'] ?? '');
-                $resultTags = isset($result['tags']) && is_array($result['tags']) ? $result['tags'] : [];
+                $resultTags = $searchTagsVisible && isset($result['tags']) && is_array($result['tags']) ? $result['tags'] : [];
                 ?>
                 <li class="search-result">
                     <h2 class="search-result-title">
@@ -70,7 +71,7 @@ $searchCount = count($searchResults);
                             <?php foreach ($resultTags as $resultTag): ?>
                                 <?php $tagValue = (string)$resultTag; ?>
                                 <?php if ($tagValue !== ''): ?>
-                                    <a class="page-tag" href="<?= e(url('fluss?tag=' . rawurlencode($tagValue))) ?>"><?= e($tagValue) ?></a>
+                                    <a class="page-tag" href="<?= e(tag_river_url($tagValue, (string)($result['slug'] ?? ''))) ?>"><?= e($tagValue) ?></a>
                                 <?php endif; ?>
                             <?php endforeach; ?>
                         </p>

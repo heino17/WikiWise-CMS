@@ -126,6 +126,13 @@ function read_settings(): array
         'default_lang' => 'de',
         'languages' => ['de', 'en'],
         'show_lang_switcher' => true,
+        // Werkzeugleiste im Kopf: Hell/Dunkel, Farbwelt, Fluss und Schlagworte.
+        // Alles standardmaessig an, damit bestehende Installationen nach dem
+        // Update nichts verlieren. Ohne Fluss sind auch Schlagworte aus.
+        'nav_mode_toggle' => true,
+        'nav_palette_toggle' => true,
+        'river_enabled' => true,
+        'tags_enabled' => true,
         // Demo-Export/Import inklusive Bibliothek anzeigen (Einstellungen → Extras).
         'demo_enabled' => true,
         'theme' => 'default',

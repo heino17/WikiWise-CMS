@@ -131,8 +131,11 @@ body.sidebar-drawer-open { overflow: hidden; }
 .fluss-tag-filter:hover { border-color: var(--accent-color, #b8860b); }
 .fluss-tag-filter:focus { outline: none; border-color: var(--accent-color, #b8860b); box-shadow: 0 0 0 3px var(--bg-hover, #f0ebe0); }
 .river-print,
+.river-leave,
 .river-filter-apply { padding: .35rem .7rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 6px; background: var(--bg-secondary, #fff); color: var(--text-secondary, #6b5744); font: inherit; font-size: .85rem; cursor: pointer; }
+.river-leave { display: inline-flex; align-items: center; gap: .25rem; text-decoration: none; }
 .river-print:hover,
+.river-leave:hover,
 .river-filter-apply:hover { background: var(--bg-hover, #f0ebe0); color: var(--text-primary, #3d2f1f); }
 .river-entry { padding: 1.5rem 0; border-bottom: 1px solid var(--border-color, #e0d8c8); }
 .river-entry:last-of-type { border-bottom: none; }
@@ -806,8 +809,9 @@ html:not(.nav-right-collapsed) .nav-right-toggle {
 /* Mittelbreite Fenster: erst natuerlich umbrechen, wenn der Platz wirklich
    nicht mehr fuer Brand + Navigation in einer Zeile reicht. */
 @media (max-width: 1180px) {
-  .site-header .container { row-gap: .35rem; padding-left: 1rem; padding-right: 3.25rem; }
-  .site-header .container:has(.admin-link) { padding-right: 6.75rem; }
+  .site-header .container { row-gap: .35rem; padding-left: 1rem; }
+  .site-header .container:has(.nav-right-wrap) { padding-right: 3.25rem; }
+  .site-header .container:has(.nav-right-wrap .admin-link) { padding-right: 6.75rem; }
   .site-nav.header-nav { gap: .5rem; }
   .site-nav.header-nav .menu-list { gap: .25rem; min-width: 0; }
   .site-nav.header-nav .menu-children { left: 0; right: auto; min-width: 0; width: max-content; max-width: calc(100vw - 1rem); }

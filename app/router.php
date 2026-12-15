@@ -66,9 +66,12 @@ if ($path === '/lang/switch') {
 
     // Gibt es in der Zielsprache keine Seite, bleibt die Sprache unveraendert.
     // Sonst waeren Oberflaeche und angezeigte Seite dauerhaft unterschiedlich.
+    // Ist der Fluss aus, zaehlt view=fluss nicht: die Sprachwahl bleibt dann
+    // auf der uebersetzten Seite bzw. der Startseite statt in ein 404 zu laufen.
+    $riverView = $view === 'fluss' && river_enabled();
     if ($redirectSlug === null || !isset($pages[$redirectSlug])) {
         flash('error', t('lang_unavailable'));
-        if ($view === 'fluss') {
+        if ($riverView) {
             redirect(url('fluss'));
         } elseif ($from !== '' && isset($pages[$from])) {
             redirect(url($from));
@@ -82,10 +85,10 @@ if ($path === '/lang/switch') {
 
     // Aus dem Fluss heraus bleibt man im Fluss; ein Filter wird nur
     // mitgenommen, wenn es das Schlagwort in der Zielsprache gibt.
-    if ($view === 'fluss') {
+    if ($riverView) {
         $tag = trim((string)($_GET['tag'] ?? ''));
         $keep = '';
-        if ($tag !== '') {
+        if ($tag !== '' && frontend_tags_enabled()) {
             $needle = function_exists('mb_strtolower') ? mb_strtolower($tag, 'UTF-8') : strtolower($tag);
             foreach (all_page_tags($pages, $to) as $candidate) {
                 $key = function_exists('mb_strtolower') ? mb_strtolower($candidate, 'UTF-8') : strtolower($candidate);
@@ -739,6 +742,11 @@ function show_search(string $slug = ''): void
 function show_river(): void
 {
     $settings = read_settings();
+    if (!river_enabled($settings)) {
+        http_response_code(404);
+        render(theme_path('site', '404'), ['settings' => $settings, 'menus' => read_menus()], theme_path('site', 'layout'));
+        return;
+    }
     $lang = current_lang();
     $published = [];
     foreach (read_pages() as $slug => $p) {
@@ -758,11 +766,12 @@ function show_river(): void
     $riverPages = page_tree_items($published);
     // Schlagwort-Filter: Die Auswahl kommt aus den Seiten dieser Sprache.
     // Gross-/Kleinschreibung wird verglichen, ausgegeben wird die Schreibweise
-    // des ersten Vorkommens.
-    $riverAllTags = all_page_tags($published, $lang);
+    // des ersten Vorkommens. Sind Schlagworte im Frontend aus, bleibt der
+    // Filter leer und ein alter ?tag=-Parameter wird ignoriert.
+    $riverAllTags = frontend_tags_enabled($settings) ? all_page_tags($published, $lang) : [];
     $riverTag = '';
     $tagParam = trim((string)($_GET['tag'] ?? ''));
-    if ($tagParam !== '') {
+    if ($riverAllTags !== [] && $tagParam !== '') {
         foreach ($riverAllTags as $candidate) {
             $a = function_exists('mb_strtolower') ? mb_strtolower($candidate, 'UTF-8') : strtolower($candidate);
             $b = function_exists('mb_strtolower') ? mb_strtolower($tagParam, 'UTF-8') : strtolower($tagParam);
@@ -1955,6 +1964,16 @@ function handle_admin_settings_save(): void
     // Suche im Frontend: eigener Schalter, weil nicht jede Installation eine
     // Suchseite im Menue haben will. Standard ist aus.
     $settings['search_enabled'] = isset($_POST['search_enabled']);
+    // Werkzeugleiste im Kopf: Hell/Dunkel, Farbwelt, Fluss und Schlagworte.
+    // Fehlt die Checkbox, ist das Werkzeug aus. Solange der Fluss aus ist,
+    // bleibt der Schalter fuer Schlagworte ausgegraut und behaelt seinen Wert
+    // (gleiches Muster wie Seitenleiste und "beim ersten Besuch geoeffnet").
+    $settings['nav_mode_toggle'] = isset($_POST['nav_mode_toggle']);
+    $settings['nav_palette_toggle'] = isset($_POST['nav_palette_toggle']);
+    $settings['river_enabled'] = isset($_POST['river_enabled']);
+    $settings['tags_enabled'] = $settings['river_enabled']
+        ? isset($_POST['tags_enabled'])
+        : !empty($current['tags_enabled']);
     $settings['cookie_banner_enabled'] = isset($_POST['cookie_banner_enabled']);
     $settings['dark_mode'] = ((string)($_POST['dark_mode'] ?? '0') === '1');
     // Offline-Schalter: Checkbox ohne verstecktes Feld, fehlt sie, ist die
