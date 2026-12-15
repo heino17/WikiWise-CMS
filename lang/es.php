@@ -923,4 +923,11 @@ return [
     'integrity_copies_title' => 'Versiones dañadas guardadas',
     'integrity_copies_hint' => 'Cuando se detecta un archivo dañado, su contenido anterior se guarda en data/corrupt/ (hasta 20 copias por archivo).',
     'integrity_recheck' => 'Comprobar de nuevo',
+    'upload_inuse_used_in' => 'Usado en: %s',
+    'upload_inuse_settings' => 'Ajustes (%s)',
+    'upload_inuse_field_site_logo' => 'Logotipo',
+    'upload_inuse_field_bg_light' => 'Imagen de fondo clara',
+    'upload_inuse_field_bg_dark' => 'Imagen de fondo oscura',
+    'upload_delete_inuse' => 'No se puede eliminar: %s. Elimina primero la referencia.',
+    'upload_delete_folder_inuse' => 'No se puede eliminar la carpeta: estas imágenes aún se usan: %s. Elimina primero las referencias.',
 ];

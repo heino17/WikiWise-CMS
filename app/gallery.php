@@ -397,6 +397,11 @@ function gallery_delete_image(string $folder, string $name): bool
     if (!gallery_is_valid_folder($folder) || $name === '' || $name[0] === '.') {
         return false;
     }
+    // Eingebundene Bilder schützt auch der Kern (nicht nur der Handler).
+    $relative = 'gallery/' . ($folder !== '' ? $folder . '/' : '') . $name;
+    if (function_exists('upload_is_used') && upload_is_used($relative)) {
+        return false;
+    }
     $path = gallery_folder_dir($folder) . '/' . $name;
     if (!is_file($path) || is_link($path)) {
         return false;
@@ -422,6 +427,22 @@ function gallery_delete_folder(string $folder): array
     $dir = gallery_folder_dir($folder);
     if (!is_dir($dir) || is_link($dir)) {
         return ['ok' => false, 'error' => t('gallery_folder_not_found')];
+    }
+    // Enthält der Ordner noch eingebundene Bilder, bleibt er komplett stehen.
+    if (function_exists('upload_is_used')) {
+        $used = [];
+        foreach (scandir($dir) ?: [] as $entry) {
+            if ($entry === '.' || $entry === '..') {
+                continue;
+            }
+            $path = $dir . '/' . $entry;
+            if (is_file($path) && upload_is_used('gallery/' . $folder . '/' . $entry)) {
+                $used[] = $entry;
+            }
+        }
+        if ($used !== []) {
+            return ['ok' => false, 'error' => sprintf(t('upload_delete_folder_inuse'), implode(', ', $used))];
+        }
     }
     $deleted = 0;
     foreach (scandir($dir) ?: [] as $entry) {

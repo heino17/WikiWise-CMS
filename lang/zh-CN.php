@@ -923,4 +923,11 @@ return [
     'integrity_copies_title' => '已保存的损坏版本',
     'integrity_copies_hint' => '检测到损坏文件时，旧内容会保存到 data/corrupt/（每个文件最多 20 份）。',
     'integrity_recheck' => '重新检查',
+    'upload_inuse_used_in' => '用于：%s',
+    'upload_inuse_settings' => '设置（%s）',
+    'upload_inuse_field_site_logo' => '标志',
+    'upload_inuse_field_bg_light' => '背景图片（浅色）',
+    'upload_inuse_field_bg_dark' => '背景图片（深色）',
+    'upload_delete_inuse' => '无法删除：%s。请先移除引用。',
+    'upload_delete_folder_inuse' => '无法删除文件夹：以下图片仍在使用：%s。请先移除引用。',
 ];

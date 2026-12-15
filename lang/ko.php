@@ -923,4 +923,11 @@ return [
     'integrity_copies_title' => '저장된 손상 버전',
     'integrity_copies_hint' => '손상된 파일이 발견되면 이전 내용이 data/corrupt/에 저장됩니다(파일당 최대 20개).',
     'integrity_recheck' => '다시 확인',
+    'upload_inuse_used_in' => '사용 위치: %s',
+    'upload_inuse_settings' => '설정 (%s)',
+    'upload_inuse_field_site_logo' => '로고',
+    'upload_inuse_field_bg_light' => '배경 이미지(라이트)',
+    'upload_inuse_field_bg_dark' => '배경 이미지(다크)',
+    'upload_delete_inuse' => '삭제할 수 없습니다: %s. 먼저 참조를 제거하세요.',
+    'upload_delete_folder_inuse' => '폴더를 삭제할 수 없습니다: 다음 이미지가 아직 사용 중입니다: %s. 먼저 참조를 제거하세요.',
 ];

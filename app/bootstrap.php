@@ -7,7 +7,7 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.55.1');
+define('WIKIWISE_VERSION', '1.56.0');
 
 /**
  * Zeitzone übernehmen.
@@ -75,6 +75,8 @@ require APP_DIR . '/markdown.php';
 // Integritätsprüfung und .kaputt-Sicherungen für data/*.json.
 require APP_DIR . '/integrity.php';
 require APP_DIR . '/storage.php';
+// Prüfung, wo Uploads in Seiten/Einstellungen eingebunden sind (Löschschutz).
+require APP_DIR . '/upload_usage.php';
 require APP_DIR . '/backup.php';
 require APP_DIR . '/demo.php';
 require APP_DIR . '/auth.php';

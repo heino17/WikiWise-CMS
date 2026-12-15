@@ -6,6 +6,15 @@ $galleryFolders = $galleryFolders ?? gallery_list_folders();
 $galleryTotal = (int)($galleryTotal ?? 0);
 $activeGalleryFolder = (string)($activeGalleryFolder ?? '');
 $galleryImages = $galleryImages ?? [];
+$uploadUsage = is_array($uploadUsage ?? null) ? $uploadUsage : upload_usage_map();
+$galleryFolderPrefix = 'gallery/' . ($activeGalleryFolder !== '' ? $activeGalleryFolder . '/' : '');
+$galleryFolderUsed = [];
+foreach ($galleryImages as $gi) {
+    $giName = (string)($gi['name'] ?? '');
+    if ($giName !== '' && upload_is_used($galleryFolderPrefix . $giName, $uploadUsage)) {
+        $galleryFolderUsed[] = $giName;
+    }
+}
 $typeLabels = [
     'image' => t('editor_media_image'),
     'video' => t('editor_media_video'),
@@ -77,11 +86,18 @@ $typeLabels = [
             <button type="submit" class="btn secondary"><?= e(t('gallery_folder_rename_btn')) ?></button>
         </form>
         <span class="gallery-manager-spacer"></span>
-        <form method="post" action="<?= e(url('admin/files/gallery/folder-delete')) ?>" data-files-delete data-confirm="<?= e(sprintf(t('gallery_folder_delete_confirm'), $activeGalleryFolder, count($galleryImages))) ?>">
-            <?= csrf_field() ?>
-            <input type="hidden" name="folder" value="<?= e($activeGalleryFolder) ?>">
-            <button type="submit" class="btn danger"><?= e(t('gallery_folder_delete')) ?></button>
-        </form>
+        <?php if ($galleryFolderUsed !== []): ?>
+            <?php $folderUsedHint = sprintf(t('upload_delete_folder_inuse'), implode(', ', $galleryFolderUsed)); ?>
+            <span class="btn files-locked-btn" title="<?= e($folderUsedHint) ?>" aria-label="<?= e($folderUsedHint) ?>">
+                <span aria-hidden="true">🔒</span> <?= e(t('gallery_folder_delete')) ?>
+            </span>
+        <?php else: ?>
+            <form method="post" action="<?= e(url('admin/files/gallery/folder-delete')) ?>" data-files-delete data-confirm="<?= e(sprintf(t('gallery_folder_delete_confirm'), $activeGalleryFolder, count($galleryImages))) ?>">
+                <?= csrf_field() ?>
+                <input type="hidden" name="folder" value="<?= e($activeGalleryFolder) ?>">
+                <button type="submit" class="btn danger"><?= e(t('gallery_folder_delete')) ?></button>
+            </form>
+        <?php endif; ?>
     <?php endif; ?>
 </div>
 
@@ -141,6 +157,8 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
             <?php
             $name = (string)$file['name'];
             $previewMeta = $typeLabels['image'] . ' · ' . $file['sizeLabel'];
+            $used = upload_is_used($galleryFolderPrefix . $name, $uploadUsage);
+            $usedDesc = $used ? upload_usage_describe($galleryFolderPrefix . $name, $uploadUsage) : '';
             ?>
             <tr data-file-row data-name="<?= e($name) ?>">
                 <td data-label="<?= e(t('files_name')) ?>">
@@ -151,6 +169,9 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                            data-preview-type="image"
                            data-preview-name="<?= e($name) ?>"
                            data-preview-meta="<?= e($previewMeta) ?>"><?= e($name) ?></a>
+                        <?php if ($used): ?>
+                            <span class="files-inuse" title="<?= e($usedDesc) ?>" aria-label="<?= e($usedDesc) ?>">🔒</span>
+                        <?php endif; ?>
                     </span>
                 </td>
                 <td data-label="<?= e(t('files_type')) ?>"><?= e($typeLabels['image']) ?></td>
@@ -164,12 +185,16 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                            data-preview-type="image"
                            data-preview-name="<?= e($name) ?>"
                            data-preview-meta="<?= e($previewMeta) ?>"><span aria-hidden="true">👁️</span></a>
-                        <form method="post" action="<?= e(url('admin/files/gallery/delete')) ?>" data-files-delete data-confirm="<?= e(t('files_delete_confirm')) ?>">
-                            <?= csrf_field() ?>
-                            <input type="hidden" name="folder" value="<?= e($activeGalleryFolder) ?>">
-                            <input type="hidden" name="name" value="<?= e($name) ?>">
-                            <button type="submit" class="icon-action icon-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($name) ?>"><span aria-hidden="true">🗑️</span></button>
-                        </form>
+                        <?php if ($used): ?>
+                            <span class="icon-action icon-action-locked" title="<?= e($usedDesc) ?>" aria-label="<?= e($usedDesc) ?>"><span aria-hidden="true">🔒</span></span>
+                        <?php else: ?>
+                            <form method="post" action="<?= e(url('admin/files/gallery/delete')) ?>" data-files-delete data-confirm="<?= e(t('files_delete_confirm')) ?>">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="folder" value="<?= e($activeGalleryFolder) ?>">
+                                <input type="hidden" name="name" value="<?= e($name) ?>">
+                                <button type="submit" class="icon-action icon-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($name) ?>"><span aria-hidden="true">🗑️</span></button>
+                            </form>
+                        <?php endif; ?>
                     </div>
                 </td>
             </tr>
@@ -228,6 +253,8 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                 : ($type === 'audio' ? '♪'
                 : ($type === 'pdf' ? 'PDF' : strtoupper(substr($ext, 0, 4))));
             $previewMeta = ($typeLabels[$type] ?? $typeLabels['file']) . ' · ' . $file['sizeLabel'];
+            $used = upload_is_used($name, $uploadUsage);
+            $usedDesc = $used ? upload_usage_describe($name, $uploadUsage) : '';
             ?>
             <tr data-file-row data-name="<?= e($name) ?>">
                 <td data-label="<?= e(t('files_name')) ?>">
@@ -242,6 +269,9 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                            data-preview-type="<?= e($type) ?>"
                            data-preview-name="<?= e($name) ?>"
                            data-preview-meta="<?= e($previewMeta) ?>"><?= e($name) ?></a>
+                        <?php if ($used): ?>
+                            <span class="files-inuse" title="<?= e($usedDesc) ?>" aria-label="<?= e($usedDesc) ?>">🔒</span>
+                        <?php endif; ?>
                     </span>
                 </td>
                 <td data-label="<?= e(t('files_type')) ?>"><?= e($typeLabels[$type] ?? $typeLabels['file']) ?></td>
@@ -255,11 +285,15 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                            data-preview-type="<?= e($type) ?>"
                            data-preview-name="<?= e($name) ?>"
                            data-preview-meta="<?= e($previewMeta) ?>"><span aria-hidden="true">👁️</span></a>
-                        <form method="post" action="<?= e(url('admin/files/delete')) ?>" data-files-delete data-confirm="<?= e(t('files_delete_confirm')) ?>">
-                            <?= csrf_field() ?>
-                            <input type="hidden" name="name" value="<?= e($name) ?>">
-                            <button type="submit" class="icon-action icon-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($name) ?>"><span aria-hidden="true">🗑️</span></button>
-                        </form>
+                        <?php if ($used): ?>
+                            <span class="icon-action icon-action-locked" title="<?= e($usedDesc) ?>" aria-label="<?= e($usedDesc) ?>"><span aria-hidden="true">🔒</span></span>
+                        <?php else: ?>
+                            <form method="post" action="<?= e(url('admin/files/delete')) ?>" data-files-delete data-confirm="<?= e(t('files_delete_confirm')) ?>">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="name" value="<?= e($name) ?>">
+                                <button type="submit" class="icon-action icon-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($name) ?>"><span aria-hidden="true">🗑️</span></button>
+                            </form>
+                        <?php endif; ?>
                     </div>
                 </td>
             </tr>

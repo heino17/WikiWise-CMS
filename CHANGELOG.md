@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.56.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Löschschutz für eingebundene Dateien:** Neue Prüfung `app/upload_usage.php` (`upload_usage_map()`, `upload_is_used()`, `upload_usage_describe()`), die Seiteninhalte (`pages.json`) und die Einstellungen (`site_logo`, `bg_light`, `bg_dark`) auf `data/uploads/`-Referenzen auswertet – allgemeine Uploads und Galeriebilder unter `data/uploads/gallery/<ordner>/`. Eingebundene Dateien bekommen in `/admin/files` (beide Tabs) ein 🔒 mit Tooltip, der die Verwendung nennt (z. B. „Verwendet in: Startseite, Einstellungen (Logo)“). Der Papierkorb wird durch das Schloss ersetzt; das Löschen wird zusätzlich serverseitig in `handle_admin_files_delete()`/`handle_admin_files_gallery_delete()` sowie in `gallery_delete_image()` abgelehnt. Galerie-Ordner mit verwendeten Bildern lassen sich nicht löschen (`gallery_delete_folder()`, Knopf mit 🔒 statt Formular). 7 neue Sprachschlüssel `upload_inuse_*`/`upload_delete_*` in allen 8 Sprachen (917 eindeutige Schlüssel je Sprache).
+
 ## [1.55.1] – 2026-12-15
 
 ### Behoben

@@ -2697,6 +2697,7 @@ function handle_admin_files(): void
         'galleryTotal' => $galleryTotal,
         'activeGalleryFolder' => $activeFolder,
         'galleryImages' => $galleryImages,
+        'uploadUsage' => upload_usage_map(),
     ], theme_path('admin', 'layout'));
 }
 
@@ -2776,12 +2777,18 @@ function handle_admin_files_gallery_delete(): void
     require_csrf();
     $folder = trim((string)($_POST['folder'] ?? ''));
     $name = basename((string)($_POST['name'] ?? ''));
+    $qs = '?tab=gallery' . ($folder !== '' ? '&folder=' . rawurlencode($folder) : '');
+    $relative = 'gallery/' . ($folder !== '' ? $folder . '/' : '') . $name;
+    if (upload_is_used($relative)) {
+        flash('error', sprintf(t('upload_delete_inuse'), upload_usage_describe($relative)));
+        redirect(url('admin/files') . $qs);
+        return;
+    }
     if (gallery_delete_image($folder, $name)) {
         flash('success', t('files_deleted') . ' ' . $name);
     } else {
         flash('error', t('files_delete_failed'));
     }
-    $qs = '?tab=gallery' . ($folder !== '' ? '&folder=' . rawurlencode($folder) : '');
     redirect(url('admin/files') . $qs);
 }
 
@@ -3067,6 +3074,11 @@ function handle_admin_files_delete(): void
         || strpos($realFile, $realDir . DIRECTORY_SEPARATOR) !== 0
         || !is_file($realFile)) {
         flash('error', t('files_delete_failed'));
+        redirect(url('admin/files'));
+        return;
+    }
+    if (upload_is_used($name)) {
+        flash('error', sprintf(t('upload_delete_inuse'), upload_usage_describe($name)));
         redirect(url('admin/files'));
         return;
     }
