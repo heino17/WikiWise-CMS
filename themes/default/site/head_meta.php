@@ -74,6 +74,17 @@ if ($metaPage !== null && count($metaAlternates) > 1) {
     }
 }
 
+// RSS/Atom zur Seite selbst bekanntmachen: Feed-Leser finden den Feed einer
+// Sprachfassung ueber den Seitenkopf. Bei ausgeschaltetem Feed bleibt es weg.
+if (function_exists('feed_enabled') && feed_enabled($metaSettings)) {
+    $metaFeedLang = $metaPage !== null ? (string)($metaPage['lang'] ?? '') : '';
+    if ($metaFeedLang === '' || !in_array($metaFeedLang, available_langs(), true)) {
+        $metaFeedLang = current_lang();
+    }
+    echo '    <link rel="alternate" type="application/rss+xml" title="' . e($metaSiteTitle . ' (RSS)') . '" href="' . e(feed_href('rss', $metaFeedLang)) . '">' . "\n";
+    echo '    <link rel="alternate" type="application/atom+xml" title="' . e($metaSiteTitle . ' (Atom)') . '" href="' . e(feed_href('atom', $metaFeedLang)) . '">' . "\n";
+}
+
 echo '    <meta property="og:site_name" content="' . e($metaSiteTitle) . '">' . "\n";
 echo '    <meta property="og:title" content="' . e($metaTitle) . '">' . "\n";
 if ($metaDescription !== '') {

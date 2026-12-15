@@ -869,6 +869,8 @@ return [
     'stats_clear_failed' => 'Die Statistik konnte nicht zurückgesetzt werden.',
     'stats_page_gone' => 'Gelöschte Seite',
     'stats_enabled_hint' => 'Cookiefreie Zählung der Seitenaufrufe (ohne Cookies, ohne IP-Adressen, ohne externe Dienste). Beim Ausschalten wird nichts gezählt; bereits aufgezeichnete Werte bleiben erhalten.',
+    'feed_enabled' => 'RSS-/Atom-Feed',
+    'feed_enabled_hint' => 'Veröffentlicht die Seiten als RSS-2.0- und Atom-Feed unter /feed.xml und /atom.xml und verlinkt beide im Seitenkopf.',
     'stats_open' => 'Statistik öffnen',
     'revisions' => 'Versionen',
     'revisions_heading' => 'Versionen: %s',
