@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.46.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.47.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
@@ -33,6 +33,7 @@ Server ist ein Dateikopiervorgang.
 
 ### 🔍 Suchmaschinen & Technik
 - 🏷️ **Meta-Daten & Social Previews:** Meta-Beschreibung pro Seite (mit Zeichenzähler und automatischem Fallback), `canonical`, `hreflang`, Open Graph und Twitter Cards.
+- 🔎 **SERP-Vorschau & JSON-LD:** Vorschau in der Google-Suche direkt im Seiten-Editor (Titel, Adresse und Beschreibung ziehen live nach) und strukturierte Daten (JSON-LD) für jede veröffentlichte Seite.
 - 🗺️ **Sitemap & robots.txt:** Automatische `/sitemap.xml` (inklusive Sprachfassungen und Cache-Headern) sowie `/robots.txt` ohne manuelle Pflege.
 - ↪️ **301-Weiterleitungen:** Bei Slug-Änderungen merkt sich WikiWise die alte Adresse und leitet automatisch per 301 auf die neue Seite weiter (übersichtlich verwaltbar unter `/admin/pages`).
 
@@ -139,6 +140,7 @@ Aktuell sind Deutsch und Englisch enthalten. Eine weitere Sprache wird als
 ## 🔍 Suchmaschinen & Weiterleitungen
 
 - **Meta-Tags:** Jede Seite kann eine eigene Meta-Beschreibung tragen (sonst automatisch aus dem Textanfang). Canonical-Links, `hreflang`-Verweise zwischen Sprachfassungen sowie Open-Graph- und Twitter-Cards werden automatisch ausgegeben.
+- **SERP-Vorschau & JSON-LD:** Im Seiten-Editor zeigt eine Karte live, wie Titel, Adresse und Beschreibung in der Google-Suche erscheinen. Jede veröffentlichte Seite liefert zusätzlich JSON-LD (Organisation, Website, Seite) für Suchmaschinen.
 - **Sitemap & robots.txt:** `/sitemap.xml` listet alle veröffentlichten Seiten samt Sprachfassungen und Änderungsdatum; `/robots.txt` sperrt Admin, Vorschau und Suche automatisch (bei Offline-Modus die gesamte Website).
 - **301-Weiterleitungen:** Wird der Slug einer Seite geändert, legt WikiWise automatisch eine 301-Weiterleitung von der alten auf die neue Adresse an. Aktive Weiterleitungen lassen sich unter **Seiten** einsehen und entfernen.
 

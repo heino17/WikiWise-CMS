@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.46.0
+- **Version:** 1.47.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -853,6 +853,26 @@ Bleibt das Feld leer, nimmt die Seite automatisch ihren **Textanfang** (155
 Zeichen, an der Wortgrenze gekürzt, mit „…“). Gibt es auch keinen Text, greift
 der Slogan aus den Einstellungen.
 
+### SERP-Vorschau im Seiten-Editor
+
+Direkt unter dem Beschreibungsfeld zeigt eine Karte, wie die Seite in der
+Google-Suche untereinander erscheint: oben Favicon-Kreis, Seitentitel und
+Adresse, darunter der blaue Titel und die Beschreibung. Die Vorschau zieht
+beim Tippen **live** nach – bei Titel, Slug, Sprache, Beschreibung und auch
+beim Inhalt im TinyMCE-Editor.
+
+- **Fallback wie im Frontend:** Ohne eigene Beschreibung erscheint der
+  Textanfang, ohne Text der Slogan; ganz ohne Text steht ein Hinweis, dass
+  hier der Textanfang erscheinen wird.
+- **Kürzung wie bei Google:** Der Titel wird bei etwa 60 Zeichen an der
+  Wortgrenze gekürzt, die Beschreibung bei 155 Zeichen – der Zähler unter der
+  Karte zeigt beide Längen („Titel x/60 · Beschreibung y/155 Zeichen“).
+- **Adresse:** Die Adresse der Startseite der Standardsprache erscheint als
+  Wurzel, alle anderen Seiten mit ihrem Slug; die Schreibweise folgt dem
+  Slug-Feld und der gewählten Sprache.
+- Die Karte bleibt bewusst **hell** – auch im dunklen Admin – damit sie dem
+  Suchergebnis bei Google entspricht.
+
 ### Kopfdaten im Frontend
 
 Alle vier mitgelieferten Themes binden dieselbe Datei ein
@@ -870,6 +890,13 @@ Alle vier mitgelieferten Themes binden dieselbe Datei ein
 - `og:image` und `twitter:image`: das **erste Bild** der Seite, sonst das
   aktive Logo. Ist beides nicht vorhanden, bleibt die Zeile weg – ein leeres
   Bild würde nur eine kaputte Vorschau erzeugen.
+- `<script type="application/ld+json">`: strukturierte Daten als `@graph` aus
+  `Organization` (Name, Adresse, Logo), `WebSite` (Name, Adresse, Sprache, bei
+  aktiver Suche mit `SearchAction`) und `WebPage` (Titel, Beschreibung, Adresse,
+  Sprache, `datePublished`/`dateModified`, Bild falls vorhanden, Schlagworte).
+  Alles entsteht aus denselben Daten wie die Meta-Angaben (`seo_json_ld()` in
+  `app/seo.php`); ein `</script>` im Text kann nicht ausbrechen, weil die
+  JSON-Ausgabe entsprechend entschärft wird.
 
 Vorschau-Links, Suche und 404-Seite bekommen **keine** dieser Angaben; sie
 tragen ohnehin einen `noindex`-Kopf.

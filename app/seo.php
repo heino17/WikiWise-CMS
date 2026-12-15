@@ -202,6 +202,19 @@ function seo_absolute_url(string $src): string
     return url($src);
 }
 
+/** Volle Adresse des aktiven Logos; leer, wenn kein Logo gesetzt ist. */
+function seo_logo_url(array $settings = []): string
+{
+    if (empty($settings['site_logo_enabled'])) {
+        return '';
+    }
+    $file = basename(str_replace('\\', '/', trim((string)($settings['site_logo'] ?? ''))));
+    if ($file === '' || !is_file(ROOT . '/data/uploads/' . $file)) {
+        return '';
+    }
+    return url('data/uploads/' . $file);
+}
+
 /**
  * Bild fuer die Vorschau beim Teilen: das erste Bild der Seite, sonst das
  * Logo. Ist beides nicht da, bleibt die Zeile weg – ein leeres og:image
@@ -218,13 +231,7 @@ function seo_og_image(array $page, array $settings = []): string
             }
         }
     }
-    if (!empty($settings['site_logo_enabled'])) {
-        $file = basename(str_replace('\\', '/', trim((string)($settings['site_logo'] ?? ''))));
-        if ($file !== '' && is_file(ROOT . '/data/uploads/' . $file)) {
-            return url('data/uploads/' . $file);
-        }
-    }
-    return '';
+    return seo_logo_url($settings);
 }
 
 /** og:locale erwartet Sprache_REGION; wir kennen nur die Sprache. */
@@ -245,6 +252,129 @@ function seo_og_locale(string $lang): string
         return '';
     }
     return $map[$lang] ?? $lang;
+}
+
+/** Sprachkennung fuer schema.org nach BCP 47, z. B. de-DE statt de_DE. */
+function seo_schema_lang(string $lang): string
+{
+    $locale = seo_og_locale($lang);
+    return $locale !== '' ? str_replace('_', '-', $locale) : '';
+}
+
+/**
+ * Strukturierte Daten (JSON-LD) fuer die Seite.
+ *
+ * Ein @graph aus drei Knoten: Organisation (Name, Adresse, Logo), Website
+ * (Name, Sprache, optional die Suche als SearchAction) und der Seite selbst
+ * (Titel, Beschreibung, Adresse, Sprache, Datum, Bild, Schlagworte). Alles
+ * kommt aus denselben Daten wie die Meta-Angaben – nichts wird doppelt
+ * gepflegt. Die Ausgabe wird fuer <script> entschaerft (JSON_HEX_TAG), damit
+ * ein "</script>" im Text nirgends ausbrechen kann.
+ */
+function seo_json_ld(array $page, array $settings = [], ?array $pages = null): string
+{
+    $slug = trim((string)($page['slug'] ?? ''));
+    if ($slug === '') {
+        return '';
+    }
+    $canonical = seo_canonical_url($page, $pages);
+    if ($canonical === '') {
+        return '';
+    }
+    $siteTitle = trim((string)($settings['site_title'] ?? 'WikiWise CMS'));
+    if ($siteTitle === '') {
+        $siteTitle = 'WikiWise CMS';
+    }
+    $pageTitle = trim((string)($page['title'] ?? ''));
+    if ($pageTitle === '') {
+        $pageTitle = $siteTitle;
+    }
+    $lang = (string)($page['lang'] ?? ($settings['default_lang'] ?? ''));
+    $schemaLang = seo_schema_lang($lang);
+    $description = seo_description($page, $settings);
+    $image = seo_og_image($page, $settings);
+    $logo = seo_logo_url($settings);
+    $siteUrl = url('/');
+    $orgId = $siteUrl . '#organization';
+    $websiteId = $siteUrl . '#website';
+
+    $org = [
+        '@type' => 'Organization',
+        '@id' => $orgId,
+        'name' => $siteTitle,
+        'url' => $siteUrl,
+    ];
+    if ($logo !== '') {
+        $org['logo'] = ['@type' => 'ImageObject', 'url' => $logo];
+    }
+
+    $website = [
+        '@type' => 'WebSite',
+        '@id' => $websiteId,
+        'url' => $siteUrl,
+        'name' => $siteTitle,
+        'publisher' => ['@id' => $orgId],
+    ];
+    if ($schemaLang !== '') {
+        $website['inLanguage'] = $schemaLang;
+    }
+    if (function_exists('search_enabled') && search_enabled()) {
+        $searchPath = function_exists('search_path_for') ? search_path_for($lang) : 'suche';
+        $website['potentialAction'] = [
+            '@type' => 'SearchAction',
+            'target' => [
+                '@type' => 'EntryPoint',
+                'urlTemplate' => url($searchPath . '?q={search_term_string}'),
+            ],
+            'query-input' => 'required name=search_term_string',
+        ];
+    }
+
+    $webpage = [
+        '@type' => 'WebPage',
+        '@id' => $canonical . '#webpage',
+        'url' => $canonical,
+        'name' => $pageTitle,
+        'isPartOf' => ['@id' => $websiteId],
+        'publisher' => ['@id' => $orgId],
+    ];
+    if ($description !== '') {
+        $webpage['description'] = $description;
+    }
+    if ($schemaLang !== '') {
+        $webpage['inLanguage'] = $schemaLang;
+    }
+    $published = seo_lastmod((string)($page['created'] ?? ''));
+    if ($published !== null) {
+        $webpage['datePublished'] = $published;
+    }
+    $modifiedRaw = (string)($page['updated'] ?? '') !== ''
+        ? (string)$page['updated']
+        : (string)($page['created'] ?? '');
+    $modified = seo_lastmod($modifiedRaw);
+    if ($modified !== null) {
+        $webpage['dateModified'] = $modified;
+    }
+    if ($image !== '') {
+        $webpage['image'] = $image;
+        $webpage['primaryImageOfPage'] = ['@type' => 'ImageObject', 'url' => $image];
+    }
+    if (function_exists('normalize_tags')) {
+        $tags = normalize_tags($page['tags'] ?? []);
+        if ($tags !== []) {
+            $webpage['keywords'] = implode(', ', $tags);
+        }
+    }
+
+    $data = [
+        '@context' => 'https://schema.org',
+        '@graph' => [$org, $website, $webpage],
+    ];
+    $json = json_encode(
+        $data,
+        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE
+    );
+    return $json === false ? '' : $json;
 }
 
 /**
