@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.43.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Hinweiszeile unter den Tabs in `/admin/files`:** Jeweils ein kurzer Satz mit dem passenden TinyMCE-Werkzeugleisten-Symbol (`.files-tab-hint` in `assets/css/admin.css`) verweist auf die Verwendung im Editor – „Dateien“ auf den Bild-Knopf, „Galerien“ auf den Galerie-Knopf samt Ordnerauswahl. 2 neue Sprachschlüssel (`files_tinymce_hint`, `gallery_tinymce_hint`) in allen 8 Sprachen (820 eindeutige Schlüssel je Sprache).
+
 ## [1.42.0] – 2026-12-15
 
 ### Hinzugefügt

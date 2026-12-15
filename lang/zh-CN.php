@@ -759,6 +759,8 @@ return [
     'gallery_from_library' => '从媒体库选择',
     'files_tab_files' => '文件',
     'files_tab_galleries' => '画廊',
+    'files_tinymce_hint' => '在编辑器中，可通过 TinyMCE 工具栏的图片按钮使用这些文件。',
+    'gallery_tinymce_hint' => '在编辑器中，可通过 TinyMCE 工具栏的画廊按钮插入画廊，并在那里选择此文件夹。',
     'gallery_folder' => '画廊文件夹',
     'gallery_folder_root' => '常规 (gallery/)',
     'gallery_folder_new' => '新建文件夹',

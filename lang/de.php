@@ -759,6 +759,8 @@ return [
     'gallery_from_library' => 'Aus der Medienbibliothek',
     'files_tab_files' => 'Dateien',
     'files_tab_galleries' => 'Galerien',
+    'files_tinymce_hint' => 'Diese Dateien erreichst du im Editor über den Bild-Knopf in der TinyMCE-Werkzeugleiste.',
+    'gallery_tinymce_hint' => 'Galerien fügst du im Editor über den Galerie-Knopf in der TinyMCE-Werkzeugleiste ein – dort wählst du diesen Ordner.',
     'gallery_folder' => 'Galerie-Ordner',
     'gallery_folder_root' => 'Allgemein (gallery/)',
     'gallery_folder_new' => 'Neuer Ordner',

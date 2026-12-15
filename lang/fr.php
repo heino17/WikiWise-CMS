@@ -759,6 +759,8 @@ return [
     'gallery_from_library' => 'Depuis la médiathèque',
     'files_tab_files' => 'Fichiers',
     'files_tab_galleries' => 'Galeries',
+    'files_tinymce_hint' => 'Ces fichiers sont accessibles dans l’éditeur via le bouton image de la barre TinyMCE.',
+    'gallery_tinymce_hint' => 'Les galeries s’insèrent dans l’éditeur via le bouton galerie de la barre TinyMCE ; c’est là que vous choisissez ce dossier.',
     'gallery_folder' => 'Dossier de galerie',
     'gallery_folder_root' => 'Général (gallery/)',
     'gallery_folder_new' => 'Nouveau dossier',
