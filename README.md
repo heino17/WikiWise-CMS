@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.47.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.48.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
@@ -21,6 +21,7 @@ Server ist ein Dateikopiervorgang.
 - ⏰ **Zeitplan & Entwurfs-Vorschau:** Seiten zeitgesteuert veröffentlichen oder zurückziehen (ganz ohne Cronjob) und unveröffentlichte Entwürfe über geheime Vorschau-Links (`/vorschau/<slug>?t=…`) teilen.
 - 🗒️ **Redaktionsnotizen & Schlagworte:** Interne Notizen pro Seite (nur im Admin sichtbar) sowie zentrale Schlagwort-Verwaltung (umbenennen, zusammenführen, entfernen).
 - 🌳 **Seitenbaum & Markdown:** Beliebig verschachtelbarer Baum per Drag & Drop oder Tastatur (Autosave), plus Markdown-Import (mehrere `.md`-Dateien) und Markdown-Export als ZIP.
+- 🕰️ **Versionen:** Bei jedem Speichern wird die vorherige Fassung automatisch abgelegt – je Seite die letzten 20, mit Datum, Benutzer und Titel; jede Fassung lässt sich mit einem Klick wiederherstellen.
 
 ### 🎨 Darstellen & Frontend
 - 🧭 **Menüs & Themes:** Sprachabhängige, verschachtelbare Menüs für Header, Sidebar und Footer sowie 4 mitgelieferte Themes (`default`, `minimal`, `editorial`, `docs`).

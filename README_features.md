@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.47.0
+- **Version:** 1.48.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -55,6 +55,7 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 | `data/ratelimit.json` | Fehlversuche beim Login pro IP-Kennung (Laufzeitdaten, IP nur als Hash) |
 | `data/login-log.json` | Anmeldeversuche der letzten 30 Tage (Laufzeitdaten, IP nur als Hash) |
 | `data/stats.json` | Besucherstatistik: Aufrufe je Tag und Seite der letzten 365 Tage (Laufzeitdaten, ohne Cookies/IPs) |
+| `data/revisions.json` | Frühere Fassungen der Seiten (je Seite die letzten 20, vollständige Kopie) |
 | `data/uploads/` | Medien & Dateien (mit schützender `.htaccess`) |
 | `data/snapshots/` | Server-Snapshots (ZIP, per `.htaccess` gesperrt) |
 | `demos/` | Mitgelieferte Demo-Archive (`*.zip`), erscheinen als Auswahlliste; Details in `demos/README.md` |
@@ -235,6 +236,15 @@ Im Editor, zwischen Schlagworten und Inhalt, sitzt eine eigene Box **Vorschau-Li
 - Beim **Umbenennen** des Slugs wandert der Schlüssel mit; beim **Löschen** der Seite verschwindet er.
 - Die Schlüssel liegen in `data/preview.json` (nicht in `pages.json`, damit sie nicht in Seiten-Exporte oder Demo-Archive geraten) und sind von Sicherungen ausgenommen.
 - Formulare, etwa die Kontaktseite, verschickt die Vorschau **nicht** – ein Testklick am Entwurf löst keine Mail aus. Ein neuer Entwurf bekommt den Link erst nach dem ersten Speichern.
+
+### Versionen (frühere Fassungen)
+Im Editor ganz unten sitzt die Box **Versionen** mit der Anzahl gespeicherter Fassungen und dem Knopf **Versionen ansehen** (`/admin/pages/revisions?slug=…`).
+
+- **Automatisch:** Bei jedem Speichern wird die bis dahin gültige Fassung abgelegt, bevor die neue geschrieben wird (seiteneigene Aufbewahrung ohne Cronjob und ohne manuellen Knopf). Hat sich nichts geändert, entsteht keine Dublette – der Zeitstempel zählt dabei nicht als Änderung.
+- **Je Seite die letzten 20 Fassungen** (per Filter `page_revisions_limit`, 1–200) mit Datum, Benutzer, Titel, Sprache und Status. Jede Fassung ist eine vollständige Kopie der Seite, damit sie sich ohne Nachbau wiederherstellen lässt.
+- **Wiederherstellen** (mit Rückfrage) setzt Titel, Inhalt, Beschreibung, Schlagworte, Menüschalter und Zeitplan auf den Stand der gewählten Fassung; der Slug bleibt der aktuelle. Die vorher gültige Fassung wird dabei selbst als Version gesichert – eine Wiederherstellung ist also genauso umkehrbar wie ein normales Speichern. Bei Systemseiten (Startseite, Kontaktseite) bleiben die gesperrten Felder unverändert.
+- **Umbenennen:** Fassungen wandern beim Ändern des Slugs mit. **Löschen** entfernt die Fassungen der Seite.
+- Gespeichert wird in `data/revisions.json`; die Datei gehört zum Inhalt und ist deshalb – anders als Statistik oder Protokolle – Teil der Sicherungen.
 
 ---
 

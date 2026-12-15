@@ -7,6 +7,15 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.48.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Versionen/Revisionen:** `app/revisions.php` + `data/revisions.json` – bei jedem Speichern wird die bisherige Seitenfassung abgelegt (je Seite die letzten 20, Filter `page_revisions_limit`; nur bei echten Änderungen, `updated` zählt nicht). Jede Fassung ist eine vollständige Kopie samt Zeit, Benutzer, Titel, Sprache und Status.
+- **Versionen-Seite** `/admin/pages/revisions?slug=…` (`themes/default/admin/revisions.php`) mit Tabelle (Datum, Von, Titel, Sprache, Status) und Knopf **Wiederherstellen**; Box **Versionen** ganz unten im Seiten-Editor (`revisionsCount` aus `handle_admin_page_edit()`).
+- **Wiederherstellen** (`/admin/pages/revisions/restore`): setzt Inhaltsfelder auf die gewählte Fassung, sichert vorher die aktuelle Fassung als eigene Version, behält bei Systemseiten die gesperrten Felder bei; Fassungen wandern beim Umbenennen mit (`revisions_move()`) und verschwinden mit der Seite (`revisions_forget()`).
+- 13 neue Sprachschlüssel `revisions*` in allen 8 Sprachen (871 eindeutige Schlüssel je Sprache).
+
 ## [1.47.0] – 2026-12-15
 
 ### Hinzugefügt
