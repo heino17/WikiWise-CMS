@@ -31,6 +31,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         <button type="button" role="tab" class="settings-tab" id="tab-languages" aria-controls="panel-languages" aria-selected="false" data-settings-tab="languages"><?= e(t('settings_tab_languages')) ?></button>
         <button type="button" role="tab" class="settings-tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" data-settings-tab="contact"><?= e(t('settings_tab_contact')) ?></button>
         <button type="button" role="tab" class="settings-tab" id="tab-extras" aria-controls="panel-extras" aria-selected="false" data-settings-tab="extras"><?= e(t('settings_tab_extras')) ?></button>
+        <button type="button" role="tab" class="settings-tab" id="tab-plugins" aria-controls="panel-plugins" aria-selected="false" data-settings-tab="plugins"><?= e(t('settings_tab_plugins')) ?></button>
     </div>
 
     <section class="settings-panel" role="tabpanel" id="panel-general" aria-labelledby="tab-general" data-settings-panel="general">
@@ -652,6 +653,36 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 </span>
             </label>
             <p class="hint"><?= e(t('feed_enabled_hint')) ?></p>
+        </fieldset>
+    </section>
+
+    <section class="settings-panel" role="tabpanel" id="panel-plugins" aria-labelledby="tab-plugins" data-settings-panel="plugins" hidden>
+        <?php $plugins = function_exists('plugin_catalog') ? plugin_catalog() : []; ?>
+        <fieldset class="settings-extras-box settings-plugins-box">
+            <legend><?= e(t('settings_plugins_legend')) ?></legend>
+            <p class="hint settings-plugins-hint"><?= e(t('settings_plugins_hint')) ?></p>
+            <?php if (!$plugins): ?>
+                <p class="hint settings-plugins-empty"><?= e(t('settings_plugins_empty')) ?></p>
+            <?php else: ?>
+                <?php foreach ($plugins as $pluginSlug => $pluginInfo): ?>
+                    <?php
+                    $pluginSlug = (string)$pluginSlug;
+                    $pluginOn = function_exists('plugin_enabled') ? plugin_enabled($pluginSlug, $settings) : true;
+                    ?>
+                    <label class="switch-label settings-toggle-row settings-plugin-row">
+                        <span class="settings-toggle-text">
+                            <span class="settings-toggle-name"><?= e($pluginInfo['name'] ?? $pluginSlug) ?></span>
+                            <?php if (($pluginInfo['description'] ?? '') !== ''): ?>
+                                <span class="hint"><?= e($pluginInfo['description']) ?></span>
+                            <?php endif; ?>
+                        </span>
+                        <span class="switch">
+                            <input type="checkbox" name="plugins[<?= e($pluginSlug) ?>]" value="1" <?= $pluginOn ? 'checked' : '' ?>>
+                            <span class="slider"></span>
+                        </span>
+                    </label>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </fieldset>
     </section>
 

@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.52.0
+- **Version:** 1.53.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -679,8 +679,9 @@ Unter **Einstellungen → Allgemein → Seite offline** (grün = online, rot = o
 
 ## 20. Plugins, Hooks & Filter
 
-- Jeder Unterordner in `plugins/` mit `plugin.php` wird beim Booten **automatisch geladen**.
-- Beispiel: `plugins/hello/plugin.php` hängt „Powered by OpenCode“ an den Footer und loggt `page_saved`.
+- Jeder Unterordner in `plugins/` mit `plugin.php` ist ein Plugin und standardmäßig aktiv. Unter **Einstellungen → Plugins** lässt sich jedes Plugin einzeln ein-/ausschalten (`plugins` in `settings.json`; aus = `plugin.php` wird beim Start nicht geladen, Dateien und Schalter bleiben erhalten, neue Plugins ohne Eintrag sind an).
+- Name und Beschreibung in der Plugin-Liste stehen optional in `plugins/<name>/plugin.json` (`description` als Text oder je Sprache); ohne Datei dient der Ordnername als Name.
+- Beispiel: `plugins/hello/plugin.php` hängt „Powered by OpenCode & Freecode“ an den Footer und loggt `page_saved`.
 
 **Actions**
 | Hook | Argumente | Auslöser |

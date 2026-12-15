@@ -137,6 +137,8 @@ function read_settings(): array
         'demo_enabled' => true,
         // Cookiefreie Besucherstatistik (data/stats.json), standardmaessig an.
         'stats_enabled' => true,
+        // Schalter je Plugin (Einstellungen → Plugins). Leer heisst: alle an.
+        'plugins' => [],
         'theme' => 'default',
         'site_offline' => false,
         'sticky_header' => false,

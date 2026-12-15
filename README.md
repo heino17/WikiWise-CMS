@@ -9,7 +9,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.52.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.53.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
@@ -46,7 +46,7 @@ Server ist ein Dateikopiervorgang.
 - 📬 **Kontakt-Postfach & SMTP:** Filter (Neu/Gelesen/Beantwortet/Spam), Ungelesen-Zähler, direktes Antworten aus dem CMS, Eingangsbestätigung, Löschfrist, CSV-Export und Postfach-Karte im Dashboard; Mailversand über Hoster-SMTP (STARTTLS/SSL) oder PHP `mail()` inkl. Testmail.
 - 🗂️ **Dateiverwaltung & Gesamtgröße:** Upload-Manager für alle Dateien mit Suche und Vorschau (inkl. Audio) sowie Dashboard-Karte zur Gesamtgröße der Installation.
 - 💾 **Sicherung & Demo-Daten:** Server-Snapshots, Daten- und Komplett-Backup als ZIP, Wiederherstellung per Upload und exportierbare Demo-Archive.
-- 🚧 **Offline-Modus & Erweiterungen:** Frontend für Besucher sperren bei vollem Admin-Zugriff; erweiterbar über Plugins (Actions & Filter) und eigene Themes ohne Core-Änderungen.
+- 🚧 **Offline-Modus & Erweiterungen:** Frontend für Besucher sperren bei vollem Admin-Zugriff; erweiterbar über Plugins (Actions & Filter, einzeln ein-/ausschaltbar unter Einstellungen → Plugins) und eigene Themes ohne Core-Änderungen.
 
 ## 🚀 Installation
 
@@ -226,7 +226,7 @@ stehen in [`README_features.md`](README_features.md#25-voraussetzungen--grenzen)
 ## 🧩 Erweiterungen
 
 - **Themes:** neuer Ordner unter `themes/<name>/`; nur abweichende Templates anlegen, der Rest fällt auf `default` zurück.
-- **Plugins:** Unterordner in `plugins/` mit `plugin.php`, wird beim Start automatisch geladen.
+- **Plugins:** Unterordner in `plugins/` mit `plugin.php`, standardmäßig beim Start geladen und unter **Einstellungen → Plugins** einzeln ein-/ausschaltbar (aus = wird nicht geladen, Dateien und Schalter bleiben erhalten). Optional beschreibt `plugins/<name>/plugin.json` Name und Beschreibung (auch mehrsprachig).
   - Actions: `page_saved`, `page_deleted`, `user_saved`, `user_deleted`, `menus_saved`, `settings_saved`, `pages_reordered`
   - Filter: `site_footer_text`, `admin_editor_config`, `admin_files_config`, `page_html_iframe_hosts`, `gallery_max_width`, `gallery_max_height`, `gallery_max_pixels`
 
