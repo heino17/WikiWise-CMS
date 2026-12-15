@@ -180,6 +180,143 @@ body.sidebar-drawer-open { overflow: hidden; }
 .feed-toggle:hover,
 .feed-toggle:focus-visible { color: var(--accent-color, #b8860b); }
 
+/* „Feed abonnieren“-Fenster: zeigt RSS- und Atom-Adresse zum Kopieren.
+   Folgt den Farbeinstellungen der Site (hell und dunkel). */
+.feed-dialog {
+  width: min(31rem, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-color, #e0d8c8);
+  border-radius: 12px;
+  background: var(--bg-secondary, #fff);
+  color: var(--text-primary, #3d2f1f);
+  box-shadow: 0 14px 36px var(--shadow-color, rgba(0, 0, 0, .18));
+  overflow: auto;
+}
+.feed-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.feed-dialog-inner { padding: 1.05rem 1.15rem 1.1rem; }
+.feed-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .4rem;
+}
+.feed-dialog-title {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--text-primary, #3d2f1f);
+}
+.feed-dialog-close {
+  flex: none;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted, #8b7355);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.feed-dialog-close:hover { background: var(--bg-hover, #f0ebe0); color: var(--text-primary, #3d2f1f); }
+.feed-dialog-intro {
+  margin: 0 0 .85rem;
+  font-size: .9rem;
+  line-height: 1.48;
+  color: var(--text-secondary, #6b5744);
+}
+.feed-dialog-row { margin: 0 0 .75rem; }
+.feed-dialog-label {
+  display: block;
+  margin-bottom: .3rem;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--text-primary, #3d2f1f);
+}
+.feed-dialog-field { display: flex; gap: .45rem; }
+.feed-dialog-url {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: .45rem .55rem;
+  border: 1px solid var(--border-color, #e0d8c8);
+  border-radius: 7px;
+  background: var(--bg-primary, #f7f2e9);
+  color: var(--text-primary, #3d2f1f);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .82rem;
+}
+.feed-dialog-copy {
+  flex: none;
+  padding: .45rem .8rem;
+  border: 1px solid var(--accent-color, #b8860b);
+  border-radius: 7px;
+  background: var(--accent-color, #b8860b);
+  color: var(--on-accent, #fff);
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+.feed-dialog-copy:hover {
+  background: var(--accent-hover, #9a7209);
+  border-color: var(--accent-hover, #9a7209);
+}
+.feed-dialog-copy.is-copied {
+  background: var(--success-color, #1e6b3a);
+  border-color: var(--success-color, #1e6b3a);
+}
+.feed-dialog-url:focus-visible,
+.feed-dialog-copy:focus-visible,
+.feed-dialog-close:focus-visible,
+.feed-dialog-close-btn:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
+.feed-dialog-hint {
+  margin: .25rem 0 0;
+  font-size: .8rem;
+  line-height: 1.45;
+  color: var(--text-muted, #8b7355);
+}
+.feed-dialog-actions { display: flex; justify-content: flex-end; margin-top: .95rem; }
+.feed-dialog-close-btn {
+  padding: .45rem .9rem;
+  border: 1px solid var(--border-color, #e0d8c8);
+  border-radius: 7px;
+  background: var(--bg-primary, #f7f2e9);
+  color: var(--text-primary, #3d2f1f);
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.feed-dialog-close-btn:hover {
+  background: var(--bg-hover, #f0ebe0);
+  border-color: var(--accent-color, #b8860b);
+}
+.feed-dialog-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 480px) {
+  .feed-dialog-field { flex-direction: column; align-items: stretch; }
+  .feed-dialog-copy { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed-dialog-copy { transition: none; }
+}
+
 /* Fluss-Knopf im Kopf: exakt das Muster aus der Vorlage
    (button.new-page-btn.kopf-fluss). Das Formular drumherum ist nur fuer
    die Bedienung ohne JavaScript da und soll im Flex-Layout nicht mitzaehlen. */

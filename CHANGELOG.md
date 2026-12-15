@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.52.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Fenster „Feed abonnieren“:** Ein Klick auf den RSS-Knopf öffnet ein Dialogfenster (`themes/default/site/feed_dialog.php`, von allen vier Site-Layouts eingebunden, `assets/js/feed-dialog.js`, Stile `.feed-dialog*` in `assets/css/site.css`) mit RSS- und Atom-Adresse in der Sprache der Seite, je einem Kopieren-Knopf mit Rückmeldung „Kopiert!“ (inkl. Fallback ohne Clipboard-API) und einem kurzen Hinweis, wo die Adresse eingefügt wird. Schließen per ×, „Schließen“, Esc oder Klick auf den Hintergrund; ohne JavaScript bleibt der Knopf ein normaler Link auf `/feed.xml`. 10 neue Sprachschlüssel `feed_dialog_*` in allen 8 Sprachen (886 eindeutige Schlüssel je Sprache).
+
 ## [1.51.0] – 2026-12-15
 
 ### Hinzugefügt
