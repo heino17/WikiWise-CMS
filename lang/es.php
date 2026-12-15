@@ -490,6 +490,7 @@ return [
     'search_multiple_hint' => 'Los resultados que solo contienen parte de las palabras aparecen más abajo.',
     'search_enabled' => 'Búsqueda en el sitio público',
     'search_enabled_hint' => 'Muestra un campo de búsqueda en la cabecera y la página /search (alemán: /suche). Sin esta opción ambas devuelven 404.',
+    'appearance_layout_legend' => 'Página y barra lateral',
     'nav_tools_legend' => 'Barra de herramientas en la cabecera (sitio público)',
     'nav_mode_toggle' => 'Botón claro/oscuro',
     'nav_mode_toggle_hint' => 'Muestra el botón de sol/luna en la barra. Ocultarlo solo quita el botón: los ajustes guardados y los enlaces directos siguen funcionando.',

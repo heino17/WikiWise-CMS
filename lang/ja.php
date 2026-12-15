@@ -490,6 +490,7 @@ return [
     'search_multiple_hint' => '一部の語句のみ一致する結果は下部に表示されます。',
     'search_enabled' => '公開サイトで検索を有効にする',
     'search_enabled_hint' => 'ヘッダーに検索欄を表示し、/search（ドイツ語：/suche）を有効にします。オフにすると両方404になります。',
+    'appearance_layout_legend' => 'ページとサイドバー',
     'nav_tools_legend' => 'ヘッダーのツールバー（公開サイト）',
     'nav_mode_toggle' => 'ライト/ダーク切替ボタン',
     'nav_mode_toggle_hint' => 'ツールバーに太陽/月のボタンを表示します。非表示にしてもボタンが消えるだけで、保存された設定や直接リンクは引き続き動作します。',

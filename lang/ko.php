@@ -490,6 +490,7 @@ return [
     'search_multiple_hint' => '일부 단어만 일치하는 결과는 아래에 표시됩니다.',
     'search_enabled' => '공개 사이트 검색 활성화',
     'search_enabled_hint' => '헤더에 검색창을 표시하고 /search(독일어: /suche)를 활성화합니다. 끄면 둘 다 404를 반환합니다.',
+    'appearance_layout_legend' => '페이지 및 사이드바',
     'nav_tools_legend' => '헤더 도구 모음 (공개 사이트)',
     'nav_mode_toggle' => '밝게/어둡게 전환 버튼',
     'nav_mode_toggle_hint' => '도구 모음에 해/달 버튼을 표시합니다. 숨겨도 버튼만 사라지며, 저장된 설정과 직접 링크는 계속 작동합니다.',

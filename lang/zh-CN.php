@@ -490,6 +490,7 @@ return [
     'search_multiple_hint' => '仅匹配部分关键词的结果显示在下方。',
     'search_enabled' => '启用前台搜索',
     'search_enabled_hint' => '在页眉显示搜索框并启用 /search（德语为 /suche）。关闭后两者均返回 404。',
+    'appearance_layout_legend' => '页面与侧边栏',
     'nav_tools_legend' => '页头工具栏（前台）',
     'nav_mode_toggle' => '明暗切换按钮',
     'nav_mode_toggle_hint' => '在工具栏显示太阳/月亮按钮。隐藏后只移除按钮，已保存的设置和直接链接仍然有效。',
