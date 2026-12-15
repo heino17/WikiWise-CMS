@@ -182,7 +182,7 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
 <?php else: ?>
 <details class="files-upload" open>
     <summary><?= e(t('files_upload')) ?></summary>
-    <form method="post" action="<?= e(url('admin/files/upload')) ?>" enctype="multipart/form-data" class="files-upload-form">
+    <form method="post" action="<?= e(url('admin/files/upload')) ?>" enctype="multipart/form-data" class="files-upload-form" data-files-upload-form>
         <?= csrf_field() ?>
         <div class="files-upload-row">
             <label class="files-dropzone" data-files-dropzone>
@@ -191,7 +191,7 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                 <span class="files-dropzone-text"><?= e(t('files_dropzone_label')) ?></span>
                 <span class="files-dropzone-selected" data-files-selected hidden></span>
             </label>
-            <button type="submit"><?= e(t('files_upload')) ?></button>
+            <button type="submit" data-files-upload-submit><?= e(t('files_upload')) ?></button>
         </div>
     </form>
     <?php $filesMax = admin_files_effective_max_size($config); ?>
@@ -311,7 +311,25 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
 
     if (dropzone && fileInput) {
         let dragDepth = 0;
-        fileInput.addEventListener('change', updateSelectedLabel);
+        const uploadForm = dropzone.closest('form');
+        let autoSubmitting = false;
+
+        function submitUpload() {
+            if (!uploadForm || autoSubmitting || !fileInput.files || fileInput.files.length === 0) {
+                return;
+            }
+            autoSubmitting = true;
+            if (typeof uploadForm.requestSubmit === 'function') {
+                uploadForm.requestSubmit();
+            } else {
+                uploadForm.submit();
+            }
+        }
+
+        fileInput.addEventListener('change', function () {
+            updateSelectedLabel();
+            submitUpload();
+        });
         dropzone.addEventListener('dragenter', function (e) {
             e.preventDefault();
             dragDepth++;
@@ -338,14 +356,19 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
             if (!e.dataTransfer || !e.dataTransfer.files || e.dataTransfer.files.length === 0) {
                 return;
             }
+            let copied = false;
             if (typeof DataTransfer === 'function') {
                 const dt = new DataTransfer();
                 Array.from(e.dataTransfer.files).forEach(function (file) {
                     dt.items.add(file);
                 });
                 fileInput.files = dt.files;
+                copied = true;
             }
             updateSelectedLabel();
+            if (copied) {
+                submitUpload();
+            }
         });
     }
 
