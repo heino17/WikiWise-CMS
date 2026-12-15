@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.58.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **README-Abgleich mit GitHub:** Der Knopf **README-Seiten aktualisieren** (`handle_admin_demo_readme_sync()` in `app/router.php`) holt `README.md` und `README_features.md` jetzt zuerst aus dem öffentlichen GitHub-Repo (`demo_readme_remote_base()`/`demo_readme_remote_text()` in `app/demo.php`, Standard `https://raw.githubusercontent.com/heino17/WikiWise-CMS/main/`, per Filter `demo_readme_github_base` änderbar; 8 s Timeout, 4 s Verbindungstimeout, 2-MB-Grenze, HTTPS). Ist GitHub nicht erreichbar oder liefert keine Datei, wird wie bisher die lokale Datei im Installationsordner genutzt. Der Abruf findet nur beim Klick statt, nicht beim Aufruf der Sicherungsseite.
+- **Fehlende README-Seiten werden angelegt:** Existiert `cms-readme` oder `readme-features` nicht, legt `demo_readme_sync()` die Seite in der Standardsprache als veröffentlichte Seite an (Titel „CMS README“ bzw. „CMS README features“ über `readme_sync_page_title_*`, leerer Schlagwort-Satz, kein Menüeintrag, fortlaufende Reihenfolge, `parent: null`). Vorhandene Seiten behalten Titel, Slug, Sprache, Status, Schlagworte und Menü wie bisher; Versionen werden nur für geänderte bestehende Seiten gesichert. Die Flash-Meldung unterscheidet „aktualisiert“ und „angelegt“ (`readme_sync_ok_both`, `readme_sync_created`), der Status vor dem Klick zeigt „Seite fehlt – wird angelegt“. 4 neue Sprachschlüssel (`readme_sync_created`, `readme_sync_ok_both`, `readme_sync_page_title_cms`, `readme_sync_page_title_features`) und angepasste Texte `readme_sync_hint`/`readme_sync_status_no_page` in allen 8 Sprachen (940 eindeutige Schlüssel je Sprache); `README.md` und `README_features.md` aktualisiert.
+
 ## [1.57.0] – 2026-12-15
 
 ### Hinzugefügt

@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.57.0
+- **Version:** 1.58.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -629,10 +629,10 @@ Die ganze Demo-Funktion lässt sich unter Einstellungen → **Extras** abschalte
 - Achtung beim Weitergeben: Durchsuchte dennoch alle übernommenen Dateien auf private Inhalte.
 
 **README-Seiten aktualisieren** (Sicherung → Demo-Daten)
-- Der Knopf liest `README.md` und `README_features.md` aus dem Installationsordner, wandelt sie über den Markdown-Konverter in HTML und ersetzt den Inhalt der Seiten `cms-readme` und `readme-features`.
-- Titel, Slug, Sprache, Status, Schlagworte, Menüzuordnung und Reihenfolge bleiben unverändert; bei echten Änderungen wird die bisherige Fassung als Version gesichert.
-- Daneben zeigt die Seite je Datei an, ob die Quelle und die Seite vorhanden und ob die Seite aktuell ist („aktuell“ / „Aktualisierung verfügbar“).
-- Fehlen die Quelldateien, meldet der Knopf das; die Seiten selbst werden nicht automatisch neu angelegt.
+- Der Knopf holt `README.md` und `README_features.md` zuerst aus dem öffentlichen GitHub-Repo (`raw.githubusercontent.com/heino17/WikiWise-CMS/main/`, Filter `demo_readme_github_base`), fällt bei fehlendem Netz oder Fehler auf die Dateien im Installationsordner zurück, wandelt sie über den Markdown-Konverter in HTML und ersetzt den Inhalt der Seiten `cms-readme` und `readme-features`.
+- **Fehlende Seiten werden angelegt:** Gibt es `cms-readme` oder `readme-features` noch nicht, entstehen sie in der Standardsprache als veröffentlichte Seiten mit den Titeln „CMS README“ und „CMS README features“, ohne Menüeintrag und mit fortlaufender Reihenfolge. Vorhandene Seiten behalten Titel, Slug, Sprache, Status, Schlagworte, Menüzuordnung und Reihenfolge; bei echten Änderungen wird die bisherige Fassung als Version gesichert.
+- Daneben zeigt die Seite je Datei an, ob die Quelle und die Seite vorhanden und ob die Seite aktuell ist („aktuell“, „Aktualisierung verfügbar“, „Seite fehlt – wird angelegt“). Der Abruf von GitHub passiert erst beim Klick, nicht beim Seitenaufruf.
+- Ist weder GitHub noch die lokale Datei erreichbar, meldet der Knopf das.
 
 **Import** – drei Wege, gleiche Regeln:
 1. **Beim ersten Start**: im Installer unter „Mit Demo-Inhalten starten (optional)“ eine Demo wählen oder eine Datei anhängen – aus einem leeren Blatt wird direkt eine fertige Seite.

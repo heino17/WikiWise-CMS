@@ -3212,10 +3212,14 @@ function handle_admin_demo_readme_sync(): void
         return;
     }
     $updated = array_values(array_unique((array)($result['updated'] ?? [])));
-    $unchanged = array_values(array_unique((array)($result['unchanged'] ?? [])));
+    $created = array_values(array_unique((array)($result['created'] ?? [])));
     $missing = array_values(array_unique(array_merge((array)($result['missing'] ?? []), (array)($result['errors'] ?? []))));
-    if ($updated !== []) {
+    if ($updated !== [] && $created !== []) {
+        flash('success', sprintf(t('readme_sync_ok_both'), implode(', ', $updated), implode(', ', $created)));
+    } elseif ($updated !== []) {
         flash('success', sprintf(t('readme_sync_ok'), implode(', ', $updated)));
+    } elseif ($created !== []) {
+        flash('success', sprintf(t('readme_sync_created'), implode(', ', $created)));
     } elseif ($missing === []) {
         flash('success', t('readme_sync_unchanged'));
     }
