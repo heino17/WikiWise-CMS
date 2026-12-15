@@ -367,6 +367,12 @@ label { display: block; margin: .5rem 0; }
 .settings-row-search { align-items: center; }
 .settings-row-search .settings-search { flex: 0 0 auto; }
 .settings-row-search .settings-search-hint { margin: 0; flex: 1 1 20rem; }
+/* Werkzeugleiste im Kopf: vier Schalter in einem eigenen Kasten. */
+.settings-nav-box { margin-top: .5rem; max-width: 44rem; }
+.settings-nav-box .settings-row { margin: .25rem 0; }
+.settings-row-nav { align-items: center; }
+.settings-row-nav .settings-nav-toggle { flex: 0 0 auto; padding-bottom: 0; }
+.settings-row-nav .settings-nav-hint { margin: 0; flex: 1 1 20rem; }
 .settings-row-palette { align-items: flex-start; }
 .settings-row-palette .settings-palette { flex: 0 1 18rem; min-width: 0; }
 .settings-row-palette .settings-default-mode { flex: 0 1 15rem; min-width: 0; }
@@ -501,6 +507,8 @@ label { display: block; margin: .5rem 0; }
     .settings-row-to-top .settings-to-top-hint,
     .settings-row-search .settings-search,
     .settings-row-search .settings-search-hint,
+    .settings-row-nav .settings-nav-toggle,
+    .settings-row-nav .settings-nav-hint,
     .settings-row-palette .settings-palette,
     .settings-row-palette .settings-default-mode,
     .settings-row-palette .custom-colors,

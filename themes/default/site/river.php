@@ -7,6 +7,14 @@ $riverHome = home_slug_for_lang((string)($riverLang ?? ($GLOBALS['WW_CURRENT_LAN
 $riverAllTags = isset($riverAllTags) && is_array($riverAllTags) ? $riverAllTags : [];
 $riverTag = isset($riverTag) ? (string)$riverTag : '';
 $riverFrom = isset($riverFrom) ? (string)$riverFrom : '';
+$riverTagsVisible = frontend_tags_enabled(isset($settings) && is_array($settings) ? $settings : null);
+// „Fluss verlassen“ fuehrt zurueck auf die Seite, von der das Schlagwort
+// angeklickt wurde; ohne from (z. B. direkt aufgerufen) zur Startseite.
+if ($riverFrom !== '' && $riverFrom !== $riverHome) {
+    $riverBackUrl = url($riverFrom);
+} else {
+    $riverBackUrl = url('/');
+}
 ?>
 <div class="river">
     <header class="river-head">
@@ -20,27 +28,26 @@ $riverFrom = isset($riverFrom) ? (string)$riverFrom : '';
                 <?php endif; ?>
             </p>
         </div>
-        <?php if ($riverAllTags || $riverCount > 0): ?>
-            <div class="river-actions">
-                <?php if ($riverAllTags): ?>
-                    <form class="river-filter" method="get" action="<?= e(url('fluss')) ?>">
-                        <?php if ($riverFrom !== ''): ?>
-                            <input type="hidden" name="from" value="<?= e($riverFrom) ?>">
-                        <?php endif; ?>
-                        <select class="fluss-tag-filter" name="tag" title="<?= e(t('river_tag_filter')) ?>" aria-label="<?= e(t('river_tag_filter')) ?>" onchange="this.form.submit()">
-                            <option value=""><?= e(t('river_tag_all')) ?></option>
-                            <?php foreach ($riverAllTags as $tag): ?>
-                                <option value="<?= e($tag) ?>"<?= $tag === $riverTag ? ' selected' : '' ?>><?= e($tag) ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                        <noscript><button type="submit" class="river-filter-apply"><?= e(t('river_filter_apply')) ?></button></noscript>
-                    </form>
-                <?php endif; ?>
-                <?php if ($riverCount > 0): ?>
-                    <button type="button" class="river-print" onclick="window.print()">🖨 <?= e(t('river_print')) ?></button>
-                <?php endif; ?>
-            </div>
-        <?php endif; ?>
+        <div class="river-actions">
+            <a class="river-leave" href="<?= e($riverBackUrl) ?>" title="<?= e(t('river_leave_title')) ?>">← <?= e(t('river_leave')) ?></a>
+            <?php if ($riverTagsVisible && $riverAllTags): ?>
+                <form class="river-filter" method="get" action="<?= e(url('fluss')) ?>">
+                    <?php if ($riverFrom !== ''): ?>
+                        <input type="hidden" name="from" value="<?= e($riverFrom) ?>">
+                    <?php endif; ?>
+                    <select class="fluss-tag-filter" name="tag" title="<?= e(t('river_tag_filter')) ?>" aria-label="<?= e(t('river_tag_filter')) ?>" onchange="this.form.submit()">
+                        <option value=""><?= e(t('river_tag_all')) ?></option>
+                        <?php foreach ($riverAllTags as $tag): ?>
+                            <option value="<?= e($tag) ?>"<?= $tag === $riverTag ? ' selected' : '' ?>><?= e($tag) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <noscript><button type="submit" class="river-filter-apply"><?= e(t('river_filter_apply')) ?></button></noscript>
+                </form>
+            <?php endif; ?>
+            <?php if ($riverCount > 0): ?>
+                <button type="button" class="river-print" onclick="window.print()">🖨 <?= e(t('river_print')) ?></button>
+            <?php endif; ?>
+        </div>
     </header>
 
     <?php if ($riverCount === 0): ?>

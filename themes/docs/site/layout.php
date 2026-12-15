@@ -20,9 +20,15 @@ $sidebarTree = $sidebarShown && $sidebarAdmin;
 $sidebarDefaultOpen = $sidebarShown;
 $sidebarCollapsed = false;
 
+// Werkzeugleiste im Kopf: Schalter unter Einstellungen -> Darstellung.
+// Ohne jedes Werkzeug entfallen Panel und Griff ganz (der Admin-Link bleibt).
+$navModeToggle = !isset($settings['nav_mode_toggle']) || !empty($settings['nav_mode_toggle']);
+$navPaletteToggle = !isset($settings['nav_palette_toggle']) || !empty($settings['nav_palette_toggle']);
+$riverEnabled = river_enabled($settings);
 // Fluss: eigene Ansicht unter /fluss. Der Kopf-Knopf springt hin und wieder
-// zurueck auf die Seite, von der er geoeffnet wurde.
-$riverActive = request_path() === '/fluss';
+// zurueck auf die Seite, von der er geoeffnet wurde. Ist der Fluss aus,
+// antwortet /fluss mit 404 und wird nicht als Fluss-Ansicht gewertet.
+$riverActive = request_path() === '/fluss' && $riverEnabled;
 $riverCurrentSlug = '';
 if ($riverActive) {
     $riverCurrentSlug = trim((string)($riverFrom ?? ''));
@@ -35,6 +41,11 @@ if ($riverCurrentSlug !== '' && $riverCurrentSlug === $riverHomeSlug) {
 }
 $riverCloseLabel = t('river_close');
 $riverOpenLabel = t('river_open');
+$langs = available_langs();
+$showLangSwitcher = !isset($settings['show_lang_switcher']) || !empty($settings['show_lang_switcher']);
+$langSwitcherShown = $showLangSwitcher && count($langs) > 1;
+$searchBoxShown = !$isOfflineView && search_enabled();
+$navToolsVisible = $searchBoxShown || $riverEnabled || $navModeToggle || $navPaletteToggle || $langSwitcherShown;
 ?>
 <!DOCTYPE html>
 <html lang="<?= e($GLOBALS['WW_CURRENT_LANG']) ?>"<?= $sidebarCollapsed ? ' class="sb-collapsed"' : '' ?><?= $sidebarTree ? ' data-sidebar-tree="1"' : '' ?>>
@@ -81,6 +92,7 @@ $riverOpenLabel = t('river_open');
     })();
     </script>
     <?php endif; ?>
+    <?php if ($navToolsVisible): ?>
     <script>
     (function () {
         var root = document.documentElement;
@@ -93,6 +105,7 @@ $riverOpenLabel = t('river_open');
         }
     })();
     </script>
+    <?php endif; ?>
 </head>
 <?php
 $palette = current_palette();
@@ -161,19 +174,22 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                     <?= render_menu_tree(menu_pages('header'), null, false, $activeSlug) ?>
                 <?php endif; ?>
             </nav>
+            <?php if ($navToolsVisible || is_logged_in()): ?>
             <div class="nav-right-wrap">
+                <?php if ($navToolsVisible): ?>
                 <div class="nav-right" id="nav-right-panel">
                     <?php $isDark = current_dark_mode(); $fromSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
                     <?php // Suche im Frontend: steht nur da, wenn der Schalter
                           // unter Einstellungen -> Darstellung an ist. Das
                           // Formular ist ein normales GET-Formular, damit es
                           // auch ohne JavaScript funktioniert. ?>
-                    <?php if (!$isOfflineView && search_enabled()): ?>
+                    <?php if ($searchBoxShown): ?>
                     <form class="kopf-suche" method="get" action="<?= e(search_url()) ?>" role="search">
                         <input type="search" name="q" value="<?= e($searchQuery ?? '') ?>" placeholder="<?= e(t('search_placeholder')) ?>" aria-label="<?= e(t('search_title')) ?>" autocomplete="off">
                         <button type="submit" class="kopf-suche-btn" title="<?= e(t('search_submit')) ?>" aria-label="<?= e(t('search_submit')) ?>">🔍</button>
                     </form>
                     <?php endif; ?>
+                    <?php if ($riverEnabled): ?>
                     <?php // Fluss-Knopf wie im Muster: ein echter Button mit
                           // aria-pressed. Das Formular drumherum macht ihn
                           // auch ohne JavaScript bedienbar (GET auf /fluss bzw.
@@ -184,24 +200,27 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                         <?php endif; ?>
                         <button type="submit" class="new-page-btn kopf-fluss" title="<?= e($riverActive ? $riverCloseLabel : $riverOpenLabel) ?>" aria-label="<?= e($riverActive ? $riverCloseLabel : $riverOpenLabel) ?>" aria-pressed="<?= $riverActive ? 'true' : 'false' ?>">🌊 <span class="kopf-text"><?= e(t('river_button')) ?></span></button>
                     </form>
+                    <?php endif; ?>
+                    <?php if ($navModeToggle): ?>
                     <?php $modeToggleLabel = $isDark ? t('switch_to_light') : t('switch_to_dark'); ?>
                     <a class="theme-toggle" href="<?= e(url('theme/mode?to=' . ($isDark ? 'light' : 'dark') . '&from=' . urlencode($fromSlug))) ?>" title="<?= e($modeToggleLabel) ?>" aria-label="<?= e($modeToggleLabel) ?>">
                         <?= $isDark ? '🌙' : '☀️' ?>
                     </a>
+                    <?php endif; ?>
+                    <?php if ($navPaletteToggle): ?>
                     <?php $paletteLabel = available_palettes()[$palette] ?? $palette; ?>
                     <a class="theme-toggle palette-toggle" href="<?= e(url('theme/palette?from=' . urlencode($fromSlug))) ?>" title="<?= e(t('switch_palette')) ?> (<?= e($paletteLabel) ?>)">
                         🎨
                     </a>
+                    <?php endif; ?>
                     <?php
-                    $langs = available_langs();
-                    $showLangSwitcher = !isset($settings['show_lang_switcher']) || !empty($settings['show_lang_switcher']);
                     $currentPage = (isset($page) && is_array($page)) ? $page : null;
                     $activeDropdownLang = ($currentPage && isset($currentPage['lang']) && (string)$currentPage['lang'] !== '')
                         ? (string)$currentPage['lang']
                         : (string)($GLOBALS['WW_CURRENT_LANG'] ?? current_lang());
                     $currentUrl = url(ltrim(request_path(), '/'));
                     ?>
-                    <?php if ($showLangSwitcher && count($langs) > 1): ?>
+                    <?php if ($langSwitcherShown): ?>
                     <select class="lang-dropdown" onchange="if (this.value) { window.location.href = this.value; }">
                         <?php foreach ($langs as $l): ?>
                             <?php
@@ -223,11 +242,15 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
                     </select>
                     <?php endif; ?>
                 </div>
+                <?php endif; ?>
                 <?php if (is_logged_in()): ?>
                     <a href="<?= e(url('admin')) ?>" class="admin-link">Admin</a>
                 <?php endif; ?>
+                <?php if ($navToolsVisible): ?>
                 <button type="button" class="nav-right-toggle" data-nav-right-toggle aria-controls="nav-right-panel" aria-expanded="true" title="<?= e(t('nav_tools_toggle')) ?>" aria-label="<?= e(t('nav_tools_toggle')) ?>"><span class="nav-right-toggle-icon" aria-hidden="true"><span></span></span></button>
+                <?php endif; ?>
             </div>
+            <?php endif; ?>
         </div>
     </header>
     <div class="site-layout">

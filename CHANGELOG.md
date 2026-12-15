@@ -7,6 +7,15 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.45.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Werkzeugleiste im Kopf abschaltbar (`/admin/settings` → Darstellung):** Vier neue Schalter – `nav_mode_toggle` (Hell/Dunkel), `nav_palette_toggle` (Farbwelt), `river_enabled` (Fluss) und `tags_enabled` (Schlagworte) – standardmäßig an, damit bestehende Installationen nichts verlieren. Ausgeblendete Umschalter verschwinden nur aus der Leiste (direkte `/theme/…`-Links wirken weiter); sind alle Werkzeuge aus, entfallen Panel und Ausklapp-Griff ganz (der Admin-Link bleibt). Neue Helfer `river_enabled()`, `frontend_tags_enabled()` und `tag_river_url()` in `app/helpers.php`, alle vier Site-Layouts angepasst.
+- **„Fluss verlassen“ im Fluss:** Neuer Knopf im Fluss-Kopf (`themes/default/site/river.php`, `.river-leave` in `assets/css/site.css`), der zurück zur Seite führt, auf der das Schlagwort angeklickt wurde. Tag-Links auf Seiten, Kontaktseite und Suchtreffern geben dafür `from` mit (Seiten-Slug); ohne `from` geht es zur Startseite der aktuellen Sprache.
+- **Schlagworte hängen am Fluss:** Ist der Fluss aus, sind Schlagworte im Frontend automatisch ausgeblendet und der Tags-Schalter unter Darstellung ist ausgegraut (behält seinen Wert). Ist nur `tags_enabled` aus, verschwinden Schlagwort-Links unter Seiten/Kontakt/Suchtreffern und der Tag-Filter im Fluss; `/admin/tags` und das Tag-Feld im Editor bleiben unverändert nutzbar. Ohne Fluss antwortet `/fluss` mit 404.
+- 11 neue Sprachschlüssel (`nav_tools_legend`, `nav_mode_toggle*`, `nav_palette_toggle*`, `river_enabled*`, `tags_enabled*`, `river_leave*`) in allen 8 Sprachen (831 eindeutige Schlüssel je Sprache).
+
 ## [1.44.0] – 2026-12-15
 
 ### Geändert

@@ -165,6 +165,52 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             <p class="hint settings-search-hint"><?= e(t('search_enabled_hint')) ?></p>
         </div>
 
+        <?php
+        $navModeToggle = !isset($settings['nav_mode_toggle']) || !empty($settings['nav_mode_toggle']);
+        $navPaletteToggle = !isset($settings['nav_palette_toggle']) || !empty($settings['nav_palette_toggle']);
+        $riverEnabled = !isset($settings['river_enabled']) || !empty($settings['river_enabled']);
+        $tagsEnabled = !isset($settings['tags_enabled']) || !empty($settings['tags_enabled']);
+        ?>
+        <fieldset class="settings-nav-box">
+            <legend><?= e(t('nav_tools_legend')) ?></legend>
+            <div class="settings-row settings-row-nav">
+                <label class="switch-label settings-nav-toggle"><?= e(t('nav_mode_toggle')) ?>
+                    <span class="switch">
+                        <input type="checkbox" name="nav_mode_toggle" id="nav_mode_toggle" value="1" <?= $navModeToggle ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <p class="hint settings-nav-hint"><?= e(t('nav_mode_toggle_hint')) ?></p>
+            </div>
+            <div class="settings-row settings-row-nav">
+                <label class="switch-label settings-nav-toggle"><?= e(t('nav_palette_toggle')) ?>
+                    <span class="switch">
+                        <input type="checkbox" name="nav_palette_toggle" id="nav_palette_toggle" value="1" <?= $navPaletteToggle ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <p class="hint settings-nav-hint"><?= e(t('nav_palette_toggle_hint')) ?></p>
+            </div>
+            <div class="settings-row settings-row-nav">
+                <label class="switch-label settings-nav-toggle"><?= e(t('river_enabled')) ?>
+                    <span class="switch">
+                        <input type="checkbox" name="river_enabled" id="river_enabled" value="1" <?= $riverEnabled ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <p class="hint settings-nav-hint"><?= e(t('river_enabled_hint')) ?></p>
+            </div>
+            <div class="settings-row settings-row-nav">
+                <label class="switch-label settings-nav-toggle<?= !$riverEnabled ? ' is-disabled' : '' ?>"><?= e(t('tags_enabled')) ?>
+                    <span class="switch">
+                        <input type="checkbox" name="tags_enabled" id="tags_enabled" value="1" <?= $tagsEnabled ? 'checked' : '' ?><?= !$riverEnabled ? ' disabled' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <p class="hint settings-nav-hint"><?= e(t('tags_enabled_hint')) ?></p>
+            </div>
+        </fieldset>
+
         <div class="settings-row">
             <label><?= e(t('theme')) ?>
                 <select name="theme">
@@ -946,6 +992,21 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             if (label) label.classList.toggle('is-disabled', !on.checked);
         };
         on.addEventListener('change', sync);
+        sync();
+    })();
+    </script>
+
+    <script>
+    (function () {
+        var river = document.getElementById('river_enabled');
+        var tags = document.getElementById('tags_enabled');
+        if (!river || !tags) return;
+        var label = tags.closest('.switch-label');
+        var sync = function () {
+            tags.disabled = !river.checked;
+            if (label) label.classList.toggle('is-disabled', !river.checked);
+        };
+        river.addEventListener('change', sync);
         sync();
     })();
     </script>
