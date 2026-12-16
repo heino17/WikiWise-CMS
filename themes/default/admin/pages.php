@@ -124,6 +124,19 @@ $lower = static function (string $value): string {
     var tbody = table.tBodies[0];
     var rows = Array.prototype.slice.call(tbody.querySelectorAll('[data-page-row]'));
     var langFilter = document.querySelector('[data-pages-lang-filter]');
+    if (langFilter) {
+        // Sprache des Filters im Browser merken, wie in der Seitenleiste/den Menüs.
+        var langFilterKey = 'ww_pages_lang_filter';
+        try {
+            var savedLang = window.localStorage.getItem(langFilterKey);
+            if (savedLang && Array.prototype.some.call(langFilter.options, function (o) { return o.value === savedLang; })) {
+                langFilter.value = savedLang;
+            }
+        } catch (e) {}
+        langFilter.addEventListener('change', function () {
+            try { window.localStorage.setItem(langFilterKey, langFilter.value || ''); } catch (e) {}
+        });
+    }
     var search = document.querySelector('[data-pages-search]');
     var count = document.querySelector('[data-pages-count]');
     var noResults = document.querySelector('[data-pages-no-results]');
