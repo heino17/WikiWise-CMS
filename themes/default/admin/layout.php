@@ -52,13 +52,35 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
     <aside class="admin-sidebar">
         <?php if (is_logged_in()): ?>
         <div class="<?= e($brandClass) ?>"><?= $brandHtml ?></div>
+        <?php
+        // Deko-Icons fuer die Admin-Navigation. Nur Anzeige (aria-hidden),
+        // die Beschriftung bleibt daneben stehen. Zum Abschalten reicht es,
+        // diesen Block zu leeren – dann verschiebt sich nichts.
+        $wwNavIcons = [
+            'dashboard' => '🏠',
+            'pages' => '📄',
+            'menus' => '🧭',
+            'users' => '👥',
+            'files' => '📁',
+            'messages' => '✉️',
+            'stats' => '📊',
+            'settings' => '⚙️',
+            'backups' => '💾',
+            'security' => '🛡️',
+            'view_site' => '👁️',
+        ];
+        $wwNavIcon = static function (string $key) use ($wwNavIcons): string {
+            $icon = $wwNavIcons[$key] ?? '';
+            return '<span class="admin-nav-icon" aria-hidden="true">' . $icon . '</span>';
+        };
+        ?>
         <nav>
-            <a href="<?= e(url('admin')) ?>"><?= e(t('dashboard')) ?></a>
-            <a href="<?= e(url('admin/pages')) ?>"><?= e(t('pages')) ?></a>
+            <a href="<?= e(url('admin')) ?>"><?= $wwNavIcon('dashboard') ?><?= e(t('dashboard')) ?></a>
+            <a href="<?= e(url('admin/pages')) ?>"><?= $wwNavIcon('pages') ?><?= e(t('pages')) ?></a>
             <?php if ((current_user()['role'] ?? '') === 'admin'): ?>
-                <a href="<?= e(url('admin/menus')) ?>"><?= e(t('menus')) ?></a>
-                <a href="<?= e(url('admin/users')) ?>"><?= e(t('users')) ?></a>
-                <a href="<?= e(url('admin/files')) ?>"><?= e(t('files')) ?></a>
+                <a href="<?= e(url('admin/menus')) ?>"><?= $wwNavIcon('menus') ?><?= e(t('menus')) ?></a>
+                <a href="<?= e(url('admin/users')) ?>"><?= $wwNavIcon('users') ?><?= e(t('users')) ?></a>
+                <a href="<?= e(url('admin/files')) ?>"><?= $wwNavIcon('files') ?><?= e(t('files')) ?></a>
                 <?php
                 // Postfach nur zeigen, wenn das Kontaktformular an ist oder
                 // schon Nachrichten vorliegen.
@@ -67,14 +89,14 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
                 $wwInboxUnread = $wwInboxShow ? contact_unread_count() : 0;
                 ?>
                 <?php if ($wwInboxShow): ?>
-                    <a href="<?= e(url('admin/messages')) ?>"><?= e(t('messages')) ?><?php if ($wwInboxUnread > 0): ?> <span class="admin-nav-count"><?= (int)$wwInboxUnread ?></span><?php endif; ?></a>
+                    <a href="<?= e(url('admin/messages')) ?>"><?= $wwNavIcon('messages') ?><?= e(t('messages')) ?><?php if ($wwInboxUnread > 0): ?> <span class="admin-nav-count"><?= (int)$wwInboxUnread ?></span><?php endif; ?></a>
                 <?php endif; ?>
-                <a href="<?= e(url('admin/stats')) ?>"><?= e(t('stats')) ?></a>
-                <a href="<?= e(url('admin/settings')) ?>"><?= e(t('settings')) ?></a>
-                <a href="<?= e(url('admin/backups')) ?>"><?= e(t('backups')) ?></a>
-                <a href="<?= e(url('admin/security')) ?>"><?= e(t('security')) ?></a>
+                <a href="<?= e(url('admin/stats')) ?>"><?= $wwNavIcon('stats') ?><?= e(t('stats')) ?></a>
+                <a href="<?= e(url('admin/settings')) ?>"><?= $wwNavIcon('settings') ?><?= e(t('settings')) ?></a>
+                <a href="<?= e(url('admin/backups')) ?>"><?= $wwNavIcon('backups') ?><?= e(t('backups')) ?></a>
+                <a href="<?= e(url('admin/security')) ?>"><?= $wwNavIcon('security') ?><?= e(t('security')) ?></a>
             <?php endif; ?>
-            <a href="<?= e(url('/')) ?>"><?= e(t('view_site')) ?></a>
+            <a href="<?= e(url('/')) ?>"><?= $wwNavIcon('view_site') ?><?= e(t('view_site')) ?></a>
         </nav>
         <?php else: ?>
         <div class="<?= e($brandClass) ?>"><?= $brandHtml ?></div>
