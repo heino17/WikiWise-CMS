@@ -11,7 +11,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.en.md`](README_features.en.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.60.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.61.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
@@ -28,6 +28,7 @@ Server ist ein Dateikopiervorgang.
 ### 🎨 Darstellen & Frontend
 - 🧭 **Menüs & Themes:** Sprachabhängige, verschachtelbare Menüs für Header, Sidebar und Footer sowie 4 mitgelieferte Themes (`default`, `minimal`, `editorial`, `docs`).
 - 🎨 **Farbwelten & Dark Mode:** 8 Farbwelten plus eigene Farben, Hell/Dunkel-Umschalter, Hintergrundbilder und Texturen.
+- 🐦‍🔥 **Favicon:** Mitgelieferter Phönix als `favicon.ico` (16/32/48/64 px) samt Apple-Touch-Icon, zentral in allen vier Site-Themes und im Admin eingebunden.
 - 🔎 **Volltextsuche:** Eingebaute Suche im Frontend (`/suche` bzw. `/search`), optional direkt im Header; beim Sprachwechsel bleibt der Suchbegriff erhalten.
 - 📜 **Fluss-Ansicht & Nach-oben-Knopf:** Alle veröffentlichten Seiten einer Sprache hintereinander (filterbar nach Schlagwort, druckbar) und optionaler Nach-oben-Knopf mit Lesefortschrittsring.
 - 🌍 **Mehrsprachigkeit & Sprach-Fallback:** Übersetzungsverweise, Sprachumschalter, zentrale **Übersetzungs-Übersicht** (`/admin/translations`) und optionaler Sprach-Fallback mit Hinweis-Balken.

@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.60.0
+- **Version:** 1.61.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -482,6 +482,7 @@ A “Skip to content” link is the first tab stop; details under [Accessibility
 
 ### Header
 - **Brand:** logo (optional, left/right), site title, slogan; links to `/`.
+- **Favicon:** The phoenix (`assets/favicon.ico`, 16/32/48/64 px, facing right) and an Apple Touch icon (`assets/apple-touch-icon.png`) are included via `favicon_links()` in all four site themes (including preview/offline) and in the admin.
 - **Header menu:** published pages with `show_in_header`, nested by parent page; submenus open as a dropdown and are shifted automatically at the window edge.
 - **Toolbar on the right:**
   - **River button** (🌊) – opens `/fluss` or closes it,

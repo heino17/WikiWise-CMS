@@ -9,6 +9,9 @@
  * Vorschau-Links bekommen nichts davon: Sie sind nicht öffentlich und
  * tragen bereits einen noindex-Kopf.
  */
+// Favicon gilt überall – auch in Vorschau und Offline-Ansicht.
+echo favicon_links();
+
 // Privater Entwurf: keine Angaben nach außen, auch keine allgemeinen.
 if (!empty($previewMode)) {
     return;
