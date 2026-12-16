@@ -11,7 +11,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.en.md`](README_features.en.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.62.4 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.62.5 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
@@ -60,6 +60,8 @@ Server ist ein Dateikopiervorgang.
 3. Seitentitel, Benutzername und Passwort (mind. 8 Zeichen) eintragen.
    Optional gleich eine Demo wählen oder anhängen – dann startest du mit
    fertigen Seiten, Menüs und Marke statt mit einer einzelnen Startseite.
+   Im Ordner `demos/` liegen vier fertige Demo-Archive, je eines pro Theme
+   (`default`, `minimal`, `editorial`, `docs`).
 4. Nach dem Anlegen des ersten Admins unter `/admin/login` anmelden.
 
 Der Installer erzeugt zusätzlich eine veröffentlichte Startseite `home` und ein
@@ -127,7 +129,8 @@ verwendet – ein Theme muss also nur die Dateien mitbringen, die es wirklich ä
 | `editorial` | Magazin-Look mit Lesezeit und Vorherige/Nächste-Navigation |
 | `docs` | Dokumentation mit automatischem Inhaltsverzeichnis und Scroll-Spy |
 
-Die Auswahl erfolgt unter **Einstellungen → Darstellung**.
+Die Auswahl erfolgt unter **Einstellungen → Darstellung**. Zu jedem Theme
+liegt ein passendes Demo-Archiv im Ordner `demos/`.
 
 ## 🌍 Mehrsprachigkeit
 
@@ -161,7 +164,7 @@ Einstellungen und Uploads. Bequemer geht es unter **Admin → Sicherung**:
 - 📦 **Daten-Backup**: ZIP von `data/` zum Herunterladen.
 - 🧳 **Komplett-Backup**: ZIP des gesamten Projektordners für Umzug oder Notfall.
 - ⬆️ **Wiederherstellung per Upload**: spielt ein `wikiwise-backup-*.zip` ein (max. 256 MB).
-- 🎁 **Demo-Daten**: exportiert die eigene Installation als Demo-Archiv – mit frei wählbarem Namen (Vorschlag `wikiwise-demo-<theme>.zip`), Seiten, Menüs, Titel, Slogan, Logo, Aussehen und standardmäßig nur den verwendeten Uploads, aber ohne Benutzerkonten. Vor dem Export zeigt die Seite Theme, Seitenzahl, Dateigröße und die größten Dateien; der Knopf **README-Seiten aktualisieren** holt `README.md` und `README_features.md` aus dem öffentlichen GitHub-Repo (mit Rückfall auf die lokalen Dateien), aktualisiert die Seiten `cms-readme` und `readme-features` und legt fehlende Seiten an; relative `.md`-Links zeigen danach auf passende CMS-Seiten oder das GitHub-Repo. Einspielbar beim ersten Start, im Dashboard oder unter Sicherung; Archive in `demos/` erscheinen dabei als Auswahlliste. Abschaltbar unter **Einstellungen → Extras**, wenn die Seite steht.
+- 🎁 **Demo-Daten**: exportiert die eigene Installation als Demo-Archiv – mit frei wählbarem Namen (Vorschlag `wikiwise-demo-<theme>.zip`), Seiten, Menüs, Titel, Slogan, Logo, Aussehen und standardmäßig nur den verwendeten Uploads, aber ohne Benutzerkonten. Vor dem Export zeigt die Seite Theme, Seitenzahl, Dateigröße und die größten Dateien; der Knopf **README-Seiten aktualisieren** holt `README.md` und `README_features.md` aus dem öffentlichen GitHub-Repo (mit Rückfall auf die lokalen Dateien), aktualisiert die Seiten `cms-readme` und `readme-features` und legt fehlende Seiten an; relative `.md`-Links zeigen danach auf passende CMS-Seiten oder das GitHub-Repo. Einspielbar beim ersten Start, im Dashboard oder unter Sicherung; die vier mitgelieferten Archive in `demos/` (je eines pro Theme) erscheinen dabei als Auswahlliste. Abschaltbar unter **Einstellungen → Extras**, wenn die Seite steht.
 
 Beim Einspielen bleiben Laufzeit- und Zugangsdaten (`ratelimit.json`, `login-log.json`,
 `remember.json`, `preview.json`, `stats.json`, `mail.json` und `uploads/.htaccess`) immer unangetastet.

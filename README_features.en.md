@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.62.4
+- **Version:** 1.62.5
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -650,7 +650,7 @@ Demo archives in the project folder under `demos/` appear in the installer, in t
 
 - Only flat `.zip` files with simple names are allowed (letters, digits, dot, underscore, hyphen).
 - Files without a valid `demo.json` are ignored and do not appear in the selection; path escapes such as `../` are rejected.
-- Recommended names without date, aligned with the theme: `demos/wikiwise-demo-default.zip`, `demos/wikiwise-demo-docs.zip`, `demos/wikiwise-demo-editorial.zip`, `demos/wikiwise-demo-minimal.zip`. Details in `demos/README.md`.
+- Four archives are bundled, one per theme: `demos/wikiwise-demo-default.zip`, `demos/wikiwise-demo-docs.zip`, `demos/wikiwise-demo-editorial.zip`, `demos/wikiwise-demo-minimal.zip`. Names without date, aligned with the theme; details in `demos/README.md`.
 - The archives are reachable via HTTP (`.zip` is not blocked, `Options -Indexes` prevents listing) – intended for sharing, so do not put anything confidential inside.
 - In the repo, files remain in the Git history permanently; therefore commit once when a demo is finished instead of at every intermediate state.
 - If the demo references a logo missing from the archive, the logo is turned off instead of showing a broken image.
