@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.62.4] – 2026-12-16
+
+### Behoben
+
+- **Demo-Archive: Upload-Adressen beim Einspielen anpassen:** Bilder, Audio und Video stehen im Seiteninhalt mit voller Adresse (z. B. `http://localhost/cms-wikiwise/data/uploads/…`). Beim Import einer Demo werden solche absoluten Upload-Verweise jetzt auf die aktuelle Installation umgeschrieben, sofern die Datei im Archiv liegt (`demo_rewrite_upload_urls()` in `app/demo.php`, Aufruf in `backup_prepare_zip()` in `app/backup.php`). Damit bleiben Galerien und Mediendateien auch auf einer anderen Adresse oder in einem anderen Ordner funktionsfähig; fremde Adressen bleiben unangetastet.
+
 ## [1.62.3] – 2026-12-16
 
 ### Geändert

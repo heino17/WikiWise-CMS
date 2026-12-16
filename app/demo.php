@@ -182,6 +182,50 @@ function demo_meta_from_dir(string $dir): array|false|null
 }
 
 /**
+ * Absolute Upload-Adressen aus einem fremden Standort auf die eigene
+ * Installation umschreiben.
+ *
+ * Bilder, Audio und Video werden im Editor mit voller Adresse gespeichert
+ * (z.B. http://localhost/cms-wikiwise/data/uploads/...). Wird eine Demo an
+ * einer anderen Adresse oder in einem anderen Ordner eingespielt, waeren
+ * diese Verweise kaputt. Umgeschrieben wird nur, wenn die Datei im Archiv
+ * wirklich liegt – fremde Adressen bleiben unangetastet.
+ *
+ * @param string[] $uploadPaths Pfade relativ zu data/uploads/ (z.B. gallery/x.webp)
+ */
+function demo_rewrite_upload_urls(string $html, array $uploadPaths): string
+{
+    if ($html === '' || $uploadPaths === [] || stripos($html, 'data/uploads/') === false) {
+        return $html;
+    }
+    $lookup = [];
+    foreach ($uploadPaths as $path) {
+        $clean = ltrim(str_replace('\\', '/', (string)$path), '/');
+        if ($clean === '') {
+            continue;
+        }
+        $lookup[$clean] = $clean;
+        $decoded = rawurldecode($clean);
+        if ($decoded !== $clean) {
+            $lookup[$decoded] = $clean;
+        }
+    }
+    return (string)preg_replace_callback(
+        '~(?:https?:)?//[^"\'\s<>()]+?/data/uploads/([^"\'\s<>()?#\\\\]+)~i',
+        static function (array $m) use ($lookup): string {
+            $rel = $m[1];
+            $key = $lookup[$rel] ?? $lookup[rawurldecode($rel)] ?? null;
+            if ($key === null) {
+                return $m[0];
+            }
+            $encoded = implode('/', array_map('rawurlencode', explode('/', $key)));
+            return url('data/uploads/' . $encoded);
+        },
+        $html
+    );
+}
+
+/**
  * Dateiname aus dem Theme ableiten: wikiwise-demo-<theme>.
  */
 function demo_export_default_name(string $theme): string
