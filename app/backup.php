@@ -650,6 +650,26 @@ function backup_prepare_zip(string $zipPath): array
         $json[$core] = $decoded;
     }
 
+    // In Demo-Archiven koennen Upload-Adressen noch auf die Quell-Installation
+    // zeigen (absolute Adresse beim Speichern im Editor). Auf die aktuelle
+    // Adresse umschreiben, sofern die Datei wirklich im Archiv liegt.
+    if ($isDemo && is_array($json['pages.json'] ?? null) && $uploadFiles !== []) {
+        $uploadPaths = [];
+        foreach ($uploadFiles as $uploadFile) {
+            if (strpos($uploadFile, 'uploads/') === 0) {
+                $uploadPaths[] = substr($uploadFile, strlen('uploads/'));
+            }
+        }
+        if ($uploadPaths !== []) {
+            foreach ($json['pages.json'] as &$demoPage) {
+                if (is_array($demoPage) && isset($demoPage['content']) && is_string($demoPage['content'])) {
+                    $demoPage['content'] = demo_rewrite_upload_urls($demoPage['content'], $uploadPaths);
+                }
+            }
+            unset($demoPage);
+        }
+    }
+
     if (!$isDemo) {
         $hasAdmin = false;
         foreach ($json['users.json'] as $key => $user) {
