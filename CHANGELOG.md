@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.62.3] – 2026-12-16
+
+### Geändert
+
+- **Icons in der Admin-Navigation:** Alle Einträge im `<nav>` der Admin-Sidebar bekommen ein Deko-Icon als `aria-hidden`-Span vor dem Text (`themes/default/admin/layout.php`, Zuordnung `$wwNavIcons`), Layout per Flex mit fester Icon-Breite (`.admin-nav-icon` in `assets/css/admin.css`), damit die Beschriftungen untereinander stehen. Die Textlabels bleiben unverändert.
+
 ## [1.62.2] – 2026-12-16
 
 ### Geändert
