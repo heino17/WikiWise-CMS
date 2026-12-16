@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.60.0
+- **Version:** 1.61.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -482,6 +482,7 @@ Ein „Zum Inhalt springen“-Link ist der erste Tab-Stopp; Details unter [Barri
 
 ### Header
 - **Brand:** Logo (optional, links/rechts), Seitentitel, Slogan; verlinkt auf `/`.
+- **Favicon:** Der Phönix (`assets/favicon.ico`, 16/32/48/64 px, blickt nach rechts) und ein Apple-Touch-Icon (`assets/apple-touch-icon.png`) werden über `favicon_links()` in allen vier Site-Themes (auch Vorschau/Offline) und im Admin eingebunden.
 - **Header-Menü:** veröffentlichte Seiten mit `show_in_header`, verschachtelt nach Elternseite; Untermenüs öffnen als Dropdown und werden am Fensterrand automatisch verschoben.
 - **Werkzeugleiste rechts:**
   - **Fluss-Button** (🌊) – öffnet `/fluss` bzw. schließt ihn,

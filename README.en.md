@@ -9,7 +9,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
 > 🛡️ The security model is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.60.0 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.61.0 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ What WikiWise can do
 
@@ -26,6 +26,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 ### 🎨 Presentation & front end
 - 🧭 **Menus & themes:** language-aware, nestable menus for header, sidebar and footer, plus 4 bundled themes (`default`, `minimal`, `editorial`, `docs`).
 - 🎨 **Colour palettes & dark mode:** 8 colour palettes plus custom colours, light/dark toggle, background images and textures.
+- 🐦‍🔥 **Favicon:** Bundled phoenix as `favicon.ico` (16/32/48/64 px) plus an Apple Touch icon, centrally included in all four site themes and in the admin.
 - 🔎 **Full-text search:** built-in search in the front end (`/suche` or `/search`), optionally right in the header; the search term is kept when switching languages.
 - 📜 **River view & back-to-top button:** all published pages of a language one after another (filterable by tag, printable) and an optional back-to-top button with a reading progress ring.
 - 🌍 **Multilingual support & language fallback:** translation links, language switcher, central **translation overview** (`/admin/translations`) and an optional language fallback with a notice bar.

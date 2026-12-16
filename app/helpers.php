@@ -401,6 +401,16 @@ function url(string $path = ''): string
     return base_url() . '/' . ltrim($path, '/');
 }
 
+/**
+ * Verweise auf Favicon und Apple-Touch-Icon (Phönix blickt nach rechts).
+ * Werden in allen Site-Layouts über head_meta.php und im Admin-Layout gesetzt.
+ */
+function favicon_links(): string
+{
+    return '<link rel="icon" href="' . e(url('assets/favicon.ico')) . '" sizes="any">' . "\n    "
+        . '<link rel="apple-touch-icon" href="' . e(url('assets/apple-touch-icon.png')) . '">';
+}
+
 function is_post(): bool
 {
     return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';

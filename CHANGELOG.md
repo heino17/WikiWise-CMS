@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.61.0] – 2026-12-16
+
+### Hinzugefügt
+
+- **Favicon:** Mitgeliefertes `assets/favicon.ico` (16/32/48/64 px) und `assets/apple-touch-icon.png` mit dem Phönix-Emoji 🐦‍🔥, horizontal gespiegelt, sodass er nach rechts blickt. `favicon_links()` in `app/helpers.php` gibt die `<link>`-Verweise mit Installationspfad aus; eingebunden in `themes/default/site/head_meta.php` (gilt für alle vier Site-Themes, auch Vorschau und Offline-Ansicht) und in `themes/default/admin/layout.php`.
+
 ## [1.60.0] – 2026-12-16
 
 ### Hinzugefügt

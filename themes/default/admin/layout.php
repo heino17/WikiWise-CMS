@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin – <?= e($settings['site_title'] ?? 'WikiWise CMS') ?></title>
+    <?= favicon_links() ?>
     <link rel="stylesheet" href="<?= e(url('assets/css/admin.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/fonts.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/palettes.css')) ?>">
