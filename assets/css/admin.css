@@ -35,7 +35,7 @@ a { color: var(--accent-color, #b8860b); }
    Sticky + feste Viewport-Höhe, damit die unteren Bedienelemente (Modus/Sprache)
    auch auf langen Seiten ohne Scrollen erreichbar bleiben. */
 .admin-sidebar {
-    width: 180px;
+    width: 200px;
     /* Die Marke ist so kompakt, dass sie in die schmale Spalte passt: kleines
        Logo, Titel in einer Zeile mit Ellipsis, Slogan nur auf dem Phone.
        Die Navigationsliste nutzt die volle Breite; wer eine breite Sidebar
