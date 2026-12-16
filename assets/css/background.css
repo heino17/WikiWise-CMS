@@ -95,6 +95,17 @@ body.has-texture-header .site-header {
         transparent 1px 7px
     );
 }
+/* Der Frost liegt als ::before ueber der Kopf-Flaeche und wuerde die Schraffur
+   verdecken. Deshalb bekommt die Frost-Schicht dieselbe Schraffur – am
+   Seitenanfang (Deckkraft 0) bleibt die Schraffur der Kopf-Flaeche sichtbar,
+   beim Scrollen wandert sie mit dem Frost nach oben. */
+body.hat-hintergrund.has-texture-header .site-header.sticky::before {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        var(--textur-kopf, rgba(61, 47, 31, 0.045)) 0 1px,
+        transparent 1px 7px
+    );
+}
 body.has-texture-dots .site-content,
 body.has-texture-dots article.page,
 body.has-texture-dots .site-sidebar {

@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.62.1] – 2026-12-16
+
+### Behoben
+
+- **Schraffur im fixierten Kopf:** Bei aktivem Hintergrundbild verdeckte die milchige Frost-Schicht (`::before`) über dem klebenden Kopf die Kopf-Schraffur, sobald dieser beim Scrollen fixiert war (`is-scrolled`). Die Frost-Schicht bekommt jetzt dieselbe Schraffur wie die Kopf-Fläche (`assets/css/background.css`), sodass die Schraffur auch im fixierten Kopf sichtbar bleibt.
+
 ## [1.62.0] – 2026-12-16
 
 ### Hinzugefügt
