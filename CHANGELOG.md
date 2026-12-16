@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.62.5] – 2026-12-16
+
+### Dokumentation
+
+- **Mitgelieferte Demo-Archive in der Doku:** `README.md`, `README.en.md`, `README_features.md` und `README_features.en.md` nennen jetzt die vier im Ordner `demos/` liegenden Demo-Archive (`wikiwise-demo-default.zip`, `-docs`, `-editorial`, `-minimal` – je eines pro Theme) samt Auswahlliste beim Installieren und unter Sicherung; `demos/README.md` beschreibt die vier Archive als mitgeliefert und nutzt `wikiwise-demo-default.zip` als Beispiel.
+
 ## [1.62.4] – 2026-12-16
 
 ### Behoben

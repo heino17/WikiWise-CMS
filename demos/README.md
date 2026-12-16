@@ -8,11 +8,14 @@ der `demo.json`.
 
 ## Eine Demo ablegen
 
+Die vier mitgelieferten Archive (`wikiwise-demo-default`, `-docs`, `-editorial`,
+`-minimal`) teilen sich denselben Inhalt und unterscheiden sich nur im Theme.
+
 1. In der Zielinstallation das gewünschte Theme und die Inhalte einstellen.
 2. **Sicherung → Demo-Daten**: Demo-Name steht schon auf `wikiwise-demo-<theme>`.
    Vor dem Export zeigt die Seite Größe und größte Dateien; **Nur verwendete
    Dateien** ist standardmäßig angehakt. Der Export lädt `<name>.zip` herunter.
-3. Die Datei unter dem Theme-Namen hier ablegen. Vorgesehen sind:
+3. Die Datei unter dem Theme-Namen hier ablegen. Mitgeliefert sind:
 
 ```
 demos/wikiwise-demo-default.zip
@@ -28,7 +31,7 @@ Update ersetzt dieselbe Datei, statt eine zweite anzulegen.
    Dateinamen, das Theme, die Seitenzahl und die Größe aus der `demo.json`:
 
 ```
-unzip -p demos/handbuch.zip demo.json
+unzip -p demos/wikiwise-demo-default.zip demo.json
 ```
 
 ## Regeln
@@ -48,7 +51,7 @@ unzip -p demos/handbuch.zip demo.json
 ## Öffentlich abrufbar
 
 Die `.htaccess` im Projekt sperrt `data/`, `app/` und Dateiendungen wie `.json`
-oder `.md`, aber nicht `.zip`. `demos/handbuch.zip` ist damit direkt
+oder `.md`, aber nicht `.zip`. `demos/wikiwise-demo-default.zip` ist damit direkt
 herunterladbar – praktisch zum Weitergeben, aber eben auch für jeden anderen.
 Genau dafür sind Demos gedacht; vertrauliche Daten gehören nicht hierher.
 Das Auflisten des Ordners ist per `Options -Indexes` abgeschaltet.

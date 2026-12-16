@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.62.4
+- **Version:** 1.62.5
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -650,7 +650,7 @@ Demo-Archive, die im Projektordner unter `demos/` liegen, erscheinen beim Instal
 
 - Erlaubt sind nur flache `.zip`-Dateien mit einfachem Namen (Buchstaben, Ziffern, Punkt, Unterstrich, Minus).
 - Dateien ohne gültige `demo.json` werden ignoriert und tauchen nicht in der Auswahl auf; Pfad-Ausbrüche wie `../` werden abgewiesen.
-- Empfohlene Namen ohne Datum, am Theme ausgerichtet: `demos/wikiwise-demo-default.zip`, `demos/wikiwise-demo-docs.zip`, `demos/wikiwise-demo-editorial.zip`, `demos/wikiwise-demo-minimal.zip`. Details in `demos/README.md`.
+- Mitgeliefert sind vier Archive, eines je Theme: `demos/wikiwise-demo-default.zip`, `demos/wikiwise-demo-docs.zip`, `demos/wikiwise-demo-editorial.zip`, `demos/wikiwise-demo-minimal.zip`. Namen ohne Datum, am Theme ausgerichtet; Details in `demos/README.md`.
 - Die Archive sind per HTTP abrufbar (`.zip` ist nicht gesperrt, `Options -Indexes` verhindert das Auflisten) – gedacht zum Weitergeben, also nichts Vertrauliches hineinlegen.
 - Im Repo liegen die Dateien dauerhaft in der Git-Historie; deshalb lieber einmal committen, wenn eine Demo fertig ist, statt bei jedem Zwischenstand.
 - Referenziert die Demo ein Logo, das im Archiv fehlt, wird das Logo abgeschaltet statt ein kaputtes Bild anzuzeigen.
