@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.62.2] – 2026-12-16
+
+### Geändert
+
+- **Sprachfilter auf `/admin/pages` merkt sich die Auswahl:** Der gewählte Eintrag im Dropdown „Nach Sprache filtern“ (`data-pages-lang-filter`) wird im Browser gespeichert (`localStorage`, Schlüssel `ww_pages_lang_filter`) und beim nächsten Öffnen der Seitenübersicht wiederhergestellt, sofern die Sprache noch in der Liste vorkommt (`themes/default/admin/pages.php`).
+
 ## [1.62.1] – 2026-12-16
 
 ### Behoben
