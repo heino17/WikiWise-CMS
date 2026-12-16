@@ -1,0 +1,22 @@
+{
+    "name": {
+        "de": "Willkommen",
+        "en": "Welcome",
+        "ru": "Добро пожаловать",
+        "es": "Bienvenida",
+        "fr": "Bienvenue",
+        "ja": "ようこそ",
+        "ko": "환영합니다",
+        "zh-CN": "欢迎"
+    },
+    "description": {
+        "de": "Extra-Schmankerl für die Startseite: Besucher sehen eine Einladung zu WikiWise CMS (GitHub, ZIP-Download, Doku), angemeldete Admins eine Karte mit den ersten Schritten und Redakteure eine kurze Aufgabenübersicht.",
+        "en": "Extra treat for the home page: visitors see an invitation to WikiWise CMS (GitHub, ZIP download, docs), logged-in admins see a first-steps card and editors a short task overview.",
+        "ru": "Дополнительный сюрприз для главной страницы: посетители видят приглашение к WikiWise CMS (GitHub, ZIP-загрузка, документация), администраторы — карточку первых шагов, редакторы — краткий обзор задач.",
+        "es": "Extra para la página de inicio: los visitantes ven una invitación a WikiWise CMS (GitHub, descarga ZIP, documentación), los administradores una tarjeta de primeros pasos y los editores un breve resumen de tareas.",
+        "fr": "Petit bonus pour la page d’accueil : les visiteurs voient une invitation à WikiWise CMS (GitHub, téléchargement ZIP, documentation), les administrateurs une carte de premiers pas et les éditeurs un aperçu des tâches.",
+        "ja": "トップページ用の特別な仕掛け：訪問者には WikiWise CMS への招待（GitHub、ZIP ダウンロード、ドキュメント）、ログイン済みの管理者には最初のステップ、編集者にはタスク概要を表示します。",
+        "ko": "홈 페이지를 위한 특별한 기능: 방문자에게는 WikiWise CMS 초대(GitHub, ZIP 다운로드, 문서), 로그인한 관리자에게는 첫 단계 카드, 편집자에게는 작업 요약을 보여줍니다.",
+        "zh-CN": "首页的特别惊喜：访客看到 WikiWise CMS 的邀请（GitHub、ZIP 下载、文档），已登录的管理员看到入门步骤卡片，编辑看到任务概览。"
+    }
+}

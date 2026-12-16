@@ -27,6 +27,7 @@ Verfügbare Hooks (Actions):
 
 Verfügbare Filter:
 - site_footer_text($text)
+- page_content($content, $page, $context) — Seiteninhalt vor der Ausgabe; `$context['preview']` ist true in der Entwurfsvorschau, `$context['settings']` enthält die Einstellungen
 - admin_editor_config($config, $page)
 - admin_files_config($config)
 - page_html_iframe_hosts($hosts) — erlaubte Hosts für Iframes in Seiteninhalten
@@ -41,3 +42,5 @@ anpassen oder einzelne Features abschalten.
 aus dem öffentlichen Upload-Ordner kein Code ausgefuehrt werden kann.
 
 Das Beispiel-Plugin `hello` hängt an `site_footer_text` die Zeile „Powered by OpenCode & Freecode“ an.
+
+Das mitgelieferte Plugin `welcome` nutzt `page_content` und zeigt auf der Startseite Besuchern eine Download-Einladung, angemeldeten Admins die ersten Schritte und Redakteuren ihre Aufgaben.

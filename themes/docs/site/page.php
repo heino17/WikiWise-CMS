@@ -55,6 +55,7 @@ $isHomePage = ($currentSlug === $homeSlug || $currentSlug === 'home');
             <?php
             $pageContent = (string)($page['content'] ?? '');
             $pageContent = preg_replace('#src="(?:\.\./)+data/uploads/#', 'src="' . e(url('data/uploads/')), $pageContent) ?? $pageContent;
+            $pageContent = apply_filters('page_content', $pageContent, $page, ['preview' => !empty($previewMode), 'settings' => $settings ?? []]);
             echo $pageContent;
             ?>
         </div>
