@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.62.0] – 2026-12-16
+
+### Hinzugefügt
+
+- **Extra-Schmankerl „welcome“:** Mitgeliefertes Plugin (`plugins/welcome/`) zeigt auf der Startseite der jeweiligen Sprache eine Begrüßungskarte. Besucher (nicht angemeldet) sehen eine Einladung zu WikiWise CMS mit GitHub-Link, ZIP-Download und Doku-Verweis, Admins eine Karte mit den ersten Schritten (Seite anlegen, Theme wählen, Demo verwalten, Plugins, Sicherheit), Redakteure eine kurze Aufgabenübersicht. Die Karte erscheint nicht in der Entwurfsvorschau und ist unter Einstellungen → Plugins abschaltbar; Stile `.ww-welcome*` in `assets/css/site.css`.
+
+### Geändert
+
+- **Filter `page_content`:** Die vier Site-Templates (`themes/*/site/page.php`) geben den Seiteninhalt jetzt über `apply_filters('page_content', $content, $page, ['preview' => …, 'settings' => …])` aus, sodass Plugins Inhalte ergänzen können.
+
 ## [1.61.0] – 2026-12-16
 
 ### Hinzugefügt

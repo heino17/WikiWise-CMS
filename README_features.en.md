@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.61.0
+- **Version:** 1.62.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -704,6 +704,7 @@ Under **Settings → General → Site offline** (green = online, red = offline).
 - Every subfolder in `plugins/` with a `plugin.php` is a plugin and active by default. Under **Settings → Plugins** each plugin can be switched on/off individually (`plugins` in `settings.json`; off = `plugin.php` is not loaded at startup, files and toggle remain, new plugins without an entry are on).
 - Name and description in the plugin list optionally live in `plugins/<name>/plugin.json` (`description` as text or per language); without the file the folder name serves as the name.
 - Example: `plugins/hello/plugin.php` appends “Powered by OpenCode & Freecode” to the footer and logs `page_saved`.
+- Bundled plugin `welcome`: shows a welcome card on the home page of the respective language – visitors (not logged in) see an invitation to WikiWise CMS with a GitHub link, ZIP download and docs link, admins see a first-steps card (create page, choose theme, manage demo, plugins, security) and editors a short task overview. Not shown in draft preview, can be disabled under Settings → Plugins.
 
 **Actions**
 | Hook | Arguments | Trigger |
@@ -720,6 +721,7 @@ Under **Settings → General → Site offline** (green = online, red = offline).
 | Filter | Arguments | Effect |
 |---|---|---|
 | `site_footer_text` | `$text` | Copyright/footer text |
+| `page_content` | `$content, $page, $context` | Page content before output (`$context['preview']`, `$context['settings']`) |
 | `admin_editor_config` | `$config, $page` | Complete TinyMCE configuration (plugins, toolbar, features) |
 | `gallery_max_width` | `$breite` | Maximum width of a gallery image (default 1920) |
 | `gallery_max_height` | `$hoehe` | Maximum height of a gallery image (default 1080) |

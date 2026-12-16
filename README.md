@@ -11,7 +11,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.en.md`](README_features.en.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.61.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.62.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
@@ -28,6 +28,7 @@ Server ist ein Dateikopiervorgang.
 ### 🎨 Darstellen & Frontend
 - 🧭 **Menüs & Themes:** Sprachabhängige, verschachtelbare Menüs für Header, Sidebar und Footer sowie 4 mitgelieferte Themes (`default`, `minimal`, `editorial`, `docs`).
 - 🎨 **Farbwelten & Dark Mode:** 8 Farbwelten plus eigene Farben, Hell/Dunkel-Umschalter, Hintergrundbilder und Texturen.
+- 👋 **Willkommens-Karten:** Das mitgelieferte Plugin `welcome` zeigt Besuchern der Startseite eine Einladung zu WikiWise CMS (GitHub, ZIP-Download, Doku) und angemeldeten Admins die ersten Schritte.
 - 🐦‍🔥 **Favicon:** Mitgelieferter Phönix als `favicon.ico` (16/32/48/64 px) samt Apple-Touch-Icon, zentral in allen vier Site-Themes und im Admin eingebunden.
 - 🔎 **Volltextsuche:** Eingebaute Suche im Frontend (`/suche` bzw. `/search`), optional direkt im Header; beim Sprachwechsel bleibt der Suchbegriff erhalten.
 - 📜 **Fluss-Ansicht & Nach-oben-Knopf:** Alle veröffentlichten Seiten einer Sprache hintereinander (filterbar nach Schlagwort, druckbar) und optionaler Nach-oben-Knopf mit Lesefortschrittsring.
@@ -232,7 +233,7 @@ stehen in [`README_features.md`](README_features.md#25-voraussetzungen--grenzen)
 - **Themes:** neuer Ordner unter `themes/<name>/`; nur abweichende Templates anlegen, der Rest fällt auf `default` zurück.
 - **Plugins:** Unterordner in `plugins/` mit `plugin.php`, standardmäßig beim Start geladen und unter **Einstellungen → Plugins** einzeln ein-/ausschaltbar (aus = wird nicht geladen, Dateien und Schalter bleiben erhalten). Optional beschreibt `plugins/<name>/plugin.json` Name und Beschreibung (auch mehrsprachig).
   - Actions: `page_saved`, `page_deleted`, `user_saved`, `user_deleted`, `menus_saved`, `settings_saved`, `pages_reordered`
-  - Filter: `site_footer_text`, `admin_editor_config`, `admin_files_config`, `page_html_iframe_hosts`, `gallery_max_width`, `gallery_max_height`, `gallery_max_pixels`
+  - Filter: `site_footer_text`, `page_content`, `admin_editor_config`, `admin_files_config`, `page_html_iframe_hosts`, `gallery_max_width`, `gallery_max_height`, `gallery_max_pixels`
 
 Ein minimales Plugin:
 

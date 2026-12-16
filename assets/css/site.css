@@ -806,6 +806,50 @@ body.dark-mode .ww-note-warning {
     --ww-note-bg: rgba(224, 177, 112, .15);
 }
 
+/* Begrüßungskarte des Plugins „welcome“ auf der Startseite. Farbe und
+   Rahmen folgen der Farbwelt, damit sie in Hell und Dunkel passt. */
+.ww-welcome {
+    margin: 1.5rem 0 .5rem;
+    padding: 1rem 1.25rem 1.05rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-left: 4px solid var(--accent-color, #b8860b);
+    border-radius: 8px;
+    background: var(--bg-secondary, #fff);
+    box-shadow: 0 1px 3px var(--shadow-color, rgba(0, 0, 0, .08));
+}
+.ww-welcome > :first-child { margin-top: 0; }
+.ww-welcome > :last-child { margin-bottom: 0; }
+.ww-welcome h2 { margin: 0 0 .4rem; font-size: 1.15rem; line-height: 1.3; }
+.ww-welcome p { margin: .4rem 0; }
+.ww-welcome ul, .ww-welcome ol { margin: .4rem 0 .6rem; padding-left: 1.3rem; }
+.ww-welcome li { margin: .2rem 0; }
+.ww-welcome-hint { color: var(--text-muted, #8b7355); }
+.ww-welcome-outro { font-size: .88rem; color: var(--text-muted, #8b7355); }
+.ww-welcome-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .9rem; }
+.ww-welcome-btn {
+    display: inline-block;
+    padding: .45rem .85rem;
+    border-radius: 6px;
+    background: var(--accent-color, #b8860b);
+    color: var(--on-accent, #fff) !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+.ww-welcome-btn:hover { background: var(--accent-hover, #9a7209); }
+.ww-welcome-btn-secondary {
+    background: transparent;
+    color: var(--accent-color, #b8860b) !important;
+    border: 1px solid var(--border-color, #e0d8c8);
+}
+.ww-welcome-btn-secondary:hover { background: var(--bg-hover, #f0ebe0); }
+.ww-welcome-btn:focus-visible,
+.ww-welcome-more:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
+.ww-welcome-more { font-weight: 600; }
+@media (max-width: 480px) {
+    .ww-welcome-actions { flex-direction: column; align-items: stretch; }
+    .ww-welcome-btn, .ww-welcome-more { text-align: center; }
+}
+
 /* Aufklapp-Block: normales details/summary, nur gestaltet. Der Text bleibt
    auch ohne Skript und ohne Gestaltung lesbar. */
 .ww-collapse,
