@@ -126,7 +126,7 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
                 </select>
             </form>
             <?php endif; ?>
-            <div class="admin-version"><?= e(t('version')) ?> <?= e(WIKIWISE_VERSION) ?></div>
+            <div class="admin-version"><a href="https://github.com/heino17/WikiWise-CMS" target="_blank" rel="noopener noreferrer"><?= e(t('version')) ?> <?= e(WIKIWISE_VERSION) ?></a></div>
         </div>
     </aside>
     <main class="admin-main" id="main" tabindex="-1">
