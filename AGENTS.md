@@ -7,7 +7,9 @@ Alles liegt in einem Hauptordner; Kopieren des Ordners = Backup.
 - **Name:** WikiWise CMS
 - **Repo:** /home/r2d2/Documents/AI_Master/CMS-wikiwise (branch `main`)
 - **Lokal (Standard-Deploy):** http://localhost/cms-wikiwise/ → `/var/www/html/cms-wikiwise`
-- **Live (optional):** https://heino.publicvm.de/cms-wikiwise/ (`ssh -p 31259 heino.publicvm.de@192.168.1.47`, Zielpfad `/home/heino.publicvm.de/public_html/cms-wikiwise`)
+- **Live:** https://wikiwise.de/ (Zielpfad `/home/wikiwise.de/public_html/cms-wikiwise`; Code gehört `wikiwise.de`, Laufzeitdaten in `data/` gehören `www-data`)
+- **Live-Stand:** derzeit **1.62.5** (Dateien entsprechen Tag `v1.62.5`); `v1.62.6` ist noch nicht eingespielt
+- **Alter Live-Ordner (stillgelegt, wird entfernt):** `/home/heino.publicvm.de/public_html/cms-wikiwise` (https://heino.publicvm.de/cms-wikiwise/) – nicht mehr für Deploys oder Änderungen nutzen.
 
 ## Tech-Stack
 - PHP 8.1+ (7.4+ möglich)
@@ -77,10 +79,16 @@ Alle Requests → `index.php` (via .htaccess). `request_path()` ermittelt Pfad r
    ```
 3. Neue Dateien/Ordner bei Bedarf auf Gruppe `www-data` (`chmod 664` / `775`) setzen und `http://localhost/cms-wikiwise/` prüfen.
 
-### Live-Server (optional, auf Anfrage)
+### Live-Server (https://wikiwise.de/, auf Anfrage)
+Ziel ist `/home/wikiwise.de/public_html/cms-wikiwise` (Benutzer/Ordner `wikiwise.de`, `data/` gehört `www-data`). Der alte Ordner `/home/heino.publicvm.de/public_html/cms-wikiwise` ist stillgelegt und wird demnächst entfernt.
+
+**Zugriff:** `/home/wikiwise.de` hat Rechte `750` (`wikiwise.de:wikiwise.de`); weder `heino.publicvm.de` noch `heino17` kommen ohne Docker hinein, und für `wikiwise.de` per SSH ist kein Key hinterlegt. Für Einblick/Deploy muss der Benutzer `wikiwise.de` verwendet werden oder `heino17@192.168.1.47` mit Docker-Bind-Mount.
+
+**Kein `git pull` im Live-Ordner:** Das dortige `.git` ist ein alter Stand (`89211f1`, ohne Remote) und passt nicht zur GitHub-Historie. Updates daher per Tarball/rsync einspielen und `data/` aussparen bzw. vorher sichern.
+
 1. Tarball erstellen: `tar --exclude='./.git' --exclude='./data/*.json' --exclude='./data/uploads/*' --exclude='./data/snapshots' --exclude='./data/corrupt' --exclude='./data/.backup.lock' -czf /tmp/opencode/cms-wikiwise.tar.gz .`
-2. `scp -P 31259 /tmp/opencode/cms-wikiwise.tar.gz heino.publicvm.de@192.168.1.47:/tmp/cms-wikiwise.tar.gz`
-3. Auf Server entpacken: `tar --no-overwrite-dir -mxzf /tmp/cms-wikiwise.tar.gz -C /home/heino.publicvm.de/public_html/cms-wikiwise` und neue Dateien mit `chgrp www-data` sowie `chmod 664` (Dateien) / `775` (Verzeichnisse) versehen. `data/` vorher separat sichern.
+2. Tarball auf den Server übertragen, z. B. `scp -P 31259 /tmp/opencode/cms-wikiwise.tar.gz heino.publicvm.de@192.168.1.47:/tmp/cms-wikiwise.tar.gz` (landet in `/tmp`, nicht im geschützten Home).
+3. Im Zielordner `/home/wikiwise.de/public_html/cms-wikiwise` entpacken (Zugriff siehe oben): `tar --no-overwrite-dir -mxzf /tmp/cms-wikiwise.tar.gz -C /home/wikiwise.de/public_html/cms-wikiwise` und neue Dateien mit `chgrp www-data` sowie `chmod 664` (Dateien) / `775` (Verzeichnisse) versehen. `data/` vorher separat sichern.
 
 ## Hinweise
 - PHP lokal vorhanden (`/usr/bin/php`, derzeit 8.5 ohne `dom`); Syntax-Check mit `php -l` oder `/tmp/opencode/check.php.js`
