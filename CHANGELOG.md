@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.62.6] – 2026-12-17
+
+### Behoben
+
+- **Backup-Download und Wiederherstellung wieder kompatibel:** Dateien im `data/`-Ordner, die nicht zur Datenstruktur gehören (z. B. eine Kopie `data/users.json_kopie`), wurden bisher ins Daten-Backup gepackt, von der Wiederherstellung aber als unsicher abgelehnt (`zip_unsafe`) – dadurch ließ sich ein frisch heruntergeladenes Backup nicht wieder einspielen. Der Download (`backup_create_data_zip()` in `app/backup.php`) übernimmt jetzt nur noch JSON-Dateien und zulässige Uploads nach denselben Regeln wie der Import, und die Wiederherstellung (`backup_prepare_zip()`) ignoriert unbekannte Dateien außerhalb von `uploads/`, sodass auch bereits heruntergeladene Backups wieder funktionieren.
+
+### Geändert
+
+- **Versionszeile in der Admin-Sidebar verlinkt:** `Version 1.62.6` in `themes/default/admin/layout.php` führt jetzt zum GitHub-Repository `https://github.com/heino17/WikiWise-CMS` (neuer Tab, `rel="noopener noreferrer"`, Hover/Fokus in `assets/css/admin.css`).
+
 ## [1.62.5] – 2026-12-16
 
 ### Dokumentation

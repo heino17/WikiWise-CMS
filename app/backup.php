@@ -216,8 +216,21 @@ function backup_create_data_zip(string $zipPath, ?string &$error = null): bool
             if (in_array($top, WW_BACKUP_IGNORED_JSON, true)) {
                 continue;
             }
+            // Dieselben Regeln wie beim Einspielen anwenden: fremde Dateien
+            // (z. B. data/users.json_kopie), Dotfiles und aktive Upload-Typen
+            // würden sonst jedes Wiederherstellen dieses Backups abbrechen.
+            $normalized = backup_normalize_entry('data/' . $relative);
+            if (!empty($normalized['skip']) || !empty($normalized['error'])) {
+                continue;
+            }
+            $relative = (string)$normalized['relative'];
             if (strpos($relative, 'uploads/') === 0) {
+                if (backup_upload_extension_blocked($relative)) {
+                    continue;
+                }
                 $hasUploads = true;
+            } elseif (!preg_match('/^[A-Za-z0-9][A-Za-z0-9._-]*\.json$/', $relative)) {
+                continue;
             }
             $zip->addFile($path, 'data/' . $relative);
         }
@@ -553,7 +566,10 @@ function backup_prepare_zip(string $zipPath): array
             }
             $jsonNames[] = $relative;
         } else {
-            return backup_zip_fail($zip, null, 'zip_unsafe');
+            // Unbekannte Dateien ausserhalb von uploads/ werden beim Einspielen
+            // ohnehin nicht verwendet (z. B. data/users.json_kopie in aelteren
+            // Backups). Ignorieren statt das ganze Archiv abzulehnen.
+            continue;
         }
 
         $fileCount++;
