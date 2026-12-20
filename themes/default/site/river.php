@@ -61,10 +61,9 @@ if ($riverFrom !== '' && $riverFrom !== $riverHome) {
             }
             $riverTitle = (string)($riverPage['title'] ?? $riverSlug);
             $riverUrl = url($riverSlug === $riverHome ? '/' : $riverSlug);
-            // Wie in page.php: relative Upload-Pfade aus dem Editor auf die
-            // tatsaechliche Basis der Installation umschreiben.
-            $riverBody = (string)($riverPage['content'] ?? '');
-            $riverBody = preg_replace('#src="(?:\.\./)+data/uploads/#', 'src="' . e(url('data/uploads/')), $riverBody) ?? $riverBody;
+            // Wie in page.php: Upload-Pfade auf die tatsaechliche Basis der
+            // Installation umschreiben.
+            $riverBody = content_upload_urls_absolute((string)($riverPage['content'] ?? ''));
             ?>
             <article class="river-entry" id="fluss-<?= e($riverSlug) ?>">
                 <h2 class="river-entry-title">

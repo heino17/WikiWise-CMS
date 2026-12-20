@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.63.0] – 2026-12-20
+
+### Geändert
+
+- **Upload-Adressen relativ speichern:** Bilder, Galerie-Bilder, Audio und Video aus dem Editor werden beim Speichern einer Seite jetzt als `data/uploads/…` statt mit voller Domain (z. B. `https://cms.wikiwise.de/data/uploads/…`) in `pages.json` abgelegt (`content_upload_urls_relative()` in `app/helpers.php`, Aufruf in `handle_admin_page_save()`, beim Markdown-Import und im Editor-Formular). Ein Domain- oder Ordnerwechsel bricht die Verweise damit nicht mehr.
+- **Darstellung löst Upload-Pfade zentral auf:** Ausgabe in allen Site-Themes (Seite, Kontakt, Fluss), Vorschau, Editor, Suche/SEO (`og:image`), Feed und Markdown-Export wandeln Upload-Adressen über `content_upload_urls_absolute()` in die aktuelle Installations-URL um. Das gilt auch für ältere absolute Adressen (etwa von einer früheren Domain) und `../data/uploads/…`, sofern die Datei unter `data/uploads/` vorhanden ist; fremde Adressen und reine Textnennungen bleiben unverändert.
+
 ## [1.62.6] – 2026-12-17
 
 ### Behoben

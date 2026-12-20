@@ -902,7 +902,7 @@ function ww_page_to_markdown(array $page, string $slug): string
     }
     $front[] = '---';
 
-    $body = ww_html_to_markdown((string)($page['content'] ?? ''));
+    $body = ww_html_to_markdown(content_upload_urls_absolute((string)($page['content'] ?? '')));
     return implode("\n", $front) . "\n\n" . ($body !== '' ? $body . "\n" : '');
 }
 

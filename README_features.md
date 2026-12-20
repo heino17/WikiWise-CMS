@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.62.6
+- **Version:** 1.63.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -522,7 +522,7 @@ Ein „Zum Inhalt springen“-Link ist der erste Tab-Stopp; Details unter [Barri
 ### Inhalt
 - Seitentitel (je nach Einstellung/Seitenoption), Tags als Links in den Fluss, Inhalt.
 - Angemeldete sehen „Seite bearbeiten“.
-- Relative Upload-Pfade aus dem Editor (`../data/uploads/…`) werden auf die Installations-URL umgeschrieben.
+- Upload-Adressen werden beim Speichern relativ als `data/uploads/…` abgelegt und beim Ausgeben (samt alten absoluten Adressen und `../data/uploads/…`) auf die aktuelle Installations-URL umgeschrieben.
 - **Sprungmarken** (`#abschnitt`) landen nicht unter dem sticky Header: Die gemessene Header-Höhe wird als `scroll-padding-top` gesetzt, Überschriften bleiben frei sichtbar. Auf dem Phone, wo der Header mitscrollt, entfällt der Abstand.
 
 ### Footer

@@ -222,7 +222,7 @@ function seo_logo_url(array $settings = []): string
  */
 function seo_og_image(array $page, array $settings = []): string
 {
-    $html = (string)($page['content'] ?? '');
+    $html = content_upload_urls_absolute((string)($page['content'] ?? ''));
     if ($html !== '' && preg_match_all('#<img\b[^>]*\bsrc\s*=\s*["\']([^"\']+)["\']#i', $html, $matches)) {
         foreach ($matches[1] as $candidate) {
             $url = seo_absolute_url((string)$candidate);

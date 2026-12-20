@@ -425,7 +425,7 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
     </details>
 
     <label><?= e(t('content')) ?>
-        <textarea name="content" id="content" rows="18"><?= e($page['content'] ?? '') ?></textarea>
+        <textarea name="content" id="content" rows="18"><?= e(content_upload_urls_absolute((string)($page['content'] ?? ''))) ?></textarea>
     </label>
 
     <fieldset>

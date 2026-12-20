@@ -402,6 +402,108 @@ function url(string $path = ''): string
 }
 
 /**
+ * Prueft, ob eine Upload-Adresse auf eine Datei unter data/uploads/ zeigt.
+ * Query und Anker werden dabei ignoriert.
+ */
+function upload_url_file_exists(string $relative): bool
+{
+    $path = explode('#', $relative, 2)[0];
+    $path = explode('?', $path, 2)[0];
+    $path = ltrim(str_replace('\\', '/', rawurldecode($path)), '/');
+    if ($path === '' || !str_starts_with($path, 'data/uploads/') || strpos($path, '..') !== false) {
+        return false;
+    }
+    return is_file(ROOT . '/' . $path);
+}
+
+/**
+ * Upload-Adressen in HTML-Attributen (src, href, poster) umschreiben.
+ * Der Rueckruf bekommt die dekodierte Adresse und liefert die neue Adresse
+ * oder null, wenn nichts geaendert werden soll.
+ */
+function upload_urls_rewrite_attrs(string $html, callable $rewrite): string
+{
+    if ($html === '' || stripos($html, 'data/uploads/') === false) {
+        return $html;
+    }
+    $out = preg_replace_callback(
+        '#\b(src|href|poster)\s*=\s*(["\'])([^"\']*)\2#i',
+        static function (array $m) use ($rewrite): string {
+            $original = $m[3];
+            $decoded = html_entity_decode($original, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $new = $rewrite($decoded);
+            if (!is_string($new) || $new === '' || $new === $decoded) {
+                return $m[0];
+            }
+            return $m[1] . '=' . $m[2] . htmlspecialchars($new, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . $m[2];
+        },
+        $html
+    );
+    return $out ?? $html;
+}
+
+/**
+ * Upload-Adressen im Seiteninhalt auf die aktuelle Installation umschreiben
+ * (fuer Ausgabe, Vorschau, Editor und Export). Relative Angaben wie
+ * data/uploads/… oder ../data/uploads/… werden ebenso aufgeloest wie alte
+ * absolute Adressen mit /data/uploads/…, sofern die Datei lokal vorhanden ist.
+ */
+function content_upload_urls_absolute(string $html): string
+{
+    return upload_urls_rewrite_attrs($html, static function (string $url): ?string {
+        $raw = trim($url);
+        if ($raw === '' || $raw[0] === '#' || preg_match('~^(?:mailto|tel|sms|javascript|data|about|blob):~i', $raw)) {
+            return null;
+        }
+        if (str_starts_with($raw, 'data/uploads/')) {
+            return url($raw);
+        }
+        if (preg_match('~^(?:\.\./)+data/uploads/~', $raw)) {
+            return url((string)preg_replace('~^(?:\.\./)+~', '', $raw));
+        }
+        if (preg_match('~^(?:https?:)?//~i', $raw) || str_starts_with($raw, '/')) {
+            $pos = strpos($raw, '/data/uploads/');
+            if ($pos === false) {
+                return null;
+            }
+            $relative = substr($raw, $pos + 1);
+            return upload_url_file_exists($relative) ? url($relative) : null;
+        }
+        return null;
+    });
+}
+
+/**
+ * Gegenstueck zum Speichern: lokale Upload-Adressen werden relativ zu
+ * data/uploads/ abgelegt, damit ein Domain- oder Ordnerwechsel sie nicht
+ * bricht. Fremde Adressen ohne lokale Datei bleiben unangetastet.
+ */
+function content_upload_urls_relative(string $html): string
+{
+    return upload_urls_rewrite_attrs($html, static function (string $url): ?string {
+        $raw = trim($url);
+        if ($raw === '' || $raw[0] === '#' || preg_match('~^(?:mailto|tel|sms|javascript|data|about|blob):~i', $raw)) {
+            return null;
+        }
+        if (str_starts_with($raw, 'data/uploads/')) {
+            return null;
+        }
+        if (preg_match('~^(?:\.\./)+data/uploads/~', $raw)) {
+            return (string)preg_replace('~^(?:\.\./)+~', '', $raw);
+        }
+        if (preg_match('~^(?:https?:)?//~i', $raw) || str_starts_with($raw, '/')) {
+            $pos = strpos($raw, '/data/uploads/');
+            if ($pos === false) {
+                return null;
+            }
+            $relative = substr($raw, $pos + 1);
+            return upload_url_file_exists($relative) ? $relative : null;
+        }
+        return null;
+    });
+}
+
+/**
  * Verweise auf Favicon und Apple-Touch-Icon (Phönix blickt nach rechts).
  * Werden in allen Site-Layouts über head_meta.php und im Admin-Layout gesetzt.
  */

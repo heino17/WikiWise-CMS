@@ -196,7 +196,7 @@ function feed_items(?array $pages = null, ?string $lang = null): array
             'title' => $title,
             'link' => $link,
             'description' => seo_description($page, $settings),
-            'content' => feed_absolutize_html((string)($page['content'] ?? '')),
+            'content' => feed_absolutize_html(content_upload_urls_absolute((string)($page['content'] ?? ''))),
             'tags' => array_values(is_array($tags) ? $tags : []),
             'published' => $created > 0 ? $created : $updated,
             'updated' => $updated,

@@ -75,8 +75,7 @@ usort($childCards, static fn(array $a, array $b): int => $a['order'] <=> $b['ord
 
     <div class="page-content">
         <?php
-        $pageContent = (string)($page['content'] ?? '');
-        $pageContent = preg_replace('#src="(?:\.\./)+data/uploads/#', 'src="' . e(url('data/uploads/')), $pageContent) ?? $pageContent;
+        $pageContent = content_upload_urls_absolute((string)($page['content'] ?? ''));
         $pageContent = apply_filters('page_content', $pageContent, $page, ['preview' => !empty($previewMode), 'settings' => $settings ?? []]);
         echo $pageContent;
         ?>

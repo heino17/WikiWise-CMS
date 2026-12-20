@@ -1254,7 +1254,7 @@ function handle_admin_page_save(): void
     $originalSlug = trim((string)($_POST['original_slug'] ?? ''));
     $title = trim((string)($_POST['title'] ?? ''));
     $slugInput = trim((string)($_POST['slug'] ?? ''));
-    $content = (string)($_POST['content'] ?? '');
+    $content = content_upload_urls_relative((string)($_POST['content'] ?? ''));
     $status = (string)($_POST['status'] ?? 'draft');
     if (!in_array($status, ['draft', 'published'], true)) {
         $status = 'draft';
@@ -1627,7 +1627,7 @@ function handle_admin_page_markdown_import(): void
             'slug' => $slug,
             'lang' => $lang,
             'translations' => [],
-            'content' => ww_markdown_to_html($text),
+            'content' => content_upload_urls_relative(ww_markdown_to_html($text)),
             'tags' => [],
             'status' => 'draft',
             'show_in_header' => false,

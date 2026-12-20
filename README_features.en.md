@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.62.6
+- **Version:** 1.63.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -522,7 +522,7 @@ A “Skip to content” link is the first tab stop; details under [Accessibility
 ### Content
 - Page title (depending on setting/page option), tags as links into the river, content.
 - Signed-in users see “Edit page”.
-- Relative upload paths from the editor (`../data/uploads/…`) are rewritten to the installation URL.
+- Upload addresses are stored relatively as `data/uploads/…` when saving and rewritten to the current installation URL on output (including old absolute addresses and `../data/uploads/…`).
 - **Jump marks** (`#section`) do not land under the sticky header: the measured header height is set as `scroll-padding-top`, so headings remain fully visible. On phones, where the header scrolls along, the offset is omitted.
 
 ### Footer

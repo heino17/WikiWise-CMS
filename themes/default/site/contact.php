@@ -40,9 +40,8 @@ $describedBy = static function (string $key) use ($errors): string {
         </div>
     <?php endif; ?>
     <?php
-    $pageContent = (string)($page['content'] ?? '');
+    $pageContent = content_upload_urls_absolute((string)($page['content'] ?? ''));
     if (trim($pageContent) !== ''):
-        $pageContent = preg_replace('#src="(?:\.\./)+data/uploads/#', 'src="' . e(url('data/uploads/')), $pageContent) ?? $pageContent;
         ?>
         <div class="page-content ww-contact-intro"><?= $pageContent ?></div>
     <?php endif; ?>
