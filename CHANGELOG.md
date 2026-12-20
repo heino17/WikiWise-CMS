@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.65.0] – 2026-12-20
+
+### Neu
+
+- **Eingebaute Farbwelt „Nacht“:** reines Schwarz (`#000000`) im Dunkel-Modus mit warmem Goldton (`#f2b45a`), abgestimmten Flächen, Rahmen, Texten, Zuständen, Code-/Tabellenflächen und Texturwerten (`body.pal-nacht`/`body.dark-mode.pal-nacht` in `assets/css/palettes.css`); die helle Ausprägung ist ein helles Mondweiß mit demselben Goldton. Aufgenommen in `available_palettes()` (`app/helpers.php`) und mit `palette_nacht` in allen 8 Sprachen benannt.
+- **„Eigene“ Farbwelt erweitert:** `custom_color_keys()` kennt jetzt 17 feste Farbvariablen statt 8 – zusätzlich Hover- und aktive Fläche, Sekundär- und gedämpften Text, Akzent- und Gefahr-Hover, Code-Fläche, Tabellenkopf und Zitatlinie. Damit passen auch Hover-Zustände, Zitate und die Seitenleiste samt Menü-Links (Hover, aktive Fläche, Textfarbe) zur eigenen Welt. Die Farbfelder stehen unter Einstellungen → Farben / Hintergrund als Raster; `palette_css_vars()` setzt die neuen Variablen inline, „Aus Welt übernehmen“ liest sie mit. Die Farbbezeichnungen kommen über `custom_color_*` aus den Sprachdateien (18 neue Schlüssel je Sprache, 976 Schlüssel gesamt).
+
 ## [1.64.1] – 2026-12-20
 
 ### Behoben

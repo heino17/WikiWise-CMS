@@ -1197,6 +1197,7 @@ function available_palettes(): array
         'vanille' => 'Vanille',
         'wueste' => 'Wüste',
         'daemmerung' => 'Dämmerung',
+        'nacht' => 'Nacht',
         'eigene' => 'Eigene',
     ];
     if (!function_exists('t')) {
@@ -1268,16 +1269,40 @@ function redirect_after_theme_switch(): void
 
 function custom_color_keys(): array
 {
-    return [
+    // Alle festen Farbvariablen einer Welt. Alpha-Werte (Schleier, Schatten,
+    // Textur) bleiben bewusst bei der Vorlage: Sie werden aus Deckkraft und
+    // Mischung gebildet und lassen sich mit einem Farbfeld nicht sinnvoll
+    // setzen. Die Reihenfolge gruppiert die Felder (Flächen, Text, Akzent,
+    // Zustände, Code/Tabellen/Zitate).
+    $defaults = [
         'bg_primary' => 'Hintergrund',
-        'bg_secondary' => 'Sekundär',
-        'text_primary' => 'Text',
-        'accent_color' => 'Akzent',
-        'on_accent' => 'Akzent-Text',
+        'bg_secondary' => 'Sekundärfläche',
+        'bg_hover' => 'Hover-Fläche',
+        'bg_active' => 'Aktive Fläche',
         'border_color' => 'Rahmen',
+        'text_primary' => 'Text',
+        'text_secondary' => 'Sekundärtext',
+        'text_muted' => 'Gedämpfter Text',
+        'accent_color' => 'Akzent',
+        'accent_hover' => 'Akzent (Hover)',
+        'on_accent' => 'Akzent-Text',
         'danger_color' => 'Gefahr',
+        'danger_hover' => 'Gefahr (Hover)',
         'success_color' => 'Erfolg',
+        'code_bg' => 'Code-Fläche',
+        'table_header_bg' => 'Tabellenkopf',
+        'blockquote_border' => 'Zitatlinie',
     ];
+    if (!function_exists('t')) {
+        return $defaults;
+    }
+    $result = [];
+    foreach ($defaults as $key => $fallback) {
+        $translationKey = 'custom_color_' . $key;
+        $label = t($translationKey);
+        $result[$key] = ($label !== $translationKey) ? $label : $fallback;
+    }
+    return $result;
 }
 
 function custom_color_value(array $settings, string $group, string $key): string

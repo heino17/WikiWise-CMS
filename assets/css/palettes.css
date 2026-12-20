@@ -409,3 +409,54 @@
             --textur-kopf: rgba(179, 179, 179, 0.045);
             --textur-inhalt: rgba(179, 179, 179, 0.05);
         }
+        /* Nacht: die dunkle Schwester von Waerme und Kerzenlicht. Der dunkle
+           Zweig steht bewusst auf reinem Schwarz (#000), damit die Flaeche
+           nicht ins Braune oder Blaugraue kippt; die helle Seite ist ein
+           helles Mondweiss mit demselben Goldton, damit Hell/Dunkel wie bei
+           allen anderen Welten ein echtes Paar bleibt. */
+        body.pal-nacht {
+            --bg-primary: #f5f3ee;
+            --bg-secondary: #fffdf9;
+            --bg-hover: #eae7df;
+            --bg-active: #ddd9cf;
+            --text-primary: #1c1a16;
+            --text-secondary: #55504a;
+            --text-muted: #837c72;
+            --border-color: #d8d4cb;
+            --accent-color: #9a5f12;
+            --accent-hover: #7f4d0c;
+            --on-accent: #fff;
+            --danger-color: #b83a2e;
+            --danger-hover: #a32f24;
+            --success-color: #1e6b3a;
+            --overlay-bg: rgba(0,0,0,0.5);
+            --shadow-color: rgba(0,0,0,0.1);
+            --code-bg: #ece9e1;
+            --blockquote-border: #9a5f12;
+            --table-header-bg: #ece9e1;
+            --textur-kopf: rgba(28, 26, 22, 0.045);
+            --textur-inhalt: rgba(28, 26, 22, 0.05);
+        }
+        body.dark-mode.pal-nacht {
+            --bg-primary: #000000;
+            --bg-secondary: #0c0c0c;
+            --bg-hover: #1a1918;
+            --bg-active: #262421;
+            --text-primary: #ece7dd;
+            --text-secondary: #bdb7ac;
+            --text-muted: #8d877d;
+            --border-color: #262523;
+            --accent-color: #f2b45a;
+            --accent-hover: #ffc670;
+            --on-accent: #1f1403;
+            --danger-color: #e06a5e;
+            --danger-hover: #ef8176;
+            --success-color: #7dd3a0;
+            --overlay-bg: rgba(0,0,0,0.72);
+            --shadow-color: rgba(0,0,0,0.5);
+            --code-bg: #131211;
+            --blockquote-border: #f2b45a;
+            --table-header-bg: #1a1918;
+            --textur-kopf: rgba(236, 231, 221, 0.05);
+            --textur-inhalt: rgba(236, 231, 221, 0.055);
+        }

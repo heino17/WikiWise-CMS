@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.64.1
+- **Version:** 1.65.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -402,13 +402,13 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 | **Theme** | Auswahl aller Ordner unter `themes/`. |
 
 ### Tab „Farben / Hintergrund“
-- **Farbwelt:** Pergament, Nord, Wacholder, Sol, Flexoki, Vanille, Wüste, Dämmerung, **Eigene**.
+- **Farbwelt:** Pergament, Nord, Wacholder, Sol, Flexoki, Vanille, Wüste, Dämmerung, **Nacht**, **Eigene**.
 - **Standard-Modus (1. Besuch):** Hell oder Dunkel (gilt nur, solange kein eigener Modus im Cookie gespeichert ist).
 - **Eigene Farben** (nur bei „Eigene“):
   - Vorlage aus einer eingebauten Welt,
   - „Aus Welt übernehmen“ kopiert alle Farben beider Modi,
   - „Zurücksetzen“ leert die Overrides,
-  - je Modus (Hell/Dunkel) acht Farben: Hintergrund, Sekundär, Text, Akzent, Akzent-Text, Rahmen, Gefahr, Erfolg.
+  - je Modus (Hell/Dunkel) 17 Farben: Flächen (Hintergrund, Sekundärfläche, Hover, Aktiv), Rahmen, Texte (Text, Sekundärtext, gedämpfter Text), Akzent (Akzent, Hover, Akzent-Text), Zustände (Gefahr, Hover, Erfolg), Code-Fläche, Tabellenkopf und Zitatlinie; die Felder stehen als Raster nebeneinander.
 - **Hintergrundbild:** je Hell/Dunkel eine eigene Karte (Hell links, Dunkel rechts; auf schmalen Fenstern untereinander) mit Dateiname aus `data/uploads`, Upload, Vorschau und Deckkraft 0–100 % (Schleier).
 - **Oberflächen-Texturen:** Schraffur im Header, Punktraster in Inhalt & Sidebar (folgen der Farbwelt und dem Modus).
 - Änderungen werden im Formular **sofort als Vorschau** angezeigt; dauerhaft erst mit „Speichern“.
@@ -439,7 +439,8 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
   - 🎨 schaltet zyklisch zur nächsten Farbwelt.
   - Beide bleiben auf der aktuellen Seite (Parameter `from`).
 - **Admin:** Hell/Dunkel-Umschalter unten in der Sidebar; die Farbwelt wird in den Einstellungen gewählt.
-- **Eigene Farbwelt:** gespeicherte Farben überschreiben die Basis-Palette; pro Modus getrennt. Fehlende Werte erben von der Vorlage.
+- **Eigene Farbwelt:** gespeicherte Farben überschreiben die Basis-Palette; pro Modus getrennt. Fehlende Werte erben von der Vorlage. Einstellbar sind alle festen Farbvariablen (Flächen, Rahmen, Texte, Akzent inkl. Hover, Gefahr/Success inkl. Hover, Code, Tabellenkopf, Zitatlinie); Alpha-Werte (Schleier, Schatten, Textur) kommen weiterhin aus der Vorlage. So lassen sich auch Seitenleiste und Menü-Links (Hover, aktive Fläche, Textfarbe) mit der eigenen Welt abstimmen.
+- **Nacht:** eingebaute Schwarzwelt – im Dunkel-Modus reines Schwarz mit warmem Goldton, im Hell-Modus ein helles Mondweiß mit demselben Goldton.
 - Hintergrundbilder werden als `data/uploads/<datei>` eingebunden; die Deckkraft steuert einen Schleier darüber.
 
 ---

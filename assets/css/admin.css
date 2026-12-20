@@ -2973,3 +2973,27 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     color: var(--text-muted, #8b7355);
     overflow-wrap: anywhere;
 }
+
+/* Eigene Farben: die Felder als Raster statt 34 Zeilen untereinander.
+   Jede Zelle bleibt ein normales Label mit Farbfeld; auf schmalen Fenstern
+   fallen die Spalten von selbst zusammen. */
+.custom-colors fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: .45rem .9rem;
+}
+.custom-colors fieldset legend { grid-column: 1 / -1; }
+.custom-colors fieldset label {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    margin: 0;
+    min-width: 0;
+    font-size: .85rem;
+    color: var(--text-secondary, #6b5744);
+}
+.custom-colors fieldset input[type="color"] {
+    width: 100%;
+    height: 2rem;
+    cursor: pointer;
+}

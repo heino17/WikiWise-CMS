@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.64.1
+- **Version:** 1.65.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -402,13 +402,13 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 | **Theme** | Selection of all folders under `themes/`. |
 
 ### “Colours / Background” tab
-- **Colour palette:** Pergament, Nord, Wacholder, Sol, Flexoki, Vanille, Wüste, Dämmerung, **Custom**.
+- **Colour palette:** Pergament, Nord, Wacholder, Sol, Flexoki, Vanille, Wüste, Dämmerung, **Night**, **Custom**.
 - **Default mode (first visit):** Light or Dark (applies only while no own mode is stored in a cookie).
 - **Custom colours** (only for “Custom”):
   - template from a built-in palette,
   - “Take from palette” copies all colours of both modes,
   - “Reset” clears the overrides,
-  - per mode (light/dark) eight colours: background, secondary, text, accent, accent text, border, danger, success.
+  - per mode (light/dark) 17 colours: surfaces (background, secondary surface, hover, active), border, texts (text, secondary text, muted text), accent (accent, hover, accent text), states (danger, hover, success), code surface, table header and blockquote line; the fields are arranged in a grid.
 - **Background image:** one card per light/dark (light left, dark right; stacked on narrow windows) with filename from `data/uploads`, upload, preview and opacity 0–100 % (veil).
 - **Surface textures:** hatching in the header, dot grid in content & sidebar (follow colour palette and mode).
 - Changes are shown **immediately as a preview** in the form; permanently only after “Save”.
@@ -439,7 +439,8 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
   - 🎨 cycles to the next colour palette.
   - Both stay on the current page (parameter `from`).
 - **Admin:** light/dark toggle at the bottom of the sidebar; the colour palette is chosen in the settings.
-- **Custom palette:** stored colours override the base palette; separately per mode. Missing values inherit from the template.
+- **Custom palette:** stored colours override the base palette; separately per mode. Missing values inherit from the template. Every solid colour variable can be set (surfaces, border, texts, accent incl. hover, danger/success incl. hover, code, table header, blockquote line); alpha values (veil, shadow, texture) still come from the template. This also lets the sidebar and its menu links (hover, active surface, text colour) match the custom world.
+- **Night:** built-in black world – in dark mode pure black with a warm gold accent, in light mode a pale moon white with the same gold accent.
 - Background images are included as `data/uploads/<file>`; opacity controls a veil on top.
 
 ---
