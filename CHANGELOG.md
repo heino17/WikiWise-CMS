@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.64.1] – 2026-12-20
+
+### Behoben
+
+- **Aktualisierungsseite (`/admin/update`) lud nicht (HTTP 500):** `handle_admin_update()` in `app/router.php` übergab dem Admin-Layout kein `settings`, worauf `palette_body_class()` mit `null` abbrach. Die Seite übergibt jetzt `read_settings()` wie die übrigen Admin-Seiten.
+
 ## [1.64.0] – 2026-12-20
 
 ### Neu

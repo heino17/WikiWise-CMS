@@ -3118,6 +3118,7 @@ function handle_admin_update(): void
     $info = update_latest_tag($force);
     $latestVersion = (string)($info['version'] ?? '');
     render(theme_path('admin', 'update'), [
+        'settings' => read_settings(),
         'currentVersion' => WIKIWISE_VERSION,
         'latest' => $info,
         'updateAvailable' => !empty($info['ok']) && update_is_newer($latestVersion, WIKIWISE_VERSION),
