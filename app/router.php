@@ -502,6 +502,18 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_stats_clear();
         exit;
     }
+    if ($sub === 'update') {
+        handle_admin_update();
+        exit;
+    }
+    if ($sub === 'update/check') {
+        handle_admin_update_check();
+        exit;
+    }
+    if ($sub === 'update/run') {
+        handle_admin_update_run();
+        exit;
+    }
     if ($sub === 'backups') {
         handle_admin_backups();
         exit;
@@ -3093,6 +3105,92 @@ function handle_admin_files_delete(): void
         flash('error', t('files_delete_failed'));
     }
     redirect(url('admin/files'));
+}
+
+/**
+ * Seite „Aktualisierung“: zeigt installierte und neueste Version aus dem
+ * GitHub-Repository und bietet das Einspielen an.
+ */
+function handle_admin_update(): void
+{
+    require_role('admin');
+    $force = !empty($_GET['check']);
+    $info = update_latest_tag($force);
+    $latestVersion = (string)($info['version'] ?? '');
+    render(theme_path('admin', 'update'), [
+        'currentVersion' => WIKIWISE_VERSION,
+        'latest' => $info,
+        'updateAvailable' => !empty($info['ok']) && update_is_newer($latestVersion, WIKIWISE_VERSION),
+        'writable' => update_writable_ok(),
+        'zipAvailable' => class_exists('ZipArchive'),
+        'repo' => update_repo(),
+    ], theme_path('admin', 'layout'));
+}
+
+/** Erneut bei GitHub nachsehen (Cache umgehen) und zurueck zur Seite. */
+function handle_admin_update_check(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/update'));
+        return;
+    }
+    require_csrf();
+    update_latest_tag(true);
+    redirect(url('admin/update'));
+}
+
+/** Neueste Version herunterladen und die Programmdateien ersetzen. */
+function handle_admin_update_run(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/update'));
+        return;
+    }
+    require_csrf();
+    if (!class_exists('ZipArchive')) {
+        flash('error', t('update_zip_unavailable'));
+        redirect(url('admin/update'));
+        return;
+    }
+    if (!update_writable_ok()) {
+        flash('error', t('update_not_writable'));
+        redirect(url('admin/update'));
+        return;
+    }
+    $info = update_latest_tag(false);
+    if (empty($info['ok']) || empty($info['url'])) {
+        $err = (string)($info['error'] ?? '');
+        flash('error', sprintf(t('update_check_failed'), $err !== '' ? $err : '?'));
+        redirect(url('admin/update'));
+        return;
+    }
+    $latestVersion = (string)($info['version'] ?? '');
+    if (!update_is_newer($latestVersion, WIKIWISE_VERSION)) {
+        flash('success', t('update_no_update'));
+        redirect(url('admin/update'));
+        return;
+    }
+    set_time_limit(300);
+    $tmp = rtrim(sys_get_temp_dir(), '/\\') . '/ww-update-' . bin2hex(random_bytes(5)) . '.zip';
+    $error = null;
+    if (!update_download((string)$info['url'], $tmp, $error)) {
+        @unlink($tmp);
+        flash('error', sprintf(t('update_download_failed'), (string)($error ?? '')));
+        redirect(url('admin/update'));
+        return;
+    }
+    $result = update_install($tmp, $latestVersion, $error);
+    @unlink($tmp);
+    if ($result === null) {
+        flash('error', t('update_failed') . ' ' . (string)($error ?? ''));
+        redirect(url('admin/update'));
+        return;
+    }
+    flash('success', sprintf(t('update_done'), (string)$result['version'], (int)$result['files'])
+        . ' ' . sprintf(t('update_backup_hint'), (string)$result['backup']));
+    redirect(url('admin/update'));
 }
 
 function handle_admin_backup(): void

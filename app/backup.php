@@ -27,7 +27,7 @@ const WW_BACKUP_CORE_FILES = ['pages.json', 'users.json', 'menus.json', 'setting
 // mail.json enthaelt SMTP-Zugangsdaten und wuerde sonst in jedem Archiv landen.
 // preview.json enthaelt die Vorschau-Schluessel fuer Entwuerfe – auch die
 // gehoeren nicht in ein Archiv.
-const WW_BACKUP_IGNORED_JSON = ['ratelimit.json', 'mail.json', 'install-size.json', 'login-log.json', 'preview.json', 'remember.json', 'stats.json'];
+const WW_BACKUP_IGNORED_JSON = ['ratelimit.json', 'mail.json', 'install-size.json', 'login-log.json', 'preview.json', 'remember.json', 'stats.json', 'update-check.json'];
 
 function backup_zip_available(): bool
 {

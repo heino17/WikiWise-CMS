@@ -66,6 +66,7 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
             'stats' => '📊',
             'settings' => '⚙️',
             'backups' => '💾',
+            'update' => '🔄',
             'security' => '🛡️',
             'view_site' => '👁️',
         ];
@@ -94,6 +95,7 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
                 <a href="<?= e(url('admin/stats')) ?>"><?= $wwNavIcon('stats') ?><?= e(t('stats')) ?></a>
                 <a href="<?= e(url('admin/settings')) ?>"><?= $wwNavIcon('settings') ?><?= e(t('settings')) ?></a>
                 <a href="<?= e(url('admin/backups')) ?>"><?= $wwNavIcon('backups') ?><?= e(t('backups')) ?></a>
+                <a href="<?= e(url('admin/update')) ?>"><?= $wwNavIcon('update') ?><?= e(t('update_title')) ?></a>
                 <a href="<?= e(url('admin/security')) ?>"><?= $wwNavIcon('security') ?><?= e(t('security')) ?></a>
             <?php endif; ?>
             <a href="<?= e(url('/')) ?>"><?= $wwNavIcon('view_site') ?><?= e(t('view_site')) ?></a>

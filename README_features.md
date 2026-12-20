@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.63.0
+- **Version:** 1.64.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -614,6 +614,13 @@ Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
 - Enthält das Archiv **keinen** `uploads/`-Ordner, bleiben die vorhandenen Uploads unangetastet.
 - Nach der Wiederherstellung wird die Sitzung gegen die neue Benutzerliste geprüft; fehlt der Benutzer, ist eine erneute Anmeldung nötig.
 - Ein **Backup-Lock** verhindert parallele Sicherungen/Wiederherstellungen.
+
+### Aktualisierung (`/admin/update`)
+- **Ablauf:** Die Seite fragt die Tags des GitHub-Repositories (`heino17/WikiWise-CMS`) ab (eine Stunde zwischengespeichert in `data/update-check.json`) und zeigt die neueste stabile Version (`vX.Y.Z`). Der Knopf **Jetzt auf … aktualisieren** lädt das passende GitHub-Archiv (HTTPS, nur GitHub-Hosts, max. 100 MB) und kopiert die Programmdateien über die Installation.
+- **Was ersetzt wird:** nur `app/`, `assets/`, `demos/`, `lang/`, `plugins/`, `themes/` sowie `index.php`, `.htaccess`, `.gitignore`, die README-Dateien, `CHANGELOG.md`, `LICENSE.md` und `SECURITY.md`. `data/` bleibt unangetastet, ebenso eigene Dateien wie `AGENTS.md` oder `config.local.php`. Es wird nur überschrieben, nichts gelöscht.
+- **Sicherung und Rücknahme:** Vor dem Kopieren entsteht `data/updates/code-v<alte Version>-<Datum>.zip` mit allen Dateien, die ersetzt werden. Schlägt das Kopieren fehl, werden die bereits ersetzten Dateien automatisch aus dieser Sicherung zurückgeholt.
+- **Voraussetzungen:** Admin-Recht, Schreibrechte auf die Programmordner (und `data/updates/`), PHP-Erweiterung `ZipArchive`, `curl` empfohlen (sonst `allow_url_fopen`). Nur Admins; CSRF-Schutz; Fehlermeldungen zu GitHub, Download, Archiv oder Schreibrechten stehen direkt auf der Seite.
+- **Nur stabile Tags:** Vorabversionen ohne `X.Y.Z`-Tag werden übergangen; die Prüfung lässt sich per **Nach Updates suchen** neu anstoßen. Der Filter `update_repo` ändert das Repository.
 
 ### Demo-Daten (Export und Import)
 Ein Demo-Archiv zeigt Einsteigern eine eingerichtete Seite statt eines leeren Blatts. Systemseiten wie das Kontaktformular werden nicht mit exportiert; sie entstehen beim Aktivieren neu. Es ist ein normales ZIP-Archiv mit einer zusätzlichen `demo.json` im Wurzelverzeichnis; diese Markierung schaltet beim Import die Demo-Regeln ein. Nur Admins.

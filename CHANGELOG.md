@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.64.0] – 2026-12-20
+
+### Neu
+
+- **Aktualisierung direkt aus dem CMS (`/admin/update`):** Admins sehen installierte und neueste stabile Version aus dem GitHub-Repository (`update_latest_tag()`/`update_install()` in `app/update.php`, eine Stunde zwischengespeichert in `data/update-check.json`) und können die neue Version mit einem Klick einspielen. Das GitHub-Archiv wird nur per HTTPS von GitHub geladen, im Arbeitsordner entpackt, auf Wurzelordner, Pfade und `WIKIWISE_VERSION` geprüft und dann über die Programmordner kopiert (`app/`, `assets/`, `demos/`, `lang/`, `plugins/`, `themes/` und die Wurzeldateien); `data/` und lokale Dateien wie `AGENTS.md` bleiben unangetastet. Vorher sichert `data/updates/code-v<alt>-<Datum>.zip` alle ersetzten Dateien; bei einem Fehler werden sie automatisch zurückgeholt. Neuer Menüpunkt **Aktualisierung** (🔄) in der Admin-Sidebar, Template `themes/default/admin/update.php`, 18 Sprachschlüssel `update_*` in allen 8 Sprachen; `update-check.json` ist von Sicherungen ausgenommen.
+
 ## [1.63.0] – 2026-12-20
 
 ### Geändert

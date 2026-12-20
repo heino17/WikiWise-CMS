@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.63.0
+- **Version:** 1.64.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -614,6 +614,13 @@ Can be enabled under **Settings → Extras → Enable cookie banner**.
 - If the archive contains **no** `uploads/` folder, existing uploads remain untouched.
 - After restoring, the session is checked against the new user list; if the user is missing, a new login is required.
 - A **backup lock** prevents parallel backups/restores.
+
+### Update (`/admin/update`)
+- **How it works:** The page queries the tags of the GitHub repository (`heino17/WikiWise-CMS`) (cached for one hour in `data/update-check.json`) and shows the latest stable version (`vX.Y.Z`). The **Update to … now** button downloads the matching GitHub archive (HTTPS, GitHub hosts only, max. 100 MB) and copies the program files over the installation.
+- **What is replaced:** only `app/`, `assets/`, `demos/`, `lang/`, `plugins/`, `themes/` and `index.php`, `.htaccess`, `.gitignore`, the README files, `CHANGELOG.md`, `LICENSE.md` and `SECURITY.md`. `data/` stays untouched, as do local files such as `AGENTS.md` or `config.local.php`. Files are only overwritten, never deleted.
+- **Backup and rollback:** Before copying, `data/updates/code-v<old version>-<date>.zip` is created with every file that will be replaced. If copying fails, the files already replaced are restored automatically from this backup.
+- **Requirements:** admin role, write access to the program folders (and `data/updates/`), PHP `ZipArchive` extension, `curl` recommended (otherwise `allow_url_fopen`). Admins only; CSRF protection; errors about GitHub, download, archive or permissions are shown on the page.
+- **Stable tags only:** pre-releases without an `X.Y.Z` tag are skipped; **Check for updates** forces a fresh check. The `update_repo` filter changes the repository.
 
 ### Demo data (export and import)
 A demo archive shows beginners a ready-made site instead of a blank page. System pages such as the contact form are not exported; they are recreated when the feature is enabled. It is a normal ZIP archive with an additional `demo.json` in the root directory; this marker enables the demo rules on import. Admins only.
