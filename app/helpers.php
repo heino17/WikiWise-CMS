@@ -1383,15 +1383,44 @@ function home_slug_for_lang(string $lang, ?array $pages = null): ?string
     return null;
 }
 
+/**
+ * Ist der Hell/Dunkel-Modus festgelegt? Das ist er, sobald der Umschalter
+ * in der Werkzeugleiste ausgeschaltet ist. Dann gilt allein der
+ * Standard-Modus (1. Besuch) aus den Einstellungen: Alte Cookies und
+ * Sitzungen sowie direkte /theme/mode-Links bleiben wirkungslos.
+ */
+function dark_mode_locked(?array $settings = null): bool
+{
+    $settings = $settings ?? (function_exists('read_settings') ? read_settings() : []);
+    return isset($settings['nav_mode_toggle']) && empty($settings['nav_mode_toggle']);
+}
+
+/**
+ * Sagt dem Browser bei gesperrtem Modus, dass er nicht selbsttätig auf
+ * Dunkel (oder Hell) umschalten soll (z. B. Chrome-Auto-Dark).
+ */
+function mode_color_scheme_meta(?array $settings = null): string
+{
+    $settings = $settings ?? (function_exists('read_settings') ? read_settings() : []);
+    if (!dark_mode_locked($settings)) {
+        return '';
+    }
+    $mode = !empty($settings['dark_mode']) ? 'dark' : 'light';
+    return '    <meta name="color-scheme" content="only ' . $mode . '">' . "\n";
+}
+
 function current_dark_mode(): bool
 {
+    $settings = function_exists('read_settings') ? read_settings() : [];
+    if (dark_mode_locked($settings)) {
+        return !empty($settings['dark_mode']);
+    }
     if (isset($_SESSION['dark_mode'])) {
         return (bool)$_SESSION['dark_mode'];
     }
     if (isset($_COOKIE['ww_dark'])) {
         return $_COOKIE['ww_dark'] === '1';
     }
-    $settings = function_exists('read_settings') ? read_settings() : [];
     return !empty($settings['dark_mode']);
 }
 

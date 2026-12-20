@@ -11,6 +11,9 @@
  */
 // Favicon gilt überall – auch in Vorschau und Offline-Ansicht.
 echo favicon_links();
+// Bei ausgeschaltetem Hell/Dunkel-Umschalter ist der Modus fest: dem Browser
+// per color-scheme sagen, dass er nicht selbst auf Dunkel umschalten soll.
+echo mode_color_scheme_meta(isset($settings) && is_array($settings) ? $settings : null);
 
 // Privater Entwurf: keine Angaben nach außen, auch keine allgemeinen.
 if (!empty($previewMode)) {

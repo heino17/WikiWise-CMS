@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.65.0
+- **Version:** 1.66.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -394,7 +394,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 | **Beim ersten Besuch geöffnet** | Standard-Zustand für Besucher ohne gespeicherte Wahl; Phone startet immer eingeklappt. |
 | **Nach-oben-Knopf anzeigen** | Runder Pfeil unten rechts im Frontend mit Fortschrittsring; erscheint erst nach dem Scrollen (Standard: an). |
 | **Suche im Frontend** | Suchfeld im Kopfbereich und die Suchseite `/suche` bzw. `/search`; ausgeschaltet ist beides 404 (Standard: aus). |
-| **Hell/Dunkel-Umschalter** | Zeigt den Sonne-/Mond-Knopf in der Werkzeugleiste (Standard: an). Ausgeblendet verschwindet nur der Knopf – gespeicherte Einstellungen und direkte Links funktionieren weiter. |
+| **Hell/Dunkel-Umschalter** | Zeigt den Sonne-/Mond-Knopf in der Werkzeugleiste (Standard: an). Ausgeschaltet ist der Modus fest auf den Standard-Modus (1. Besuch) gestellt: Alte Cookies/Sitzungen und direkte `/theme/mode`-Links bleiben wirkungslos, der Admin-Umschalter verschwindet ebenfalls, und per `color-scheme` wird die automatische Dunkel-Schaltung des Browsers unterbunden. |
 | **Farbwelt-Umschalter** | Zeigt den 🎨-Knopf in der Werkzeugleiste (Standard: an). Ausgeblendet bleibt die gewählte Farbwelt erhalten. |
 | **Fluss im Frontend** | Zeigt den Fluss-Knopf im Kopf und die Seite `/fluss`; ausgeschaltet ist `/fluss` 404 und Schlagworte werden im Frontend ausgeblendet (Standard: an). |
 | **Schlagworte im Frontend** | Zeigt Schlagwort-Links unter Seiten/Kontakt/Suchtreffern und den Filter im Fluss. Im Admin bleiben Schlagworte immer bearbeitbar. Ohne Fluss ausgegraut und wirkungslos (Standard: an). |
@@ -403,7 +403,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 ### Tab „Farben / Hintergrund“
 - **Farbwelt:** Pergament, Nord, Wacholder, Sol, Flexoki, Vanille, Wüste, Dämmerung, **Nacht**, **Eigene**.
-- **Standard-Modus (1. Besuch):** Hell oder Dunkel (gilt nur, solange kein eigener Modus im Cookie gespeichert ist).
+- **Standard-Modus (1. Besuch):** Hell oder Dunkel. Solange der Hell/Dunkel-Umschalter an ist, gilt der Wert nur für neue Besucher (bis ein eigener Modus im Cookie gespeichert ist); ist der Umschalter aus, gilt er fest für alle.
 - **Eigene Farben** (nur bei „Eigene“):
   - Vorlage aus einer eingebauten Welt,
   - „Aus Welt übernehmen“ kopiert alle Farben beider Modi,

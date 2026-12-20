@@ -5,6 +5,15 @@ $path = request_path();
 
 // Dark mode toggle (auch vor der Installation erreichbar)
 if ($path === '/theme/mode') {
+    // Ist der Umschalter aus, ist der Modus fest auf den Standard-Modus
+    // gestellt: weder ein direkter Link noch ein alter Cookie/Sitzungswert
+    // darf daran etwas ändern. Alte Merker werden dabei verworfen.
+    if (dark_mode_locked(read_settings())) {
+        unset($_SESSION['dark_mode']);
+        setcookie('ww_dark', '', time() - 3600, '/');
+        redirect_after_theme_switch();
+        exit;
+    }
     $toDark = (($_GET['to'] ?? '') === 'dark');
     $_SESSION['dark_mode'] = $toDark;
     setcookie('ww_dark', $toDark ? '1' : '0', time() + 365 * 24 * 3600, '/');

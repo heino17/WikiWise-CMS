@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.65.0
+- **Version:** 1.66.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -394,7 +394,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 | **Open on first visit** | Default state for visitors without a stored choice; phones always start collapsed. |
 | **Show back-to-top button** | Round arrow at the bottom right in the front end with a progress ring; appears only after scrolling (default: on). |
 | **Search in the front end** | Search field in the header area and the search page `/suche` or `/search`; when off, both return 404 (default: off). |
-| **Light/dark toggle** | Shows the sun/moon button in the toolbar (default: on). Hidden only removes the button – stored settings and direct links keep working. |
+| **Light/dark toggle** | Shows the sun/moon button in the toolbar (default: on). When off, the mode is fixed to the default mode (1st visit): old cookies/sessions and direct `/theme/mode` links have no effect, the admin toggle disappears as well, and `color-scheme` prevents the browser from darkening automatically. |
 | **Colour palette switcher** | Shows the 🎨 button in the toolbar (default: on). Hidden keeps the selected colour palette. |
 | **River in the front end** | Shows the river button in the header and the page `/fluss`; when off, `/fluss` returns 404 and tags are hidden in the front end (default: on). |
 | **Tags in the front end** | Shows tag links under pages/contact/search results and the filter in the river. In the admin, tags always remain editable. Without the river it is greyed out and has no effect (default: on). |
@@ -403,7 +403,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 
 ### “Colours / Background” tab
 - **Colour palette:** Pergament, Nord, Wacholder, Sol, Flexoki, Vanille, Wüste, Dämmerung, **Night**, **Custom**.
-- **Default mode (first visit):** Light or Dark (applies only while no own mode is stored in a cookie).
+- **Default mode (first visit):** Light or Dark. While the light/dark toggle is on, the value only applies to new visitors (until an own mode is stored in a cookie); when the toggle is off, it is fixed for everyone.
 - **Custom colours** (only for “Custom”):
   - template from a built-in palette,
   - “Take from palette” copies all colours of both modes,

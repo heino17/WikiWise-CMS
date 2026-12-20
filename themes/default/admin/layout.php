@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="<?= e(url('assets/css/palettes.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/background.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/tree.css')) ?>">
+    <?= mode_color_scheme_meta($settings) ?>
 </head>
 <?php
 $palette = current_palette();
@@ -28,6 +29,7 @@ if ($palette === 'eigene') {
 $adminBack = request_path();
 $adminBack = (strpos($adminBack, '/admin') === 0) ? ltrim($adminBack, '/') : 'admin';
 $themeHref = url('theme/mode?to=' . ($dark ? 'light' : 'dark') . '&redirect=' . urlencode($adminBack));
+$modeLocked = dark_mode_locked($settings);
 $brandSlogan = trim((string)($settings['site_slogan'] ?? ''));
 $logoFile = !empty($settings['site_logo_enabled']) ? basename(str_replace('\\', '/', trim((string)($settings['site_logo'] ?? '')))) : '';
 $logoShown = $logoFile !== '' && is_file(ROOT . '/data/uploads/' . $logoFile);
@@ -112,10 +114,12 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
                 <div class="admin-theme-info">
                     <?= e(t('palette')) ?>: <?= e($paletteLabel) ?> · <?= e($dark ? t('dark') : t('light')) ?>
                 </div>
+                <?php if (!$modeLocked): ?>
                 <a class="theme-toggle admin-theme-toggle" href="<?= e($themeHref) ?>" title="<?= e($dark ? t('switch_to_light') : t('switch_to_dark')) ?>">
                     <span aria-hidden="true"><?= $dark ? '☀️' : '🌙' ?></span>
                     <span><?= e($dark ? t('light') : t('dark')) ?></span>
                 </a>
+                <?php endif; ?>
             </div>
             <?php if (count($adminLangs) > 1): ?>
             <form method="get" action="<?= e(url('lang/switch')) ?>" class="admin-lang">

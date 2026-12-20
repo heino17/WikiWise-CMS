@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.66.0] – 2026-12-20
+
+### Neu
+
+- **Modus festgenagelt, wenn der Hell/Dunkel-Umschalter aus ist:** Neuer Helfer `dark_mode_locked()` in `app/helpers.php` – sobald `nav_mode_toggle` ausgeschaltet ist, gilt allein der Standard-Modus (1. Besuch) aus `settings.json`. `current_dark_mode()` übergeht dann alte Session- und Cookie-Werte; die Route `/theme/mode` setzt keinen Modus mehr, sondern verwirft die alten Merker und leitet nur weiter. Der Hell/Dunkel-Umschalter in der Admin-Sidebar wird ausgeblendet.
+- **Keine automatische Dunkel-Schaltung des Browsers:** Bei gesperrtem Modus gibt `mode_color_scheme_meta()` ein `<meta name="color-scheme" content="only light|dark">` aus (Site-Kopf in `themes/default/site/head_meta.php`, Admin-Layout in `themes/default/admin/layout.php`), damit z. B. Chrome-Auto-Dark die Seite nicht eigenmächtig verdunkelt.
+- Hinweistexte `nav_mode_toggle_hint` und `default_color_mode_hint` in allen 8 Sprachen sowie `README_features.md`/`README_features.en.md` angepasst.
+
 ## [1.65.0] – 2026-12-20
 
 ### Neu
