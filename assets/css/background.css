@@ -30,8 +30,8 @@ body.hat-hintergrund.admin-body fieldset { background: transparent; }
 @media (max-width: 720px) {
     body .site-sidebar,
     body.hat-hintergrund .site-sidebar {
-        background-color: var(--bg-secondary, #fff);
-        background-color: color-mix(in srgb, var(--bg-secondary, #fff) 90%, transparent);
+        /* background-color: var(--bg-secondary, #fff); */
+        background-color: color-mix(in srgb, var(--bg-secondary, #fff) 45%, transparent);
         -webkit-backdrop-filter: blur(10px) saturate(1.05);
         backdrop-filter: blur(10px) saturate(1.05);
     }
