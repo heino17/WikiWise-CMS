@@ -889,7 +889,7 @@ return [
     'stats_open' => 'Ouvrir les statistiques',
     'revisions' => 'Versions',
     'revisions_heading' => 'Versions : %s',
-    'revisions_hint' => 'À chaque enregistrement, la version précédente est conservée automatiquement. Les 20 dernières versions sont gardées.',
+    'revisions_hint' => 'À chaque enregistrement, la version précédente est conservée automatiquement. Le nombre de versions par page se règle en bas de cette vue d’ensemble.',
     'revisions_box_hint' => 'Consulter les versions précédentes de cette page et en restaurer une si besoin.',
     'revisions_saved_count' => 'Versions enregistrées : %d',
     'revisions_open' => 'Voir les versions',
@@ -993,4 +993,9 @@ return [
     'revisions_preview_banner' => 'Aperçu de la version',
     'revisions_preview_banner_text' => 'Version du %1$s par %2$s – ce n’est pas la page actuelle.',
     'revisions_preview_back' => 'Retour aux versions',
+    'revisions_limit_label' => 'Versions par page',
+    'revisions_limit_hint' => 'Réglage global pour toutes les pages (0–500). 0 = ne pas enregistrer de versions ; en réduisant, les versions en trop sont supprimées immédiatement. Chaque version est une copie complète de la page : 500 pages avec 20 versions pèsent vite 200 Mo ou plus, et chaque enregistrement réécrit tout le fichier.',
+    'revisions_limit_current' => 'Actuellement enregistré : %1$d versions (%2$s).',
+    'revisions_limit_saved' => 'Versions par page : %1$d – %2$d anciennes versions supprimées.',
+    'revisions_limit_invalid' => 'Veuillez saisir un nombre entier entre 0 et 500.',
 ];

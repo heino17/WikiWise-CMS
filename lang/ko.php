@@ -889,7 +889,7 @@ return [
     'stats_open' => '통계 열기',
     'revisions' => '버전',
     'revisions_heading' => '버전: %s',
-    'revisions_hint' => '저장할 때마다 이전 버전이 자동으로 보관됩니다. 최근 20개 버전이 유지됩니다.',
+    'revisions_hint' => '저장할 때마다 직전 버전이 자동으로 보관됩니다. 페이지당 보관할 버전 수는 이 목록 아래에서 선택합니다.',
     'revisions_box_hint' => '이 페이지의 이전 버전을 보고 필요하면 복원할 수 있습니다.',
     'revisions_saved_count' => '저장된 버전: %d',
     'revisions_open' => '버전 보기',
@@ -993,4 +993,9 @@ return [
     'revisions_preview_banner' => '버전 미리 보기',
     'revisions_preview_banner_text' => '%1$s 버전(%2$s) – 현재 페이지가 아닙니다.',
     'revisions_preview_back' => '버전 목록으로 돌아가기',
+    'revisions_limit_label' => '페이지당 버전 수',
+    'revisions_limit_hint' => '모든 페이지에 적용되는 전역 설정입니다(0–500). 0은 버전을 저장하지 않으며, 줄이면 넘치는 버전이 즉시 삭제됩니다. 각 버전은 페이지의 전체 사본이라 500페이지×20버전은 페이지 크기에 따라 200MB 이상이 될 수 있고, 저장할 때마다 파일 전체를 다시 씁니다.',
+    'revisions_limit_current' => '현재 저장됨: %1$d개 버전(%2$s).',
+    'revisions_limit_saved' => '페이지당 버전 수: %1$d – 오래된 버전 %2$d개 삭제됨.',
+    'revisions_limit_invalid' => '0에서 500 사이의 정수를 입력하세요.',
 ];

@@ -160,6 +160,8 @@ function read_settings(): array
         'sidebar_auto_open' => true,
         'palette' => 'pergament',
         'dark_mode' => false,
+        // Aufbewahrte Seitenversionen je Seite (0 = aus), global einstellbar.
+        'revisions_limit' => 20,
         'custom_light' => [],
         'custom_dark' => [],
         'bg_light' => '',

@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.68.0] – 2026-12-21
+
+### Neu
+
+- **Versionen je Seite global einstellbar:** Unten auf `/admin/pages` (direkt über dem Sitemap-Block) steht eine kompakte Formularzeile mit Zahlenfeld und Speichern-Knopf (`/admin/pages/revisions-limit`, nur Admin). Die Einstellung `revisions_limit` in `settings.json` gilt für alle Seiten: Standard 20, Bereich 0–500, `0` schaltet das Speichern von Versionen ab. `revisions_limit()` in `app/revisions.php` liest sie (Filter `page_revisions_limit` bleibt), `revisions_record()` bricht bei 0 ab, `revisions_trim()` entfernt beim Verringern sofort alle überzähligen Fassungen (und leert bei 0 die Liste). Die Zeile zeigt außerdem die aktuelle Anzahl und Dateigröße (`revisions_usage()`).
+- Fünf neue Sprachschlüssel `revisions_limit_*` in allen 8 Sprachen (986 Schlüssel je Sprache); `revisions_hint` nennt keine feste Zahl mehr.
+
 ## [1.67.0] – 2026-12-21
 
 ### Neu

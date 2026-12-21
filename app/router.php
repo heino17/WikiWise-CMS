@@ -434,6 +434,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_page_revision_preview();
         exit;
     }
+    if ($sub === 'pages/revisions-limit') {
+        handle_admin_pages_revisions_limit();
+        exit;
+    }
     if ($sub === 'pages/revisions/restore') {
         handle_admin_page_revision_restore();
         exit;
@@ -1008,6 +1012,7 @@ function handle_admin_pages_list(): void
             $sitemapStamp = $stamp;
         }
     }
+    $revisionsUsage = revisions_usage();
     render(theme_path('admin', 'pages'), [
         'pages' => $pages,
         'settings' => read_settings(),
@@ -1016,6 +1021,9 @@ function handle_admin_pages_list(): void
         'sitemapUrl' => url('sitemap.xml'),
         'sitemapCount' => count($sitemapEntries),
         'sitemapStamp' => $sitemapStamp > 0 ? $sitemapStamp : null,
+        'revisionsLimit' => revisions_limit(),
+        'revisionsCountAll' => (int)$revisionsUsage['count'],
+        'revisionsSizeLabel' => admin_files_human_size((int)$revisionsUsage['bytes']),
     ], theme_path('admin', 'layout'));
 }
 
@@ -1854,6 +1862,34 @@ function handle_admin_page_revisions(): void
         'settings' => read_settings(),
         'menus' => read_menus(),
     ], theme_path('admin', 'layout'));
+}
+
+/** Globale Einstellung: wie viele Versionen je Seite aufbewahrt werden. */
+function handle_admin_pages_revisions_limit(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/pages'));
+        return;
+    }
+    require_csrf();
+    $raw = trim((string)($_POST['revisions_limit'] ?? ''));
+    if ($raw === '' || !preg_match('/^\d+$/', $raw) || (int)$raw > 500) {
+        flash('error', t('revisions_limit_invalid'));
+        redirect(url('admin/pages'));
+        return;
+    }
+    $limit = max(0, min(500, (int)$raw));
+    $settings = read_settings();
+    $settings['revisions_limit'] = $limit;
+    if (!write_settings($settings)) {
+        flash('error', t('save_failed'));
+        redirect(url('admin/pages'));
+        return;
+    }
+    $removed = revisions_trim($limit);
+    flash('success', sprintf(t('revisions_limit_saved'), $limit, $removed));
+    redirect(url('admin/pages'));
 }
 
 /**

@@ -889,7 +889,7 @@ return [
     'stats_open' => '打开统计',
     'revisions' => '版本',
     'revisions_heading' => '版本：%s',
-    'revisions_hint' => '每次保存时，之前的版本会自动保存。最多保留最近 20 个版本。',
+    'revisions_hint' => '每次保存都会自动保留上一版本。每页保留多少个版本，可在本列表下方设置。',
     'revisions_box_hint' => '查看此页面以前的版本，并在需要时恢复。',
     'revisions_saved_count' => '已保存版本：%d',
     'revisions_open' => '查看版本',
@@ -993,4 +993,9 @@ return [
     'revisions_preview_banner' => '版本预览',
     'revisions_preview_banner_text' => '%1$s 的版本（%2$s）——不是当前页面。',
     'revisions_preview_back' => '返回版本列表',
+    'revisions_limit_label' => '每页版本数',
+    'revisions_limit_hint' => '适用于所有页面的全局设置（0–500）。0 = 不保存版本；调小时超出的版本会立即删除。每个版本都是页面的完整副本：500 页×20 个版本视页面大小很容易达到 200 MB 以上，而且每次保存都会重写整个文件。',
+    'revisions_limit_current' => '当前已存储：%1$d 个版本（%2$s）。',
+    'revisions_limit_saved' => '每页版本数：%1$d – 已删除 %2$d 个旧版本。',
+    'revisions_limit_invalid' => '请输入 0 到 500 之间的整数。',
 ];

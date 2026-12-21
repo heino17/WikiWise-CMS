@@ -16,21 +16,78 @@ declare(strict_types=1);
 
 const WW_REVISIONS_PER_PAGE = 20;
 
-/** Wie viele Fassungen je Seite aufbewahrt werden (1–200, per Filter aenderbar). */
+/**
+ * Wie viele Fassungen je Seite aufbewahrt werden (0–500, global in den
+ * Einstellungen unter "revisions_limit", per Filter page_revisions_limit
+ * aenderbar). 0 schaltet das Speichern von Versionen ab.
+ */
 function revisions_limit(): int
 {
     $limit = WW_REVISIONS_PER_PAGE;
+    if (function_exists('read_settings')) {
+        $settings = read_settings();
+        if (array_key_exists('revisions_limit', $settings)) {
+            $limit = (int)$settings['revisions_limit'];
+        }
+    }
     if (function_exists('apply_filters')) {
         $limit = apply_filters('page_revisions_limit', $limit);
     }
     $limit = (int)$limit;
-    if ($limit < 1) {
-        $limit = 1;
+    if ($limit < 0) {
+        $limit = 0;
     }
-    if ($limit > 200) {
-        $limit = 200;
+    if ($limit > 500) {
+        $limit = 500;
     }
     return $limit;
+}
+
+/** Aktuelle Anzahl aller gespeicherten Fassungen und die Dateigroesse. */
+function revisions_usage(): array
+{
+    $count = 0;
+    foreach (revisions_read() as $list) {
+        $count += is_array($list) ? count($list) : 0;
+    }
+    $path = function_exists('data_path') ? data_path('revisions.json') : '';
+    $bytes = ($path !== '' && is_file($path)) ? (int)filesize($path) : 0;
+    return ['count' => $count, 'bytes' => $bytes];
+}
+
+/**
+ * Alle Seiten auf hoechstens $limit Fassungen kuerzen. Wird beim Aendern der
+ * Einstellung aufgerufen, damit eine Verringerung (auch 0 = aus) sofort wirkt.
+ * Liefert die Anzahl entfernter Fassungen.
+ */
+function revisions_trim(int $limit): int
+{
+    $limit = max(0, min(500, $limit));
+    $all = revisions_read();
+    $changed = false;
+    $removed = 0;
+    foreach ($all as $slug => $list) {
+        if (!is_array($list)) {
+            unset($all[$slug]);
+            $changed = true;
+            continue;
+        }
+        if ($limit === 0) {
+            $removed += count($list);
+            unset($all[$slug]);
+            $changed = true;
+            continue;
+        }
+        if (count($list) > $limit) {
+            $removed += count($list) - $limit;
+            $all[$slug] = array_slice($list, 0, $limit);
+            $changed = true;
+        }
+    }
+    if ($changed) {
+        revisions_write($all);
+    }
+    return $removed;
 }
 
 /** Alle Fassungen aus data/revisions.json: slug => Liste (neueste zuerst). */
@@ -110,6 +167,10 @@ function revisions_record(string $slug, array $page, ?string $user = null): bool
         $current = function_exists('current_user') ? current_user() : null;
         $user = is_array($current) ? (string)($current['username'] ?? '') : '';
     }
+    $limit = revisions_limit();
+    if ($limit === 0) {
+        return false;
+    }
     $stored = normalize_page($page);
     $stored['slug'] = $slug;
 
@@ -141,7 +202,6 @@ function revisions_record(string $slug, array $page, ?string $user = null): bool
         'page' => $stored,
     ];
     array_unshift($list, $entry);
-    $limit = revisions_limit();
     if (count($list) > $limit) {
         $list = array_slice($list, 0, $limit);
     }

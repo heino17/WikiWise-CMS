@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.67.0
+- **Version:** 1.68.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -244,7 +244,7 @@ In the editor, between tags and content, there is a separate **Preview link** bo
 At the very bottom of the editor sits the **Versions** box with the number of stored revisions and the **View versions** button (`/admin/pages/revisions?slug=…`).
 
 - **Automatic:** every save stores the revision valid until then before the new one is written (per-page retention without cron jobs or manual buttons). If nothing changed, no duplicate is created – the timestamp does not count as a change.
-- **The last 20 revisions per page** (via filter `page_revisions_limit`, 1–200) with date, user, title, language and status. Each revision is a complete copy of the page so it can be restored without rebuilding.
+- **Up to 20 revisions per page** (configurable at the bottom of `/admin/pages`: global 0–500, 0 = off; via filter `page_revisions_limit`) with date, user, title, language and status. Each revision is a complete copy of the page so it can be restored without rebuilding. When lowering the limit, excess revisions are deleted immediately.
 - **Preview** opens the chosen revision in a new tab in the normal site layout before restoring – with a notice banner (date, user) and a link back to the version list. Previews are not counted and carry `noindex`.
 - **Restore** (with confirmation) sets title, content, description, tags, menu toggles and schedule to the state of the selected revision; the slug stays current. The previously valid revision is itself saved as a version – so a restore is just as reversible as a normal save. For system pages (home page, contact page), locked fields stay unchanged.
 - **Rename:** revisions move when the slug changes. **Delete** removes the page's revisions.

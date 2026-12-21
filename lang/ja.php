@@ -889,7 +889,7 @@ return [
     'stats_open' => '統計を開く',
     'revisions' => 'バージョン',
     'revisions_heading' => 'バージョン: %s',
-    'revisions_hint' => '保存するたびに前の版が自動的に保存されます。直近 20 件のバージョンが保持されます。',
+    'revisions_hint' => '保存するたびに直前の版が自動的に保存されます。1ページあたりに残す版の数は、この一覧の下で選べます。',
     'revisions_box_hint' => 'このページの以前の版を確認し、必要に応じて復元できます。',
     'revisions_saved_count' => '保存済みバージョン: %d',
     'revisions_open' => 'バージョンを表示',
@@ -993,4 +993,9 @@ return [
     'revisions_preview_banner' => 'バージョンのプレビュー',
     'revisions_preview_banner_text' => '%1$s の版（%2$s） – 現在のページではありません。',
     'revisions_preview_back' => 'バージョン一覧へ戻る',
+    'revisions_limit_label' => '1ページあたりの版数',
+    'revisions_limit_hint' => '全ページ共通の設定です（0～500）。0 は版を保存しない設定で、減らすと超過分はすぐに削除されます。各版はページの完全なコピーです。500ページ×20版でページの大きさによっては200MB以上になり、保存のたびにファイル全体を書き直します。',
+    'revisions_limit_current' => '現在の保存数：%1$d 版（%2$s）。',
+    'revisions_limit_saved' => '1ページあたりの版数：%1$d – 古い版を %2$d 件削除しました。',
+    'revisions_limit_invalid' => '0～500の整数を入力してください。',
 ];
