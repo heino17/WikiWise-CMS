@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.68.1] – 2026-12-22
+
+### Geändert
+
+- Die Zeile **Versionen je Seite** steht jetzt direkt unter der Seitentabelle auf `/admin/pages` (vor den Aufklapp-Blöcken) statt über dem Sitemap-Block.
+
 ## [1.68.0] – 2026-12-21
 
 ### Neu

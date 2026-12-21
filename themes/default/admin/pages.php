@@ -115,6 +115,16 @@ $lower = static function (string $value): string {
 </table>
 <p class="ww-media-empty pages-no-results" data-pages-no-results hidden><?= e(t('pages_no_results')) ?></p>
 
+<form class="revisions-limit-form" id="revisions-limit" method="post" action="<?= e(url('admin/pages/revisions-limit')) ?>">
+    <?= csrf_field() ?>
+    <label class="revisions-limit-label"><?= e(t('revisions_limit_label')) ?>
+        <input type="number" name="revisions_limit" value="<?= (int)($revisionsLimit ?? 20) ?>" min="0" max="500" step="1" required>
+    </label>
+    <button type="submit" class="btn secondary"><?= e(t('save')) ?></button>
+    <span class="hint revisions-limit-current"><?= e(sprintf(t('revisions_limit_current'), (int)($revisionsCountAll ?? 0), (string)($revisionsSizeLabel ?? '0 B'))) ?></span>
+    <p class="hint revisions-limit-hint"><?= e(t('revisions_limit_hint')) ?></p>
+</form>
+
 <script>
 (function () {
     'use strict';
@@ -306,16 +316,6 @@ $lower = static function (string $value): string {
     </form>
     <p class="hint"><?= e(t('markdown_export_hint')) ?></p>
 </details>
-
-<form class="revisions-limit-form" id="revisions-limit" method="post" action="<?= e(url('admin/pages/revisions-limit')) ?>">
-    <?= csrf_field() ?>
-    <label class="revisions-limit-label"><?= e(t('revisions_limit_label')) ?>
-        <input type="number" name="revisions_limit" value="<?= (int)($revisionsLimit ?? 20) ?>" min="0" max="500" step="1" required>
-    </label>
-    <button type="submit" class="btn secondary"><?= e(t('save')) ?></button>
-    <span class="hint revisions-limit-current"><?= e(sprintf(t('revisions_limit_current'), (int)($revisionsCountAll ?? 0), (string)($revisionsSizeLabel ?? '0 B'))) ?></span>
-    <p class="hint revisions-limit-hint"><?= e(t('revisions_limit_hint')) ?></p>
-</form>
 
 <?php $sitemapPages = (int)($sitemapCount ?? 0); ?>
 <details class="files-upload sitemap-block"<?= $sitemapPages > 0 ? '' : ' open' ?>>
