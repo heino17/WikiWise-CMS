@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.66.0
+- **Version:** 1.67.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -245,6 +245,7 @@ Im Editor ganz unten sitzt die Box **Versionen** mit der Anzahl gespeicherter Fa
 
 - **Automatisch:** Bei jedem Speichern wird die bis dahin gültige Fassung abgelegt, bevor die neue geschrieben wird (seiteneigene Aufbewahrung ohne Cronjob und ohne manuellen Knopf). Hat sich nichts geändert, entsteht keine Dublette – der Zeitstempel zählt dabei nicht als Änderung.
 - **Je Seite die letzten 20 Fassungen** (per Filter `page_revisions_limit`, 1–200) mit Datum, Benutzer, Titel, Sprache und Status. Jede Fassung ist eine vollständige Kopie der Seite, damit sie sich ohne Nachbau wiederherstellen lässt.
+- **Vorschau** öffnet die gewählte Fassung vor dem Wiederherstellen in einem neuen Tab im normalen Seitenlayout – mit Hinweis-Banner (Datum, Benutzer) und Link zurück zur Versionsliste. Vorschauen werden nicht mitgezählt und tragen `noindex`.
 - **Wiederherstellen** (mit Rückfrage) setzt Titel, Inhalt, Beschreibung, Schlagworte, Menüschalter und Zeitplan auf den Stand der gewählten Fassung; der Slug bleibt der aktuelle. Die vorher gültige Fassung wird dabei selbst als Version gesichert – eine Wiederherstellung ist also genauso umkehrbar wie ein normales Speichern. Bei Systemseiten (Startseite, Kontaktseite) bleiben die gesperrten Felder unverändert.
 - **Umbenennen:** Fassungen wandern beim Ändern des Slugs mit. **Löschen** entfernt die Fassungen der Seite.
 - Gespeichert wird in `data/revisions.json`; die Datei gehört zum Inhalt und ist deshalb – anders als Statistik oder Protokolle – Teil der Sicherungen.

@@ -989,4 +989,8 @@ return [
     'custom_color_code_bg' => 'Code surface',
     'custom_color_table_header_bg' => 'Table header',
     'custom_color_blockquote_border' => 'Blockquote line',
+    'revisions_preview' => 'Preview',
+    'revisions_preview_banner' => 'Version preview',
+    'revisions_preview_banner_text' => 'Version from %1$s by %2$s – not the current page.',
+    'revisions_preview_back' => 'Back to versions',
 ];

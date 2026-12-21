@@ -54,6 +54,12 @@ a:focus-visible { color: var(--accent-hover, #9a7209); }
     letter-spacing: .06em;
     font-size: .78rem;
 }
+.revision-banner-back {
+    margin-left: auto;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+}
 /* Das Sprungziel selbst bekommt keinen Rahmen: Der Fokus landet dort nur
    programmatisch, der naechste Tab geht normal weiter. */
 .site-content:focus { outline: none; }

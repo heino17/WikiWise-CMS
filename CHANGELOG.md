@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.67.0] – 2026-12-21
+
+### Neu
+
+- **Vorschau früherer Seitenversionen:** In `/admin/pages/revisions?slug=…` führt je Fassung ein Knopf **Vorschau** auf `/admin/pages/revisions/preview?slug=…&revision=…` (nur angemeldet, `noindex`, `no-store`, ohne Statistik). Die Fassung wird im normalen Seitenlayout gezeigt, mit eigenem Hinweis-Banner (Datum, Benutzer, Link zurück zur Versionsliste) in allen vier Site-Themes; der Bearbeiten-Link am Seitenende entfällt in der Vorschau. Die Tabelle ordnet **Vorschau** und **Wiederherstellen** nebeneinander an (`.revisions-actions`).
+- 4 neue Sprachschlüssel `revisions_preview*` in allen 8 Sprachen (980 Schlüssel je Sprache).
+- `style(background)`: auf schmalen Fenstern wird die Seitenleiste nur noch zu 45 % hinterlegt (vorher 90 %); die alte Zeile bleibt auskommentiert stehen.
+
 ## [1.66.0] – 2026-12-20
 
 ### Neu

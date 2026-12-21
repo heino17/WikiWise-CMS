@@ -59,7 +59,7 @@ $isHomePage = ($currentSlug === $homeSlug || $currentSlug === 'home');
             ?>
         </div>
 
-        <?php if (is_logged_in()): ?>
+        <?php if (is_logged_in() && empty($revisionPreview)): ?>
             <p class="edit-link"><a href="<?= e(url('admin/pages/edit?slug=' . urlencode($page['slug']))) ?>"><?= e(t('edit')) ?></a></p>
         <?php endif; ?>
     </article>

@@ -989,4 +989,8 @@ return [
     'custom_color_code_bg' => '代码背景',
     'custom_color_table_header_bg' => '表头',
     'custom_color_blockquote_border' => '引用线',
+    'revisions_preview' => '预览',
+    'revisions_preview_banner' => '版本预览',
+    'revisions_preview_banner_text' => '%1$s 的版本（%2$s）——不是当前页面。',
+    'revisions_preview_back' => '返回版本列表',
 ];

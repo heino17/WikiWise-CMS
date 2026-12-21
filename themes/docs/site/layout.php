@@ -141,7 +141,13 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
 ?>
 <body class="<?= e($bodyClass) ?>" style="<?= e($bodyStyle) ?>">
 <a class="skip-link" href="#main"><?= e(t('skip_to_content')) ?></a>
-<?php if (!empty($previewMode)): ?>
+<?php if (!empty($revisionPreview)): ?>
+<div class="preview-banner revision-banner" role="status">
+    <strong><?= e(t('revisions_preview_banner')) ?></strong>
+    <span><?= e(sprintf(t('revisions_preview_banner_text'), (string)($revisionPreview['time'] ?? ''), (string)($revisionPreview['user'] ?? '—'))) ?></span>
+    <a class="revision-banner-back" href="<?= e((string)($revisionPreview['back'] ?? url('admin/pages'))) ?>"><?= e(t('revisions_preview_back')) ?></a>
+</div>
+<?php elseif (!empty($previewMode)): ?>
 <div class="preview-banner" role="status">
     <strong><?= e(t('preview_banner_title')) ?></strong>
     <span><?= e(t('preview_banner_text')) ?></span>

@@ -987,4 +987,8 @@ return [
     'custom_color_code_bg' => 'Фон кода',
     'custom_color_table_header_bg' => 'Заголовок таблицы',
     'custom_color_blockquote_border' => 'Линия цитаты',
+    'revisions_preview' => 'Предпросмотр',
+    'revisions_preview_banner' => 'Предпросмотр версии',
+    'revisions_preview_banner_text' => 'Версия от %1$s, автор: %2$s – это не текущая страница.',
+    'revisions_preview_back' => 'Назад к версиям',
 ];

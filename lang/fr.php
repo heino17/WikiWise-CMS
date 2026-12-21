@@ -989,4 +989,8 @@ return [
     'custom_color_code_bg' => 'Fond de code',
     'custom_color_table_header_bg' => 'En-tête de tableau',
     'custom_color_blockquote_border' => 'Ligne de citation',
+    'revisions_preview' => 'Aperçu',
+    'revisions_preview_banner' => 'Aperçu de la version',
+    'revisions_preview_banner_text' => 'Version du %1$s par %2$s – ce n’est pas la page actuelle.',
+    'revisions_preview_back' => 'Retour aux versions',
 ];

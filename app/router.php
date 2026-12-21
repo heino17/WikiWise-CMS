@@ -430,6 +430,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_page_revisions();
         exit;
     }
+    if ($sub === 'pages/revisions/preview') {
+        handle_admin_page_revision_preview();
+        exit;
+    }
     if ($sub === 'pages/revisions/restore') {
         handle_admin_page_revision_restore();
         exit;
@@ -1850,6 +1854,50 @@ function handle_admin_page_revisions(): void
         'settings' => read_settings(),
         'menus' => read_menus(),
     ], theme_path('admin', 'layout'));
+}
+
+/**
+ * Eine fruehere Fassung als Vorschau anzeigen, bevor sie wiederhergestellt
+ * wird. Laeuft fuer Angemeldete ueber das normale Site-Layout, aber ohne
+ * Statuspruefung, ohne Statistik und mit deutlichem Hinweis-Banner.
+ */
+function handle_admin_page_revision_preview(): void
+{
+    header('X-Robots-Tag: noindex, nofollow');
+    header('Cache-Control: no-store, max-age=0');
+    $slug = trim((string)($_GET['slug'] ?? ''));
+    $revisionId = trim((string)($_GET['revision'] ?? ''));
+    $settings = read_settings();
+    $menus = read_menus();
+    $pages = read_pages();
+    $revision = ($slug !== '' && isset($pages[$slug])) ? revisions_find($slug, $revisionId) : null;
+    if ($revision === null || !is_array($revision['page'] ?? null)) {
+        http_response_code(404);
+        render(theme_path('site', '404'), ['settings' => $settings, 'menus' => $menus], theme_path('site', 'layout'));
+        return;
+    }
+    $page = normalize_page($revision['page']);
+    $page['slug'] = $slug;
+    $time = (string)($revision['time'] ?? '');
+    $ts = strtotime($time);
+    $user = trim((string)($revision['user'] ?? ''));
+    $data = [
+        'page' => $page,
+        'settings' => $settings,
+        'menus' => $menus,
+        'previewMode' => true,
+        'previewSlug' => $slug,
+        'revisionPreview' => [
+            'time' => $ts !== false ? date('d.m.Y H:i', $ts) : $time,
+            'user' => $user !== '' ? $user : '—',
+            'back' => url('admin/pages/revisions') . '?slug=' . urlencode($slug),
+        ],
+    ];
+    if ((string)($page['system'] ?? '') === WW_CONTACT_SYSTEM && contact_enabled()) {
+        render(theme_path('site', 'contact'), $data, theme_path('site', 'layout'));
+        return;
+    }
+    render(theme_path('site', 'page'), $data, theme_path('site', 'layout'));
 }
 
 /** Eine fruehere Fassung wiederherstellen. Die aktuelle wird vorher abgelegt. */

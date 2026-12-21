@@ -42,6 +42,7 @@ $fmtTime = static function (string $iso): string {
         $revUser = trim((string)($rev['user'] ?? ''));
         $revLang = (string)($rev['lang'] ?? ($revPage['lang'] ?? ''));
         $revId = (string)($rev['id'] ?? '');
+        $revPreviewHref = url('admin/pages/revisions/preview') . '?slug=' . urlencode($slug) . '&revision=' . urlencode($revId);
         ?>
         <tr>
             <td data-label="<?= e(t('revisions_col_date')) ?>"><?= e($fmtTime((string)($rev['time'] ?? ''))) ?></td>
@@ -56,12 +57,15 @@ $fmtTime = static function (string $iso): string {
             </td>
             <td data-label="<?= e(t('status')) ?>"><span class="status-pill"><?= e(page_status_label($revPage)) ?></span></td>
             <td data-label="<?= e(t('actions')) ?>" class="page-col-actions">
-                <form method="post" action="<?= e(url('admin/pages/revisions/restore')) ?>" onsubmit="return confirm(<?= e(json_encode(t('revisions_restore_confirm'), JSON_UNESCAPED_UNICODE)) ?>);">
-                    <?= csrf_field() ?>
-                    <input type="hidden" name="slug" value="<?= e($slug) ?>">
-                    <input type="hidden" name="revision" value="<?= e($revId) ?>">
-                    <button type="submit" class="btn secondary revisions-restore"><?= e(t('revisions_restore')) ?></button>
-                </form>
+                <div class="revisions-actions">
+                    <a class="btn secondary revisions-preview" href="<?= e($revPreviewHref) ?>" target="_blank" rel="noopener"><?= e(t('revisions_preview')) ?></a>
+                    <form method="post" action="<?= e(url('admin/pages/revisions/restore')) ?>" onsubmit="return confirm(<?= e(json_encode(t('revisions_restore_confirm'), JSON_UNESCAPED_UNICODE)) ?>);">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="slug" value="<?= e($slug) ?>">
+                        <input type="hidden" name="revision" value="<?= e($revId) ?>">
+                        <button type="submit" class="btn secondary revisions-restore"><?= e(t('revisions_restore')) ?></button>
+                    </form>
+                </div>
             </td>
         </tr>
         <?php endforeach; ?>

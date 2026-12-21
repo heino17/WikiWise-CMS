@@ -1019,7 +1019,9 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .revisions-box .preview-link-actions { align-items: center; margin-top: .2rem; }
 .revisions-open { display: inline-flex; align-items: center; }
 .revisions-table td form { margin: 0; }
-.revisions-table .revisions-restore { padding: .4rem .75rem; font-size: .85rem; white-space: nowrap; }
+.revisions-table .revisions-restore,
+.revisions-table .revisions-preview { padding: .4rem .75rem; font-size: .85rem; white-space: nowrap; }
+.revisions-actions { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
 .revisions-empty { margin-top: 1rem; }
 @media (max-width: 800px) {
     /* Versionen: auf schmalen Fenstern Karten wie bei den Weiterleitungen. */
@@ -1053,7 +1055,7 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     }
     .revisions-table tbody td.page-col-actions { padding-top: .45rem; margin-top: .3rem; border-top: 1px solid var(--border-color, #e0d8c8); }
     .revisions-table tbody td.page-col-actions::before { display: none; }
-    .revisions-table tbody td.page-col-actions form { margin-left: auto; }
+    .revisions-table tbody td.page-col-actions .revisions-actions { margin-left: auto; }
     .revisions-table tbody td.page-lang { font-size: 1.1rem; }
 }
 

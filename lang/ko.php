@@ -989,4 +989,8 @@ return [
     'custom_color_code_bg' => '코드 배경',
     'custom_color_table_header_bg' => '표 머리글',
     'custom_color_blockquote_border' => '인용선',
+    'revisions_preview' => '미리 보기',
+    'revisions_preview_banner' => '버전 미리 보기',
+    'revisions_preview_banner_text' => '%1$s 버전(%2$s) – 현재 페이지가 아닙니다.',
+    'revisions_preview_back' => '버전 목록으로 돌아가기',
 ];

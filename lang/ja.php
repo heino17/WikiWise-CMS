@@ -989,4 +989,8 @@ return [
     'custom_color_code_bg' => 'コード背景',
     'custom_color_table_header_bg' => '表ヘッダー',
     'custom_color_blockquote_border' => '引用線',
+    'revisions_preview' => 'プレビュー',
+    'revisions_preview_banner' => 'バージョンのプレビュー',
+    'revisions_preview_banner_text' => '%1$s の版（%2$s） – 現在のページではありません。',
+    'revisions_preview_back' => 'バージョン一覧へ戻る',
 ];
