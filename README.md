@@ -11,7 +11,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.en.md`](README_features.en.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.71.1 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.71.2 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
@@ -87,7 +87,7 @@ passendes Header-Menü. Danach ist er nicht mehr erreichbar.
 - 🗂️ **Dateien** (`/admin/files`): Uploads per Drag & Drop, Suche, Vorschau (inkl. Audio) und Löschen.
 - 📬 **Postfach** (`/admin/messages`): Eingehende Kontaktanfragen filtern, direkt beantworten oder als CSV exportieren.
 - 🛡️ **Sicherheit** (`/admin/security`): Anmeldeprotokoll, gesperrte Zugänge, „Angemeldet bleiben“-Dauer und „Alle Geräte abmelden“.
-- ⚙️ **Einstellungen** (`/admin/settings`): sechs Tabs für Allgemein, Darstellung, Farben/Hintergrund, Sprachen, Kontakt und Extras.
+- ⚙️ **Einstellungen** (`/admin/settings`): sieben Tabs für Allgemein, Darstellung, Farben/Hintergrund, Sprachen, Kontakt, Extras und Plugins.
 - 💾 **Sicherung** (`/admin/backups`): Snapshots, ZIP-Backups und Demo-Daten.
 - 👁️ **Seite ansehen**: öffnet das Frontend; angemeldete Nutzer sehen auch Entwürfe und einen Bearbeiten-Link.
 
@@ -144,7 +144,8 @@ Startseite der Zielsprache. Optional lässt sich unter **Einstellungen → Sprac
 **Sprach-Fallback** aktivieren: Dann bleiben unübersetzte Seiten über Menüs und Links
 mit einem Hinweis-Balken in der Originalsprache lesbar.
 
-Aktuell sind Deutsch und Englisch enthalten. Eine weitere Sprache wird als
+Enthalten sind acht Sprachen: Deutsch, Englisch, Russisch, Spanisch, Französisch,
+Japanisch, Koreanisch und vereinfachtes Chinesisch. Eine weitere Sprache wird als
 `lang/<code>.php` angelegt und anschließend in den Einstellungen aktiviert.
 
 ## 🔍 Suchmaschinen & Weiterleitungen
@@ -164,7 +165,7 @@ Einstellungen und Uploads. Bequemer geht es unter **Admin → Sicherung**:
 - 📦 **Daten-Backup**: ZIP von `data/` zum Herunterladen.
 - 🧳 **Komplett-Backup**: ZIP des gesamten Projektordners für Umzug oder Notfall.
 - ⬆️ **Wiederherstellung per Upload**: spielt ein `wikiwise-backup-*.zip` ein (max. 256 MB).
-- 🎁 **Demo-Daten**: exportiert die eigene Installation als Demo-Archiv – mit frei wählbarem Namen (Vorschlag `wikiwise-demo-<theme>.zip`), Seiten, Menüs, Titel, Slogan, Logo, Aussehen und standardmäßig nur den verwendeten Uploads, aber ohne Benutzerkonten. Vor dem Export zeigt die Seite Theme, Seitenzahl, Dateigröße und die größten Dateien; der Knopf **README-Seiten aktualisieren** holt `README.md` und `README_features.md` zuerst aus dem Installationsordner (sonst aus dem öffentlichen GitHub-Repo; die Kopie landet unter `data/readme-cache/`), aktualisiert die Seiten `cms-readme` und `readme-features` und legt fehlende Seiten an; relative `.md`-Links zeigen danach auf passende CMS-Seiten oder das GitHub-Repo. Einspielbar beim ersten Start, im Dashboard oder unter Sicherung; die vier mitgelieferten Archive in `demos/` (je eines pro Theme) erscheinen dabei als Auswahlliste. Abschaltbar unter **Einstellungen → Extras**, wenn die Seite steht.
+- 🎁 **Demo-Daten**: exportiert die eigene Installation als Demo-Archiv – mit frei wählbarem Namen (Vorschlag `wikiwise-demo-<theme>.zip`), Seiten, Menüs, Titel, Slogan, Logo, Aussehen und standardmäßig nur den verwendeten Uploads, aber ohne Benutzerkonten. Vor dem Export zeigt die Seite Theme, Seitenzahl, Dateigröße und die größten Dateien; der Knopf **README-Seiten aktualisieren** holt `README.md` und `README_features.md` (Deutsch) sowie `README.en.md` und `README_features.en.md` (Englisch) zuerst aus dem Installationsordner (sonst aus dem öffentlichen GitHub-Repo; die Kopie landet unter `data/readme-cache/`), aktualisiert die Seiten `cms-readme`, `readme-features`, `cms-readme-en` und `readme-features-en` und legt fehlende Seiten an; relative `.md`-Links zeigen danach auf passende CMS-Seiten oder das GitHub-Repo. Einspielbar beim ersten Start, im Dashboard oder unter Sicherung; die vier mitgelieferten Archive in `demos/` (je eines pro Theme) erscheinen dabei als Auswahlliste. Abschaltbar unter **Einstellungen → Extras**, wenn die Seite steht.
 
 Beim Einspielen bleiben Laufzeit- und Zugangsdaten (`ratelimit.json`, `login-log.json`,
 `remember.json`, `preview.json`, `stats.json`, `mail.json` und `uploads/.htaccess`) immer unangetastet.

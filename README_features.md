@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.71.1
+- **Version:** 1.71.2
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -60,6 +60,7 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 | `data/uploads/` | Medien & Dateien (mit schützender `.htaccess`) |
 | `data/snapshots/` | Server-Snapshots (ZIP, per `.htaccess` gesperrt) |
 | `data/corrupt/` | Automatische `.kaputt`-Kopien beschädigter JSON-Dateien (per `.htaccess` gesperrt, nicht in Sicherungen) |
+| `data/readme-cache/` | Zwischengespeicherte README-Kopien vom GitHub-Rückfall (nicht in Sicherungen) |
 | `demos/` | Mitgelieferte Demo-Archive (`*.zip`), erscheinen als Auswahlliste; Details in `demos/README.md` |
 
 ---
@@ -83,7 +84,7 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 
 > Der Installer ist nur erreichbar, solange `users.json` leer ist. Danach greift der normale Login.
 
-**Sprache schon vor dem Login:** Der Sprachumschalter unten in der Sidebar ist auch auf Installer und Login-Seite aktiv. Ein Wechsel gilt sofort für die Oberfläche (Deutsch/Englisch) und bleibt erhalten; die aktuelle Seite wird neu geladen.
+**Sprache schon vor dem Login:** Der Sprachumschalter unten in der Sidebar ist auch auf Installer und Login-Seite aktiv. Ein Wechsel gilt sofort für die Oberfläche (alle installierten Sprachen) und bleibt erhalten; die aktuelle Seite wird neu geladen.
 
 **Schreibrechte auf `data/`**
 Der Webserver (meist Benutzer `www-data`) muss in `data/` Dateien anlegen dürfen. Nach dem Kopieren des Ordners gehört `data/` oft noch dem eigenen Benutzer; dann bricht die Installation mit einer entsprechenden Meldung ab. Beheben:
@@ -261,7 +262,7 @@ Im Editor ganz unten sitzt die Box **Versionen** mit der Anzahl gespeicherter Fa
 
 Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
-- **Sprache** der Editor-Oberfläche folgt der Admin-Sprache (Deutsch/Englisch); Deutsch über lokales Sprachpaket.
+- **Sprache** der Editor-Oberfläche folgt der Admin-Sprache; Englisch ist im Core, die übrigen sieben installierten Sprachen nutzen lokale Sprachpakete unter `assets/tinymce/langs/` (`de`, `es`, `fr_FR`, `ja`, `ko_KR`, `ru`, `zh_CN`), sonst gilt Englisch.
 - **Skin** folgt dem aktiven Hell/Dunkel-Modus (oxide / oxide-dark).
 - **Zwei Toolbar-Zeilen:** Undo/Redo · Formate · Fett/Kursiv/Unterstrichen · Ausrichtung · Listen · Link/Unlink · Bild · Galerie · Media · Tabelle · Hinweis-Block; zweite Zeile Schriftart/-größe, Text-/Hintergrundfarbe, Format entfernen, Suchen/Ersetzen, Sonderzeichen, Emoticons, Datum, Code, Vollbild.
 - **Plugins:** lists, link, image, table, media, code, fullscreen, help, wordcount sowie accordion, charmap, emoticons, insertdatetime, searchreplace.
@@ -378,7 +379,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 ## 10. Einstellungen
 
-`/admin/settings` (nur Admin) – fünf Tabs, ein gemeinsames Formular.
+`/admin/settings` (nur Admin) – sieben Tabs, ein gemeinsames Formular. Der Tab **Kontakt** wird in Abschnitt 23 beschrieben, **Plugins** in Abschnitt 20.
 
 ### Tab „Allgemein“
 | Feld | Wirkung |
@@ -453,7 +454,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 ## 12. Sprachen & Mehrsprachigkeit
 
-- **Installierte Sprachen** = Dateien in `lang/` (aktuell `de`, `en`). Weitere Sprache: `lang/<code>.php` anlegen, dann in den Einstellungen aktivieren.
+- **Installierte Sprachen** = Dateien in `lang/` (aktuell `de`, `en`, `ru`, `es`, `fr`, `ja`, `ko`, `zh-CN`). Weitere Sprache: `lang/<code>.php` anlegen, dann in den Einstellungen aktivieren.
 - **Standardsprache** und **aktive Sprachen** werden in den Einstellungen verwaltet.
 - **Seitensprache:** Jede Seite gehört zu genau einer Sprache.
 - **Übersetzungen:** Im Seitenformular wird je anderer Sprache der Slug der übersetzten Seite hinterlegt.
@@ -464,7 +465,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - **Startseite pro Sprache:** `home_slug_for_lang()` löst `/` dynamisch auf (siehe oben). Die Startseite kann je Sprache eine andere Seite sein.
 - **Menüs, Sidebar, Fluss, Tags** werden nach aktueller Sprache gefiltert.
 - **Admin-Oberfläche:** Der Sprachumschalter in der Admin-Sidebar wechselt nur die Oberflächensprache (nicht die Seiteninhalte). Er ist auch auf **Installer und Login-Seite** verfügbar und kehrt nach dem Wechsel auf dieselbe Seite zurück (`/lang/switch?to=…&redirect=admin/install`).
-- **TinyMCE:** Deutsch/Englisch; andere Sprachen fallen auf Englisch zurück.
+- **TinyMCE:** alle installierten Sprachen über lokale Sprachpakete (`assets/tinymce/langs/`; Englisch im Core); fehlt ein Paket, gilt Englisch.
 
 ---
 
@@ -819,7 +820,7 @@ Einstellungen → **Kontakt** (nur Admin). Der Schalter legt je aktiver Sprache 
 ### Eingangsbestätigung
 - Einstellungen → Kontakt → **Automatik und Aufbewahrung**: Schalter „Eingangsbestätigung senden“, eigener Betreff und Text.
 - Platzhalter: `%name%` (voller Name), `%vorname%` bzw. `%firstname%` (erstes Wort), `%site%` (Seitentitel), `%subject%` (Betreff der Nachricht).
-- Leere Felder nutzen eine Vorgabe in der Sprache der Seite (Deutsch oder Englisch). Spam erhält keine Bestätigung; ohne eingerichteten Versand wird nichts verschickt.
+- Leere Felder nutzen eine Vorgabe in der Sprache der Seite (alle installierten Sprachen). Spam erhält keine Bestätigung; ohne eingerichteten Versand wird nichts verschickt.
 
 ### Löschfrist und CSV
 - **Aufbewahrung (Tage):** `0` bedeutet nie löschen. Die Frist greift beim Öffnen des Postfachs und sofort nach dem Speichern der Einstellungen – ein Cronjob ist nicht nötig. Ein Hinweis meldet, wie viele Nachrichten entfernt wurden.

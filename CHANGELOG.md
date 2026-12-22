@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.71.2] – 2026-12-22
+
+### Dokumentation
+
+- **Deutsche und englische READMEs abgeglichen:** Beide Sprachfassungen von `README.md`/`README.en.md` und `README_features.md`/`README_features.en.md` beschreiben jetzt denselben Stand – sieben Einstellungs-Tabs inklusive Kontakt und Plugins (vorher fünf/sechs), acht installierte Sprachen (`de`, `en`, `ru`, `es`, `fr`, `ja`, `ko`, `zh-CN`) statt nur Deutsch/Englisch, TinyMCE mit lokalen Sprachpaketen für alle installierten Sprachen, Sprachumschalter und automatische Kontakt-Antworten in allen installierten Sprachen. Ergänzt: `page_content`-Filter im englischen README, alle vier README-Dateien samt `cms-readme-en`/`readme-features-en` im deutschen Demo-Abschnitt, `data/readme-cache/` in der Datentabelle der Funktionsdoku.
+
 ## [1.71.1] – 2026-12-22
 
 ### Behoben

@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.71.1
+- **Version:** 1.71.2
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -60,6 +60,7 @@ This file describes the **actual feature set** and **usage** of the CMS as imple
 | `data/uploads/` | Media & files (with protective `.htaccess`) |
 | `data/snapshots/` | Server snapshots (ZIP, blocked by `.htaccess`) |
 | `data/corrupt/` | Automatic `.kaputt` copies of damaged JSON files (blocked by `.htaccess`, not in backups) |
+| `data/readme-cache/` | Cached README copies from the GitHub fallback (not in backups) |
 | `demos/` | Bundled demo archives (`*.zip`), shown as a selection list; details in `demos/README.md` |
 
 ---
@@ -83,7 +84,7 @@ This file describes the **actual feature set** and **usage** of the CMS as imple
 
 > The installer is only reachable while `users.json` is empty. Afterwards the normal login applies.
 
-**Language before login:** the language switcher at the bottom of the sidebar is also active on the installer and login page. A switch applies immediately to the interface (German/English) and persists; the current page is reloaded.
+**Language before login:** the language switcher at the bottom of the sidebar is also active on the installer and login page. A switch applies immediately to the interface (all installed languages) and persists; the current page is reloaded.
 
 **Write permissions on `data/`**
 The web server (usually user `www-data`) must be allowed to create files in `data/`. After copying the folder, `data/` often still belongs to your own user; the installation then aborts with a corresponding message. Fix:
@@ -261,7 +262,7 @@ At the very bottom of the editor sits the **Versions** box with the number of st
 
 Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 
-- **Language** of the editor interface follows the admin language (German/English); German via a local language pack.
+- **Language** of the editor interface follows the admin language; English is in the core, the other seven installed languages use local language packs under `assets/tinymce/langs/` (`de`, `es`, `fr_FR`, `ja`, `ko_KR`, `ru`, `zh_CN`), otherwise English applies.
 - **Skin** follows the active light/dark mode (oxide / oxide-dark).
 - **Two toolbar rows:** Undo/Redo · Formats · Bold/Italic/Underline · Alignment · Lists · Link/Unlink · Image · Gallery · Media · Table · Callout block; second row font family/size, text/background colour, clear formatting, find/replace, special characters, emoticons, date, code, fullscreen.
 - **Plugins:** lists, link, image, table, media, code, fullscreen, help, wordcount plus accordion, charmap, emoticons, insertdatetime, searchreplace.
@@ -378,7 +379,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 
 ## 10. Settings
 
-`/admin/settings` (admin only) – five tabs, one shared form.
+`/admin/settings` (admin only) – seven tabs, one shared form. The **Contact** tab is described in section 23, **Plugins** in section 20.
 
 ### “General” tab
 | Field | Effect |
@@ -453,7 +454,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 
 ## 12. Languages & multilingual support
 
-- **Installed languages** = files in `lang/` (currently `de`, `en`). Additional language: create `lang/<code>.php`, then activate it in the settings.
+- **Installed languages** = files in `lang/` (currently `de`, `en`, `ru`, `es`, `fr`, `ja`, `ko`, `zh-CN`). Additional language: create `lang/<code>.php`, then activate it in the settings.
 - **Default language** and **active languages** are managed in the settings.
 - **Page language:** every page belongs to exactly one language.
 - **Translations:** in the page form, the slug of the translated page is stored for each other language.
@@ -464,7 +465,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 - **Home page per language:** `home_slug_for_lang()` resolves `/` dynamically (see above). The home page can be a different page per language.
 - **Menus, sidebar, river, tags** are filtered by the current language.
 - **Admin interface:** the language switcher in the admin sidebar only changes the interface language (not page content). It is also available on the **installer and login page** and returns to the same page after switching (`/lang/switch?to=…&redirect=admin/install`).
-- **TinyMCE:** German/English; other languages fall back to English.
+- **TinyMCE:** all installed languages via local language packs (`assets/tinymce/langs/`; English in the core); if a pack is missing, English applies.
 
 ---
 
@@ -819,7 +820,7 @@ Settings → **Contact** (admin only). The toggle creates and publishes a real p
 ### Acknowledgement
 - Settings → Contact → **Automation and retention**: toggle “Send acknowledgement”, own subject and text.
 - Placeholders: `%name%` (full name), `%vorname%` or `%firstname%` (first word), `%site%` (site title), `%subject%` (subject of the message).
-- Empty fields use a default in the page's language (German or English). Spam receives no acknowledgement; without configured sending nothing is sent.
+- Empty fields use a default in the page's language (all installed languages). Spam receives no acknowledgement; without configured sending nothing is sent.
 
 ### Deletion period and CSV
 - **Retention (days):** `0` means never delete. The period applies when opening the inbox and immediately after saving the settings – no cron job needed. A notice reports how many messages were removed.

@@ -9,7 +9,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
 > 🛡️ The security model is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.71.1 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.71.2 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ What WikiWise can do
 
@@ -85,7 +85,7 @@ matching header menu. After that, the installer is no longer reachable.
 - 🗂️ **Files** (`/admin/files`): uploads via drag & drop, search, preview (including audio) and delete.
 - 📬 **Inbox** (`/admin/messages`): filter incoming contact requests, reply directly or export as CSV.
 - 🛡️ **Security** (`/admin/security`): login log, locked accounts, “Remember me” duration and “Sign out all devices”.
-- ⚙️ **Settings** (`/admin/settings`): six tabs for General, Appearance, Colours/Background, Languages, Contact and Extras.
+- ⚙️ **Settings** (`/admin/settings`): seven tabs for General, Appearance, Colours/Background, Languages, Contact, Extras and Plugins.
 - 💾 **Backups** (`/admin/backups`): snapshots, ZIP backups and demo data.
 - 👁️ **View page**: opens the front end; signed-in users also see drafts and an edit link.
 
@@ -142,7 +142,8 @@ home page of the target language. Under **Settings → Languages** an optional
 **language fallback** can be enabled: untranslated pages then stay readable via menus and links
 in their original language with a notice bar.
 
-German and English are included. An additional language is added as
+Eight languages are included: German, English, Russian, Spanish, French, Japanese,
+Korean and Simplified Chinese. An additional language is added as
 `lang/<code>.php` and then activated in the settings.
 
 ## 🔍 Search engines & redirects
@@ -233,7 +234,7 @@ are described in [`README_features.en.md`](README_features.en.md#25-requirements
 - **Themes:** new folder under `themes/<name>/`; create only the templates that differ, the rest falls back to `default`.
 - **Plugins:** subfolder in `plugins/` with `plugin.php`, loaded at startup by default and individually switchable under **Settings → Plugins** (off = not loaded, files and toggle remain). Optionally `plugins/<name>/plugin.json` describes the name and description (also multilingual).
   - Actions: `page_saved`, `page_deleted`, `user_saved`, `user_deleted`, `menus_saved`, `settings_saved`, `pages_reordered`
-  - Filters: `site_footer_text`, `admin_editor_config`, `admin_files_config`, `page_html_iframe_hosts`, `gallery_max_width`, `gallery_max_height`, `gallery_max_pixels`
+  - Filters: `site_footer_text`, `page_content`, `admin_editor_config`, `admin_files_config`, `page_html_iframe_hosts`, `gallery_max_width`, `gallery_max_height`, `gallery_max_pixels`
 
 A minimal plugin:
 
