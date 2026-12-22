@@ -738,7 +738,7 @@ return [
     'texture_dots' => 'Trame de points (contenu et barre latérale)',
     'textures_hint' => 'Motifs discrets tirés de la palette active (s’adaptent automatiquement au mode clair et sombre).',
     'edit_tags' => 'Modifier les étiquettes',
-    'tags_hint' => 'Les modifications s’appliquent immédiatement à toutes les pages concernées. Si vous renommez une étiquette avec le nom d’une étiquette existante, elles fusionnent automatiquement sans doublon.',
+    'tags_hint' => 'Les étiquettes s’ajoutent lors de la création ou de la modification d’une page. Sur cette page, vous pouvez effectuer des opérations sur plusieurs pages. Les modifications s’appliquent immédiatement à toutes les pages concernées. Si vous renommez une étiquette avec le nom d’une étiquette existante, elles fusionnent automatiquement sans doublon.',
     'tags_search' => 'Rechercher des étiquettes ou des pages …',
     'tags_count' => 'étiquettes',
     'tags_empty' => 'Aucune étiquette attribuée pour le moment. Vous pouvez en ajouter en modifiant une page.',

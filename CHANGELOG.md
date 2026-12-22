@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.68.2] – 2026-12-22
+
+### Geändert
+
+- Hinweistext auf `/admin/tags` (`tags_hint`) ausführlicher: Schlagworte werden beim Erstellen/Bearbeiten einer Seite hinzugefügt, die Seite ist für seitenübergreifende Operationen gedacht, Änderungen wirken sofort und Umbenennen auf ein vorhandenes Schlagwort führt zusammen. In allen 8 Sprachen angepasst.
+
 ## [1.68.1] – 2026-12-22
 
 ### Geändert

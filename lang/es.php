@@ -738,7 +738,7 @@ return [
     'texture_dots' => 'Trama de puntos (contenido y barra lateral)',
     'textures_hint' => 'Patrones sutiles tomados de la paleta activa (se adaptan automáticamente al modo claro y oscuro).',
     'edit_tags' => 'Editar etiquetas',
-    'tags_hint' => 'Los cambios se aplican al instante en todas las páginas afectadas. Si renombras una etiqueta con el nombre de otra existente, ambas se fusionan automáticamente sin duplicados.',
+    'tags_hint' => 'Las etiquetas se añaden al crear o editar una página. En esta página puedes realizar operaciones entre páginas. Los cambios se aplican al instante en todas las páginas afectadas. Si renombras una etiqueta con el nombre de otra existente, ambas se fusionan automáticamente sin duplicados.',
     'tags_search' => 'Buscar etiquetas o páginas …',
     'tags_count' => 'etiquetas',
     'tags_empty' => 'Aún no se han asignado etiquetas. Puedes añadirlas al editar una página.',

@@ -738,7 +738,7 @@ return [
     'texture_dots' => 'Punktraster (Inhalt & Sidebar)',
     'textures_hint' => 'Dezente Muster aus der aktiven Farbwelt (passen sich automatisch an Hell- und Dunkel-Modus an).',
     'edit_tags' => 'Schlagworte bearbeiten',
-    'tags_hint' => 'Änderungen wirken sich sofort auf alle betroffenen Seiten aus. Benennst du ein Schlagwort in ein bereits vorhandenes um, werden beide automatisch ohne Doppelte zusammengeführt.',
+    'tags_hint' => 'Das Hinzufügen von Schlagworten geschieht beim Erstellen oder Bearbeiten einer Seite. Auf dieser Seite kannst du seitenübergreifende Operationen durchführen. Änderungen wirken sich sofort auf alle betroffenen Seiten aus. Benennst du ein Schlagwort in ein bereits vorhandenes um, werden beide automatisch ohne Doppelte zusammengeführt.',
     'tags_search' => 'Schlagworte oder Seiten durchsuchen …',
     'tags_count' => 'Schlagworte',
     'tags_empty' => 'Es wurden noch keine Schlagworte vergeben. Du kannst sie beim Bearbeiten einer Seite hinzufügen.',
