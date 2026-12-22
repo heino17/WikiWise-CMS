@@ -2200,6 +2200,8 @@ function handle_admin_settings_save(): void
     // Fehlt die Checkbox, ist das Werkzeug aus. Solange der Fluss aus ist,
     // bleibt der Schalter fuer Schlagworte ausgegraut und behaelt seinen Wert
     // (gleiches Muster wie Seitenleiste und "beim ersten Besuch geoeffnet").
+    // Start-Zustand der Werkzeugleiste bei leerem Browser-Speicher (Desktop).
+    $settings['nav_tools_auto_open'] = isset($_POST['nav_tools_auto_open']);
     $settings['nav_mode_toggle'] = isset($_POST['nav_mode_toggle']);
     $settings['nav_palette_toggle'] = isset($_POST['nav_palette_toggle']);
     $settings['river_enabled'] = isset($_POST['river_enabled']);

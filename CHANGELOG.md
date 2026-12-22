@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.78.0] – 2026-12-22
+
+### Hinzugefügt
+
+- **Werkzeugleiste: „Beim ersten Besuch geöffnet“:** Neuer Schalter an erster Stelle der Karte „Werkzeugleiste im Kopf (Frontend)“ unter Einstellungen → Darstellung (`nav_tools_auto_open`, Standard an). Er legt fest, ob die Werkzeugleiste am Desktop bei leerem Browser-Speicher offen oder zugeklappt startet (der Griff bleibt sichtbar); das Phone startet wie bei der Seitenleiste weiterhin eingeklappt. Umgesetzt im frühen Kopf-Skript und am Griff aller vier Site-Themes (`themes/*/site/layout.php`), in `assets/js/nav-right.js` (Standard beim Fensterbreiten-Wechsel), in `app/storage.php`/`app/router.php` sowie mit zwei neuen Sprachschlüsseln in allen 8 Sprachen.
+
 ## [1.77.3] – 2026-12-22
 
 ### Behoben

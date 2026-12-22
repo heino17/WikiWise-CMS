@@ -502,6 +502,8 @@ return [
     'search_enabled_hint' => '在页眉显示搜索框并启用 /search（德语为 /suche）。关闭后两者均返回 404。',
     'appearance_layout_legend' => '页面与侧边栏',
     'nav_tools_legend' => '页头工具栏（前台）',
+    'nav_tools_auto_open' => '首次访问时自动展开',
+    'nav_tools_auto_open_hint' => '浏览器存储为空时工具栏的默认状态。关闭后，桌面端默认收起（手柄仍然可见）。手机端仍默认收起。',
     'nav_mode_toggle' => '明暗切换按钮',
     'nav_mode_toggle_hint' => '在工具栏显示太阳/月亮按钮。关闭后不只是移除按钮，而是将模式固定为默认模式（首次访问）：旧的 Cookie、会话和直接链接都不再生效，浏览器也不会自动切换到深色模式。',
     'nav_palette_toggle' => '配色切换按钮',

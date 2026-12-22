@@ -4,6 +4,7 @@ $customForJs = ['light' => [], 'dark' => []];
 $allPages = read_pages();
 $sidebarEnabled = !empty($settings['sidebar_enabled']);
 $sidebarAutoOpen = !empty($settings['sidebar_auto_open']);
+$navToolsAutoOpen = !isset($settings['nav_tools_auto_open']) || !empty($settings['nav_tools_auto_open']);
 $toTopEnabled = !isset($settings['to_top_enabled']) || !empty($settings['to_top_enabled']);
 $sidebarMenuCount = 0;
 foreach ($allPages as $p) {
@@ -203,6 +204,16 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
 
             <fieldset class="settings-card">
                 <legend><?= e(t('nav_tools_legend')) ?></legend>
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('nav_tools_auto_open')) ?></span>
+                        <span class="hint"><?= e(t('nav_tools_auto_open_hint')) ?></span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="nav_tools_auto_open" id="nav_tools_auto_open" value="1" <?= $navToolsAutoOpen ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
                 <label class="switch-label settings-toggle-row">
                     <span class="settings-toggle-text">
                         <span class="settings-toggle-name"><?= e(t('search_enabled')) ?></span>

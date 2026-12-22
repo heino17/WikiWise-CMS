@@ -502,6 +502,8 @@ return [
     'search_enabled_hint' => 'Zeigt ein Suchfeld im Kopfbereich und die Seite /suche (englisch: /search). Ohne diesen Schalter ist beides 404.',
     'appearance_layout_legend' => 'Seite & Seitenleiste',
     'nav_tools_legend' => 'Werkzeugleiste im Kopf (Frontend)',
+    'nav_tools_auto_open' => 'Beim ersten Besuch geöffnet',
+    'nav_tools_auto_open_hint' => 'Standard-Zustand der Werkzeugleiste bei leerem Browser-Speicher. Ausgeschaltet startet sie am Desktop zugeklappt (der Griff bleibt sichtbar). Auf dem Phone startet sie weiterhin eingeklappt.',
     'nav_mode_toggle' => 'Hell/Dunkel-Umschalter',
     'nav_mode_toggle_hint' => 'Zeigt den Sonne-/Mond-Knopf in der Werkzeugleiste. Ausgeschaltet verschwindet der Knopf nicht nur – der Modus ist dann fest auf den Standard-Modus (1. Besuch) gestellt: Alte Cookies, Sitzungen und direkte Links ändern nichts, und der Browser schaltet nicht selbsttätig auf Dunkel.',
     'nav_palette_toggle' => 'Farbwelt-Umschalter',

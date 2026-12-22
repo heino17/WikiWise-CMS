@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.77.3
+- **Version:** 1.78.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -403,6 +403,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 | **Open on first visit** | Default state for visitors without a stored choice; phones always start collapsed. |
 | **Show back-to-top button** | Round arrow at the bottom right in the front end with a progress ring; appears only after scrolling (default: on). |
 | **Search in the front end** | Search field in the header area and the search page `/suche` or `/search`; when off, both return 404 (default: off). |
+| **Open on first visit** (toolbar) | Default state of the toolbar on desktop when browser storage is empty (default: on = open). When off, it starts collapsed while the handle stays visible; phones still start collapsed. |
 | **Light/dark toggle** | Shows the sun/moon button in the toolbar (default: on). When off, the mode is fixed to the default mode (1st visit): old cookies/sessions and direct `/theme/mode` links have no effect, the admin toggle disappears as well, and `color-scheme` prevents the browser from darkening automatically. |
 | **Colour palette switcher** | Shows the 🎨 button in the toolbar (default: on). Hidden keeps the selected colour palette. |
 | **River in the front end** | Shows the river button in the header and the page `/fluss`; when off, `/fluss` returns 404 and tags are hidden in the front end (default: on). |
@@ -502,7 +503,7 @@ A “Skip to content” link is the first tab stop; details under [Accessibility
   - **Colour palette** (🎨, cyclical),
   - **Language switcher** (dropdown, only with >1 active language and enabled option),
   - **Admin link** (signed-in only),
-  - **Handle** to expand/collapse the toolbar (desktop open by default, phone closed; state is stored per width).
+  - **Handle** to expand/collapse the toolbar (state is stored per width; desktop open by default – or closed via the “Open on first visit” switch, phone closed by default).
 - **Toggles:** light/dark, colour palette, river and tags can each be turned off under Settings → Appearance (default: on). If all tools are off (and no language choice is visible), toolbar and handle disappear entirely; the admin link remains visible when signed in.
 
 ### Search

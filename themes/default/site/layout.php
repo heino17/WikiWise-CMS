@@ -47,6 +47,8 @@ $searchBoxShown = !$isOfflineView && search_enabled();
 // RSS-Knopf im Kopf: nur wenn der Feed an ist und nicht der Offline-Modus laeuft.
 $feedShown = !$isOfflineView && function_exists('feed_button_enabled') && feed_button_enabled($settings);
 $navToolsVisible = $searchBoxShown || $riverEnabled || $navModeToggle || $navPaletteToggle || $langSwitcherShown || $feedShown;
+// Standard beim ersten Besuch (leerer Browser-Speicher) am Desktop.
+$navToolsAutoOpen = !isset($settings['nav_tools_auto_open']) || !empty($settings['nav_tools_auto_open']);
 ?>
 <!DOCTYPE html>
 <html lang="<?= e($GLOBALS['WW_CURRENT_LANG']) ?>"<?= $sidebarCollapsed ? ' class="sb-collapsed"' : '' ?><?= $sidebarTree ? ' data-sidebar-tree="1"' : '' ?>>
@@ -94,10 +96,14 @@ $navToolsVisible = $searchBoxShown || $riverEnabled || $navModeToggle || $navPal
         var root = document.documentElement;
         var narrow = false;
         try { narrow = window.matchMedia('(max-width: 720px)').matches; } catch (e) {}
+        var autoOpen = <?= $navToolsAutoOpen ? 'true' : 'false' ?>;
         var stored = null;
         try { stored = localStorage.getItem(narrow ? 'ww-nav-right-collapsed-narrow' : 'ww-nav-right-collapsed'); } catch (e) {}
-        if (narrow ? (stored !== '0') : (stored === '1')) {
+        var collapsed = narrow ? (stored !== '0') : (stored === '1' || (stored !== '0' && !autoOpen));
+        if (collapsed) {
             root.classList.add('nav-right-collapsed');
+        } else {
+            root.classList.remove('nav-right-collapsed');
         }
     })();
     </script>
@@ -269,7 +275,7 @@ $bodyStyle .= '; --site-width: ' . $siteWidth . 'px';
                     <a href="<?= e(url('admin')) ?>" class="admin-link">Admin</a>
                 <?php endif; ?>
                 <?php if ($navToolsVisible): ?>
-                <button type="button" class="nav-right-toggle" data-nav-right-toggle aria-controls="nav-right-panel" aria-expanded="true" title="<?= e(t('nav_tools_toggle')) ?>" aria-label="<?= e(t('nav_tools_toggle')) ?>"><span class="nav-right-toggle-icon" aria-hidden="true"><span></span></span></button>
+                <button type="button" class="nav-right-toggle" data-nav-right-toggle data-nav-right-auto-open="<?= $navToolsAutoOpen ? '1' : '0' ?>" aria-controls="nav-right-panel" aria-expanded="true" title="<?= e(t('nav_tools_toggle')) ?>" aria-label="<?= e(t('nav_tools_toggle')) ?>"><span class="nav-right-toggle-icon" aria-hidden="true"><span></span></span></button>
                 <?php endif; ?>
             </div>
             <?php endif; ?>

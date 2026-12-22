@@ -502,6 +502,8 @@ return [
     'search_enabled_hint' => 'Affiche un champ de recherche dans l’en-tête et la page /search (allemand : /suche). Sans cette option, les deux renvoient 404.',
     'appearance_layout_legend' => 'Page et barre latérale',
     'nav_tools_legend' => 'Barre d’outils dans l’en-tête (site public)',
+    'nav_tools_auto_open' => 'Ouverte à la première visite',
+    'nav_tools_auto_open_hint' => 'État par défaut de la barre d’outils lorsque le stockage du navigateur est vide. Désactivé, elle démarre repliée sur ordinateur (la poignée reste visible). Sur téléphone, elle reste repliée au départ.',
     'nav_mode_toggle' => 'Bouton clair/sombre',
     'nav_mode_toggle_hint' => 'Affiche le bouton soleil/lune dans la barre. Lorsqu’il est désactivé, le bouton ne disparaît pas seulement : le mode est fixé sur le mode par défaut (1re visite). Les anciens cookies, sessions et liens directs n’ont aucun effet, et le navigateur ne passe pas automatiquement en mode sombre.',
     'nav_palette_toggle' => 'Bouton de palette de couleurs',

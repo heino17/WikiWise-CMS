@@ -502,6 +502,8 @@ return [
     'search_enabled_hint' => 'Muestra un campo de búsqueda en la cabecera y la página /search (alemán: /suche). Sin esta opción ambas devuelven 404.',
     'appearance_layout_legend' => 'Página y barra lateral',
     'nav_tools_legend' => 'Barra de herramientas en la cabecera (sitio público)',
+    'nav_tools_auto_open' => 'Abierta en la primera visita',
+    'nav_tools_auto_open_hint' => 'Estado predeterminado de la barra de herramientas con el almacenamiento del navegador vacío. Si está desactivado, en escritorio empieza contraída (el tirador sigue visible). En el teléfono sigue empezando contraída.',
     'nav_mode_toggle' => 'Botón claro/oscuro',
     'nav_mode_toggle_hint' => 'Muestra el botón de sol/luna en la barra. Si está desactivado, el botón no solo desaparece: el modo queda fijado en el predeterminado (primera visita). Las cookies y sesiones antiguas y los enlaces directos no tienen efecto, y el navegador no cambia a oscuro por sí solo.',
     'nav_palette_toggle' => 'Botón de paleta de colores',

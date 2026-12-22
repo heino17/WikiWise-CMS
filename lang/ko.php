@@ -502,6 +502,8 @@ return [
     'search_enabled_hint' => '헤더에 검색창을 표시하고 /search(독일어: /suche)를 활성화합니다. 끄면 둘 다 404를 반환합니다.',
     'appearance_layout_legend' => '페이지 및 사이드바',
     'nav_tools_legend' => '헤더 도구 모음 (공개 사이트)',
+    'nav_tools_auto_open' => '첫 방문 시 열어두기',
+    'nav_tools_auto_open_hint' => '브라우저 저장소가 비어 있을 때 도구 모음의 기본 상태입니다. 끄면 데스크톱에서 접힌 상태로 시작합니다(손잡이는 계속 보입니다). 휴대폰에서는 계속 접힌 상태로 시작합니다.',
     'nav_mode_toggle' => '밝게/어둡게 전환 버튼',
     'nav_mode_toggle_hint' => '도구 모음에 해/달 버튼을 표시합니다. 끄면 버튼이 사라질 뿐 아니라 모드가 기본 모드(첫 방문)로 고정됩니다. 이전 쿠키와 세션, 직접 링크는 효과가 없으며 브라우저가 자동으로 다크 모드로 바꾸지도 않습니다.',
     'nav_palette_toggle' => '색상 팔레트 전환 버튼',

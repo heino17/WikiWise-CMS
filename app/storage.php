@@ -137,6 +137,9 @@ function read_settings(): array
         // Werkzeugleiste im Kopf: Hell/Dunkel, Farbwelt, Fluss und Schlagworte.
         // Alles standardmaessig an, damit bestehende Installationen nach dem
         // Update nichts verlieren. Ohne Fluss sind auch Schlagworte aus.
+        // Werkzeugleiste beim ersten Besuch (leerer Browser-Speicher): am
+        // Desktop offen; das Phone startet weiterhin eingeklappt.
+        'nav_tools_auto_open' => true,
         'nav_mode_toggle' => true,
         'nav_palette_toggle' => true,
         'river_enabled' => true,

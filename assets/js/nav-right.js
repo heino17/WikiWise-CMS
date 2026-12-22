@@ -9,6 +9,8 @@
         return narrow ? 'ww-nav-right-collapsed-narrow' : 'ww-nav-right-collapsed';
     };
 
+    var autoOpen = btn.getAttribute('data-nav-right-auto-open') !== '0';
+
     var syncAria = function () {
         var open = !root.classList.contains('nav-right-collapsed');
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -20,8 +22,12 @@
         try { stored = localStorage.getItem(keyFor(narrow)); } catch (e) {}
         if (narrow) {
             root.classList.toggle('nav-right-collapsed', stored !== '0');
+        } else if (stored === '1') {
+            root.classList.toggle('nav-right-collapsed', true);
+        } else if (stored === '0') {
+            root.classList.toggle('nav-right-collapsed', false);
         } else {
-            root.classList.toggle('nav-right-collapsed', stored === '1');
+            root.classList.toggle('nav-right-collapsed', !autoOpen);
         }
         syncAria();
     };

@@ -502,6 +502,8 @@ return [
     'search_enabled_hint' => 'Shows a search field in the header and the page /search (German: /suche). Without this switch both return 404.',
     'appearance_layout_legend' => 'Page & sidebar',
     'nav_tools_legend' => 'Header toolbar (frontend)',
+    'nav_tools_auto_open' => 'Open on first visit',
+    'nav_tools_auto_open_hint' => 'Default state of the toolbar when browser storage is empty. When off, it starts collapsed on desktop (the handle stays visible). On phones it still starts collapsed.',
     'nav_mode_toggle' => 'Light/dark toggle',
     'nav_mode_toggle_hint' => 'Shows the sun/moon button in the toolbar. When off, the button does not just disappear – the mode is fixed to the default mode (1st visit): old cookies, sessions and direct links have no effect, and the browser does not switch to dark on its own.',
     'nav_palette_toggle' => 'Color palette toggle',
