@@ -116,12 +116,19 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         <div class="settings-appearance-grid">
             <fieldset class="settings-card">
                 <legend><?= e(t('appearance_layout_legend')) ?></legend>
+                <?php
+                $pageWidthValue = max(320, min(2400, (int)($settings['page_width'] ?? 1169)));
+                $siteWidthValue = max($pageWidthValue, max(320, min(3000, (int)($settings['site_width'] ?? 1500))));
+                ?>
+                <label class="settings-card-field" title="<?= e(t('site_width_hint')) ?>"><?= e(t('site_width')) ?>
+                    <input type="number" name="site_width" min="<?= $pageWidthValue ?>" max="3000" step="1" inputmode="numeric" value="<?= $siteWidthValue ?>">
+                </label>
                 <div class="settings-card-fields">
                     <label title="<?= e(t('sidebar_width_hint')) ?>"><?= e(t('sidebar_width')) ?>
                         <input type="number" name="sidebar_width" min="160" max="480" step="10" inputmode="numeric" value="<?= (int)($settings['sidebar_width'] ?? 250) ?>">
                     </label>
                     <label title="<?= e(t('page_width_hint')) ?>"><?= e(t('page_width')) ?>
-                        <input type="number" name="page_width" min="320" max="2400" step="1" inputmode="numeric" value="<?= (int)($settings['page_width'] ?? 1169) ?>">
+                        <input type="number" name="page_width" min="320" max="2400" step="1" inputmode="numeric" value="<?= $pageWidthValue ?>">
                     </label>
                 </div>
                 <label class="switch-label settings-toggle-row">
@@ -1086,6 +1093,31 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         };
         river.addEventListener('change', sync);
         sync();
+    })();
+    </script>
+
+    <script>
+    (function () {
+        var pageWidth = document.querySelector('[name="page_width"]');
+        var siteWidth = document.querySelector('[name="site_width"]');
+        if (!pageWidth || !siteWidth) return;
+        var pageMin = function () {
+            var value = parseInt(pageWidth.value, 10);
+            if (isNaN(value)) value = 320;
+            return Math.max(320, Math.min(2400, value));
+        };
+        var sync = function (raise) {
+            var min = pageMin();
+            siteWidth.min = String(min);
+            if (raise) {
+                var current = parseInt(siteWidth.value, 10);
+                if (isNaN(current) || current < min) siteWidth.value = String(min);
+            }
+        };
+        pageWidth.addEventListener('input', function () { sync(true); });
+        pageWidth.addEventListener('change', function () { sync(true); });
+        siteWidth.addEventListener('change', function () { sync(true); });
+        sync(false);
     })();
     </script>
 </form>

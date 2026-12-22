@@ -11,7 +11,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.en.md`](README_features.en.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.71.2 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.72.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
@@ -108,7 +108,9 @@ Werkzeuge: Suchfeld (optional), Fluss-Ansicht, Hell/Dunkel, Farbwelt, Sprachumsc
 (bei mehreren aktiven Sprachen) und – angemeldet – der Admin-Link. Die Seitenleiste
 zeigt das Sidebar-Menü; angemeldete Admins sehen dort den kompletten Seitenbaum und
 können ihn direkt bearbeiten. Der Footer nimmt das flache Footer-Menü, den
-Copyright-Text und optional den Cookie-Button auf.
+Copyright-Text und optional den Cookie-Button auf. Header, Inhalt und Footer stehen
+in einem Rahmen mit einstellbarer Gesamtbreite (Standard 1500 px), damit das Layout
+auf breiten Fenstern nicht zu weit auseinanderläuft.
 
 Unten rechts erscheint beim Scrollen ein runder Nach-oben-Knopf; sein Rand zeigt den
 Lesefortschritt der Seite. Abschaltbar unter **Einstellungen → Darstellung**.

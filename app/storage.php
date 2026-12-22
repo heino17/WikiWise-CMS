@@ -157,6 +157,8 @@ function read_settings(): array
         'sidebar_width' => 250,
         'sidebar_enabled' => true,
         'page_width' => 1169,
+        // Maximale Gesamtbreite des Frontend-Rahmens (mindestens page_width).
+        'site_width' => 1500,
         'sidebar_auto_open' => true,
         'palette' => 'pergament',
         'dark_mode' => false,

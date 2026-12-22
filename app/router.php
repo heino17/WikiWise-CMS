@@ -2229,6 +2229,10 @@ function handle_admin_settings_save(): void
     // lesbar bleibt und auf keinen Fall breiter als ein sehr grosser Monitor.
     $pageWidth = (int)($_POST['page_width'] ?? $current['page_width'] ?? 1169);
     $settings['page_width'] = max(320, min(2400, $pageWidth));
+    // Gesamtbreite des Frontend-Rahmens; darf nie schmaler als die
+    // Textspalte sein, damit die Artikelbreite erhalten bleibt.
+    $siteWidth = (int)($_POST['site_width'] ?? $current['site_width'] ?? 1500);
+    $settings['site_width'] = max($settings['page_width'], max(320, min(3000, $siteWidth)));
     $palette = trim((string)($_POST['palette'] ?? $current['palette'] ?? 'pergament'));
     if (array_key_exists($palette, available_palettes())) {
         $settings['palette'] = $palette;

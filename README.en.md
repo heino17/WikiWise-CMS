@@ -9,7 +9,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
 > 🛡️ The security model is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.71.2 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.72.0 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ What WikiWise can do
 
@@ -106,7 +106,9 @@ the tools: search field (optional), river view, light/dark, colour palette, lang
 (when multiple languages are active) and – when signed in – the admin link. The sidebar
 shows the sidebar menu; signed-in admins see the complete page tree there and
 can edit it directly. The footer contains the flat footer menu, the
-copyright text and optionally the cookie button.
+copyright text and optionally the cookie button. Header, content and footer sit in a
+frame with an adjustable overall width (default 1500 px), so the layout does not
+spread too far on wide screens.
 
 When scrolling, a round back-to-top button appears at the bottom right; its border shows the
 reading progress of the page. Can be disabled under **Settings → Appearance**.

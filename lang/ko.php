@@ -133,6 +133,8 @@ return [
     'sidebar_width_hint' => '공개 사이트 사이드바 너비(160–480 px)',
     'page_width' => '본문 열 너비(px)',
     'page_width_hint' => '공개 사이트 본문 열 너비(320–2400 px)',
+    'site_width' => '전체 너비(px)',
+    'site_width_hint' => '공개 사이트의 최대 전체 너비(320–3000 px, 본문 열 너비 이상). 헤더, 본문, 푸터가 프레임 안에서 가운데 정렬되며 넓은 화면에서는 좌우에 여백이 남습니다.',
     'sidebar_enabled' => '사이드바 표시',
     'sidebar_auto_open' => '첫 방문 시 열어두기',
     'sidebar_menu_count' => '사이드바 메뉴: %d개 항목',

@@ -133,6 +133,8 @@ return [
     'sidebar_width_hint' => 'Frontend sidebar width in pixels (160–480)',
     'page_width' => 'Content column width (px)',
     'page_width_hint' => 'Frontend content column width in pixels (320–2400)',
+    'site_width' => 'Overall width (px)',
+    'site_width_hint' => 'Maximum overall width of the front end in pixels (320–3000, at least the content column width). Header, content and footer sit centred inside a frame; on wide screens margins remain on the left and right.',
     'sidebar_enabled' => 'Show sidebar',
     'sidebar_auto_open' => 'Open on first visit',
     'sidebar_menu_count' => 'In the sidebar menu: %d entries.',

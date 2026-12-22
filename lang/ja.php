@@ -133,6 +133,8 @@ return [
     'sidebar_width_hint' => '公開サイトのサイドバー幅（160〜480 px）',
     'page_width' => '本文カラム幅（px）',
     'page_width_hint' => '公開サイトの本文カラム幅（320〜2400 px）',
+    'site_width' => '全体幅（px）',
+    'site_width_hint' => '公開サイトの最大全体幅（320〜3000 px、本文カラム幅以上）。ヘッダー、本文、フッターは枠の中で中央に配置され、広い画面では左右に余白が残ります。',
     'sidebar_enabled' => 'サイドバーを表示',
     'sidebar_auto_open' => '初回訪問時に開いておく',
     'sidebar_menu_count' => 'サイドバーメニュー：%d件',

@@ -133,6 +133,8 @@ return [
     'sidebar_width_hint' => 'Largeur de la barre latérale sur le site public en pixels (160–480)',
     'page_width' => 'Largeur colonne de texte (px)',
     'page_width_hint' => 'Largeur de la colonne de texte sur le site public en pixels (320–2400)',
+    'site_width' => 'Largeur totale (px)',
+    'site_width_hint' => 'Largeur totale maximale du site public en pixels (320–3000, au moins la largeur de la colonne de texte). En-tête, contenu et pied de page sont centrés dans un cadre ; sur les grands écrans, des marges restent à gauche et à droite.',
     'sidebar_enabled' => 'Afficher la barre latérale',
     'sidebar_auto_open' => 'Ouverte à la première visite',
     'sidebar_menu_count' => 'Dans le menu latéral : %d entrées.',

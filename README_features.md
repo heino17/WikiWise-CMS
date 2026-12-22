@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.71.2
+- **Version:** 1.72.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -393,6 +393,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 ### Tab „Darstellung“
 | Feld | Wirkung |
 |---|---|
+| **Gesamtbreite (px)** | 320–3000 px, maximale Breite des Frontend-Rahmens um Header, Inhalt und Footer; mindestens so breit wie die Textspalte. Standard: 1500 px. |
 | **Breite Seitenleiste (px)** | 160–480 px, Frontend-Sidebar. |
 | **Breite Textspalte (px)** | 320–2400 px, zentrierte Artikelbreite. |
 | **Header sticky** | Header bleibt beim Scrollen oben; beim Scrollen legt sich ein milchiger „Frost“ über den Header. Auf dem Phone nicht sticky. |
@@ -639,7 +640,7 @@ Die ganze Demo-Funktion lässt sich unter Einstellungen → **Extras** abschalte
 - **Demo-Name:** frei wählbar, vorbelegt mit `wikiwise-demo-<theme>` (ohne Datum, z. B. `wikiwise-demo-editorial`). Der Name wird Dateiname (`<name>.zip`) und steht zusammen mit dem Theme und der Version in der `demo.json`.
 - **Vorschau vor dem Export:** Theme, Seitenzahl, Anzahl und Größe der Uploads sowie die fünf größten Dateien in `data/uploads/` (nicht verwendete sind als solche markiert). Systemseiten wie das Kontaktformular werden nicht exportiert.
 - **Nur verwendete Dateien** (Standard an): Übernommen werden nur Uploads, auf die ein Seiteninhalt oder die Einstellungen (`site_logo`, `bg_light`, `bg_dark`) verweisen – auch Galeriebilder unter `gallery/`. Ohne Häkchen landen alle Dateien aus `data/uploads/` im Archiv.
-- Übernommen werden: Seiten, Menüs, Uploads, **Seitentitel, Slogan und Logo** (inklusive Ausrichtung, Höhe und An/Aus), Theme, Farbwelt, eigene Farben, Hell/Dunkel, Hintergrundbilder samt Deckkraft, Texturen, Sticky-Header, Titel im Inhalt, Breiten von Sidebar und Textspalte, Sidebar-Verhalten sowie die Startseite.
+- Übernommen werden: Seiten, Menüs, Uploads, **Seitentitel, Slogan und Logo** (inklusive Ausrichtung, Höhe und An/Aus), Theme, Farbwelt, eigene Farben, Hell/Dunkel, Hintergrundbilder samt Deckkraft, Texturen, Sticky-Header, Titel im Inhalt, Breiten von Rahmen, Sidebar und Textspalte, Sidebar-Verhalten sowie die Startseite.
 - **Nicht enthalten:** Benutzerkonten, `ratelimit.json`, Offline-Status, Cookie-Hinweis und die Sprachauswahl.
 - Titel und Slogan bleiben UTF-8-sicher – Emoji wie `🐦‍🔥 WikiWise CMS` überstehen Export und Import unbeschadet.
 - Achtung beim Weitergeben: Durchsuchte dennoch alle übernommenen Dateien auf private Inhalte.

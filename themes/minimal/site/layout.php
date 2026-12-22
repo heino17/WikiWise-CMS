@@ -133,10 +133,20 @@ $pageWidth = (int)($settings['page_width'] ?? 1169);
 if ($pageWidth < 320 || $pageWidth > 2400) {
     $pageWidth = 1169;
 }
+// Gesamtbreite des Frontend-Rahmens (Header, Inhalt, Footer). Mindestens
+// so breit wie die Textspalte, damit die Artikelbreite erhalten bleibt.
+$siteWidth = (int)($settings['site_width'] ?? 1500);
+if ($siteWidth < 320 || $siteWidth > 3000) {
+    $siteWidth = 1500;
+}
+if ($siteWidth < $pageWidth) {
+    $siteWidth = $pageWidth;
+}
 $sidebarWidthCss = $sidebarAdmin ? ('calc(' . $sidebarWidth . 'px + 1.45rem)') : ($sidebarWidth . 'px');
 $bodyStyle = trim($customStyle, " ;");
 $bodyStyle .= ($bodyStyle !== '' ? '; ' : '') . '--sidebar-width: ' . $sidebarWidthCss;
 $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
+$bodyStyle .= '; --site-width: ' . $siteWidth . 'px';
 ?>
 <body class="<?= e($bodyClass) ?>" style="<?= e($bodyStyle) ?>">
 <a class="skip-link" href="#main"><?= e(t('skip_to_content')) ?></a>
@@ -156,6 +166,7 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
 <div class="sw-bg-bild" style="background-image: url('<?= e(url('data/uploads/' . $bgImage)) ?>');"></div>
 <div class="sw-bg-schleier" style="opacity: <?= e((string)((100 - $bgOpacity) / 100)) ?>;"></div>
 <?php endif; ?>
+<div class="site-shell">
     <header class="site-header <?= !empty($settings['sticky_header']) ? 'sticky' : '' ?>">
         <div class="container">
             <?php
@@ -354,6 +365,7 @@ $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
             </div>
         </div>
     </footer>
+</div>
     <?php if ($toTopEnabled): ?>
     <button type="button" class="to-top" data-to-top hidden title="<?= e(t('to_top')) ?>" aria-label="<?= e(t('to_top')) ?>">
         <svg class="to-top-ring" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" focusable="false">
@@ -523,9 +535,22 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
     var header = document.querySelector('.site-header');
     if (sidebar && header) {
         var rootStyle = document.documentElement.style;
+        var shell = document.querySelector('.site-shell');
         var syncSidebarTop = function () {
             var top = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
             rootStyle.setProperty('--sidebar-top', top + 'px');
+            if (shell) {
+                var rect = shell.getBoundingClientRect();
+                if (narrowMq.matches) {
+                    rootStyle.setProperty('--site-left', '0px');
+                    rootStyle.setProperty('--site-right', '0px');
+                } else {
+                    var left = Math.max(0, Math.round(rect.left) + 1);
+                    var right = Math.max(0, Math.round(document.documentElement.clientWidth - rect.right) + 1);
+                    rootStyle.setProperty('--site-left', left + 'px');
+                    rootStyle.setProperty('--site-right', right + 'px');
+                }
+            }
         };
         syncSidebarTop();
         window.addEventListener('load', syncSidebarTop);
@@ -533,6 +558,7 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         window.addEventListener('resize', syncSidebarTop);
         if (typeof ResizeObserver === 'function') {
             new ResizeObserver(syncSidebarTop).observe(header);
+            if (shell) new ResizeObserver(syncSidebarTop).observe(shell);
         }
     }
 

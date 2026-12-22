@@ -83,7 +83,7 @@ body.theme-editorial .site-layout {
 }
 body.theme-editorial .site-sidebar {
   left: auto;
-  right: 0;
+  right: var(--site-right, max(0px, calc(50% - (var(--site-width, 1500px) / 2) + 1px)));
 }
 body.theme-editorial .sidebar-toggle {
   left: auto;
@@ -276,6 +276,7 @@ body.theme-editorial .editorial-page .page-content hr {
   body.theme-editorial .brand.brand-logo-right { justify-content: center; }
   body.theme-editorial .site-nav.header-nav .nav-right { margin-left: 0; }
   body.theme-editorial .site-sidebar {
+    right: 0;
     border-radius: 8px 0 0 8px;
     box-shadow: -4px 0 18px rgba(0, 0, 0, .18);
   }

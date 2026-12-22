@@ -133,6 +133,8 @@ return [
     'sidebar_width_hint' => 'Ancho de la barra lateral en el sitio público en píxeles (160–480)',
     'page_width' => 'Ancho de columna de texto (px)',
     'page_width_hint' => 'Ancho de la columna de texto en el sitio público en píxeles (320–2400)',
+    'site_width' => 'Ancho total (px)',
+    'site_width_hint' => 'Ancho total máximo del sitio público en píxeles (320–3000, al menos el ancho de la columna de texto). Cabecera, contenido y pie aparecen centrados dentro de un marco; en pantallas anchas quedan márgenes a la izquierda y a la derecha.',
     'sidebar_enabled' => 'Mostrar barra lateral',
     'sidebar_auto_open' => 'Abierta en la primera visita',
     'sidebar_menu_count' => 'En el menú lateral: %d entradas.',

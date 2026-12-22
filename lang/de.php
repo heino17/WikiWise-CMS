@@ -133,6 +133,8 @@ return [
     'sidebar_width_hint' => 'Breite der Seitenleiste im Frontend in Pixeln (160–480)',
     'page_width' => 'Breite Textspalte (px)',
     'page_width_hint' => 'Breite der Textspalte im Frontend in Pixeln (320–2400)',
+    'site_width' => 'Gesamtbreite (px)',
+    'site_width_hint' => 'Maximale Gesamtbreite des Frontends in Pixeln (320–3000, mindestens die Breite der Textspalte). Header, Inhalt und Fußzeile stehen mittig in einem Rahmen; auf breiten Fenstern bleiben links und rechts Ränder.',
     'sidebar_enabled' => 'Seitenleiste anzeigen',
     'sidebar_auto_open' => 'Beim ersten Besuch geöffnet',
     'sidebar_menu_count' => 'Im Sidebar-Menü: %d Einträge.',

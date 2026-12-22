@@ -11,6 +11,12 @@ html { scroll-padding-top: 5.5rem; }
 html.hat-sticky-header { scroll-padding-top: var(--header-offset, 5.5rem); }
 @media (max-width: 720px) { html { scroll-padding-top: 0; } }
 body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; color: var(--text-primary, #222); background: var(--bg-primary, #f7f7f9); display: flex; flex-direction: column; min-height: 100vh; }
+/* Rahmen um Header, Inhalt und Footer: begrenzt die Gesamtbreite und haelt
+   auf breiten Fenstern links und rechts Abstand. --site-width kommt aus den
+   Layouts (Standard 1500px); auf schmalen Fenstern faellt der Rahmen weg. */
+.site-shell { width: 100%; max-width: var(--site-width, 1500px); margin: 0 auto; display: flex; flex-direction: column; flex: 1 0 auto; min-width: 0; border: 1px solid var(--border-color, #e0d8c8); border-radius: 12px; }
+.site-shell > .site-header { border-top-left-radius: 11px; border-top-right-radius: 11px; }
+.site-shell > .site-footer { border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; }
 a { color: var(--accent-color, #b8860b); }
 a:hover,
 a:focus-visible { color: var(--accent-hover, #9a7209); }
@@ -73,7 +79,7 @@ body.no-sidebar .site-content { margin-left: 0; }
 /* --sidebar-top setzt das Skript auf die gemessene Header-Hoehe. Damit
    beginnt die Sidebar unter dem Header - egal ob er sticky ist, umbricht
    oder beim Scrollen verschwindet. Ohne Skript bleibt der alte 4rem-Wert. */
-.site-sidebar { width: var(--sidebar-width, 250px); max-width: 100%; min-width: 0; background: transparent; border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .75rem; position: fixed; left: 0; top: var(--sidebar-top, 4rem); height: calc(100vh - var(--sidebar-top, 4rem)); max-height: calc(100vh - var(--sidebar-top, 4rem)); transition: width .2s ease; overflow: visible; z-index: 90; }
+.site-sidebar { width: var(--sidebar-width, 250px); max-width: 100%; min-width: 0; background: transparent; border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .75rem; position: fixed; left: var(--site-left, max(0px, calc(50% - (var(--site-width, 1500px) / 2) + 1px))); top: var(--sidebar-top, 4rem); height: calc(100vh - var(--sidebar-top, 4rem)); max-height: calc(100vh - var(--sidebar-top, 4rem)); transition: width .2s ease; overflow: visible; z-index: 90; }
 /* Eingeklappt ist am Desktop eine schmale Kante; auf dem Phone wird daraus
    ein Drawer, der seitlich herausfaehrt (siehe Media Query unten). */
 @media (min-width: 721px) {
@@ -1070,7 +1076,10 @@ body.no-sidebar .site-footer { margin-left: 0; }
   .site-header.sticky { position: static; }
   .site-content { margin-left: 0; }
   .site-footer { margin-left: 0; }
-  .site-sidebar {
+  .site-shell { border: none; border-radius: 0; }
+  .site-shell > .site-header,
+  .site-shell > .site-footer { border-radius: 0; }
+  .site-sidebar { left: 0;
     width: min(var(--sidebar-width, 250px), 86vw);
     max-width: 86vw;
     height: calc(100vh - var(--sidebar-top, 4rem));
@@ -1342,6 +1351,9 @@ body.no-sidebar .site-footer { margin-left: 0; }
   .cookie-flyout,
   .footer-cookie-btn,
   .to-top { display: none !important; }
+  .site-shell { max-width: none; border: none; border-radius: 0; }
+  .site-shell > .site-header,
+  .site-shell > .site-footer { border-radius: 0; }
 }
 
 /* Kontaktformular: eigene Seite mit Formular unter dem Einleitungstext.

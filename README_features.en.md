@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.71.2
+- **Version:** 1.72.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -393,6 +393,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 ### “Appearance” tab
 | Field | Effect |
 |---|---|
+| **Overall width (px)** | 320–3000 px, maximum width of the front-end frame around header, content and footer; at least as wide as the text column. Default: 1500 px. |
 | **Sidebar width (px)** | 160–480 px, front-end sidebar. |
 | **Text column width (px)** | 320–2400 px, centred article width. |
 | **Sticky header** | Header stays at the top while scrolling; while scrolling a milky “frost” settles over the header. Not sticky on phones. |
@@ -639,7 +640,7 @@ The whole demo feature can be turned off under Settings → **Extras** (see sect
 - **Demo name:** freely chosen, pre-filled with `wikiwise-demo-<theme>` (without date, e.g. `wikiwise-demo-editorial`). The name becomes the filename (`<name>.zip`) and is stored together with the theme and version in `demo.json`.
 - **Preview before export:** theme, page count, number and size of uploads as well as the five largest files in `data/uploads/` (unused ones are marked as such). System pages such as the contact form are not exported.
 - **Only used files** (default on): only uploads referenced by page content or the settings (`site_logo`, `bg_light`, `bg_dark`) are included – including gallery images under `gallery/`. Without the checkbox, all files from `data/uploads/` end up in the archive.
-- Included are: pages, menus, uploads, **site title, slogan and logo** (including alignment, height and on/off), theme, colour palette, custom colours, light/dark, background images including opacity, textures, sticky header, title in content, width of sidebar and text column, sidebar behaviour as well as the home page.
+- Included are: pages, menus, uploads, **site title, slogan and logo** (including alignment, height and on/off), theme, colour palette, custom colours, light/dark, background images including opacity, textures, sticky header, title in content, width of the frame, sidebar and text column, sidebar behaviour as well as the home page.
 - **Not included:** user accounts, `ratelimit.json`, offline status, cookie notice and language selection.
 - Titles and slogans remain UTF-8 safe – emoji such as `🐦‍🔥 WikiWise CMS` survive export and import undamaged.
 - Caution when sharing: still check all included files for private content.

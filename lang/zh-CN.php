@@ -133,6 +133,8 @@ return [
     'sidebar_width_hint' => '前台侧边栏宽度（160–480 px）',
     'page_width' => '正文栏宽度（px）',
     'page_width_hint' => '前台正文栏宽度（320–2400 px）',
+    'site_width' => '整体宽度（px）',
+    'site_width_hint' => '前台最大整体宽度（320–3000 px，且不小于正文栏宽度）。页头、内容和页脚居中显示在边框中，宽屏时左右保留边距。',
     'sidebar_enabled' => '显示侧边栏',
     'sidebar_auto_open' => '首次访问时自动展开',
     'sidebar_menu_count' => '侧边栏菜单：%d 项',

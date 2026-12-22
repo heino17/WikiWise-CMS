@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.72.0] – 2026-12-22
+
+### Neu
+
+- **Einstellbare Gesamtbreite des Frontends (`site_width`):** Einstellungen → Darstellung hat ein neues Zahlenfeld „Gesamtbreite (px)“ direkt über den Breiten für Seitenleiste und Textspalte (320–3000 px, Standard 1500 px). Der Wert kann nie unter die Textspaltenbreite fallen; serverseitig wird auf `max(page_width, …)` begrenzt, die Oberfläche zieht das Eingabefeld automatisch mit. Alle vier Site-Themes legen Header, Inhalt und Footer in einen gemeinsamen Rahmen (`<div class="site-shell">`, CSS-Variable `--site-width`) mit 1-px-Rand und abgerundeten Ecken; auf Fenstern bis 720 px und im Druck entfällt der Rahmen. Die feste Seitenleiste richtet sich per Skript an der Rahmenkante aus (`--site-left`/`--site-right`, mit CSS-Fallback) – links in `default`, `docs` und `minimal`, rechts in `editorial`. Die Einstellung wird auch von Demo-Export/Import übernommen. Neue Sprachschlüssel `site_width`/`site_width_hint` in allen acht Sprachen.
+
 ## [1.71.2] – 2026-12-22
 
 ### Dokumentation

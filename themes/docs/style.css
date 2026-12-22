@@ -31,10 +31,10 @@ body.theme-docs .site-layout {
 }
 body.theme-docs .site-sidebar {
   top: var(--sidebar-top, 3.6rem);
-  left: 0;
+  left: var(--site-left, max(0px, calc(50% - (var(--site-width, 1500px) / 2) + 1px)));
   bottom: 0;
   width: var(--sidebar-width, 250px);
-  border-radius: 0;
+  border-radius: 0 0 0 11px;
   border: none;
   border-right: 1px solid var(--border-color, #e0d8c8);
   box-shadow: none;
@@ -276,6 +276,9 @@ body.theme-docs .docs-page .page-content th {
   .docs-toc-list .toc-level-3 a {
     padding-left: 1.15rem;
   }
+}
+@media (max-width: 720px) {
+  body.theme-docs .site-sidebar { left: 0; border-radius: 0 8px 8px 0; }
 }
 @media (max-width: 900px) {
   body.theme-docs .site-content,
