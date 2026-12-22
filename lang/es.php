@@ -1004,4 +1004,6 @@ return [
     'pages_subpages_count' => '%d subpáginas',
     'pages_translations_title' => 'Traducciones: %s',
     'pages_menu_in' => 'En el menú: %s',
+    'readme_sync_github_fallback' => 'No encontrado en la carpeta de instalación – obtenido de GitHub (el estado puede diferir): %s',
+    'readme_sync_status_no_local' => 'Archivo ausente localmente – respaldo de GitHub',
 ];

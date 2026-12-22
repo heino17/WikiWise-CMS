@@ -1004,4 +1004,6 @@ return [
     'pages_subpages_count' => '%d 个子页面',
     'pages_translations_title' => '翻译：%s',
     'pages_menu_in' => '菜单位置：%s',
+    'readme_sync_github_fallback' => '安装目录中未找到 – 已从 GitHub 获取（状态可能不同）：%s',
+    'readme_sync_status_no_local' => '本地缺少文件 – GitHub 回退',
 ];

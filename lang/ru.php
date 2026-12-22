@@ -1002,4 +1002,6 @@ return [
     'pages_subpages_count' => 'Подстраниц: %d',
     'pages_translations_title' => 'Переводы: %s',
     'pages_menu_in' => 'В меню: %s',
+    'readme_sync_github_fallback' => 'Не найдено в папке установки – взято с GitHub (состояние может отличаться): %s',
+    'readme_sync_status_no_local' => 'Файл отсутствует локально – резерв GitHub',
 ];

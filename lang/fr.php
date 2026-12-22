@@ -1004,4 +1004,6 @@ return [
     'pages_subpages_count' => '%d sous-pages',
     'pages_translations_title' => 'Traductions : %s',
     'pages_menu_in' => 'Dans le menu : %s',
+    'readme_sync_github_fallback' => 'Introuvable dans le dossier d’installation – récupéré depuis GitHub (l’état peut différer) : %s',
+    'readme_sync_status_no_local' => 'Fichier absent localement – repli GitHub',
 ];

@@ -3429,6 +3429,10 @@ function handle_admin_demo_readme_sync(): void
     if ($missing !== []) {
         flash('error', sprintf(t('readme_sync_missing'), implode(', ', $missing)));
     }
+    $githubFiles = array_values(array_unique((array)($result['github'] ?? [])));
+    if ($githubFiles !== []) {
+        flash('error', sprintf(t('readme_sync_github_fallback'), implode(', ', $githubFiles)));
+    }
     redirect(url('admin/backups'));
 }
 

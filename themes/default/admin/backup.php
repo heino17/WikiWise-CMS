@@ -140,14 +140,17 @@ $readmeSync = is_array($readme_sync ?? null) ? $readme_sync : (demo_feature_enab
         <span class="backup-readme-states">
             <?php foreach ($readmeSync as $item): ?>
                 <?php
+                $hasLocal = !empty($item['local_exists']);
                 $hasSource = !empty($item['source_exists']);
                 $hasPage = !empty($item['page_exists']);
-                $isCurrent = $hasSource && $hasPage && !empty($item['up_to_date']);
+                $isCurrent = $hasLocal && $hasSource && $hasPage && !empty($item['up_to_date']);
                 $stateKey = !$hasSource
                     ? 'readme_sync_status_no_file'
-                    : (!$hasPage
-                        ? 'readme_sync_status_no_page'
-                        : ($isCurrent ? 'readme_sync_status_current' : 'readme_sync_status_stale'));
+                    : (!$hasLocal
+                        ? 'readme_sync_status_no_local'
+                        : (!$hasPage
+                            ? 'readme_sync_status_no_page'
+                            : ($isCurrent ? 'readme_sync_status_current' : 'readme_sync_status_stale')));
                 ?>
                 <span class="backup-readme-state<?= $isCurrent ? ' is-ok' : ' is-stale' ?>"><?= e((string)$item['file']) ?> → <?= e((string)$item['slug']) ?>: <?= e(t($stateKey)) ?></span>
             <?php endforeach; ?>

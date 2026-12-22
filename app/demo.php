@@ -650,6 +650,7 @@ function demo_readme_sync_status(): array
         $out[] = [
             'slug' => $slug,
             'file' => $file,
+            'local_exists' => $path !== null,
             'source_exists' => $path !== null || $remote,
             'page_exists' => $page !== null,
             'up_to_date' => $upToDate,
@@ -673,6 +674,7 @@ function demo_readme_sync(): array
         'unchanged' => [],
         'missing' => [],
         'errors' => [],
+        'github' => [],
     ];
     $pages = read_pages();
     $settings = read_settings();
@@ -693,10 +695,16 @@ function demo_readme_sync(): array
         $file = demo_readme_target_file($target);
         $targetLang = is_array($target) ? trim((string)($target['lang'] ?? '')) : '';
         $lang = $targetLang !== '' ? $targetLang : $defaultLang;
-        $html = demo_readme_source_html($file);
+        $source = null;
+        $html = demo_readme_source_html($file, $source);
         if ($html === null) {
             $result['missing'][] = $file;
             continue;
+        }
+        if ($source === 'github') {
+            // Ohne Datei im Installationsordner kommt der Inhalt von GitHub;
+            // der dortige Stand kann aelter sein als erwartet.
+            $result['github'][] = $file;
         }
 
         $key = null;

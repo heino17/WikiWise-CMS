@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.70.4] – 2026-12-22
+
+### Geändert
+
+- **README-Abgleich meldet GitHub-Rückfall:** Fehlt eine README-Datei im Installationsordner und wird von GitHub geholt, vermerkt `demo_readme_sync()` sie unter `github`, der Handler zeigt dazu einen Hinweis („Nicht im Installationsordner gefunden – von GitHub geholt (Stand kann abweichen): …“) auch wenn der Seiteninhalt unverändert bleibt, und die Zustandszeile auf `/admin/backups` zeigt „Datei fehlt lokal – GitHub-Rückfall“ statt „aktuell“ (`local_exists` in `demo_readme_sync_status()`, Template `backup.php`). Zwei neue Sprachschlüssel `readme_sync_github_fallback`/`readme_sync_status_no_local` in allen 8 Sprachen, Doku ergänzt.
+
 ## [1.70.3] – 2026-12-22
 
 ### Behoben

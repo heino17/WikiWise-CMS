@@ -1004,4 +1004,6 @@ return [
     'pages_subpages_count' => '%d subpages',
     'pages_translations_title' => 'Translations: %s',
     'pages_menu_in' => 'In menu: %s',
+    'readme_sync_github_fallback' => 'Not found in the installation folder – fetched from GitHub (may be outdated): %s',
+    'readme_sync_status_no_local' => 'File missing locally – GitHub fallback',
 ];

@@ -1004,4 +1004,6 @@ return [
     'pages_subpages_count' => '하위 페이지 %d개',
     'pages_translations_title' => '번역: %s',
     'pages_menu_in' => '메뉴 위치: %s',
+    'readme_sync_github_fallback' => '설치 폴더에 없음 – GitHub에서 가져옴(상태가 다를 수 있음): %s',
+    'readme_sync_status_no_local' => '로컬에 파일 없음 – GitHub 대체',
 ];

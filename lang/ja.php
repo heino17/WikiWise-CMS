@@ -1004,4 +1004,6 @@ return [
     'pages_subpages_count' => 'サブページ %d 件',
     'pages_translations_title' => '翻訳：%s',
     'pages_menu_in' => 'メニュー内：%s',
+    'readme_sync_github_fallback' => 'インストールフォルダーに見つからず – GitHub から取得（内容が異なる場合があります）：%s',
+    'readme_sync_status_no_local' => 'ローカルにファイルなし – GitHub フォールバック',
 ];
