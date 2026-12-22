@@ -1359,7 +1359,7 @@ body.no-sidebar .site-footer { margin-left: 0; }
 /* Kontaktformular: eigene Seite mit Formular unter dem Einleitungstext.
    Die Farben kommen aus der Palette, damit hell/dunkel und eigene Welten
    ohne Zusatzarbeit passen. */
-.ww-contact-form { margin: 1.25rem 0 0; max-width: 46rem; }
+.ww-contact-form { margin: 1.25rem auto 0; max-width: 46rem; }
 .ww-contact-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; }
 .ww-contact-field { margin: 0 0 1rem; display: flex; flex-direction: column; gap: .3rem; }
 .ww-contact-field > label { font-weight: 600; font-size: .95rem; }

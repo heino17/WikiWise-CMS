@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.74.2] – 2026-12-22
+
+### Behoben
+
+- **Kontaktformular zentriert:** `.ww-contact-form` nutzt jetzt `margin: 1.25rem auto 0`, damit das Formular in der breiteren Textspalte mittig steht statt links anliegend.
+
 ## [1.74.1] – 2026-12-22
 
 ### Geändert
