@@ -569,6 +569,8 @@ return [
     'copy_from_palette' => '从配色方案复制',
     'reset_custom' => '重置',
     'custom_palette_hint' => '自定义配色基于所选模板构建。点击“从配色方案复制”可导入浅色/深色两套配色，微调后点击“保存”即可生效。',
+    'custom_transparent_toggle' => '将此字段设为透明',
+    'custom_transparent_hint' => '勾选颜色字段旁的复选框可将该颜色设为透明（例如不显示线条的边框）。',
     'palette_preview_hint' => '选择后会立即预览，点击“保存”以应用。该设置为新访客的默认值；前台的 🎨 切换按钮仅对当前浏览器生效。浅色/深色切换位于后台侧边栏底部。',
     'bg_image_section' => '背景图片（data/uploads 中的文件名）',
     'bg_filename_label' => '文件名',

@@ -286,15 +286,23 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 <button type="button" id="copy_palette"><?= e(t('copy_from_palette')) ?></button>
                 <button type="button" id="reset_custom"><?= e(t('reset_custom')) ?></button>
             </div>
-            <p class="hint"><?= e(t('custom_palette_hint')) ?></p>
+            <p class="hint"><?= e(t('custom_palette_hint')) ?> <?= e(t('custom_transparent_hint')) ?></p>
             <?php foreach (['custom_light' => t('light'), 'custom_dark' => t('dark')] as $group => $label): ?>
                 <fieldset>
                     <legend><?= e($label) ?></legend>
                     <?php foreach (custom_color_keys() as $key => $name): ?>
                         <?php $value = custom_color_value($settings, $group, $key); ?>
-                        <label><?= e($name) ?>
-                            <input type="color" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($value !== '' ? $value : '#888888') ?>" data-override="<?= $value !== '' ? '1' : '0' ?>">
-                        </label>
+                        <?php $isTransparent = ($value === 'transparent'); ?>
+                        <?php $hasColor = ($value !== '' && !$isTransparent); ?>
+                        <div class="custom-color-item">
+                            <label class="custom-color-name" for="cc_<?= e($group) ?>_<?= e($key) ?>"><?= e($name) ?></label>
+                            <div class="custom-color-controls">
+                                <input type="color" id="cc_<?= e($group) ?>_<?= e($key) ?>" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($hasColor ? $value : '#888888') ?>" data-override="<?= $hasColor ? '1' : '0' ?>" class="<?= $isTransparent ? 'is-transparent' : '' ?>">
+                                <label class="custom-color-transparent" title="<?= e(t('custom_transparent_toggle')) ?>">
+                                    <input type="checkbox" name="<?= e($group) ?>_transparent[<?= e($key) ?>]" value="1" <?= $isTransparent ? 'checked' : '' ?> aria-label="<?= e(t('custom_transparent_toggle') . ' – ' . $name) ?>" data-transparent-group="<?= e($group) ?>" data-transparent-key="<?= e($key) ?>">
+                                </label>
+                            </div>
+                        </div>
                     <?php endforeach; ?>
                 </fieldset>
             <?php endforeach; ?>
@@ -897,6 +905,16 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         var darkText = <?= json_encode(t('dark'), $jsonFlags) ?>;
         var info = document.querySelector('.admin-theme-info');
         var inputs = Array.prototype.slice.call(document.querySelectorAll('input[type="color"][name^="custom_"]'));
+        var transparentBoxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"][data-transparent-group]'));
+
+        function parseName(name) {
+            var match = name.match(/^custom_(light|dark)\[([a-z_]+)\]$/);
+            return match ? { mode: match[1], key: match[2] } : null;
+        }
+
+        function boxFor(mode, key) {
+            return document.querySelector('input[type="checkbox"][data-transparent-group="' + mode + '"][data-transparent-key="' + key + '"]');
+        }
         var baseClasses = document.body.className.split(/\s+/).filter(function (c) {
             return c && c.indexOf('pal-') !== 0 && c !== 'custom-palette';
         });
@@ -935,17 +953,27 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         }
 
         // Felder ohne eigene Farbe zeigen den Wert der gerade aktiven Vorlage.
+        // Eine inline gesetzte eigene Farbe (auch 'transparent') wird beim Lesen
+        // kurz entfernt, damit wirklich die Vorlage sichtbar wird.
         function syncInputsFromBase() {
             inputs.forEach(function (input) {
                 if (input.getAttribute('data-override') === '1') return;
-                var match = input.name.match(/^custom_(light|dark)\[([a-z_]+)\]$/);
+                var match = parseName(input.name);
                 if (!match) return;
                 var storedClass = document.body.className;
-                var wantedDark = match[1] === 'dark';
+                var wantedDark = match.mode === 'dark';
                 if (wantedDark !== dark) {
                     document.body.classList.toggle('dark-mode', wantedDark);
                 }
-                var value = computedHex(match[2]);
+                var prop = varName(match.key);
+                var storedValue = document.body.style.getPropertyValue(prop);
+                if (storedValue !== '') {
+                    document.body.style.removeProperty(prop);
+                }
+                var value = computedHex(match.key);
+                if (storedValue !== '') {
+                    document.body.style.setProperty(prop, storedValue);
+                }
                 if (wantedDark !== dark) {
                     document.body.className = storedClass;
                 }
@@ -1014,10 +1042,13 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
 
         function fillInputs(values) {
             inputs.forEach(function (input) {
-                var match = input.name.match(/^custom_(light|dark)\[([a-z_]+)\]$/);
-                if (!match || !values[match[1]] || !values[match[1]][match[2]]) return;
-                input.value = values[match[1]][match[2]];
+                var match = parseName(input.name);
+                if (!match || !values[match.mode] || !values[match.mode][match.key]) return;
+                input.value = values[match.mode][match.key];
                 input.setAttribute('data-override', '1');
+                input.classList.remove('is-transparent');
+                var box = boxFor(match.mode, match.key);
+                if (box) box.checked = false;
             });
         }
 
@@ -1035,7 +1066,11 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         if (resetButton) {
             resetButton.addEventListener('click', function () {
                 custom = { light: {}, dark: {} };
-                inputs.forEach(function (input) { input.setAttribute('data-override', '0'); });
+                inputs.forEach(function (input) {
+                    input.setAttribute('data-override', '0');
+                    input.classList.remove('is-transparent');
+                });
+                transparentBoxes.forEach(function (box) { box.checked = false; });
                 apply('eigene');
             });
         }
@@ -1053,12 +1088,44 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         // Farb-Aenderungen in "Eigene" sofort anzeigen.
         inputs.forEach(function (input) {
             input.addEventListener('input', function () {
-                if (select.value !== 'eigene') return;
-                var match = input.name.match(/^custom_(light|dark)\[([a-z_]+)\]$/);
-                if (!match || (match[1] === 'dark') !== dark) return;
-                custom[match[1]][match[2]] = input.value;
+                var match = parseName(input.name);
+                if (!match) return;
+                var box = boxFor(match.mode, match.key);
+                if (box && box.checked) {
+                    box.checked = false;
+                    input.classList.remove('is-transparent');
+                }
+                if (!custom[match.mode]) custom[match.mode] = {};
+                custom[match.mode][match.key] = input.value;
                 input.setAttribute('data-override', '1');
-                document.body.style.setProperty(varName(match[2]), input.value);
+                if (select.value === 'eigene' && ((match.mode === 'dark') === dark)) {
+                    document.body.style.setProperty(varName(match.key), input.value);
+                }
+            });
+        });
+
+        // Haekchen neben einem Farbfeld setzt die Farbe auf transparent.
+        transparentBoxes.forEach(function (box) {
+            var mode = box.getAttribute('data-transparent-group');
+            var key = box.getAttribute('data-transparent-key');
+            var input = document.getElementById('cc_' + mode + '_' + key);
+            if (!input) return;
+            box.addEventListener('change', function () {
+                if (!custom[mode]) custom[mode] = {};
+                if (box.checked) {
+                    custom[mode][key] = 'transparent';
+                    input.setAttribute('data-override', '0');
+                    input.classList.add('is-transparent');
+                    syncInputsFromBase();
+                } else {
+                    syncInputsFromBase();
+                    input.setAttribute('data-override', '1');
+                    input.classList.remove('is-transparent');
+                    custom[mode][key] = input.value;
+                }
+                if (select.value === 'eigene' && ((mode === 'dark') === dark)) {
+                    document.body.style.setProperty(varName(key), custom[mode][key]);
+                }
             });
         });
 

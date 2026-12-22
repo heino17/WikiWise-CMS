@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.74.2
+- **Version:** 1.75.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -416,7 +416,8 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
   - template from a built-in palette,
   - “Take from palette” copies all colours of both modes,
   - “Reset” clears the overrides,
-  - per mode (light/dark) 17 colours: surfaces (background, secondary surface, hover, active), border, texts (text, secondary text, muted text), accent (accent, hover, accent text), states (danger, hover, success), code surface, table header and blockquote line; the fields are arranged in a grid.
+  - per mode (light/dark) 17 colours: surfaces (background, secondary surface, hover, active), border, texts (text, secondary text, muted text), accent (accent, hover, accent text), states (danger, hover, success), code surface, table header and blockquote line; the fields are arranged in a grid,
+  - every colour field has a small checkbox for **transparent** (tooltip; hint above the list): `transparent` is stored and output as a CSS variable (e.g. `--border-color: transparent`).
 - **Background image:** one card per light/dark (light left, dark right; stacked on narrow windows) with filename from `data/uploads`, upload, preview and opacity 0–100 % (veil).
 - **Surface textures:** hatching in the header, dot grid in content & sidebar (follow colour palette and mode).
 - Changes are shown **immediately as a preview** in the form; permanently only after “Save”.

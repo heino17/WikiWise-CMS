@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.74.2
+- **Version:** 1.75.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -416,7 +416,8 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
   - Vorlage aus einer eingebauten Welt,
   - „Aus Welt übernehmen“ kopiert alle Farben beider Modi,
   - „Zurücksetzen“ leert die Overrides,
-  - je Modus (Hell/Dunkel) 17 Farben: Flächen (Hintergrund, Sekundärfläche, Hover, Aktiv), Rahmen, Texte (Text, Sekundärtext, gedämpfter Text), Akzent (Akzent, Hover, Akzent-Text), Zustände (Gefahr, Hover, Erfolg), Code-Fläche, Tabellenkopf und Zitatlinie; die Felder stehen als Raster nebeneinander.
+  - je Modus (Hell/Dunkel) 17 Farben: Flächen (Hintergrund, Sekundärfläche, Hover, Aktiv), Rahmen, Texte (Text, Sekundärtext, gedämpfter Text), Akzent (Akzent, Hover, Akzent-Text), Zustände (Gefahr, Hover, Erfolg), Code-Fläche, Tabellenkopf und Zitatlinie; die Felder stehen als Raster nebeneinander,
+  - jedes Farbfeld hat ein kleines Kästchen für **transparent** (Tooltip; Hinweis über der Liste): gespeichert wird `transparent` und als CSS-Variable ausgegeben (z. B. `--border-color: transparent`).
 - **Hintergrundbild:** je Hell/Dunkel eine eigene Karte (Hell links, Dunkel rechts; auf schmalen Fenstern untereinander) mit Dateiname aus `data/uploads`, Upload, Vorschau und Deckkraft 0–100 % (Schleier).
 - **Oberflächen-Texturen:** Schraffur im Header, Punktraster in Inhalt & Sidebar (folgen der Farbwelt und dem Modus).
 - Änderungen werden im Formular **sofort als Vorschau** angezeigt; dauerhaft erst mit „Speichern“.

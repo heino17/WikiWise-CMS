@@ -3038,17 +3038,45 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     gap: .45rem .9rem;
 }
 .custom-colors fieldset legend { grid-column: 1 / -1; }
-.custom-colors fieldset label {
+.custom-colors fieldset .custom-color-item {
     display: flex;
     flex-direction: column;
     gap: .2rem;
-    margin: 0;
     min-width: 0;
+}
+.custom-colors fieldset .custom-color-name {
     font-size: .85rem;
     color: var(--text-secondary, #6b5744);
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.custom-colors fieldset .custom-color-controls {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
 }
 .custom-colors fieldset input[type="color"] {
-    width: 100%;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
     height: 2rem;
     cursor: pointer;
+}
+.custom-colors fieldset input[type="color"].is-transparent { opacity: .35; }
+.custom-colors fieldset .custom-color-transparent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    margin: 0;
+    cursor: pointer;
+}
+.custom-colors fieldset .custom-color-transparent input[type="checkbox"] {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--accent-color, #b8860b);
 }

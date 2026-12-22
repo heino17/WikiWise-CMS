@@ -1361,6 +1361,7 @@ function custom_color_value(array $settings, string $group, string $key): string
 {
     $value = strtolower(trim((string)($settings[$group][$key] ?? '')));
     // #888888 war der Platzhalter der alten Farbfelder und gilt als nicht gesetzt.
+    // 'transparent' ist ein gueltiger Wert und bleibt erhalten.
     return ($value === '' || $value === '#888888') ? '' : $value;
 }
 

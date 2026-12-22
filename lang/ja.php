@@ -569,6 +569,8 @@ return [
     'copy_from_palette' => 'テーマからコピー',
     'reset_custom' => 'リセット',
     'custom_palette_hint' => 'カスタム配色は選択したテンプレートをベースにします。「テーマからコピー」で両モードの全色を取り込み、個別に微調整して「保存」できます。',
+    'custom_transparent_toggle' => 'この項目を透明にする',
+    'custom_transparent_hint' => '色フィールドの横のチェックボックスで、その色を透明にできます（例：線のない枠）。',
     'palette_preview_hint' => '選択内容は即座にプレビュー表示されます。「保存」で確定します。新規訪問者の標準設定となり、公開サイトの🎨切替はこのブラウザ内のみ反映されます。ライト/ダーク切替は管理サイドバー下部にあります。',
     'bg_image_section' => '背景画像（data/uploads 内のファイル名）',
     'bg_filename_label' => 'ファイル名',

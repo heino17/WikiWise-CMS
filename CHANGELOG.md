@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.75.0] – 2026-12-22
+
+### Neu
+
+- **Eigene Farben: transparent je Feld:** Unter Einstellungen → Farben / Hintergrund hat jedes Farbfeld der eigenen Farben (Hell und Dunkel) ein kleines Kästchen, das die Farbe auf `transparent` setzt – mit Tooltip statt sichtbarer Beschriftung und einem Hinweis im Absatz über der Liste. `transparent` wird in `settings.json` gespeichert (Router prüft zusätzlich das Kästchen) und als CSS-Variable ausgegeben (z. B. `--border-color: transparent`); das Farbfeld wird währenddessen ausgegraut, eine Farbwahl hebt das Kästchen wieder auf. „Aus Welt übernehmen“ und „Zurücksetzen“ setzen die Kästchen zurück. Zwei neue Sprachschlüssel `custom_transparent_toggle`/`custom_transparent_hint` in allen 8 Sprachen.
+
 ## [1.74.2] – 2026-12-22
 
 ### Behoben

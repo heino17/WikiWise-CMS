@@ -2246,15 +2246,25 @@ function handle_admin_settings_save(): void
     foreach (['custom_light', 'custom_dark'] as $group) {
         $out = [];
         $posted = $_POST[$group] ?? [];
-        if (is_array($posted)) {
-            foreach ($posted as $key => $val) {
-                $key = (string)$key;
-                $val = trim((string)$val);
-                if (array_key_exists($key, custom_color_keys())
-                    && preg_match('/^#[0-9a-fA-F]{6}$/', $val)
-                    && strtolower($val) !== '#888888') {
-                    $out[$key] = $val;
-                }
+        $postedTransparent = $_POST[$group . '_transparent'] ?? [];
+        if (!is_array($posted)) {
+            $posted = [];
+        }
+        if (!is_array($postedTransparent)) {
+            $postedTransparent = [];
+        }
+        foreach (array_keys(custom_color_keys()) as $key) {
+            if (!empty($postedTransparent[$key])) {
+                $out[$key] = 'transparent';
+                continue;
+            }
+            if (!array_key_exists($key, $posted)) {
+                continue;
+            }
+            $val = trim((string)$posted[$key]);
+            if (preg_match('/^#[0-9a-fA-F]{6}$/', $val)
+                && strtolower($val) !== '#888888') {
+                $out[$key] = $val;
             }
         }
         $settings[$group] = $out;

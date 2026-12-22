@@ -569,6 +569,8 @@ return [
     'copy_from_palette' => 'Copier depuis une palette',
     'reset_custom' => 'Réinitialiser',
     'custom_palette_hint' => 'Votre palette personnalisée part du modèle choisi. « Copier depuis une palette » remplit toutes les couleurs des deux modes ; vous pouvez ensuite les ajuster une par une puis cliquer sur « Enregistrer ».',
+    'custom_transparent_toggle' => 'Utiliser « transparent » pour ce champ',
+    'custom_transparent_hint' => 'La case à côté d’un champ de couleur rend cette couleur transparente (par ex. une bordure sans trait).',
     'palette_preview_hint' => 'La sélection s’affiche aussitôt en aperçu ; cliquez sur « Enregistrer » pour l’appliquer durablement. C’est la valeur par défaut pour les nouveaux visiteurs ; le sélecteur 🎨 du site ne modifie que ce navigateur localement. Le bouton clair/sombre se trouve en bas de la barre latérale de l’administration.',
     'bg_image_section' => 'Image d’arrière-plan (nom de fichier dans data/uploads)',
     'bg_filename_label' => 'Nom du fichier',

@@ -569,6 +569,8 @@ return [
     'copy_from_palette' => '팔레트에서 복사',
     'reset_custom' => '초기화',
     'custom_palette_hint' => '사용자 지정 색상은 선택한 템플릿을 바탕으로 합니다. 「팔레트에서 복사」로 두 모드의 모든 색상을 가져온 뒤 개별 조정하고 「저장」할 수 있습니다.',
+    'custom_transparent_toggle' => '이 항목을 투명하게 사용',
+    'custom_transparent_hint' => '색상 필드 옆의 체크박스를 선택하면 해당 색상이 투명해집니다(예: 선 없는 테두리).',
     'palette_preview_hint' => '선택 내용은 즉시 미리보기로 반영됩니다. 「저장」을 눌러 확정하세요. 신규 방문자의 기본값으로 적용되며 공개 사이트의 🎨 전환 버튼은 현재 브라우저에만 적용됩니다. 라이트/다크 전환은 관리자 사이드바 하단에 있습니다.',
     'bg_image_section' => '배경 이미지(data/uploads 내 파일명)',
     'bg_filename_label' => '파일명',

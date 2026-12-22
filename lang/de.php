@@ -569,6 +569,8 @@ return [
     'copy_from_palette' => 'Aus Welt übernehmen',
     'reset_custom' => 'Zurücksetzen',
     'custom_palette_hint' => 'Die eigene Welt startet mit der gewählten Vorlage. „Aus Welt übernehmen“ kopiert alle Farben beider Modi in die Felder; danach kannst du sie einzeln anpassen. Mit „Speichern“ dauerhaft übernehmen.',
+    'custom_transparent_toggle' => 'Für dieses Feld transparent verwenden',
+    'custom_transparent_hint' => 'Das Kästchen neben einem Farbfeld setzt diese Farbe auf transparent (z. B. Rahmen ohne Linie).',
     'palette_preview_hint' => 'Die Auswahl wird sofort als Vorschau angezeigt; mit „Speichern“ dauerhaft übernehmen. Sie ist der Standard für neue Besucher; der 🎨-Umschalter im Frontend wechselt nur lokal in diesem Browser. Der Hell-/Dunkel-Umschalter steht unten in der Admin-Sidebar.',
     'bg_image_section' => 'Hintergrundbild (Dateiname aus data/uploads)',
     'bg_filename_label' => 'Dateiname',
