@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.71.0] – 2026-12-22
+
+### Neu
+
+- **Fehlende README-Dateien werden im Installationsordner gespeichert:** `demo_readme_source_html()` in `app/demo.php` legt eine von GitHub geholte Datei (`README.md`, `README_features.md`, `README.en.md`, `README_features.en.md`) als Kopie in den Installationsordner, wenn sie dort fehlt und der Ordner beschreibbar ist (`$savedLocal`). `demo_readme_sync()` meldet das unter `saved` bzw. `save_failed`; `handle_admin_demo_readme_sync()` zeigt „Fehlende README-Dateien im Installationsordner gespeichert: …“ als Erfolg und bei fehlenden Schreibrechten einen Fehlerhinweis. Zwei neue Sprachschlüssel `readme_sync_saved_local`/`readme_sync_save_failed` in allen 8 Sprachen, Doku ergänzt.
+
 ## [1.70.4] – 2026-12-22
 
 ### Geändert

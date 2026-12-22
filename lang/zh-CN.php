@@ -1006,4 +1006,6 @@ return [
     'pages_menu_in' => '菜单位置：%s',
     'readme_sync_github_fallback' => '安装目录中未找到 – 已从 GitHub 获取（状态可能不同）：%s',
     'readme_sync_status_no_local' => '本地缺少文件 – GitHub 回退',
+    'readme_sync_saved_local' => '缺失的 README 文件已保存到安装目录：%s',
+    'readme_sync_save_failed' => '无法将 README 文件保存到安装目录（没有写入权限）：%s',
 ];

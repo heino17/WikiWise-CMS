@@ -3433,6 +3433,14 @@ function handle_admin_demo_readme_sync(): void
     if ($githubFiles !== []) {
         flash('error', sprintf(t('readme_sync_github_fallback'), implode(', ', $githubFiles)));
     }
+    $savedFiles = array_values(array_unique((array)($result['saved'] ?? [])));
+    if ($savedFiles !== []) {
+        flash('success', sprintf(t('readme_sync_saved_local'), implode(', ', $savedFiles)));
+    }
+    $saveFailed = array_values(array_unique((array)($result['save_failed'] ?? [])));
+    if ($saveFailed !== []) {
+        flash('error', sprintf(t('readme_sync_save_failed'), implode(', ', $saveFailed)));
+    }
     redirect(url('admin/backups'));
 }
 

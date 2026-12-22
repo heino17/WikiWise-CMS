@@ -575,11 +575,14 @@ function demo_readme_rewrite_links(string $html, ?array $pages = null): string
  * README-Markdown in HTML wandeln; NULL bei fehlender/unlesbarer Datei.
  * Zuerst wird die Datei im Installationsordner genommen (dort liegt sie
  * nach jedem Deploy auf dem aktuellen Stand), nur wenn sie fehlt, wird
- * GitHub abgefragt. $source enthaelt danach 'local' oder 'github'.
+ * GitHub abgefragt und die Datei – wenn der Ordner beschreibbar ist – gleich
+ * im Installationsordner abgelegt. $source enthaelt danach 'local' oder
+ * 'github', $savedLocal meldet, ob die Datei neu geschrieben wurde.
  */
-function demo_readme_source_html(string $file, ?string &$source = null): ?string
+function demo_readme_source_html(string $file, ?string &$source = null, ?bool &$savedLocal = null): ?string
 {
     $source = null;
+    $savedLocal = false;
     $limit = 2 * 1024 * 1024;
     $raw = null;
     $path = demo_readme_source_path($file);
@@ -596,6 +599,13 @@ function demo_readme_source_html(string $file, ?string &$source = null): ?string
             return null;
         }
         $source = 'github';
+        $target = ROOT . '/' . basename($file);
+        if (!is_file($target)) {
+            $written = @file_put_contents($target, $raw, LOCK_EX);
+            if ($written === strlen($raw)) {
+                $savedLocal = true;
+            }
+        }
     }
     $text = ww_markdown_normalize_text($raw);
     if ($text === null || strpos($text, "\0") !== false) {
@@ -675,6 +685,8 @@ function demo_readme_sync(): array
         'missing' => [],
         'errors' => [],
         'github' => [],
+        'saved' => [],
+        'save_failed' => [],
     ];
     $pages = read_pages();
     $settings = read_settings();
@@ -696,7 +708,8 @@ function demo_readme_sync(): array
         $targetLang = is_array($target) ? trim((string)($target['lang'] ?? '')) : '';
         $lang = $targetLang !== '' ? $targetLang : $defaultLang;
         $source = null;
-        $html = demo_readme_source_html($file, $source);
+        $savedLocal = false;
+        $html = demo_readme_source_html($file, $source, $savedLocal);
         if ($html === null) {
             $result['missing'][] = $file;
             continue;
@@ -705,6 +718,11 @@ function demo_readme_sync(): array
             // Ohne Datei im Installationsordner kommt der Inhalt von GitHub;
             // der dortige Stand kann aelter sein als erwartet.
             $result['github'][] = $file;
+            if ($savedLocal) {
+                $result['saved'][] = $file;
+            } elseif (!is_file(ROOT . '/' . basename($file))) {
+                $result['save_failed'][] = $file;
+            }
         }
 
         $key = null;

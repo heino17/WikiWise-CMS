@@ -1004,4 +1004,6 @@ return [
     'pages_menu_in' => 'В меню: %s',
     'readme_sync_github_fallback' => 'Не найдено в папке установки – взято с GitHub (состояние может отличаться): %s',
     'readme_sync_status_no_local' => 'Файл отсутствует локально – резерв GitHub',
+    'readme_sync_saved_local' => 'Отсутствующие файлы README сохранены в папке установки: %s',
+    'readme_sync_save_failed' => 'Не удалось сохранить файлы README в папке установки (нет прав на запись): %s',
 ];
