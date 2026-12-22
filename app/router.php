@@ -3433,13 +3433,17 @@ function handle_admin_demo_readme_sync(): void
     if ($githubFiles !== []) {
         flash('error', sprintf(t('readme_sync_github_fallback'), implode(', ', $githubFiles)));
     }
-    $savedFiles = array_values(array_unique((array)($result['saved'] ?? [])));
-    if ($savedFiles !== []) {
-        flash('success', sprintf(t('readme_sync_saved_local'), implode(', ', $savedFiles)));
+    $cacheFallback = array_values(array_unique((array)($result['cache_fallback'] ?? [])));
+    if ($cacheFallback !== []) {
+        flash('error', sprintf(t('readme_sync_cache_fallback'), implode(', ', $cacheFallback)));
     }
-    $saveFailed = array_values(array_unique((array)($result['save_failed'] ?? [])));
-    if ($saveFailed !== []) {
-        flash('error', sprintf(t('readme_sync_save_failed'), implode(', ', $saveFailed)));
+    $cachedFiles = array_values(array_unique((array)($result['cached'] ?? [])));
+    if ($cachedFiles !== []) {
+        flash('success', sprintf(t('readme_sync_saved_cache'), implode(', ', $cachedFiles)));
+    }
+    $cacheFailed = array_values(array_unique((array)($result['cache_failed'] ?? [])));
+    if ($cacheFailed !== []) {
+        flash('error', sprintf(t('readme_sync_cache_failed'), implode(', ', $cacheFailed)));
     }
     redirect(url('admin/backups'));
 }

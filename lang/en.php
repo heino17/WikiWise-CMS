@@ -1006,6 +1006,7 @@ return [
     'pages_menu_in' => 'In menu: %s',
     'readme_sync_github_fallback' => 'Not found in the installation folder – fetched from GitHub (may be outdated): %s',
     'readme_sync_status_no_local' => 'File missing locally – GitHub fallback',
-    'readme_sync_saved_local' => 'Missing README files saved in the installation folder: %s',
-    'readme_sync_save_failed' => 'README files could not be saved in the installation folder (no write permission): %s',
+    'readme_sync_saved_cache' => 'GitHub copy cached in the data folder: %s',
+    'readme_sync_cache_failed' => 'GitHub copy could not be saved in the data folder (data/ not writable): %s',
+    'readme_sync_cache_fallback' => 'Not found in the installation folder and GitHub unreachable – using cached copy (may be outdated): %s',
 ];

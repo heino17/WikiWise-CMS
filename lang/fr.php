@@ -1006,6 +1006,7 @@ return [
     'pages_menu_in' => 'Dans le menu : %s',
     'readme_sync_github_fallback' => 'Introuvable dans le dossier d’installation – récupéré depuis GitHub (l’état peut différer) : %s',
     'readme_sync_status_no_local' => 'Fichier absent localement – repli GitHub',
-    'readme_sync_saved_local' => 'Fichiers README manquants enregistrés dans le dossier d’installation : %s',
-    'readme_sync_save_failed' => 'Impossible d’enregistrer les fichiers README dans le dossier d’installation (pas de droit d’écriture) : %s',
+    'readme_sync_saved_cache' => 'Copie GitHub mise en cache dans le dossier de données : %s',
+    'readme_sync_cache_failed' => 'Impossible d’enregistrer la copie GitHub dans le dossier de données (data/ non inscriptible) : %s',
+    'readme_sync_cache_fallback' => 'Introuvable dans le dossier d’installation et GitHub injoignable – copie en cache utilisée (l’état peut différer) : %s',
 ];

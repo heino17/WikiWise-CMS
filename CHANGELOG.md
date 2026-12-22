@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.71.1] – 2026-12-22
+
+### Behoben
+
+- **README-Rückfall schreibt nicht mehr in den Installationsordner:** 1.71.0 legte von GitHub geholte README-Dateien im Installationsordner ab; dort gehörten sie danach dem Webserver-Benutzer (lokal `www-data`), sodass der Deploy-Benutzer sie nicht mehr ändern konnte. `demo_readme_source_html()` in `app/demo.php` legt die Kopie jetzt unter `data/readme-cache/` ab (`demo_readme_cache_dir()`, `demo_readme_cache_path()`, `demo_readme_cache_store()`), greift auf diese Kopie zurück, wenn GitHub nicht erreichbar ist, und lässt den Installationsordner unberührt. `demo_readme_sync()` meldet `cached`, `cache_failed` und `cache_fallback`; Handler und Doku angepasst, Sprachschlüssel `readme_sync_saved_cache`/`readme_sync_cache_failed` (ersetzen `readme_sync_saved_local`/`readme_sync_save_failed`) sowie `readme_sync_cache_fallback` in allen 8 Sprachen, `/data/readme-cache/` in `.gitignore`.
+
 ## [1.71.0] – 2026-12-22
 
 ### Neu

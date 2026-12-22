@@ -1004,6 +1004,7 @@ return [
     'pages_menu_in' => 'В меню: %s',
     'readme_sync_github_fallback' => 'Не найдено в папке установки – взято с GitHub (состояние может отличаться): %s',
     'readme_sync_status_no_local' => 'Файл отсутствует локально – резерв GitHub',
-    'readme_sync_saved_local' => 'Отсутствующие файлы README сохранены в папке установки: %s',
-    'readme_sync_save_failed' => 'Не удалось сохранить файлы README в папке установки (нет прав на запись): %s',
+    'readme_sync_saved_cache' => 'Копия с GitHub сохранена в папке данных: %s',
+    'readme_sync_cache_failed' => 'Не удалось сохранить копию с GitHub в папке данных (data/ недоступна для записи): %s',
+    'readme_sync_cache_fallback' => 'Не найдено в папке установки, GitHub недоступен – используется сохранённая копия (состояние может отличаться): %s',
 ];

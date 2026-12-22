@@ -1006,6 +1006,7 @@ return [
     'pages_menu_in' => 'メニュー内：%s',
     'readme_sync_github_fallback' => 'インストールフォルダーに見つからず – GitHub から取得（内容が異なる場合があります）：%s',
     'readme_sync_status_no_local' => 'ローカルにファイルなし – GitHub フォールバック',
-    'readme_sync_saved_local' => '不足していた README ファイルをインストールフォルダーに保存しました：%s',
-    'readme_sync_save_failed' => 'README ファイルをインストールフォルダーに保存できませんでした（書き込み権限なし）：%s',
+    'readme_sync_saved_cache' => 'GitHub のコピーをデータフォルダーに保存しました：%s',
+    'readme_sync_cache_failed' => 'GitHub のコピーをデータフォルダーに保存できませんでした（data/ に書き込み権限なし）：%s',
+    'readme_sync_cache_fallback' => 'インストールフォルダーに見つからず、GitHub にも接続できないため保存済みのコピーを使用します（内容が異なる場合があります）：%s',
 ];

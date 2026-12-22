@@ -1006,6 +1006,7 @@ return [
     'pages_menu_in' => '메뉴 위치: %s',
     'readme_sync_github_fallback' => '설치 폴더에 없음 – GitHub에서 가져옴(상태가 다를 수 있음): %s',
     'readme_sync_status_no_local' => '로컬에 파일 없음 – GitHub 대체',
-    'readme_sync_saved_local' => '누락된 README 파일을 설치 폴더에 저장했습니다: %s',
-    'readme_sync_save_failed' => 'README 파일을 설치 폴더에 저장하지 못했습니다(쓰기 권한 없음): %s',
+    'readme_sync_saved_cache' => 'GitHub 복사본을 데이터 폴더에 저장했습니다: %s',
+    'readme_sync_cache_failed' => 'GitHub 복사본을 데이터 폴더에 저장하지 못했습니다(data/ 쓰기 불가): %s',
+    'readme_sync_cache_fallback' => '설치 폴더에 없고 GitHub에 연결할 수 없어 저장된 복사본을 사용합니다(상태가 다를 수 있음): %s',
 ];

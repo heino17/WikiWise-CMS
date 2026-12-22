@@ -407,6 +407,35 @@ function demo_readme_source_path(string $file): ?string
 }
 
 /**
+ * Ordner fuer zwischengespeicherte GitHub-Kopien der README-Dateien.
+ * Liegt im Datenordner (dort darf der Webserver schreiben) und nicht im
+ * Installationsordner, damit dort keine Dateien mit fremdem Besitzer entstehen.
+ */
+function demo_readme_cache_dir(): string
+{
+    return DATA_DIR . '/readme-cache';
+}
+
+/** Pfad der zwischengespeicherten README-Datei, sonst NULL. */
+function demo_readme_cache_path(string $file): ?string
+{
+    $path = demo_readme_cache_dir() . '/' . basename($file);
+    return (is_file($path) && is_readable($path)) ? $path : null;
+}
+
+/** Rohtext einer README-Datei im Datenordner ablegen; true bei Erfolg. */
+function demo_readme_cache_store(string $file, string $raw): bool
+{
+    $dir = demo_readme_cache_dir();
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+        return false;
+    }
+    $target = $dir . '/' . basename($file);
+    $written = @file_put_contents($target, $raw, LOCK_EX);
+    return $written === strlen($raw);
+}
+
+/**
  * Basis-Adresse fuer die README-Dateien auf GitHub. Das Repo ist oeffentlich,
  * daher braucht der Abruf keine Zugangsdaten. Per Filter
  * demo_readme_github_base laesst sich eine andere Adresse setzen (leer
@@ -573,16 +602,18 @@ function demo_readme_rewrite_links(string $html, ?array $pages = null): string
 
 /**
  * README-Markdown in HTML wandeln; NULL bei fehlender/unlesbarer Datei.
- * Zuerst wird die Datei im Installationsordner genommen (dort liegt sie
- * nach jedem Deploy auf dem aktuellen Stand), nur wenn sie fehlt, wird
- * GitHub abgefragt und die Datei – wenn der Ordner beschreibbar ist – gleich
- * im Installationsordner abgelegt. $source enthaelt danach 'local' oder
- * 'github', $savedLocal meldet, ob die Datei neu geschrieben wurde.
+ * Reihenfolge: Datei im Installationsordner (dort liegt sie nach jedem
+ * Deploy auf dem aktuellen Stand), GitHub, zuletzt die zwischengespeicherte
+ * GitHub-Kopie in data/readme-cache/. Eine fehlende lokale Datei wird bewusst
+ * nicht in den Installationsordner geschrieben – der gehoert dem Deploy, und
+ * der Webserver soll dort keine Dateien mit fremdem Besitzer anlegen.
+ * $source enthaelt danach 'local', 'github' oder 'cache'; $savedCache meldet,
+ * ob die GitHub-Kopie im Datenordner gespeichert wurde.
  */
-function demo_readme_source_html(string $file, ?string &$source = null, ?bool &$savedLocal = null): ?string
+function demo_readme_source_html(string $file, ?string &$source = null, ?bool &$savedCache = null): ?string
 {
     $source = null;
-    $savedLocal = false;
+    $savedCache = false;
     $limit = 2 * 1024 * 1024;
     $raw = null;
     $path = demo_readme_source_path($file);
@@ -594,18 +625,25 @@ function demo_readme_source_html(string $file, ?string &$source = null, ?bool &$
         }
     }
     if ($raw === null) {
-        $raw = demo_readme_remote_text($file);
-        if ($raw === null) {
-            return null;
+        $remoteRaw = demo_readme_remote_text($file);
+        if ($remoteRaw !== null) {
+            $raw = $remoteRaw;
+            $source = 'github';
+            $savedCache = demo_readme_cache_store($file, $remoteRaw);
         }
-        $source = 'github';
-        $target = ROOT . '/' . basename($file);
-        if (!is_file($target)) {
-            $written = @file_put_contents($target, $raw, LOCK_EX);
-            if ($written === strlen($raw)) {
-                $savedLocal = true;
+    }
+    if ($raw === null) {
+        $cachePath = demo_readme_cache_path($file);
+        if ($cachePath !== null) {
+            $cacheRaw = @file_get_contents($cachePath, false, null, 0, $limit + 1);
+            if (is_string($cacheRaw) && $cacheRaw !== '' && strlen($cacheRaw) <= $limit) {
+                $raw = $cacheRaw;
+                $source = 'cache';
             }
         }
+    }
+    if ($raw === null) {
+        return null;
     }
     $text = ww_markdown_normalize_text($raw);
     if ($text === null || strpos($text, "\0") !== false) {
@@ -637,6 +675,7 @@ function demo_readme_sync_status(): array
     foreach (demo_readme_sync_targets() as $slug => $target) {
         $file = demo_readme_target_file($target);
         $path = demo_readme_source_path($file);
+        $cachePath = demo_readme_cache_path($file);
         $page = null;
         if (isset($pages[$slug]) && is_array($pages[$slug])) {
             $page = $pages[$slug];
@@ -661,7 +700,8 @@ function demo_readme_sync_status(): array
             'slug' => $slug,
             'file' => $file,
             'local_exists' => $path !== null,
-            'source_exists' => $path !== null || $remote,
+            'cache_exists' => $cachePath !== null,
+            'source_exists' => $path !== null || $cachePath !== null || $remote,
             'page_exists' => $page !== null,
             'up_to_date' => $upToDate,
         ];
@@ -672,8 +712,10 @@ function demo_readme_sync_status(): array
 /**
  * README-Seiten aktualisieren und fehlende Seiten anlegen.
  *
- * Quelle ist zuerst die Datei im Installationsordner, sonst GitHub.
- * Rueckgabe: ok, updated, created, unchanged, missing (Dateien), errors.
+ * Quelle ist zuerst die Datei im Installationsordner, sonst GitHub; ist
+ * GitHub nicht erreichbar, die zwischengespeicherte Kopie in data/.
+ * Rueckgabe: ok, updated, created, unchanged, missing (Dateien), errors,
+ * github, cached, cache_failed, cache_fallback.
  */
 function demo_readme_sync(): array
 {
@@ -685,8 +727,9 @@ function demo_readme_sync(): array
         'missing' => [],
         'errors' => [],
         'github' => [],
-        'saved' => [],
-        'save_failed' => [],
+        'cached' => [],
+        'cache_failed' => [],
+        'cache_fallback' => [],
     ];
     $pages = read_pages();
     $settings = read_settings();
@@ -708,21 +751,25 @@ function demo_readme_sync(): array
         $targetLang = is_array($target) ? trim((string)($target['lang'] ?? '')) : '';
         $lang = $targetLang !== '' ? $targetLang : $defaultLang;
         $source = null;
-        $savedLocal = false;
-        $html = demo_readme_source_html($file, $source, $savedLocal);
+        $savedCache = false;
+        $html = demo_readme_source_html($file, $source, $savedCache);
         if ($html === null) {
             $result['missing'][] = $file;
             continue;
         }
         if ($source === 'github') {
             // Ohne Datei im Installationsordner kommt der Inhalt von GitHub;
-            // der dortige Stand kann aelter sein als erwartet.
+            // der dortige Stand kann aelter sein als erwartet. Die Kopie
+            // landet im Datenordner, nicht im Installationsordner.
             $result['github'][] = $file;
-            if ($savedLocal) {
-                $result['saved'][] = $file;
-            } elseif (!is_file(ROOT . '/' . basename($file))) {
-                $result['save_failed'][] = $file;
+            if ($savedCache) {
+                $result['cached'][] = $file;
+            } else {
+                $result['cache_failed'][] = $file;
             }
+        } elseif ($source === 'cache') {
+            // GitHub nicht erreichbar, zuletzt geholte Kopie verwendet.
+            $result['cache_fallback'][] = $file;
         }
 
         $key = null;

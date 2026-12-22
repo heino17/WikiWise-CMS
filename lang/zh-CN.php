@@ -1006,6 +1006,7 @@ return [
     'pages_menu_in' => '菜单位置：%s',
     'readme_sync_github_fallback' => '安装目录中未找到 – 已从 GitHub 获取（状态可能不同）：%s',
     'readme_sync_status_no_local' => '本地缺少文件 – GitHub 回退',
-    'readme_sync_saved_local' => '缺失的 README 文件已保存到安装目录：%s',
-    'readme_sync_save_failed' => '无法将 README 文件保存到安装目录（没有写入权限）：%s',
+    'readme_sync_saved_cache' => 'GitHub 副本已缓存到数据目录：%s',
+    'readme_sync_cache_failed' => '无法将 GitHub 副本保存到数据目录（data/ 不可写）：%s',
+    'readme_sync_cache_fallback' => '安装目录中未找到且无法连接 GitHub – 使用已缓存的副本（状态可能不同）：%s',
 ];

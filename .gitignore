@@ -7,6 +7,7 @@
 /data/snapshots/
 /data/updates/
 /data/corrupt/
+/data/readme-cache/
 /data/.backup.lock
 /data/.uploads-*
 /data/.restore-*

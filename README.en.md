@@ -9,7 +9,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
 > 🛡️ The security model is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.71.0 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.71.1 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ What WikiWise can do
 
@@ -162,7 +162,7 @@ settings and uploads. More conveniently, use **Admin → Backups**:
 - 📦 **Data backup**: ZIP of `data/` for download.
 - 🧳 **Full backup**: ZIP of the entire project folder for migration or emergencies.
 - ⬆️ **Restore by upload**: imports a `wikiwise-backup-*.zip` (max. 256 MB).
-- 🎁 **Demo data**: exports your installation as a demo archive – with a freely chosen name (suggested `wikiwise-demo-<theme>.zip`), pages, menus, title, slogan, logo, appearance and by default only the uploads in use, but without user accounts. Before export, the page shows theme, page count, file size and the largest files; the **Update README pages** button fetches `README.md` and `README_features.md` (German) plus `README.en.md` and `README_features.en.md` (English) from the public GitHub repo (falling back to the local files), updates the pages `cms-readme`, `readme-features`, `cms-readme-en` and `readme-features-en` and creates missing pages; relative `.md` links then point to matching CMS pages or the GitHub repo. Can be imported on first start, in the dashboard or under Backups; the four bundled archives in `demos/` (one per theme) appear as a selection list. Can be disabled under **Settings → Extras** once the site is ready.
+- 🎁 **Demo data**: exports your installation as a demo archive – with a freely chosen name (suggested `wikiwise-demo-<theme>.zip`), pages, menus, title, slogan, logo, appearance and by default only the uploads in use, but without user accounts. Before export, the page shows theme, page count, file size and the largest files; the **Update README pages** button fetches `README.md` and `README_features.md` (German) plus `README.en.md` and `README_features.en.md` (English) first from the installation folder (otherwise from the public GitHub repo; the copy is cached under `data/readme-cache/`), updates the pages `cms-readme`, `readme-features`, `cms-readme-en` and `readme-features-en` and creates missing pages; relative `.md` links then point to matching CMS pages or the GitHub repo. Can be imported on first start, in the dashboard or under Backups; the four bundled archives in `demos/` (one per theme) appear as a selection list. Can be disabled under **Settings → Extras** once the site is ready.
 
 During restore, runtime and access data (`ratelimit.json`, `login-log.json`,
 `remember.json`, `preview.json`, `stats.json`, `mail.json` and `uploads/.htaccess`) always remain untouched.

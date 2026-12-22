@@ -1006,6 +1006,7 @@ return [
     'pages_menu_in' => 'Im Menü: %s',
     'readme_sync_github_fallback' => 'Nicht im Installationsordner gefunden – von GitHub geholt (Stand kann abweichen): %s',
     'readme_sync_status_no_local' => 'Datei fehlt lokal – GitHub-Rückfall',
-    'readme_sync_saved_local' => 'Fehlende README-Dateien im Installationsordner gespeichert: %s',
-    'readme_sync_save_failed' => 'README-Dateien konnten nicht im Installationsordner gespeichert werden (keine Schreibrechte): %s',
+    'readme_sync_saved_cache' => 'GitHub-Kopie im Datenordner zwischengespeichert: %s',
+    'readme_sync_cache_failed' => 'GitHub-Kopie konnte nicht im Datenordner gespeichert werden (data/ nicht beschreibbar): %s',
+    'readme_sync_cache_fallback' => 'Nicht im Installationsordner gefunden und GitHub nicht erreichbar – zwischengespeicherte Kopie verwendet (Stand kann abweichen): %s',
 ];

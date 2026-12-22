@@ -1006,6 +1006,7 @@ return [
     'pages_menu_in' => 'En el menú: %s',
     'readme_sync_github_fallback' => 'No encontrado en la carpeta de instalación – obtenido de GitHub (el estado puede diferir): %s',
     'readme_sync_status_no_local' => 'Archivo ausente localmente – respaldo de GitHub',
-    'readme_sync_saved_local' => 'Archivos README que faltaban guardados en la carpeta de instalación: %s',
-    'readme_sync_save_failed' => 'No se pudieron guardar los archivos README en la carpeta de instalación (sin permiso de escritura): %s',
+    'readme_sync_saved_cache' => 'Copia de GitHub guardada en la carpeta de datos: %s',
+    'readme_sync_cache_failed' => 'No se pudo guardar la copia de GitHub en la carpeta de datos (data/ sin permiso de escritura): %s',
+    'readme_sync_cache_fallback' => 'No encontrado en la carpeta de instalación y GitHub no disponible – se usa la copia guardada (el estado puede diferir): %s',
 ];
