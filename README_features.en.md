@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.70.0
+- **Version:** 1.70.1
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -180,7 +180,7 @@ With the keyboard, the first stop is the “Skip to content” link. Without it,
 - Table with title, slug, language flag, status, **Updated**, menu (yes/no) and actions.
 - **Search** (title, slug, language, status, menu label, parent page, translations, date) and **language filter**.
 - **Sorting** by clicking column headers (title, slug, language, status, updated, menu; ascending/descending, ▲/▼); the selected sort order is kept for the session (tab).
-- **Disabled languages:** Pages in languages switched off under Settings → Languages (e.g. leftover contact system pages) are hidden. A hint below states the number and reveals them via “Show” (or hides them again via “Hide”).
+- **Disabled languages:** Pages in languages switched off under Settings → Languages (e.g. leftover contact system pages) do not appear in the list. As soon as the language is enabled again, they are back immediately.
 - Result counter “x / y pages”, empty state when there are no results.
 - The home page is marked with 🏠.
 - **Subpages:** For subpages a muted line **↳ parent page** appears below the title (links to the parent page’s editor); parent pages carry a badge **▾ n subpages** (direct subpages).

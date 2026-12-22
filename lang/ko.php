@@ -1004,8 +1004,4 @@ return [
     'pages_subpages_count' => '하위 페이지 %d개',
     'pages_translations_title' => '번역: %s',
     'pages_menu_in' => '메뉴 위치: %s',
-    'pages_inactive_hidden' => '비활성 언어에서 숨김: %d',
-    'pages_inactive_shown' => '비활성 언어의 페이지: %d',
-    'pages_inactive_show' => '표시',
-    'pages_inactive_hide' => '숨기기',
 ];

@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.70.0
+- **Version:** 1.70.1
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -180,7 +180,7 @@ Mit der Tastatur ist der erste Stopp der Sprunglink „Zum Inhalt springen“. O
 - Tabelle mit Titel, Slug, Sprach-Flagge, Status, **Geändert**, Menü (Ja/Nein) und Aktionen.
 - **Suche** (Titel, Slug, Sprache, Status, Menülabel, Elternseite, Übersetzungen, Datum) und **Sprachfilter**.
 - **Sortierung** per Klick auf die Spaltenköpfe (Titel, Slug, Sprache, Status, Geändert, Menü; auf-/absteigend, ▲/▼); die gewählte Sortierung bleibt für die Sitzung (Tab) erhalten.
-- **Deaktivierte Sprachen:** Seiten in Sprachen, die unter Einstellungen → Sprachen ausgeschaltet sind (z. B. zurückgebliebene Kontakt-Systemseiten), werden ausgeblendet. Ein Hinweis darunter nennt die Anzahl und blendet sie über „Anzeigen“ (bzw. „Ausblenden“) wieder ein.
+- **Deaktivierte Sprachen:** Seiten in Sprachen, die unter Einstellungen → Sprachen ausgeschaltet sind (z. B. zurückgebliebene Kontakt-Systemseiten), erscheinen nicht in der Liste. Wird die Sprache wieder aktiviert, sind sie sofort wieder da.
 - Trefferzähler „x / y Seiten“, Leerzustand bei null Treffern.
 - Startseite ist mit 🏠 markiert.
 - **Unterseiten:** Unter dem Titel steht bei Unterseiten eine gedämpfte Zeile **↳ Elternseite** (Link in den Editor der übergeordneten Seite); Elternseiten tragen ein Abzeichen **▾ n Unterseiten** (direkte Unterseiten).

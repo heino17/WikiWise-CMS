@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.70.1] – 2026-12-22
+
+### Geändert
+
+- Der Hinweis zu ausgeblendeten Seiten deaktivierter Sprachen auf `/admin/pages` sowie der Umschalter `?inactive=1` sind entfernt: Seiten in deaktivierten Sprachen erscheinen einfach nicht in der Liste und tauchen erst wieder auf, wenn die Sprache aktiviert wird. Die vier Sprachschlüssel `pages_inactive_*` und die Stile `.pages-inactive-hint` sind gelöscht (991 Schlüssel je Sprache), Doku angepasst.
+
 ## [1.70.0] – 2026-12-22
 
 ### Neu / Geändert

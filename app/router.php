@@ -1012,19 +1012,13 @@ function handle_admin_pages_list(): void
             $sitemapStamp = $stamp;
         }
     }
-    // Seiten in deaktivierten Sprachen standardmaessig ausblenden (z. B. die
-    // zurueckgebliebenen Kontakt-Systemseiten); ?inactive=1 zeigt sie wieder.
+    // Seiten in deaktivierten Sprachen ausblenden (z. B. zurueckgebliebene
+    // Kontakt-Systemseiten); sie tauchen erst wieder auf, wenn die Sprache
+    // unter Einstellungen -> Sprachen aktiviert wird.
     $activeLangs = available_langs();
-    $showInactive = !empty($_GET['inactive']);
-    $inactiveCount = 0;
     $pages = [];
     foreach ($allPages as $slug => $p) {
-        $pageLang = (string)($p['lang'] ?? 'de');
-        $isInactive = !in_array($pageLang, $activeLangs, true);
-        if ($isInactive) {
-            $inactiveCount++;
-        }
-        if ($isInactive && !$showInactive) {
+        if (!in_array((string)($p['lang'] ?? 'de'), $activeLangs, true)) {
             continue;
         }
         $pages[$slug] = $p;
@@ -1032,8 +1026,6 @@ function handle_admin_pages_list(): void
     $revisionsUsage = revisions_usage();
     render(theme_path('admin', 'pages'), [
         'pages' => $pages,
-        'inactivePageCount' => $inactiveCount,
-        'showInactivePages' => $showInactive,
         'settings' => read_settings(),
         'menus' => read_menus(),
         'redirects' => read_redirects(),

@@ -1002,8 +1002,4 @@ return [
     'pages_subpages_count' => 'Подстраниц: %d',
     'pages_translations_title' => 'Переводы: %s',
     'pages_menu_in' => 'В меню: %s',
-    'pages_inactive_hidden' => 'Скрыто в отключённых языках: %d',
-    'pages_inactive_shown' => 'Страницы на отключённых языках: %d',
-    'pages_inactive_show' => 'Показать',
-    'pages_inactive_hide' => 'Скрыть',
 ];

@@ -41,17 +41,6 @@ foreach (($pages ?? []) as $pgSlug => $pg) {
     </label>
     <span class="pages-count" data-pages-count data-label="<?= e(t('pages_count')) ?>" aria-live="polite"><?= $pageCount ?> <?= e(t('pages_count')) ?></span>
 </div>
-<?php if (($inactivePageCount ?? 0) > 0): ?>
-<p class="pages-inactive-hint">
-    <?php if (!empty($showInactivePages)): ?>
-        <span><?= e(sprintf(t('pages_inactive_shown'), (int)$inactivePageCount)) ?></span>
-        <a href="<?= e(url('admin/pages')) ?>"><?= e(t('pages_inactive_hide')) ?></a>
-    <?php else: ?>
-        <span><?= e(sprintf(t('pages_inactive_hidden'), (int)$inactivePageCount)) ?></span>
-        <a href="<?= e(url('admin/pages') . '?inactive=1') ?>"><?= e(t('pages_inactive_show')) ?></a>
-    <?php endif; ?>
-</p>
-<?php endif; ?>
 <table class="table pages-table" data-pages-table>
     <thead>
         <tr>
