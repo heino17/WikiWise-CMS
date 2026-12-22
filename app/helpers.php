@@ -888,8 +888,60 @@ function menu_tree_ancestors(array $pages, string $activeSlug): array
     return $ancestors;
 }
 
+/**
+ * Elternverweise fuer den Menuebaum zurechtruecken: Zeigt eine Seite auf eine
+ * Elternseite, die im aktuellen Menue nicht vorkommt (falscher/fehlender
+ * Slug, andere Sprache, Elternseite nicht in diesem Bereich), oder bildet sie
+ * mit anderen einen Kreis, wird sie als Wurzel eingehaengt statt still zu
+ * verschwinden. Leere Elternangaben werden zu null.
+ */
+function menu_tree_normalize_parents(array $pages): array
+{
+    $bySlug = [];
+    foreach ($pages as $i => $p) {
+        $slug = (string)($p['slug'] ?? '');
+        if ($slug !== '') {
+            $bySlug[$slug] = $i;
+        }
+    }
+    foreach ($pages as $i => $p) {
+        $slug = (string)($p['slug'] ?? '');
+        $parent = trim((string)($p['parent'] ?? ''));
+        if ($slug === '' || $parent === '' || $parent === $slug || !isset($bySlug[$parent])) {
+            $pages[$i]['parent'] = null;
+            continue;
+        }
+        $seen = [];
+        $cur = $slug;
+        $cycle = false;
+        while (true) {
+            if (isset($seen[$cur])) {
+                $cycle = true;
+                break;
+            }
+            $seen[$cur] = true;
+            $idx = $bySlug[$cur] ?? null;
+            if ($idx === null) {
+                break;
+            }
+            $par = trim((string)($pages[$idx]['parent'] ?? ''));
+            if ($par === '' || $par === $cur || !isset($bySlug[$par])) {
+                break;
+            }
+            $cur = $par;
+        }
+        if ($cycle) {
+            $pages[$i]['parent'] = null;
+        }
+    }
+    return $pages;
+}
+
 function render_menu_tree(array $pages, ?string $parent, bool $admin = false, string $activeSlug = '', int $depth = 0, bool $collapsedByDefault = false): string
 {
+    if ($parent === null) {
+        $pages = menu_tree_normalize_parents($pages);
+    }
     $children = array_values(array_filter($pages, fn($p) => ($p['parent'] ?? null) === $parent));
     if (empty($children)) {
         return '';

@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.70.2] – 2026-12-22
+
+### Behoben
+
+- **Menübäume verlieren keine Seiten mehr:** `render_menu_tree()` in `app/helpers.php` prüft am Wurzelaufruf über `menu_tree_normalize_parents()`, ob der Eltern-Slug im aktuellen Menü überhaupt vorkommt. Fehlt die Elternseite (z. B. falscher Slug `galerie-en` statt `gallery-en` wie bei den englischen Unterseiten `gallery-2-en`, `gallery-3-en`, `medienvorschau-en`) oder bilden Seiten einen Kreis, erscheinen sie als oberste Ebene, statt still aus dem Menü zu fallen – wie in der Admin-Seitenstruktur. Leere Elternangaben werden zu `null`.
+
 ## [1.70.1] – 2026-12-22
 
 ### Geändert
