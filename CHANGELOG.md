@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.70.3] – 2026-12-22
+
+### Behoben
+
+- **README-Abgleich nimmt zuerst die lokalen Dateien:** `demo_readme_source_html()` in `app/demo.php` liest `README.md`, `README_features.md`, `README.en.md` und `README_features.en.md` aus dem Installationsordner (dort sind sie nach jedem Deploy aktuell) und fragt GitHub nur, wenn eine Datei dort fehlt. Vorher kam zuerst GitHub – bei nicht gepushten Commits war der Stand auf `main` älter und der Knopf **README-Seiten aktualisieren** ließ die Seiten scheinbar unverändert. Hinweistexte (`readme_sync_hint`) in allen 8 Sprachen und Doku angepasst.
+
 ## [1.70.2] – 2026-12-22
 
 ### Behoben

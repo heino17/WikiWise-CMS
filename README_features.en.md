@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.70.2
+- **Version:** 1.70.3
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -644,7 +644,7 @@ The whole demo feature can be turned off under Settings → **Extras** (see sect
 - Caution when sharing: still check all included files for private content.
 
 **Update README pages** (Backups → Demo data)
-- The button fetches `README.md` and `README_features.md` (German) plus `README.en.md` and `README_features.en.md` (English) first from the public GitHub repo (`raw.githubusercontent.com/heino17/WikiWise-CMS/main/`, filter `demo_readme_github_base`), falls back to the files in the installation folder if the network is unavailable or an error occurs, converts them to HTML via the Markdown converter and replaces the content of the pages `cms-readme`, `readme-features`, `cms-readme-en` and `readme-features-en`.
+- The button fetches `README.md` and `README_features.md` (German) plus `README.en.md` and `README_features.en.md` (English) first from the installation folder (kept current there by every deploy); only if a file is missing there does it query the public GitHub repo (`raw.githubusercontent.com/heino17/WikiWise-CMS/main/`, filter `demo_readme_github_base`), converts them to HTML via the Markdown converter and replaces the content of the pages `cms-readme`, `readme-features`, `cms-readme-en` and `readme-features-en`.
 - **Missing pages are created:** if `cms-readme`, `readme-features`, `cms-readme-en` or `readme-features-en` do not exist yet, they are created in the target language (German for the German files, English for the English files) as published pages with the titles “CMS README” and “CMS README features”, without menu entry and with sequential order. Existing pages keep title, slug, language, status, tags, menu assignment and order; on real changes the previous revision is saved as a version.
 - **Links in the converted pages:** relative links to Markdown files are rewritten during the sync (`demo_readme_rewrite_links()`): if a matching page exists (`README.md` → `cms-readme`, `README.en.md` → `cms-readme-en`, `README_features.md` → `readme-features`, `README_features.en.md` → `readme-features-en` or a published page with a matching slug), the link points to that page including anchor; remaining `.md` files such as `SECURITY.md`, `CHANGELOG.md` and `LICENSE.md` point to `https://github.com/heino17/WikiWise-CMS/blob/main/<file>` (filter `demo_readme_github_blob_base`). Anchors (`#…`), external links and other files such as `assets/tinymce/license.txt` remain unchanged. The Markdown converter now also accepts `#` anchors after relative targets; previously, for example, `README_features.md#…` remained as plain text.
 - Next to it, the page shows per file whether the source and the page exist and whether the page is up to date (“up to date”, “update available”, “page missing – will be created”). The GitHub fetch only happens on click, not when the page loads.

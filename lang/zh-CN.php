@@ -939,7 +939,7 @@ return [
     'demo_export_largest' => 'data/uploads 中最大的文件',
     'demo_export_system_pages' => '不会导出 %d 个系统页面。',
     'readme_sync' => '更新 README 页面',
-    'readme_sync_hint' => '从 GitHub 仓库获取 README.md 和 README_features.md（德语）以及 README.en.md 和 README_features.en.md（英语）（无法获取时使用安装目录中的文件），更新 cms-readme、readme-features、cms-readme-en 和 readme-features-en 页面，并创建缺失的页面。现有页面的标题、语言、状态和菜单保持不变。',
+    'readme_sync_hint' => '优先从安装目录获取 README.md 和 README_features.md（德语）以及 README.en.md 和 README_features.en.md（英语）（目录中没有该文件时查询 GitHub 仓库），更新 cms-readme、readme-features、cms-readme-en 和 readme-features-en 页面，并创建缺失的页面。现有页面的标题、语言、状态和菜单保持不变。',
     'readme_sync_status_current' => '已是最新',
     'readme_sync_status_stale' => '可更新',
     'readme_sync_status_no_page' => '页面缺失 – 将自动创建',

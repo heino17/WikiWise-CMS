@@ -939,7 +939,7 @@ return [
     'demo_export_largest' => 'data/uploads の大きいファイル',
     'demo_export_system_pages' => '%d 件のシステムページは書き出されません。',
     'readme_sync' => 'README ページを更新',
-    'readme_sync_hint' => 'GitHub リポジトリから README.md と README_features.md（ドイツ語）、README.en.md と README_features.en.md（英語）を取得し（取得できない場合はインストールフォルダーのファイルを使用）、cms-readme、readme-features、cms-readme-en、readme-features-en ページを更新し、ないページは新規作成します。既存ページのタイトル、言語、状態、メニューは変わりません。',
+    'readme_sync_hint' => 'README.md と README_features.md（ドイツ語）、README.en.md と README_features.en.md（英語）をまずインストールフォルダーから取得し（そこにファイルが無い場合は GitHub リポジトリを参照）、cms-readme、readme-features、cms-readme-en、readme-features-en ページを更新して、ないページは新規作成します。既存ページのタイトル、言語、状態、メニューは変わりません。',
     'readme_sync_status_current' => '最新',
     'readme_sync_status_stale' => '更新あり',
     'readme_sync_status_no_page' => 'ページなし – 新規作成します',

@@ -939,7 +939,7 @@ return [
     'demo_export_largest' => 'Largest files in data/uploads',
     'demo_export_system_pages' => '%d system pages are not exported.',
     'readme_sync' => 'Update README pages',
-    'readme_sync_hint' => 'Fetches README.md and README_features.md (German) plus README.en.md and README_features.en.md (English) from the GitHub repo (falls back to the files in the installation folder), updates the cms-readme, readme-features, cms-readme-en and readme-features-en pages and creates missing pages. Title, language, status and menu of existing pages stay unchanged.',
+    'readme_sync_hint' => 'Fetches README.md and README_features.md (German) plus README.en.md and README_features.en.md (English) first from the installation folder (if a file is missing there, the GitHub repo is queried), updates the cms-readme, readme-features, cms-readme-en and readme-features-en pages and creates missing pages. Title, language, status and menu of existing pages stay unchanged.',
     'readme_sync_status_current' => 'up to date',
     'readme_sync_status_stale' => 'update available',
     'readme_sync_status_no_page' => 'page missing – will be created',

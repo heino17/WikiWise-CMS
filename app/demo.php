@@ -410,8 +410,8 @@ function demo_readme_source_path(string $file): ?string
  * Basis-Adresse fuer die README-Dateien auf GitHub. Das Repo ist oeffentlich,
  * daher braucht der Abruf keine Zugangsdaten. Per Filter
  * demo_readme_github_base laesst sich eine andere Adresse setzen (leer
- * schaltet den Abruf ab); ohne erreichbares GitHub greifen die lokalen
- * Dateien im Installationsordner.
+ * schaltet den Abruf ab); GitHub wird nur genutzt, wenn die Datei nicht im
+ * Installationsordner liegt.
  */
 function demo_readme_remote_base(): string
 {
@@ -573,26 +573,29 @@ function demo_readme_rewrite_links(string $html, ?array $pages = null): string
 
 /**
  * README-Markdown in HTML wandeln; NULL bei fehlender/unlesbarer Datei.
- * Zuerst wird GitHub versucht, sonst die lokale Datei genommen. $source
- * enthaelt danach 'github' oder 'local'.
+ * Zuerst wird die Datei im Installationsordner genommen (dort liegt sie
+ * nach jedem Deploy auf dem aktuellen Stand), nur wenn sie fehlt, wird
+ * GitHub abgefragt. $source enthaelt danach 'local' oder 'github'.
  */
 function demo_readme_source_html(string $file, ?string &$source = null): ?string
 {
     $source = null;
     $limit = 2 * 1024 * 1024;
-    $raw = demo_readme_remote_text($file);
-    if ($raw !== null) {
+    $raw = null;
+    $path = demo_readme_source_path($file);
+    if ($path !== null) {
+        $localRaw = @file_get_contents($path, false, null, 0, $limit + 1);
+        if (is_string($localRaw) && $localRaw !== '' && strlen($localRaw) <= $limit) {
+            $raw = $localRaw;
+            $source = 'local';
+        }
+    }
+    if ($raw === null) {
+        $raw = demo_readme_remote_text($file);
+        if ($raw === null) {
+            return null;
+        }
         $source = 'github';
-    } else {
-        $path = demo_readme_source_path($file);
-        if ($path === null) {
-            return null;
-        }
-        $raw = @file_get_contents($path, false, null, 0, $limit + 1);
-        if (!is_string($raw) || $raw === '' || strlen($raw) > $limit) {
-            return null;
-        }
-        $source = 'local';
     }
     $text = ww_markdown_normalize_text($raw);
     if ($text === null || strpos($text, "\0") !== false) {
@@ -658,7 +661,7 @@ function demo_readme_sync_status(): array
 /**
  * README-Seiten aktualisieren und fehlende Seiten anlegen.
  *
- * Quelle ist zuerst GitHub, sonst die Datei im Installationsordner.
+ * Quelle ist zuerst die Datei im Installationsordner, sonst GitHub.
  * Rueckgabe: ok, updated, created, unchanged, missing (Dateien), errors.
  */
 function demo_readme_sync(): array
