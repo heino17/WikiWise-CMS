@@ -2243,15 +2243,20 @@ function handle_admin_settings_save(): void
     // Der Modus wird ueber Session/Cookie geschaltet; der gespeicherte Wert
     // bleibt der Default und darf hier nicht durch ein fehlendes Feld
     // zurueckgesetzt werden.
+    $alphaKeys = custom_color_alpha_keys();
     foreach (['custom_light', 'custom_dark'] as $group) {
         $out = [];
         $posted = $_POST[$group] ?? [];
         $postedTransparent = $_POST[$group . '_transparent'] ?? [];
+        $postedAlpha = $_POST[$group . '_alpha'] ?? [];
         if (!is_array($posted)) {
             $posted = [];
         }
         if (!is_array($postedTransparent)) {
             $postedTransparent = [];
+        }
+        if (!is_array($postedAlpha)) {
+            $postedAlpha = [];
         }
         foreach (array_keys(custom_color_keys()) as $key) {
             if (!empty($postedTransparent[$key])) {
@@ -2264,7 +2269,14 @@ function handle_admin_settings_save(): void
             $val = trim((string)$posted[$key]);
             if (preg_match('/^#[0-9a-fA-F]{6}$/', $val)
                 && strtolower($val) !== '#888888') {
-                $out[$key] = $val;
+                if (in_array($key, $alphaKeys, true)) {
+                    $pct = array_key_exists($key, $postedAlpha)
+                        ? (int)$postedAlpha[$key]
+                        : 100;
+                    $out[$key] = custom_color_with_alpha($val, max(0, min(100, $pct)));
+                } else {
+                    $out[$key] = $val;
+                }
             }
         }
         $settings[$group] = $out;

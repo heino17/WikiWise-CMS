@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.77.0] – 2026-12-22
+
+### Neu
+
+- **Deckkraft-Regler für eigene Farben:** Unter Einstellungen → Farben / Hintergrund → Eigene Farben haben Flächen-, Rahmen-, Akzent-, Zustands- und Code/Tabellen/Zitatlinien-Felder jetzt einen Regler von 0–100 % (Anzeige daneben). 100 % speichert weiterhin `#rrggbb`, Zwischenwerte werden als `rgba(r, g, b, a)` gespeichert und als CSS-Variable ausgegeben, 0 % entspricht dem Transparent-Kästchen (beide bleiben synchron); eine neue Farbwahl übernimmt die eingestellte Deckkraft. Textfarben (`text_primary`, `text_secondary`, `text_muted`, `on_accent`) bleiben bewusst ohne Regler und voll deckend. Neue Helfer `custom_color_alpha_keys()`, `custom_color_split()`, `custom_color_with_alpha()` in `app/helpers.php`; vier neue Sprachschlüssel `custom_alpha_label`/`custom_alpha_opaque`/`custom_alpha_transparent`/`custom_alpha_hint` in allen 8 Sprachen.
+
 ## [1.76.0] – 2026-12-22
 
 ### Neu

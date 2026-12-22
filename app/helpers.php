@@ -1357,12 +1357,76 @@ function custom_color_keys(): array
     return $result;
 }
 
+function custom_color_alpha_keys(): array
+{
+    // Textfarben bleiben bewusst voll deckend (Lesbarkeit); Deckkraft-Regler
+    // gibt es fuer Flaechen, Rahmen, Akzente und Zustaende.
+    return [
+        'bg_primary', 'bg_secondary', 'bg_hover', 'bg_active',
+        'border_color', 'accent_color', 'accent_hover',
+        'danger_color', 'danger_hover', 'success_color',
+        'code_bg', 'table_header_bg', 'blockquote_border',
+    ];
+}
+
 function custom_color_value(array $settings, string $group, string $key): string
 {
     $value = strtolower(trim((string)($settings[$group][$key] ?? '')));
     // #888888 war der Platzhalter der alten Farbfelder und gilt als nicht gesetzt.
-    // 'transparent' ist ein gueltiger Wert und bleibt erhalten.
+    // 'transparent' und rgba(...) (Deckkraft-Regler) sind gueltige Werte.
     return ($value === '' || $value === '#888888') ? '' : $value;
+}
+
+/**
+ * Gespeicherten Farbwert in Hex und Deckkraft (0-100) zerlegen.
+ * Liefert zusaetzlich, ob der Wert voll transparent ist.
+ *
+ * @return array{hex:string, alpha:int, transparent:bool}
+ */
+function custom_color_split(string $value): array
+{
+    $value = strtolower(trim($value));
+    if ($value === '' || $value === '#888888') {
+        return ['hex' => '', 'alpha' => 100, 'transparent' => false];
+    }
+    if ($value === 'transparent') {
+        return ['hex' => '', 'alpha' => 0, 'transparent' => true];
+    }
+    if (preg_match('/^#[0-9a-f]{6}$/', $value)) {
+        return ['hex' => $value, 'alpha' => 100, 'transparent' => false];
+    }
+    if (preg_match('/^rgba\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*([0-9]*\.?[0-9]+)\s*\)$/', $value, $m)) {
+        $r = max(0, min(255, (int)$m[1]));
+        $g = max(0, min(255, (int)$m[2]));
+        $b = max(0, min(255, (int)$m[3]));
+        $a = max(0.0, min(1.0, (float)$m[4]));
+        $pct = (int)round($a * 100);
+        return [
+            'hex' => sprintf('#%02x%02x%02x', $r, $g, $b),
+            'alpha' => $pct,
+            'transparent' => $pct <= 0,
+        ];
+    }
+    return ['hex' => '', 'alpha' => 100, 'transparent' => false];
+}
+
+/**
+ * Hex-Farbe und Deckkraft (0-100) als CSS-Wert zusammenbauen.
+ */
+function custom_color_with_alpha(string $hex, int $percent): string
+{
+    $hex = strtolower(trim($hex));
+    $percent = max(0, min(100, $percent));
+    if ($percent <= 0) {
+        return 'transparent';
+    }
+    if (!preg_match('/^#[0-9a-f]{6}$/', $hex) || $percent >= 100) {
+        return $hex;
+    }
+    $r = hexdec(substr($hex, 1, 2));
+    $g = hexdec(substr($hex, 3, 2));
+    $b = hexdec(substr($hex, 5, 2));
+    return sprintf('rgba(%d, %d, %d, %.2f)', $r, $g, $b, $percent / 100);
 }
 
 function palette_body_class(string $palette, bool $dark, string $extra = '', array $settings = []): string
