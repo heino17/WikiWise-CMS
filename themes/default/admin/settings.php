@@ -969,6 +969,21 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             keys.forEach(function (key) {
                 document.body.style.removeProperty(varName(key));
             });
+            document.body.style.removeProperty('--bg-veil');
+        }
+
+        // Eigene Farbe auf den Body setzen; fuer den Hintergrund zusaetzlich
+        // die deckende Schleierfarbe ohne Alpha pflegen.
+        function applyVar(key, value) {
+            document.body.style.setProperty(varName(key), value);
+            if (key === 'bg_primary') {
+                var hex = (value && value !== 'transparent') ? cssHex(value) : '';
+                if (hex) {
+                    document.body.style.setProperty('--bg-veil', hex);
+                } else {
+                    document.body.style.removeProperty('--bg-veil');
+                }
+            }
         }
 
         function cssHex(value) {
@@ -1035,7 +1050,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             if (palette === 'eigene') {
                 var group = dark ? (custom.dark || {}) : (custom.light || {});
                 Object.keys(group).forEach(function (key) {
-                    document.body.style.setProperty(varName(key), group[key]);
+                    applyVar(key, group[key]);
                 });
             }
 
@@ -1153,7 +1168,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 custom[match.mode][match.key] = formatValue(input.value, pct);
                 input.setAttribute('data-override', '1');
                 if (select.value === 'eigene' && ((match.mode === 'dark') === dark)) {
-                    document.body.style.setProperty(varName(match.key), custom[match.mode][match.key]);
+                    applyVar(match.key, custom[match.mode][match.key]);
                 }
             });
         });
@@ -1184,7 +1199,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 }
                 setAlphaLabel(range);
                 if (select.value === 'eigene' && ((mode === 'dark') === dark)) {
-                    document.body.style.setProperty(varName(key), custom[mode][key]);
+                    applyVar(key, custom[mode][key]);
                 }
             });
         });
@@ -1219,7 +1234,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     custom[mode][key] = formatValue(input.value, range ? parseInt(range.value, 10) : 100);
                 }
                 if (select.value === 'eigene' && ((mode === 'dark') === dark)) {
-                    document.body.style.setProperty(varName(key), custom[mode][key]);
+                    applyVar(key, custom[mode][key]);
                 }
             });
         });

@@ -8,7 +8,12 @@
     background-size: cover;
     background-image: none;
 }
-.sw-bg-schleier { z-index: -1; background: var(--bg-primary); opacity: 0; }
+/* Der Schleier wird beim Regler "Deckkraft" ueber dem Bild eingeblendet.
+   Dafuer braucht er die deckende Hintergrundfarbe (--bg-veil): in eigenen
+   Farbwelten darf --bg-primary halbtransparent oder transparent sein, ohne
+   dass der Regler wirkungslos wird. --bg-veil traegt nur die Farbe, das
+   Alpha setzt allein die Deckkraft des Schleiers. */
+.sw-bg-schleier { z-index: -1; background: var(--bg-veil, var(--bg-primary)); opacity: 0; }
 
 /* Flächen, die das Bild durchscheinen lassen. */
 body.hat-hintergrund .site-header,

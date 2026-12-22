@@ -1475,6 +1475,14 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
         }
         $parts[] = '--' . str_replace('_', '-', $key) . ': ' . $value . ($important ? ' !important' : '');
     }
+    // Der Deckschleier ueber dem Hintergrundbild braucht eine deckende Farbe.
+    // Steht bg_primary nur mit Deckkraft (rgba) in den eigenen Farben, wird
+    // daraus der reine Farbton uebernommen; bei transparent greift die Farbe
+    // der gewaehlten Vorlage (--bg-veil in palettes.css).
+    $veil = custom_color_split(custom_color_value($settings, $group, 'bg_primary'));
+    if ($veil['hex'] !== '') {
+        $parts[] = '--bg-veil: ' . $veil['hex'] . ($important ? ' !important' : '');
+    }
     return implode('; ', $parts);
 }
 

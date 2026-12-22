@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.77.1] – 2026-12-22
+
+### Behoben
+
+- **Deckkraft-Regler des Hintergrundbilds in „Eigene Farben“:** Der Schleier über dem Hintergrundbild nutzt jetzt eine eigene, immer deckende Farbe `--bg-veil` (in `assets/css/palettes.css` je Farbwelt und Modus angelegt, `.sw-bg-schleier` in `assets/css/background.css`). Bisher zog er `var(--bg-primary)` – war der eigene Hintergrund halbtransparent (z. B. `rgba(…, 0.07)`) oder transparent, blieb der Schleier selbst bei 100 % nahezu unsichtbar, sodass der Regler für `bg_light_opacity`/`bg_dark_opacity` scheinbar wirkungslos war. `palette_css_vars()` in `app/helpers.php` übernimmt für `--bg-veil` den Farbton von `bg_primary` ohne Alpha (bei `transparent` greift die Farbe der Vorlage); die Farb-Vorschau in `themes/default/admin/settings.php` pflegt `--bg-veil` beim Ändern von Farbe, Deckkraft und Transparent-Kästchen mit.
+
 ## [1.77.0] – 2026-12-22
 
 ### Neu

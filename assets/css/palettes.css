@@ -1,5 +1,6 @@
         :root {
             --bg-primary: #f7f2e9;
+            --bg-veil: #f7f2e9;
             --bg-secondary: #fff;
             --bg-hover: #f0ebe0;
             --bg-active: #e8e0d0;
@@ -51,6 +52,7 @@
 
         body.dark-mode {
             --bg-primary: #6b4a1f;
+            --bg-veil: #6b4a1f;
             --bg-secondary: #5a3d18;
             --bg-hover: #7a5a28;
             --bg-active: #8a6830;
@@ -93,6 +95,7 @@
            aendert und nicht die Staerke. */
         body.pal-nord {
             --bg-primary: #eceff4;
+            --bg-veil: #eceff4;
             --bg-secondary: #f7f9fc;
             --bg-hover: #e2e8f0;
             --bg-active: #d8dee9;
@@ -115,6 +118,7 @@
         }
         body.dark-mode.pal-nord {
             --bg-primary: #2e3440;
+            --bg-veil: #2e3440;
             --bg-secondary: #3b4252;
             --bg-hover: #434c5e;
             --bg-active: #4c566a;
@@ -137,6 +141,7 @@
         }
         body.pal-wacholder {
             --bg-primary: #f5f2e7;
+            --bg-veil: #f5f2e7;
             --bg-secondary: #fcfaf2;
             --bg-hover: #ebe6d4;
             --bg-active: #ddd6be;
@@ -159,6 +164,7 @@
         }
         body.dark-mode.pal-wacholder {
             --bg-primary: #26251b;
+            --bg-veil: #26251b;
             --bg-secondary: #322f22;
             --bg-hover: #3b3727;
             --bg-active: #48422e;
@@ -181,6 +187,7 @@
         }
         body.pal-sol {
             --bg-primary: #f8f1dc;
+            --bg-veil: #f8f1dc;
             --bg-secondary: #fdf6e3;
             --bg-hover: #eee8d5;
             --bg-active: #e2d9bd;
@@ -203,6 +210,7 @@
         }
         body.dark-mode.pal-sol {
             --bg-primary: #002b36;
+            --bg-veil: #002b36;
             --bg-secondary: #073642;
             --bg-hover: #0e4350;
             --bg-active: #15505e;
@@ -235,6 +243,7 @@
            Palettentiddlern der Wikis auf dem MWS. */
         body.pal-flexoki {
             --bg-primary: #F2F0E5;
+            --bg-veil: #F2F0E5;
             --bg-secondary: #FFFCF0;
             --bg-hover: #F2F0E5;
             --bg-active: #E6E4D9;
@@ -257,6 +266,7 @@
         }
         body.dark-mode.pal-flexoki {
             --bg-primary: #100F0F;
+            --bg-veil: #100F0F;
             --bg-secondary: #1C1B1A;
             --bg-hover: #242322;
             --bg-active: #2C2B29;
@@ -279,6 +289,7 @@
         }
         body.pal-vanille {
             --bg-primary: #f4f4f4;
+            --bg-veil: #f4f4f4;
             --bg-secondary: #ffffff;
             --bg-hover: #f2f2f2;
             --bg-active: #e8e8e8;
@@ -301,6 +312,7 @@
         }
         body.dark-mode.pal-vanille {
             --bg-primary: #1a1b1e;
+            --bg-veil: #1a1b1e;
             --bg-secondary: #24262a;
             --bg-hover: #2c2f34;
             --bg-active: #34383e;
@@ -323,6 +335,7 @@
         }
         body.pal-wueste {
             --bg-primary: #e0d3af;
+            --bg-veil: #e0d3af;
             --bg-secondary: #E9E0C7;
             --bg-hover: #e4d9ba;
             --bg-active: #ded1ac;
@@ -345,6 +358,7 @@
         }
         body.dark-mode.pal-wueste {
             --bg-primary: #1d1a13;
+            --bg-veil: #1d1a13;
             --bg-secondary: #2a251b;
             --bg-hover: #332d21;
             --bg-active: #3c3527;
@@ -367,6 +381,7 @@
         }
         body.pal-daemmerung {
             --bg-primary: #f3ede0;
+            --bg-veil: #f3ede0;
             --bg-secondary: #fdfaf3;
             --bg-hover: #f4ecda;
             --bg-active: #ece0c4;
@@ -389,6 +404,7 @@
         }
         body.dark-mode.pal-daemmerung {
             --bg-primary: #1a1a1a;
+            --bg-veil: #1a1a1a;
             --bg-secondary: #262626;
             --bg-hover: #2e2e2e;
             --bg-active: #383838;
@@ -416,6 +432,7 @@
            allen anderen Welten ein echtes Paar bleibt. */
         body.pal-nacht {
             --bg-primary: #f5f3ee;
+            --bg-veil: #f5f3ee;
             --bg-secondary: #fffdf9;
             --bg-hover: #eae7df;
             --bg-active: #ddd9cf;
@@ -439,6 +456,7 @@
         }
         body.dark-mode.pal-nacht {
             --bg-primary: #000000;
+            --bg-veil: #000000;
             --bg-secondary: #0c0c0c;
             --bg-hover: #1a1918;
             --bg-active: #262421;
