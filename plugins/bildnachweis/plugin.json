@@ -1,0 +1,22 @@
+{
+    "name": {
+        "de": "Bildnachweis",
+        "en": "Image credits",
+        "ru": "Источники изображений",
+        "es": "Créditos de imágenes",
+        "fr": "Crédits d’images",
+        "ja": "画像クレジット",
+        "ko": "이미지 출처",
+        "zh-CN": "图片署名"
+    },
+    "description": {
+        "de": "Zeigt unten im Footer den Link „Bildnachweise“, der ein Fenster mit Urheber, Quelle, Lizenz und Änderungshinweisen öffnet. Die Angaben stehen in plugins/bildnachweis/plugin.php.",
+        "en": "Shows an “Image credits” link at the bottom of the footer that opens a dialog with author, source, licence and change notes. The entries live in plugins/bildnachweis/plugin.php.",
+        "ru": "Показывает в самом низу подвала ссылку «Источники изображений», открывающую окно с автором, источником, лицензией и примечаниями об изменениях. Данные находятся в plugins/bildnachweis/plugin.php.",
+        "es": "Muestra al final del pie de página el enlace «Créditos de imágenes», que abre una ventana con autor, fuente, licencia y notas de cambios. Los datos están en plugins/bildnachweis/plugin.php.",
+        "fr": "Affiche en bas du pied de page le lien « Crédits d’images », qui ouvre une fenêtre avec auteur, source, licence et remarques sur les modifications. Les données se trouvent dans plugins/bildnachweis/plugin.php.",
+        "ja": "フッターの一番下に「画像クレジット」リンクを表示し、作者・出典・ライセンス・変更点をまとめたウィンドウを開きます。データは plugins/bildnachweis/plugin.php にあります。",
+        "ko": "푸터 맨 아래에 ‘이미지 출처’ 링크를 표시하며, 작성자·출처·라이선스·변경 사항을 담은 창을 엽니다. 정보는 plugins/bildnachweis/plugin.php에 있습니다.",
+        "zh-CN": "在页脚最底部显示“图片署名”链接，打开包含作者、来源、许可协议和修改说明的窗口。数据位于 plugins/bildnachweis/plugin.php。"
+    }
+}

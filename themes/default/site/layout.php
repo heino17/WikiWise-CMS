@@ -337,6 +337,7 @@ $bodyStyle .= '; --site-width: ' . $siteWidth . 'px';
                     <button type="button" class="footer-cookie-btn" data-cookie-open title="<?= e(t('cookie_reopen')) ?>" aria-label="<?= e(t('cookie_reopen')) ?>"><span aria-hidden="true">🍪</span></button>
                 <?php endif; ?>
             </div>
+            <?php do_action('site_footer_after'); ?>
         </div>
     </footer>
 </div>

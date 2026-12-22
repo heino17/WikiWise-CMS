@@ -364,6 +364,7 @@ $bodyStyle .= '; --site-width: ' . $siteWidth . 'px';
                 </div>
             </div>
         </div>
+        <?php do_action('site_footer_after'); ?>
     </footer>
 </div>
     <?php if ($toTopEnabled): ?>

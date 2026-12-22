@@ -24,6 +24,7 @@ Verfügbare Hooks (Actions):
 - user_deleted($username)
 - menus_saved($menus)
 - settings_saved($settings)
+- site_footer_after() — nach der Copyright-/Hello-Zeile im Footer; für eigene Footer-Zusätze (z. B. Bildnachweis)
 
 Verfügbare Filter:
 - site_footer_text($text)
@@ -44,3 +45,5 @@ aus dem öffentlichen Upload-Ordner kein Code ausgefuehrt werden kann.
 Das Beispiel-Plugin `hello` hängt an `site_footer_text` die Zeile „Powered by OpenCode & Freecode“ an.
 
 Das mitgelieferte Plugin `welcome` nutzt `page_content` und zeigt auf der Startseite Besuchern eine Download-Einladung, angemeldeten Admins die ersten Schritte und Redakteuren ihre Aufgaben.
+
+Das mitgelieferte Plugin `bildnachweis` hängt sich an `site_footer_after` und zeigt unten im Footer den Link „Bildnachweise“, der ein Fenster mit Urheber, Quelle, Lizenz und Änderungshinweisen öffnet. Die Angaben stehen in `plugins/bildnachweis/plugin.php`; alternativ lässt sich dort ein einfacher externer Link eintragen.

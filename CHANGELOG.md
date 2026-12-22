@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.73.0] – 2026-12-22
+
+### Neu
+
+- **Plugin `bildnachweis`:** Mitgeliefertes Plugin, das ganz unten im Footer (unter der Copyright-/Hello-Zeile) den Link „Bildnachweise“ anzeigt. Ein Klick öffnet ein barrierefreies Dialogfenster mit einer Liste der Bilder samt Urheber, Quelle, Lizenz und Änderungshinweisen; Quelle und Lizenz werden als Links dargestellt, wenn eine Adresse eingetragen ist. Die Angaben stehen direkt in `plugins/bildnachweis/plugin.php` (mit Beispiel-Eintrag zum Ersetzen); alternativ lässt sich dort über `external_url` ein einfacher externer Link statt des Fensters setzen, über `label` ein eigener Linktext. Oberflächentexte in allen acht Sprachen, `plugin.json` mehrsprachig, abschaltbar unter Einstellungen → Plugins.
+- **Neuer Footer-Hook `site_footer_after`:** Wird in allen vier Site-Themes nach der Copyright-Zeile im Footer ausgelöst (im Theme `minimal` unterhalb des Footer-Rasters) und erlaubt Plugins eigene Footer-Zusätze. Dokumentiert in `plugins/README.md` und `README_features.md`/`.en.md`.
+
 ## [1.72.0] – 2026-12-22
 
 ### Neu

@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.72.0
+- **Version:** 1.73.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -721,6 +721,7 @@ Under **Settings → General → Site offline** (green = online, red = offline).
 - Name and description in the plugin list optionally live in `plugins/<name>/plugin.json` (`description` as text or per language); without the file the folder name serves as the name.
 - Example: `plugins/hello/plugin.php` appends “Powered by OpenCode & Freecode” to the footer and logs `page_saved`.
 - Bundled plugin `welcome`: shows a welcome card on the home page of the respective language – visitors (not logged in) see an invitation to WikiWise CMS with a GitHub link, ZIP download and docs link, admins see a first-steps card (create page, choose theme, manage demo, plugins, security) and editors a short task overview. Not shown in draft preview, can be disabled under Settings → Plugins.
+- Bundled plugin `bildnachweis`: shows an “Image credits” link at the very bottom of the footer (below the copyright/Hello line) that opens a dialog with author, source, licence and change notes including links. The entries live in `plugins/bildnachweis/plugin.php`; if you prefer a simple link (e.g. to your own page), set `external_url` there. Interface texts are available in all eight languages; can be disabled under Settings → Plugins.
 
 **Actions**
 | Hook | Arguments | Trigger |
@@ -732,6 +733,7 @@ Under **Settings → General → Site offline** (green = online, red = offline).
 | `menus_saved` | `$menus` | Menu selection saved |
 | `settings_saved` | `$settings` | Settings saved |
 | `pages_reordered` | `$pages` | Page tree saved via drag & drop |
+| `site_footer_after` | – | After the copyright line in the footer (for custom footer additions) |
 
 **Filters**
 | Filter | Arguments | Effect |

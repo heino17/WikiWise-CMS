@@ -9,7 +9,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
 > 🛡️ The security model is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.72.0 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.73.0 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ What WikiWise can do
 
@@ -27,6 +27,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 - 🧭 **Menus & themes:** language-aware, nestable menus for header, sidebar and footer, plus 4 bundled themes (`default`, `minimal`, `editorial`, `docs`).
 - 🎨 **Colour palettes & dark mode:** 9 colour palettes (new: Night) plus custom colours, light/dark toggle, background images and textures.
 - 👋 **Welcome cards:** The bundled `welcome` plugin shows visitors to the home page an invitation to WikiWise CMS (GitHub, ZIP download, docs) and logged-in admins the first steps.
+- 🖼️ **Image credits:** The bundled `bildnachweis` plugin adds an “Image credits” link at the bottom of the footer that opens a dialog with author, source, licence and change notes – the entries live directly in the plugin.
 - 🐦‍🔥 **Favicon:** Bundled phoenix as `favicon.ico` (16/32/48/64 px) plus an Apple Touch icon, centrally included in all four site themes and in the admin.
 - 🔎 **Full-text search:** built-in search in the front end (`/suche` or `/search`), optionally right in the header; the search term is kept when switching languages.
 - 📜 **River view & back-to-top button:** all published pages of a language one after another (filterable by tag, printable) and an optional back-to-top button with a reading progress ring.

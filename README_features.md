@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.72.0
+- **Version:** 1.73.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -721,6 +721,7 @@ Unter **Einstellungen → Allgemein → Seite offline** (grün = online, rot = o
 - Name und Beschreibung in der Plugin-Liste stehen optional in `plugins/<name>/plugin.json` (`description` als Text oder je Sprache); ohne Datei dient der Ordnername als Name.
 - Beispiel: `plugins/hello/plugin.php` hängt „Powered by OpenCode & Freecode“ an den Footer und loggt `page_saved`.
 - Mitgeliefertes Plugin `welcome`: Zeigt auf der Startseite der jeweiligen Sprache eine Begrüßungskarte – Besucher (nicht angemeldet) sehen eine Einladung zu WikiWise CMS mit GitHub-Link, ZIP-Download und Doku-Verweis, Admins eine Karte mit den ersten Schritten (Seite anlegen, Theme wählen, Demo verwalten, Plugins, Sicherheit) und Redakteure eine kurze Aufgabenübersicht. Nicht in der Entwurfsvorschau, abschaltbar unter Einstellungen → Plugins.
+- Mitgeliefertes Plugin `bildnachweis`: Zeigt ganz unten im Footer (nach der Copyright-/Hello-Zeile) den Link „Bildnachweise“, der ein Fenster mit Urheber, Quelle, Lizenz und Änderungshinweisen samt Links öffnet. Die Angaben stehen in `plugins/bildnachweis/plugin.php`; wer lieber einen einfachen Link (z. B. auf eine eigene Seite) möchte, trägt dort `external_url` ein. Die Oberflächentexte sind in allen acht Sprachen vorhanden, abschaltbar unter Einstellungen → Plugins.
 
 **Actions**
 | Hook | Argumente | Auslöser |
@@ -732,6 +733,7 @@ Unter **Einstellungen → Allgemein → Seite offline** (grün = online, rot = o
 | `menus_saved` | `$menus` | Menüauswahl gespeichert |
 | `settings_saved` | `$settings` | Einstellungen gespeichert |
 | `pages_reordered` | `$pages` | Seitenbaum per Drag & Drop gespeichert |
+| `site_footer_after` | – | Nach der Copyright-Zeile im Footer (für eigene Footer-Zusätze) |
 
 **Filter**
 | Filter | Argumente | Wirkung |
