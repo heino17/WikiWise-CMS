@@ -1,5 +1,5 @@
 {
-    "name": "Hello",
+    "name": "Powered by",
     "description": {
         "de": "Beispiel-Plugin: hängt „Powered by OpenCode & Freecode“ an die Fußzeile an und schreibt beim Speichern einer Seite einen Eintrag ins Server-Protokoll.",
         "en": "Example plugin: appends “Powered by OpenCode & Freecode” to the footer and writes a log entry to the server log when a page is saved.",

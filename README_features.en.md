@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.74.0
+- **Version:** 1.74.1
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -719,7 +719,7 @@ Under **Settings → General → Site offline** (green = online, red = offline).
 
 - Every subfolder in `plugins/` with a `plugin.php` is a plugin and active by default. Under **Settings → Plugins** each plugin can be switched on/off individually (`plugins` in `settings.json`; off = `plugin.php` is not loaded at startup, files and toggle remain, new plugins without an entry are on).
 - Name and description in the plugin list optionally live in `plugins/<name>/plugin.json` (`description` as text or per language); without the file the folder name serves as the name.
-- Example: `plugins/hello/plugin.php` appends “Powered by OpenCode & Freecode” to the footer and logs `page_saved`.
+- Example: `plugins/hello/plugin.php` (shown as “Powered by” in the plugin list) appends “Powered by OpenCode & Freecode” to the footer and logs `page_saved`.
 - Bundled plugin `welcome`: shows a welcome card on the home page of the respective language – visitors (not logged in) see an invitation to WikiWise CMS with a GitHub link, ZIP download and docs link, admins see a first-steps card (create page, choose theme, manage demo, plugins, security) and editors a short task overview. Not shown in draft preview, can be disabled under Settings → Plugins.
 - Bundled plugin `bildnachweis`: shows an “Image credits” link at the very bottom of the footer (below the copyright/Hello line) that opens a dialog with author, source, licence and change notes including links. The entries live in `plugins/bildnachweis/plugin.php` – each image is an entry in `credits`, and several authors of one image can be given as a list in `author`. If you prefer a simple link (e.g. to your own page), set `external_url` there. Interface texts are available in all eight languages; can be disabled under Settings → Plugins.
 

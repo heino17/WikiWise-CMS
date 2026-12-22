@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.74.1] – 2026-12-22
+
+### Geändert
+
+- **Plugin `hello` heißt in der Liste jetzt „Powered by“:** Anzeigename in `plugins/hello/plugin.json` geändert; Ordner und Einstellungs-Schlüssel `hello` bleiben unverändert, damit der vorhandene Schalter unter Einstellungen → Plugins erhalten bleibt.
+
 ## [1.74.0] – 2026-12-22
 
 ### Neu

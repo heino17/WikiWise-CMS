@@ -9,7 +9,7 @@ als einfacher Text oder je Sprache:
 
 ```json
 {
-    "name": "Hello",
+    "name": "Powered by",
     "description": {
         "de": "Beschreibung auf Deutsch",
         "en": "Description in English"
@@ -42,7 +42,7 @@ anpassen oder einzelne Features abschalten.
 (PHP, HTML, JavaScript, SVG und ähnliches) bleiben standardmässig gesperrt, damit
 aus dem öffentlichen Upload-Ordner kein Code ausgefuehrt werden kann.
 
-Das Beispiel-Plugin `hello` hängt an `site_footer_text` die Zeile „Powered by OpenCode & Freecode“ an.
+Das Beispiel-Plugin im Ordner `hello` (in der Plugin-Liste „Powered by“) hängt an `site_footer_text` die Zeile „Powered by OpenCode & Freecode“ an.
 
 Das mitgelieferte Plugin `welcome` nutzt `page_content` und zeigt auf der Startseite Besuchern eine Download-Einladung, angemeldeten Admins die ersten Schritte und Redakteuren ihre Aufgaben.
 
