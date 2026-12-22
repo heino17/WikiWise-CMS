@@ -12,6 +12,14 @@ foreach (($pages ?? []) as $pg) {
 $lower = static function (string $value): string {
     return function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : strtolower($value);
 };
+// Direkte Unterseiten je Seite zaehlen (fuer das Abzeichen in der Elternzeile).
+$childCounts = [];
+foreach (($pages ?? []) as $pgSlug => $pg) {
+    $pgParent = trim((string)($pg['parent'] ?? ''));
+    if ($pgParent !== '' && $pgParent !== (string)$pgSlug && isset($pages[$pgParent])) {
+        $childCounts[$pgParent] = ($childCounts[$pgParent] ?? 0) + 1;
+    }
+}
 ?>
 <h1><?= e(t('pages')) ?></h1>
 <p class="pages-actions">
@@ -36,7 +44,7 @@ $lower = static function (string $value): string {
 <table class="table pages-table" data-pages-table>
     <thead>
         <tr>
-            <?php foreach (['title' => t('title'), 'slug' => t('slug'), 'language' => t('language'), 'status' => t('status'), 'menu' => t('menu')] as $sortKey => $sortLabel): ?>
+            <?php foreach (['title' => t('title'), 'slug' => t('slug'), 'language' => t('language'), 'status' => t('status'), 'updated' => t('pages_updated'), 'menu' => t('menu')] as $sortKey => $sortLabel): ?>
                 <th scope="col" class="sortable-th" aria-sort="none">
                     <button type="button" class="table-sort" data-page-sort="<?= e($sortKey) ?>" title="<?= e(sprintf(t('sort_by'), $sortLabel)) ?>">
                         <span><?= e($sortLabel) ?></span><span class="sort-indicator" aria-hidden="true">↕</span>
@@ -56,6 +64,46 @@ $lower = static function (string $value): string {
         $statusNote = page_status_note($p);
         $menuLabel = !empty($p['in_menu']) ? t('yes') : t('no');
         $isHome = $homeSlug !== '' && (string)$slug === $homeSlug;
+        // Wo die Seite im Menue steht (Header/Sidebar/Footer) fuer den Tooltip.
+        $menuPlaces = [];
+        if (!empty($p['show_in_header'])) { $menuPlaces[] = t('menu_header'); }
+        if (!empty($p['show_in_sidebar'])) { $menuPlaces[] = t('menu_sidebar'); }
+        if (!empty($p['show_in_footer'])) { $menuPlaces[] = t('menu_footer'); }
+        $menuTitle = $menuPlaces !== [] ? sprintf(t('pages_menu_in'), implode(', ', $menuPlaces)) : '';
+        // Uebergeordnete Seite (Unterseite einer anderen Seite).
+        $parentSlug = trim((string)($p['parent'] ?? ''));
+        $hasParent = $parentSlug !== '' && $parentSlug !== (string)$slug;
+        $parentTitle = '';
+        $parentLink = '';
+        if ($hasParent) {
+            if (isset($pages[$parentSlug])) {
+                $parentTitle = (string)($pages[$parentSlug]['title'] ?? $parentSlug);
+                $parentLink = url('admin/pages/edit?slug=' . urlencode($parentSlug));
+            } else {
+                $parentTitle = $parentSlug;
+            }
+        }
+        $childCount = (int)($childCounts[$slug] ?? 0);
+        $childLabel = $childCount === 1 ? t('pages_subpage_one') : sprintf(t('pages_subpages_count'), $childCount);
+        // Uebersetzungen als kleine Flaggen neben der Sprachflagge.
+        $translationLangs = [];
+        $translationNames = [];
+        if (is_array($p['translations'] ?? null)) {
+            foreach (array_keys($p['translations']) as $trLang) {
+                $trLang = (string)$trLang;
+                if ($trLang === '' || $trLang === $pageLang) {
+                    continue;
+                }
+                $translationLangs[] = $trLang;
+                $translationNames[] = lang_name($trLang);
+            }
+        }
+        $translationTitle = $translationNames !== [] ? sprintf(t('pages_translations_title'), implode(', ', $translationNames)) : '';
+        // Zuletzt geaendert: Anzeige in Ortszeit, sortierbar ueber ISO-Wert.
+        $updatedRaw = trim((string)($p['updated'] ?? ''));
+        $updatedTs = $updatedRaw !== '' ? (int)strtotime($updatedRaw) : 0;
+        $updatedLabel = $updatedTs > 0 ? date('d.m.Y H:i', $updatedTs) : '–';
+        $updatedSort = $updatedTs > 0 ? date('Y-m-d H:i:s', $updatedTs) : '';
         $searchText = $lower(implode(' ', array_filter([
             $pageTitle,
             (string)$slug,
@@ -65,6 +113,10 @@ $lower = static function (string $value): string {
             $menuLabel,
             (string)($p['menu_label'] ?? ''),
             $isHome ? t('pages_home') : '',
+            $parentTitle,
+            implode(' ', $translationNames),
+            $menuTitle,
+            $updatedLabel,
         ], static fn(string $value): bool => $value !== '')));
         ?>
         <tr class="<?= $isHome ? 'is-home' : '' ?>" data-page-row
@@ -73,6 +125,7 @@ $lower = static function (string $value): string {
             data-lang="<?= e($pageLang) ?>"
             data-language="<?= e($pageLangName) ?>"
             data-status="<?= e($statusLabel) ?>"
+            data-updated="<?= e($updatedSort) ?>"
             data-menu="<?= e($menuLabel) ?>"
             data-search="<?= e($searchText) ?>">
             <td class="page-col-title">
@@ -84,17 +137,46 @@ $lower = static function (string $value): string {
                     <?php if ((string)($p['system'] ?? '') !== ''): ?>
                         <span class="page-home-badge page-system-badge" title="<?= e(t('page_system_title')) ?>"><span aria-hidden="true">✉️</span> <?= e(t('page_system_short')) ?></span>
                     <?php endif; ?>
+                    <?php if ($childCount > 0): ?>
+                        <span class="page-subpages-badge" title="<?= e($childLabel) ?>"><span aria-hidden="true">▾</span> <?= e($childLabel) ?></span>
+                    <?php endif; ?>
                 </span>
+                <?php if ($hasParent): ?>
+                    <span class="page-parent-line" title="<?= e(sprintf(t('pages_subpage_of'), $parentTitle)) ?>">
+                        <span aria-hidden="true">↳</span>
+                        <?php if ($parentLink !== ''): ?>
+                            <a href="<?= e($parentLink) ?>" aria-label="<?= e(sprintf(t('pages_subpage_of'), $parentTitle)) ?>"><?= e($parentTitle) ?></a>
+                        <?php else: ?>
+                            <?= e($parentTitle) ?>
+                        <?php endif; ?>
+                    </span>
+                <?php endif; ?>
             </td>
             <td data-label="<?= e(t('slug')) ?>"><?= e($slug) ?></td>
-            <td class="page-lang" data-label="<?= e(t('language')) ?>"><span title="<?= e($pageLangName) ?>" aria-label="<?= e($pageLangName) ?>"><?= e(lang_flag($pageLang)) ?></span></td>
+            <td class="page-lang" data-label="<?= e(t('language')) ?>">
+                <span title="<?= e($pageLangName) ?>" aria-label="<?= e($pageLangName) ?>"><?= e(lang_flag($pageLang)) ?></span>
+                <?php if ($translationLangs !== []): ?>
+                    <span class="page-lang-translations" title="<?= e($translationTitle) ?>" aria-label="<?= e($translationTitle) ?>">
+                        <?php foreach ($translationLangs as $trLang): ?>
+                            <span class="page-translation-flag" title="<?= e(lang_name($trLang)) ?>"><?= e(lang_flag($trLang)) ?></span>
+                        <?php endforeach; ?>
+                    </span>
+                <?php endif; ?>
+            </td>
             <td data-label="<?= e(t('status')) ?>">
                 <span class="status-pill <?= page_schedule_state($p)['pending'] ? 'is-scheduled' : (page_schedule_state($p)['expired'] ? 'is-expired' : '') ?>"><?= e($statusLabel) ?></span>
                 <?php if ($statusNote !== ''): ?>
                     <span class="status-note"><?= e($statusNote) ?></span>
                 <?php endif; ?>
             </td>
-            <td data-label="<?= e(t('menu')) ?>"><?= e($menuLabel) ?></td>
+            <td class="page-col-updated" data-label="<?= e(t('pages_updated')) ?>">
+                <?php if ($updatedTs > 0): ?>
+                    <a class="page-updated-link" href="<?= e(url('admin/pages/revisions') . '?slug=' . urlencode((string)$slug)) ?>" title="<?= e(t('revisions_open')) ?>"><?= e($updatedLabel) ?></a>
+                <?php else: ?>
+                    <?= e($updatedLabel) ?>
+                <?php endif; ?>
+            </td>
+            <td data-label="<?= e(t('menu')) ?>"<?= $menuTitle !== '' ? ' title="' . e($menuTitle) . '"' : '' ?>><?= e($menuLabel) ?></td>
             <td class="page-col-actions" data-label="<?= e(t('actions')) ?>">
                 <div class="table-icon-actions">
                     <a class="icon-action" href="<?= e(url($slug)) ?>" target="_blank" rel="noopener" title="<?= e(t('view')) ?>" aria-label="<?= e(t('view')) ?>: <?= e($pageTitle) ?>"><span aria-hidden="true">👁️</span></a>
@@ -109,7 +191,7 @@ $lower = static function (string $value): string {
         </tr>
         <?php endforeach; ?>
         <?php if (empty($pages)): ?>
-        <tr class="pages-empty-row"><td colspan="6"><?= e(t('no_pages')) ?></td></tr>
+        <tr class="pages-empty-row"><td colspan="7"><?= e(t('no_pages')) ?></td></tr>
         <?php endif; ?>
     </tbody>
 </table>

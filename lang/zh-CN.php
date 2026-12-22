@@ -998,4 +998,10 @@ return [
     'revisions_limit_current' => '当前已存储：%1$d 个版本（%2$s）。',
     'revisions_limit_saved' => '每页版本数：%1$d – 已删除 %2$d 个旧版本。',
     'revisions_limit_invalid' => '请输入 0 到 500 之间的整数。',
+    'pages_updated' => '已修改',
+    'pages_subpage_of' => '%s 的子页面',
+    'pages_subpage_one' => '1 个子页面',
+    'pages_subpages_count' => '%d 个子页面',
+    'pages_translations_title' => '翻译：%s',
+    'pages_menu_in' => '菜单位置：%s',
 ];

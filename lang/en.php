@@ -998,4 +998,10 @@ return [
     'revisions_limit_current' => 'Currently stored: %1$d versions (%2$s).',
     'revisions_limit_saved' => 'Versions per page: %1$d – %2$d older versions removed.',
     'revisions_limit_invalid' => 'Please enter a whole number between 0 and 500.',
+    'pages_updated' => 'Updated',
+    'pages_subpage_of' => 'Subpage of %s',
+    'pages_subpage_one' => '1 subpage',
+    'pages_subpages_count' => '%d subpages',
+    'pages_translations_title' => 'Translations: %s',
+    'pages_menu_in' => 'In menu: %s',
 ];

@@ -311,6 +311,37 @@ body.dark-mode .server-pill.is-warn { color: #ef9a9a; }
 }
 .pages-table tbody tr.is-home { background: var(--bg-hover, #f0ebe0); background: color-mix(in srgb, var(--accent-color, #b8860b) 9%, transparent); }
 .pages-table tbody tr.is-home > td:first-child { box-shadow: inset 3px 0 0 var(--accent-color, #b8860b); }
+/* Unterseiten: gedämpfte Elternzeile unter dem Titel und Zähler-Abzeichen bei Elternseiten. */
+.page-subpages-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .2rem;
+    padding: .12rem .5rem;
+    border-radius: 999px;
+    background: var(--bg-active, #e8e0d0);
+    color: var(--text-secondary, #6b5744);
+    font-size: .72rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+.page-parent-line {
+    display: block;
+    margin-top: .15rem;
+    font-size: .78rem;
+    color: var(--text-muted, #8b7355);
+    line-height: 1.35;
+}
+.page-parent-line a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.page-parent-line a:hover,
+.page-parent-line a:focus-visible { color: var(--accent-color, #b8860b); border-bottom-style: solid; }
+/* Übersetzungen: kleine Flaggen neben der Sprachflagge. */
+.page-lang-translations { display: inline-flex; align-items: center; gap: .1rem; margin-left: .3rem; font-size: .8rem; opacity: .9; }
+.page-lang-translations .page-translation-flag { line-height: 1; }
+/* Spalte „Geändert“: Datum führt zur Versionsliste. */
+.page-updated-link { color: inherit; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.page-updated-link:hover,
+.page-updated-link:focus-visible { color: var(--accent-color, #b8860b); text-decoration: underline; }
 fieldset { border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: 1rem; margin: 1rem 0; min-width: 0; }
 legend { font-weight: 600; padding: 0 .5rem; }
 label { display: block; margin: .5rem 0; }

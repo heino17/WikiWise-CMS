@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.68.2
+- **Version:** 1.69.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -177,11 +177,15 @@ Mit der Tastatur ist der erste Stopp der Sprunglink „Zum Inhalt springen“. O
 `/admin/pages`
 
 ### Seitenliste
-- Tabelle mit Titel, Slug, Sprach-Flagge, Status, Menü (Ja/Nein) und Aktionen.
-- **Suche** (Titel, Slug, Sprache, Status, Menülabel) und **Sprachfilter**.
-- **Sortierung** per Klick auf die Spaltenköpfe (auf-/absteigend, ▲/▼).
+- Tabelle mit Titel, Slug, Sprach-Flagge, Status, **Geändert**, Menü (Ja/Nein) und Aktionen.
+- **Suche** (Titel, Slug, Sprache, Status, Menülabel, Elternseite, Übersetzungen, Datum) und **Sprachfilter**.
+- **Sortierung** per Klick auf die Spaltenköpfe (Titel, Slug, Sprache, Status, Geändert, Menü; auf-/absteigend, ▲/▼).
 - Trefferzähler „x / y Seiten“, Leerzustand bei null Treffern.
 - Startseite ist mit 🏠 markiert.
+- **Unterseiten:** Unter dem Titel steht bei Unterseiten eine gedämpfte Zeile **↳ Elternseite** (Link in den Editor der übergeordneten Seite); Elternseiten tragen ein Abzeichen **▾ n Unterseiten** (direkte Unterseiten).
+- **Übersetzungen:** Neben der Sprachflagge stehen kleine Flaggen der eingetragenen Übersetzungen (Tooltip mit Sprachnamen).
+- **Menü:** Tooltip nennt, wo die Seite im Menü steht (Header, Sidebar, Footer).
+- **Geändert:** Datum und Uhrzeit der letzten Änderung; ein Klick öffnet die Versionsliste der Seite.
 - Aktionen je Zeile: **Ansehen** (neuer Tab), **Bearbeiten**, **Löschen** (mit Bestätigung).
 - Button **Neue Seite**, und – falls Schlagworte existieren – **Schlagworte bearbeiten**.
 - Darunter aufklappbar: **Markdown-Import** und **Markdown-Export** (siehe Abschnitt 19).

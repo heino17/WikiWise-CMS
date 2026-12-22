@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.68.2
+- **Version:** 1.69.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -177,11 +177,15 @@ With the keyboard, the first stop is the “Skip to content” link. Without it,
 `/admin/pages`
 
 ### Page list
-- Table with title, slug, language flag, status, menu (yes/no) and actions.
-- **Search** (title, slug, language, status, menu label) and **language filter**.
-- **Sorting** by clicking column headers (ascending/descending, ▲/▼).
+- Table with title, slug, language flag, status, **Updated**, menu (yes/no) and actions.
+- **Search** (title, slug, language, status, menu label, parent page, translations, date) and **language filter**.
+- **Sorting** by clicking column headers (title, slug, language, status, updated, menu; ascending/descending, ▲/▼).
 - Result counter “x / y pages”, empty state when there are no results.
 - The home page is marked with 🏠.
+- **Subpages:** For subpages a muted line **↳ parent page** appears below the title (links to the parent page’s editor); parent pages carry a badge **▾ n subpages** (direct subpages).
+- **Translations:** Small flags of the registered translations appear next to the language flag (tooltip with language names).
+- **Menu:** Tooltip states where the page appears in the menu (header, sidebar, footer).
+- **Updated:** Date and time of the last change; clicking it opens the page’s revision list.
 - Actions per row: **View** (new tab), **Edit**, **Delete** (with confirmation).
 - Button **New page**, and – if tags exist – **Edit tags**.
 - Below, collapsible: **Markdown import** and **Markdown export** (see section 19).

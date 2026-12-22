@@ -998,4 +998,10 @@ return [
     'revisions_limit_current' => '現在の保存数：%1$d 版（%2$s）。',
     'revisions_limit_saved' => '1ページあたりの版数：%1$d – 古い版を %2$d 件削除しました。',
     'revisions_limit_invalid' => '0～500の整数を入力してください。',
+    'pages_updated' => '更新日',
+    'pages_subpage_of' => '%s のサブページ',
+    'pages_subpage_one' => 'サブページ 1 件',
+    'pages_subpages_count' => 'サブページ %d 件',
+    'pages_translations_title' => '翻訳：%s',
+    'pages_menu_in' => 'メニュー内：%s',
 ];

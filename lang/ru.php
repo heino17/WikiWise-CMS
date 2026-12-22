@@ -996,4 +996,10 @@ return [
     'revisions_limit_current' => 'Сейчас сохранено: %1$d версий (%2$s).',
     'revisions_limit_saved' => 'Версий на страницу: %1$d – удалено старых версий: %2$d.',
     'revisions_limit_invalid' => 'Введите целое число от 0 до 500.',
+    'pages_updated' => 'Изменено',
+    'pages_subpage_of' => 'Подстраница %s',
+    'pages_subpage_one' => '1 подстраница',
+    'pages_subpages_count' => 'Подстраниц: %d',
+    'pages_translations_title' => 'Переводы: %s',
+    'pages_menu_in' => 'В меню: %s',
 ];

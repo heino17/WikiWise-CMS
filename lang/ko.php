@@ -998,4 +998,10 @@ return [
     'revisions_limit_current' => '현재 저장됨: %1$d개 버전(%2$s).',
     'revisions_limit_saved' => '페이지당 버전 수: %1$d – 오래된 버전 %2$d개 삭제됨.',
     'revisions_limit_invalid' => '0에서 500 사이의 정수를 입력하세요.',
+    'pages_updated' => '수정됨',
+    'pages_subpage_of' => '%s의 하위 페이지',
+    'pages_subpage_one' => '하위 페이지 1개',
+    'pages_subpages_count' => '하위 페이지 %d개',
+    'pages_translations_title' => '번역: %s',
+    'pages_menu_in' => '메뉴 위치: %s',
 ];

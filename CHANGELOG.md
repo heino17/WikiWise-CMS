@@ -7,6 +7,17 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.69.0] – 2026-12-22
+
+### Neu
+
+- **Seitenliste (`/admin/pages`) zeigt mehr Zusammenhänge pro Zeile:**
+  - **Unterseiten:** Bei Seiten mit `parent` steht unter dem Titel eine gedämpfte Zeile **↳ Elternseite** mit Link in den Editor der übergeordneten Seite (fehlt sie, wird der Slug ohne Link gezeigt). Elternseiten zeigen ein Abzeichen **▾ n Unterseiten** (direkte Unterseiten, gezählt über `parent`). Elternseite und Abzeichen fließen in die Suche ein.
+  - **Spalte „Geändert“:** sortierbar über `data-updated` (ISO-Wert), Anzeige `d.m.Y H:i` in Ortszeit; ein Klick auf das Datum öffnet die Versionsliste der Seite (`/admin/pages/revisions?slug=…`), Tooltip „Versionen ansehen“.
+  - **Übersetzungen:** kleine Flaggen der in `translations` eingetragenen Sprachen neben der Sprachflagge, Tooltip mit den Sprachnamen; auch durchsuchbar.
+  - **Menü-Tooltip:** Die Ja/Nein-Zelle nennt im Tooltip, wo die Seite steht (Header, Sidebar, Footer).
+- Leere Tabellenzeile auf `colspan="7"` erweitert, Stile `.page-subpages-badge`, `.page-parent-line`, `.page-lang-translations`, `.page-updated-link` in `assets/css/admin.css`, 6 neue Sprachschlüssel (`pages_updated`, `pages_subpage_of`, `pages_subpage_one`, `pages_subpages_count`, `pages_translations_title`, `pages_menu_in`) in allen 8 Sprachen (991 Schlüssel je Sprache), Doku in beiden Sprachen ergänzt.
+
 ## [1.68.2] – 2026-12-22
 
 ### Geändert
