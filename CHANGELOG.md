@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.77.2] – 2026-12-22
+
+### Behoben
+
+- **Hintergrundfarbe mit Deckkraft in „Eigene Farben“:** Bei 0 % Bild-Deckkraft deckte der Schleier das Bild komplett mit einer deckenden Schleierfarbe ab; die eingestellte Deckkraft der Hintergrundfarbe (z. B. 2 % statt 70 %) war dadurch nicht sichtbar. Die Bild-Deckkraft (`bg_light_opacity`/`bg_dark_opacity`) liegt jetzt direkt als `opacity` am `.sw-bg-bild` (Schleier-Element entfällt in allen vier Site-Themes, Admin und `assets/css/background.css`); die Seitenfläche legt `--bg-primary` als Verlauf über die deckende Farbe der Vorlage `--bg-base` (in `assets/css/palettes.css` je Welt und Modus, `assets/css/site.css`, `assets/css/admin.css`). Die `--bg-veil`-Ausgabe aus 1.77.1 entfällt wieder; die Regler-Vorschau in `themes/default/admin/settings.php` setzt die Deckkraft direkt am Bild.
+
 ## [1.77.1] – 2026-12-22
 
 ### Behoben

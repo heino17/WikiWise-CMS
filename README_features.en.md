@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.77.1
+- **Version:** 1.77.2
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -420,7 +420,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
   - per mode (light/dark) 17 colours: surfaces (background, secondary surface, hover, active), border, texts (text, secondary text, muted text), accent (accent, hover, accent text), states (danger, hover, success), code surface, table header and blockquote line; the fields are arranged in a grid,
   - every colour field has a small checkbox for **transparent** (tooltip; hint above the list): `transparent` is stored and output as a CSS variable (e.g. `--border-color: transparent`),
   - surfaces, borders, accents, states as well as code/table/blockquote colours additionally have an **opacity slider** (0–100 %): below 100 % the value is stored and output as `rgba(...)`, 0 % matches the transparent checkbox; **text colours** (text, secondary text, muted text, accent text) deliberately have no slider and stay fully opaque.
-- **Background image:** one card per light/dark (light left, dark right; stacked on narrow windows) with filename from `data/uploads`, upload, preview and opacity 0–100 % (veil); the veil always uses the opaque background colour (even if the background is semi-transparent or transparent in “Custom colours”), so the slider has a visible effect.
+- **Background image:** one card per light/dark (light left, dark right; stacked on narrow windows) with filename from `data/uploads`, upload, preview and opacity 0–100 % (applied directly to the image). The background colour sits on top with its own opacity – above the opaque colour of the selected template (`--bg-base`), so even 2 % or 70 % in “Custom colours” has a visible effect.
 - **Surface textures:** hatching in the header, dot grid in content & sidebar (follow colour palette and mode).
 - Changes are shown **immediately as a preview** in the form; permanently only after “Save”.
 
@@ -452,7 +452,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 - **Admin:** light/dark toggle at the bottom of the sidebar; the colour palette is chosen in the settings.
 - **Custom palette:** stored colours override the base palette; separately per mode. Missing values inherit from the template. Every solid colour variable can be set (surfaces, border, texts, accent incl. hover, danger/success incl. hover, code, table header, blockquote line); alpha values (veil, shadow, texture) still come from the template. This also lets the sidebar and its menu links (hover, active surface, text colour) match the custom world.
 - **Night:** built-in black world – in dark mode pure black with a warm gold accent, in light mode a pale moon white with the same gold accent.
-- Background images are included as `data/uploads/<file>`; opacity controls a veil on top.
+- Background images are included as `data/uploads/<file>`; opacity directly controls the image transparency, with the background colour layered above it (in custom colours with adjustable opacity over the template colour).
 
 ---
 

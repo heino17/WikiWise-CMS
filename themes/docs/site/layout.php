@@ -164,8 +164,7 @@ $bodyStyle .= '; --site-width: ' . $siteWidth . 'px';
 </div>
 <?php endif; ?>
 <?php if ($hasBg): ?>
-<div class="sw-bg-bild" style="background-image: url('<?= e(url('data/uploads/' . $bgImage)) ?>');"></div>
-<div class="sw-bg-schleier" style="opacity: <?= e((string)((100 - $bgOpacity) / 100)) ?>;"></div>
+<div class="sw-bg-bild" style="background-image: url('<?= e(url('data/uploads/' . $bgImage)) ?>'); opacity: <?= e((string)(max(0, min(100, $bgOpacity)) / 100)) ?>;"></div>
 <?php endif; ?>
 <div class="site-shell">
     <header class="site-header <?= !empty($settings['sticky_header']) ? 'sticky' : '' ?>">

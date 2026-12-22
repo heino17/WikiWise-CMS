@@ -10,7 +10,10 @@
 html { scroll-padding-top: 5.5rem; }
 html.hat-sticky-header { scroll-padding-top: var(--header-offset, 5.5rem); }
 @media (max-width: 720px) { html { scroll-padding-top: 0; } }
-body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; color: var(--text-primary, #222); background: var(--bg-primary, #f7f7f9); display: flex; flex-direction: column; min-height: 100vh; }
+/* Seitenflaeche: --bg-primary kann in eigenen Farbwelten halbtransparent oder
+   transparent sein; darunter liegt die deckende Farbe der Vorlage (--bg-base),
+   damit die Deckkraft der Hintergrundfarbe sichtbar bleibt. */
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; color: var(--text-primary, #222); background-color: var(--bg-base, #f7f7f9); background-image: linear-gradient(var(--bg-primary, #f7f7f9), var(--bg-primary, #f7f7f9)); display: flex; flex-direction: column; min-height: 100vh; }
 /* Rahmen um Header, Inhalt und Footer: begrenzt die Gesamtbreite und haelt
    auf breiten Fenstern links und rechts Abstand. --site-width kommt aus den
    Layouts (Standard 1500px); auf schmalen Fenstern faellt der Rahmen weg. */

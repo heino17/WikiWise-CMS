@@ -825,15 +825,15 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
 
     <script>
     (function () {
-        var veil = document.querySelector('.sw-bg-schleier');
+        var bgImage = document.querySelector('.sw-bg-bild');
         var isDark = document.body.classList.contains('dark-mode');
         document.querySelectorAll('[data-bg-opacity]').forEach(function (input) {
             var output = input.closest('.bg-opacity').querySelector('[data-bg-opacity-output]');
             function render() {
                 var value = Math.max(0, Math.min(100, parseInt(input.value, 10) || 0));
                 if (output) output.textContent = value + ' %';
-                if (veil && input.getAttribute('data-mode') === (isDark ? 'dark' : 'light')) {
-                    veil.style.opacity = String((100 - value) / 100);
+                if (bgImage && input.getAttribute('data-mode') === (isDark ? 'dark' : 'light')) {
+                    bgImage.style.opacity = String(value / 100);
                 }
             }
             input.addEventListener('input', render);
@@ -969,21 +969,10 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             keys.forEach(function (key) {
                 document.body.style.removeProperty(varName(key));
             });
-            document.body.style.removeProperty('--bg-veil');
         }
 
-        // Eigene Farbe auf den Body setzen; fuer den Hintergrund zusaetzlich
-        // die deckende Schleierfarbe ohne Alpha pflegen.
         function applyVar(key, value) {
             document.body.style.setProperty(varName(key), value);
-            if (key === 'bg_primary') {
-                var hex = (value && value !== 'transparent') ? cssHex(value) : '';
-                if (hex) {
-                    document.body.style.setProperty('--bg-veil', hex);
-                } else {
-                    document.body.style.removeProperty('--bg-veil');
-                }
-            }
         }
 
         function cssHex(value) {

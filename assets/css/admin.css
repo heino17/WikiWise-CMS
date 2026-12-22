@@ -6,7 +6,8 @@ body.admin-body {
     margin: 0;
     display: flex;
     min-height: 100vh;
-    background: var(--bg-primary, #f7f2e9);
+    background-color: var(--bg-base, #f7f2e9);
+    background-image: linear-gradient(var(--bg-primary, #f7f2e9), var(--bg-primary, #f7f2e9));
     color: var(--text-primary, #3d2f1f);
 }
 a { color: var(--accent-color, #b8860b); }

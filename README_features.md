@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.77.1
+- **Version:** 1.77.2
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -420,7 +420,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
   - je Modus (Hell/Dunkel) 17 Farben: Flächen (Hintergrund, Sekundärfläche, Hover, Aktiv), Rahmen, Texte (Text, Sekundärtext, gedämpfter Text), Akzent (Akzent, Hover, Akzent-Text), Zustände (Gefahr, Hover, Erfolg), Code-Fläche, Tabellenkopf und Zitatlinie; die Felder stehen als Raster nebeneinander,
   - jedes Farbfeld hat ein kleines Kästchen für **transparent** (Tooltip; Hinweis über der Liste): gespeichert wird `transparent` und als CSS-Variable ausgegeben (z. B. `--border-color: transparent`),
   - für Flächen, Rahmen, Akzente, Zustände sowie Code/Tabellen/Zitatlinie gibt es zusätzlich einen **Deckkraft-Regler** (0–100 %): unter 100 % wird der Wert als `rgba(...)` gespeichert und ausgegeben, 0 % entspricht dem Transparent-Kästchen; **Textfarben** (Text, Sekundärtext, gedämpfter Text, Akzent-Text) haben bewusst keinen Regler und bleiben voll deckend.
-- **Hintergrundbild:** je Hell/Dunkel eine eigene Karte (Hell links, Dunkel rechts; auf schmalen Fenstern untereinander) mit Dateiname aus `data/uploads`, Upload, Vorschau und Deckkraft 0–100 % (Schleier); der Schleier nutzt dabei immer die deckende Hintergrundfarbe (auch wenn der Hintergrund in „Eigene Farben“ halbtransparent oder transparent ist), damit der Regler sichtbar wirkt.
+- **Hintergrundbild:** je Hell/Dunkel eine eigene Karte (Hell links, Dunkel rechts; auf schmalen Fenstern untereinander) mit Dateiname aus `data/uploads`, Upload, Vorschau und Deckkraft 0–100 % (direkt als Deckkraft des Bildes). Die Hintergrundfarbe liegt mit ihrer eigenen Deckkraft darüber – über der deckenden Farbe der gewählten Vorlage (`--bg-base`), sodass auch 2 % oder 70 % in „Eigene Farben“ sichtbar wirken.
 - **Oberflächen-Texturen:** Schraffur im Header, Punktraster in Inhalt & Sidebar (folgen der Farbwelt und dem Modus).
 - Änderungen werden im Formular **sofort als Vorschau** angezeigt; dauerhaft erst mit „Speichern“.
 
@@ -452,7 +452,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - **Admin:** Hell/Dunkel-Umschalter unten in der Sidebar; die Farbwelt wird in den Einstellungen gewählt.
 - **Eigene Farbwelt:** gespeicherte Farben überschreiben die Basis-Palette; pro Modus getrennt. Fehlende Werte erben von der Vorlage. Einstellbar sind alle festen Farbvariablen (Flächen, Rahmen, Texte, Akzent inkl. Hover, Gefahr/Success inkl. Hover, Code, Tabellenkopf, Zitatlinie); Alpha-Werte (Schleier, Schatten, Textur) kommen weiterhin aus der Vorlage. So lassen sich auch Seitenleiste und Menü-Links (Hover, aktive Fläche, Textfarbe) mit der eigenen Welt abstimmen.
 - **Nacht:** eingebaute Schwarzwelt – im Dunkel-Modus reines Schwarz mit warmem Goldton, im Hell-Modus ein helles Mondweiß mit demselben Goldton.
-- Hintergrundbilder werden als `data/uploads/<datei>` eingebunden; die Deckkraft steuert einen Schleier darüber.
+- Hintergrundbilder werden als `data/uploads/<datei>` eingebunden; die Deckkraft steuert direkt die Transparenz des Bildes, die Hintergrundfarbe liegt darüber (bei eigenen Farben mit wählbarer Deckkraft über der Vorlagenfarbe).
 
 ---
 

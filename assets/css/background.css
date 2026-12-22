@@ -1,19 +1,18 @@
-/* Hintergrundbild und Deckschleier – gemeinsam für Frontend und Backend.
-   palettes.css und die Modus-Klasse bestimmen die Farbe des Schleiers. */
-.sw-bg-bild, .sw-bg-schleier { position: fixed; inset: 0; pointer-events: none; }
+/* Hintergrundbild – gemeinsam fuer Frontend und Backend.
+   Die Deckkraft des Bildes (bg_light_opacity/bg_dark_opacity) steht direkt
+   am Bild (opacity); darunter liegt die Seitenflaeche aus --bg-primary ueber
+   der deckenden Vorlagenfarbe --bg-base. So bleibt die Deckkraft der eigenen
+   Hintergrundfarbe auch bei 0 % Bild-Deckkraft sichtbar. */
 .sw-bg-bild {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
     z-index: -2;
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     background-image: none;
 }
-/* Der Schleier wird beim Regler "Deckkraft" ueber dem Bild eingeblendet.
-   Dafuer braucht er die deckende Hintergrundfarbe (--bg-veil): in eigenen
-   Farbwelten darf --bg-primary halbtransparent oder transparent sein, ohne
-   dass der Regler wirkungslos wird. --bg-veil traegt nur die Farbe, das
-   Alpha setzt allein die Deckkraft des Schleiers. */
-.sw-bg-schleier { z-index: -1; background: var(--bg-veil, var(--bg-primary)); opacity: 0; }
 
 /* Flächen, die das Bild durchscheinen lassen. */
 body.hat-hintergrund .site-header,
