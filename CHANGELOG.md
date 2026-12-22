@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.77.3] – 2026-12-22
+
+### Behoben
+
+- **Seitenleisten-Zustand für Admins im Frontend:** Der beim angemeldeten Admin angezeigte Seitenbaum war am Desktop bei jedem Laden fest aufgeklappt und überging die gespeicherte Wahl (`ww-sidebar-collapsed`). Jetzt gilt auch dort der gespeicherte Zustand (Standard bleibt offen); das frühe Kopf-Skript und die Breakpoint-Behandlung in allen vier Site-Themes (`themes/*/site/layout.php`) verzichten auf das erzwungene Aufklappen, und der nicht mehr definierte `hasTree`-Zweig entfällt.
+
 ## [1.77.2] – 2026-12-22
 
 ### Behoben

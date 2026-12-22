@@ -65,7 +65,7 @@ $navToolsVisible = $searchBoxShown || $riverEnabled || $navModeToggle || $navPal
     <script>
     // Zuklapp-Zustand vor dem ersten Zeichnen setzen: Desktop folgt dem
     // gespeicherten Zustand bzw. dem Admin-Standard, das Phone startet immer
-    // eingeklappt. Nur am Desktop ist der Admin-Baum fest offen.
+    // eingeklappt. Auch der Admin-Baum merkt sich eine eigene Wahl.
     (function () {
         var root = document.documentElement;
         // Merker fuer "JavaScript ist da": Ohne ihn bleibt die Seitenleiste
@@ -74,10 +74,6 @@ $navToolsVisible = $searchBoxShown || $riverEnabled || $navModeToggle || $navPal
         root.classList.add('sb-js');
         var narrow = false;
         try { narrow = window.matchMedia('(max-width: 720px)').matches; } catch (e) {}
-        if (!narrow && root.getAttribute('data-sidebar-tree') === '1') {
-            root.classList.remove('sb-collapsed');
-            return;
-        }
         var stored = null;
         try {
             stored = localStorage.getItem(narrow ? 'ww-sidebar-collapsed-narrow' : 'ww-sidebar-collapsed');
@@ -495,9 +491,7 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         var onBreakpoint = function () {
             var narrow = narrowMq.matches;
             var stored = readKey(narrow);
-            if (hasTree && !narrow) {
-                apply(false);
-            } else if (narrow) {
+            if (narrow) {
                 apply(stored !== '0');
             } else if (stored === '1') {
                 apply(true);
