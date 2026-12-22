@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.75.0
+- **Version:** 1.76.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -349,6 +349,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - Je Zeile: Checkbox „Aufnehmen“ + frei editierbares **Label**.
 - Die Checkbox entspricht exakt den Menü-Schaltern im Seitenformular; Änderungen werden in beide Richtungen synchronisiert.
 - „Speichern“ übernimmt Auswahl und Labels; die Struktur (Eltern/Kinder) kommt aus dem Baum.
+- Die Aktionsleiste mit **Speichern** und dem Schalter **Oben anheften** steht oben auf der Seite und bleibt beim Scrollen optional fixiert (Zustand wird im Browser gemerkt).
 - **Header und Sidebar** geben Untermenüs verschachtelt aus; das **Footer-Menü** wird flach ausgegeben.
 - Menüs sind sprachabhängig: Im Frontend erscheinen nur Seiten der aktuellen Sprache.
 
@@ -379,7 +380,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 ## 10. Einstellungen
 
-`/admin/settings` (nur Admin) – sieben Tabs, ein gemeinsames Formular. Der Tab **Kontakt** wird in Abschnitt 23 beschrieben, **Plugins** in Abschnitt 20.
+`/admin/settings` (nur Admin) – sieben Tabs, ein gemeinsames Formular. Die fixierbare Aktionsleiste mit **Speichern** und **Oben anheften** steht oben über den Tabs. Der Tab **Kontakt** wird in Abschnitt 23 beschrieben, **Plugins** in Abschnitt 20.
 
 ### Tab „Allgemein“
 | Feld | Wirkung |

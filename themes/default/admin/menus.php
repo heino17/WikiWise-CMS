@@ -17,6 +17,17 @@ foreach ($pages as $p) {
 <h1><?= e(t('menus')) ?></h1>
 <p class="hint"><?= e(t('menus_hint')) ?></p>
 
+<div class="form-actions page-form-actions is-sticky" data-page-actions data-actions-storage="ww_menus_actions_sticky">
+    <button type="submit" form="menus-form"><?= e(t('save')) ?></button>
+    <label class="page-actions-pin" title="<?= e(t('page_actions_pin_hint')) ?>">
+        <span><?= e(t('page_actions_pin')) ?></span>
+        <span class="switch">
+            <input type="checkbox" data-page-actions-pin checked>
+            <span class="slider"></span>
+        </span>
+    </label>
+</div>
+
 <fieldset>
     <legend><?= e(t('page_tree')) ?></legend>
     <p class="hint"><?= e(t('tree_hint')) ?></p>
@@ -37,7 +48,7 @@ foreach ($pages as $p) {
     <?= render_page_tree(page_tree_items($pages), 'admin') ?>
 </fieldset>
 
-<form method="post" action="<?= e(url('admin/menus/save')) ?>">
+<form method="post" id="menus-form" action="<?= e(url('admin/menus/save')) ?>">
     <?= csrf_field() ?>
     <p class="hint"><?= e(t('menus_table_hint')) ?></p>
     <?php foreach ($positions as $pos => $label): ?>
@@ -68,5 +79,28 @@ foreach ($pages as $p) {
             </table>
         </fieldset>
     <?php endforeach; ?>
-    <button type="submit"><?= e(t('save')) ?></button>
 </form>
+
+<script>
+(function () {
+    var bar = document.querySelector('[data-page-actions]');
+    var pin = document.querySelector('[data-page-actions-pin]');
+    if (!bar || !pin) return;
+    var storageKey = bar.getAttribute('data-actions-storage') || 'ww_menus_actions_sticky';
+    function apply(sticky) {
+        bar.classList.toggle('is-sticky', sticky);
+        pin.checked = sticky;
+    }
+    var initial = true;
+    try {
+        var saved = window.localStorage.getItem(storageKey);
+        if (saved === '0') initial = false;
+        else if (saved === '1') initial = true;
+    } catch (e) {}
+    apply(initial);
+    pin.addEventListener('change', function () {
+        apply(pin.checked);
+        try { window.localStorage.setItem(storageKey, pin.checked ? '1' : '0'); } catch (e) {}
+    });
+})();
+</script>

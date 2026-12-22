@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.76.0] – 2026-12-22
+
+### Neu
+
+- **Fixierbare Aktionsleiste in Einstellungen und Menüs:** `/admin/settings` und `/admin/menus` haben jetzt oben dieselbe Aktionsleiste wie der Seiten-Editor – mit **Speichern** und dem Schalter **Oben anheften**, der die Leiste beim Scrollen oben fixiert (Zustand je Seite im Browser gespeichert, `localStorage`-Schlüssel `ww_settings_actions_sticky`/`ww_menus_actions_sticky`). Die bisherigen Speichern-Knöpfe unten entfallen; in Menüs hängt der obere Knopf per `form="menus-form"` am Menü-Formular.
+
+### Geändert
+
+- **Bildnachweis-Plugin:** Die Beispiel-Einträge in `plugins/bildnachweis/plugin.php` durch eigene Bildangaben ersetzt; die Lizenz-Links passend zugeordnet (Pexels License für das Pexels-Bild, Craiyon Terms of Use für das Craiyon-Bild).
+
 ## [1.75.0] – 2026-12-22
 
 ### Neu

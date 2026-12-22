@@ -11,12 +11,12 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.en.md`](README_features.en.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.75.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.76.0 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ Was WikiWise kann
 
 ### ✍️ Inhalte pflegen
-- 📄 **Seiten & Entwürfe:** Seiten anlegen, bearbeiten, duplizieren, als Entwurf speichern oder veröffentlichen – mit **fixierbarer Aktionsleiste** oben im Editor (Schalter „Oben anheften“).
+- 📄 **Seiten & Entwürfe:** Seiten anlegen, bearbeiten, duplizieren, als Entwurf speichern oder veröffentlichen – mit **fixierbarer Aktionsleiste** oben im Editor (Schalter „Oben anheften“; ebenso in Einstellungen und Menüs).
 - 🖊️ **WYSIWYG-Editor:** TinyMCE 6 (lokal gebündelt – keine externen Aufrufe) inklusive Toolbar-Button für **Hinweis- und Aufklapp-Blöcke** (Hinweis, Tipp, Warnung, `<details>`).
 - 🖼️ **Bildergalerie:** Bilder werden beim Einfügen auf 1920 × 1080 Pixel verkleinert (passende bleiben unverändert), Darstellung als Raster oder Slideshow; große Ansicht mit **Wischen (Touch & Maus)**, Pfeilen und Tastaturbedienung.
 - 📎 **Medien & interne Links:** Bilder, Videos, Audio und PDFs direkt im Editor hochladen, Medienbibliothek und interner Seiten-Link-Picker.

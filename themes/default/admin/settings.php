@@ -24,6 +24,17 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
 <form method="post" action="<?= e(url('admin/settings/save')) ?>">
     <?= csrf_field() ?>
 
+    <div class="form-actions page-form-actions is-sticky" data-page-actions data-actions-storage="ww_settings_actions_sticky">
+        <button type="submit"><?= e(t('save')) ?></button>
+        <label class="page-actions-pin" title="<?= e(t('page_actions_pin_hint')) ?>">
+            <span><?= e(t('page_actions_pin')) ?></span>
+            <span class="switch">
+                <input type="checkbox" data-page-actions-pin checked>
+                <span class="slider"></span>
+            </span>
+        </label>
+    </div>
+
     <div class="settings-tabs" role="tablist" aria-label="<?= e(t('settings')) ?>">
         <button type="button" role="tab" class="settings-tab is-active" id="tab-general" aria-controls="panel-general" aria-selected="true" data-settings-tab="general"><?= e(t('settings_tab_general')) ?></button>
         <button type="button" role="tab" class="settings-tab" id="tab-appearance" aria-controls="panel-appearance" aria-selected="false" data-settings-tab="appearance"><?= e(t('settings_tab_appearance')) ?></button>
@@ -705,10 +716,6 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         </fieldset>
     </section>
 
-    <div class="settings-actions">
-        <button type="submit"><?= e(t('save')) ?></button>
-    </div>
-
     <script>
     (function () {
         var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-settings-tab]'));
@@ -1188,3 +1195,26 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
     })();
     </script>
 </form>
+<script>
+(function () {
+    var bar = document.querySelector('[data-page-actions]');
+    var pin = document.querySelector('[data-page-actions-pin]');
+    if (!bar || !pin) return;
+    var storageKey = bar.getAttribute('data-actions-storage') || 'ww_settings_actions_sticky';
+    function apply(sticky) {
+        bar.classList.toggle('is-sticky', sticky);
+        pin.checked = sticky;
+    }
+    var initial = true;
+    try {
+        var saved = window.localStorage.getItem(storageKey);
+        if (saved === '0') initial = false;
+        else if (saved === '1') initial = true;
+    } catch (e) {}
+    apply(initial);
+    pin.addEventListener('change', function () {
+        apply(pin.checked);
+        try { window.localStorage.setItem(storageKey, pin.checked ? '1' : '0'); } catch (e) {}
+    });
+})();
+</script>

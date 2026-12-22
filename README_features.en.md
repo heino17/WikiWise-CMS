@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.75.0
+- **Version:** 1.76.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -349,6 +349,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 - Per row: checkbox “Include” + freely editable **label**.
 - The checkbox corresponds exactly to the menu toggles in the page form; changes are synchronised in both directions.
 - “Save” applies selection and labels; the structure (parents/children) comes from the tree.
+- The action bar with **Save** and the **Pin to top** switch sits at the top of the page and can stay fixed while scrolling (state is remembered in the browser).
 - **Header and sidebar** output submenus nested; the **footer menu** is output flat.
 - Menus are language-aware: the front end only shows pages of the current language.
 
@@ -379,7 +380,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 
 ## 10. Settings
 
-`/admin/settings` (admin only) – seven tabs, one shared form. The **Contact** tab is described in section 23, **Plugins** in section 20.
+`/admin/settings` (admin only) – seven tabs, one shared form with a pin-able action bar at the top (**Save**, **Pin to top**). The **Contact** tab is described in section 23, **Plugins** in section 20.
 
 ### “General” tab
 | Field | Effect |

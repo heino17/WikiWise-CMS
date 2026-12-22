@@ -9,12 +9,12 @@ is therefore a complete backup, and moving to another server is just a file copy
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
 > 🛡️ The security model is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.75.0 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.76.0 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ What WikiWise can do
 
 ### ✍️ Managing content
-- 📄 **Pages & drafts:** create, edit and duplicate pages, save them as drafts or publish them – with a **pinnable action bar** at the top of the editor (“Pin to top” toggle).
+- 📄 **Pages & drafts:** create, edit and duplicate pages, save them as drafts or publish them – with a **pinnable action bar** at the top of the editor (“Pin to top” toggle; also in Settings and Menus).
 - 🖊️ **WYSIWYG editor:** TinyMCE 6 (bundled locally – no external requests), including a toolbar button for **callout and collapsible blocks** (note, tip, warning, `<details>`).
 - 🖼️ **Image gallery:** images are scaled down to 1920 × 1080 pixels when inserted (images that already fit stay unchanged), displayed as a grid or slideshow; the large view supports **swiping (touch & mouse)**, arrows and keyboard navigation.
 - 📎 **Media & internal links:** upload images, videos, audio and PDFs directly in the editor; media library and internal page link picker.
