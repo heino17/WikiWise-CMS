@@ -41,6 +41,17 @@ foreach (($pages ?? []) as $pgSlug => $pg) {
     </label>
     <span class="pages-count" data-pages-count data-label="<?= e(t('pages_count')) ?>" aria-live="polite"><?= $pageCount ?> <?= e(t('pages_count')) ?></span>
 </div>
+<?php if (($inactivePageCount ?? 0) > 0): ?>
+<p class="pages-inactive-hint">
+    <?php if (!empty($showInactivePages)): ?>
+        <span><?= e(sprintf(t('pages_inactive_shown'), (int)$inactivePageCount)) ?></span>
+        <a href="<?= e(url('admin/pages')) ?>"><?= e(t('pages_inactive_hide')) ?></a>
+    <?php else: ?>
+        <span><?= e(sprintf(t('pages_inactive_hidden'), (int)$inactivePageCount)) ?></span>
+        <a href="<?= e(url('admin/pages') . '?inactive=1') ?>"><?= e(t('pages_inactive_show')) ?></a>
+    <?php endif; ?>
+</p>
+<?php endif; ?>
 <table class="table pages-table" data-pages-table>
     <thead>
         <tr>
@@ -237,6 +248,7 @@ foreach (($pages ?? []) as $pgSlug => $pg) {
     var collator = new Intl.Collator(document.documentElement.lang || undefined, { numeric: true, sensitivity: 'base' });
     var sortKey = '';
     var sortDirection = 'asc';
+    var sortStorageKey = 'ww_pages_sort';
 
     function applySearch() {
         var query = search ? search.value.trim().toLowerCase() : '';
@@ -276,6 +288,26 @@ foreach (($pages ?? []) as $pgSlug => $pg) {
         });
     }
 
+    function applySortIndicators(activeKey, direction) {
+        sortButtons.forEach(function (other) {
+            var active = (other.dataset.pageSort || '') === activeKey;
+            var indicator = other.querySelector('.sort-indicator');
+            var header = other.closest('th');
+            if (indicator) {
+                indicator.textContent = active ? (direction === 'asc' ? '▲' : '▼') : '↕';
+            }
+            if (header) {
+                header.setAttribute('aria-sort', active ? (direction === 'asc' ? 'ascending' : 'descending') : 'none');
+            }
+        });
+    }
+
+    function saveSortState() {
+        try {
+            window.sessionStorage.setItem(sortStorageKey, JSON.stringify({ key: sortKey, direction: sortDirection }));
+        } catch (e) {}
+    }
+
     sortButtons.forEach(function (button) {
         button.addEventListener('click', function () {
             var key = button.dataset.pageSort || '';
@@ -283,20 +315,27 @@ foreach (($pages ?? []) as $pgSlug => $pg) {
             sortDirection = (sortKey === key && sortDirection === 'asc') ? 'desc' : 'asc';
             sortKey = key;
             sortRows(key, sortDirection);
-            sortButtons.forEach(function (other) {
-                var active = other === button;
-                var indicator = other.querySelector('.sort-indicator');
-                var header = other.closest('th');
-                if (indicator) {
-                    indicator.textContent = active ? (sortDirection === 'asc' ? '▲' : '▼') : '↕';
-                }
-                if (header) {
-                    header.setAttribute('aria-sort', active ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none');
-                }
-            });
+            applySortIndicators(sortKey, sortDirection);
+            saveSortState();
             applySearch();
         });
     });
+
+    // Sortierung fuer die Sitzung merken (sessionStorage, gilt fuer diesen Tab).
+    try {
+        var savedSort = JSON.parse(window.sessionStorage.getItem(sortStorageKey) || 'null');
+        if (
+            savedSort &&
+            typeof savedSort.key === 'string' &&
+            (savedSort.direction === 'asc' || savedSort.direction === 'desc') &&
+            sortButtons.some(function (b) { return (b.dataset.pageSort || '') === savedSort.key; })
+        ) {
+            sortKey = savedSort.key;
+            sortDirection = savedSort.direction;
+            sortRows(sortKey, sortDirection);
+            applySortIndicators(sortKey, sortDirection);
+        }
+    } catch (e) {}
 
     if (search) {
         search.addEventListener('input', applySearch);

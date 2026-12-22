@@ -1004,4 +1004,8 @@ return [
     'pages_subpages_count' => '%d 个子页面',
     'pages_translations_title' => '翻译：%s',
     'pages_menu_in' => '菜单位置：%s',
+    'pages_inactive_hidden' => '已隐藏（停用语言）：%d',
+    'pages_inactive_shown' => '停用语言中的页面：%d',
+    'pages_inactive_show' => '显示',
+    'pages_inactive_hide' => '隐藏',
 ];

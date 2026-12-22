@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.70.0] – 2026-12-22
+
+### Neu / Geändert
+
+- **Sortierung auf `/admin/pages` bleibt für die Sitzung erhalten:** Das Sortier-Skript merkt Schlüssel und Richtung in `sessionStorage` (`ww_pages_sort`) und stellt sie beim Neuladen wieder her (inkl. ▲/▼-Marke und `aria-sort`). Die vorhandene Sprachfilter-Merkfunktion bleibt in `localStorage`.
+- **Seiten deaktivierter Sprachen ausblenden:** `handle_admin_pages_list()` in `app/router.php` filtert die Liste auf `available_langs()`; Seiten in abgeschalteten Sprachen (z. B. die Kontakt-Systemseiten deaktivierter Sprachen) erscheinen nicht mehr. Über dem Tablett steht ein Hinweis mit Anzahl und Link **Anzeigen** (`/admin/pages?inactive=1`) bzw. **Ausblenden**; Sitemap-Berechnung nutzt weiterhin alle Seiten.
+- 4 neue Sprachschlüssel `pages_inactive_hidden`, `pages_inactive_shown`, `pages_inactive_show`, `pages_inactive_hide` in allen 8 Sprachen (995 Schlüssel je Sprache), Styles `.pages-inactive-hint` in `assets/css/admin.css`, Doku in beiden Sprachen ergänzt.
+
 ## [1.69.0] – 2026-12-22
 
 ### Neu

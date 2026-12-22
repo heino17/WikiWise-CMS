@@ -1004,4 +1004,8 @@ return [
     'pages_subpages_count' => 'サブページ %d 件',
     'pages_translations_title' => '翻訳：%s',
     'pages_menu_in' => 'メニュー内：%s',
+    'pages_inactive_hidden' => '無効な言語で非表示：%d',
+    'pages_inactive_shown' => '無効な言語のページ：%d',
+    'pages_inactive_show' => '表示',
+    'pages_inactive_hide' => '非表示',
 ];

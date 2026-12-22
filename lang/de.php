@@ -1004,4 +1004,8 @@ return [
     'pages_subpages_count' => '%d Unterseiten',
     'pages_translations_title' => 'Übersetzungen: %s',
     'pages_menu_in' => 'Im Menü: %s',
+    'pages_inactive_hidden' => 'In deaktivierten Sprachen ausgeblendet: %d',
+    'pages_inactive_shown' => 'Seiten in deaktivierten Sprachen: %d',
+    'pages_inactive_show' => 'Anzeigen',
+    'pages_inactive_hide' => 'Ausblenden',
 ];

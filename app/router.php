@@ -1003,8 +1003,8 @@ function dashboard_data(): array
 // ---------- admin handlers ----------
 function handle_admin_pages_list(): void
 {
-    $pages = read_pages();
-    $sitemapEntries = seo_sitemap_entries($pages);
+    $allPages = read_pages();
+    $sitemapEntries = seo_sitemap_entries($allPages);
     $sitemapStamp = 0;
     foreach ($sitemapEntries as $entry) {
         $stamp = $entry['lastmod'] !== null ? (int)strtotime((string)$entry['lastmod']) : 0;
@@ -1012,9 +1012,28 @@ function handle_admin_pages_list(): void
             $sitemapStamp = $stamp;
         }
     }
+    // Seiten in deaktivierten Sprachen standardmaessig ausblenden (z. B. die
+    // zurueckgebliebenen Kontakt-Systemseiten); ?inactive=1 zeigt sie wieder.
+    $activeLangs = available_langs();
+    $showInactive = !empty($_GET['inactive']);
+    $inactiveCount = 0;
+    $pages = [];
+    foreach ($allPages as $slug => $p) {
+        $pageLang = (string)($p['lang'] ?? 'de');
+        $isInactive = !in_array($pageLang, $activeLangs, true);
+        if ($isInactive) {
+            $inactiveCount++;
+        }
+        if ($isInactive && !$showInactive) {
+            continue;
+        }
+        $pages[$slug] = $p;
+    }
     $revisionsUsage = revisions_usage();
     render(theme_path('admin', 'pages'), [
         'pages' => $pages,
+        'inactivePageCount' => $inactiveCount,
+        'showInactivePages' => $showInactive,
         'settings' => read_settings(),
         'menus' => read_menus(),
         'redirects' => read_redirects(),
