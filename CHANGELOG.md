@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.74.0] – 2026-12-22
+
+### Neu
+
+- **Bildnachweis – mehrere Urheber je Bild:** Im Plugin `bildnachweis` kann `author` jetzt neben einem einzelnen Namen auch eine Liste von Namen aufnehmen (z. B. `'author' => ['Max Beispiel', 'Anna Muster']`); angezeigt werden sie im Fenster mit Komma getrennt. Mehrere Bilder sind weiterhin einfach weitere Einträge in `credits` – jetzt mit einem zweiten Beispiel-Eintrag (zwei Urheber) in `plugins/bildnachweis/plugin.php`. Außerdem die Schriftgröße des Footer-Links auf `0.8rem` angepasst.
+
 ## [1.73.0] – 2026-12-22
 
 ### Neu

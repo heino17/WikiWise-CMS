@@ -18,10 +18,13 @@ declare(strict_types=1);
 // ---------------------------------------------------------------------------
 // Einstellungen – hier die Bildangaben eintragen.
 //
-// Jeder Eintrag in 'credits' kann folgende Felder haben (alle außer mindestens
-// einem Inhalt sind optional):
+// Jeder Eintrag in 'credits' steht für ein Bild und kann folgende Felder haben
+// (alle außer mindestens einem Inhalt sind optional). Für ein weiteres Bild
+// einfach einen weiteren Eintrag in die Liste aufnehmen:
 //   title        Titel oder kurze Beschreibung des Bildes / Einsatzorts
-//   author       Name des Urhebers (Fotograf, Illustrator, Künstler)
+//   author       Name des Urhebers (Fotograf, Illustrator, Künstler) – oder
+//                eine Liste, wenn mehrere Urheber ein Bild gemacht haben:
+//                'author' => ['Erika Mustermann', 'Max Beispiel'],
 //   source       Name der Quelle (Agentur, Website, Buch …)
 //   source_url   Adresse zur Quelle (http/https oder /pfad)
 //   license      Lizenzangabe (z. B. „CC BY 4.0“ oder „© alle Rechte“)
@@ -45,6 +48,15 @@ function ww_bildnachweis_config(): array
                 'license' => 'CC BY 4.0',
                 'license_url' => 'https://creativecommons.org/licenses/by/4.0/',
                 'changes' => 'zugeschnitten',
+            ],
+            [
+                'title' => 'Zweites Beispielbild – bitte durch eigene Angaben ersetzen',
+                'author' => ['Max Beispiel', 'Anna Muster'],
+                'source' => 'Zweite Beispielquelle',
+                'source_url' => 'https://example.org/zweites-bild',
+                'license' => 'CC BY-SA 4.0',
+                'license_url' => 'https://creativecommons.org/licenses/by-sa/4.0/',
+                'changes' => 'verkleinert',
             ],
         ],
         'external_url' => '',
@@ -147,6 +159,25 @@ function ww_bildnachweis_esc(string $value): string
 }
 
 /**
+ * Einzelwert oder Liste zu einer sauberen Liste nicht leerer Zeichenketten
+ * machen (z. B. für mehrere Urheber: 'author' => ['A', 'B']).
+ */
+function ww_bildnachweis_values(mixed $value): array
+{
+    $items = is_array($value) ? $value : [$value];
+    $out = [];
+    foreach ($items as $item) {
+        if (is_string($item) || is_int($item) || is_float($item)) {
+            $item = trim((string)$item);
+            if ($item !== '') {
+                $out[] = $item;
+            }
+        }
+    }
+    return $out;
+}
+
+/**
  * Nur brauchbare Linkziele als href zulassen (http/https, relative Pfade,
  * Anker). Alles andere wird als Text angezeigt.
  */
@@ -185,11 +216,13 @@ function ww_bildnachweis_footer(): void
             if (!is_array($entry)) {
                 continue;
             }
-            $clean = [];
-            foreach (['title', 'author', 'source', 'source_url', 'license', 'license_url', 'changes'] as $key) {
+            $clean = [
+                'authors' => ww_bildnachweis_values($entry['author'] ?? ''),
+            ];
+            foreach (['title', 'source', 'source_url', 'license', 'license_url', 'changes'] as $key) {
                 $clean[$key] = trim((string)($entry[$key] ?? ''));
             }
-            if ($clean['title'] . $clean['author'] . $clean['source'] . $clean['license'] . $clean['changes'] === '') {
+            if ($clean['title'] . $clean['source'] . $clean['license'] . $clean['changes'] === '' && $clean['authors'] === []) {
                 continue;
             }
             $credits[] = $clean;
@@ -204,7 +237,7 @@ function ww_bildnachweis_footer(): void
     ?>
 <style>
 .ww-credit-footer { margin-top: .35rem; text-align: center; }
-.ww-credit-link { display: inline-block; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+.ww-credit-link { display: inline-block; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: .8rem; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
 .ww-credit-link:hover, .ww-credit-link:focus-visible,
 .site-footer .ww-credit-footer .ww-credit-link:hover,
 .site-footer .ww-credit-footer .ww-credit-link:focus-visible { color: var(--accent-color, #b8860b); }
@@ -248,9 +281,9 @@ function ww_bildnachweis_footer(): void
                 <strong class="ww-credit-item-title"><?= ww_bildnachweis_esc($credit['title']) ?></strong>
                 <?php endif; ?>
                 <dl class="ww-credit-meta">
-                    <?php if ($credit['author'] !== ''): ?>
+                    <?php if ($credit['authors'] !== []): ?>
                     <dt><?= ww_bildnachweis_esc($texts['author']) ?></dt>
-                    <dd><?= ww_bildnachweis_esc($credit['author']) ?></dd>
+                    <dd><?= ww_bildnachweis_esc(implode(', ', $credit['authors'])) ?></dd>
                     <?php endif; ?>
                     <?php if ($credit['source'] !== '' || $credit['source_url'] !== ''): ?>
                     <dt><?= ww_bildnachweis_esc($texts['source']) ?></dt>
