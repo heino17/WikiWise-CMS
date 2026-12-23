@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.0] – 2026-12-23
+
+### Hinzugefügt
+
+- **Demo `wikiwise-demo-marjan`:** Fünftes mitgeliefertes Demo-Archiv in `demos/` mit eigenem Inhalt im Theme `default` (18 Seiten auf Deutsch und Englisch, Galerie, Audio- und Video-Vorschau, eigene Farbwelt, Slogan „Normal ist langweilig...“). Doku in `demos/README.md` sowie `README.md`/`README.en.md` und `README_features.md`/`README_features.en.md` ergänzt.
+
 ## [1.78.0] – 2026-12-22
 
 ### Hinzugefügt

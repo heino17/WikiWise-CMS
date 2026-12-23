@@ -8,8 +8,11 @@ der `demo.json`.
 
 ## Eine Demo ablegen
 
-Die vier mitgelieferten Archive (`wikiwise-demo-default`, `-docs`, `-editorial`,
+Die vier Theme-Archive (`wikiwise-demo-default`, `-docs`, `-editorial`,
 `-minimal`) teilen sich denselben Inhalt und unterscheiden sich nur im Theme.
+Dazu kommt `wikiwise-demo-marjan` mit eigenem Inhalt im Theme `default`
+(18 Seiten auf Deutsch und Englisch, Galerie, Audio- und Video-Vorschau,
+eigene Farbwelt) – eine persönlich gestaltete Liebeserklärung an WikiWise CMS.
 
 1. In der Zielinstallation das gewünschte Theme und die Inhalte einstellen.
 2. **Sicherung → Demo-Daten**: Demo-Name steht schon auf `wikiwise-demo-<theme>`.
@@ -22,6 +25,7 @@ demos/wikiwise-demo-default.zip
 demos/wikiwise-demo-docs.zip
 demos/wikiwise-demo-editorial.zip
 demos/wikiwise-demo-minimal.zip
+demos/wikiwise-demo-marjan.zip
 ```
 
 Stabile Namen statt Datum: So bleibt erkennbar, welche Fassung gilt, und ein
