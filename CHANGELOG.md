@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.8] – 2026-12-23
+
+### Geändert
+
+- **Wiederherstellen-Bestätigung (`/admin/backups`):** Im geöffneten Zustand wird auch hier das obere Summary ausgeblendet; sichtbar bleiben Hinweis, „Jetzt wiederherstellen“ und „Abbrechen“ (allgemeine Regel `.backup-confirm[open] > summary` in `assets/css/admin.css`).
+
 ## [1.79.7] – 2026-12-23
 
 ### Geändert
