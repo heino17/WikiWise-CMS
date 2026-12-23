@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.79.0
+- **Version:** 1.79.1
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -55,7 +55,7 @@ Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienun
 | `data/settings.json` | Globale Einstellungen |
 | `data/ratelimit.json` | Fehlversuche beim Login pro IP-Kennung (Laufzeitdaten, IP nur als Hash) |
 | `data/login-log.json` | Anmeldeversuche der letzten 30 Tage (Laufzeitdaten, IP nur als Hash) |
-| `data/stats.json` | Besucherstatistik: Aufrufe je Tag und Seite der letzten 365 Tage (Laufzeitdaten, ohne Cookies/IPs) |
+| `data/stats.json` | Besucherstatistik: Aufrufe je Tag und Seite der letzten 365 Tage (Laufzeitdaten, ohne Statistik-Cookies/IPs, höchstens ein Aufruf pro Browser-Sitzung) |
 | `data/revisions.json` | Frühere Fassungen der Seiten (je Seite die letzten 20, vollständige Kopie) |
 | `data/uploads/` | Medien & Dateien (mit schützender `.htaccess`) |
 | `data/snapshots/` | Server-Snapshots (ZIP, per `.htaccess` gesperrt) |
@@ -138,7 +138,7 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 - **Benutzer:** Anzahl, Link zur Benutzerverwaltung.
 - **Postfach** (nur Admin): ungelesene Nachrichten als große Zahl, dazu Gesamtzahl und Spam-Anteil; Link „Postfach öffnen“. Die Karte erscheint, sobald das Kontaktformular aktiv ist oder Nachrichten vorliegen.
 - **Gesamtgröße:** Summe aller Dateien im Projektordner (ohne `.git`), dazu Dateizahl und Upload-Anteil; Knopf „↻ Neu messen“. Der Wert wird 10 Minuten zwischengespeichert (`data/install-size.json`) und nach Uploads, Löschungen und Snapshots verworfen – so misst das Dashboard nicht bei jedem Aufruf den ganzen Ordner. Bei unlesbaren Unterordnern erscheint „teilweise (Ordner nicht lesbar)“.
-- **Besucherstatistik** (nur Admin): Aufrufe heute als große Zahl, dazu die Summe der letzten 30 Tage; Link „Statistik öffnen“. Angemeldete Nutzer werden nicht gezählt, daher ändert sich die Karte beim eigenen Besuch nicht.
+- **Besucherstatistik** (nur Admin): Aufrufe heute als große Zahl, dazu die Summe der letzten 30 Tage; Link „Statistik öffnen“. Angemeldete Nutzer werden nicht gezählt und pro Browser-Sitzung zählt höchstens ein Aufruf, daher ändern eigene Wiederholungsbesuche die Karte kaum noch.
 - **Sicherheit** (nur Admin): Fehlversuche der letzten 24 Stunden als große Zahl, dazu die letzte Anmeldung mit Benutzername und „vor 2 Std.“ sowie gerade gesperrte Zugänge; Link „Anmeldungen ansehen“. Sobald es Fehlversuche oder eine Sperre gibt, färben sich Zahl und Rahmen rot (`has-fails`). Die Karte steht hinter „Gesamtgröße“.
 - **Integritätswarnung** (alle Admin-Seiten): Ist eine JSON-Datei in `data/` leer, unlesbar oder kein gültiges JSON, erscheint oben ein roter Warnblock mit Dateiname, Größe, Änderungszeit und Ursache sowie Links zu Details und Sicherungen. Auf den Seiten Sicherheit und Sicherung stehen stattdessen die ausführlichen Blöcke.
 - **Demo-Inhalte** (nur Admin): Demo-Archiv wählen oder hochladen. Lässt sich unter Einstellungen → Extras ausblenden.
@@ -154,8 +154,8 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 Die Admin-Sidebar zeigt: Dashboard, Seiten, (Admin:) Menüs, Benutzer, Dateien, Postfach (mit Zähler), **Besucherstatistik**, Einstellungen, Sicherung, Sicherheit, „Seite ansehen“, Logout, Sprachumschalter und den Hell/Dunkel-Umschalter.
 
 **Seite „Besucherstatistik“** (`/admin/stats`, nur Admins)
-- **Cookiefrei:** kein Cookie, keine IP-Adresse, keine externe Abfrage. Gespeichert werden nur Tageszahlen je Seite in `data/stats.json`; Einträge älter als 365 Tage fallen automatisch heraus.
-- **Gezählt wird** jeder echte Seitenaufruf (GET) einer veröffentlichten Seite inklusive Kontaktseite. Nicht gezählt werden angemeldete Nutzer, offensichtliche Bots, leere Browser-Kennungen, POST-Anfragen, Vorschau-Links und Browser-Vorababrufe (Prefetch/Prerender).
+- **Datensparsam:** kein eigenes Statistik-Cookie, keine IP-Adresse, keine externe Abfrage. Gespeichert werden nur Tageszahlen je Seite in `data/stats.json`; Einträge älter als 365 Tage fallen automatisch heraus.
+- **Gezählt wird** ein echter Seitenaufruf (GET) einer veröffentlichten Seite inklusive Kontaktseite – **höchstens einer pro Browser-Sitzung**: Ein Merker in der bestehenden PHP-Session verhindert, dass Klicks, Neuladen oder Rundgänge durch die eigenen Seiten die Zahlen vervielfachen. Nicht gezählt werden angemeldete Nutzer, offensichtliche Bots, leere Browser-Kennungen, POST-Anfragen, Vorschau-Links und Browser-Vorababrufe (Prefetch/Prerender).
 - **Ansicht:** Kennzahlen (Heute, Gestern, letzte 7/30 Tage, Gesamt), Balkenverlauf der letzten 30 Tage und die zehn beliebtesten Seiten der letzten 30 Tage mit Aufrufen heute, Gesamtzahl und Anteilsbalken. Gelöschte Seiten bleiben mit ihrem Slug in der Liste (ohne Link).
 - **Zurücksetzen:** „Statistik zurücksetzen“ leert die Datei nach Rückfrage (CSRF-geschützt).
 - **Aus-Schalter:** Unter Einstellungen → Extras lässt sich die Zählung abschalten (`stats_enabled`, Standard: an). Bereits aufgezeichnete Werte bleiben erhalten, die Seite zeigt dann einen Hinweis.
@@ -433,7 +433,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 ### Tab „Extras“
 - **Cookie-Banner aktivieren:** zeigt Cookie-Flyout und Footer-Button (siehe Abschnitt 16).
-- **Besucherstatistik** (Ein/Aus, Standard: an): schaltet die cookiefreie Zählung der Seitenaufrufe ein oder aus. Ausgeschaltet wird nichts gezählt; bereits aufgezeichnete Werte bleiben erhalten.
+- **Besucherstatistik** (Ein/Aus, Standard: an): schaltet die datensparsame Zählung der Seitenaufrufe ein oder aus (höchstens ein Aufruf pro Browser-Sitzung). Ausgeschaltet wird nichts gezählt; bereits aufgezeichnete Werte bleiben erhalten.
 - **RSS-/Atom-Feed** (Ein/Aus, Standard: an): veröffentlicht die Seiten unter `/feed.xml` (RSS 2.0) und `/atom.xml` (Atom 1.0). Ausgeschaltet antworten beide Adressen mit 404, und der Seitenkopf verlinkt sie nicht mehr.
 - **Demo-Daten-Funktion** (Ein/Aus, Standard: an): schaltet Export, Import und die Demo-Bibliothek ab.
   - Ausgeblendet werden die Demo-Karte im Dashboard und der Abschnitt „Demo-Daten“ unter Sicherung.
@@ -773,7 +773,7 @@ add_filter('site_footer_text', function (string $text): string {
 - **Backups:** Pfad-/Symlink-/Typ-/JSON-/Admin-Prüfungen, Lock, automatischer Sicherheits-Snapshot, Rollback.
 - **Datenintegrität:** Alle `data/*.json` werden auf gültiges JSON geprüft; beschädigte Dateien werden vor dem Überschreiben als `.kaputt`-Kopie unter `data/corrupt/` (gesperrt, nicht in Sicherungen) gesichert und im Admin gemeldet.
 - **Offline-Modus:** 503 + noindex, Admin/Login bleiben erreichbar.
-- **Besucherstatistik:** cookiefrei, ohne IP-Adressen oder externe Dienste; nur Tageszahlen je Seite in `data/stats.json`, 365 Tage Aufbewahrung, nicht in Sicherungen.
+- **Besucherstatistik:** datensparsam, ohne Statistik-Cookies, IP-Adressen oder externe Dienste, höchstens ein Aufruf pro Browser-Sitzung; nur Tageszahlen je Seite in `data/stats.json`, 365 Tage Aufbewahrung, nicht in Sicherungen.
 - **TinyMCE 6.8.5** ist lokal gepatcht, aber sicherheitstechnisch abgekündigt; die Server-Allowlist ist die eigentliche Grenze. Details und Restrisiko: `SECURITY.md`.
 
 ---

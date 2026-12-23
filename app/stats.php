@@ -5,7 +5,10 @@ declare(strict_types=1);
  * Besucherstatistik – cookiefrei und ohne externe Dienste.
  *
  * Gezaehlt werden nur echte Seitenaufrufe veroeffentlichter Seiten:
- * - kein Cookie, keine IP-Adresse, keine Sitzungskennung
+ * - kein eigenes Statistik-Cookie, keine IP-Adresse, keine externe Abfrage
+ * - hoechstens ein Aufruf je Browser-Sitzung (Merker in der bestehenden
+ *   PHP-Session, damit die eigene Entwicklung/der eigene Besuch die Zahlen
+ *   nicht bei jedem Klick in die Hoehe treiben)
  * - angemeldete Nutzer und offensichtliche Bots bleiben draussen
  * - nur GET-Anfragen, keine Vorschau, keine Vorab-Abrufe (Prefetch)
  *
@@ -104,6 +107,11 @@ function stats_record_view(string $slug, ?array $settings = null): void
     if (stats_is_bot() || stats_is_prefetch()) {
         return;
     }
+    // Pro Browser-Sitzung hoechstens einen Aufruf zaehlen. Der Merker liegt
+    // nur in der bestehenden PHP-Session (weder Cookie noch IP in stats.json).
+    if (!empty($_SESSION['stats_counted'])) {
+        return;
+    }
     $data = stats_read();
     $today = date('Y-m-d');
     if (!isset($data['days'][$today]) || !is_array($data['days'][$today])) {
@@ -124,7 +132,9 @@ function stats_record_view(string $slug, ?array $settings = null): void
     }
     ksort($data['days']);
     // Schreibfehler (z. B. fehlende Rechte) bewusst still schlucken.
-    @write_json('stats.json', $data);
+    if (@write_json('stats.json', $data)) {
+        $_SESSION['stats_counted'] = 1;
+    }
 }
 
 function stats_clear(): bool

@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.79.0
+- **Version:** 1.79.1
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -55,7 +55,7 @@ This file describes the **actual feature set** and **usage** of the CMS as imple
 | `data/settings.json` | Global settings |
 | `data/ratelimit.json` | Failed login attempts per IP identifier (runtime data, IP only as hash) |
 | `data/login-log.json` | Login attempts of the last 30 days (runtime data, IP only as hash) |
-| `data/stats.json` | Visitor statistics: views per day and page of the last 365 days (runtime data, no cookies/IPs) |
+| `data/stats.json` | Visitor statistics: views per day and page of the last 365 days (runtime data, no statistics cookies/IPs, at most one view per browser session) |
 | `data/revisions.json` | Previous page revisions (last 20 per page, complete copy) |
 | `data/uploads/` | Media & files (with protective `.htaccess`) |
 | `data/snapshots/` | Server snapshots (ZIP, blocked by `.htaccess`) |
@@ -138,7 +138,7 @@ The installer checks writability in advance and states this cause in plain text 
 - **Users:** count, link to user management.
 - **Inbox** (admin only): unread messages as a large number, plus total and spam share; link “Open inbox”. The card appears as soon as the contact form is active or messages exist.
 - **Total size:** sum of all files in the project folder (excluding `.git`), plus file count and upload share; button “↻ Measure again”. The value is cached for 10 minutes (`data/install-size.json`) and discarded after uploads, deletions and snapshots – so the dashboard does not measure the whole folder on every load. With unreadable subfolders it shows “partly (folder not readable)”.
-- **Visitor statistics** (admin only): views today as a large number, plus the total of the last 30 days; link “Open statistics”. Signed-in users are not counted, so the card does not change when you visit yourself.
+- **Visitor statistics** (admin only): views today as a large number, plus the total of the last 30 days; link “Open statistics”. Signed-in users are not counted and at most one view is counted per browser session, so repeated visits of your own barely change the card.
 - **Security** (admin only): failed attempts of the last 24 hours as a large number, plus the last login with username and “2 hrs ago” as well as currently locked accounts; link “View logins”. As soon as there are failed attempts or a lock, number and border turn red (`has-fails`). The card sits behind “Total size”.
 - **Integrity warning** (all admin pages): if a JSON file in `data/` is empty, unreadable or not valid JSON, a red warning block appears at the top with filename, size, modification time and cause plus links to details and backups. On the Security and Backups pages the detailed blocks appear instead.
 - **Demo content** (admin only): choose or upload a demo archive. Can be hidden under Settings → Extras.
@@ -154,8 +154,8 @@ The installer checks writability in advance and states this cause in plain text 
 The admin sidebar shows: Dashboard, Pages, (Admin:) Menus, Users, Files, Inbox (with counter), **Visitor statistics**, Settings, Backups, Security, “View page”, Logout, language switcher and the light/dark toggle.
 
 **“Visitor statistics” page** (`/admin/stats`, admins only)
-- **Cookie-free:** no cookie, no IP address, no external request. Only daily numbers per page are stored in `data/stats.json`; entries older than 365 days drop out automatically.
-- **Counted is** every genuine page view (GET) of a published page including the contact page. Not counted are signed-in users, obvious bots, empty browser identifiers, POST requests, preview links and browser prefetches/prerenders.
+- **Privacy-friendly:** no statistics cookie of its own, no IP address, no external request. Only daily numbers per page are stored in `data/stats.json`; entries older than 365 days drop out automatically.
+- **Counted is** one genuine page view (GET) of a published page including the contact page – **at most one per browser session**: a marker in the existing PHP session prevents clicks, reloads or browsing through your own pages from multiplying the numbers. Not counted are signed-in users, obvious bots, empty browser identifiers, POST requests, preview links and browser prefetches/prerenders.
 - **View:** metrics (today, yesterday, last 7/30 days, total), bar history of the last 30 days and the ten most popular pages of the last 30 days with views today, total and share bars. Deleted pages remain in the list with their slug (without link).
 - **Reset:** “Reset statistics” empties the file after confirmation (CSRF-protected).
 - **Off switch:** under Settings → Extras the counting can be disabled (`stats_enabled`, default: on). Recorded values remain; the page then shows a notice.
@@ -433,7 +433,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 
 ### “Extras” tab
 - **Enable cookie banner:** shows cookie flyout and footer button (see section 16).
-- **Visitor statistics** (on/off, default: on): switches the cookie-free counting of page views on or off. When off, nothing is counted; recorded values remain.
+- **Visitor statistics** (on/off, default: on): switches the privacy-friendly counting of page views on or off (at most one view per browser session). When off, nothing is counted; recorded values remain.
 - **RSS/Atom feed** (on/off, default: on): publishes the pages under `/feed.xml` (RSS 2.0) and `/atom.xml` (Atom 1.0). When off, both addresses return 404 and the page head no longer links them.
 - **Demo data feature** (on/off, default: on): turns off export, import and the demo library.
   - The demo card on the dashboard and the “Demo data” section under Backups are hidden.
@@ -773,7 +773,7 @@ add_filter('site_footer_text', function (string $text): string {
 - **Backups:** path/symlink/type/JSON/admin checks, lock, automatic safety snapshot, rollback.
 - **Data integrity:** all `data/*.json` are checked for valid JSON; damaged files are preserved before being overwritten as a `.kaputt` copy under `data/corrupt/` (blocked, not in backups) and reported in the admin.
 - **Offline mode:** 503 + noindex, admin/login remain reachable.
-- **Visitor statistics:** cookie-free, without IP addresses or external services; only daily numbers per page in `data/stats.json`, 365 days retention, not in backups.
+- **Visitor statistics:** privacy-friendly, without statistics cookies, IP addresses or external services, at most one view per browser session; only daily numbers per page in `data/stats.json`, 365 days retention, not in backups.
 - **TinyMCE 6.8.5** is patched locally, but discontinued from a security perspective; the server allowlist is the actual boundary. Details and residual risk: `SECURITY.md`.
 
 ---

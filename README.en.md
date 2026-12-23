@@ -9,7 +9,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
 > 🛡️ The security model is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.79.0 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.79.1 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## ✨ What WikiWise can do
 
@@ -45,7 +45,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 ### ⚙️ Administration & security
 - 👥 **Roles & account locking:** **Admin** (everything) and **Editor** (pages, tags, Markdown), immediate account locking and protection of the last admin.
 - 🛡️ **Security area & device management:** login log (`/admin/security`), “Security” dashboard card, optional **“Remember me”** (adjustable duration) and **“Sign out all devices”** to end all sessions immediately.
-- 📈 **Visitor statistics (cookie-free):** count page views without cookies, IP addresses or external services – with 30-day history, most popular pages, dashboard card and a toggle under Settings → Extras.
+- 📈 **Visitor statistics (privacy-friendly):** count page views without statistics cookies, IP addresses or external services – at most once per browser session, with 30-day history, most popular pages, dashboard card and a toggle under Settings → Extras.
 - 📬 **Contact inbox & SMTP:** filters (New/Read/Answered/Spam), unread counter, direct replies from the CMS, acknowledgement emails, retention period, CSV export and inbox card on the dashboard; mail sending via host SMTP (STARTTLS/SSL) or PHP `mail()` including test mail.
 - 🗂️ **File management & total size:** upload manager for all files with search and preview (including audio), plus a dashboard card for the total size of the installation.
 - 💾 **Backups & demo data:** server snapshots, data and full backup as ZIP, restore by upload and exportable demo archives.

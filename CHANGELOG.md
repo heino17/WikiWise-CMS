@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.1] – 2026-12-23
+
+### Behoben
+
+- **Besucherstatistik zählte eigene Aufrufe mehrfach:** Ohne Anmeldung im Frontend wurde bisher jeder einzelne Seitenaufruf gezählt, sodass eigene Klicks, Neuladen und lokale Rundgänge die Zahlen schnell auf Hunderte trieben. Jetzt merkt sich `stats_record_view()` in `app/stats.php` in der bestehenden PHP-Session, dass schon gezählt wurde, und zählt **höchstens einen Aufruf pro Browser-Sitzung** – weiterhin ohne eigenes Statistik-Cookie, ohne IP-Adressen und ohne externe Dienste. Angemeldete Nutzer bleiben komplett außen vor. Hinweis- und Zählertexte in allen 8 Sprachen sowie Doku angepasst.
+
 ## [1.79.0] – 2026-12-23
 
 ### Hinzugefügt
