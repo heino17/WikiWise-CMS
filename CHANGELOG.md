@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.13] – 2026-12-23
+
+### Geändert
+
+- **Menü-Verwaltung (`/admin/menus`):** Das Sprach-Label in der Baum-Toolbar ist jetzt fett (`<b>`), und der Sprachfilter (`#tree-lang-filter`) nutzt `width: auto` und ist damit nur noch so breit wie nötig statt über die volle Zeile (`themes/default/admin/menus.php`, `assets/css/tree.css`).
+
 ## [1.79.12] – 2026-12-23
 
 ### Geändert

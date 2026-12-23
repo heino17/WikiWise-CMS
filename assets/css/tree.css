@@ -44,6 +44,8 @@ tr.sprach-versteckt { display: none; }
     color: var(--text-secondary, #6b5744);
 }
 .tree-lang-filter {
+    width: auto;
+    max-width: 100%;
     padding: .3rem .55rem;
     border: 1px solid var(--border-color, #e0d8c8);
     border-radius: 6px;

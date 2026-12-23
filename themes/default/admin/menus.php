@@ -35,7 +35,7 @@ foreach ($pages as $p) {
     <p class="hint"><?= e(t('tree_autosave_hint')) ?></p>
     <?php if (count($treeLangs) > 1): ?>
     <div class="tree-toolbar">
-        <label for="tree-lang-filter"><?= e(t('language')) ?>:</label>
+        <label for="tree-lang-filter"><b><?= e(t('language')) ?>:</b></label>
         <select id="tree-lang-filter" class="tree-lang-filter" data-tree-lang-filter>
             <option value=""><?= e(t('tree_lang_all')) ?></option>
             <?php foreach ($treeLangs as $l): ?>
