@@ -85,11 +85,14 @@ $readmeSync = is_array($readme_sync ?? null) ? $readme_sync : (demo_feature_enab
                             <summary class="btn backup-secondary"><?= e(t('backup_restore')) ?></summary>
                             <div class="backup-confirm-body">
                                 <p class="hint"><?= e(t('backup_restore_confirm')) ?></p>
-                                <form method="post" action="<?= e(url('admin/backups/restore')) ?>">
-                                    <?= csrf_field() ?>
-                                    <input type="hidden" name="name" value="<?= e($name) ?>">
-                                    <button type="submit"><?= e(t('backup_restore_button')) ?></button>
-                                </form>
+                                <div class="backup-confirm-actions">
+                                    <form method="post" action="<?= e(url('admin/backups/restore')) ?>">
+                                        <?= csrf_field() ?>
+                                        <input type="hidden" name="name" value="<?= e($name) ?>">
+                                        <button type="submit"><?= e(t('backup_restore_button')) ?></button>
+                                    </form>
+                                    <button type="button" class="btn-link" data-backup-confirm-cancel><?= e(t('cancel')) ?></button>
+                                </div>
                             </div>
                         </details>
                     <?php endif; ?>

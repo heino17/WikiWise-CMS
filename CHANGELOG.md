@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.7] – 2026-12-23
+
+### Geändert
+
+- **Server-Block im Dashboard:** Bei „Speicher & Zeit“ stehen die beiden Code-Boxen (`memory_limit`, `max_execution_time`) nun mit Abstand nebeneinander; bei „Webserver“ liegen Software, Protokoll und Trennpunkt gemeinsam in einer Code-Box (übernommene Anpassung aus der lokalen Installation).
+- **Backup-Liste (`/admin/backups`):** Auch die Wiederherstellen-Bestätigung zeigt jetzt „Abbrechen“ und lässt sich damit schließen (`themes/default/admin/backup.php`, nutzt die vorhandene Aktion `[data-backup-confirm-cancel]` und den Sprachschlüssel `cancel`).
+
 ## [1.79.6] – 2026-12-23
 
 ### Behoben

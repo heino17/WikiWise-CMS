@@ -208,11 +208,11 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
         </div>
         <div>
             <dt><?= e(t('server_limits')) ?></dt>
-            <dd><code>memory_limit: <?= e($si['memory_limit']) ?></code> · <code>max_execution_time: <?= e($si['max_execution_time']) ?></code></dd>
+            <dd><code>memory_limit: <?= e($si['memory_limit']) ?></code> <code>max_execution_time: <?= e($si['max_execution_time']) ?></code></dd>
         </div>
         <div>
             <dt><?= e(t('server_software')) ?></dt>
-            <dd><?= e($si['software']) ?> · <code><?= $si['https'] ? 'HTTPS' : 'HTTP' ?></code></dd>
+            <dd><code><?= e($si['software']) ?> · <?= $si['https'] ? 'HTTPS' : 'HTTP' ?></code></dd>
         </div>
         <div>
             <dt><?= e(t('server_ini')) ?></dt>
