@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.79.13
+- **Version:** 1.79.14
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -453,7 +453,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 - **Admin:** light/dark toggle at the bottom of the sidebar; the colour palette is chosen in the settings.
 - **Custom palette:** stored colours override the base palette; separately per mode. Missing values inherit from the template. Every solid colour variable can be set (surfaces, border, texts, accent incl. hover, danger/success incl. hover, code, table header, blockquote line); alpha values (veil, shadow, texture) still come from the template. This also lets the sidebar and its menu links (hover, active surface, text colour) match the custom world.
 - **Night:** built-in black world – in dark mode pure black with a warm gold accent, in light mode a pale moon white with the same gold accent.
-- Background images are included as `data/uploads/<file>`; opacity directly controls the image transparency, with the background colour layered above it (in custom colours with adjustable opacity over the template colour).
+- Background images are included as `data/uploads/<file>`, anchored at the top and displayed format-filling (`cover`); opacity directly controls the image transparency, with the background colour layered above it (in custom colours with adjustable opacity over the template colour).
 
 ---
 

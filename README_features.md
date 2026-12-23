@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.79.13
+- **Version:** 1.79.14
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -453,7 +453,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - **Admin:** Hell/Dunkel-Umschalter unten in der Sidebar; die Farbwelt wird in den Einstellungen gewählt.
 - **Eigene Farbwelt:** gespeicherte Farben überschreiben die Basis-Palette; pro Modus getrennt. Fehlende Werte erben von der Vorlage. Einstellbar sind alle festen Farbvariablen (Flächen, Rahmen, Texte, Akzent inkl. Hover, Gefahr/Success inkl. Hover, Code, Tabellenkopf, Zitatlinie); Alpha-Werte (Schleier, Schatten, Textur) kommen weiterhin aus der Vorlage. So lassen sich auch Seitenleiste und Menü-Links (Hover, aktive Fläche, Textfarbe) mit der eigenen Welt abstimmen.
 - **Nacht:** eingebaute Schwarzwelt – im Dunkel-Modus reines Schwarz mit warmem Goldton, im Hell-Modus ein helles Mondweiß mit demselben Goldton.
-- Hintergrundbilder werden als `data/uploads/<datei>` eingebunden; die Deckkraft steuert direkt die Transparenz des Bildes, die Hintergrundfarbe liegt darüber (bei eigenen Farben mit wählbarer Deckkraft über der Vorlagenfarbe).
+- Hintergrundbilder werden als `data/uploads/<datei>` eingebunden, oben verankert und formatfüllend (`cover`) dargestellt; die Deckkraft steuert direkt die Transparenz des Bildes, die Hintergrundfarbe liegt darüber (bei eigenen Farben mit wählbarer Deckkraft über der Vorlagenfarbe).
 
 ---
 

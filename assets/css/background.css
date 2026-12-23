@@ -8,7 +8,9 @@
     inset: 0;
     pointer-events: none;
     z-index: -2;
-    background-position: center;
+    /* Oben verankert: Bei breiteren Fenstern schneidet cover sonst oben und
+       unten gleichmaessig zu; der Kopf des Motivs bleibt so vollstaendig. */
+    background-position: center top;
     background-repeat: no-repeat;
     background-size: cover;
     background-image: none;

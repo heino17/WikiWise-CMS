@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.14] – 2026-12-23
+
+### Behoben
+
+- **Hintergrundbild oben abgeschnitten:** `.sw-bg-bild` richtete das formatfüllende Bild (`background-size: cover`) mittig aus; bei einem 1653 × 1080 großen Bild auf 1920 × 1080 wurden dadurch oben und unten je rund 87 px abgeschnitten. Mit `background-position: center top` bleibt der obere Bildbereich vollständig sichtbar, beschnitten wird nur noch unten (`assets/css/background.css`).
+
 ## [1.79.13] – 2026-12-23
 
 ### Geändert
