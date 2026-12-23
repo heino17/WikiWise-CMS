@@ -134,9 +134,9 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
 <script src="<?= e(url('assets/js/gallery-editor.js')) ?>"></script>
 
 <div class="files-tools">
-    <label class="files-search"><?= e(t('files_search')) ?>
-        <input type="search" data-files-search placeholder="<?= e(t('files_search')) ?>">
-    </label>
+    <div class="files-search">
+        <input type="search" data-files-search placeholder="<?= e(t('files_search')) ?>" aria-label="<?= e(t('files_search')) ?>">
+    </div>
     <span class="files-count" data-files-count data-label="<?= e(t('files_count')) ?>"><?= count($galleryImages) ?> <?= e(t('files_count')) ?></span>
 </div>
 
@@ -224,9 +224,9 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
 </details>
 
 <div class="files-tools">
-    <label class="files-search"><?= e(t('files_search')) ?>
-        <input type="search" data-files-search placeholder="<?= e(t('files_search')) ?>">
-    </label>
+    <div class="files-search">
+        <input type="search" data-files-search placeholder="<?= e(t('files_search')) ?>" aria-label="<?= e(t('files_search')) ?>">
+    </div>
     <span class="files-count" data-files-count data-label="<?= e(t('files_count')) ?>"><?= count($files) ?> <?= e(t('files_count')) ?></span>
 </div>
 

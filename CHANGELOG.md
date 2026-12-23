@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.10] – 2026-12-23
+
+### Geändert
+
+- **Dateimanager (`/admin/files`):** In beiden Tabs (Dateien und Galerien) steht über dem Suchfeld nicht mehr zusätzlich der Text „Dateien suchen …“ – der Platzhalter genügt. Die Barrierefreiheit bleibt über `aria-label` erhalten (`themes/default/admin/files.php`).
+
 ## [1.79.9] – 2026-12-23
 
 ### Behoben
