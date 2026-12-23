@@ -16,7 +16,7 @@ $fmtTime = static function (string $iso): string {
 <h1><?= e(sprintf(t('revisions_heading'), $pageTitle)) ?></h1>
 <p class="hint"><?= e(t('revisions_hint')) ?></p>
 <p class="pages-actions">
-    <a class="btn secondary" href="<?= e($back) ?>"><?= e(t('edit_page')) ?></a>
+    <a class="btn secondary" href="<?= e($back) ?>"><?= e(t('back_to_edit')) ?></a>
     <a class="btn secondary" href="<?= e(url($slug)) ?>" target="_blank" rel="noopener"><?= e(t('view')) ?></a>
 </p>
 

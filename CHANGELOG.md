@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.12] – 2026-12-23
+
+### Geändert
+
+- **Versionen einer Seite (`/admin/pages/revisions`):** Der Knopf zurück in den Editor heißt jetzt „Zurück zur Bearbeitung“ statt „Seite bearbeiten“; neuer Sprachschlüssel `back_to_edit` in allen 8 Sprachen (`themes/default/admin/revisions.php`, `lang/*.php`).
+
 ## [1.79.11] – 2026-12-23
 
 ### Hinzugefügt

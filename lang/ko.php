@@ -35,6 +35,7 @@ return [
     'new' => '새로 만들기',
     'new_page' => '새 페이지',
     'edit_page' => '페이지 편집',
+    'back_to_edit' => '편집으로 돌아가기',
     'no_pages' => '페이지가 아직 없습니다.',
     'pages_search' => '페이지 검색 …',
     'pages_count' => '페이지',

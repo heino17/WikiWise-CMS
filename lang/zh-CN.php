@@ -35,6 +35,7 @@ return [
     'new' => '新建',
     'new_page' => '新建页面',
     'edit_page' => '编辑页面',
+    'back_to_edit' => '返回编辑',
     'no_pages' => '目前还没有页面。',
     'pages_search' => '搜索页面…',
     'pages_count' => '页面',
