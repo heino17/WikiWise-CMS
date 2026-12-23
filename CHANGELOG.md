@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.9] – 2026-12-23
+
+### Behoben
+
+- **Wiederherstellen-Bestätigung (`/admin/backups`):** Bei geöffneter Wiederherstellen-Box war der „Löschen“-Link derselben Zeile (Summary des geschlossenen Lösch-Details) weiterhin sichtbar. Das Skript setzt jetzt `.has-open-confirm` an `.backup-actions`, und die CSS-Regel `.backup-actions.has-open-confirm .backup-confirm:not([open]) > summary.link-btn { display: none; }` blendet ihn aus, solange eine Bestätigung offen ist (`themes/default/admin/backup.php`, `assets/css/admin.css`).
+
 ## [1.79.8] – 2026-12-23
 
 ### Geändert

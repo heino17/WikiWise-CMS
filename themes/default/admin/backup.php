@@ -252,16 +252,23 @@ $readmeSync = is_array($readme_sync ?? null) ? $readme_sync : (demo_feature_enab
 <script>
 (function () {
     var confirms = Array.prototype.slice.call(document.querySelectorAll('details.backup-confirm'));
+    function syncOpenState(details) {
+        var actions = details.closest('.backup-actions');
+        if (!actions) {
+            return;
+        }
+        actions.classList.toggle('has-open-confirm', !!actions.querySelector('details.backup-confirm[open]'));
+    }
     confirms.forEach(function (details) {
         details.addEventListener('toggle', function () {
-            if (!details.open) {
-                return;
+            if (details.open) {
+                confirms.forEach(function (other) {
+                    if (other !== details && other.open) {
+                        other.open = false;
+                    }
+                });
             }
-            confirms.forEach(function (other) {
-                if (other !== details && other.open) {
-                    other.open = false;
-                }
-            });
+            syncOpenState(details);
         });
     });
     document.querySelectorAll('[data-backup-confirm-cancel]').forEach(function (btn) {

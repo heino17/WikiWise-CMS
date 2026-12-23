@@ -2043,6 +2043,9 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .backup-confirm > summary.link-btn { display: inline-block; padding: .6rem 0; }
 .backup-confirm[open] > summary { display: none; }
 .backup-confirm[open] > summary + .backup-confirm-body { margin-top: 0; }
+/* Ist in einer Zeile eine Bestaetigung offen, verschwindet der Loeschen-Link
+   daneben, damit er nicht mit der offenen Box verwechselt wird. */
+.backup-actions.has-open-confirm .backup-confirm:not([open]) > summary.link-btn { display: none; }
 .backup-confirm-body {
     margin-top: .6rem;
     padding: .75rem;
