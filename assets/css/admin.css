@@ -2039,6 +2039,8 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .backup-confirm > summary { list-style: none; cursor: pointer; }
 .backup-confirm > summary::-webkit-details-marker { display: none; }
 .backup-confirm > summary.link-btn { display: inline-block; padding: .6rem 0; }
+.backup-confirm[open] > summary.link-btn { display: none; }
+.backup-confirm[open] > summary.link-btn + .backup-confirm-body { margin-top: 0; }
 .backup-confirm-body {
     margin-top: .6rem;
     padding: .75rem;

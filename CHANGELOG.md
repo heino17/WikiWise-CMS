@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.2] – 2026-12-23
+
+### Geändert
+
+- **Backup-Liste (`/admin/backups`):** Beim Öffnen der Lösch-Bestätigung (`details.backup-confirm`) wird das Summary „Löschen“ ausgeblendet, sodass nur noch der Knopf „Endgültig löschen“ erscheint (Regel in `assets/css/admin.css`).
+
 ## [1.79.1] – 2026-12-23
 
 ### Behoben
