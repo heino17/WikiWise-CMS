@@ -8,6 +8,10 @@ $lower = static function (string $value): string {
 <h1><?= e(t('tags')) ?></h1>
 <p class="hint"><?= e(t('tags_hint')) ?></p>
 
+<p class="pages-actions">
+    <a class="btn secondary" href="<?= e(url('admin/pages')) ?>"><?= e(t('back_to_pages')) ?></a>
+</p>
+
 <?php if ($tagCount === 0): ?>
     <p><?= e(t('tags_empty')) ?></p>
 <?php else: ?>

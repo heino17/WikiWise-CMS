@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.11] – 2026-12-23
+
+### Hinzugefügt
+
+- **Schlagwort-Seite (`/admin/tags`):** Neuer Knopf „Zurück zu Seiten“ führt direkt zurück zu `/admin/pages` (`themes/default/admin/tags.php`, nutzt den vorhandenen Sprachschlüssel `back_to_pages`).
+
 ## [1.79.10] – 2026-12-23
 
 ### Geändert
