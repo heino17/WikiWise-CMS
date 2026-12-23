@@ -96,11 +96,14 @@ $readmeSync = is_array($readme_sync ?? null) ? $readme_sync : (demo_feature_enab
                     <details class="backup-confirm">
                         <summary class="link-btn"><?= e(t('backup_delete')) ?></summary>
                         <div class="backup-confirm-body">
-                            <form method="post" action="<?= e(url('admin/backups/delete')) ?>">
-                                <?= csrf_field() ?>
-                                <input type="hidden" name="name" value="<?= e($name) ?>">
-                                <button type="submit" class="link-btn"><?= e(t('backup_delete_button')) ?></button>
-                            </form>
+                            <div class="backup-confirm-actions">
+                                <form method="post" action="<?= e(url('admin/backups/delete')) ?>">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="name" value="<?= e($name) ?>">
+                                    <button type="submit" class="link-btn"><?= e(t('backup_delete_button')) ?></button>
+                                </form>
+                                <button type="button" class="btn-link" data-backup-confirm-cancel><?= e(t('cancel')) ?></button>
+                            </div>
                         </div>
                     </details>
                 </div>
@@ -241,3 +244,30 @@ $readmeSync = is_array($readme_sync ?? null) ? $readme_sync : (demo_feature_enab
         </form>
     </details>
 <?php endif; ?>
+
+
+<script>
+(function () {
+    var confirms = Array.prototype.slice.call(document.querySelectorAll('details.backup-confirm'));
+    confirms.forEach(function (details) {
+        details.addEventListener('toggle', function () {
+            if (!details.open) {
+                return;
+            }
+            confirms.forEach(function (other) {
+                if (other !== details && other.open) {
+                    other.open = false;
+                }
+            });
+        });
+    });
+    document.querySelectorAll('[data-backup-confirm-cancel]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var details = btn.closest('details.backup-confirm');
+            if (details) {
+                details.open = false;
+            }
+        });
+    });
+})();
+</script>

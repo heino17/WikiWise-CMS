@@ -2050,6 +2050,8 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     background: var(--bg-primary, #f7f2e9);
 }
 .backup-confirm-body p { margin: 0 0 .5rem; }
+.backup-confirm-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.backup-confirm-actions form { margin: 0; }
 .backup-upload {
     margin-top: 1.5rem;
     padding: 1rem;

@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.3] – 2026-12-23
+
+### Geändert
+
+- **Backup-Liste (`/admin/backups`):** Die geöffnete Lösch-Bestätigung zeigt jetzt zusätzlich „Abbrechen“ und lässt sich damit wieder schließen. Beim Öffnen einer Bestätigung (Löschen oder Wiederherstellen) schließen sich alle anderen offenen `details.backup-confirm` automatisch (`themes/default/admin/backup.php`, Stile `.backup-confirm-actions` in `assets/css/admin.css`, Sprachschlüssel `cancel`).
+
 ## [1.79.2] – 2026-12-23
 
 ### Geändert
