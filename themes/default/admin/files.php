@@ -217,7 +217,6 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                 <span class="files-dropzone-text"><?= e(t('files_dropzone_label')) ?></span>
                 <span class="files-dropzone-selected" data-files-selected hidden></span>
             </label>
-            <button type="submit" data-files-upload-submit><?= e(t('files_upload')) ?></button>
         </div>
     </form>
     <?php $filesMax = admin_files_effective_max_size($config); ?>

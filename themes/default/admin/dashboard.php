@@ -201,10 +201,9 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
         <div>
             <dt><?= e(t('server_uploads')) ?></dt>
             <dd>
-                <code>upload_max_filesize: <?= e($si['upload_max']) ?></code> ·
-                <code>post_max_size: <?= e($si['post_max']) ?></code> ·
-                <?= (int)$si['effective_upload_mb'] > 0 ? 'max ' . (int)$si['effective_upload_mb'] . ' MB' : e(t('files_max_unlimited')) ?>
-                (<?= e($si['max_file_uploads']) ?> Files)
+                <span class="server-info-line"><code>upload_max_filesize: <?= e($si['upload_max']) ?></code></span>
+                <span class="server-info-line"><code>post_max_size: <?= e($si['post_max']) ?></code></span>
+                <span class="server-info-line"><?= (int)$si['effective_upload_mb'] > 0 ? 'max ' . (int)$si['effective_upload_mb'] . ' MB' : e(t('files_max_unlimited')) ?> (<?= e($si['max_file_uploads']) ?> Files)</span>
             </dd>
         </div>
         <div>

@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.5] – 2026-12-23
+
+### Geändert
+
+- **Dateimanager (`/admin/files`):** Der überflüssige Knopf „Dateien hochladen“ (`data-files-upload-submit`) ist entfernt; der Upload startet weiterhin automatisch beim Auswählen oder Ablegen von Dateien (`themes/default/admin/files.php`).
+- **Server-Block im Dashboard:** Die drei Angaben unter „Upload-Limits“ (`upload_max_filesize`, `post_max_size`, maximale Größe/Dateizahl) stehen jetzt untereinander (`.server-info-line` in `assets/css/admin.css`, `themes/default/admin/dashboard.php`).
+
 ## [1.79.4] – 2026-12-23
 
 ### Geändert

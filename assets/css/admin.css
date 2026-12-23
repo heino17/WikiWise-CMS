@@ -205,6 +205,7 @@ a { color: var(--accent-color, #b8860b); }
     color: var(--text-primary, #3d2f1f);
     overflow-wrap: anywhere;
 }
+.server-info-grid .server-info-line { display: block; }
 .server-info-grid code {
     font-size: .83rem;
     padding: .08rem .32rem;
@@ -1663,7 +1664,6 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     max-width: 100%;
     overflow-wrap: anywhere;
 }
-.files-upload-row button { margin: 0; align-self: center; }
 .files-upload .hint { margin-bottom: 0; }
 .files-tabs {
     display: flex;
