@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.15] – 2026-12-23
+
+### Geändert
+
+- **Demo `wikiwise-demo-marjan.zip` aktualisiert:** Neuer Exportstand (Version 1.79.14) mit überarbeiteten Seiteninhalten (`home`, `home-en`, `cms-readme`, `cms-readme-en`, `readme-features`, `readme-features-en`) und aktiviertem Punktraster (`texture_dots`); weiterhin 18 Seiten (DE/EN), 11 Uploads, keine Benutzerkonten. Import in isolierter Testinstallation geprüft.
+
 ## [1.79.14] – 2026-12-23
 
 ### Behoben
