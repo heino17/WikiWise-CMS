@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.4] – 2026-12-23
+
+### Geändert
+
+- **Galerie-Upload in `/admin/files?tab=gallery`:** Die Upload-Fläche nutzt jetzt dieselbe Dropzone-Optik wie der Dateien-Tab (`.files-upload-row`/`.files-dropzone` mit Icon, Haupt- und Nebentext), inklusive Hover- und Drag-&-Drop-Rückmeldung (`.files-dropzone.is-over` in `assets/css/admin.css`, Markup in `themes/default/admin/files.php`). Die automatische Verkleinerung und der direkte Upload bleiben unverändert.
+
 ## [1.79.3] – 2026-12-23
 
 ### Geändert

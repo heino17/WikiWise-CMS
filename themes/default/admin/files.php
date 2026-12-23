@@ -104,12 +104,13 @@ $typeLabels = [
 <details class="files-upload" open data-gallery-manager-upload>
     <summary><?= e(t('gallery_add')) ?></summary>
     <p class="ww-gallery-hint"><?= e(sprintf(t('gallery_add_hint'), gallery_max_width(), gallery_max_height())) ?></p>
-    <div class="ww-gallery-drop" data-gallery-drop>
-        <label class="ww-gallery-file">
-            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple data-gallery-file>
-            <span><?= e(t('gallery_add_files')) ?></span>
+    <div class="files-upload-row">
+        <label class="files-dropzone" data-gallery-drop>
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple class="files-dropzone-input" data-gallery-file>
+            <span class="files-dropzone-icon" aria-hidden="true">⬆️</span>
+            <span class="files-dropzone-text"><?= e(t('gallery_add_files')) ?></span>
+            <span class="ww-gallery-drop-text"><?= e(t('gallery_drop')) ?></span>
         </label>
-        <span class="ww-gallery-drop-text"><?= e(t('gallery_drop')) ?></span>
     </div>
     <p class="ww-gallery-status" data-gallery-manager-status role="status" aria-live="polite" style="margin:.45rem 0 0;"></p>
     <p class="hint" style="margin:.45rem 0 0;"><?= e(t('gallery_manager_hint')) ?></p>

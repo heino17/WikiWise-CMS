@@ -1635,12 +1635,14 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 }
 .files-dropzone:hover,
 .files-dropzone:focus-within,
-.files-dropzone.is-dragover {
+.files-dropzone.is-dragover,
+.files-dropzone.is-over {
     border-color: var(--accent-color, #b8860b);
     background: var(--bg-hover, #f0ebe0);
     color: var(--text-primary, #3d2f1f);
 }
-.files-dropzone.is-dragover {
+.files-dropzone.is-dragover,
+.files-dropzone.is-over {
     box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent-color, #b8860b) 25%, transparent);
 }
 .files-dropzone-input {
