@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.79.6] – 2026-12-23
+
+### Behoben
+
+- **Upload-Limits im Dashboard:** Die dritte Zeile „max … MB (… Files)“ steht jetzt wie die beiden anderen in `<code>` und hat damit denselben hellen Hintergrund (`themes/default/admin/dashboard.php`).
+
 ## [1.79.5] – 2026-12-23
 
 ### Geändert
