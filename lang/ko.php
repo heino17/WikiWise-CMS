@@ -1012,6 +1012,7 @@ return [
     'custom_group_content' => '코드, 표 및 인용',
     'custom_group_header' => '헤더',
     'custom_color_header_bg' => '헤더 배경',
+    'custom_color_header_nav_bg' => '헤더 메뉴 배경',
     'custom_color_header_text' => '헤더 텍스트',
     'custom_color_header_link' => '헤더 메뉴(링크)',
     'custom_color_header_link_hover' => '헤더 메뉴(호버)',

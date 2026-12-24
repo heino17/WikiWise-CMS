@@ -1012,6 +1012,7 @@ return [
     'custom_group_content' => 'Code, tables & quotes',
     'custom_group_header' => 'Header',
     'custom_color_header_bg' => 'Header background',
+    'custom_color_header_nav_bg' => 'Header menu background',
     'custom_color_header_text' => 'Header text',
     'custom_color_header_link' => 'Header menu (links)',
     'custom_color_header_link_hover' => 'Header menu (hover)',

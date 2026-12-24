@@ -1012,6 +1012,7 @@ return [
     'custom_group_content' => 'Code, tableaux et citations',
     'custom_group_header' => 'En-tête',
     'custom_color_header_bg' => 'Fond de l’en-tête',
+    'custom_color_header_nav_bg' => 'Fond du menu d’en-tête',
     'custom_color_header_text' => 'Texte de l’en-tête',
     'custom_color_header_link' => 'Menu en-tête (liens)',
     'custom_color_header_link_hover' => 'Menu en-tête (survol)',

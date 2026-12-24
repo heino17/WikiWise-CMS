@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.86.0] – 2026-12-24
+
+### Hinzugefügt
+
+- **Header-Menü-Hintergrund (`header_nav_bg`):** Neues Farbfeld mit Deckkraft-Regler & „Transparent“ in der Gruppe **Header** der eigenen Farbwelt (`app/helpers.php`, `assets/css/site.css`, alle 8 `lang/*.php`). Wenn gesetzt (und nicht `transparent`), erscheint `.site-nav.header-nav .menu-list` als enge Kapsel mit runden Ecken (`border-radius: 10px`) und Innenabstand (`--header-nav-pad: .25rem .35rem`); Untermenüs (`.menu-children .menu-list`) und die Seitenleiste bleiben unverändert.
+
 ## [1.85.1] – 2026-12-24
 
 ### Behoben

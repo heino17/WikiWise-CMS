@@ -1010,6 +1010,7 @@ return [
     'custom_group_content' => 'Код, таблицы и цитаты',
     'custom_group_header' => 'Шапка',
     'custom_color_header_bg' => 'Фон шапки',
+    'custom_color_header_nav_bg' => 'Фон меню шапки',
     'custom_color_header_text' => 'Текст шапки',
     'custom_color_header_link' => 'Меню шапки (ссылки)',
     'custom_color_header_link_hover' => 'Меню шапки (наведение)',

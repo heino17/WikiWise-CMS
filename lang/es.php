@@ -1012,6 +1012,7 @@ return [
     'custom_group_content' => 'Código, tablas y citas',
     'custom_group_header' => 'Cabecera',
     'custom_color_header_bg' => 'Fondo de cabecera',
+    'custom_color_header_nav_bg' => 'Fondo del menú de cabecera',
     'custom_color_header_text' => 'Texto de cabecera',
     'custom_color_header_link' => 'Menú cabecera (enlaces)',
     'custom_color_header_link_hover' => 'Menú cabecera (hover)',

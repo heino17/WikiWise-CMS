@@ -1012,6 +1012,7 @@ return [
     'custom_group_content' => '代码、表格与引用',
     'custom_group_header' => '页眉',
     'custom_color_header_bg' => '页眉背景',
+    'custom_color_header_nav_bg' => '页眉菜单背景',
     'custom_color_header_text' => '页眉文字',
     'custom_color_header_link' => '页眉菜单（链接）',
     'custom_color_header_link_hover' => '页眉菜单（悬停）',

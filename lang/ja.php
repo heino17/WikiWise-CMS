@@ -1012,6 +1012,7 @@ return [
     'custom_group_content' => 'コード・表・引用',
     'custom_group_header' => 'ヘッダー',
     'custom_color_header_bg' => 'ヘッダー背景',
+    'custom_color_header_nav_bg' => 'ヘッダーメニュー背景',
     'custom_color_header_text' => 'ヘッダー文字',
     'custom_color_header_link' => 'ヘッダーメニュー（リンク）',
     'custom_color_header_link_hover' => 'ヘッダーメニュー（ホバー）',

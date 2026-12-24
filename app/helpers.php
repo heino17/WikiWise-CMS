@@ -1347,6 +1347,7 @@ function custom_color_keys(): array
         'table_header_bg' => 'Tabellenkopf',
         'blockquote_border' => 'Zitatlinie',
         'header_bg' => 'Header-Hintergrund',
+        'header_nav_bg' => 'Header-Menü-Hintergrund',
         'header_text' => 'Header-Text',
         'header_link' => 'Header-Menü (Links)',
         'header_link_hover' => 'Header-Menü (Hover)',
@@ -1373,7 +1374,7 @@ function custom_color_alpha_keys(): array
         'border_color', 'accent_color', 'accent_hover',
         'danger_color', 'danger_hover', 'success_color',
         'code_bg', 'table_header_bg', 'blockquote_border',
-        'header_bg',
+        'header_bg', 'header_nav_bg',
     ];
 }
 
@@ -1492,7 +1493,7 @@ function custom_color_groups(): array
         ],
         'header' => [
             'label' => 'Header',
-            'keys' => ['header_bg', 'header_text', 'header_link', 'header_link_hover', 'header_link_active'],
+            'keys' => ['header_bg', 'header_nav_bg', 'header_text', 'header_link', 'header_link_hover', 'header_link_active'],
         ],
     ];
     if (function_exists('t')) {
@@ -1560,6 +1561,9 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
                 continue;
             }
             $parts[] = '--' . str_replace('_', '-', $key) . ': ' . $value . $suffix;
+            if ($key === 'header_nav_bg' && $value !== 'transparent') {
+                $parts[] = '--header-nav-pad: .25rem .35rem' . $suffix;
+            }
         }
     }
     return implode('; ', $parts);
