@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.87.2] – 2026-12-25
+
+### Behoben
+
+- **Runde obere Ecken beim gescrollten Header:** `border-radius: inherit;` an `body.hat-hintergrund .site-header.sticky::before` ergänzt (`assets/css/background.css`), damit die Frost-Schicht beim Scrollen (`is-scrolled`) die abgerundeten oberen Ecken von `.site-header` (`11px` am Desktop, `0` mobil) nicht mehr eckig übermalt.
+
 ## [1.87.1] – 2026-12-24
 
 ### Geändert
