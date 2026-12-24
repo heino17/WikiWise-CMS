@@ -2263,7 +2263,8 @@ function handle_admin_settings_save(): void
         }
         $hasOverrideMap = is_array($postedOverride);
         foreach (array_keys(custom_color_keys()) as $key) {
-            if (!empty($postedTransparent[$key])) {
+            $alphaAllowed = in_array($key, $alphaKeys, true);
+            if ($alphaAllowed && !empty($postedTransparent[$key])) {
                 $out[$key] = 'transparent';
                 continue;
             }

@@ -3263,9 +3263,14 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex: 0 0 auto;
+    flex: 0 0 1.05rem;
+    width: 1.05rem;
     margin: 0;
     cursor: pointer;
+}
+.custom-colors fieldset .custom-color-transparent.is-placeholder {
+    cursor: default;
+    visibility: hidden;
 }
 .custom-colors fieldset .custom-color-transparent input[type="checkbox"] {
     width: 1.05rem;

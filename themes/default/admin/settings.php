@@ -368,9 +368,13 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                                             <input type="hidden" name="<?= e($group) ?>_override[<?= e($key) ?>]" value="<?= $hasColor ? '1' : '0' ?>" data-override-input="<?= e($group) ?>:<?= e($key) ?>">
                                             <input type="color" id="cc_<?= e($group) ?>_<?= e($key) ?>" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($hexDisplay) ?>" data-override="<?= $hasColor ? '1' : '0' ?>" class="<?= $isTransparent ? 'is-transparent' : '' ?>">
                                             <input type="text" class="custom-color-hex" value="<?= e($parts['hex']) ?>" placeholder="#rrggbb" maxlength="7" spellcheck="false" autocomplete="off" inputmode="text" aria-label="<?= e($name . ' (Hex)') ?>" data-hex-group="<?= e($group) ?>" data-hex-key="<?= e($key) ?>">
+                                            <?php if ($alphaAllowed): ?>
                                             <label class="custom-color-transparent" title="<?= e(t('custom_transparent_toggle')) ?>">
                                                 <input type="checkbox" name="<?= e($group) ?>_transparent[<?= e($key) ?>]" value="1" <?= $isTransparent ? 'checked' : '' ?> aria-label="<?= e(t('custom_transparent_toggle') . ' – ' . $name) ?>" data-transparent-group="<?= e($group) ?>" data-transparent-key="<?= e($key) ?>">
                                             </label>
+                                            <?php else: ?>
+                                            <span class="custom-color-transparent is-placeholder" aria-hidden="true"></span>
+                                            <?php endif; ?>
                                         </div>
                                         <?php if ($alphaAllowed): ?>
                                         <div class="custom-color-alpha" title="<?= e(t('custom_alpha_label')) ?>: 100 % = <?= e(t('custom_alpha_opaque')) ?>, 0 % = <?= e(t('custom_alpha_transparent')) ?>">

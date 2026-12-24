@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.80.1] – 2026-12-24
+
+### Behoben
+
+- **„Transparent“-Checkbox bei nicht-transparenten Farbfeldern entfernt:** `text_primary`, `text_secondary`, `text_muted`, `on_accent`, `link_color` und `bg_base` (alle Felder ohne Deckkraft-Regler) zeigen keine Transparent-Checkbox mehr; ein gleich breiter, unsichtbarer Platzhalter hält das Raster unverändert ausgerichtet (`themes/default/admin/settings.php`, `assets/css/admin.css`). Beim Speichern wird `transparent` für diese Felder ebenfalls ignoriert (`app/router.php`).
+
 ## [1.80.0] – 2026-12-24
 
 ### Hinzugefügt
