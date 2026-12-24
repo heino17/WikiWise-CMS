@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.87.1] – 2026-12-24
+
+### Geändert
+
+- **Header-Untermenüs (`.menu-children`):** Nutzen jetzt ebenfalls `--header-link`, `--header-link-hover` und `--header-link-active` sowie `--header-nav-bg` (mit Fallback auf `--bg-hover`) als Dropdown-Hintergrund (`assets/css/site.css`), damit Linkfarben und Hintergrund auch in aufgeklappten Untermenüs zusammenpassen.
+
 ## [1.87.0] – 2026-12-24
 
 ### Hinzugefügt

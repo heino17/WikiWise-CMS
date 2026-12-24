@@ -1050,9 +1050,9 @@ html:not(.nav-right-collapsed) .nav-right-toggle {
 .site-nav.header-nav .menu-title { margin-left: 0; text-decoration: none; color: inherit; white-space: nowrap; }
 .site-nav.header-nav .menu-title:hover,
 .site-nav.header-nav .menu-title:focus-visible { color: var(--header-link-hover, var(--accent-color, #b8860b)); }
-.site-nav.header-nav .menu-children .menu-item { color: var(--text-secondary, #6b5744); }
-.site-nav.header-nav .menu-children .menu-item:hover { color: var(--accent-color, #b8860b); }
-.site-nav.header-nav .menu-children .menu-item.active { color: var(--accent-color, #b8860b); }
+.site-nav.header-nav .menu-children .menu-item { color: var(--header-link, var(--text-secondary, #6b5744)); }
+.site-nav.header-nav .menu-children .menu-item:hover { color: var(--header-link-hover, var(--accent-color, #b8860b)); }
+.site-nav.header-nav .menu-children .menu-item.active { color: var(--header-link-active, var(--accent-color, #b8860b)); }
 .site-nav.header-nav .menu-children .menu-title { display: block; }
 .site-nav.header-nav .menu-grip { display: none; }
 .site-nav.header-nav .menu-toggle { display: none; }
@@ -1061,7 +1061,7 @@ html:not(.nav-right-collapsed) .nav-right-toggle {
    #fff; ein weisses Menue auf dem Pergamentgrund wirkte wie ein
    Fremdkoerper. Die Flaeche schliesst direkt an den gehoverten Menuepunkt
    an, deshalb dieselbe Farbe. */
-.site-nav.header-nav .menu-children { position: absolute; top: 100%; left: 0; min-width: max-content; background: var(--bg-hover, #f0ebe0); border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .5rem 0; box-shadow: 0 8px 24px var(--shadow-color, rgba(0,0,0,.1)); opacity: 0; transform: translateY(6px) translateX(var(--dd-shift, 0px)); pointer-events: none; transition: opacity .15s ease, transform .15s ease; z-index: 200; }
+.site-nav.header-nav .menu-children { position: absolute; top: 100%; left: 0; min-width: max-content; background: var(--header-nav-bg, var(--bg-hover, #f0ebe0)); border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .5rem 0; box-shadow: 0 8px 24px var(--shadow-color, rgba(0,0,0,.1)); opacity: 0; transform: translateY(6px) translateX(var(--dd-shift, 0px)); pointer-events: none; transition: opacity .15s ease, transform .15s ease; z-index: 200; }
 .site-nav.header-nav .menu-children .menu-list { flex-direction: column; gap: 0; padding: 0; align-items: stretch; background: transparent; border-radius: 0; }
 .site-nav.header-nav .menu-children .menu-item { width: 100%; padding: .35rem .75rem; border-radius: 0; }
 .site-nav.header-nav .menu-children .menu-item:hover { background: var(--bg-active, #e8e0d0); }
