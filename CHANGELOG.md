@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.83.1] – 2026-12-24
+
+### Behoben
+
+- **Abstand der Status-Blase erhöht:** Die Status-Blase nach dem Klick auf ☀️/🌙 oder 🎨 erscheint jetzt 20 px tiefer (`rect.bottom + 30` statt `+ 10`), damit der Mauszeiger sie nicht verdeckt (`assets/js/theme-bubble.js`, `assets/css/site.css`).
+
 ## [1.83.0] – 2026-12-24
 
 ### Hinzugefügt

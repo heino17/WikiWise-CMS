@@ -844,7 +844,7 @@ body.dark-mode .ww-note-warning {
 /* Aufsteigende Status-Blase nach dem Umschalten von Farbwelt oder Hell/Dunkel. */
 .ww-theme-bubble {
     position: fixed;
-    top: 4.5rem;
+    top: calc(4.5rem + 20px);
     right: 1rem;
     z-index: 1200;
     display: inline-flex;

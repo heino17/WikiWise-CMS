@@ -67,7 +67,7 @@
             var rect = anchor.getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) {
                 var bw = bubble.offsetWidth || 160;
-                var top = rect.bottom + 10;
+                var top = rect.bottom + 30;
                 var left = rect.left + (rect.width / 2) - (bw / 2);
                 var maxLeft = window.innerWidth - bw - 12;
                 if (left > maxLeft) left = maxLeft;
