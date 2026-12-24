@@ -3188,14 +3188,21 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 }
 .custom-color-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(12.2rem, 1fr));
-    gap: .55rem .9rem;
+    grid-template-columns: repeat(auto-fill, minmax(12.8rem, 1fr));
+    gap: .6rem .75rem;
 }
 .custom-colors fieldset .custom-color-item {
     display: flex;
     flex-direction: column;
-    gap: .2rem;
+    gap: .28rem;
     min-width: 0;
+    padding: .5rem .6rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--bg-primary, #f7f2e9) 45%, var(--bg-secondary, #fff));
+}
+.custom-colors fieldset .custom-color-item.is-override {
+    border-color: color-mix(in srgb, var(--accent-color, #b8860b) 45%, var(--border-color, #e0d8c8));
 }
 .custom-colors fieldset .custom-color-item.is-inherited .custom-color-name {
     opacity: .78;

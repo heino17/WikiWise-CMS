@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.80.2] – 2026-12-24
+
+### Geändert
+
+- **Rahmen um einzelne Farbfelder:** Jedes `.custom-color-item` in der eigenen Farbwelt erhält einen dezenten Rahmen, Innenabstand und eine leicht abgesetzte Kartenfläche; überschriebene Felder (`.is-override`) sind zusätzlich dezent im Akzentton umrandet (`assets/css/admin.css`).
+
 ## [1.80.1] – 2026-12-24
 
 ### Behoben
