@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.82.2] – 2026-12-24
+
+### Behoben
+
+- **Breite Bildschirme in `/admin/settings` (> 1251 px):** `.custom-colors` bleibt jetzt immer auf voller Breite (`flex: 1 1 100%`) unter den Auswahlfeldern für Farbwelt und Standard-Modus, statt ab 1252 px rechts daneben gequetscht zu werden. Zudem wurde die `max-width: 70rem`-Begrenzung bei `.settings-appearance-grid`, `.settings-bg-grid` und `.settings-bg-hint` entfernt, damit alle Karten auf breiten Monitoren bündig zur Aktionsleiste und zur eigenen Farbwelt stehen (`assets/css/admin.css`).
+
 ## [1.82.1] – 2026-12-24
 
 ### Geändert

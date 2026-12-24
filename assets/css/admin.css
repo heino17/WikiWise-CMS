@@ -460,7 +460,6 @@ label { display: block; margin: .5rem 0; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     align-items: start;
-    max-width: 70rem;
     margin: .5rem 0 1rem;
 }
 .settings-appearance-grid > fieldset { margin: 0; min-width: 0; }
@@ -488,7 +487,7 @@ label { display: block; margin: .5rem 0; }
 .settings-row-palette { align-items: flex-start; }
 .settings-row-palette .settings-palette { flex: 0 1 18rem; min-width: 0; }
 .settings-row-palette .settings-default-mode { flex: 0 1 15rem; min-width: 0; }
-.settings-row-palette .custom-colors { flex: 1 1 26rem; min-width: 0; }
+.settings-row-palette .custom-colors { flex: 1 1 100%; width: 100%; min-width: 0; }
 .settings-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -564,7 +563,6 @@ label { display: block; margin: .5rem 0; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     align-items: start;
-    max-width: 70rem;
     margin: .25rem 0 .75rem;
 }
 .settings-bg-card {
@@ -595,7 +593,7 @@ label { display: block; margin: .5rem 0; }
 .settings-bg-upload .bg-file { flex: 1 1 auto; width: auto; min-width: 0; }
 .settings-bg-preview { max-width: 96px; max-height: 64px; }
 .settings-bg-field .bg-opacity-control { margin-top: .25rem; }
-.settings-bg-hint { margin: .25rem 0 0; max-width: 70rem; }
+.settings-bg-hint { margin: .25rem 0 0; }
 @media (max-width: 900px) {
     .settings-bg-grid { grid-template-columns: minmax(0, 1fr); }
 }
