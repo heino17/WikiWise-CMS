@@ -14,6 +14,7 @@ echo favicon_links();
 // Bei ausgeschaltetem Hell/Dunkel-Umschalter ist der Modus fest: dem Browser
 // per color-scheme sagen, dass er nicht selbst auf Dunkel umschalten soll.
 echo mode_color_scheme_meta(isset($settings) && is_array($settings) ? $settings : null);
+echo header_bg_image_css(isset($settings) && is_array($settings) ? $settings : []);
 $bubblePalettes = available_palettes();
 $bubblePaletteKey = current_palette();
 $bubblePaletteLabel = (string)($bubblePalettes[$bubblePaletteKey] ?? $bubblePaletteKey);

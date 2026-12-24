@@ -105,7 +105,7 @@ function upload_usage_map(bool $fresh = false): array
     }
 
     $settings = function_exists('read_settings') ? read_settings() : [];
-    foreach (['site_logo', 'bg_light', 'bg_dark'] as $field) {
+    foreach (['site_logo', 'bg_light', 'bg_dark', 'header_bg_image'] as $field) {
         $value = trim((string)($settings[$field] ?? ''));
         if ($value === '') {
             continue;

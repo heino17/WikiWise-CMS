@@ -7,6 +7,15 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.85.0] – 2026-12-24
+
+### Hinzugefügt
+
+- **Header in der eigenen Farbwelt & eigenes Header-Hintergrundbild:**
+  - Neue 6. Gruppe **Header** in `custom_color_groups()` mit fünf Feldern: `header_bg` (`--header-bg`, mit Deckkraft-Regler & „Transparent“), `header_text` (`--header-text`), `header_link` (`--header-link`), `header_link_hover` (`--header-link-hover`) und `header_link_active` (`--header-link-active`). Alle Felder erben automatisch von der Vorlage, solange sie leer sind (`app/helpers.php`, `assets/css/site.css`, `assets/css/background.css`).
+  - Neue Karte **Header-Hintergrundbild** unter **Einstellungen → Farben / Hintergrund** (`header_bg_image`, `header_bg_opacity` 0–100 %), über `header_bg_image_css()` in `themes/default/site/head_meta.php` automatisch in allen vier Site-Themes aktiv; im Demo-Export (`app/demo.php`) und im Löschschutz (`app/upload_usage.php`) berücksichtigt.
+  - 8 neue Sprachschlüssel (`custom_group_header`, `custom_color_header_*`, `header_bg_card`, `header_bg_hint`) in allen 8 Sprachen.
+
 ## [1.84.0] – 2026-12-24
 
 ### Behoben / Hinzugefügt

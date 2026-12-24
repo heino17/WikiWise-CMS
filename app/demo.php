@@ -132,6 +132,7 @@ function demo_settings_keys(): array
         'site_logo', 'site_logo_enabled', 'site_logo_position', 'site_logo_max_height',
         'theme', 'palette', 'dark_mode', 'custom_base', 'custom_light', 'custom_dark',
         'bg_light', 'bg_light_opacity', 'bg_dark', 'bg_dark_opacity',
+        'header_bg_image', 'header_bg_opacity',
         'texture_header', 'texture_dots', 'sticky_header', 'show_page_title',
         'sidebar_enabled', 'sidebar_auto_open', 'sidebar_width', 'page_width', 'site_width',
     ];
@@ -318,7 +319,7 @@ function demo_used_upload_keys(array $pages, array $settings): array
             }
         }
     }
-    foreach (['site_logo', 'bg_light', 'bg_dark'] as $field) {
+    foreach (['site_logo', 'bg_light', 'bg_dark', 'header_bg_image'] as $field) {
         $key = upload_usage_key_from_path(trim((string)($settings[$field] ?? '')));
         if ($key !== '') {
             $used[$key] = true;

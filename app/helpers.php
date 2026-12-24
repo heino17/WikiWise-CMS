@@ -1346,6 +1346,11 @@ function custom_color_keys(): array
         'code_bg' => 'Code-Fläche',
         'table_header_bg' => 'Tabellenkopf',
         'blockquote_border' => 'Zitatlinie',
+        'header_bg' => 'Header-Hintergrund',
+        'header_text' => 'Header-Text',
+        'header_link' => 'Header-Menü (Links)',
+        'header_link_hover' => 'Header-Menü (Hover)',
+        'header_link_active' => 'Header-Menü (Aktiv)',
     ];
     if (!function_exists('t')) {
         return $defaults;
@@ -1368,6 +1373,7 @@ function custom_color_alpha_keys(): array
         'border_color', 'accent_color', 'accent_hover',
         'danger_color', 'danger_hover', 'success_color',
         'code_bg', 'table_header_bg', 'blockquote_border',
+        'header_bg',
     ];
 }
 
@@ -1484,6 +1490,10 @@ function custom_color_groups(): array
             'label' => 'Code, Tabellen & Zitate',
             'keys' => ['code_bg', 'table_header_bg', 'blockquote_border'],
         ],
+        'header' => [
+            'label' => 'Header',
+            'keys' => ['header_bg', 'header_text', 'header_link', 'header_link_hover', 'header_link_active'],
+        ],
     ];
     if (function_exists('t')) {
         foreach ($groups as $id => $group) {
@@ -1499,6 +1509,28 @@ function texture_strength_value(array $settings): int
 {
     $raw = isset($settings['texture_strength']) ? (int)$settings['texture_strength'] : 100;
     return max(25, min(300, $raw));
+}
+
+function header_bg_image_css(array $settings): string
+{
+    $file = trim((string)($settings['header_bg_image'] ?? ''));
+    if ($file === '') {
+        return '';
+    }
+    $opacity = max(0, min(100, (int)($settings['header_bg_opacity'] ?? 100))) / 100;
+    $imgUrl = url('data/uploads/' . $file);
+    $safeUrl = str_replace(['\\', "'", "\n", "\r"], ['\\\\', "\\'", '', ''], $imgUrl);
+    $alpha = rtrim(rtrim(number_format($opacity, 2, '.', ''), '0'), '.');
+    if ($alpha === '') {
+        $alpha = '0';
+    }
+    return "<style id=\"ww-header-bg-style\">\n"
+        . ".site-header { position: relative; isolation: isolate; }\n"
+        . ".site-header > * { position: relative; z-index: 1; }\n"
+        . ".site-header::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; "
+        . "background-image: url('" . $safeUrl . "'); background-position: center; background-repeat: no-repeat; "
+        . "background-size: cover; opacity: " . $alpha . "; border-radius: inherit; }\n"
+        . "</style>\n";
 }
 
 function palette_css_vars(array $settings, bool $dark, bool $important = false, ?string $palette = null): string

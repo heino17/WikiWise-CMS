@@ -173,6 +173,8 @@ function read_settings(): array
         'bg_light_opacity' => 100,
         'bg_dark' => '',
         'bg_dark_opacity' => 100,
+        'header_bg_image' => '',
+        'header_bg_opacity' => 100,
         // Kontaktformular: Schalter, Empfaenger und Menuepunkte. Zugangsdaten
         // fuer den Versand liegen bewusst nicht hier (siehe app/mailer.php).
         'contact_enabled' => false,
