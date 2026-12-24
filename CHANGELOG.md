@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.87.4] – 2026-12-25
+
+### Geändert
+
+- **Schwebender, abgerundeter Header beim Scrollen:** Ab `721px` erhält `.site-shell > .site-header.sticky.is-scrolled` rundum `border-radius: 12px`, `margin: 0 -1px`, einen umlaufenden Rahmen (`1px solid var(--border-color)`) und einen weichen Schatten (`assets/css/site.css`), sodass er ohne weißes Eck-Dreieck sauber über der Seitenlinie von `.site-shell` schwebt.
+
 ## [1.87.3] – 2026-12-25
 
 ### Geändert
