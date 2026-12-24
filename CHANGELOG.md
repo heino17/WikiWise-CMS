@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.87.3] – 2026-12-25
+
+### Geändert
+
+- **Bündige obere Ecken beim gescrollten Header:** `.site-shell > .site-header.sticky.is-scrolled` setzt `border-top-left-radius: 0; border-top-right-radius: 0;` (`assets/css/site.css`), damit der fixierte Kopf beim Scrollen ohne weißes Eck-Dreieck bündig am Rahmen von `.site-shell` anliegt (ganz oben bleibt er weiterhin `11px` abgerundet; `::before`/`::after` erben per `border-radius: inherit;`).
+
 ## [1.87.2] – 2026-12-25
 
 ### Behoben
