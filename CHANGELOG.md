@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.80.5] – 2026-12-24
+
+### Behoben
+
+- **Eigene Farbe bleibt bei 0 % Deckkraft / „Transparent“ erhalten:** `syncInputsFromBase()` überschreibt keine transparent geschalteten Felder mehr, und sowohl der Deckkraft-Regler als auch die „Transparent“-Checkbox merken sich die zuletzt gewählte Farbe in `dataset.lastHex`, sodass sie beim Zurückstellen auf > 0 % sofort wiederhergestellt wird (`themes/default/admin/settings.php`).
+
 ## [1.80.4] – 2026-12-24
 
 ### Geändert

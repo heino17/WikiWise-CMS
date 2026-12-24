@@ -1245,18 +1245,19 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         }
 
         // Felder ohne eigene Farbe zeigen den Wert der gerade aktiven Vorlage.
+        // Transparent gestellte Felder behalten ihre zuletzt gewaehlte Farbe.
         function syncInputsFromBase() {
             var bc = getBaseColors();
             inputs.forEach(function (input) {
                 var match = parseName(input.name);
                 if (!match) return;
                 var box = boxFor(match.mode, match.key);
-                if (input.getAttribute('data-override') === '1') return;
+                if (input.getAttribute('data-override') === '1' || (box && box.checked)) return;
                 var value = (bc[match.mode] && bc[match.mode][match.key]) ? bc[match.mode][match.key] : '';
                 if (value) {
                     input.value = value;
                     var hx = hexFor(match.mode, match.key);
-                    if (hx && !(box && box.checked)) hx.value = value;
+                    if (hx) hx.value = value;
                 }
             });
         }
@@ -1499,6 +1500,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 var range = alphaFor(mode, key);
                 var hx = hexFor(mode, key);
                 if (input) {
+                    delete input.dataset.lastHex;
                     input.setAttribute('data-override', '0');
                     input.classList.remove('is-transparent');
                 }
@@ -1535,6 +1537,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     }
                 }
                 if (hx) hx.value = input.value.toLowerCase();
+                input.dataset.lastHex = input.value.toLowerCase();
                 var pct = range ? parseInt(range.value, 10) : 100;
                 if (!custom[match.mode]) custom[match.mode] = {};
                 custom[match.mode][match.key] = formatValue(input.value, pct);
@@ -1562,6 +1565,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 var range = alphaFor(mode, key);
                 if (input) {
                     input.value = valid;
+                    input.dataset.lastHex = valid;
                     input.setAttribute('data-override', '1');
                     input.classList.remove('is-transparent');
                 }
@@ -1606,20 +1610,24 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 if (isNaN(pct)) pct = 100;
                 if (!custom[mode]) custom[mode] = {};
                 if (pct <= 0) {
+                    if (!input.classList.contains('is-transparent')) {
+                        input.dataset.lastHex = input.value.toLowerCase();
+                    }
                     if (box) box.checked = true;
                     input.setAttribute('data-override', '0');
                     input.classList.add('is-transparent');
                     if (hx) hx.value = '';
                     custom[mode][key] = 'transparent';
                     setItemOverrideState(mode, key, true, true);
-                    syncInputsFromBase();
                 } else {
+                    var restoredHex = input.dataset.lastHex || input.value;
+                    input.value = restoredHex;
                     range.dataset.lastAlpha = String(pct);
                     if (box && box.checked) box.checked = false;
                     input.classList.remove('is-transparent');
                     input.setAttribute('data-override', '1');
-                    if (hx) hx.value = input.value.toLowerCase();
-                    custom[mode][key] = formatValue(input.value, pct);
+                    if (hx) hx.value = restoredHex.toLowerCase();
+                    custom[mode][key] = formatValue(restoredHex, pct);
                     setItemOverrideState(mode, key, true, false);
                 }
                 setAlphaLabel(range);
@@ -1641,6 +1649,9 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 if (!custom[mode]) custom[mode] = {};
                 var range = alphaFor(mode, key);
                 if (box.checked) {
+                    if (!input.classList.contains('is-transparent')) {
+                        input.dataset.lastHex = input.value.toLowerCase();
+                    }
                     if (range) {
                         if (parseInt(range.value, 10) > 0) range.dataset.lastAlpha = range.value;
                         range.value = '0';
@@ -1651,8 +1662,9 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     input.classList.add('is-transparent');
                     if (hx) hx.value = '';
                     setItemOverrideState(mode, key, true, true);
-                    syncInputsFromBase();
                 } else {
+                    var restoredHex = input.dataset.lastHex || input.value;
+                    input.value = restoredHex;
                     if (range) {
                         var last = parseInt(range.dataset.lastAlpha || '100', 10);
                         range.value = last > 0 ? last : '100';
@@ -1660,8 +1672,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     }
                     input.setAttribute('data-override', '1');
                     input.classList.remove('is-transparent');
-                    if (hx) hx.value = input.value.toLowerCase();
-                    custom[mode][key] = formatValue(input.value, range ? parseInt(range.value, 10) : 100);
+                    if (hx) hx.value = restoredHex.toLowerCase();
+                    custom[mode][key] = formatValue(restoredHex, range ? parseInt(range.value, 10) : 100);
                     setItemOverrideState(mode, key, true, false);
                 }
                 if (select.value === 'eigene' && ((mode === 'dark') === dark)) {
