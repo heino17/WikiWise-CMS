@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.83.2] – 2026-12-24
+
+### Behoben
+
+- **Tabellenstil im Frontend an Editor & Farbwelt angeglichen:** `.page-content table`, `th` und `td` nutzen in allen vier Site-Themes jetzt `border-collapse: collapse`, Rahmen aus `--border-color`, Innenabstand `.4rem .6rem` und `--table-header-bg` (mit Fallback auf `--bg-hover`) für Tabellenköpfe – identisch zum TinyMCE-Editor (`assets/css/site.css`).
+
 ## [1.83.1] – 2026-12-24
 
 ### Behoben

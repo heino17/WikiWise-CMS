@@ -1112,7 +1112,9 @@ body.no-sidebar .site-footer { margin-left: 0; }
 }
 .page-content pre code { overflow-wrap: normal; word-break: normal; }
 .page-content :not(pre) > code { overflow-wrap: anywhere; }
-.page-content table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.page-content table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-collapse: collapse; }
+.page-content th, .page-content td { border: 1px solid var(--border-color, #e0d8c8); padding: .4rem .6rem; }
+.page-content th { background: var(--table-header-bg, var(--bg-hover, #f0ebe0)); text-align: left; }
 .page-content img,
 .page-content video { max-width: 100%; height: auto; }
 .page-content iframe,
