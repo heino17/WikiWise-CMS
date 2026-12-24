@@ -1513,11 +1513,17 @@ function texture_strength_value(array $settings): int
 
 function header_bg_image_css(array $settings): string
 {
-    $file = trim((string)($settings['header_bg_image'] ?? ''));
+    $dark = function_exists('current_dark_mode') ? current_dark_mode() : !empty($settings['dark_mode']);
+    $file = trim((string)($dark
+        ? ($settings['header_bg_dark'] ?? ($settings['header_bg_image'] ?? ''))
+        : ($settings['header_bg_light'] ?? ($settings['header_bg_image'] ?? ''))));
     if ($file === '') {
         return '';
     }
-    $opacity = max(0, min(100, (int)($settings['header_bg_opacity'] ?? 100))) / 100;
+    $rawOpacity = $dark
+        ? ($settings['header_bg_dark_opacity'] ?? ($settings['header_bg_opacity'] ?? 100))
+        : ($settings['header_bg_light_opacity'] ?? ($settings['header_bg_opacity'] ?? 100));
+    $opacity = max(0, min(100, (int)$rawOpacity)) / 100;
     $imgUrl = url('data/uploads/' . $file);
     $safeUrl = str_replace(['\\', "'", "\n", "\r"], ['\\\\', "\\'", '', ''], $imgUrl);
     $alpha = rtrim(rtrim(number_format($opacity, 2, '.', ''), '0'), '.');

@@ -442,28 +442,52 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 </label>
             </div>
 
-            <div class="settings-bg-card settings-bg-card-header">
-                <h3 class="settings-bg-card-title"><span class="settings-bg-card-icon" aria-hidden="true">🖼️</span> <?= e(t('header_bg_card')) ?></h3>
+            <div class="settings-bg-card settings-bg-card-header-light">
+                <h3 class="settings-bg-card-title"><span class="settings-bg-card-icon" aria-hidden="true">☀️</span> <?= e(t('header_bg_card')) ?> (<?= e(t('light')) ?>)</h3>
                 <label class="settings-bg-field"><?= e(t('bg_filename_label')) ?>
-                    <input type="text" name="header_bg_image" id="header_bg_image" value="<?= e($settings['header_bg_image'] ?? '') ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
+                    <input type="text" name="header_bg_light" id="header_bg_light" value="<?= e($settings['header_bg_light'] ?? ($settings['header_bg_image'] ?? '')) ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
                 </label>
                 <div class="bg-upload-row settings-bg-upload">
-                    <input type="file" class="bg-file" data-target="header_bg_image" accept="image/*">
-                    <?php if (!empty($settings['header_bg_image'])): ?>
-                        <img class="bg-preview settings-bg-preview" data-target="header_bg_image" src="<?= e(url('data/uploads/' . $settings['header_bg_image'])) ?>" alt="">
+                    <input type="file" class="bg-file" data-target="header_bg_light" accept="image/*">
+                    <?php $hdrLight = trim((string)($settings['header_bg_light'] ?? ($settings['header_bg_image'] ?? ''))); ?>
+                    <?php if ($hdrLight !== ''): ?>
+                        <img class="bg-preview settings-bg-preview" data-target="header_bg_light" src="<?= e(url('data/uploads/' . $hdrLight)) ?>" alt="">
                     <?php else: ?>
-                        <img class="bg-preview settings-bg-preview" data-target="header_bg_image" src="" alt="" style="display:none">
+                        <img class="bg-preview settings-bg-preview" data-target="header_bg_light" src="" alt="" style="display:none">
                     <?php endif; ?>
                 </div>
                 <label class="bg-opacity settings-bg-field"><?= e(t('bg_opacity_label')) ?>
                     <span class="bg-opacity-control">
-                        <input type="range" name="header_bg_opacity" id="header_bg_opacity" min="0" max="100" step="1"
-                               value="<?= (int)($settings['header_bg_opacity'] ?? 100) ?>"
+                        <input type="range" name="header_bg_light_opacity" id="header_bg_light_opacity" min="0" max="100" step="1"
+                               value="<?= (int)($settings['header_bg_light_opacity'] ?? ($settings['header_bg_opacity'] ?? 100)) ?>"
                                data-bg-opacity>
-                        <output for="header_bg_opacity" data-bg-opacity-output><?= (int)($settings['header_bg_opacity'] ?? 100) ?> %</output>
+                        <output for="header_bg_light_opacity" data-bg-opacity-output><?= (int)($settings['header_bg_light_opacity'] ?? ($settings['header_bg_opacity'] ?? 100)) ?> %</output>
                     </span>
                 </label>
-                <p class="hint"><?= e(t('header_bg_hint')) ?></p>
+            </div>
+
+            <div class="settings-bg-card settings-bg-card-header-dark">
+                <h3 class="settings-bg-card-title"><span class="settings-bg-card-icon" aria-hidden="true">🌙</span> <?= e(t('header_bg_card')) ?> (<?= e(t('dark')) ?>)</h3>
+                <label class="settings-bg-field"><?= e(t('bg_filename_label')) ?>
+                    <input type="text" name="header_bg_dark" id="header_bg_dark" value="<?= e($settings['header_bg_dark'] ?? ($settings['header_bg_image'] ?? '')) ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
+                </label>
+                <div class="bg-upload-row settings-bg-upload">
+                    <input type="file" class="bg-file" data-target="header_bg_dark" accept="image/*">
+                    <?php $hdrDark = trim((string)($settings['header_bg_dark'] ?? ($settings['header_bg_image'] ?? ''))); ?>
+                    <?php if ($hdrDark !== ''): ?>
+                        <img class="bg-preview settings-bg-preview" data-target="header_bg_dark" src="<?= e(url('data/uploads/' . $hdrDark)) ?>" alt="">
+                    <?php else: ?>
+                        <img class="bg-preview settings-bg-preview" data-target="header_bg_dark" src="" alt="" style="display:none">
+                    <?php endif; ?>
+                </div>
+                <label class="bg-opacity settings-bg-field"><?= e(t('bg_opacity_label')) ?>
+                    <span class="bg-opacity-control">
+                        <input type="range" name="header_bg_dark_opacity" id="header_bg_dark_opacity" min="0" max="100" step="1"
+                               value="<?= (int)($settings['header_bg_dark_opacity'] ?? ($settings['header_bg_opacity'] ?? 100)) ?>"
+                               data-bg-opacity>
+                        <output for="header_bg_dark_opacity" data-bg-opacity-output><?= (int)($settings['header_bg_dark_opacity'] ?? ($settings['header_bg_opacity'] ?? 100)) ?> %</output>
+                    </span>
+                </label>
             </div>
         </div>
         <p class="hint settings-bg-hint"><?= e(t('bg_opacity_hint')) ?></p>

@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.85.1] – 2026-12-24
+
+### Behoben
+
+- **Header-Menü-Farben (`--header-link`, `--header-link-hover`, `--header-link-active`):** Direkt auf `.site-nav.header-nav .menu-item`, `.menu-item:hover`, `.menu-item.active` und `.menu-title:hover` gebunden, damit die höhere Spezifität in `assets/css/site.css` die eigenen Farben nicht mehr überschreibt; Untermenüs (`.menu-children`) bleiben weiter lesbar bei `--text-secondary` / `--accent-color`.
+
+### Geändert
+
+- **Header-Hintergrundbild getrennt für Hell & Dunkel:** Aufgeteilt in `header_bg_light` / `header_bg_light_opacity` und `header_bg_dark` / `header_bg_dark_opacity` (`app/helpers.php`, `app/storage.php`, `app/demo.php`, `app/upload_usage.php`, `app/router.php`, `themes/default/admin/settings.php`, `assets/css/admin.css`), dargestellt als symmetrisches 2×2-Raster neben den Seiten-Hintergrundbildern. Bestehende Werte aus `header_bg_image` / `header_bg_opacity` dienen als Rückfallwert beim Lesen.
+
 ## [1.85.0] – 2026-12-24
 
 ### Hinzugefügt

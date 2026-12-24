@@ -2296,8 +2296,10 @@ function handle_admin_settings_save(): void
     $settings['bg_light_opacity'] = max(0, min(100, (int)($_POST['bg_light_opacity'] ?? $current['bg_light_opacity'] ?? 100)));
     $settings['bg_dark'] = trim((string)($_POST['bg_dark'] ?? $current['bg_dark'] ?? ''));
     $settings['bg_dark_opacity'] = max(0, min(100, (int)($_POST['bg_dark_opacity'] ?? $current['bg_dark_opacity'] ?? 100)));
-    $settings['header_bg_image'] = trim((string)($_POST['header_bg_image'] ?? $current['header_bg_image'] ?? ''));
-    $settings['header_bg_opacity'] = max(0, min(100, (int)($_POST['header_bg_opacity'] ?? $current['header_bg_opacity'] ?? 100)));
+    $settings['header_bg_light'] = trim((string)($_POST['header_bg_light'] ?? $current['header_bg_light'] ?? ''));
+    $settings['header_bg_light_opacity'] = max(0, min(100, (int)($_POST['header_bg_light_opacity'] ?? $current['header_bg_light_opacity'] ?? 100)));
+    $settings['header_bg_dark'] = trim((string)($_POST['header_bg_dark'] ?? $current['header_bg_dark'] ?? ''));
+    $settings['header_bg_dark_opacity'] = max(0, min(100, (int)($_POST['header_bg_dark_opacity'] ?? $current['header_bg_dark_opacity'] ?? 100)));
     $settings['texture_header'] = isset($_POST['texture_header']);
     $settings['texture_dots'] = isset($_POST['texture_dots']);
     $textureStrength = isset($_POST['texture_strength'])
