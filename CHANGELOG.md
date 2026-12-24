@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.82.1] – 2026-12-24
+
+### Geändert
+
+- **Sprachfilter in der fixierbaren Aktionsleiste (`/admin/menus`):** Die `.tree-toolbar` sitzt jetzt direkt neben „Speichern“ in der anheftbaren Leiste `.page-form-actions` (`themes/default/admin/menus.php`, `assets/css/admin.css`); `assets/js/page-tree.js` findet `[data-tree-lang-filter]` dabei auch außerhalb des Baum-Containers.
+
 ## [1.82.0] – 2026-12-24
 
 ### Geändert

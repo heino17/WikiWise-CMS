@@ -1045,6 +1045,8 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     white-space: nowrap;
 }
 .page-actions-pin .switch { flex-shrink: 0; }
+.page-form-actions .tree-toolbar { margin: 0; }
+.page-form-actions .tree-lang-filter { margin: 0; }
 .btn.secondary {
     background: var(--bg-secondary, #fff);
     color: var(--text-primary, #3d2f1f);

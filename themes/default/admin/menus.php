@@ -19,6 +19,17 @@ foreach ($pages as $p) {
 
 <div class="form-actions page-form-actions is-sticky" data-page-actions data-actions-storage="ww_menus_actions_sticky">
     <button type="submit" form="menus-form"><?= e(t('save')) ?></button>
+    <?php if (count($treeLangs) > 1): ?>
+    <div class="tree-toolbar">
+        <label for="tree-lang-filter"><b><?= e(t('language')) ?>:</b></label>
+        <select id="tree-lang-filter" class="tree-lang-filter" data-tree-lang-filter>
+            <option value=""><?= e(t('tree_lang_all')) ?></option>
+            <?php foreach ($treeLangs as $l): ?>
+                <option value="<?= e($l) ?>"><?= e(lang_label($l)) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <?php endif; ?>
     <label class="page-actions-pin" title="<?= e(t('page_actions_pin_hint')) ?>">
         <span><?= e(t('page_actions_pin')) ?></span>
         <span class="switch">
@@ -33,17 +44,6 @@ foreach ($pages as $p) {
     <p class="hint"><?= e(t('tree_hint')) ?></p>
     <p class="hint"><?= e(t('tree_keyboard_hint')) ?></p>
     <p class="hint"><?= e(t('tree_autosave_hint')) ?></p>
-    <?php if (count($treeLangs) > 1): ?>
-    <div class="tree-toolbar">
-        <label for="tree-lang-filter"><b><?= e(t('language')) ?>:</b></label>
-        <select id="tree-lang-filter" class="tree-lang-filter" data-tree-lang-filter>
-            <option value=""><?= e(t('tree_lang_all')) ?></option>
-            <?php foreach ($treeLangs as $l): ?>
-                <option value="<?= e($l) ?>"><?= e(lang_label($l)) ?></option>
-            <?php endforeach; ?>
-        </select>
-    </div>
-    <?php endif; ?>
     <div class="tree-status" data-tree-status></div>
     <?= render_page_tree(page_tree_items($pages), 'admin') ?>
 </fieldset>

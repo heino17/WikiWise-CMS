@@ -340,7 +340,8 @@
             }
         });
 
-        var langSelect = root.parentElement ? root.parentElement.querySelector('[data-tree-lang-filter]') : null;
+        var langSelect = (root.parentElement ? root.parentElement.querySelector('[data-tree-lang-filter]') : null)
+            || document.querySelector('[data-tree-lang-filter]');
         if (langSelect) {
             var storageKey = 'ww-admin-tree-lang';
             try {
