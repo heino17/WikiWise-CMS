@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.80.3] – 2026-12-24
+
+### Behoben
+
+- **Einheitliche Rahmenfarbe bei Farbfeld-Karten:** Die Akzent-Umrandung für `.custom-color-item.is-override` entfernt; alle Rahmen der einzelnen Farbfelder richten sich jetzt ausschließlich nach `--border-color` samt deren Deckkraft (`assets/css/admin.css`).
+
 ## [1.80.2] – 2026-12-24
 
 ### Geändert
