@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.83.3] – 2026-12-24
+
+### Behoben
+
+- **Tabellenbreite & Rahmen im Frontend korrigiert:** `display: block` auf `.page-content table` entfernt (gilt nur noch unter `720 px` für horizontales Scrollen), damit `width: 100%`, `<colgroup>` und `border-collapse` wie im TinyMCE-Editor greifen. Dazu sauberer Außenrahmen in `--border-color` (überschreibt `border="1"`) und Umbruch langer Zeichenketten in `th`/`td` (`assets/css/site.css`).
+
 ## [1.83.2] – 2026-12-24
 
 ### Behoben
