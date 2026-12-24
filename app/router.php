@@ -2130,6 +2130,9 @@ function handle_admin_menus_save(): void
             $order = (int)($pages[$slug]['order'] ?? 0);
             $label = trim((string)($_POST['label'][$pos][$slug] ?? ''));
             if ($label === '') {
+                $label = trim((string)($_POST['menu_label'][$slug] ?? ''));
+            }
+            if ($label === '') {
                 $label = (string)($pages[$slug]['menu_label'] ?? $pages[$slug]['title']);
             }
             $items[] = ['slug' => $slug, 'label' => $label, 'order' => $order, 'children' => []];

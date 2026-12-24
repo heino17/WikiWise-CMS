@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.82.0] – 2026-12-24
+
+### Geändert
+
+- **Menü-Verwaltung als kompakte Matrix-Tabelle (`/admin/menus`):** Die drei getrennten Tabellen für Header, Sidebar und Footer wurden zu einer einzigen Matrix-Tabelle zusammengeführt (jede veröffentlichte Seite nur noch einmal, mit zentrierten Spalten für Header, Sidebar, Footer und einem gemeinsamen Label-Feld `menu_label[<slug>]`). Dazu gibt es ein Suchfeld, den Schalter „Nur zugewiesene“ (im Browser unter `ww_menus_only_assigned` gemerkt) sowie Live-Zähler je Bereich; der Sprachfilter im Seitenbaum wirkt weiterhin mit (`themes/default/admin/menus.php`, `assets/css/admin.css`, `app/router.php`). Drei neue Sprachschlüssel (`menus_search`, `menus_only_assigned`, `menus_no_matches`) in allen 8 Sprachen.
+
 ## [1.81.0] – 2026-12-24
 
 ### Hinzugefügt
