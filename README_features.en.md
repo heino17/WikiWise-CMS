@@ -417,12 +417,14 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 - **Custom colours** (only for “Custom”):
   - template from a built-in palette,
   - “Take from palette” copies all colours of both modes,
-  - “Reset” clears the overrides,
-  - per mode (light/dark) 17 colours: surfaces (background, secondary surface, hover, active), border, texts (text, secondary text, muted text), accent (accent, hover, accent text), states (danger, hover, success), code surface, table header and blockquote line; the fields are arranged in a grid,
-  - every colour field has a small checkbox for **transparent** (tooltip; hint above the list): `transparent` is stored and output as a CSS variable (e.g. `--border-color: transparent`),
-  - surfaces, borders, accents, states as well as code/table/blockquote colours additionally have an **opacity slider** (0–100 %): below 100 % the value is stored and output as `rgba(...)`, 0 % matches the transparent checkbox; **text colours** (text, secondary text, muted text, accent text) deliberately have no slider and stay fully opaque.
-- **Background image:** one card per light/dark (light left, dark right; stacked on narrow windows) with filename from `data/uploads`, upload, preview and opacity 0–100 % (applied directly to the image). The background colour sits on top with its own opacity – above the opaque colour of the selected template (`--bg-base`), so even 2 % or 70 % in “Custom colours” has a visible effect.
-- **Surface textures:** hatching in the header, dot grid in content & sidebar (follow colour palette and mode).
+  - “Reset” clears all overrides; each individual colour field also has its own **single-field reset (`↺`)** so it inherits from the template again,
+  - **Export / import JSON:** saves or loads a custom palette (including template and texture strength) as a `.json` file; importing fills the fields for preview first and only persists on “Save”,
+  - **Live preview cards (light and dark side by side)** with automatic **WCAG contrast check** (text/surface, link/surface, button text/accent),
+  - per mode (light/dark) **19 colours** in five groups: **Surfaces & borders** (base colour, background, secondary surface, hover, active, border), **Text** (text, secondary text, muted text), **Accent & links** (accent, hover, accent text, links), **States** (danger, hover, success) and **Code, tables & quotes** (code surface, table header, blockquote line); each field sits in a subtly bordered card with a colour picker and an editable **hex input**,
+  - surfaces, borders, accents, states as well as code/table/blockquote colours have an **opacity slider** (0–100 %) and a **transparent** checkbox (0 % equals `transparent`; below 100 % `rgba(...)` is stored). The last chosen colour is remembered when switching to 0 % / “transparent” and returns immediately when moving back above 0 %,
+  - **text, link and base colours** (`text_primary`, `text_secondary`, `text_muted`, `on_accent`, `link_color`, `bg_base`) deliberately have neither an opacity slider nor a transparent checkbox and remain fully opaque; `transparent` is also ignored on save.
+- **Background image:** one card per light/dark (light left, dark right; stacked on narrow windows) with filename from `data/uploads`, upload, preview and opacity 0–100 % (applied directly to the image). The background colour sits on top with its own opacity – above the opaque **base colour** (`--bg-base`), so even 2 % or 70 % in “Custom colours” has a visible effect.
+- **Surface textures:** hatching in the header, dot grid in content & sidebar (follow colour palette and mode) plus a **texture strength slider** (25–300 %, default 100 %) with live preview for all colour palettes.
 - Changes are shown **immediately as a preview** in the form; permanently only after “Save”.
 
 ### “Languages” tab
@@ -451,7 +453,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
   - 🎨 cycles to the next colour palette.
   - Both stay on the current page (parameter `from`).
 - **Admin:** light/dark toggle at the bottom of the sidebar; the colour palette is chosen in the settings.
-- **Custom palette:** stored colours override the base palette; separately per mode. Missing values inherit from the template. Every solid colour variable can be set (surfaces, border, texts, accent incl. hover, danger/success incl. hover, code, table header, blockquote line); alpha values (veil, shadow, texture) still come from the template. This also lets the sidebar and its menu links (hover, active surface, text colour) match the custom world.
+- **Custom palette:** stored colours override the base palette; separately per mode. Missing values or fields reset with `↺` inherit from the template. All 19 solid colour variables can be configured, including the **base colour** (`--bg-base`) and an optional **link colour** (`--link-color`, default: `var(--accent-color)`); texture strength can be adjusted separately from 25–300 % (`--textur-staerke`). All 9 built-in palettes now also define their own harmonious `--success-color`. This lets the sidebar, menu links and body links match across all four themes and the admin.
 - **Night:** built-in black world – in dark mode pure black with a warm gold accent, in light mode a pale moon white with the same gold accent.
 - Background images are included as `data/uploads/<file>`, anchored at the top and displayed format-filling (`cover`); opacity directly controls the image transparency, with the background colour layered above it (in custom colours with adjustable opacity over the template colour).
 

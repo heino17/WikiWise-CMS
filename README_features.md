@@ -417,12 +417,14 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - **Eigene Farben** (nur bei „Eigene“):
   - Vorlage aus einer eingebauten Welt,
   - „Aus Welt übernehmen“ kopiert alle Farben beider Modi,
-  - „Zurücksetzen“ leert die Overrides,
-  - je Modus (Hell/Dunkel) 17 Farben: Flächen (Hintergrund, Sekundärfläche, Hover, Aktiv), Rahmen, Texte (Text, Sekundärtext, gedämpfter Text), Akzent (Akzent, Hover, Akzent-Text), Zustände (Gefahr, Hover, Erfolg), Code-Fläche, Tabellenkopf und Zitatlinie; die Felder stehen als Raster nebeneinander,
-  - jedes Farbfeld hat ein kleines Kästchen für **transparent** (Tooltip; Hinweis über der Liste): gespeichert wird `transparent` und als CSS-Variable ausgegeben (z. B. `--border-color: transparent`),
-  - für Flächen, Rahmen, Akzente, Zustände sowie Code/Tabellen/Zitatlinie gibt es zusätzlich einen **Deckkraft-Regler** (0–100 %): unter 100 % wird der Wert als `rgba(...)` gespeichert und ausgegeben, 0 % entspricht dem Transparent-Kästchen; **Textfarben** (Text, Sekundärtext, gedämpfter Text, Akzent-Text) haben bewusst keinen Regler und bleiben voll deckend.
-- **Hintergrundbild:** je Hell/Dunkel eine eigene Karte (Hell links, Dunkel rechts; auf schmalen Fenstern untereinander) mit Dateiname aus `data/uploads`, Upload, Vorschau und Deckkraft 0–100 % (direkt als Deckkraft des Bildes). Die Hintergrundfarbe liegt mit ihrer eigenen Deckkraft darüber – über der deckenden Farbe der gewählten Vorlage (`--bg-base`), sodass auch 2 % oder 70 % in „Eigene Farben“ sichtbar wirken.
-- **Oberflächen-Texturen:** Schraffur im Header, Punktraster in Inhalt & Sidebar (folgen der Farbwelt und dem Modus).
+  - „Zurücksetzen“ leert alle Overrides; jedes einzelne Farbfeld hat zusätzlich einen eigenen **Einzel-Reset (`↺`)**, um es wieder von der Vorlage erben zu lassen,
+  - **JSON exportieren / importieren:** sichert oder lädt eine eigene Farbwelt (inkl. Vorlage und Textur-Stärke) als `.json`-Datei; der Import füllt die Felder zunächst nur zur Vorschau, dauerhaft übernommen wird erst mit „Speichern“,
+  - **Live-Vorschaukarten (Hell und Dunkel nebeneinander)** mit automatischer **WCAG-Kontrastprüfung** (Text/Fläche, Link/Fläche, Button-Text/Akzent),
+  - je Modus (Hell/Dunkel) **19 Farben** in fünf Gruppen: **Flächen & Rahmen** (Grundfarbe/Basis, Hintergrund, Sekundärfläche, Hover, Aktiv, Rahmen), **Text** (Text, Sekundärtext, gedämpfter Text), **Akzent & Links** (Akzent, Hover, Akzent-Text, Links), **Zustände** (Gefahr, Hover, Erfolg) sowie **Code, Tabellen & Zitate** (Code-Fläche, Tabellenkopf, Zitatlinie); jedes Feld steht als sauber gerahmte Karte mit Farbwähler und direkt editierbarem **Hex-Eingabefeld**,
+  - Flächen, Rahmen, Akzente, Zustände sowie Code/Tabellen/Zitatlinie haben einen **Deckkraft-Regler** (0–100 %) und ein Kästchen für **transparent** (0 % entspricht `transparent`; unter 100 % wird `rgba(...)` gespeichert). Die zuletzt gewählte Farbe bleibt beim Wechsel auf 0 % / „Transparent“ erhalten und kehrt beim Zurückregeln sofort wieder zurück,
+  - **Text-, Link- und Basisfarben** (`text_primary`, `text_secondary`, `text_muted`, `on_accent`, `link_color`, `bg_base`) haben bewusst weder Deckkraft-Regler noch Transparent-Kästchen und bleiben voll deckend; beim Speichern wird `transparent` für diese Felder ebenfalls ignoriert.
+- **Hintergrundbild:** je Hell/Dunkel eine eigene Karte (Hell links, Dunkel rechts; auf schmalen Fenstern untereinander) mit Dateiname aus `data/uploads`, Upload, Vorschau und Deckkraft 0–100 % (direkt als Deckkraft des Bildes). Die Hintergrundfarbe liegt mit ihrer eigenen Deckkraft darüber – über der deckenden **Grundfarbe (Basis)** (`--bg-base`), sodass auch 2 % oder 70 % in „Eigene Farben“ sichtbar wirken.
+- **Oberflächen-Texturen:** Schraffur im Header, Punktraster in Inhalt & Sidebar (folgen der Farbwelt und dem Modus) plus **Textur-Stärke-Regler** (25–300 %, Standard 100 %) mit Live-Vorschau für alle Farbwelten.
 - Änderungen werden im Formular **sofort als Vorschau** angezeigt; dauerhaft erst mit „Speichern“.
 
 ### Tab „Sprachen“
@@ -451,7 +453,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
   - 🎨 schaltet zyklisch zur nächsten Farbwelt.
   - Beide bleiben auf der aktuellen Seite (Parameter `from`).
 - **Admin:** Hell/Dunkel-Umschalter unten in der Sidebar; die Farbwelt wird in den Einstellungen gewählt.
-- **Eigene Farbwelt:** gespeicherte Farben überschreiben die Basis-Palette; pro Modus getrennt. Fehlende Werte erben von der Vorlage. Einstellbar sind alle festen Farbvariablen (Flächen, Rahmen, Texte, Akzent inkl. Hover, Gefahr/Success inkl. Hover, Code, Tabellenkopf, Zitatlinie); Alpha-Werte (Schleier, Schatten, Textur) kommen weiterhin aus der Vorlage. So lassen sich auch Seitenleiste und Menü-Links (Hover, aktive Fläche, Textfarbe) mit der eigenen Welt abstimmen.
+- **Eigene Farbwelt:** gespeicherte Farben überschreiben die Basis-Palette; pro Modus getrennt. Fehlende oder per `↺` zurückgesetzte Werte erben von der Vorlage. Einstellbar sind alle 19 festen Farbvariablen inkl. **Grundfarbe (Basis)** (`--bg-base`) und optionaler **Linkfarbe** (`--link-color`, Standard: `var(--accent-color)`); die Textur-Stärke lässt sich separat von 25–300 % regeln (`--textur-staerke`). Alle 9 eingebauten Farbwelten definieren jetzt zudem eine eigene, abgestimmte `--success-color`. So lassen sich auch Seitenleiste, Menü-Links und Links im Fließtext (in allen vier Themes und im Admin) passend abstimmen.
 - **Nacht:** eingebaute Schwarzwelt – im Dunkel-Modus reines Schwarz mit warmem Goldton, im Hell-Modus ein helles Mondweiß mit demselben Goldton.
 - Hintergrundbilder werden als `data/uploads/<datei>` eingebunden, oben verankert und formatfüllend (`cover`) dargestellt; die Deckkraft steuert direkt die Transparenz des Bildes, die Hintergrundfarbe liegt darüber (bei eigenen Farben mit wählbarer Deckkraft über der Vorlagenfarbe).
 
