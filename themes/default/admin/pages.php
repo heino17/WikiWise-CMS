@@ -22,24 +22,33 @@ foreach (($pages ?? []) as $pgSlug => $pg) {
 }
 ?>
 <h1><?= e(t('pages')) ?></h1>
-<p class="pages-actions">
-    <a class="btn" href="<?= e(url('admin/pages/new')) ?>"><?= e(t('new_page')) ?></a>
-    <a class="btn secondary" href="<?= e(url('admin/translations')) ?>"><?= e(t('translations_overview')) ?></a>
-    <?php if ($hasTags): ?>
-        <a class="btn secondary" href="<?= e(url('admin/tags')) ?>"><?= e(t('edit_tags')) ?></a>
-    <?php endif; ?>
-</p>
-<div class="pages-tools">
-    <select class="pages-lang-filter" data-pages-lang-filter aria-label="<?= e(t('pages_filter_lang')) ?>">
-        <option value=""><?= e(t('all_languages')) ?></option>
-        <?php foreach ($filterLangs as $fl): ?>
-            <option value="<?= e($fl) ?>"><?= e(lang_label($fl)) ?></option>
-        <?php endforeach; ?>
-    </select>
-    <label class="pages-search">
-        <input type="search" data-pages-search placeholder="<?= e(t('pages_search')) ?>" aria-label="<?= e(t('pages_search')) ?>">
-    </label>
-    <span class="pages-count" data-pages-count data-label="<?= e(t('pages_count')) ?>" aria-live="polite"><?= $pageCount ?> <?= e(t('pages_count')) ?></span>
+<div class="pages-sticky-bar is-sticky" data-page-actions data-actions-storage="ww_pages_actions_sticky">
+    <p class="pages-actions">
+        <a class="btn" href="<?= e(url('admin/pages/new')) ?>"><?= e(t('new_page')) ?></a>
+        <a class="btn secondary" href="<?= e(url('admin/translations')) ?>"><?= e(t('translations_overview')) ?></a>
+        <?php if ($hasTags): ?>
+            <a class="btn secondary" href="<?= e(url('admin/tags')) ?>"><?= e(t('edit_tags')) ?></a>
+        <?php endif; ?>
+        <label class="page-actions-pin" title="<?= e(t('page_actions_pin_hint')) ?>">
+            <span><?= e(t('page_actions_pin')) ?></span>
+            <span class="switch">
+                <input type="checkbox" data-page-actions-pin checked>
+                <span class="slider"></span>
+            </span>
+        </label>
+    </p>
+    <div class="pages-tools">
+        <select class="pages-lang-filter" data-pages-lang-filter aria-label="<?= e(t('pages_filter_lang')) ?>">
+            <option value=""><?= e(t('all_languages')) ?></option>
+            <?php foreach ($filterLangs as $fl): ?>
+                <option value="<?= e($fl) ?>"><?= e(lang_label($fl)) ?></option>
+            <?php endforeach; ?>
+        </select>
+        <label class="pages-search">
+            <input type="search" data-pages-search placeholder="<?= e(t('pages_search')) ?>" aria-label="<?= e(t('pages_search')) ?>">
+        </label>
+        <span class="pages-count" data-pages-count data-label="<?= e(t('pages_count')) ?>" aria-live="polite"><?= $pageCount ?> <?= e(t('pages_count')) ?></span>
+    </div>
 </div>
 <table class="table pages-table" data-pages-table>
     <thead>
@@ -333,6 +342,29 @@ foreach (($pages ?? []) as $pgSlug => $pg) {
         langFilter.addEventListener('change', applySearch);
     }
     applySearch();
+})();
+</script>
+<script>
+(function () {
+    var bar = document.querySelector('[data-page-actions]');
+    var pin = document.querySelector('[data-page-actions-pin]');
+    if (!bar || !pin) return;
+    var storageKey = bar.getAttribute('data-actions-storage') || 'ww_pages_actions_sticky';
+    function apply(sticky) {
+        bar.classList.toggle('is-sticky', sticky);
+        pin.checked = sticky;
+    }
+    var initial = true;
+    try {
+        var saved = window.localStorage.getItem(storageKey);
+        if (saved === '0') initial = false;
+        else if (saved === '1') initial = true;
+    } catch (e) {}
+    apply(initial);
+    pin.addEventListener('change', function () {
+        apply(pin.checked);
+        try { window.localStorage.setItem(storageKey, pin.checked ? '1' : '0'); } catch (e) {}
+    });
 })();
 </script>
 

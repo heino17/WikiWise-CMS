@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.81.0] – 2026-12-24
+
+### Hinzugefügt
+
+- **Anheftbare Aktions- und Filterleiste auf `/admin/pages`:** `.pages-actions` und `.pages-tools` liegen gemeinsam in `.pages-sticky-bar` (`data-page-actions`, `data-actions-storage="ww_pages_actions_sticky"`) und lassen sich über **einen** Schalter („Oben anheften“) oben fixieren oder lösen – identisch zum Muster in `/admin/pages/new`, `/admin/menus` und `/admin/settings` (`themes/default/admin/pages.php`, `assets/css/admin.css`).
+
 ## [1.80.5] – 2026-12-24
 
 ### Behoben
