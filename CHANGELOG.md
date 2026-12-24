@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.80.4] – 2026-12-24
+
+### Geändert
+
+- **Reihenfolge in „Flächen & Rahmen“:** „Grundfarbe (Basis)“ (`bg_base`) steht jetzt vor „Hintergrund“ (`bg_primary`) in `custom_color_keys()` und `custom_color_groups()` (`app/helpers.php`), passend zur Schichtenfolge von unten nach oben.
+
 ## [1.80.3] – 2026-12-24
 
 ### Behoben

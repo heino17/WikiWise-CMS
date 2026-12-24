@@ -1327,8 +1327,8 @@ function custom_color_keys(): array
     // setzen. Die Reihenfolge gruppiert die Felder (Flächen, Text, Akzent,
     // Zustände, Code/Tabellen/Zitate).
     $defaults = [
-        'bg_primary' => 'Hintergrund',
         'bg_base' => 'Grundfarbe (Basis)',
+        'bg_primary' => 'Hintergrund',
         'bg_secondary' => 'Sekundärfläche',
         'bg_hover' => 'Hover-Fläche',
         'bg_active' => 'Aktive Fläche',
@@ -1466,7 +1466,7 @@ function custom_color_groups(): array
     $groups = [
         'surfaces' => [
             'label' => 'Flächen & Rahmen',
-            'keys' => ['bg_primary', 'bg_base', 'bg_secondary', 'bg_hover', 'bg_active', 'border_color'],
+            'keys' => ['bg_base', 'bg_primary', 'bg_secondary', 'bg_hover', 'bg_active', 'border_color'],
         ],
         'text' => [
             'label' => 'Text',
