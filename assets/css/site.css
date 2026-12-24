@@ -20,7 +20,7 @@ body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; marg
 .site-shell { width: 100%; max-width: var(--site-width, 1500px); margin: 0 auto; display: flex; flex-direction: column; flex: 1 0 auto; min-width: 0; border: 1px solid var(--border-color, #e0d8c8); border-radius: 12px; }
 .site-shell > .site-header { border-top-left-radius: 11px; border-top-right-radius: 11px; }
 .site-shell > .site-footer { border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; }
-a { color: var(--accent-color, #b8860b); }
+a { color: var(--link-color, var(--accent-color, #b8860b)); }
 a:hover,
 a:focus-visible { color: var(--accent-hover, #9a7209); }
 /* Sprunglink: erster Fokuspunkt fuer Tastatur und Screenreader. Er liegt
@@ -155,7 +155,7 @@ body.sidebar-drawer-open { overflow: hidden; }
 .river-entry { padding: 1.5rem 0; border-bottom: 1px solid var(--border-color, #e0d8c8); }
 .river-entry:last-of-type { border-bottom: none; }
 .river-entry-title { margin: 0 0 .65rem; font-size: 1.35rem; line-height: 1.3; }
-.river-entry-title a { color: var(--accent-color, #b8860b); text-decoration: none; }
+.river-entry-title a { color: var(--link-color, var(--accent-color, #b8860b)); text-decoration: none; }
 .river-entry-title a:hover { text-decoration: underline; }
 .river-empty { color: var(--text-muted, #8b7355); font-style: italic; }
 

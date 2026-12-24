@@ -1328,6 +1328,7 @@ function custom_color_keys(): array
     // Zustände, Code/Tabellen/Zitate).
     $defaults = [
         'bg_primary' => 'Hintergrund',
+        'bg_base' => 'Grundfarbe (Basis)',
         'bg_secondary' => 'Sekundärfläche',
         'bg_hover' => 'Hover-Fläche',
         'bg_active' => 'Aktive Fläche',
@@ -1338,6 +1339,7 @@ function custom_color_keys(): array
         'accent_color' => 'Akzent',
         'accent_hover' => 'Akzent (Hover)',
         'on_accent' => 'Akzent-Text',
+        'link_color' => 'Links',
         'danger_color' => 'Gefahr',
         'danger_hover' => 'Gefahr (Hover)',
         'success_color' => 'Erfolg',
@@ -1459,21 +1461,68 @@ function palette_body_class(string $palette, bool $dark, string $extra = '', arr
     return trim(implode(' ', $classes));
 }
 
+function custom_color_groups(): array
+{
+    $groups = [
+        'surfaces' => [
+            'label' => 'Flächen & Rahmen',
+            'keys' => ['bg_primary', 'bg_base', 'bg_secondary', 'bg_hover', 'bg_active', 'border_color'],
+        ],
+        'text' => [
+            'label' => 'Text',
+            'keys' => ['text_primary', 'text_secondary', 'text_muted'],
+        ],
+        'accent' => [
+            'label' => 'Akzent & Links',
+            'keys' => ['accent_color', 'accent_hover', 'on_accent', 'link_color'],
+        ],
+        'states' => [
+            'label' => 'Zustände',
+            'keys' => ['danger_color', 'danger_hover', 'success_color'],
+        ],
+        'content' => [
+            'label' => 'Code, Tabellen & Zitate',
+            'keys' => ['code_bg', 'table_header_bg', 'blockquote_border'],
+        ],
+    ];
+    if (function_exists('t')) {
+        foreach ($groups as $id => $group) {
+            $key = 'custom_group_' . $id;
+            $label = t($key);
+            $groups[$id]['label'] = ($label !== $key) ? $label : $group['label'];
+        }
+    }
+    return $groups;
+}
+
+function texture_strength_value(array $settings): int
+{
+    $raw = isset($settings['texture_strength']) ? (int)$settings['texture_strength'] : 100;
+    return max(25, min(300, $raw));
+}
+
 function palette_css_vars(array $settings, bool $dark, bool $important = false, ?string $palette = null): string
 {
     // Die aktive Welt kann per Cookie/Session von der gespeicherten abweichen.
     $palette = $palette ?? current_palette();
-    if ($palette !== 'eigene') {
-        return '';
-    }
-    $group = $dark ? 'custom_dark' : 'custom_light';
     $parts = [];
-    foreach (array_keys(custom_color_keys()) as $key) {
-        $value = custom_color_value($settings, $group, $key);
-        if ($value === '') {
-            continue;
+    $suffix = $important ? ' !important' : '';
+
+    $strength = texture_strength_value($settings);
+    if ($strength !== 100) {
+        $factor = rtrim(rtrim(number_format($strength / 100, 2, '.', ''), '0'), '.');
+        $parts[] = '--textur-staerke: ' . $factor . $suffix;
+    }
+
+    if ($palette === 'eigene') {
+        $group = $dark ? 'custom_dark' : 'custom_light';
+        foreach (array_keys(custom_color_keys()) as $key) {
+            $value = custom_color_value($settings, $group, $key);
+            if ($value === '') {
+                continue;
+            }
+            $parts[] = '--' . str_replace('_', '-', $key) . ': ' . $value . $suffix;
         }
-        $parts[] = '--' . str_replace('_', '-', $key) . ': ' . $value . ($important ? ' !important' : '');
     }
     return implode('; ', $parts);
 }

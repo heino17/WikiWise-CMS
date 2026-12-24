@@ -2251,6 +2251,7 @@ function handle_admin_settings_save(): void
         $posted = $_POST[$group] ?? [];
         $postedTransparent = $_POST[$group . '_transparent'] ?? [];
         $postedAlpha = $_POST[$group . '_alpha'] ?? [];
+        $postedOverride = $_POST[$group . '_override'] ?? null;
         if (!is_array($posted)) {
             $posted = [];
         }
@@ -2260,9 +2261,13 @@ function handle_admin_settings_save(): void
         if (!is_array($postedAlpha)) {
             $postedAlpha = [];
         }
+        $hasOverrideMap = is_array($postedOverride);
         foreach (array_keys(custom_color_keys()) as $key) {
             if (!empty($postedTransparent[$key])) {
                 $out[$key] = 'transparent';
+                continue;
+            }
+            if ($hasOverrideMap && empty($postedOverride[$key])) {
                 continue;
             }
             if (!array_key_exists($key, $posted)) {
@@ -2289,6 +2294,10 @@ function handle_admin_settings_save(): void
     $settings['bg_dark_opacity'] = max(0, min(100, (int)($_POST['bg_dark_opacity'] ?? $current['bg_dark_opacity'] ?? 100)));
     $settings['texture_header'] = isset($_POST['texture_header']);
     $settings['texture_dots'] = isset($_POST['texture_dots']);
+    $textureStrength = isset($_POST['texture_strength'])
+        ? (int)$_POST['texture_strength']
+        : (int)($current['texture_strength'] ?? 100);
+    $settings['texture_strength'] = max(25, min(300, $textureStrength));
     if ($settings['home_slug'] === '' || !valid_slug($settings['home_slug'])) {
         $settings['home_slug'] = $current['home_slug'];
     }

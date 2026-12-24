@@ -307,32 +307,80 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 </label>
                 <button type="button" id="copy_palette"><?= e(t('copy_from_palette')) ?></button>
                 <button type="button" id="reset_custom"><?= e(t('reset_custom')) ?></button>
+                <div class="custom-io-actions">
+                    <button type="button" class="btn-secondary" id="export_custom_palette"><?= e(t('custom_palette_export')) ?></button>
+                    <label class="btn-secondary custom-import-label" for="import_custom_palette"><?= e(t('custom_palette_import')) ?></label>
+                    <input type="file" id="import_custom_palette" accept="application/json,.json" hidden>
+                </div>
             </div>
             <p class="hint"><?= e(t('custom_palette_hint')) ?> <?= e(t('custom_transparent_hint')) ?> <?= e(t('custom_alpha_hint')) ?></p>
+            <p class="hint custom-io-status" id="custom_io_status" role="status" aria-live="polite" hidden></p>
+
+            <div class="custom-preview-grid" aria-label="<?= e(t('custom_preview_title')) ?>">
+                <?php foreach (['light' => '☀️ ' . t('light'), 'dark' => '🌙 ' . t('dark')] as $pMode => $pLabel): ?>
+                <div class="custom-preview-card" data-preview-mode="<?= e($pMode) ?>">
+                    <div class="custom-preview-head">
+                        <strong><?= e($pLabel) ?></strong>
+                        <span class="custom-preview-contrast" data-contrast-mode="<?= e($pMode) ?>"></span>
+                    </div>
+                    <div class="custom-preview-surface" data-preview-surface="<?= e($pMode) ?>">
+                        <div class="custom-preview-panel">
+                            <div class="custom-preview-title"><?= e(t('custom_preview_heading')) ?></div>
+                            <p class="custom-preview-text"><?= e(t('custom_preview_sample')) ?> <a href="#" class="custom-preview-link" onclick="return false;"><?= e(t('custom_preview_link')) ?></a></p>
+                            <div class="custom-preview-row">
+                                <span class="custom-preview-btn"><?= e(t('custom_preview_button')) ?></span>
+                                <code class="custom-preview-code">code</code>
+                                <span class="custom-preview-badge is-ok"><?= e(t('custom_preview_ok')) ?></span>
+                                <span class="custom-preview-badge is-err"><?= e(t('custom_preview_err')) ?></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <?php endforeach; ?>
+            </div>
+
             <?php $alphaKeys = custom_color_alpha_keys(); ?>
+            <?php $allColorKeys = custom_color_keys(); ?>
+            <?php $colorGroups = custom_color_groups(); ?>
             <?php foreach (['custom_light' => t('light'), 'custom_dark' => t('dark')] as $group => $label): ?>
-                <fieldset>
+                <fieldset class="custom-mode-fieldset">
                     <legend><?= e($label) ?></legend>
-                    <?php foreach (custom_color_keys() as $key => $name): ?>
-                        <?php $value = custom_color_value($settings, $group, $key); ?>
-                        <?php $parts = custom_color_split($value); ?>
-                        <?php $isTransparent = $parts['transparent']; ?>
-                        <?php $hasColor = ($value !== '' && !$isTransparent); ?>
-                        <?php $alphaAllowed = in_array($key, $alphaKeys, true); ?>
-                        <div class="custom-color-item">
-                            <label class="custom-color-name" for="cc_<?= e($group) ?>_<?= e($key) ?>"><?= e($name) ?></label>
-                            <div class="custom-color-controls">
-                                <input type="color" id="cc_<?= e($group) ?>_<?= e($key) ?>" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($parts['hex'] !== '' ? $parts['hex'] : '#888888') ?>" data-override="<?= $hasColor ? '1' : '0' ?>" class="<?= $isTransparent ? 'is-transparent' : '' ?>">
-                                <label class="custom-color-transparent" title="<?= e(t('custom_transparent_toggle')) ?>">
-                                    <input type="checkbox" name="<?= e($group) ?>_transparent[<?= e($key) ?>]" value="1" <?= $isTransparent ? 'checked' : '' ?> aria-label="<?= e(t('custom_transparent_toggle') . ' – ' . $name) ?>" data-transparent-group="<?= e($group) ?>" data-transparent-key="<?= e($key) ?>">
-                                </label>
+                    <?php foreach ($colorGroups as $groupId => $groupMeta): ?>
+                        <div class="custom-color-group" data-color-group="<?= e($groupId) ?>">
+                            <h4 class="custom-color-group-title"><?= e($groupMeta['label']) ?></h4>
+                            <div class="custom-color-grid">
+                                <?php foreach ($groupMeta['keys'] as $key): ?>
+                                    <?php if (!isset($allColorKeys[$key])) continue; ?>
+                                    <?php $name = $allColorKeys[$key]; ?>
+                                    <?php $value = custom_color_value($settings, $group, $key); ?>
+                                    <?php $parts = custom_color_split($value); ?>
+                                    <?php $isTransparent = $parts['transparent']; ?>
+                                    <?php $hasColor = ($value !== '' && !$isTransparent); ?>
+                                    <?php $isOverride = ($value !== ''); ?>
+                                    <?php $alphaAllowed = in_array($key, $alphaKeys, true); ?>
+                                    <?php $hexDisplay = $parts['hex'] !== '' ? $parts['hex'] : '#888888'; ?>
+                                    <div class="custom-color-item<?= $isOverride ? ' is-override' : ' is-inherited' ?>" data-color-item data-item-mode="<?= e($group) ?>" data-item-key="<?= e($key) ?>">
+                                        <div class="custom-color-header">
+                                            <label class="custom-color-name" for="cc_<?= e($group) ?>_<?= e($key) ?>"><?= e($name) ?></label>
+                                            <button type="button" class="custom-color-reset" data-reset-group="<?= e($group) ?>" data-reset-key="<?= e($key) ?>" title="<?= e(t('custom_color_reset_one')) ?>" aria-label="<?= e(t('custom_color_reset_one') . ' – ' . $name) ?>"<?= $isOverride ? '' : ' hidden' ?>>↺</button>
+                                        </div>
+                                        <div class="custom-color-controls">
+                                            <input type="hidden" name="<?= e($group) ?>_override[<?= e($key) ?>]" value="<?= $hasColor ? '1' : '0' ?>" data-override-input="<?= e($group) ?>:<?= e($key) ?>">
+                                            <input type="color" id="cc_<?= e($group) ?>_<?= e($key) ?>" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($hexDisplay) ?>" data-override="<?= $hasColor ? '1' : '0' ?>" class="<?= $isTransparent ? 'is-transparent' : '' ?>">
+                                            <input type="text" class="custom-color-hex" value="<?= e($parts['hex']) ?>" placeholder="#rrggbb" maxlength="7" spellcheck="false" autocomplete="off" inputmode="text" aria-label="<?= e($name . ' (Hex)') ?>" data-hex-group="<?= e($group) ?>" data-hex-key="<?= e($key) ?>">
+                                            <label class="custom-color-transparent" title="<?= e(t('custom_transparent_toggle')) ?>">
+                                                <input type="checkbox" name="<?= e($group) ?>_transparent[<?= e($key) ?>]" value="1" <?= $isTransparent ? 'checked' : '' ?> aria-label="<?= e(t('custom_transparent_toggle') . ' – ' . $name) ?>" data-transparent-group="<?= e($group) ?>" data-transparent-key="<?= e($key) ?>">
+                                            </label>
+                                        </div>
+                                        <?php if ($alphaAllowed): ?>
+                                        <div class="custom-color-alpha" title="<?= e(t('custom_alpha_label')) ?>: 100 % = <?= e(t('custom_alpha_opaque')) ?>, 0 % = <?= e(t('custom_alpha_transparent')) ?>">
+                                            <input type="range" min="0" max="100" step="1" value="<?= e((string)$parts['alpha']) ?>" name="<?= e($group) ?>_alpha[<?= e($key) ?>]" aria-label="<?= e(t('custom_alpha_label') . ' – ' . $name) ?>" data-alpha-group="<?= e($group) ?>" data-alpha-key="<?= e($key) ?>">
+                                            <span class="custom-color-alpha-value" data-alpha-value><?= (int)$parts['alpha'] ?> %</span>
+                                        </div>
+                                        <?php endif; ?>
+                                    </div>
+                                <?php endforeach; ?>
                             </div>
-                            <?php if ($alphaAllowed): ?>
-                            <div class="custom-color-alpha" title="<?= e(t('custom_alpha_label')) ?>: 100 % = <?= e(t('custom_alpha_opaque')) ?>, 0 % = <?= e(t('custom_alpha_transparent')) ?>">
-                                <input type="range" min="0" max="100" step="1" value="<?= e((string)$parts['alpha']) ?>" name="<?= e($group) ?>_alpha[<?= e($key) ?>]" aria-label="<?= e(t('custom_alpha_label') . ' – ' . $name) ?>" data-alpha-group="<?= e($group) ?>" data-alpha-key="<?= e($key) ?>">
-                                <span class="custom-color-alpha-value" data-alpha-value><?= (int)$parts['alpha'] ?> %</span>
-                            </div>
-                            <?php endif; ?>
                         </div>
                     <?php endforeach; ?>
                 </fieldset>
@@ -395,7 +443,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
 
     <fieldset>
         <legend><?= e(t('textures_section')) ?></legend>
-        <div class="settings-row">
+        <?php $textureStrength = texture_strength_value($settings); ?>
+        <div class="settings-row settings-texture-row">
             <label class="switch-label">
                 <span><?= e(t('texture_header')) ?></span>
                 <span class="switch">
@@ -408,6 +457,12 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 <span class="switch">
                     <input type="checkbox" name="texture_dots" value="1" <?= !empty($settings['texture_dots']) ? 'checked' : '' ?>>
                     <span class="slider"></span>
+                </span>
+            </label>
+            <label class="settings-texture-strength" for="texture_strength"><?= e(t('texture_strength')) ?>
+                <span class="bg-opacity-control">
+                    <input type="range" name="texture_strength" id="texture_strength" min="25" max="300" step="5" value="<?= $textureStrength ?>" data-texture-strength>
+                    <output for="texture_strength" data-texture-strength-output><?= $textureStrength ?> %</output>
                 </span>
             </label>
         </div>
@@ -923,29 +978,88 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         }
         var copyButton = document.getElementById('copy_palette');
         var resetButton = document.getElementById('reset_custom');
+        var exportButton = document.getElementById('export_custom_palette');
+        var importInput = document.getElementById('import_custom_palette');
+        var ioStatus = document.getElementById('custom_io_status');
+        var textureRange = document.querySelector('[data-texture-strength]');
+        var textureOut = document.querySelector('[data-texture-strength-output]');
         var labels = <?= json_encode(available_palettes(), $jsonFlags) ?>;
+        var builtInIds = <?= json_encode(array_keys(built_in_palettes()), $jsonFlags) ?>;
         var keys = <?= json_encode(array_keys(custom_color_keys()), $jsonFlags) ?>;
+        var alphaKeys = <?= json_encode(custom_color_alpha_keys(), $jsonFlags) ?>;
         var custom = <?= json_encode($customForJs, $jsonFlags) ?>;
         var dark = <?= json_encode(current_dark_mode()) ?>;
         var paletteText = <?= json_encode(t('palette'), $jsonFlags) ?>;
         var lightText = <?= json_encode(t('light'), $jsonFlags) ?>;
         var darkText = <?= json_encode(t('dark'), $jsonFlags) ?>;
+        var contrastGoodText = <?= json_encode(t('custom_contrast_good'), $jsonFlags) ?>;
+        var contrastMediumText = <?= json_encode(t('custom_contrast_medium'), $jsonFlags) ?>;
+        var contrastLowText = <?= json_encode(t('custom_contrast_low'), $jsonFlags) ?>;
+        var exportOkText = <?= json_encode(t('custom_palette_exported'), $jsonFlags) ?>;
+        var importOkText = <?= json_encode(t('custom_palette_imported'), $jsonFlags) ?>;
+        var importErrText = <?= json_encode(t('custom_palette_import_error'), $jsonFlags) ?>;
         var info = document.querySelector('.admin-theme-info');
         var inputs = Array.prototype.slice.call(document.querySelectorAll('input[type="color"][name^="custom_"]'));
+        var hexInputs = Array.prototype.slice.call(document.querySelectorAll('input[type="text"][data-hex-group]'));
         var transparentBoxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"][data-transparent-group]'));
         var alphaInputs = Array.prototype.slice.call(document.querySelectorAll('input[type="range"][data-alpha-group]'));
+        var resetOneButtons = Array.prototype.slice.call(document.querySelectorAll('button[data-reset-group]'));
+
+        function showIoStatus(msg, isError) {
+            if (!ioStatus) return;
+            ioStatus.textContent = msg;
+            ioStatus.classList.toggle('is-error', !!isError);
+            ioStatus.hidden = !msg;
+        }
 
         function parseName(name) {
             var match = name.match(/^custom_(light|dark)\[([a-z_]+)\]$/);
             return match ? { mode: match[1], key: match[2] } : null;
         }
 
+        function groupName(mode) { return mode.indexOf('custom_') === 0 ? mode : 'custom_' + mode; }
+        function shortMode(group) { return group.replace(/^custom_/, ''); }
+
         function boxFor(mode, key) {
-            return document.querySelector('input[type="checkbox"][data-transparent-group="' + mode + '"][data-transparent-key="' + key + '"]');
+            var g = groupName(mode);
+            return document.querySelector('input[type="checkbox"][data-transparent-group="' + g + '"][data-transparent-key="' + key + '"]');
         }
 
         function alphaFor(mode, key) {
-            return document.querySelector('input[type="range"][data-alpha-group="' + mode + '"][data-alpha-key="' + key + '"]');
+            var g = groupName(mode);
+            return document.querySelector('input[type="range"][data-alpha-group="' + g + '"][data-alpha-key="' + key + '"]');
+        }
+
+        function hexFor(mode, key) {
+            var g = groupName(mode);
+            return document.querySelector('input[type="text"][data-hex-group="' + g + '"][data-hex-key="' + key + '"]');
+        }
+
+        function overrideInputFor(mode, key) {
+            var g = groupName(mode);
+            return document.querySelector('input[type="hidden"][data-override-input="' + g + ':' + key + '"]');
+        }
+
+        function itemFor(mode, key) {
+            var g = groupName(mode);
+            return document.querySelector('[data-color-item][data-item-mode="' + g + '"][data-item-key="' + key + '"]');
+        }
+
+        function resetBtnFor(mode, key) {
+            var g = groupName(mode);
+            return document.querySelector('button[data-reset-group="' + g + '"][data-reset-key="' + key + '"]');
+        }
+
+        function setItemOverrideState(mode, key, isOverride, isTransparent) {
+            var ov = overrideInputFor(mode, key);
+            if (ov) ov.value = (isOverride && !isTransparent) ? '1' : '0';
+            var item = itemFor(mode, key);
+            if (item) {
+                item.classList.toggle('is-override', !!isOverride);
+                item.classList.toggle('is-inherited', !isOverride);
+            }
+            var rb = resetBtnFor(mode, key);
+            if (rb) rb.hidden = !isOverride;
         }
 
         function setAlphaLabel(range) {
@@ -964,6 +1078,21 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             if (!m) return hex;
             return 'rgba(' + parseInt(m[1], 16) + ', ' + parseInt(m[2], 16) + ', ' + parseInt(m[3], 16) + ', ' + (alpha / 100).toFixed(2) + ')';
         }
+
+        function splitValue(value) {
+            value = (value || '').trim().toLowerCase();
+            if (!value) return { hex: '', alpha: 100, transparent: false };
+            if (value === 'transparent') return { hex: '', alpha: 0, transparent: true };
+            var hx = cssHex(value);
+            var rgb = value.match(/rgba\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)[,\s]+([0-9]*\.?[0-9]+)\s*\)/);
+            if (rgb) {
+                var a = Math.max(0, Math.min(1, parseFloat(rgb[4])));
+                var pct = Math.round(a * 100);
+                return { hex: hx, alpha: pct, transparent: pct <= 0 };
+            }
+            return { hex: hx, alpha: 100, transparent: false };
+        }
+
         var baseClasses = document.body.className.split(/\s+/).filter(function (c) {
             return c && c.indexOf('pal-') !== 0 && c !== 'custom-palette';
         });
@@ -1002,35 +1131,129 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         }
 
         function computedHex(key) {
-            return cssHex(getComputedStyle(document.body).getPropertyValue(varName(key)));
+            var val = cssHex(getComputedStyle(document.body).getPropertyValue(varName(key)));
+            if (!val && key === 'link_color') {
+                val = cssHex(getComputedStyle(document.body).getPropertyValue('--accent-color'));
+            }
+            return val;
+        }
+
+        // Helligkeit & Kontrast nach WCAG 2.1
+        function hexToRgb(hex) {
+            hex = cssHex(hex);
+            if (!hex) return null;
+            return [
+                parseInt(hex.slice(1, 3), 16),
+                parseInt(hex.slice(3, 5), 16),
+                parseInt(hex.slice(5, 7), 16)
+            ];
+        }
+        function luminance(hex) {
+            var rgb = hexToRgb(hex);
+            if (!rgb) return 0;
+            var srgb = rgb.map(function (v) {
+                v = v / 255;
+                return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+            });
+            return 0.2126 * srgb[0] + 0.7152 * srgb[1] + 0.0722 * srgb[2];
+        }
+        function contrastRatio(c1, c2) {
+            var l1 = luminance(c1);
+            var l2 = luminance(c2);
+            var hi = Math.max(l1, l2);
+            var lo = Math.min(l1, l2);
+            return (hi + 0.05) / (lo + 0.05);
+        }
+
+        function resolveModeColor(mode, key, baseCache) {
+            var grp = custom[mode] || {};
+            var raw = grp[key];
+            if (raw && raw !== 'transparent') {
+                var sp = splitValue(raw);
+                if (sp.hex) return sp.hex;
+            }
+            if (raw === 'transparent' && key === 'bg_primary') {
+                return resolveModeColor(mode, 'bg_base', baseCache);
+            }
+            if (key === 'link_color') {
+                return resolveModeColor(mode, 'accent_color', baseCache);
+            }
+            return (baseCache[mode] && baseCache[mode][key]) ? baseCache[mode][key] : '#888888';
+        }
+
+        var cachedBaseName = '';
+        var cachedBaseColors = { light: {}, dark: {} };
+
+        function getBaseColors() {
+            var b = base();
+            if (cachedBaseName !== b) {
+                cachedBaseColors = readWorld(b);
+                cachedBaseName = b;
+            }
+            return cachedBaseColors;
+        }
+
+        function updatePreviews() {
+            var bc = getBaseColors();
+            ['light', 'dark'].forEach(function (mode) {
+                var surface = document.querySelector('[data-preview-surface="' + mode + '"]');
+                var badge = document.querySelector('[data-contrast-mode="' + mode + '"]');
+                if (!surface) return;
+                var grp = custom[mode] || {};
+                var bgBase = resolveModeColor(mode, 'bg_base', bc);
+                var bgPrimary = grp.bg_primary ? grp.bg_primary : resolveModeColor(mode, 'bg_primary', bc);
+                var bgSec = grp.bg_secondary ? grp.bg_secondary : resolveModeColor(mode, 'bg_secondary', bc);
+                var border = grp.border_color ? grp.border_color : resolveModeColor(mode, 'border_color', bc);
+                var text = resolveModeColor(mode, 'text_primary', bc);
+                var accent = grp.accent_color ? grp.accent_color : resolveModeColor(mode, 'accent_color', bc);
+                var onAccent = resolveModeColor(mode, 'on_accent', bc);
+                var link = resolveModeColor(mode, 'link_color', bc);
+                var codeBg = grp.code_bg ? grp.code_bg : resolveModeColor(mode, 'code_bg', bc);
+                var ok = resolveModeColor(mode, 'success_color', bc);
+                var err = resolveModeColor(mode, 'danger_color', bc);
+
+                surface.style.setProperty('--pv-bg-base', bgBase);
+                surface.style.setProperty('--pv-bg-primary', bgPrimary);
+                surface.style.setProperty('--pv-bg-secondary', bgSec);
+                surface.style.setProperty('--pv-border', border);
+                surface.style.setProperty('--pv-text', text);
+                surface.style.setProperty('--pv-accent', accent);
+                surface.style.setProperty('--pv-on-accent', onAccent);
+                surface.style.setProperty('--pv-link', link);
+                surface.style.setProperty('--pv-code-bg', codeBg);
+                surface.style.setProperty('--pv-ok', ok);
+                surface.style.setProperty('--pv-err', err);
+
+                if (badge) {
+                    var panelHex = resolveModeColor(mode, 'bg_secondary', bc);
+                    var accentHex = resolveModeColor(mode, 'accent_color', bc);
+                    var rText = contrastRatio(text, panelHex);
+                    var rLink = contrastRatio(link, panelHex);
+                    var rBtn = contrastRatio(onAccent, accentHex);
+                    var worst = Math.min(rText, rLink, rBtn);
+                    var level = worst >= 4.5 ? 'good' : (worst >= 3.0 ? 'medium' : 'low');
+                    var label = worst >= 4.5 ? contrastGoodText : (worst >= 3.0 ? contrastMediumText : contrastLowText);
+                    badge.className = 'custom-preview-contrast is-' + level;
+                    badge.textContent = label + ' (' + rText.toFixed(1) + ':1)';
+                    badge.title = 'Text: ' + rText.toFixed(2) + ':1 · Link: ' + rLink.toFixed(2) + ':1 · Button: ' + rBtn.toFixed(2) + ':1';
+                }
+            });
         }
 
         // Felder ohne eigene Farbe zeigen den Wert der gerade aktiven Vorlage.
-        // Eine inline gesetzte eigene Farbe (auch 'transparent') wird beim Lesen
-        // kurz entfernt, damit wirklich die Vorlage sichtbar wird.
         function syncInputsFromBase() {
+            var bc = getBaseColors();
             inputs.forEach(function (input) {
-                if (input.getAttribute('data-override') === '1') return;
                 var match = parseName(input.name);
                 if (!match) return;
-                var storedClass = document.body.className;
-                var wantedDark = match.mode === 'dark';
-                if (wantedDark !== dark) {
-                    document.body.classList.toggle('dark-mode', wantedDark);
+                var box = boxFor(match.mode, match.key);
+                if (input.getAttribute('data-override') === '1') return;
+                var value = (bc[match.mode] && bc[match.mode][match.key]) ? bc[match.mode][match.key] : '';
+                if (value) {
+                    input.value = value;
+                    var hx = hexFor(match.mode, match.key);
+                    if (hx && !(box && box.checked)) hx.value = value;
                 }
-                var prop = varName(match.key);
-                var storedValue = document.body.style.getPropertyValue(prop);
-                if (storedValue !== '') {
-                    document.body.style.removeProperty(prop);
-                }
-                var value = computedHex(match.key);
-                if (storedValue !== '') {
-                    document.body.style.setProperty(prop, storedValue);
-                }
-                if (wantedDark !== dark) {
-                    document.body.className = storedClass;
-                }
-                if (value) input.value = value;
             });
         }
 
@@ -1053,10 +1276,14 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     applyVar(key, group[key]);
                 });
             }
+            if (textureRange) {
+                var tVal = Math.max(25, Math.min(300, parseInt(textureRange.value, 10) || 100));
+                document.body.style.setProperty('--textur-staerke', String(tVal / 100));
+                if (textureOut) textureOut.textContent = tVal + ' %';
+            }
 
             if (details) {
                 details.hidden = (palette !== 'eigene');
-                // Gespeicherten Zustand respektieren, sonst beim Wechsel oeffnen.
                 if (palette === 'eigene' && detailsStored !== '0') details.open = true;
             }
             if (info) {
@@ -1066,12 +1293,12 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 }
                 info.textContent = paletteText + ': ' + name + ' · ' + (dark ? darkText : lightText);
             }
-            if (palette === 'eigene') syncInputsFromBase();
+            if (palette === 'eigene') {
+                syncInputsFromBase();
+                updatePreviews();
+            }
         }
 
-        // Die berechneten Farben einer Welt in beiden Modi lesen. Dafür wird
-        // der Body kurz auf die Quellklasse umgestellt und danach wieder
-        // restored - wie im simplewiki-Vorbild.
         function readWorld(source) {
             var storedClass = document.body.className;
             var storedStyle = document.body.getAttribute('style') || '';
@@ -1089,23 +1316,53 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 });
             });
             document.body.className = storedClass;
-            document.body.setAttribute('style', storedStyle);
+            if (storedStyle) {
+                document.body.setAttribute('style', storedStyle);
+            } else {
+                document.body.removeAttribute('style');
+            }
             return result;
         }
 
         function fillInputs(values) {
             inputs.forEach(function (input) {
                 var match = parseName(input.name);
-                if (!match || !values[match.mode] || !values[match.mode][match.key]) return;
-                input.value = values[match.mode][match.key];
-                input.setAttribute('data-override', '1');
-                input.classList.remove('is-transparent');
+                if (!match) return;
+                var raw = (values[match.mode] && values[match.mode][match.key]) ? String(values[match.mode][match.key]) : '';
                 var box = boxFor(match.mode, match.key);
-                if (box) box.checked = false;
                 var range = alphaFor(match.mode, match.key);
-                if (range) {
-                    range.value = '100';
-                    setAlphaLabel(range);
+                var hx = hexFor(match.mode, match.key);
+                if (!raw) {
+                    input.setAttribute('data-override', '0');
+                    input.classList.remove('is-transparent');
+                    if (box) box.checked = false;
+                    if (range) { range.value = '100'; setAlphaLabel(range); }
+                    if (hx) hx.value = '';
+                    setItemOverrideState(match.mode, match.key, false, false);
+                    return;
+                }
+                var sp = splitValue(raw);
+                if (sp.transparent) {
+                    if (box) box.checked = true;
+                    input.setAttribute('data-override', '0');
+                    input.classList.add('is-transparent');
+                    if (range) { range.value = '0'; setAlphaLabel(range); }
+                    if (hx) hx.value = '';
+                    setItemOverrideState(match.mode, match.key, true, true);
+                    return;
+                }
+                if (sp.hex) {
+                    input.value = sp.hex;
+                    if (hx) hx.value = sp.hex;
+                    input.setAttribute('data-override', '1');
+                    input.classList.remove('is-transparent');
+                    if (box) box.checked = false;
+                    if (range) {
+                        range.value = String(sp.alpha);
+                        range.dataset.lastAlpha = String(sp.alpha);
+                        setAlphaLabel(range);
+                    }
+                    setItemOverrideState(match.mode, match.key, true, false);
                 }
             });
         }
@@ -1124,27 +1381,136 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         if (resetButton) {
             resetButton.addEventListener('click', function () {
                 custom = { light: {}, dark: {} };
-                inputs.forEach(function (input) {
-                    input.setAttribute('data-override', '0');
-                    input.classList.remove('is-transparent');
-                });
-                transparentBoxes.forEach(function (box) { box.checked = false; });
-                alphaInputs.forEach(function (range) {
-                    range.value = '100';
-                    setAlphaLabel(range);
-                });
+                fillInputs(custom);
                 apply('eigene');
+            });
+        }
+
+        if (exportButton) {
+            exportButton.addEventListener('click', function () {
+                var payload = {
+                    format: 'wikiwise-palette-v1',
+                    base: base(),
+                    texture_strength: textureRange ? (parseInt(textureRange.value, 10) || 100) : 100,
+                    light: custom.light || {},
+                    dark: custom.dark || {}
+                };
+                var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                var link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'wikiwise-palette-' + base() + '.json';
+                document.body.appendChild(link);
+                link.click();
+                setTimeout(function () {
+                    URL.revokeObjectURL(link.href);
+                    link.remove();
+                }, 250);
+                showIoStatus(exportOkText, false);
+            });
+        }
+
+        if (importInput) {
+            importInput.addEventListener('change', function () {
+                var file = importInput.files && importInput.files[0];
+                importInput.value = '';
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function () {
+                    try {
+                        var data = JSON.parse(String(reader.result || ''));
+                        if (!data || typeof data !== 'object') throw new Error('invalid');
+                        var nextLight = {};
+                        var nextDark = {};
+                        [['light', nextLight], ['dark', nextDark]].forEach(function (pair) {
+                            var src = data[pair[0]];
+                            if (!src || typeof src !== 'object') return;
+                            keys.forEach(function (key) {
+                                var v = src[key];
+                                if (typeof v !== 'string') return;
+                                v = v.trim().toLowerCase();
+                                if (v === 'transparent') {
+                                    pair[1][key] = 'transparent';
+                                    return;
+                                }
+                                var sp = splitValue(v);
+                                if (!sp.hex) return;
+                                if (alphaKeys.indexOf(key) !== -1) {
+                                    pair[1][key] = formatValue(sp.hex, sp.alpha);
+                                } else {
+                                    pair[1][key] = sp.hex;
+                                }
+                            });
+                        });
+                        if (typeof data.base === 'string' && builtInIds.indexOf(data.base) !== -1 && baseSelect) {
+                            baseSelect.value = data.base;
+                            cachedBaseName = '';
+                        }
+                        if (typeof data.texture_strength === 'number' && textureRange) {
+                            var ts = Math.max(25, Math.min(300, Math.round(data.texture_strength)));
+                            textureRange.value = String(ts);
+                            if (textureOut) textureOut.textContent = ts + ' %';
+                        }
+                        custom = { light: nextLight, dark: nextDark };
+                        fillInputs(custom);
+                        select.value = 'eigene';
+                        apply('eigene');
+                        showIoStatus(importOkText, false);
+                    } catch (e) {
+                        showIoStatus(importErrText, true);
+                    }
+                };
+                reader.onerror = function () { showIoStatus(importErrText, true); };
+                reader.readAsText(file);
+            });
+        }
+
+        if (textureRange) {
+            textureRange.addEventListener('input', function () {
+                var val = Math.max(25, Math.min(300, parseInt(textureRange.value, 10) || 100));
+                if (textureOut) textureOut.textContent = val + ' %';
+                document.body.style.setProperty('--textur-staerke', String(val / 100));
             });
         }
 
         if (baseSelect) {
             baseSelect.addEventListener('change', function () {
+                cachedBaseName = '';
                 if (select.value === 'eigene') apply('eigene');
             });
         }
 
         select.addEventListener('change', function () {
             apply(select.value);
+        });
+
+        // Einzel-Reset auf Vorlage
+        resetOneButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var mode = shortMode(btn.getAttribute('data-reset-group') || '');
+                var key = btn.getAttribute('data-reset-key') || '';
+                if (!mode || !key) return;
+                if (custom[mode]) delete custom[mode][key];
+                var input = document.getElementById('cc_custom_' + mode + '_' + key);
+                var box = boxFor(mode, key);
+                var range = alphaFor(mode, key);
+                var hx = hexFor(mode, key);
+                if (input) {
+                    input.setAttribute('data-override', '0');
+                    input.classList.remove('is-transparent');
+                }
+                if (box) box.checked = false;
+                if (range) {
+                    range.value = '100';
+                    setAlphaLabel(range);
+                }
+                if (hx) hx.value = '';
+                setItemOverrideState(mode, key, false, false);
+                if (select.value === 'eigene' && ((mode === 'dark') === dark)) {
+                    document.body.style.removeProperty(varName(key));
+                }
+                syncInputsFromBase();
+                updatePreviews();
+            });
         });
 
         // Farb-Aenderungen in "Eigene" sofort anzeigen.
@@ -1154,6 +1520,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 if (!match) return;
                 var box = boxFor(match.mode, match.key);
                 var range = alphaFor(match.mode, match.key);
+                var hx = hexFor(match.mode, match.key);
                 if (box && box.checked) {
                     box.checked = false;
                     input.classList.remove('is-transparent');
@@ -1163,22 +1530,72 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                         setAlphaLabel(range);
                     }
                 }
+                if (hx) hx.value = input.value.toLowerCase();
                 var pct = range ? parseInt(range.value, 10) : 100;
                 if (!custom[match.mode]) custom[match.mode] = {};
                 custom[match.mode][match.key] = formatValue(input.value, pct);
                 input.setAttribute('data-override', '1');
+                setItemOverrideState(match.mode, match.key, true, false);
                 if (select.value === 'eigene' && ((match.mode === 'dark') === dark)) {
                     applyVar(match.key, custom[match.mode][match.key]);
+                }
+                updatePreviews();
+            });
+        });
+
+        // Hex-Eingabefeld neben jedem Farbfeld (copy/paste-freundlich).
+        hexInputs.forEach(function (hx) {
+            hx.addEventListener('input', function () {
+                var mode = shortMode(hx.getAttribute('data-hex-group') || '');
+                var key = hx.getAttribute('data-hex-key') || '';
+                var raw = hx.value.trim();
+                if (raw && raw[0] !== '#') raw = '#' + raw;
+                var valid = cssHex(raw);
+                hx.classList.toggle('is-invalid', raw !== '' && !valid);
+                if (!valid) return;
+                var input = document.getElementById('cc_custom_' + mode + '_' + key);
+                var box = boxFor(mode, key);
+                var range = alphaFor(mode, key);
+                if (input) {
+                    input.value = valid;
+                    input.setAttribute('data-override', '1');
+                    input.classList.remove('is-transparent');
+                }
+                if (box && box.checked) {
+                    box.checked = false;
+                    if (range) {
+                        var last = parseInt(range.dataset.lastAlpha || '100', 10);
+                        range.value = last > 0 ? last : '100';
+                        setAlphaLabel(range);
+                    }
+                }
+                var pct = range ? parseInt(range.value, 10) : 100;
+                if (!custom[mode]) custom[mode] = {};
+                custom[mode][key] = formatValue(valid, pct);
+                setItemOverrideState(mode, key, true, false);
+                if (select.value === 'eigene' && ((mode === 'dark') === dark)) {
+                    applyVar(key, custom[mode][key]);
+                }
+                updatePreviews();
+            });
+            hx.addEventListener('blur', function () {
+                var raw = hx.value.trim();
+                if (raw && raw[0] !== '#') raw = '#' + raw;
+                var valid = cssHex(raw);
+                if (valid) {
+                    hx.value = valid;
+                    hx.classList.remove('is-invalid');
                 }
             });
         });
 
         // Deckkraft-Regler: 100 % = deckend, 0 % = transparent.
         alphaInputs.forEach(function (range) {
-            var mode = range.getAttribute('data-alpha-group');
-            var key = range.getAttribute('data-alpha-key');
-            var input = document.getElementById('cc_' + mode + '_' + key);
+            var mode = shortMode(range.getAttribute('data-alpha-group') || '');
+            var key = range.getAttribute('data-alpha-key') || '';
+            var input = document.getElementById('cc_custom_' + mode + '_' + key);
             var box = boxFor(mode, key);
+            var hx = hexFor(mode, key);
             if (!input) return;
             range.addEventListener('input', function () {
                 var pct = parseInt(range.value, 10);
@@ -1188,27 +1605,33 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     if (box) box.checked = true;
                     input.setAttribute('data-override', '0');
                     input.classList.add('is-transparent');
+                    if (hx) hx.value = '';
                     custom[mode][key] = 'transparent';
+                    setItemOverrideState(mode, key, true, true);
                     syncInputsFromBase();
                 } else {
                     range.dataset.lastAlpha = String(pct);
                     if (box && box.checked) box.checked = false;
                     input.classList.remove('is-transparent');
                     input.setAttribute('data-override', '1');
+                    if (hx) hx.value = input.value.toLowerCase();
                     custom[mode][key] = formatValue(input.value, pct);
+                    setItemOverrideState(mode, key, true, false);
                 }
                 setAlphaLabel(range);
                 if (select.value === 'eigene' && ((mode === 'dark') === dark)) {
                     applyVar(key, custom[mode][key]);
                 }
+                updatePreviews();
             });
         });
 
         // Haekchen neben einem Farbfeld setzt die Farbe auf transparent.
         transparentBoxes.forEach(function (box) {
-            var mode = box.getAttribute('data-transparent-group');
-            var key = box.getAttribute('data-transparent-key');
-            var input = document.getElementById('cc_' + mode + '_' + key);
+            var mode = shortMode(box.getAttribute('data-transparent-group') || '');
+            var key = box.getAttribute('data-transparent-key') || '';
+            var input = document.getElementById('cc_custom_' + mode + '_' + key);
+            var hx = hexFor(mode, key);
             if (!input) return;
             box.addEventListener('change', function () {
                 if (!custom[mode]) custom[mode] = {};
@@ -1222,6 +1645,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     custom[mode][key] = 'transparent';
                     input.setAttribute('data-override', '0');
                     input.classList.add('is-transparent');
+                    if (hx) hx.value = '';
+                    setItemOverrideState(mode, key, true, true);
                     syncInputsFromBase();
                 } else {
                     if (range) {
@@ -1231,11 +1656,14 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     }
                     input.setAttribute('data-override', '1');
                     input.classList.remove('is-transparent');
+                    if (hx) hx.value = input.value.toLowerCase();
                     custom[mode][key] = formatValue(input.value, range ? parseInt(range.value, 10) : 100);
+                    setItemOverrideState(mode, key, true, false);
                 }
                 if (select.value === 'eigene' && ((mode === 'dark') === dark)) {
                     applyVar(key, custom[mode][key]);
                 }
+                updatePreviews();
             });
         });
 

@@ -7,6 +7,23 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.80.0] – 2026-12-24
+
+### Hinzugefügt
+
+- **Eigene Farbwelt ausgebaut (`/admin/settings` → „Farben / Hintergrund“):**
+  - Farb-Felder je Modus in fünf Gruppen gegliedert (*Flächen & Rahmen*, *Text*, *Akzent & Links*, *Zustände*, *Code, Tabellen & Zitate*) via `custom_color_groups()` in `app/helpers.php`.
+  - **Hex-Eingabefeld** neben jedem Farbwähler (copy/paste-freundlich, 3- und 6-stelliges Hex, live synchronisiert).
+  - **Einzel-Reset (`↺`)** je Farbfeld (über `custom_light_override`/`custom_dark_override` in `app/router.php`), sodass zurückgesetzte Farben wieder echt von der gewählten Vorlage erben.
+  - **Live-Vorschaukarten für Hell und Dunkel nebeneinander** mit WCAG-Kontrastprüfung (Text/Fläche, Link/Fläche, Button-Text/Akzent) direkt im Editor.
+  - **JSON-Export und -Import** für eigene Farbwelten (inkl. Vorlage und Textur-Stärke, validiert im Browser).
+  - **Neue Farbfelder `--bg-base` und `--link-color`:** Links nutzen `var(--link-color, var(--accent-color, #b8860b))` in `assets/css/site.css`, `assets/css/editor.css` und `assets/css/admin.css` (wirkt auf alle vier Site-Themes und den Admin, bestehende Welten bleiben unverändert).
+  - **Textur-Stärke-Regler (`texture_strength`, 25–300 %, Standard 100 %):** skaliert `--textur-kopf` und `--textur-inhalt` über `--textur-staerke` in `assets/css/palettes.css` für alle Farbwelten live.
+
+### Geändert
+
+- **`--success-color` in allen 9 festen Farbwelten ergänzt:** Nord, Wacholder, Sol, Flexoki, Vanille, Wüste und Dämmerung (jeweils hell & dunkel) definieren jetzt eine eigene, harmonische Erfolgsfarbe in `assets/css/palettes.css` statt auf Pergament zurückzufallen.
+
 ## [1.79.15] – 2026-12-23
 
 ### Geändert

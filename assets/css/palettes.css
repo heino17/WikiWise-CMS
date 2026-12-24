@@ -45,8 +45,9 @@
                Beide stehen auf demselben Wert. Das war nicht gerechnet,
                sondern gesetzt und angesehen: das Punktraster war zu
                schwach und ist deshalb so stark wie die Schraffur. */
-            --textur-kopf: rgba(61, 47, 31, 0.045);
-            --textur-inhalt: rgba(61, 47, 31, 0.05);
+            --textur-staerke: 1;
+            --textur-kopf: rgba(61, 47, 31, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(61, 47, 31, calc(0.05 * var(--textur-staerke, 1)));
             --textur-weite: 14px 14px;
         }
 
@@ -74,8 +75,8 @@
             /* Im Dunklen wird dasselbe Muster mit Licht gezeichnet statt
                mit Tinte - ein heller Strich auf hellem Grund waere im
                Hellen ein dunkler. */
-            --textur-kopf: rgba(245, 240, 225, 0.05);
-            --textur-inhalt: rgba(245, 240, 225, 0.05);
+            --textur-kopf: rgba(245, 240, 225, calc(0.05 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(245, 240, 225, calc(0.05 * var(--textur-staerke, 1)));
         }
 
         /* Farbwelten.
@@ -108,13 +109,14 @@
             --on-accent: #0b1018;
             --danger-color: #bf616a;
             --danger-hover: #ac4c55;
+            --success-color: #4f7b58;
             --overlay-bg: rgba(0,0,0,0.5);
             --shadow-color: rgba(0,0,0,0.1);
             --code-bg: #e5ebf3;
             --blockquote-border: #5e81ac;
             --table-header-bg: #e5ebf3;
-            --textur-kopf: rgba(46, 52, 64, 0.045);
-            --textur-inhalt: rgba(46, 52, 64, 0.05);
+            --textur-kopf: rgba(46, 52, 64, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(46, 52, 64, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.dark-mode.pal-nord {
             --bg-primary: #2e3440;
@@ -131,13 +133,14 @@
             --on-accent: #16202b;
             --danger-color: #cf6d76;
             --danger-hover: #bf616a;
+            --success-color: #a3be8c;
             --overlay-bg: rgba(0,0,0,0.7);
             --shadow-color: rgba(0,0,0,0.3);
             --code-bg: #3b4252;
             --blockquote-border: #88c0d0;
             --table-header-bg: #3b4252;
-            --textur-kopf: rgba(236, 239, 244, 0.05);
-            --textur-inhalt: rgba(236, 239, 244, 0.05);
+            --textur-kopf: rgba(236, 239, 244, calc(0.05 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(236, 239, 244, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.pal-wacholder {
             --bg-primary: #f5f2e7;
@@ -154,13 +157,14 @@
             --on-accent: #fff;
             --danger-color: #a6452f;
             --danger-hover: #923a27;
+            --success-color: #3f6a34;
             --overlay-bg: rgba(0,0,0,0.5);
             --shadow-color: rgba(0,0,0,0.1);
             --code-bg: #eae5d2;
             --blockquote-border: #6f7d33;
             --table-header-bg: #eae5d2;
-            --textur-kopf: rgba(59, 52, 32, 0.045);
-            --textur-inhalt: rgba(59, 52, 32, 0.05);
+            --textur-kopf: rgba(59, 52, 32, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(59, 52, 32, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.dark-mode.pal-wacholder {
             --bg-primary: #26251b;
@@ -177,13 +181,14 @@
             --on-accent: #1f2410;
             --danger-color: #d06a4c;
             --danger-hover: #ba5a40;
+            --success-color: #8fbc6f;
             --overlay-bg: rgba(0,0,0,0.7);
             --shadow-color: rgba(0,0,0,0.3);
             --code-bg: #322f22;
             --blockquote-border: #a3ad4e;
             --table-header-bg: #322f22;
-            --textur-kopf: rgba(239, 236, 202, 0.05);
-            --textur-inhalt: rgba(239, 236, 202, 0.05);
+            --textur-kopf: rgba(239, 236, 202, calc(0.05 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(239, 236, 202, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.pal-sol {
             --bg-primary: #f8f1dc;
@@ -200,13 +205,14 @@
             --on-accent: #04212c;
             --danger-color: #dc322f;
             --danger-hover: #c92c29;
+            --success-color: #5e7200;
             --overlay-bg: rgba(0,0,0,0.5);
             --shadow-color: rgba(0,0,0,0.1);
             --code-bg: #eee8d5;
             --blockquote-border: #268bd2;
             --table-header-bg: #eee8d5;
-            --textur-kopf: rgba(88, 110, 117, 0.045);
-            --textur-inhalt: rgba(88, 110, 117, 0.05);
+            --textur-kopf: rgba(88, 110, 117, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(88, 110, 117, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.dark-mode.pal-sol {
             --bg-primary: #002b36;
@@ -223,13 +229,14 @@
             --on-accent: #04212c;
             --danger-color: #e0524f;
             --danger-hover: #dc322f;
+            --success-color: #859900;
             --overlay-bg: rgba(0,0,0,0.7);
             --shadow-color: rgba(0,0,0,0.3);
             --code-bg: #073642;
             --blockquote-border: #268bd2;
             --table-header-bg: #073642;
-            --textur-kopf: rgba(147, 161, 161, 0.05);
-            --textur-inhalt: rgba(147, 161, 161, 0.05);
+            --textur-kopf: rgba(147, 161, 161, calc(0.05 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(147, 161, 161, calc(0.05 * var(--textur-staerke, 1)));
         }
 
         /* Aus TiddlyWiki uebernommene Farbwelten.
@@ -256,13 +263,14 @@
             --on-accent: #fff;
             --danger-color: #AF3029;
             --danger-hover: #9a2a24;
+            --success-color: #66800B;
             --overlay-bg: rgba(0,0,0,0.5);
             --shadow-color: rgba(0,0,0,0.1);
             --code-bg: #F2F0E5;
             --blockquote-border: #A02F6F;
             --table-header-bg: #F2F0E5;
-            --textur-kopf: rgba(16, 15, 15, 0.045);
-            --textur-inhalt: rgba(16, 15, 15, 0.05);
+            --textur-kopf: rgba(16, 15, 15, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(16, 15, 15, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.dark-mode.pal-flexoki {
             --bg-primary: #100F0F;
@@ -279,13 +287,14 @@
             --on-accent: #0b1a18;
             --danger-color: #D14D41;
             --danger-hover: #d66056;
+            --success-color: #879A39;
             --overlay-bg: rgba(0,0,0,0.7);
             --shadow-color: rgba(0,0,0,0.3);
             --code-bg: #100F0F;
             --blockquote-border: #CE5D97;
             --table-header-bg: #282726;
-            --textur-kopf: rgba(206, 205, 195, 0.045);
-            --textur-inhalt: rgba(206, 205, 195, 0.05);
+            --textur-kopf: rgba(206, 205, 195, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(206, 205, 195, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.pal-vanille {
             --bg-primary: #f4f4f4;
@@ -302,13 +311,14 @@
             --on-accent: #0a0e18;
             --danger-color: #c0392b;
             --danger-hover: #ab3326;
+            --success-color: #217346;
             --overlay-bg: rgba(0,0,0,0.5);
             --shadow-color: rgba(0,0,0,0.1);
             --code-bg: #f7f7f9;
             --blockquote-border: #bbbbbb;
             --table-header-bg: #f0f0f0;
-            --textur-kopf: rgba(51, 51, 51, 0.045);
-            --textur-inhalt: rgba(51, 51, 51, 0.05);
+            --textur-kopf: rgba(51, 51, 51, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(51, 51, 51, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.dark-mode.pal-vanille {
             --bg-primary: #1a1b1e;
@@ -325,13 +335,14 @@
             --on-accent: #111827;
             --danger-color: #e35d5d;
             --danger-hover: #e77373;
+            --success-color: #73daca;
             --overlay-bg: rgba(0,0,0,0.7);
             --shadow-color: rgba(0,0,0,0.3);
             --code-bg: #1f2125;
             --blockquote-border: #7aa2f7;
             --table-header-bg: #2c2e33;
-            --textur-kopf: rgba(230, 230, 230, 0.045);
-            --textur-inhalt: rgba(230, 230, 230, 0.05);
+            --textur-kopf: rgba(230, 230, 230, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(230, 230, 230, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.pal-wueste {
             --bg-primary: #e0d3af;
@@ -348,13 +359,14 @@
             --on-accent: #fff;
             --danger-color: #ad3434;
             --danger-hover: #992e2e;
+            --success-color: #4a6b43;
             --overlay-bg: rgba(0,0,0,0.5);
             --shadow-color: rgba(0,0,0,0.1);
             --code-bg: #F3EDDF;
             --blockquote-border: #9D998E;
             --table-header-bg: #B0AA98;
-            --textur-kopf: rgba(45, 42, 35, 0.045);
-            --textur-inhalt: rgba(45, 42, 35, 0.05);
+            --textur-kopf: rgba(45, 42, 35, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(45, 42, 35, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.dark-mode.pal-wueste {
             --bg-primary: #1d1a13;
@@ -371,13 +383,14 @@
             --on-accent: #1b2017;
             --danger-color: #d06a4c;
             --danger-hover: #d57b60;
+            --success-color: #8aa07e;
             --overlay-bg: rgba(0,0,0,0.7);
             --shadow-color: rgba(0,0,0,0.3);
             --code-bg: #262117;
             --blockquote-border: #9d998e;
             --table-header-bg: #332e22;
-            --textur-kopf: rgba(233, 224, 199, 0.045);
-            --textur-inhalt: rgba(233, 224, 199, 0.05);
+            --textur-kopf: rgba(233, 224, 199, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(233, 224, 199, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.pal-daemmerung {
             --bg-primary: #f3ede0;
@@ -394,13 +407,14 @@
             --on-accent: #2b1e05;
             --danger-color: #c0392b;
             --danger-hover: #ab3326;
+            --success-color: #2f6f3e;
             --overlay-bg: rgba(0,0,0,0.5);
             --shadow-color: rgba(0,0,0,0.1);
             --code-bg: #f5efe0;
             --blockquote-border: #c9911a;
             --table-header-bg: #efe7d6;
-            --textur-kopf: rgba(58, 52, 42, 0.045);
-            --textur-inhalt: rgba(58, 52, 42, 0.05);
+            --textur-kopf: rgba(58, 52, 42, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(58, 52, 42, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.dark-mode.pal-daemmerung {
             --bg-primary: #1a1a1a;
@@ -417,13 +431,14 @@
             --on-accent: #241a05;
             --danger-color: #ff5e5e;
             --danger-hover: #ff7878;
+            --success-color: #77c68b;
             --overlay-bg: rgba(0,0,0,0.7);
             --shadow-color: rgba(0,0,0,0.3);
             --code-bg: #1e1e1e;
             --blockquote-border: #e0b45c;
             --table-header-bg: #2e2e2e;
-            --textur-kopf: rgba(179, 179, 179, 0.045);
-            --textur-inhalt: rgba(179, 179, 179, 0.05);
+            --textur-kopf: rgba(179, 179, 179, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(179, 179, 179, calc(0.05 * var(--textur-staerke, 1)));
         }
         /* Nacht: die dunkle Schwester von Waerme und Kerzenlicht. Der dunkle
            Zweig steht bewusst auf reinem Schwarz (#000), damit die Flaeche
@@ -451,8 +466,8 @@
             --code-bg: #ece9e1;
             --blockquote-border: #9a5f12;
             --table-header-bg: #ece9e1;
-            --textur-kopf: rgba(28, 26, 22, 0.045);
-            --textur-inhalt: rgba(28, 26, 22, 0.05);
+            --textur-kopf: rgba(28, 26, 22, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(28, 26, 22, calc(0.05 * var(--textur-staerke, 1)));
         }
         body.dark-mode.pal-nacht {
             --bg-primary: #000000;
@@ -475,6 +490,6 @@
             --code-bg: #131211;
             --blockquote-border: #f2b45a;
             --table-header-bg: #1a1918;
-            --textur-kopf: rgba(236, 231, 221, 0.05);
-            --textur-inhalt: rgba(236, 231, 221, 0.055);
+            --textur-kopf: rgba(236, 231, 221, calc(0.05 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(236, 231, 221, calc(0.055 * var(--textur-staerke, 1)));
         }
