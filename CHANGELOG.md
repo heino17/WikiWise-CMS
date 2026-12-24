@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.87.5] – 2026-12-25
+
+### Behoben
+
+- **Rahmenstummel beim gescrollten Header endgültig beseitigt:** Der Außenrahmen liegt nicht mehr auf `.site-shell`, sondern sauber auf `.site-shell > .site-header` (`border-top-*-radius: 12px`, beim Scrollen ab `721px` rundum `12px` mit weichem Schatten), `.site-shell > .site-layout` (links/rechts) und `.site-shell > .site-footer` (links/rechts/unten, `border-bottom-*-radius: 12px`) (`assets/css/site.css`). Auf schmalen Bildschirmen (`≤ 720px`) entfallen Außenrahmen und Radien wie bisher. Keine Template-Änderungen nötig.
+
 ## [1.87.4] – 2026-12-25
 
 ### Geändert

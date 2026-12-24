@@ -17,17 +17,16 @@ body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; marg
 /* Rahmen um Header, Inhalt und Footer: begrenzt die Gesamtbreite und haelt
    auf breiten Fenstern links und rechts Abstand. --site-width kommt aus den
    Layouts (Standard 1500px); auf schmalen Fenstern faellt der Rahmen weg. */
-.site-shell { width: 100%; max-width: var(--site-width, 1500px); margin: 0 auto; display: flex; flex-direction: column; flex: 1 0 auto; min-width: 0; border: 1px solid var(--border-color, #e0d8c8); border-radius: 12px; }
-.site-shell > .site-header { border-top-left-radius: 11px; border-top-right-radius: 11px; }
+.site-shell { width: 100%; max-width: var(--site-width, 1500px); margin: 0 auto; display: flex; flex-direction: column; flex: 1 0 auto; min-width: 0; }
+.site-shell > .site-header { border: 1px solid var(--border-color, #e0d8c8); border-top-left-radius: 12px; border-top-right-radius: 12px; }
 @media (min-width: 721px) {
   .site-shell > .site-header.sticky.is-scrolled {
     border-radius: 12px;
-    margin: 0 -1px;
-    border: 1px solid var(--border-color, #e0d8c8);
     box-shadow: 0 4px 16px var(--shadow-color, rgba(0, 0, 0, .08));
   }
 }
-.site-shell > .site-footer { border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; }
+.site-shell > .site-layout { border-left: 1px solid var(--border-color, #e0d8c8); border-right: 1px solid var(--border-color, #e0d8c8); }
+.site-shell > .site-footer { border-left: 1px solid var(--border-color, #e0d8c8); border-right: 1px solid var(--border-color, #e0d8c8); border-bottom: 1px solid var(--border-color, #e0d8c8); border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
 a { color: var(--link-color, var(--accent-color, #b8860b)); }
 a:hover,
 a:focus-visible { color: var(--accent-hover, #9a7209); }
@@ -1164,7 +1163,10 @@ body.no-sidebar .site-footer { margin-left: 0; }
   .site-footer { margin-left: 0; }
   .site-shell { border: none; border-radius: 0; }
   .site-shell > .site-header,
-  .site-shell > .site-footer { border-radius: 0; }
+  .site-shell > .site-layout,
+  .site-shell > .site-footer { border-left: none; border-right: none; border-radius: 0; }
+  .site-shell > .site-header { border-top: none; }
+  .site-shell > .site-footer { border-bottom: none; }
   .site-sidebar { left: 0;
     width: min(var(--sidebar-width, 250px), 86vw);
     max-width: 86vw;
