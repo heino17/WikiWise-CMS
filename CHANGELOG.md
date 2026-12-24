@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.83.0] – 2026-12-24
+
+### Hinzugefügt
+
+- **Aufsteigende Status-Blase beim Farb-/Modus-Wechsel im Frontend:** Nach einem Klick auf ☀️/🌙 oder 🎨 erscheint direkt unter dem Icon kurz eine sanfte Status-Blase mit Akzent-Farbpunkt und dem Namen der aktiven Farbwelt bzw. des neuen Modus (z. B. `🌙 Dunkel · Nord` oder `🎨 Nord`). Über `sessionStorage` ohne zusätzliche Server-Last, blockiert keine Klicks (`pointer-events: none`), respektiert `prefers-reduced-motion` und funktioniert automatisch in allen vier Site-Themes und allen 8 Sprachen (`assets/js/theme-bubble.js`, `assets/css/site.css`, `themes/default/site/head_meta.php`).
+
 ## [1.82.2] – 2026-12-24
 
 ### Behoben
