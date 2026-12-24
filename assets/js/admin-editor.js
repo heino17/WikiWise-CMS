@@ -347,6 +347,52 @@
                     .replace(/>/g, '&gt;')
                     .replace(/"/g, '&quot;');
             };
+            const blockSelector = '.ww-note, details.ww-collapse, details.mce-accordion';
+            const isBlockEmpty = function (el) {
+                if (!el) return false;
+                const text = (el.textContent || '').replace(/\u00a0/g, ' ').replace(/\u200b/g, '').trim();
+                return text === '' && !el.querySelector('img, video, audio, iframe, table');
+            };
+            const ensureNoteExit = function () {
+                const body = editor.getBody();
+                if (!body || !body.lastElementChild) return null;
+                if (!editor.dom.is(body.lastElementChild, blockSelector)) return null;
+                const filler = document.createElement('p');
+                filler.setAttribute('data-ww-filler', '1');
+                filler.appendChild(document.createElement('br'));
+                body.appendChild(filler);
+                return filler;
+            };
+            const removeCurrentBlock = function () {
+                const node = editor.selection.getNode();
+                const block = editor.dom.getParent(node, blockSelector);
+                if (!block) return false;
+                editor.undoManager.transact(function () {
+                    const prev = block.previousElementSibling;
+                    const next = block.nextElementSibling;
+                    editor.dom.remove(block);
+                    let target = next || prev;
+                    if (!target) {
+                        target = editor.dom.create('p', null, '<br>');
+                        editor.getBody().appendChild(target);
+                    }
+                    editor.selection.setCursorLocation(target, 0);
+                });
+                editor.nodeChanged();
+                editor.focus();
+                return true;
+            };
+            const cleanNoteFillers = function (root) {
+                if (!root || !root.querySelectorAll) return;
+                Array.prototype.forEach.call(root.querySelectorAll('[data-ww-filler]'), function (node) {
+                    const text = (node.textContent || '').replace(/\u00a0/g, ' ').trim();
+                    if (text === '' && !node.querySelector('img, video, audio, iframe, table')) {
+                        if (node.parentNode) node.parentNode.removeChild(node);
+                        return;
+                    }
+                    node.removeAttribute('data-ww-filler');
+                });
+            };
             const insertNote = function (kind) {
                 const text = escapeHtml(labels.text || 'Text');
                 // Kurze Kennung am neuen Block: Der Editor baut beim Klick auf
@@ -362,7 +408,6 @@
                 editor.undoManager.transact(function () {
                     editor.insertContent(html);
                 });
-                const selector = '.ww-note, details.ww-collapse, details.mce-accordion';
                 const inserted = editor.getBody().querySelector('[id="' + draft + '"]');
                 if (inserted) {
                     inserted.removeAttribute('id');
@@ -371,11 +416,12 @@
                     // sonst stecken Hinweise ineinander. Also nach jedem
                     // umschliessenden Block herausheben.
                     let parent = inserted.parentNode;
-                    while (parent && parent.nodeType === 1 && editor.dom.is(parent, selector)) {
+                    while (parent && parent.nodeType === 1 && editor.dom.is(parent, blockSelector)) {
                         editor.dom.insertAfter(inserted, parent);
                         parent = inserted.parentNode;
                     }
                 }
+                ensureNoteExit();
                 // Den Platzhalter markieren: Tippen ersetzt ihn sofort.
                 const target = inserted
                     ? inserted.querySelector(kind === 'accordion' ? 'summary' : 'p')
@@ -386,17 +432,49 @@
                 editor.nodeChanged();
                 editor.focus();
             };
+            editor.on('init SetContent', ensureNoteExit);
+            editor.on('Preprocess', function (ev) {
+                if (ev && ev.node) cleanNoteFillers(ev.node);
+            });
+            editor.on('keydown', function (ev) {
+                if (ev.key !== 'Backspace' && ev.key !== 'Delete') return;
+                if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+                const node = editor.selection.getNode();
+                const block = editor.dom.getParent(node, blockSelector);
+                if (!block || !isBlockEmpty(block)) return;
+                ev.preventDefault();
+                removeCurrentBlock();
+            });
             editor.ui.registry.addIcon('wwhint', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none"></rect><path d="M12 10.5v6" fill="none"></path><circle cx="12" cy="7.6" r=".95" fill="currentColor" stroke="none"></circle></svg>');
+            editor.ui.registry.addIcon('wwhintremove', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16" fill="none"></path><path d="M10 11v6" fill="none"></path><path d="M14 11v6" fill="none"></path><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" fill="none"></path><path d="M9 7V4h6v3" fill="none"></path></svg>');
+            editor.ui.registry.addButton('wwhintremove', {
+                icon: 'wwhintremove',
+                tooltip: labels.remove || 'Block entfernen',
+                onAction: removeCurrentBlock
+            });
+            editor.ui.registry.addContextToolbar('wwhint_tools', {
+                predicate: function (node) {
+                    return Boolean(node && editor.dom.getParent(node, blockSelector));
+                },
+                items: 'wwhintremove',
+                position: 'node',
+                scope: 'node'
+            });
             editor.ui.registry.addMenuButton('wwhint', {
                 icon: 'wwhint',
                 tooltip: labels.title || 'Hinweis-Block',
                 fetch: function (callback) {
-                    callback([
+                    const items = [
                         { type: 'menuitem', text: 'ℹ️ ' + (labels.info || 'Hinweis'), onAction: function () { insertNote('info'); } },
                         { type: 'menuitem', text: '💡 ' + (labels.tip || 'Tipp'), onAction: function () { insertNote('tip'); } },
                         { type: 'menuitem', text: '⚠️ ' + (labels.warning || 'Warnung'), onAction: function () { insertNote('warning'); } },
                         { type: 'menuitem', text: '▸ ' + (labels.accordion || 'Aufklapp-Block'), onAction: function () { insertNote('accordion'); } }
-                    ]);
+                    ];
+                    if (editor.dom.getParent(editor.selection.getNode(), blockSelector)) {
+                        items.push({ type: 'separator' });
+                        items.push({ type: 'menuitem', text: '🗑️ ' + (labels.remove || 'Block entfernen'), onAction: removeCurrentBlock });
+                    }
+                    callback(items);
                 }
             });
         });

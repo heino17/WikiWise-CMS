@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.84.0] – 2026-12-24
+
+### Behoben / Hinzugefügt
+
+- **Hinweis- & Aufklapp-Blöcke im TinyMCE-Editor komfortabel verlassen und löschen:** Steht eine `.ww-note` oder `details.ww-collapse` am Ende des Inhalts, fügt der Editor automatisch eine leere Zielzeile (`data-ww-filler="1"`) darunter ein und entfernt sie leer beim Speichern wieder (`Preprocess`). Leere Blöcke lassen sich mit `Backspace`/`Entf` komplett entfernen, und beim Klick in einen Block erscheint eine kleine Kontext-Leiste mit Papierkorb-Knopf („Block entfernen“, auch im `wwhint`-Menü verfügbar; `assets/js/admin-editor.js`).
+
 ## [1.83.3] – 2026-12-24
 
 ### Behoben
