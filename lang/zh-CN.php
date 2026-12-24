@@ -1019,6 +1019,8 @@ return [
     'custom_color_header_link_active' => '页眉菜单（激活）',
     'header_bg_card' => '页眉背景图片',
     'header_bg_hint' => '页眉专用的可选背景图片（浅色与深色模式共用）。',
+    'header_nav_sidebar' => '也将页眉菜单颜色应用于侧边栏',
+    'header_nav_sidebar_hint' => '启用后，侧边栏将使用“页眉”组的背景色和链接颜色。',
     'custom_color_reset_one' => '恢复为模板默认值',
     'custom_palette_export' => '导出 JSON',
     'custom_palette_import' => '导入 JSON',

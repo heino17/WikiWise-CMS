@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.87.0] – 2026-12-24
+
+### Hinzugefügt
+
+- **Header-Menü-Farben optional für die Seitenleiste (`header_nav_sidebar`):** Neuer Schalter **„Header-Menü-Farben auch für Seitenleiste“** (Standard: aus) in den eigenen Farb-Einstellungen (`themes/default/admin/settings.php`, `app/storage.php`, `app/demo.php`, `app/router.php`, `app/helpers.php`, alle 8 `lang/*.php`). Wenn aktiv, setzt `palette_body_class()` die Klasse `has-header-nav-sidebar`, und `.site-sidebar` (inkl. mobilem Drawer ≤ 720 px und Hintergrundbild-Modus) übernimmt `--header-nav-bg`, `--header-link`, `--header-link-hover` und `--header-link-active`; Aufklapp-Pfeil (`.menu-toggle`) und Greif-Icon (`.menu-grip`) erben `color: inherit` (`assets/css/site.css`, `assets/css/background.css`).
+
 ## [1.86.0] – 2026-12-24
 
 ### Hinzugefügt

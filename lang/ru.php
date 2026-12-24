@@ -1017,6 +1017,8 @@ return [
     'custom_color_header_link_active' => 'Меню шапки (активный)',
     'header_bg_card' => 'Фоновое изображение шапки',
     'header_bg_hint' => 'Необязательное фоновое изображение для шапки сайта (общее для светлой и тёмной темы).',
+    'header_nav_sidebar' => 'Применять цвета меню шапки также к боковой панели',
+    'header_nav_sidebar_hint' => 'Если включено, боковая панель использует фон и цвета ссылок из группы «Шапка».',
     'custom_color_reset_one' => 'Взять из шаблона',
     'custom_palette_export' => 'Экспорт JSON',
     'custom_palette_import' => 'Импорт JSON',

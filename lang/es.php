@@ -1019,6 +1019,8 @@ return [
     'custom_color_header_link_active' => 'Menú cabecera (activo)',
     'header_bg_card' => 'Imagen de fondo de la cabecera',
     'header_bg_hint' => 'Imagen de fondo opcional específica para la cabecera (compartida en modo claro y oscuro).',
+    'header_nav_sidebar' => 'Aplicar también los colores del menú de cabecera a la barra lateral',
+    'header_nav_sidebar_hint' => 'Si está activado, la barra lateral usa el fondo y los colores de enlace del grupo «Cabecera».',
     'custom_color_reset_one' => 'Restablecer a plantilla',
     'custom_palette_export' => 'Exportar JSON',
     'custom_palette_import' => 'Importar JSON',

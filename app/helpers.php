@@ -1452,6 +1452,9 @@ function palette_body_class(string $palette, bool $dark, string $extra = '', arr
             $classes[] = 'pal-' . $base;
         }
         $classes[] = 'custom-palette';
+        if (!empty($settings['header_nav_sidebar'])) {
+            $classes[] = 'has-header-nav-sidebar';
+        }
     }
     if ($dark) {
         $classes[] = 'dark-mode';

@@ -1019,6 +1019,8 @@ return [
     'custom_color_header_link_active' => '헤더 메뉴(활성)',
     'header_bg_card' => '헤더 배경 이미지',
     'header_bg_hint' => '헤더 전용 선택적 배경 이미지(라이트/다크 모드 공용).',
+    'header_nav_sidebar' => '헤더 메뉴 색상을 사이드바에도 적용',
+    'header_nav_sidebar_hint' => '활성화하면 사이드바가 “헤더” 그룹의 배경색과 링크 색상을 사용합니다.',
     'custom_color_reset_one' => '템플릿에서 다시 가져오기',
     'custom_palette_export' => 'JSON 내보내기',
     'custom_palette_import' => 'JSON 가져오기',

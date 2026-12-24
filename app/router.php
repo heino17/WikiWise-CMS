@@ -2300,6 +2300,7 @@ function handle_admin_settings_save(): void
     $settings['header_bg_light_opacity'] = max(0, min(100, (int)($_POST['header_bg_light_opacity'] ?? $current['header_bg_light_opacity'] ?? 100)));
     $settings['header_bg_dark'] = trim((string)($_POST['header_bg_dark'] ?? $current['header_bg_dark'] ?? ''));
     $settings['header_bg_dark_opacity'] = max(0, min(100, (int)($_POST['header_bg_dark_opacity'] ?? $current['header_bg_dark_opacity'] ?? 100)));
+    $settings['header_nav_sidebar'] = isset($_POST['header_nav_sidebar']);
     $settings['texture_header'] = isset($_POST['texture_header']);
     $settings['texture_dots'] = isset($_POST['texture_dots']);
     $textureStrength = isset($_POST['texture_strength'])

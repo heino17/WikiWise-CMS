@@ -1019,6 +1019,8 @@ return [
     'custom_color_header_link_active' => 'Header menu (active)',
     'header_bg_card' => 'Header background image',
     'header_bg_hint' => 'Optional background image specifically for the header bar (shared by light and dark mode).',
+    'header_nav_sidebar' => 'Also apply header menu colors to sidebar',
+    'header_nav_sidebar_hint' => 'When enabled, the sidebar uses the background and link colors from the “Header” group.',
     'custom_color_reset_one' => 'Reset to template',
     'custom_palette_export' => 'Export JSON',
     'custom_palette_import' => 'Import JSON',

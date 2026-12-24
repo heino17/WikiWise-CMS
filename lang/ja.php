@@ -1019,6 +1019,8 @@ return [
     'custom_color_header_link_active' => 'ヘッダーメニュー（アクティブ）',
     'header_bg_card' => 'ヘッダー背景画像',
     'header_bg_hint' => 'ヘッダー専用の任意の背景画像（ライト／ダーク共通）。',
+    'header_nav_sidebar' => 'ヘッダーメニューの色をサイドバーにも適用',
+    'header_nav_sidebar_hint' => '有効にすると、サイドバーは「ヘッダー」グループの背景色とリンク色を使用します。',
     'custom_color_reset_one' => 'テンプレートに戻す',
     'custom_palette_export' => 'JSONをエクスポート',
     'custom_palette_import' => 'JSONをインポート',

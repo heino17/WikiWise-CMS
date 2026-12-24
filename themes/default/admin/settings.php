@@ -389,6 +389,16 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     <?php endforeach; ?>
                 </fieldset>
             <?php endforeach; ?>
+            <div class="settings-row custom-header-sidebar-row">
+                <label class="switch-label">
+                    <span><?= e(t('header_nav_sidebar')) ?></span>
+                    <span class="switch">
+                        <input type="checkbox" name="header_nav_sidebar" value="1" <?= !empty($settings['header_nav_sidebar']) ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <p class="hint"><?= e(t('header_nav_sidebar_hint')) ?></p>
+            </div>
         </details>
     </div>
     <p class="hint"><?= e(t('palette_preview_hint')) ?></p>

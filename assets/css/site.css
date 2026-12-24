@@ -118,6 +118,13 @@ body.sidebar-drawer-open { overflow: hidden; }
 .site-sidebar .menu-title { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; color: inherit; }
 .site-sidebar .menu-children { margin-left: 0; }
 .site-sidebar nav a { color: var(--text-secondary, #6b5744); text-decoration: none; }
+/* Optional: Header-Menue-Farben & Hintergrund auch auf die Seitenleiste anwenden. */
+body.custom-palette.has-header-nav-sidebar .site-sidebar { background: var(--header-nav-bg, transparent); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-item { color: var(--header-link, var(--text-secondary, #6b5744)); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-item:hover { color: var(--header-link-hover, var(--accent-color, #b8860b)); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-item.active { color: var(--header-link-active, var(--accent-color, #b8860b)); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-toggle,
+body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-grip { color: inherit; }
 .site-content { flex: 1; min-width: 0; }
 
 /* Textspalte: hoechstens so breit wie in den Einstellungen angegeben und

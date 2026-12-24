@@ -1019,6 +1019,8 @@ return [
     'custom_color_header_link_active' => 'Menu en-tête (actif)',
     'header_bg_card' => 'Image d’arrière-plan de l’en-tête',
     'header_bg_hint' => 'Image d’arrière-plan facultative dédiée à l’en-tête (commune aux modes clair et sombre).',
+    'header_nav_sidebar' => 'Appliquer aussi les couleurs du menu d’en-tête à la barre latérale',
+    'header_nav_sidebar_hint' => 'Si activé, la barre latérale reprend le fond et les couleurs de liens du groupe « En-tête ».',
     'custom_color_reset_one' => 'Réinitialiser au modèle',
     'custom_palette_export' => 'Exporter JSON',
     'custom_palette_import' => 'Importer JSON',

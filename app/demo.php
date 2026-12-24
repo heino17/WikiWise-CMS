@@ -133,6 +133,7 @@ function demo_settings_keys(): array
         'theme', 'palette', 'dark_mode', 'custom_base', 'custom_light', 'custom_dark',
         'bg_light', 'bg_light_opacity', 'bg_dark', 'bg_dark_opacity',
         'header_bg_light', 'header_bg_light_opacity', 'header_bg_dark', 'header_bg_dark_opacity',
+        'header_nav_sidebar',
         'texture_header', 'texture_dots', 'sticky_header', 'show_page_title',
         'sidebar_enabled', 'sidebar_auto_open', 'sidebar_width', 'page_width', 'site_width',
     ];

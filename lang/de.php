@@ -1019,6 +1019,8 @@ return [
     'custom_color_header_link_active' => 'Header-Menü (Aktiv)',
     'header_bg_card' => 'Header-Hintergrundbild',
     'header_bg_hint' => 'Optionales Hintergrundbild speziell für die Kopfzeile (für Hell und Dunkel gemeinsam).',
+    'header_nav_sidebar' => 'Header-Menü-Farben auch für Seitenleiste',
+    'header_nav_sidebar_hint' => 'Wenn aktiv, übernimmt die Seitenleiste Hintergrund und Linkfarben aus der Gruppe „Header“.',
     'custom_color_reset_one' => 'Von Vorlage übernehmen',
     'custom_palette_export' => 'JSON exportieren',
     'custom_palette_import' => 'JSON importieren',
