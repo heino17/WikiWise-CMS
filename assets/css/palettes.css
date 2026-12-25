@@ -518,7 +518,7 @@
             --code-bg: #f4f4f6;
             --blockquote-border: #d91f2a;
             --table-header-bg: #fbe8ea;
-            --header-bg: #ffffff;
+            --header-bg: rgba(255, 255, 255, 0.72);
             --header-text: #d91f2a;
             --header-link: #2b2b30;
             --header-link-hover: #1c1c1e;
@@ -548,7 +548,7 @@
             --code-bg: #1c1c20;
             --blockquote-border: #ed333b;
             --table-header-bg: #2c1518;
-            --header-bg: #111114;
+            --header-bg: rgba(17, 17, 20, 0.72);
             --header-text: #ff5259;
             --header-link: #e5e5ea;
             --header-link-hover: #ffffff;

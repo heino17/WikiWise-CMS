@@ -3227,6 +3227,26 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     background: color-mix(in srgb, var(--pv-err, #c0392b) 18%, transparent);
     color: var(--pv-err, #c0392b);
 }
+.custom-preview-warn {
+    padding: .35rem .7rem;
+    font-size: .74rem;
+    line-height: 1.35;
+    border-top: 1px solid var(--border-color, #e0d8c8);
+    background: color-mix(in srgb, #b8860b 10%, transparent);
+    color: var(--text-secondary, #6b5744);
+}
+.custom-preview-warn.is-low {
+    background: color-mix(in srgb, var(--danger-color, #c0392b) 12%, transparent);
+    color: var(--danger-color, #c0392b);
+}
+.custom-preview-warn[hidden] {
+    display: none;
+}
+.custom-inherited-summary {
+    margin: -.25rem 0 0;
+    font-size: .78rem;
+    opacity: .85;
+}
 
 .custom-colors fieldset.custom-mode-fieldset {
     display: flex;
@@ -3265,6 +3285,17 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 }
 .custom-colors fieldset .custom-color-item.is-inherited .custom-color-name {
     opacity: .78;
+}
+.custom-colors fieldset .custom-color-source {
+    font-size: .7rem;
+    line-height: 1.2;
+    color: var(--text-muted, #8b7355);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.custom-colors fieldset .custom-color-item.is-override .custom-color-source {
+    display: none;
 }
 .custom-colors fieldset .custom-color-header {
     display: flex;

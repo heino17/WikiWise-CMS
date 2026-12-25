@@ -7,6 +7,17 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.89.0] – 2026-12-25
+
+### Hinzugefügt
+
+- **Sichtbare Vererbung in „Eigene Farben“:** Geerbte Farbfelder zeigen direkt unter dem Namen ihre Vorlage samt Farbwert (`↳ <Vorlage> · #rrggbb`). Pro Modus (Hell/Dunkel) steht oben eine kurze Zusammenfassung, wie viele Felder noch geerbt werden (`themes/default/admin/settings.php`, `assets/css/admin.css`, alle 8 `lang/*.php`).
+- **Header-Kontrastprüfung in der Live-Vorschau:** `updatePreviews()` prüft neben Text, Link und Button jetzt auch `header_text`, `header_link`, `header_link_hover` und `header_link_active` – inklusive echter Alpha-Einrechnung (`compositeOver()`) für durchscheinende Flächen (`header_bg`, `header_nav_bg`, `bg_hover`, `bg_active`). Werte unter 4,5:1 erscheinen zusätzlich als Warnzeile direkt unter der Vorschau.
+
+### Geändert
+
+- **Durchscheinender Header unabhängig von `bg_secondary`:** Die feste Farbwelt **Marjan** nutzt jetzt leicht durchscheinende `--header-bg`-Werte (`rgba(255, 255, 255, 0.72)` / `rgba(17, 17, 20, 0.72)`, `assets/css/palettes.css`), während `--bg-secondary` und alle übrigen Flächen deckend bleiben. Zudem erhält `.site-header.sticky.is-scrolled` jetzt auch ohne Seiten-Hintergrundbild eine weiche Frost-Unschärfe (`assets/css/site.css`), und die Frost-Schicht in `assets/css/background.css` wurde von `78%` auf `60%` aufgehellt.
+
 ## [1.88.0] – 2026-12-25
 
 ### Hinzugefügt

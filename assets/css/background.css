@@ -63,7 +63,7 @@ body.hat-hintergrund .site-header.sticky::before {
     z-index: -1;
     pointer-events: none;
     background: var(--header-bg, var(--bg-secondary, #fff));
-    background: color-mix(in srgb, var(--header-bg, var(--bg-secondary, #fff)) 78%, transparent);
+    background: color-mix(in srgb, var(--header-bg, var(--bg-secondary, #fff)) 60%, transparent);
     -webkit-backdrop-filter: blur(14px) saturate(1.05);
     backdrop-filter: blur(14px) saturate(1.05);
     border-radius: inherit;

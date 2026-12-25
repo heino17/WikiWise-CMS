@@ -335,6 +335,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                             </div>
                         </div>
                     </div>
+                    <div class="custom-preview-warn" data-contrast-warn="<?= e($pMode) ?>" hidden></div>
                 </div>
                 <?php endforeach; ?>
             </div>
@@ -345,6 +346,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             <?php foreach (['custom_light' => t('light'), 'custom_dark' => t('dark')] as $group => $label): ?>
                 <fieldset class="custom-mode-fieldset">
                     <legend><?= e($label) ?></legend>
+                    <p class="hint custom-inherited-summary" data-inherited-summary="<?= e($group) ?>"></p>
                     <?php foreach ($colorGroups as $groupId => $groupMeta): ?>
                         <div class="custom-color-group" data-color-group="<?= e($groupId) ?>">
                             <h4 class="custom-color-group-title"><?= e($groupMeta['label']) ?></h4>
@@ -364,6 +366,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                                             <label class="custom-color-name" for="cc_<?= e($group) ?>_<?= e($key) ?>"><?= e($name) ?></label>
                                             <button type="button" class="custom-color-reset" data-reset-group="<?= e($group) ?>" data-reset-key="<?= e($key) ?>" title="<?= e(t('custom_color_reset_one')) ?>" aria-label="<?= e(t('custom_color_reset_one') . ' – ' . $name) ?>"<?= $isOverride ? '' : ' hidden' ?>>↺</button>
                                         </div>
+                                        <span class="custom-color-source" data-source-label></span>
                                         <div class="custom-color-controls">
                                             <input type="hidden" name="<?= e($group) ?>_override[<?= e($key) ?>]" value="<?= $hasColor ? '1' : '0' ?>" data-override-input="<?= e($group) ?>:<?= e($key) ?>">
                                             <input type="color" id="cc_<?= e($group) ?>_<?= e($key) ?>" name="<?= e($group) ?>[<?= e($key) ?>]" value="<?= e($hexDisplay) ?>" data-override="<?= $hasColor ? '1' : '0' ?>" class="<?= $isTransparent ? 'is-transparent' : '' ?>">
@@ -1057,6 +1060,18 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         var contrastGoodText = <?= json_encode(t('custom_contrast_good'), $jsonFlags) ?>;
         var contrastMediumText = <?= json_encode(t('custom_contrast_medium'), $jsonFlags) ?>;
         var contrastLowText = <?= json_encode(t('custom_contrast_low'), $jsonFlags) ?>;
+        var inheritedBadgeText = <?= json_encode(t('custom_inherited_badge'), $jsonFlags) ?>;
+        var inheritedSummaryText = <?= json_encode(t('custom_inherited_summary'), $jsonFlags) ?>;
+        var inheritedNoneText = <?= json_encode(t('custom_inherited_none'), $jsonFlags) ?>;
+        var contrastLabels = {
+            text: <?= json_encode(t('custom_contrast_check_text'), $jsonFlags) ?>,
+            link: <?= json_encode(t('custom_contrast_check_link'), $jsonFlags) ?>,
+            button: <?= json_encode(t('custom_contrast_check_button'), $jsonFlags) ?>,
+            headerText: <?= json_encode(t('custom_contrast_check_header_text'), $jsonFlags) ?>,
+            headerLink: <?= json_encode(t('custom_contrast_check_header_link'), $jsonFlags) ?>,
+            headerHover: <?= json_encode(t('custom_contrast_check_header_hover'), $jsonFlags) ?>,
+            headerActive: <?= json_encode(t('custom_contrast_check_header_active'), $jsonFlags) ?>
+        };
         var exportOkText = <?= json_encode(t('custom_palette_exported'), $jsonFlags) ?>;
         var importOkText = <?= json_encode(t('custom_palette_imported'), $jsonFlags) ?>;
         var importErrText = <?= json_encode(t('custom_palette_import_error'), $jsonFlags) ?>;
@@ -1122,6 +1137,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             }
             var rb = resetBtnFor(mode, key);
             if (rb) rb.hidden = !isOverride;
+            updateInheritedSummary();
         }
 
         function setAlphaLabel(range) {
@@ -1227,6 +1243,37 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             return (hi + 0.05) / (lo + 0.05);
         }
 
+        function compositeOver(raw, bgHex) {
+            var bg = hexToRgb(bgHex) || [255, 255, 255];
+            var v = (raw || '').trim().toLowerCase();
+            if (!v || v === 'transparent') return bgHex;
+            var sp = splitValue(v);
+            if (!sp.hex) return bgHex;
+            var a = sp.transparent ? 0 : Math.max(0, Math.min(1, sp.alpha / 100));
+            if (a >= 1) return sp.hex;
+            var fg = hexToRgb(sp.hex);
+            if (!fg) return bgHex;
+            var out = [0, 1, 2].map(function (i) {
+                return Math.round(fg[i] * a + bg[i] * (1 - a));
+            });
+            return '#' + out.map(function (n) {
+                return ('0' + n.toString(16)).slice(-2);
+            }).join('');
+        }
+
+        function resolveModeRaw(mode, key, baseCache) {
+            var grp = custom[mode] || {};
+            var raw = grp[key];
+            if (raw) return raw;
+            if (key === 'header_bg') return resolveModeRaw(mode, 'bg_secondary', baseCache);
+            if (key === 'header_text') return resolveModeRaw(mode, 'text_primary', baseCache);
+            if (key === 'header_link') return resolveModeRaw(mode, 'text_secondary', baseCache);
+            if (key === 'header_link_hover') return resolveModeRaw(mode, 'accent_color', baseCache);
+            if (key === 'header_link_active') return resolveModeRaw(mode, 'accent_color', baseCache);
+            if (key === 'link_color') return resolveModeRaw(mode, 'accent_color', baseCache);
+            return (baseCache[mode] && baseCache[mode][key]) ? baseCache[mode][key] : '';
+        }
+
         function resolveModeColor(mode, key, baseCache) {
             var grp = custom[mode] || {};
             var raw = grp[key];
@@ -1240,7 +1287,42 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             if (key === 'link_color') {
                 return resolveModeColor(mode, 'accent_color', baseCache);
             }
+            if (key === 'header_bg') {
+                return (baseCache[mode] && baseCache[mode][key]) ? baseCache[mode][key] : resolveModeColor(mode, 'bg_secondary', baseCache);
+            }
+            if (key === 'header_text') {
+                return (baseCache[mode] && baseCache[mode][key]) ? baseCache[mode][key] : resolveModeColor(mode, 'text_primary', baseCache);
+            }
+            if (key === 'header_link') {
+                return (baseCache[mode] && baseCache[mode][key]) ? baseCache[mode][key] : resolveModeColor(mode, 'text_secondary', baseCache);
+            }
+            if (key === 'header_link_hover' || key === 'header_link_active') {
+                return (baseCache[mode] && baseCache[mode][key]) ? baseCache[mode][key] : resolveModeColor(mode, 'accent_color', baseCache);
+            }
             return (baseCache[mode] && baseCache[mode][key]) ? baseCache[mode][key] : '#888888';
+        }
+
+        function updateInheritedSummary() {
+            var baseName = labels[base()] || base();
+            ['light', 'dark'].forEach(function (mode) {
+                var groupKey = 'custom_' + mode;
+                var el = document.querySelector('[data-inherited-summary="' + groupKey + '"]');
+                if (!el) return;
+                var items = document.querySelectorAll('.custom-color-item[data-item-mode="' + groupKey + '"]');
+                var total = items.length;
+                var inherited = 0;
+                items.forEach(function (item) {
+                    if (item.classList.contains('is-inherited')) inherited++;
+                });
+                if (inherited === 0) {
+                    el.textContent = inheritedNoneText.replace('{total}', String(total));
+                } else {
+                    el.textContent = inheritedSummaryText
+                        .replace('{count}', String(inherited))
+                        .replace('{total}', String(total))
+                        .replace('{base}', baseName);
+                }
+            });
         }
 
         var cachedBaseName = '';
@@ -1287,17 +1369,57 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 surface.style.setProperty('--pv-err', err);
 
                 if (badge) {
-                    var panelHex = resolveModeColor(mode, 'bg_secondary', bc);
-                    var accentHex = resolveModeColor(mode, 'accent_color', bc);
-                    var rText = contrastRatio(text, panelHex);
-                    var rLink = contrastRatio(link, panelHex);
-                    var rBtn = contrastRatio(onAccent, accentHex);
-                    var worst = Math.min(rText, rLink, rBtn);
+                    var pageHex = compositeOver(resolveModeRaw(mode, 'bg_primary', bc), bgBase);
+                    var panelHex = compositeOver(resolveModeRaw(mode, 'bg_secondary', bc), pageHex);
+                    var accentHex = compositeOver(resolveModeRaw(mode, 'accent_color', bc), panelHex);
+                    var headerBgHex = compositeOver(resolveModeRaw(mode, 'header_bg', bc), pageHex);
+                    var headerNavRaw = (custom[mode] && custom[mode].header_nav_bg) ? custom[mode].header_nav_bg : '';
+                    var headerNavHex = headerNavRaw ? compositeOver(headerNavRaw, headerBgHex) : headerBgHex;
+                    var hoverBgHex = compositeOver(resolveModeRaw(mode, 'bg_hover', bc), headerNavHex);
+                    var activeBgHex = compositeOver(resolveModeRaw(mode, 'bg_active', bc), headerNavHex);
+
+                    var hText = resolveModeColor(mode, 'header_text', bc);
+                    var hLink = resolveModeColor(mode, 'header_link', bc);
+                    var hHover = resolveModeColor(mode, 'header_link_hover', bc);
+                    var hActive = resolveModeColor(mode, 'header_link_active', bc);
+
+                    var pairs = [
+                        { label: contrastLabels.text, ratio: contrastRatio(text, panelHex) },
+                        { label: contrastLabels.link, ratio: contrastRatio(link, panelHex) },
+                        { label: contrastLabels.button, ratio: contrastRatio(onAccent, accentHex) },
+                        { label: contrastLabels.headerText, ratio: contrastRatio(hText, headerBgHex) },
+                        { label: contrastLabels.headerLink, ratio: contrastRatio(hLink, headerNavHex) },
+                        { label: contrastLabels.headerHover, ratio: contrastRatio(hHover, hoverBgHex) },
+                        { label: contrastLabels.headerActive, ratio: contrastRatio(hActive, activeBgHex) }
+                    ];
+                    var worstPair = pairs[0];
+                    pairs.forEach(function (p) {
+                        if (p.ratio < worstPair.ratio) worstPair = p;
+                    });
+                    var worst = worstPair.ratio;
                     var level = worst >= 4.5 ? 'good' : (worst >= 3.0 ? 'medium' : 'low');
                     var label = worst >= 4.5 ? contrastGoodText : (worst >= 3.0 ? contrastMediumText : contrastLowText);
                     badge.className = 'custom-preview-contrast is-' + level;
-                    badge.textContent = label + ' (' + rText.toFixed(1) + ':1)';
-                    badge.title = 'Text: ' + rText.toFixed(2) + ':1 · Link: ' + rLink.toFixed(2) + ':1 · Button: ' + rBtn.toFixed(2) + ':1';
+                    badge.textContent = label + ' (' + worst.toFixed(1) + ':1)';
+                    badge.title = pairs.map(function (p) {
+                        return p.label + ': ' + p.ratio.toFixed(2) + ':1';
+                    }).join(' · ');
+
+                    var warnEl = document.querySelector('[data-contrast-warn="' + mode + '"]');
+                    if (warnEl) {
+                        var failing = pairs.filter(function (p) { return p.ratio < 4.5; });
+                        if (failing.length === 0) {
+                            warnEl.hidden = true;
+                            warnEl.textContent = '';
+                            warnEl.className = 'custom-preview-warn';
+                        } else {
+                            warnEl.hidden = false;
+                            warnEl.className = 'custom-preview-warn' + (worst < 3.0 ? ' is-low' : '');
+                            warnEl.textContent = '⚠ ' + failing.map(function (p) {
+                                return p.label + ' ' + p.ratio.toFixed(1) + ':1';
+                            }).join(' · ');
+                        }
+                    }
                 }
             });
         }
@@ -1306,10 +1428,14 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         // Transparent gestellte Felder behalten ihre zuletzt gewaehlte Farbe.
         function syncInputsFromBase() {
             var bc = getBaseColors();
+            var baseName = labels[base()] || base();
+            var badgeTitle = inheritedBadgeText.replace('{base}', baseName);
             inputs.forEach(function (input) {
                 var match = parseName(input.name);
                 if (!match) return;
                 var box = boxFor(match.mode, match.key);
+                var item = itemFor(match.mode, match.key);
+                var src = item ? item.querySelector('[data-source-label]') : null;
                 if (input.getAttribute('data-override') === '1' || (box && box.checked)) return;
                 var value = (bc[match.mode] && bc[match.mode][match.key]) ? bc[match.mode][match.key] : '';
                 if (value) {
@@ -1317,7 +1443,12 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     var hx = hexFor(match.mode, match.key);
                     if (hx) hx.value = value;
                 }
+                if (src) {
+                    src.textContent = '↳ ' + baseName + (value ? ' · ' + value : '');
+                    src.title = badgeTitle + (value ? ' (' + value + ')' : '');
+                }
             });
+            updateInheritedSummary();
         }
 
         function apply(palette) {
