@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.87.6] – 2026-12-25
+
+### Behoben
+
+- **Punkt-Textur (`texture_dots`) auf gefärbter Seitenleiste sichtbar:** `background:` durch `background-color:` ersetzt (`body.custom-palette.has-header-nav-sidebar .site-sidebar` in `assets/css/site.css` und `assets/css/background.css`), damit die `radial-gradient`-Textur nicht mehr vom Shorthand überschrieben wird.
+
+### Geändert
+
+- **Außenrahmen zurück auf `.site-shell`:** Rahmenaufteilung aus 1.87.3–1.87.5 zurückgesetzt (`assets/css/site.css`); `border-radius: inherit;` auf `.site-header.sticky::before` (1.87.2) bleibt erhalten.
+
 ## [1.87.5] – 2026-12-25
 
 ### Behoben
