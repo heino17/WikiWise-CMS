@@ -29,7 +29,7 @@ body.hat-hintergrund.admin-body .new-user-details,
 body.hat-hintergrund.admin-body fieldset { background: transparent; }
 /* Eigene Header-Hintergrundfarbe darf auch bei aktivem Seiten-Hintergrundbild durchkommen. */
 body.hat-hintergrund .site-header { background: var(--header-bg, transparent); }
-body.hat-hintergrund.custom-palette.has-header-nav-sidebar .site-sidebar { background-color: var(--header-nav-bg, var(--bg-secondary, transparent)); }
+body.hat-hintergrund.custom-palette.has-header-nav-sidebar .site-sidebar { background-color: var(--header-nav-bg, var(--header-bg, transparent)); }
 
 /* Auf schmalen Fenstern liegt die Seitenleiste als Drawer ueber dem Inhalt.
    Sie braucht dort eine eigene Flaeche, sonst steht der Menue-Text direkt

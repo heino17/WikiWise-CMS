@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.90.3] – 2026-12-25
+
+### Behoben
+
+- **Seitenleiste erbt `--header-bg` als Rückfallwert:** Bei aktivem Schalter `header_nav_sidebar` und leerem `header_nav_bg` nutzt `.site-sidebar` jetzt `var(--header-nav-bg, var(--header-bg, transparent))` statt `--bg-secondary` (`assets/css/site.css`, `assets/css/background.css`).
+
 ## [1.90.2] – 2026-12-25
 
 ### Behoben
