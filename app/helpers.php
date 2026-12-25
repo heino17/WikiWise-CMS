@@ -1402,6 +1402,46 @@ function custom_color_alpha_keys(): array
     ];
 }
 
+function custom_font_weight_keys(): array
+{
+    return ['header_link', 'header_link_hover', 'header_link_active'];
+}
+
+function custom_font_weight_options(): array
+{
+    $defaults = [
+        '' => 'Normal',
+        'medium' => 'Mittel',
+        'semibold' => 'Halbfett',
+        'bold' => 'Fett',
+    ];
+    if (!function_exists('t')) {
+        return $defaults;
+    }
+    $result = [];
+    $keyMap = [
+        '' => 'custom_font_weight_normal',
+        'medium' => 'custom_font_weight_medium',
+        'semibold' => 'custom_font_weight_semibold',
+        'bold' => 'custom_font_weight_bold',
+    ];
+    foreach ($defaults as $value => $fallback) {
+        $label = t($keyMap[$value]);
+        $result[$value] = ($label === $keyMap[$value]) ? $fallback : $label;
+    }
+    return $result;
+}
+
+function custom_font_weight_css(string $weight): string
+{
+    $map = [
+        'medium' => '500',
+        'semibold' => '600',
+        'bold' => '700',
+    ];
+    return $map[strtolower(trim($weight))] ?? '';
+}
+
 function custom_color_value(array $settings, string $group, string $key): string
 {
     $value = strtolower(trim((string)($settings[$group][$key] ?? '')));
@@ -1590,6 +1630,12 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
             $parts[] = '--' . str_replace('_', '-', $key) . ': ' . $value . $suffix;
             if ($key === 'header_nav_bg' && $value !== 'transparent') {
                 $parts[] = '--header-nav-pad: .25rem .35rem' . $suffix;
+            }
+        }
+        foreach (custom_font_weight_keys() as $wKey) {
+            $wCss = custom_font_weight_css((string)($settings[$group][$wKey . '_weight'] ?? ''));
+            if ($wCss !== '') {
+                $parts[] = '--' . str_replace('_', '-', $wKey) . '-weight: ' . $wCss . $suffix;
             }
         }
     }

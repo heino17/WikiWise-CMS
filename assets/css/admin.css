@@ -3454,6 +3454,26 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     cursor: pointer;
     accent-color: var(--accent-color, #b8860b);
 }
+.custom-colors fieldset .custom-color-weight {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem;
+    margin-top: .15rem;
+}
+.custom-colors fieldset .custom-color-weight-label {
+    font-size: .74rem;
+    color: var(--text-muted, #8b7355);
+}
+.custom-colors fieldset .custom-color-weight select {
+    padding: .15rem .35rem;
+    font-size: .76rem;
+    min-height: 0;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 5px;
+    background: var(--bg-primary, #fff);
+    color: var(--text-primary, #3d2f1f);
+}
 .custom-colors fieldset .custom-color-alpha-value {
     flex: 0 0 auto;
     min-width: 2.6em;

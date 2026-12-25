@@ -358,6 +358,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             </div>
 
             <?php $alphaKeys = custom_color_alpha_keys(); ?>
+            <?php $weightKeys = custom_font_weight_keys(); ?>
+            <?php $weightOptions = custom_font_weight_options(); ?>
             <?php $allColorKeys = custom_color_keys(); ?>
             <?php $colorGroups = custom_color_groups(); ?>
             <?php foreach (['custom_light' => t('light'), 'custom_dark' => t('dark')] as $group => $label): ?>
@@ -377,6 +379,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                                     <?php $hasColor = ($value !== '' && !$isTransparent); ?>
                                     <?php $isOverride = ($value !== ''); ?>
                                     <?php $alphaAllowed = in_array($key, $alphaKeys, true); ?>
+                                    <?php $weightAllowed = in_array($key, $weightKeys, true); ?>
+                                    <?php $weightValue = (string)($settings[$group][$key . '_weight'] ?? ''); ?>
                                     <?php $hexDisplay = $parts['hex'] !== '' ? $parts['hex'] : '#888888'; ?>
                                     <div class="custom-color-item<?= $isOverride ? ' is-override' : ' is-inherited' ?>" data-color-item data-item-mode="<?= e($group) ?>" data-item-key="<?= e($key) ?>">
                                         <div class="custom-color-header">
@@ -400,6 +404,16 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                                         <div class="custom-color-alpha" title="<?= e(t('custom_alpha_label')) ?>: 100 % = <?= e(t('custom_alpha_opaque')) ?>, 0 % = <?= e(t('custom_alpha_transparent')) ?>">
                                             <input type="range" min="0" max="100" step="1" value="<?= e((string)$parts['alpha']) ?>" name="<?= e($group) ?>_alpha[<?= e($key) ?>]" aria-label="<?= e(t('custom_alpha_label') . ' – ' . $name) ?>" data-alpha-group="<?= e($group) ?>" data-alpha-key="<?= e($key) ?>">
                                             <span class="custom-color-alpha-value" data-alpha-value><?= (int)$parts['alpha'] ?> %</span>
+                                        </div>
+                                        <?php endif; ?>
+                                        <?php if ($weightAllowed): ?>
+                                        <div class="custom-color-weight">
+                                            <label class="custom-color-weight-label" for="cw_<?= e($group) ?>_<?= e($key) ?>"><?= e(t('custom_font_weight_label')) ?></label>
+                                            <select id="cw_<?= e($group) ?>_<?= e($key) ?>" name="<?= e($group) ?>[<?= e($key) ?>_weight]" data-weight-group="<?= e($group) ?>" data-weight-key="<?= e($key) ?>">
+                                                <?php foreach ($weightOptions as $wVal => $wLabel): ?>
+                                                    <option value="<?= e($wVal) ?>" <?= ($weightValue === $wVal) ? 'selected' : '' ?>><?= e($wLabel) ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
                                         </div>
                                         <?php endif; ?>
                                     </div>
@@ -1098,6 +1112,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         var transparentBoxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"][data-transparent-group]'));
         var alphaInputs = Array.prototype.slice.call(document.querySelectorAll('input[type="range"][data-alpha-group]'));
         var resetOneButtons = Array.prototype.slice.call(document.querySelectorAll('button[data-reset-group]'));
+        var weightSelects = Array.prototype.slice.call(document.querySelectorAll('select[data-weight-group]'));
+        var weightCssMap = { medium: '500', semibold: '600', bold: '700' };
 
         function showIoStatus(msg, isError) {
             if (!ioStatus) return;
@@ -1717,11 +1733,39 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 }
                 if (hx) hx.value = '';
                 setItemOverrideState(mode, key, false, false);
+                var wSel = document.getElementById('cw_custom_' + mode + '_' + key);
+                if (wSel) {
+                    wSel.value = '';
+                    if (custom[mode]) delete custom[mode][key + '_weight'];
+                }
                 if (select.value === 'eigene' && ((mode === 'dark') === dark)) {
                     document.body.style.removeProperty(varName(key));
+                    document.body.style.removeProperty(varName(key) + '-weight');
                 }
                 syncInputsFromBase();
                 updatePreviews();
+            });
+        });
+
+        weightSelects.forEach(function (wSel) {
+            wSel.addEventListener('change', function () {
+                var mode = shortMode(wSel.getAttribute('data-weight-group') || '');
+                var key = wSel.getAttribute('data-weight-key') || '';
+                if (!mode || !key) return;
+                if (!custom[mode]) custom[mode] = {};
+                var cssVal = weightCssMap[wSel.value] || '';
+                if (cssVal) {
+                    custom[mode][key + '_weight'] = wSel.value;
+                } else {
+                    delete custom[mode][key + '_weight'];
+                }
+                if (select.value === 'eigene' && ((mode === 'dark') === dark)) {
+                    if (cssVal) {
+                        document.body.style.setProperty(varName(key) + '-weight', cssVal);
+                    } else {
+                        document.body.style.removeProperty(varName(key) + '-weight');
+                    }
+                }
             });
         });
 

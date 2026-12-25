@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.91.0] – 2026-12-25
+
+### Neu
+
+- **Schriftstärke für Header-Menüfarben:** In den Karten `header_link`, `header_link_hover` und `header_link_active` der Farbwelt „Eigene“ (Hell & Dunkel) lässt sich jetzt die Schriftstärke über verständliche Begriffe wählen (`Normal`, `Mittel`, `Halbfett`, `Fett`). Gespeichert als `*_weight` in `settings.json`, ausgegeben als `--header-link*-weight` (`app/helpers.php`, `app/router.php`, `themes/default/admin/settings.php`, `assets/css/admin.css`, `assets/css/site.css`, alle 8 Sprachdateien).
+
 ## [1.90.6] – 2026-12-25
 
 ### Behoben

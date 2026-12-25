@@ -2290,6 +2290,15 @@ function handle_admin_settings_save(): void
                 }
             }
         }
+        foreach (custom_font_weight_keys() as $wKey) {
+            $wField = $wKey . '_weight';
+            $wVal = array_key_exists($wField, $posted)
+                ? strtolower(trim((string)$posted[$wField]))
+                : strtolower(trim((string)($current[$group][$wField] ?? '')));
+            if (custom_font_weight_css($wVal) !== '') {
+                $out[$wField] = $wVal;
+            }
+        }
         $settings[$group] = $out;
     }
     $settings['bg_light'] = trim((string)($_POST['bg_light'] ?? $current['bg_light'] ?? ''));

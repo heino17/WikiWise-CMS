@@ -126,11 +126,11 @@ body.sidebar-drawer-open { overflow: hidden; }
 /* Optional: Header-Menue-Farben & Hintergrund auch auf die Seitenleiste anwenden. */
 body.custom-palette.has-header-nav-sidebar .site-sidebar { background-color: var(--header-nav-bg, var(--header-bg, transparent)); }
 body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-row,
-body.custom-palette.has-header-nav-sidebar .site-sidebar .tree-row.menu-item { color: var(--header-link, var(--text-secondary, #6b5744)); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .tree-row.menu-item { color: var(--header-link, var(--text-secondary, #6b5744)); font-weight: var(--header-link-weight, 400); }
 body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-row:hover,
-body.custom-palette.has-header-nav-sidebar .site-sidebar .tree-row.menu-item:hover { color: var(--header-link-hover, var(--accent-color, #b8860b)); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .tree-row.menu-item:hover { color: var(--header-link-hover, var(--accent-color, #b8860b)); font-weight: var(--header-link-hover-weight, var(--header-link-weight, 400)); }
 body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-item.active > .menu-row,
-body.custom-palette.has-header-nav-sidebar .site-sidebar .tree-row.menu-item.active { color: var(--header-link-active, var(--accent-color, #b8860b)); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .tree-row.menu-item.active { color: var(--header-link-active, var(--accent-color, #b8860b)); font-weight: var(--header-link-active-weight, var(--header-link-weight, 400)); }
 body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-toggle,
 body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-grip { color: inherit; }
 .site-content { flex: 1; min-width: 0; }
@@ -1056,9 +1056,11 @@ html:not(.nav-right-collapsed) .nav-right-toggle {
 .site-nav.header-nav .menu-item { position: relative; padding: .35rem .6rem; border-radius: 6px; color: var(--header-link, var(--text-secondary, #6b5744)); }
 .site-nav.header-nav .menu-item:hover { background: var(--bg-hover, #f1f3f5); color: var(--header-link-hover, var(--accent-color, #b8860b)); }
 .site-nav.header-nav .menu-item.active { background: var(--bg-active, #e8f0fe); color: var(--header-link-active, var(--accent-color, #b8860b)); }
-.site-nav.header-nav .menu-title { margin-left: 0; text-decoration: none; color: inherit; white-space: nowrap; }
+.site-nav.header-nav .menu-title { margin-left: 0; text-decoration: none; color: inherit; font-weight: var(--header-link-weight, 400); white-space: nowrap; }
+.site-nav.header-nav .menu-item:hover > .menu-title,
 .site-nav.header-nav .menu-title:hover,
-.site-nav.header-nav .menu-title:focus-visible { color: var(--header-link-hover, var(--accent-color, #b8860b)); }
+.site-nav.header-nav .menu-title:focus-visible { color: var(--header-link-hover, var(--accent-color, #b8860b)); font-weight: var(--header-link-hover-weight, var(--header-link-weight, 400)); }
+.site-nav.header-nav .menu-item.active > .menu-title { font-weight: var(--header-link-active-weight, var(--header-link-weight, 400)); }
 .site-nav.header-nav .menu-children .menu-item { color: var(--header-link, var(--text-secondary, #6b5744)); }
 .site-nav.header-nav .menu-children .menu-item:hover { color: var(--header-link-hover, var(--accent-color, #b8860b)); }
 .site-nav.header-nav .menu-children .menu-item.active { color: var(--header-link-active, var(--accent-color, #b8860b)); }
