@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.90.4] – 2026-12-25
+
+### Geändert
+
+- **Feste Farbwelt „Marjan“ an die finalen Einstellungen angeglichen:** `--bg-secondary`, `--bg-hover`, `--accent-color`, `--accent-hover`, `--border-color`, `--table-header-bg` und `--header-bg: transparent` für Hell- und Dunkel-Modus exakt übernommen (`assets/css/palettes.css`).
+
 ## [1.90.3] – 2026-12-25
 
 ### Behoben
