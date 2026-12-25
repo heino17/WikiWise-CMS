@@ -986,6 +986,7 @@ return [
     'update_backup_hint' => '置き換えたファイルのバックアップ: data/updates/%s',
     'update_zip_unavailable' => 'アップデートには PHP の ZipArchive 拡張が必要です。',
     'palette_nacht' => '夜',
+    'palette_marjan' => 'Marjan',
     'custom_color_bg_primary' => '背景',
     'custom_color_bg_secondary' => 'サブ背景',
     'custom_color_bg_hover' => 'ホバー背景',

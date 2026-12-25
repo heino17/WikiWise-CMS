@@ -1250,6 +1250,7 @@ function available_palettes(): array
         'wueste' => 'Wüste',
         'daemmerung' => 'Dämmerung',
         'nacht' => 'Nacht',
+        'marjan' => 'Marjan',
         'eigene' => 'Eigene',
     ];
     if (!function_exists('t')) {

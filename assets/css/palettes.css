@@ -493,3 +493,66 @@
             --textur-kopf: rgba(236, 231, 221, calc(0.05 * var(--textur-staerke, 1)));
             --textur-inhalt: rgba(236, 231, 221, calc(0.055 * var(--textur-staerke, 1)));
         }
+        /* Marjan: klares Weiss, kraeftiges Rot und neutrales Schwarz/Grau –
+           inspiriert von der eigenen Farbwelt, mit ausgewogenem WCAG-Kontrast
+           in beiden Modi (inkl. Link- und Header-Farben). */
+        body.pal-marjan {
+            --bg-primary: #ffffff;
+            --bg-base: #ffffff;
+            --bg-secondary: #fafafa;
+            --bg-hover: #fcebec;
+            --bg-active: #f6d4d7;
+            --text-primary: #1c1c1e;
+            --text-secondary: #4a4a50;
+            --text-muted: #6e6e73;
+            --border-color: #dedee2;
+            --accent-color: #d91f2a;
+            --accent-hover: #b3141f;
+            --on-accent: #ffffff;
+            --link-color: #c41624;
+            --danger-color: #a40027;
+            --danger-hover: #80001e;
+            --success-color: #1e6b3a;
+            --overlay-bg: rgba(0,0,0,0.5);
+            --shadow-color: rgba(0,0,0,0.1);
+            --code-bg: #f4f4f6;
+            --blockquote-border: #d91f2a;
+            --table-header-bg: #fbe8ea;
+            --header-bg: #ffffff;
+            --header-text: #d91f2a;
+            --header-link: #2b2b30;
+            --header-link-hover: #1c1c1e;
+            --header-link-active: #a40027;
+            --textur-kopf: rgba(28, 28, 30, calc(0.045 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(28, 28, 30, calc(0.05 * var(--textur-staerke, 1)));
+        }
+        body.dark-mode.pal-marjan {
+            --bg-primary: #0b0b0d;
+            --bg-base: #0b0b0d;
+            --bg-secondary: #141417;
+            --bg-hover: #2a1619;
+            --bg-active: #3b1b20;
+            --text-primary: #f5f5f7;
+            --text-secondary: #c7c7cc;
+            --text-muted: #9a9aa0;
+            --border-color: #2c2c31;
+            --accent-color: #d91f2a;
+            --accent-hover: #b3141f;
+            --on-accent: #ffffff;
+            --link-color: #ff666d;
+            --danger-color: #ff6b6b;
+            --danger-hover: #ff8787;
+            --success-color: #63d48c;
+            --overlay-bg: rgba(0,0,0,0.72);
+            --shadow-color: rgba(0,0,0,0.5);
+            --code-bg: #1c1c20;
+            --blockquote-border: #ed333b;
+            --table-header-bg: #2c1518;
+            --header-bg: #111114;
+            --header-text: #ff5259;
+            --header-link: #e5e5ea;
+            --header-link-hover: #ffffff;
+            --header-link-active: #ff666d;
+            --textur-kopf: rgba(245, 245, 247, calc(0.05 * var(--textur-staerke, 1)));
+            --textur-inhalt: rgba(245, 245, 247, calc(0.055 * var(--textur-staerke, 1)));
+        }

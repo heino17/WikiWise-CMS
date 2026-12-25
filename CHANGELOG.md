@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.88.0] – 2026-12-25
+
+### Hinzugefügt
+
+- **Neue feste Farbwelt „Marjan“:** Weiß, kräftiges Rot und neutrales Schwarz/Grau für Hell- und Dunkel-Modus (`assets/css/palettes.css`, `app/helpers.php`, alle 8 `lang/*.php`), mit expliziten `--link-color`- und `--header-*`-Variablen und durchgehendem Kontrast ≥ 5,0:1 (WCAG AA).
+
 ## [1.87.6] – 2026-12-25
 
 ### Behoben

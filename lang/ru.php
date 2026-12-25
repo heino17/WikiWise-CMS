@@ -984,6 +984,7 @@ return [
     'update_backup_hint' => 'Резервная копия заменённых файлов: data/updates/%s',
     'update_zip_unavailable' => 'Для обновления требуется расширение PHP ZipArchive.',
     'palette_nacht' => 'Ночь',
+    'palette_marjan' => 'Marjan',
     'custom_color_bg_primary' => 'Фон',
     'custom_color_bg_secondary' => 'Вторичная поверхность',
     'custom_color_bg_hover' => 'Поверхность при наведении',

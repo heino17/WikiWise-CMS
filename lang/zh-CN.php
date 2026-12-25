@@ -986,6 +986,7 @@ return [
     'update_backup_hint' => '被替换文件的备份：data/updates/%s',
     'update_zip_unavailable' => '更新需要 PHP ZipArchive 扩展。',
     'palette_nacht' => '夜',
+    'palette_marjan' => 'Marjan',
     'custom_color_bg_primary' => '背景',
     'custom_color_bg_secondary' => '次级背景',
     'custom_color_bg_hover' => '悬停背景',

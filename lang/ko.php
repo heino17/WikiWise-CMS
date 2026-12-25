@@ -986,6 +986,7 @@ return [
     'update_backup_hint' => '교체된 파일 백업: data/updates/%s',
     'update_zip_unavailable' => '업데이트에는 PHP ZipArchive 확장이 필요합니다.',
     'palette_nacht' => '밤',
+    'palette_marjan' => 'Marjan',
     'custom_color_bg_primary' => '배경',
     'custom_color_bg_secondary' => '보조 배경',
     'custom_color_bg_hover' => '호버 배경',

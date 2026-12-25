@@ -986,6 +986,7 @@ return [
     'update_backup_hint' => 'Copia de seguridad de los archivos sustituidos: data/updates/%s',
     'update_zip_unavailable' => 'Se necesita la extensión PHP ZipArchive para actualizar.',
     'palette_nacht' => 'Noche',
+    'palette_marjan' => 'Marjan',
     'custom_color_bg_primary' => 'Fondo',
     'custom_color_bg_secondary' => 'Superficie secundaria',
     'custom_color_bg_hover' => 'Superficie al pasar el cursor',
