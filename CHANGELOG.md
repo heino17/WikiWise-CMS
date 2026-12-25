@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.91.1] – 2026-12-26
+
+### Behoben
+
+- **Kein Layout-Shift mehr im Header-Menü bei wechselnder Schriftstärke:** `render_menu_tree()` setzt `data-label` im Header-Menü, `palette_css_vars()` berechnet `--header-link-max-weight` aus der stärksten gesetzten Schriftstärke, und `.site-nav.header-nav .menu-title::before` reserviert diese Breite unsichtbar mit `height: 0` (`app/helpers.php`, `assets/css/site.css`).
+
 ## [1.91.0] – 2026-12-25
 
 ### Neu

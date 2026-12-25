@@ -980,7 +980,8 @@ function render_menu_tree(array $pages, ?string $parent, bool $admin = false, st
                 $fallbackBadge = ' <span class="menu-lang-fallback" title="' . e(t('lang_fallback_menu_hint')) . '">' . e($fbCode) . '</span>';
             }
         }
-        $html .= '<a class="menu-title" href="' . e($href) . '">' . e($label) . $fallbackBadge . '</a>';
+        $dataLabel = (!$collapsedByDefault && !$admin) ? ' data-label="' . e($label) . '"' : '';
+        $html .= '<a class="menu-title" href="' . e($href) . '"' . $dataLabel . '>' . e($label) . $fallbackBadge . '</a>';
         if ($wrapRow) {
             $html .= '</div>';
         }
@@ -1632,11 +1633,20 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
                 $parts[] = '--header-nav-pad: .25rem .35rem' . $suffix;
             }
         }
+        $baseWeight = custom_font_weight_css((string)($settings[$group]['header_link_weight'] ?? ''));
+        $baseWeightNum = $baseWeight !== '' ? (int)$baseWeight : 400;
+        $maxWeightNum = $baseWeightNum;
         foreach (custom_font_weight_keys() as $wKey) {
             $wCss = custom_font_weight_css((string)($settings[$group][$wKey . '_weight'] ?? ''));
             if ($wCss !== '') {
                 $parts[] = '--' . str_replace('_', '-', $wKey) . '-weight: ' . $wCss . $suffix;
+                if ((int)$wCss > $maxWeightNum) {
+                    $maxWeightNum = (int)$wCss;
+                }
             }
+        }
+        if ($maxWeightNum > 400) {
+            $parts[] = '--header-link-max-weight: ' . $maxWeightNum . $suffix;
         }
     }
     return implode('; ', $parts);
