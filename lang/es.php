@@ -1039,6 +1039,7 @@ return [
     'custom_contrast_medium' => 'Contraste medio',
     'custom_contrast_low' => 'Contraste bajo',
     'custom_inherited_badge' => 'Heredado de {base}',
+    'custom_mode_both' => 'Ambos',
     'custom_inherited_summary' => '{count} de {total} campos heredados de «{base}»',
     'custom_inherited_none' => 'Los {total} campos están definidos manualmente.',
     'custom_contrast_check_text' => 'Texto',

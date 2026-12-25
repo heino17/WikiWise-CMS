@@ -319,6 +319,11 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             <div class="custom-preview-wrap" data-preview-sticky data-preview-storage="ww_custom_preview_sticky">
                 <div class="custom-preview-toolbar">
                     <strong><?= e(t('custom_preview_title')) ?></strong>
+                    <div class="custom-mode-switch" role="group" aria-label="<?= e(t('custom_preview_title')) ?>" data-custom-mode-switch>
+                        <button type="button" data-mode-filter="light">☀️ <?= e(t('light')) ?></button>
+                        <button type="button" data-mode-filter="dark">🌙 <?= e(t('dark')) ?></button>
+                        <button type="button" data-mode-filter="both"><?= e(t('custom_mode_both')) ?></button>
+                    </div>
                     <label class="page-actions-pin" title="<?= e(t('page_actions_pin_hint')) ?>">
                         <span><?= e(t('page_actions_pin')) ?></span>
                         <span class="switch">
@@ -356,7 +361,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             <?php $allColorKeys = custom_color_keys(); ?>
             <?php $colorGroups = custom_color_groups(); ?>
             <?php foreach (['custom_light' => t('light'), 'custom_dark' => t('dark')] as $group => $label): ?>
-                <fieldset class="custom-mode-fieldset">
+                <fieldset class="custom-mode-fieldset" data-mode-fieldset="<?= $group === 'custom_dark' ? 'dark' : 'light' ?>">
                     <legend><?= e($label) ?></legend>
                     <p class="hint custom-inherited-summary" data-inherited-summary="<?= e($group) ?>"></p>
                     <?php foreach ($colorGroups as $groupId => $groupMeta): ?>
@@ -1994,6 +1999,39 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             try { window.localStorage.setItem(previewKey, sticky ? '1' : '0'); } catch (e) {}
         });
         window.addEventListener('resize', updatePreviewOffset);
+    }
+    var modeSwitch = document.querySelector('[data-custom-mode-switch]');
+    if (modeSwitch) {
+        var modeButtons = Array.prototype.slice.call(modeSwitch.querySelectorAll('[data-mode-filter]'));
+        var modeFieldsets = Array.prototype.slice.call(document.querySelectorAll('[data-mode-fieldset]'));
+        var modeCards = Array.prototype.slice.call(document.querySelectorAll('[data-preview-mode]'));
+        var previewGrid = document.querySelector('.custom-preview-grid');
+        var applyModeFilter = function (mode) {
+            modeButtons.forEach(function (btn) {
+                var active = btn.getAttribute('data-mode-filter') === mode;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            modeFieldsets.forEach(function (fs) {
+                var fm = fs.getAttribute('data-mode-fieldset');
+                fs.hidden = (mode !== 'both' && fm !== mode);
+            });
+            modeCards.forEach(function (card) {
+                var cm = card.getAttribute('data-preview-mode');
+                card.hidden = (mode !== 'both' && cm !== mode);
+            });
+            if (previewGrid) {
+                previewGrid.classList.toggle('is-single', mode !== 'both');
+            }
+            updatePreviewOffset();
+        };
+        var initialMode = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+        modeButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                applyModeFilter(btn.getAttribute('data-mode-filter') || 'both');
+            });
+        });
+        applyModeFilter(initialMode);
     }
 })();
 </script>

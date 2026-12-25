@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.90.0] – 2026-12-25
+
+### Hinzugefügt
+
+- **Modus-Umschalter (`Hell | Dunkel | Beide`) in „Eigene Farben“:** In der Kopfzeile der Live-Vorschau schaltet ein kompakter Button-Block zwischen Hell, Dunkel und beiden Modi um (`themes/default/admin/settings.php`, `assets/css/admin.css`, `custom_mode_both` in allen 8 `lang/*.php`). Startet automatisch passend zum aktuellen Admin-Modus; das ausgeblendete Feldset bleibt im Formular, sodass beim Speichern nichts verloren geht. Die Live-Vorschau zieht mit und wird in Einzelansicht einspaltig.
+
 ## [1.89.1] – 2026-12-25
 
 ### Hinzugefügt

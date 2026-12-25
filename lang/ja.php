@@ -1039,6 +1039,7 @@ return [
     'custom_contrast_medium' => 'コントラスト普通',
     'custom_contrast_low' => 'コントラスト低め',
     'custom_inherited_badge' => '{base}から継承',
+    'custom_mode_both' => '両方',
     'custom_inherited_summary' => '{total}項目中{count}項目を「{base}」から継承',
     'custom_inherited_none' => '全{total}項目を個別に設定しています。',
     'custom_contrast_check_text' => '本文',

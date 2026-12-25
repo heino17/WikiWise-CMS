@@ -1039,6 +1039,7 @@ return [
     'custom_contrast_medium' => '대비 보통',
     'custom_contrast_low' => '대비 낮음',
     'custom_inherited_badge' => '{base}에서 상속됨',
+    'custom_mode_both' => '둘 다',
     'custom_inherited_summary' => '총 {total}개 중 {count}개 항목을 “{base}”에서 상속',
     'custom_inherited_none' => '{total}개 항목이 모두 직접 설정되었습니다.',
     'custom_contrast_check_text' => '텍스트',

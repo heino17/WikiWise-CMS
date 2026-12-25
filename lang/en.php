@@ -1039,6 +1039,7 @@ return [
     'custom_contrast_medium' => 'Medium contrast',
     'custom_contrast_low' => 'Low contrast',
     'custom_inherited_badge' => 'Inherited from {base}',
+    'custom_mode_both' => 'Both',
     'custom_inherited_summary' => '{count} of {total} fields inherited from “{base}”',
     'custom_inherited_none' => 'All {total} fields are set manually.',
     'custom_contrast_check_text' => 'Text',

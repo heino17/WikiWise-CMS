@@ -1037,6 +1037,7 @@ return [
     'custom_contrast_medium' => 'Средний контраст',
     'custom_contrast_low' => 'Слабый контраст',
     'custom_inherited_badge' => 'Унаследовано от {base}',
+    'custom_mode_both' => 'Оба',
     'custom_inherited_summary' => '{count} из {total} полей унаследовано от «{base}»',
     'custom_inherited_none' => 'Все {total} полей заданы вручную.',
     'custom_contrast_check_text' => 'Текст',

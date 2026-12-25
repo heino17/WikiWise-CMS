@@ -1039,6 +1039,7 @@ return [
     'custom_contrast_medium' => 'Kontrast mittel',
     'custom_contrast_low' => 'Kontrast schwach',
     'custom_inherited_badge' => 'Geerbt von {base}',
+    'custom_mode_both' => 'Beide',
     'custom_inherited_summary' => '{count} von {total} Feldern geerbt von „{base}“',
     'custom_inherited_none' => 'Alle {total} Felder sind selbst gesetzt.',
     'custom_contrast_check_text' => 'Text',

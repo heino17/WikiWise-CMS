@@ -1039,6 +1039,7 @@ return [
     'custom_contrast_medium' => '对比度一般',
     'custom_contrast_low' => '对比度偏低',
     'custom_inherited_badge' => '继承自 {base}',
+    'custom_mode_both' => '两者',
     'custom_inherited_summary' => '{total} 项中有 {count} 项继承自“{base}”',
     'custom_inherited_none' => '全部 {total} 项均已手动设置。',
     'custom_contrast_check_text' => '正文',
