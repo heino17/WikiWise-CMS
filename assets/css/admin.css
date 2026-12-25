@@ -1639,7 +1639,7 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     padding: 1rem;
     border: 1px dashed var(--border-color, #e0d8c8);
     border-radius: 10px;
-    background: var(--bg-primary, #f7f2e9);
+    background: var(--bg-secondary, #fff);
 }
 .files-upload summary { font-weight: 600; cursor: pointer; }
 
@@ -2124,7 +2124,7 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     padding: 1rem;
     border: 1px dashed var(--border-color, #e0d8c8);
     border-radius: 10px;
-    background: var(--bg-primary, #f7f2e9);
+    background: var(--bg-secondary, #fff);
 }
 .backup-upload > summary { font-weight: 600; cursor: pointer; }
 .backup-upload[open] > summary { margin-bottom: .75rem; }

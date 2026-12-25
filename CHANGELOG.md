@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.90.2] – 2026-12-25
+
+### Behoben
+
+- **Seitenleiste bei fehlendem `header_nav_bg`:** `body.custom-palette.has-header-nav-sidebar .site-sidebar` fällt jetzt auf `var(--bg-secondary, transparent)` zurück statt direkt auf `transparent` (`assets/css/site.css`, `assets/css/background.css`), damit die gesetzte Sekundärfarbe auch im Dunkel-Modus sichtbar bleibt.
+- **Admin-Karten & Klappboxen in `--bg-secondary`:** `body.hat-hintergrund.admin-body .card` wird nicht mehr auf `transparent` zurückgesetzt (`assets/css/background.css`), und `.files-upload` sowie `.backup-upload` (inkl. Markdown-Import/-Export, Sitemap- und Weiterleitungs-Block) nutzen jetzt `var(--bg-secondary, #fff)` (`assets/css/admin.css`).
+
 ## [1.90.1] – 2026-12-25
 
 ### Geändert
