@@ -3120,11 +3120,32 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .custom-io-status { margin: .35rem 0 0; }
 .custom-io-status.is-error { color: var(--danger-color, #c0392b); }
 
+.custom-preview-wrap {
+    margin: .75rem 0 1rem;
+    padding: .55rem .7rem .7rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 10px;
+    background: var(--bg-secondary, #fff);
+}
+.custom-preview-wrap.is-sticky {
+    position: sticky;
+    top: var(--preview-sticky-top, .5rem);
+    z-index: 35;
+    box-shadow: 0 6px 18px var(--shadow-color, rgba(0, 0, 0, .12));
+}
+.custom-preview-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .55rem;
+    font-size: .88rem;
+}
 .custom-preview-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .85rem;
-    margin: .75rem 0 1rem;
+    margin: 0;
 }
 @media (max-width: 760px) {
     .custom-preview-grid { grid-template-columns: 1fr; }

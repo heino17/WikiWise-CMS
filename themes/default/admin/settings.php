@@ -316,7 +316,18 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             <p class="hint"><?= e(t('custom_palette_hint')) ?> <?= e(t('custom_transparent_hint')) ?> <?= e(t('custom_alpha_hint')) ?></p>
             <p class="hint custom-io-status" id="custom_io_status" role="status" aria-live="polite" hidden></p>
 
-            <div class="custom-preview-grid" aria-label="<?= e(t('custom_preview_title')) ?>">
+            <div class="custom-preview-wrap" data-preview-sticky data-preview-storage="ww_custom_preview_sticky">
+                <div class="custom-preview-toolbar">
+                    <strong><?= e(t('custom_preview_title')) ?></strong>
+                    <label class="page-actions-pin" title="<?= e(t('page_actions_pin_hint')) ?>">
+                        <span><?= e(t('page_actions_pin')) ?></span>
+                        <span class="switch">
+                            <input type="checkbox" data-preview-pin>
+                            <span class="slider"></span>
+                        </span>
+                    </label>
+                </div>
+                <div class="custom-preview-grid" aria-label="<?= e(t('custom_preview_title')) ?>">
                 <?php foreach (['light' => '☀️ ' . t('light'), 'dark' => '🌙 ' . t('dark')] as $pMode => $pLabel): ?>
                 <div class="custom-preview-card" data-preview-mode="<?= e($pMode) ?>">
                     <div class="custom-preview-head">
@@ -338,6 +349,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     <div class="custom-preview-warn" data-contrast-warn="<?= e($pMode) ?>" hidden></div>
                 </div>
                 <?php endforeach; ?>
+                </div>
             </div>
 
             <?php $alphaKeys = custom_color_alpha_keys(); ?>
@@ -1947,10 +1959,41 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         if (saved === '0') initial = false;
         else if (saved === '1') initial = true;
     } catch (e) {}
+    var previewWrap = document.querySelector('[data-preview-sticky]');
+    var previewPin = document.querySelector('[data-preview-pin]');
+    var previewKey = previewWrap ? (previewWrap.getAttribute('data-preview-storage') || 'ww_custom_preview_sticky') : '';
+    function updatePreviewOffset() {
+        if (!previewWrap) return;
+        if (bar.classList.contains('is-sticky') && bar.offsetHeight > 0) {
+            previewWrap.style.setProperty('--preview-sticky-top', (bar.offsetHeight + 14) + 'px');
+        } else {
+            previewWrap.style.setProperty('--preview-sticky-top', '.5rem');
+        }
+    }
+    function applyPreview(sticky) {
+        if (!previewWrap || !previewPin) return;
+        previewWrap.classList.toggle('is-sticky', sticky);
+        previewPin.checked = sticky;
+        updatePreviewOffset();
+    }
     apply(initial);
     pin.addEventListener('change', function () {
         apply(pin.checked);
+        updatePreviewOffset();
         try { window.localStorage.setItem(storageKey, pin.checked ? '1' : '0'); } catch (e) {}
     });
+    if (previewWrap && previewPin) {
+        var previewInitial = false;
+        try {
+            if (window.localStorage.getItem(previewKey) === '1') previewInitial = true;
+        } catch (e) {}
+        applyPreview(previewInitial);
+        previewPin.addEventListener('change', function () {
+            var sticky = !!previewPin.checked;
+            applyPreview(sticky);
+            try { window.localStorage.setItem(previewKey, sticky ? '1' : '0'); } catch (e) {}
+        });
+        window.addEventListener('resize', updatePreviewOffset);
+    }
 })();
 </script>

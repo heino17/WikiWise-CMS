@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.89.1] – 2026-12-25
+
+### Hinzugefügt
+
+- **„Oben anheften“-Schalter für die Farb-Live-Vorschau:** Über der `.custom-preview-grid` in **Einstellungen → Farben** lässt sich die Live-Vorschau jetzt per Schalter beim Scrollen oben fixieren (`localStorage`: `ww_custom_preview_sticky`, Standard aus). Der Abstand nach oben passt sich automatisch an die fixierte Speichern-Leiste an, damit sich nichts überlappt (`themes/default/admin/settings.php`, `assets/css/admin.css`).
+
 ## [1.89.0] – 2026-12-25
 
 ### Hinzugefügt
