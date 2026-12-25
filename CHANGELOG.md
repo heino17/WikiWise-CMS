@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.91.2] – 2026-12-26
+
+### Behoben
+
+- **Wabbel-Schutz auch für Menüpunkte mit Untermenü (`▾`):** `.site-nav.header-nav .menu-item.has-children > .menu-title::before` berücksichtigt im unsichtbaren Breitenplatzhalter jetzt auch den Dropdown-Pfeil (`" ▾"`), damit Nachbarpunkte wie `Contact` beim Hover über `Gallery` nicht mehr verrutschen (`assets/css/site.css`).
+
 ## [1.91.1] – 2026-12-26
 
 ### Behoben

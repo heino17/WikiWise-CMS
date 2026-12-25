@@ -1059,6 +1059,7 @@ html:not(.nav-right-collapsed) .nav-right-toggle {
 .site-nav.header-nav .menu-title { display: inline-block; text-align: center; margin-left: 0; text-decoration: none; color: inherit; font-weight: var(--header-link-weight, 400); white-space: nowrap; }
 /* Reserviert unsichtbar die Breite der staerksten gewaehlten Schriftstaerke, damit das Menue beim Hover nicht wabbelt. */
 .site-nav.header-nav .menu-title::before { display: block; content: attr(data-label); content: attr(data-label) / ""; height: 0; visibility: hidden; overflow: hidden; user-select: none; pointer-events: none; font-weight: var(--header-link-max-weight, var(--header-link-weight, 400)); }
+.site-nav.header-nav .menu-item.has-children > .menu-title::before { content: attr(data-label) " ▾"; content: attr(data-label) " ▾" / ""; }
 .site-nav.header-nav .menu-item:hover > .menu-title,
 .site-nav.header-nav .menu-title:hover,
 .site-nav.header-nav .menu-title:focus-visible { color: var(--header-link-hover, var(--accent-color, #b8860b)); font-weight: var(--header-link-hover-weight, var(--header-link-weight, 400)); }
