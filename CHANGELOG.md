@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.90.6] – 2026-12-25
+
+### Behoben
+
+- **Eingeloggter Sidebar-Baum (`.tree-row.menu-item`):** Der Reset für `.menu-item` gilt nur noch außerhalb von `.tree-row`, und `.site-sidebar .tree-title a` erbt wieder die Zeilenfarbe, sodass Aktiv- und Hover-Farben wie im ausgeloggten Modus stimmen (`assets/css/site.css`).
+- **Ausrichtung im ausgeloggten Sidebar-Baum:** `.menu-toggle-placeholder` erhält dieselbe Breite (`1.4em`) wie `.menu-toggle`, damit Punkte mit und ohne Untermenü bündig stehen (`assets/css/site.css`).
+- **Menü-Beschriftungen im eingeloggten Sidebar-Baum:** `render_page_tree()` nutzt im Modus `sidebar` jetzt die in `menus.json` gepflegten Beschriftungen und fällt nur ohne Beschriftung auf den Seitentitel zurück (`app/helpers.php`).
+
 ## [1.90.5] – 2026-12-25
 
 ### Behoben

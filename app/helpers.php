@@ -1074,6 +1074,20 @@ function render_page_tree(array $items, string $mode = 'admin', string $activeSl
             $childCount[$parent] = ($childCount[$parent] ?? 0) + 1;
         }
     }
+    $menuLabels = [];
+    if ($mode === 'sidebar' && function_exists('read_menus')) {
+        $menus = read_menus();
+        foreach (($menus['sidebar'] ?? []) as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            $itemSlug = (string)($item['slug'] ?? '');
+            $itemLabel = trim((string)($item['label'] ?? ''));
+            if ($itemSlug !== '' && $itemLabel !== '') {
+                $menuLabels[$itemSlug] = $itemLabel;
+            }
+        }
+    }
     $admin = ($mode === 'admin' || $editable) ? '1' : '0';
     $html = '<ul class="tree-list" data-page-tree="' . e($mode) . '" data-admin="' . $admin
         . '" data-saved-text="' . e(t('tree_saved')) . '" data-failed-text="' . e(t('tree_failed')) . '">';
@@ -1085,7 +1099,9 @@ function render_page_tree(array $items, string $mode = 'admin', string $activeSl
         $parent = (string)($p['parent'] ?? '');
         $hasChildren = ($childCount[$slug] ?? 0) > 0;
         $isActive = ($slug === $activeSlug);
-        $title = (string)($p['title'] ?? $slug);
+        $title = ($mode === 'sidebar' && isset($menuLabels[$slug]))
+            ? $menuLabels[$slug]
+            : (string)($p['title'] ?? $slug);
         $href = $mode === 'admin'
             ? url('admin/pages/edit') . '?slug=' . urlencode($slug)
             : url($slug === 'home' ? '/' : $slug);
