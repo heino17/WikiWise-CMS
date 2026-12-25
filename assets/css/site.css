@@ -105,24 +105,25 @@ body.sidebar-drawer-open { overflow: hidden; }
 .sidebar-toggle:focus-visible { outline: 2px solid var(--text-primary, #3d2f1f); outline-offset: 2px; }
 @media print { .sidebar-toggle { display: none !important; } }
 .site-sidebar .menu-list { list-style: none; margin: 0; padding: 0; }
-.site-sidebar .menu-item { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; padding: .35rem .5rem .35rem calc(12px + (var(--ebene, 0) * 18px)); border-radius: 6px; cursor: pointer; transition: background .2s; margin-bottom: 2px; }
-.site-sidebar .menu-children { flex-basis: 100%; width: 100%; }
-.site-sidebar .menu-item:hover { background: var(--bg-hover, #f1f3f5); }
-.site-sidebar .menu-item.active { background: var(--bg-active, #e8f0fe); color: var(--accent-color, #2563eb); }
+.site-sidebar .menu-item { margin: 0; padding: 0; background: transparent; }
+.site-sidebar .menu-row { display: flex; align-items: center; gap: .25rem; padding: .35rem .5rem .35rem calc(12px + (var(--ebene, 0) * 18px)); border-radius: 6px; cursor: pointer; transition: background .2s; margin-bottom: 2px; }
+.site-sidebar .menu-children { width: 100%; }
+.site-sidebar .menu-row:hover { background: var(--bg-hover, #f1f3f5); }
+.site-sidebar .menu-item.active > .menu-row { background: var(--bg-active, #e8f0fe); color: var(--accent-color, #2563eb); }
 .site-sidebar .menu-grip { flex: none; width: 1.1em; margin-right: 2px; color: var(--text-muted, #8b7355); cursor: grab; opacity: .55; }
 .site-sidebar .menu-grip:hover { opacity: 1; }
 .site-sidebar .menu-toggle { flex: none; width: 1.4em; margin-right: 2px; padding: 0; background: transparent; border: none; color: var(--accent-color, #2563eb); cursor: pointer; font-size: .9em; line-height: 1; opacity: .75; transition: transform .2s, opacity .2s; }
 .site-sidebar .menu-toggle:hover { opacity: 1; }
 .site-sidebar .menu-item.collapsed > .menu-children { display: none; }
-.site-sidebar .menu-item.collapsed > .menu-toggle { transform: rotate(-90deg); }
+.site-sidebar .menu-item.collapsed > .menu-row > .menu-toggle { transform: rotate(-90deg); }
 .site-sidebar .menu-title { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; color: inherit; }
 .site-sidebar .menu-children { margin-left: 0; }
 .site-sidebar nav a { color: var(--text-secondary, #6b5744); text-decoration: none; }
 /* Optional: Header-Menue-Farben & Hintergrund auch auf die Seitenleiste anwenden. */
 body.custom-palette.has-header-nav-sidebar .site-sidebar { background-color: var(--header-nav-bg, var(--header-bg, transparent)); }
-body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-item { color: var(--header-link, var(--text-secondary, #6b5744)); }
-body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-item:hover { color: var(--header-link-hover, var(--accent-color, #b8860b)); }
-body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-item.active { color: var(--header-link-active, var(--accent-color, #b8860b)); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-row { color: var(--header-link, var(--text-secondary, #6b5744)); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-row:hover { color: var(--header-link-hover, var(--accent-color, #b8860b)); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-item.active > .menu-row { color: var(--header-link-active, var(--accent-color, #b8860b)); }
 body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-toggle,
 body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-grip { color: inherit; }
 .site-content { flex: 1; min-width: 0; }

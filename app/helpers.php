@@ -959,7 +959,11 @@ function render_menu_tree(array $pages, ?string $parent, bool $admin = false, st
         $isActive = ($slug !== '' && $slug === $activeSlug);
         $drag = $admin ? ' draggable="true"' : '';
         $collapsedClass = ($collapsedByDefault && $hasChildren && !isset($openAncestors[$slug])) ? ' collapsed' : '';
+        $wrapRow = ($collapsedByDefault && !$admin);
         $html .= '<li data-slug="' . e($slug) . '"' . $drag . ' class="menu-item' . ($isActive ? ' active' : '') . ($hasChildren ? ' has-children' : '') . $collapsedClass . '" style="--ebene: ' . (int)$depth . ';">';
+        if ($wrapRow) {
+            $html .= '<div class="menu-row">';
+        }
         if ($admin) {
             $html .= '<span class="menu-grip">☰</span>';
         }
@@ -977,6 +981,9 @@ function render_menu_tree(array $pages, ?string $parent, bool $admin = false, st
             }
         }
         $html .= '<a class="menu-title" href="' . e($href) . '">' . e($label) . $fallbackBadge . '</a>';
+        if ($wrapRow) {
+            $html .= '</div>';
+        }
         $nested = render_menu_tree($pages, $slug, $admin, $activeSlug, $depth + 1, $collapsedByDefault);
         if ($nested !== '') {
             $html .= '<div class="menu-children">' . $nested . '</div>';

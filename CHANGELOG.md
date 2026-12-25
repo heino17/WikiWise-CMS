@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.90.5] – 2026-12-25
+
+### Behoben
+
+- **Seitenleiste markiert nur noch die aktive/gehoverte Zeile statt ganzer Untermenüs:** `render_menu_tree()` (`app/helpers.php`) kapselt jede Sidebar-Zeile in `<div class="menu-row">`, und `assets/css/site.css` legt Hintergrund, Hover- und Aktiv-Farbe nur noch auf `.menu-row` statt auf das gesamte `<li>` inklusive `.menu-children`.
+
 ## [1.90.4] – 2026-12-25
 
 ### Geändert
