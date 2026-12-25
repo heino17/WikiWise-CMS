@@ -3185,7 +3185,8 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     grid-template-columns: 1fr;
 }
 .custom-preview-card[hidden],
-.custom-colors fieldset.custom-mode-fieldset[hidden] {
+.custom-colors fieldset.custom-mode-fieldset[hidden],
+.settings-bg-card[hidden] {
     display: none;
 }
 @media (max-width: 760px) {

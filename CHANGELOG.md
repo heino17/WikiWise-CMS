@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.90.1] – 2026-12-25
+
+### Geändert
+
+- **Hintergrundbild-Karten folgen dem Modus-Umschalter:** Die vier Karten in `.settings-bg-box` (Seiten- und Header-Hintergrundbild für Hell/Dunkel) tragen jetzt `data-bg-mode="light|dark"` und werden vom **Hell | Dunkel | Beide**-Umschalter mitgefiltert (`themes/default/admin/settings.php`, `assets/css/admin.css`).
+
 ## [1.90.0] – 2026-12-25
 
 ### Hinzugefügt

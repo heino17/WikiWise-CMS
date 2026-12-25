@@ -426,7 +426,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
     <fieldset class="settings-bg-box">
         <legend><?= e(t('bg_image_section')) ?></legend>
         <div class="settings-bg-grid">
-            <div class="settings-bg-card settings-bg-card-light">
+            <div class="settings-bg-card settings-bg-card-light" data-bg-mode="light">
                 <h3 class="settings-bg-card-title"><span class="settings-bg-card-icon" aria-hidden="true">☀️</span> <?= e(t('light')) ?></h3>
                 <label class="settings-bg-field"><?= e(t('bg_filename_label')) ?>
                     <input type="text" name="bg_light" id="bg_light" value="<?= e($settings['bg_light'] ?? '') ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
@@ -449,7 +449,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 </label>
             </div>
 
-            <div class="settings-bg-card settings-bg-card-dark">
+            <div class="settings-bg-card settings-bg-card-dark" data-bg-mode="dark">
                 <h3 class="settings-bg-card-title"><span class="settings-bg-card-icon" aria-hidden="true">🌙</span> <?= e(t('dark')) ?></h3>
                 <label class="settings-bg-field"><?= e(t('bg_filename_label')) ?>
                     <input type="text" name="bg_dark" id="bg_dark" value="<?= e($settings['bg_dark'] ?? '') ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
@@ -472,7 +472,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 </label>
             </div>
 
-            <div class="settings-bg-card settings-bg-card-header-light">
+            <div class="settings-bg-card settings-bg-card-header-light" data-bg-mode="light">
                 <h3 class="settings-bg-card-title"><span class="settings-bg-card-icon" aria-hidden="true">☀️</span> <?= e(t('header_bg_card')) ?> (<?= e(t('light')) ?>)</h3>
                 <label class="settings-bg-field"><?= e(t('bg_filename_label')) ?>
                     <input type="text" name="header_bg_light" id="header_bg_light" value="<?= e($settings['header_bg_light'] ?? ($settings['header_bg_image'] ?? '')) ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
@@ -496,7 +496,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 </label>
             </div>
 
-            <div class="settings-bg-card settings-bg-card-header-dark">
+            <div class="settings-bg-card settings-bg-card-header-dark" data-bg-mode="dark">
                 <h3 class="settings-bg-card-title"><span class="settings-bg-card-icon" aria-hidden="true">🌙</span> <?= e(t('header_bg_card')) ?> (<?= e(t('dark')) ?>)</h3>
                 <label class="settings-bg-field"><?= e(t('bg_filename_label')) ?>
                     <input type="text" name="header_bg_dark" id="header_bg_dark" value="<?= e($settings['header_bg_dark'] ?? ($settings['header_bg_image'] ?? '')) ?>" placeholder="<?= e(t('bg_image_placeholder')) ?>">
@@ -2005,6 +2005,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         var modeButtons = Array.prototype.slice.call(modeSwitch.querySelectorAll('[data-mode-filter]'));
         var modeFieldsets = Array.prototype.slice.call(document.querySelectorAll('[data-mode-fieldset]'));
         var modeCards = Array.prototype.slice.call(document.querySelectorAll('[data-preview-mode]'));
+        var bgModeCards = Array.prototype.slice.call(document.querySelectorAll('[data-bg-mode]'));
         var previewGrid = document.querySelector('.custom-preview-grid');
         var applyModeFilter = function (mode) {
             modeButtons.forEach(function (btn) {
@@ -2019,6 +2020,10 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             modeCards.forEach(function (card) {
                 var cm = card.getAttribute('data-preview-mode');
                 card.hidden = (mode !== 'both' && cm !== mode);
+            });
+            bgModeCards.forEach(function (card) {
+                var bm = card.getAttribute('data-bg-mode');
+                card.hidden = (mode !== 'both' && bm !== mode);
             });
             if (previewGrid) {
                 previewGrid.classList.toggle('is-single', mode !== 'both');
