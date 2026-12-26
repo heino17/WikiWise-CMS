@@ -1096,6 +1096,7 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     z-index: 40;
     box-shadow: 0 4px 14px var(--shadow-color, rgba(0, 0, 0, .09));
 }
+.page-form-actions.tb-hidden-bar { display: none !important; }
 .page-actions-pin {
     display: inline-flex;
     align-items: center;

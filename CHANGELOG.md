@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.99.1] – 2026-12-26
+
+### Changed
+
+- **Theme Workshop tab: hide the settings actions bar there** — the sticky “Save + pin” bar submits the settings form, which has no function in the workshop tab. It is now hidden only in that tab (still shown, unchanged, in all other settings tabs).
+
 ## [1.99.0] – 2026-12-26
 
 ### Changed

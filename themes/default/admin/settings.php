@@ -1002,6 +1002,10 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             panels.forEach(function (p) {
                 p.hidden = p.getAttribute('data-settings-panel') !== name;
             });
+            var actionsBar = document.querySelector('[data-page-actions]');
+            if (actionsBar) {
+                actionsBar.classList.toggle('tb-hidden-bar', name === 'themebuilder');
+            }
             if (persist) {
                 try { sessionStorage.setItem(storageKey, name); } catch (e) {}
             }
