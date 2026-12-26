@@ -942,12 +942,12 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
 
         <fieldset class="settings-extras-box settings-themebuilder-box">
             <legend><?= e(t('themebuilder_new_legend')) ?></legend>
-            <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-formrow">
+            <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline">
                 <?= csrf_field() ?><input type="hidden" name="action" value="create">
                 <label><?= e(t('themebuilder_name')) ?> <input type="text" name="name" required maxlength="40" pattern="[a-z0-9][a-z0-9-]*" placeholder="mein-theme"></label>
                 <button type="submit" class="btn-secondary"><?= e(t('themebuilder_create')) ?></button>
             </form>
-            <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-formrow">
+            <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline">
                 <?= csrf_field() ?><input type="hidden" name="action" value="copy">
                 <label><?= e(t('themebuilder_from')) ?>
                     <select name="from">

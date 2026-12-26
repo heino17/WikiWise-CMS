@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.98.3] – 2026-12-26
+
+### Fixed
+
+- **Theme Workshop: buttons in “New theme” lowered to input height** — keep the original one-line row, just align the row to the bottom so “Create from template” / “Copy” sit level with their input fields instead of floating next to the labels. (Reverts the two-row layout from 1.98.2.)
+
 ## [1.98.2] – 2026-12-26
 
 ### Fixed
