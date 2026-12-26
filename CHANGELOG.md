@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.94.2] – 2026-12-26
+
+### Behoben
+
+- **Wieder-Aktivieren einer Dashboard-Karte wirkte erst nach F5:** `apply()` im Dashboard-Skript (`themes/default/admin/dashboard.php`) übernahm bei jedem Aufruf den beim Laden gelesenen Pin-Stand erneut und überschrieb frische Klicks auf die Pin-Nadeln. Jetzt wird der gespeicherte Stand nur einmal beim Laden in `aria-pressed` übernommen; danach zählt allein der DOM-Stand, sodass auch zwei Karten nacheinander sofort aktiviert werden.
+
 ## [1.94.1] – 2026-12-26
 
 ### Behoben

@@ -268,12 +268,17 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
     function apply() {
         wrap.querySelectorAll('[data-card-id]').forEach(function (card) {
             var btn = card.querySelector('[data-card-pin]');
-            if (btn && pinned && pinned.indexOf(card.getAttribute('data-card-id')) === -1) {
-                btn.setAttribute('aria-pressed', 'false');
+            // Nur EINMAL beim Laden den gespeicherten Stand uebernehmen.
+            // Danach zaehlen allein die Klicks (aria-pressed im DOM) – sonst
+            // wuerde der alte Stand jeden frischen Klick wieder ueberschreiben
+            // und die Nadel erst nach F5 wieder rot zeigen.
+            if (btn && pinned !== null) {
+                btn.setAttribute('aria-pressed', pinned.indexOf(card.getAttribute('data-card-id')) !== -1 ? 'true' : 'false');
             }
             var keep = !btn || btn.getAttribute('aria-pressed') === 'true';
             card.hidden = collapsed && !keep;
         });
+        pinned = null; // gespeicherter Stand ist ab jetzt im DOM angekommen
         toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
         toggle.textContent = (collapsed ? '▸ ' : '▾ ') + toggle.getAttribute('data-label');
     }
