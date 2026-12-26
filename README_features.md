@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.92.1
+- **Version:** 1.92.2
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -330,7 +330,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 `/admin/menus`
 
 ### Seitenstruktur (Baum)
-- Zeigt alle Seiten als Baum (Tiefensuche, Einrückung nach Ebene).
+- Zeigt alle Seiten als Baum (Tiefensuche, Einrückung nach Ebene). Beschriftet ist jede Zeile mit der **Menü-Beschriftung** aus der Tabelle unten (gespeichertes Menü-Label, sonst `menu_label` der Seite, erst dann der Seitentitel) – z. B. „Was es kann“ statt „CMS README“. Die Tabelle „Menü-Einträge“ selbst bleibt unverändert.
 - **Drag & Drop** am Griff `⠿`:
   - obere/dritte Zone einer Zeile = davor/danach auf gleicher Ebene,
   - mittlere Zone = als **Unterseite** der Zielzeile.

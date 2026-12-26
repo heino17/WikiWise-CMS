@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.92.2] – 2026-12-26
+
+### Geändert
+
+- **Seitenstruktur (`/admin/menus`) zeigt die Menü-Beschriftung statt des Seitentitels:** Zeilen im Baum oben tragen jetzt die Beschriftung aus der Menü-Tabelle unten (gespeicherte Menü-Labels aus `data/menus.json`, sonst `pages[].menu_label`, erst dann der Titel), z. B. „Was es kann“ statt „CMS README“ (`render_page_tree()` in `app/helpers.php`). Die Tabelle „Menü-Einträge“ selbst bleibt unverändert; die öffentliche Sidebar nutzt weiterhin das Sidebar-Label.
+
 ## [1.92.1] – 2026-12-26
 
 ### Behoben

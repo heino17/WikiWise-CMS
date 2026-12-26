@@ -1076,17 +1076,26 @@ function render_page_tree(array $items, string $mode = 'admin', string $activeSl
         }
     }
     $menuLabels = [];
-    if ($mode === 'sidebar' && function_exists('read_menus')) {
+    // Im Menü-Baum (/admin/menus) zeigt die Seitenstruktur die Beschriftung
+    // aus der Menü-Tabelle unten (Menü-Label statt Seitentitel, z. B.
+    // „Was es kann“ statt „CMS README“). In der öffentlichen Sidebar gilt
+    // dasselbe für das Sidebar-Menü. Als Rückfall dient pages[].menu_label.
+    $treeAreas = $mode === 'admin'
+        ? array_values(array_filter(['header', 'sidebar', 'footer'], static fn($a) => in_array($a, menu_areas(), true)))
+        : ['sidebar'];
+    if (($mode === 'sidebar' || $mode === 'admin') && function_exists('read_menus')) {
         $menus = read_menus();
-        foreach (($menus['sidebar'] ?? []) as $item) {
+        foreach ($treeAreas as $treeArea) {
+        foreach (($menus[$treeArea] ?? []) as $item) {
             if (!is_array($item)) {
                 continue;
             }
             $itemSlug = (string)($item['slug'] ?? '');
             $itemLabel = trim((string)($item['label'] ?? ''));
-            if ($itemSlug !== '' && $itemLabel !== '') {
+            if ($itemSlug !== '' && $itemLabel !== '' && !isset($menuLabels[$itemSlug])) {
                 $menuLabels[$itemSlug] = $itemLabel;
             }
+        }
         }
     }
     $admin = ($mode === 'admin' || $editable) ? '1' : '0';
@@ -1100,9 +1109,16 @@ function render_page_tree(array $items, string $mode = 'admin', string $activeSl
         $parent = (string)($p['parent'] ?? '');
         $hasChildren = ($childCount[$slug] ?? 0) > 0;
         $isActive = ($slug === $activeSlug);
-        $title = ($mode === 'sidebar' && isset($menuLabels[$slug]))
-            ? $menuLabels[$slug]
-            : (string)($p['title'] ?? $slug);
+        $title = (string)($p['title'] ?? $slug);
+        if ($mode === 'sidebar' && isset($menuLabels[$slug])) {
+            $title = $menuLabels[$slug];
+        } elseif ($mode === 'admin') {
+            // Seitenstruktur auf /admin/menus: Beschriftung aus der Menü-Tabelle
+            // unten anzeigen (gespeicherte Menü-Labels, sonst pages[].menu_label),
+            // erst dann den Seitentitel als Rückfall.
+            $pageMenuLabel = trim((string)($p['menu_label'] ?? ''));
+            $title = $menuLabels[$slug] ?? ($pageMenuLabel !== '' ? $pageMenuLabel : $title);
+        }
         $href = $mode === 'admin'
             ? url('admin/pages/edit') . '?slug=' . urlencode($slug)
             : url($slug === 'home' ? '/' : $slug);

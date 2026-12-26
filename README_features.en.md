@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.92.1
+- **Version:** 1.92.2
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -330,7 +330,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 `/admin/menus`
 
 ### Page structure (tree)
-- Shows all pages as a tree (depth-first, indented by level).
+- Shows all pages as a tree (depth-first, indented by level). Each row is labelled with the **menu label** from the table below (stored menu label, otherwise the page’s `menu_label`, then the page title) – e.g. “What it can do” instead of “CMS README”. The “Menu entries” table itself is unchanged.
 - **Drag & drop** on the handle `⠿`:
   - top/bottom zone of a row = before/after at the same level,
   - middle zone = as a **child page** of the target row.
