@@ -979,8 +979,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     <input type="hidden" name="action" value="save">
                     <input type="hidden" name="theme" value="<?= e($tbTheme) ?>">
                     <input type="hidden" name="file" value="<?= e($tbFile) ?>">
-                    <p class="hint"><?= e($tbTheme) ?> / <?= e($tbFile) ?><?= $tbContent === null ? ' — ' . e(t('themebuilder_new_file')) : '' ?></p>
-                    <textarea class="tb-editor" name="content" rows="18" spellcheck="false"><?= e($tbContent ?? '') ?></textarea>
+                    <p class="hint<?= $tbContent === null ? ' tb-missing-hint' : '' ?>"><?= e($tbTheme) ?> / <?= e($tbFile) ?><?= $tbContent === null ? ' — ' . e(t('themebuilder_new_file')) : '' ?></p>
+                    <textarea class="tb-editor" name="content" rows="18" spellcheck="false" placeholder="<?= e($tbContent === null ? t('themebuilder_new_file') : '') ?>"><?= e($tbContent ?? '') ?></textarea>
                     <p><button type="submit" class="btn-secondary"><?= e(t('themebuilder_save')) ?></button></p>
                     <p class="hint"><?= e(t('themebuilder_save_hint')) ?></p>
                 </form>

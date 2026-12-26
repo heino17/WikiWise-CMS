@@ -3610,4 +3610,5 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .tb-edit-btn { margin: 0; }
 .settings-themebuilder-box { max-width: none; width: 100%; box-sizing: border-box; }
 .settings-themebuilder-box > legend { white-space: nowrap; }
+.tb-missing-hint { color: var(--text-primary, #3d2f1f); font-weight: 600; }
 .tb-editor { width: 100%; min-height: 24rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.45; padding: .6rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 6px; background: var(--bg-primary, #fff); color: var(--text-primary, #3d2f1f); }

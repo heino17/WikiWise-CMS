@@ -108,7 +108,7 @@ return [
     'themebuilder_edit_legend' => 'Datei bearbeiten',
     'themebuilder_file' => 'Datei',
     'themebuilder_open' => 'Oeffnen',
-    'themebuilder_new_file' => '(neu - wird beim Speichern angelegt)',
+    'themebuilder_new_file' => '(Datei existiert in diesem Theme nicht – leer. Beim Speichern wird sie neu angelegt.)',
     'themebuilder_save' => 'Datei speichern',
     'themebuilder_save_hint' => 'Vor dem Speichern wird eine .bak-Kopie angelegt; PHP-Dateien werden geprueft und bei Fehler zurueckgesetzt.',
     'themebuilder_created' => 'Theme %s erstellt.',

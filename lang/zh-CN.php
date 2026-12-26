@@ -108,7 +108,7 @@ return [
     'themebuilder_edit_legend' => '编辑文件',
     'themebuilder_file' => '文件',
     'themebuilder_open' => '打开',
-    'themebuilder_new_file' => '（新建 - 保存时创建）',
+    'themebuilder_new_file' => '(此主题中不存在该文件 – 为空。保存时将创建。)',
     'themebuilder_save' => '保存文件',
     'themebuilder_save_hint' => '保存前会创建 .bak 备份；PHP 文件会检查，出错时恢复。',
     'themebuilder_created' => '主题 %s 已创建。',

@@ -108,7 +108,7 @@ return [
     'themebuilder_edit_legend' => 'Edit file',
     'themebuilder_file' => 'File',
     'themebuilder_open' => 'Open',
-    'themebuilder_new_file' => '(new - created on save)',
+    'themebuilder_new_file' => '(File does not exist in this theme – empty. It will be created on save.)',
     'themebuilder_save' => 'Save file',
     'themebuilder_save_hint' => 'Before saving we keep a .bak copy; PHP files are checked and restored on error.',
     'themebuilder_created' => 'Theme %s created.',

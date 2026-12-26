@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.98.7] – 2026-12-26
+
+### Fixed
+
+- **Theme Workshop: missing files looked like a dead Edit button** — e.g. themes/default has no style.css of its own (it uses assets/css/site.css), so the editor correctly stayed empty with only a small “new” hint. The missing state is now explicit: a bold hint plus the same text as the editor placeholder (all 8 languages), clearly stating the file will be created on save.
+
 ## [1.98.6] – 2026-12-26
 
 ### Changed

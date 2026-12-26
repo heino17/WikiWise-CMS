@@ -108,7 +108,7 @@ return [
     'themebuilder_edit_legend' => 'ファイルを編集',
     'themebuilder_file' => 'ファイル',
     'themebuilder_open' => '開く',
-    'themebuilder_new_file' => '（新規 - 保存時に作成）',
+    'themebuilder_new_file' => '(このテーマにファイルはありません – 空です。保存時に作成されます。)',
     'themebuilder_save' => 'ファイルを保存',
     'themebuilder_save_hint' => '保存前に.bakコピーを作成します。PHPファイルは検査し、エラー時は復元します。',
     'themebuilder_created' => 'テーマ%sを作成しました。',
