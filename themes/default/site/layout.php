@@ -558,6 +558,14 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
             new ResizeObserver(syncSidebarTop).observe(header);
             if (shell) new ResizeObserver(syncSidebarTop).observe(shell);
         }
+        // Uebergaenge erst nach dem ersten Zeichnen aktivieren, damit
+        // Seitenleiste und Griff beim Laden nicht seitlich nachziehen.
+        var markSidebarReady = function () { document.documentElement.classList.add('sb-ready'); };
+        if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(function () { requestAnimationFrame(markSidebarReady); });
+        } else {
+            setTimeout(markSidebarReady, 0);
+        }
     }
 
     // Das aufgeklappte Menue samt seiner Untermenues so verschieben, dass

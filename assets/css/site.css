@@ -83,6 +83,9 @@ body.no-sidebar .site-content { margin-left: 0; }
    beginnt die Sidebar unter dem Header - egal ob er sticky ist, umbricht
    oder beim Scrollen verschwindet. Ohne Skript bleibt der alte 4rem-Wert. */
 .site-sidebar { width: var(--sidebar-width, 250px); max-width: 100%; min-width: 0; background: transparent; border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px; padding: .75rem; position: fixed; left: var(--site-left, max(0px, calc(50% - (var(--site-width, 1500px) / 2) + 1px))); top: var(--sidebar-top, 4rem); height: calc(100vh - var(--sidebar-top, 4rem)); max-height: calc(100vh - var(--sidebar-top, 4rem)); transition: width .2s ease; overflow: visible; z-index: 90; }
+html:not(.sb-ready) .site-sidebar,
+html:not(.sb-ready) .site-content,
+html:not(.sb-ready) .sidebar-toggle { transition: none !important; }
 /* Eingeklappt ist am Desktop eine schmale Kante; auf dem Phone wird daraus
    ein Drawer, der seitlich herausfaehrt (siehe Media Query unten). */
 @media (min-width: 721px) {
@@ -98,7 +101,7 @@ body.sidebar-drawer-open { overflow: hidden; }
    rechten Rand". Dadurch wandert es beim Ein- und Ausklappen mit und
    sitzt am Fensterrand, sobald die Sidebar zu ist und keine Breite
    mehr hat. */
-.sidebar-toggle { position: absolute; top: 50%; right: auto; left: 100%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 20px; min-height: 84px; padding: 10px 0; border: 1px solid var(--border-color, #e0d8c8); border-left: none; border-radius: 0 8px 8px 0; background: var(--accent-color, #b8860b); color: var(--on-accent, #fff); font-size: 1.2rem; line-height: 1; cursor: pointer; z-index: 95; transition: left .25s ease, background .2s; }
+.sidebar-toggle { position: absolute; top: 50%; right: auto; left: 100%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 20px; min-height: 84px; padding: 10px 0; border: 1px solid var(--border-color, #e0d8c8); border-left: none; border-radius: 0 8px 8px 0; background: var(--accent-color, #b8860b); color: var(--on-accent, #fff); font-size: 1.2rem; line-height: 1; cursor: pointer; z-index: 95; transition: left .2s ease, background .2s; }
 .sidebar-toggle-burger { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 11px; }
 .sidebar-toggle-burger > span { display: block; width: 11px; height: 2px; border-radius: 1px; background: currentColor; }
 .sidebar-toggle:hover { background: var(--accent-hover, #9a7209); }

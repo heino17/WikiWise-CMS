@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.91.6] – 2026-12-26
+
+### Behoben
+
+- **Seitliches Nachziehen des Sidebar-Griffs beim Laden behoben:** `.site-sidebar`, `.site-content` und `.sidebar-toggle` starten beim ersten Zeichnen ohne Transition (`html:not(.sb-ready)`); erst nach dem ersten Frame setzt das Layout-Skript aller vier Site-Themes die Klasse `sb-ready`, sodass das spätere Auf-/Zuklappen sanft animiert bleibt. Zudem ist `transition: left` am `.sidebar-toggle` von `0.25s` auf `0.2s` an die Sidebar-Breite angeglichen (`assets/css/site.css`, `themes/*/site/layout.php`).
+
 ## [1.91.5] – 2026-12-26
 
 ### Behoben
