@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.95.2
+- **Version:** 1.96.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -137,7 +137,7 @@ Der Installer prüft die Schreibbarkeit vorab und nennt diese Ursache im Klartex
 - **Server-Snapshots:** Anzahl, Link zur Sicherung.
 - **Benutzer:** Anzahl, Link zur Benutzerverwaltung.
 - **Postfach** (nur Admin): ungelesene Nachrichten als große Zahl, dazu Gesamtzahl und Spam-Anteil; Link „Postfach öffnen“. Die Karte erscheint, sobald das Kontaktformular aktiv ist oder Nachrichten vorliegen.
-- **Karten ordnen & merken (serverseitig):** Per Zieh-Griff (⠿) an jeder Karte lässt sich die Reihenfolge ändern; Reihenfolge, sichtbare Karten und Offen-Stand werden sofort in `data/dashboard-cards.json` pro Benutzer gespeichert – das Leeren des Browser-Speichers löscht diese Einstellungen nicht mehr. Die Datei ist von Sicherungen ausgenommen.
+- **Karten ordnen & merken (serverseitig):** Per Zieh-Griff (⠿) an jeder Karte lässt sich die Reihenfolge ändern (Maus, Finger oder Stift); Pin und Griff zeigen sich mit der Maus erst bei Hover über der Karte, auf Touch-Geräten sind sie immer sichtbar. Reihenfolge, sichtbare Karten und Offen-Stand werden sofort in `data/dashboard-cards.json` pro Benutzer gespeichert – das Leeren des Browser-Speichers löscht diese Einstellungen nicht mehr. Die Datei ist von Sicherungen ausgenommen.
 - **Karten ein-/ausblendbar:** Der Knopf „Karten“ oben rechts klappt die ganze Kartenreihe auf/zu; der Pin-Knopf (📌) an jeder Karte legt fest, ob sie im zugeklappten Zustand sichtbar bleibt oder ausgeblendet wird. Gemerkt wird das serverseitig in `data/dashboard-cards.json` pro Benutzer – ohne JS bleibt alles sichtbar.
 - **Gesamtgröße:** Summe aller Dateien im Projektordner (ohne `.git`), dazu Dateizahl sowie Anteile für Uploads, Snapshots und Update-Sicherungen (`data/updates/`); Knopf „↻ Neu messen“. Der Wert wird 10 Minuten zwischengespeichert (`data/install-size.json`) und nach Uploads, Löschungen und Snapshots verworfen – so misst das Dashboard nicht bei jedem Aufruf den ganzen Ordner. Bei unlesbaren Unterordnern erscheint „teilweise (Ordner nicht lesbar)“.
 - **Besucherstatistik** (nur Admin): Aufrufe heute als große Zahl, dazu die Summe der letzten 30 Tage; Link „Statistik öffnen“. Angemeldete Nutzer werden nicht gezählt und pro Browser-Sitzung zählt höchstens ein Aufruf, daher ändern eigene Wiederholungsbesuche die Karte kaum noch.

@@ -170,6 +170,17 @@ a { color: var(--link-color, var(--accent-color, #b8860b)); }
     opacity: .55;
 }
 .card-pin:hover { opacity: 1; }
+/* Erst bei Maus-Beruehrung zeigen: Auf Geraeten mit feinem Zeiger (Maus) bleiben
+   Pin und Griff unsichtbar, bis die Maus ueber der Karte ist, die Karte den
+   Fokus enthaelt oder gerade gezogen wird. Auf Touch-Geraeten (kein Hover)
+   bleiben beide immer sichtbar, sonst gaebe es keine sichtbare Bedienung. */
+@media (hover: hover) and (pointer: fine) {
+    .card-pin, .card-grip { opacity: 0; pointer-events: none; }
+    .card:hover .card-pin, .card:hover .card-grip,
+    .card:focus-within .card-pin, .card:focus-within .card-grip,
+    .card:focus-within .card-grip,
+    .card-wird-gezogen .card-grip { opacity: 1; pointer-events: auto; }
+}
 /* Zieh-Griff je Karte (⠿): per Drag&Drop Karten in der Reihe ordnen, sofort gespeichert. */
 .card-grip {
     position: absolute;

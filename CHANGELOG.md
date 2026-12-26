@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.96.0] – 2026-12-26
+
+### Neu
+
+- **Dashboard-Karten: Bedien-Elemente erst bei Hover, Ziehen auch per Touch:** Auf Geraeten mit Maus (hover + fine pointer) sind Pin und Zieh-Griff an jeder Karte erst sichtbar, wenn die Maus ueber der Karte ist, die Karte den Fokus enthaelt oder gerade gezogen wird. Auf Touch-Geraeten ohne Hover bleiben Pin und Griff immer sichtbar. Das Ordnen laeuft nicht mehr ueber HTML5-Drag & Drop (das kennt kein Touch), sondern ueber Pointer Events: Griff druecken, Karte bewegen und ueber der Zielkarte loslassen – funktioniert mit Maus, Finger und Stift; ein einfacher Tipp ohne Bewegung verschiebt nichts. Reihenfolge wird weiterhin sofort serverseitig gespeichert.
+
 ## [1.95.2] – 2026-12-26
 
 ### Behoben
