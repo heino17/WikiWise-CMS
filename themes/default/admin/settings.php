@@ -979,11 +979,118 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     <input type="hidden" name="file" value="<?= e($tbFile) ?>">
                     <?php $tbBuiltin = themebuilder_is_builtin($tbTheme); ?>
                     <p class="hint<?= $tbContent === null ? ' tb-missing-hint' : '' ?>"><?= e($tbTheme) ?> / <?= e($tbFile) ?><?= $tbContent === null ? ' — ' . e(t('themebuilder_new_file')) : '' ?><?= $tbBuiltin ? ' — ' . e(t('themebuilder_readonly_hint')) : '' ?></p>
-                    <textarea class="tb-editor" name="content" rows="18" spellcheck="false" placeholder="<?= e($tbContent === null ? t('themebuilder_new_file') : '') ?>"<?= $tbBuiltin ? ' readonly' : '' ?>><?= e($tbContent ?? '') ?></textarea>
+                    <div class="tb-editor-wrap">
+                        <pre class="tb-highlight" aria-hidden="true"><code></code></pre>
+                        <textarea class="tb-editor" name="content" rows="18" wrap="off" spellcheck="false" data-tb-highlight="<?= substr(strtolower($tbFile), -4) === '.css' ? 'css' : 'php' ?>" placeholder="<?= e($tbContent === null ? t('themebuilder_new_file') : '') ?>"<?= $tbBuiltin ? ' readonly' : '' ?>><?= e($tbContent ?? '') ?></textarea>
+                    </div>
                     <?php if (!$tbBuiltin): ?><p><button type="submit" class="btn-secondary"><?= e(t('themebuilder_save')) ?></button></p><?php endif; ?>
                     <p class="hint"><?= e(t('themebuilder_save_hint')) ?></p>
                 </form>
-            <?php endif; ?>
+    <script>
+    /* Theme-Werkstatt: leichtes Syntax-Highlighting als Overlay ueber dem
+       Textfeld (Textarea bleibt das Eingabefeld und schickt den Rohtext ab).
+       Nur PHP- und CSS-Dateien, keine externe Bibliothek. */
+    (function () {
+        var ta = document.querySelector('[data-tb-highlight]');
+        if (!ta) return;
+        var pre = document.querySelector('.tb-highlight code');
+        var wrap = ta.closest('.tb-editor-wrap');
+        if (!pre || !wrap) return;
+        var lang = ta.getAttribute('data-tb-highlight') === 'css' ? 'css' : 'php';
+        function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+        function span(cls, text) { return '<span class="hl-' + cls + '">' + esc(text) + '</span>'; }
+        var KEYWORDS = {};
+        ('function return if elseif else foreach as while do for echo print include include_once require require_once new class extends implements public private protected static const final abstract try catch finally throw switch case default break continue global isset empty unset list array true false null and or xor instanceof fn use namespace declare endfor endforeach endif endwhile endswitch void int string bool float mixed iterable callable self parent clone goto').split(' ').forEach(function (w) { KEYWORDS[w] = 1; });
+        function highlightPhp(code) {
+            var out = '', i = 0, inPhp = false, rest, m;
+            while (i < code.length) {
+                if (!inPhp) {
+                    var j = code.indexOf('<?', i);
+                    if (j === -1) { out += esc(code.slice(i)); break; }
+                    out += esc(code.slice(i, j));
+                    var tagEnd = j + 2;
+                    if (code.charAt(j + 2) === '=') tagEnd = j + 3;
+                    else if (code.slice(j, j + 5).toLowerCase() === '<?php') tagEnd = j + 5;
+                    out += span('tag', code.slice(j, tagEnd));
+                    i = tagEnd; inPhp = true; continue;
+                }
+                rest = code.slice(i);
+                if (rest.slice(0, 2) === '?>') { out += span('tag', '?>'); i += 2; inPhp = false; continue; }
+                m = rest.match(/^\/\/[^\n]*|^#[^\n]*|^\/\*[\s\S]*?\*\//);
+                if (m) { out += span('com', m[0]); i += m[0].length; continue; }
+                m = rest.match(/^'(?:\\.|[^'\\])*'|^"(?:\\.|[^"\\])*"/);
+                if (m) { out += span('str', m[0]); i += m[0].length; continue; }
+                m = rest.match(/^\$[A-Za-z_][A-Za-z0-9_]*/);
+                if (m) { out += span('var', m[0]); i += m[0].length; continue; }
+                m = rest.match(/^\d+(?:\.\d+)?/);
+                if (m) { out += span('num', m[0]); i += m[0].length; continue; }
+                m = rest.match(/^[A-Za-z_][A-Za-z0-9_]*/);
+                if (m) {
+                    var word = m[0];
+                    var after = rest.slice(word.length).match(/^\s*\(/);
+                    if (KEYWORDS[word]) out += span('kw', word);
+                    else if (after) out += span('fn', word);
+                    else out += esc(word);
+                    i += word.length; continue;
+                }
+                out += esc(code.charAt(i)); i++;
+            }
+            return out;
+        }
+        function highlightCss(code) {
+            var out = '', i = 0, depth = 0, rest, m;
+            while (i < code.length) {
+                rest = code.slice(i);
+                m = rest.match(/^\/\*[\s\S]*?\*\//);
+                if (m) { out += span('com', m[0]); i += m[0].length; continue; }
+                m = rest.match(/^'(?:\\.|[^'\\])*'|^"(?:\\.|[^"\\])*"/);
+                if (m) { out += span('str', m[0]); i += m[0].length; continue; }
+                m = rest.match(/^@[A-Za-z-]+/);
+                if (m) { out += span('at', m[0]); i += m[0].length; continue; }
+                m = rest.match(/^#[0-9a-fA-F]{3,8}\b/);
+                if (m && depth > 0) { out += span('num', m[0]); i += m[0].length; continue; }
+                var ch = code.charAt(i);
+                if (ch === '{') { depth++; out += esc(ch); i++; continue; }
+                if (ch === '}') { if (depth > 0) depth--; out += esc(ch); i++; continue; }
+                m = rest.match(/^-?\d+(?:\.\d+)?(?:[a-z%]+)?/i);
+                if (m && depth > 0) { out += span('num', m[0]); i += m[0].length; continue; }
+                m = rest.match(/^-{0,2}[A-Za-z_][A-Za-z0-9_-]*/);
+                if (m) {
+                    var word = m[0];
+                    var tail = rest.slice(word.length);
+                    if (depth > 0 && /^\s*:/.test(tail)) out += span('prop', word);
+                    else if (depth === 0) out += span('sel', word);
+                    else if (/^\s*\(/.test(tail)) out += span('fn', word);
+                    else if (word === 'important') out += span('kw', word);
+                    else out += esc(word);
+                    i += word.length; continue;
+                }
+                out += esc(ch); i++;
+            }
+            return out;
+        }
+        function sync() {
+            var box = pre.parentNode;
+            box.scrollTop = ta.scrollTop;
+            box.scrollLeft = ta.scrollLeft;
+        }
+        function render() {
+            var html = lang === 'css' ? highlightCss(ta.value) : highlightPhp(ta.value);
+            pre.innerHTML = html + (ta.value.slice(-1) === '\n' ? ' ' : '');
+            sync();
+        }
+        ta.addEventListener('input', render);
+        ta.addEventListener('scroll', sync);
+        ta.addEventListener('keydown', function (e) {
+            if (e.key !== 'Tab') return;
+            e.preventDefault();
+            ta.setRangeText('\t', ta.selectionStart, ta.selectionEnd, 'end');
+            render();
+        });
+        wrap.classList.add('tb-hl-on');
+        render();
+    })();
+    </script>            <?php endif; ?>
         </fieldset>
     </section>
     <script>

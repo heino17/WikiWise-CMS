@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.99.5] – 2026-12-27
+
+### Changed
+
+- **Theme Workshop editor: lightweight syntax highlighting** — PHP and CSS files are now coloured in the browser without any external library. The textarea stays the input and submits the raw text unchanged; a colour overlay underneath mirrors scrolling and text exactly. PHP: tags, keywords, strings, comments, variables, numbers, function calls. CSS: comments, strings, at-rules, selectors, properties, values, hex colours. Also: Tab now inserts a tab character, and long lines scroll horizontally instead of wrapping.
+
 ## [1.99.4] – 2026-12-27
 
 ### Changed
