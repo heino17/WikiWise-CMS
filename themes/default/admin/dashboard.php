@@ -7,8 +7,11 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
 ?>
 <h1><?= e(t('dashboard')) ?></h1>
 <p><?= e(t('welcome_admin')) ?></p>
-<div class="cards">
-    <div class="card card-status <?= $isOffline ? 'is-offline' : 'is-online' ?>">
+<div class="cards-head">
+    <button type="button" class="cards-toggle" data-cards-toggle aria-expanded="true" aria-controls="dashboard-cards">▾ <?= e(t('dashboard_cards_toggle')) ?></button>
+</div>
+<div class="cards" id="dashboard-cards" data-dashboard-cards>
+    <div class="card card-status <?= $isOffline ? 'is-offline' : 'is-online' ?>" data-card-id="status"><button type="button" class="card-pin" data-card-pin="status" aria-pressed="true" title="<?= e(t('dashboard_card_pin_hint')) ?>" aria-label="<?= e(t('dashboard_card_pin_label')) ?>">📌</button>
         <div class="card-num card-status-text"><?= e($isOffline ? t('status_offline') : t('status_online')) ?></div>
         <div class="card-label"><?= e(t('site_status')) ?></div>
         <?php if ($isAdmin): ?>
@@ -16,20 +19,20 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
         <?php endif; ?>
     </div>
 
-    <div class="card">
+    <div class="card" data-card-id="home"><button type="button" class="card-pin" data-card-pin="home" aria-pressed="true" title="<?= e(t('dashboard_card_pin_hint')) ?>" aria-label="<?= e(t('dashboard_card_pin_label')) ?>">📌</button>
         <div class="card-num card-text" title="<?= e($homeTitle) ?>"><?= e($homeTitle) ?></div>
         <div class="card-label"><?= e(t('current_home')) ?></div>
         <div class="card-meta">/<?= e($homeSlug) ?></div>
         <a href="<?= e(url('/')) ?>"><?= e(t('view_site')) ?></a>
     </div>
 
-    <div class="card">
+    <div class="card" data-card-id="pages"><button type="button" class="card-pin" data-card-pin="pages" aria-pressed="true" title="<?= e(t('dashboard_card_pin_hint')) ?>" aria-label="<?= e(t('dashboard_card_pin_label')) ?>">📌</button>
         <div class="card-num"><?= (int)($page_count ?? 0) ?></div>
         <div class="card-label"><?= e(t('page_count')) ?></div>
         <a href="<?= e(url('admin/pages')) ?>"><?= e(t('manage')) ?></a>
     </div>
 
-    <div class="card">
+    <div class="card" data-card-id="menus"><button type="button" class="card-pin" data-card-pin="menus" aria-pressed="true" title="<?= e(t('dashboard_card_pin_hint')) ?>" aria-label="<?= e(t('dashboard_card_pin_label')) ?>">📌</button>
         <div class="card-num"><?= (int)($menu_total ?? 0) ?></div>
         <div class="card-label"><?= e(t('menu_entries')) ?></div>
         <?php if ($menuByLang): ?>
@@ -48,7 +51,7 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
         <?php endif; ?>
     </div>
 
-    <div class="card">
+    <div class="card" data-card-id="uploads"><button type="button" class="card-pin" data-card-pin="uploads" aria-pressed="true" title="<?= e(t('dashboard_card_pin_hint')) ?>" aria-label="<?= e(t('dashboard_card_pin_label')) ?>">📌</button>
         <div class="card-num"><?= (int)($upload_count ?? 0) ?></div>
         <div class="card-label"><?= e(t('upload_files_count')) ?></div>
         <?php if ($isAdmin): ?>
@@ -56,7 +59,7 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
         <?php endif; ?>
     </div>
 
-    <div class="card">
+    <div class="card" data-card-id="snapshots"><button type="button" class="card-pin" data-card-pin="snapshots" aria-pressed="true" title="<?= e(t('dashboard_card_pin_hint')) ?>" aria-label="<?= e(t('dashboard_card_pin_label')) ?>">📌</button>
         <div class="card-num"><?= (int)($snapshot_count ?? 0) ?></div>
         <div class="card-label"><?= e(t('snapshots_count')) ?></div>
         <?php if ($isAdmin): ?>
@@ -64,7 +67,7 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
         <?php endif; ?>
     </div>
 
-    <div class="card">
+    <div class="card" data-card-id="users"><button type="button" class="card-pin" data-card-pin="users" aria-pressed="true" title="<?= e(t('dashboard_card_pin_hint')) ?>" aria-label="<?= e(t('dashboard_card_pin_label')) ?>">📌</button>
         <div class="card-num"><?= (int)($user_count ?? 0) ?></div>
         <div class="card-label"><?= e(t('user_count')) ?></div>
         <?php if ($isAdmin): ?>
@@ -80,7 +83,7 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
     $msgSpam = (int)($message_spam ?? 0);
     ?>
     <?php if ($isAdmin && ($msgTotal > 0 || !empty($contact_enabled))): ?>
-        <div class="card card-messages<?= $msgUnread > 0 ? ' has-unread' : '' ?>">
+        <div class="card card-messages<?= $msgUnread > 0 ? ' has-unread' : '' ?>" data-card-id="messages"><button type="button" class="card-pin" data-card-pin="messages" aria-pressed="true" title="<?= e(t('dashboard_card_pin_hint')) ?>" aria-label="<?= e(t('dashboard_card_pin_label')) ?>">📌</button>
             <div class="card-num"><?= $msgUnread ?></div>
             <div class="card-label"><?= e(t('messages_unread')) ?></div>
             <div class="card-meta"><?= e(sprintf(t('messages_card_meta'), $msgTotal)) ?><?php if ($msgSpam > 0): ?> · <?= e(sprintf(t('messages_card_spam'), $msgSpam)) ?><?php endif; ?></div>
@@ -98,7 +101,7 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
     $sizeSnapshots = (int)($size['snapshotsBytes'] ?? 0);
     $sizeUpdates = (int)($size['updatesBytes'] ?? 0);
     ?>
-    <div class="card card-size">
+    <div class="card card-size" data-card-id="size"><button type="button" class="card-pin" data-card-pin="size" aria-pressed="true" title="<?= e(t('dashboard_card_pin_hint')) ?>" aria-label="<?= e(t('dashboard_card_pin_label')) ?>">📌</button>
         <div class="card-num" title="<?= e(number_format($sizeBytes, 0, ',', '.')) ?> Bytes"><?= e(format_bytes($sizeBytes)) ?></div>
         <div class="card-label"><?= e(t('install_size')) ?></div>
         <div class="card-meta"><?= e(sprintf(t('install_size_files'), $sizeFiles)) ?></div>
@@ -114,7 +117,7 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
     </div>
 
     <?php if ($isAdmin): ?>
-        <div class="card card-stats">
+        <div class="card card-stats" data-card-id="stats"><button type="button" class="card-pin" data-card-pin="stats" aria-pressed="true" title="<?= e(t('dashboard_card_pin_hint')) ?>" aria-label="<?= e(t('dashboard_card_pin_label')) ?>">📌</button>
             <div class="card-num"><?= (int)($stats_today ?? 0) ?></div>
             <div class="card-label"><?= e(t('stats_views_today')) ?></div>
             <div class="card-meta"><?= e(sprintf(t('stats_dashboard_meta'), (int)($stats_30d ?? 0))) ?></div>
@@ -132,7 +135,7 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
     $secAlarm = $secFails > 0 || $secBlocked > 0;
     ?>
     <?php if ($sec !== null): ?>
-        <div class="card card-security<?= $secAlarm ? ' has-fails' : '' ?>">
+        <div class="card card-security<?= $secAlarm ? ' has-fails' : '' ?>" data-card-id="security"><button type="button" class="card-pin" data-card-pin="security" aria-pressed="true" title="<?= e(t('dashboard_card_pin_hint')) ?>" aria-label="<?= e(t('dashboard_card_pin_label')) ?>">📌</button>
             <div class="card-num"><?= $secFails ?></div>
             <div class="card-label"><?= e(t('security_fails_24h')) ?></div>
             <div class="card-meta">
@@ -240,3 +243,54 @@ $menuByLang = is_array($menu_by_lang ?? null) ? $menu_by_lang : [];
     </dl>
 </section>
 <?php endif; ?>
+
+<script>
+(function () {
+    var wrap = document.querySelector('[data-dashboard-cards]');
+    var toggle = document.querySelector('[data-cards-toggle]');
+    if (!wrap || !toggle) return;
+    var KEY_OPEN = 'ww_dashboard_cards_open';
+    var KEY_PINNED = 'ww_dashboard_cards_pinned';
+    var pinned = null;
+    try { pinned = JSON.parse(window.localStorage.getItem(KEY_PINNED) || 'null'); } catch (e) {}
+    if (!Array.isArray(pinned)) pinned = null;
+    var collapsed = false;
+    try { collapsed = window.localStorage.getItem(KEY_OPEN) === '0'; } catch (e) {}
+    function save() {
+        try { window.localStorage.setItem(KEY_OPEN, collapsed ? '0' : '1'); } catch (e) {}
+        var ids = [];
+        wrap.querySelectorAll('[data-card-id]').forEach(function (card) {
+            var btn = card.querySelector('[data-card-pin]');
+            if (btn && btn.getAttribute('aria-pressed') === 'true') ids.push(card.getAttribute('data-card-id'));
+        });
+        try { window.localStorage.setItem(KEY_PINNED, JSON.stringify(ids)); } catch (e) {}
+    }
+    function apply() {
+        wrap.querySelectorAll('[data-card-id]').forEach(function (card) {
+            var btn = card.querySelector('[data-card-pin]');
+            if (btn && pinned && pinned.indexOf(card.getAttribute('data-card-id')) === -1) {
+                btn.setAttribute('aria-pressed', 'false');
+            }
+            var keep = !btn || btn.getAttribute('aria-pressed') === 'true';
+            card.hidden = collapsed && !keep;
+        });
+        toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        toggle.textContent = (collapsed ? '▸ ' : '▾ ') + toggle.getAttribute('data-label');
+    }
+    toggle.setAttribute('data-label', toggle.textContent.replace(/^[▾▸]\s*/, ''));
+    wrap.querySelectorAll('[data-card-pin]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var on = btn.getAttribute('aria-pressed') === 'true';
+            btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+            save();
+            apply();
+        });
+    });
+    toggle.addEventListener('click', function () {
+        collapsed = !collapsed;
+        save();
+        apply();
+    });
+    apply();
+})();
+</script>

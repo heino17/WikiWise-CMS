@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.94.0] – 2026-12-26
+
+### Neu
+
+- **Dashboard-Karten ein- und ausblendbar:** Ein Knopf oben rechts über der Kartenreihe klappt die ganze Reihe auf/zu. Jeder Karte hat zudem einen kleinen Pin-Knopf (📌): Angeknipste Karten bleiben auch bei zugeklappter Reihe sichtbar, abgeknipste werden ausgeblendet. Der Zustand (Reihe offen/zu und welche Karten angeknipst sind) wird im Browser gespeichert (`localStorage`); ohne JS bleibt alles sichtbar. Keine Alarm-Sonderregel und keine Mini-Ansicht – die Entscheidung liegt bewusst beim Nutzer (`themes/default/admin/dashboard.php`, `assets/css/admin.css`, alle 8 Sprachdateien).
+
 ## [1.93.0] – 2026-12-26
 
 ### Neu

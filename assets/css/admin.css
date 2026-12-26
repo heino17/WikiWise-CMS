@@ -141,6 +141,37 @@ a { color: var(--link-color, var(--accent-color, #b8860b)); }
 .auth-box fieldset { border: 1px solid var(--border-color, #d9cbb4); border-radius: 8px; padding: .65rem 1rem .9rem; margin: 1.25rem 0 .5rem; }
 .auth-box legend { padding: 0 .4rem; font-weight: 600; }
 .auth-box fieldset .hint { margin: .1rem 0 .6rem; }
+.cards-head { display: flex; justify-content: flex-end; margin-top: .5rem; }
+.cards-toggle {
+    padding: .3rem .7rem;
+    border: 1px solid var(--border-color, #e0d8c8);
+    border-radius: 999px;
+    background: var(--bg-secondary, #fff);
+    color: var(--text-secondary, #6b5744);
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+}
+.cards-toggle:hover { color: var(--accent-color, #b8860b); }
+.cards-toggle:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
+/* Pin-Knopf je Dashboard-Karte: oben rechts, klein und dezent. Angeknipst
+   (aria-pressed=true) bleibt die Karte auch im zugeklappten Zustand sichtbar. */
+.card-pin {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    padding: .1rem .3rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    font-size: .85rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: .55;
+}
+.card-pin:hover { opacity: 1; }
+.card-pin[aria-pressed="false"] { opacity: .25; filter: grayscale(1); }
+.card-pin:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; opacity: 1; }
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
@@ -148,6 +179,7 @@ a { color: var(--link-color, var(--accent-color, #b8860b)); }
     margin: 1rem 0 1.25rem;
 }
 .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     background: var(--bg-secondary, #fff);
