@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.98.1] – 2026-12-26
+
+### Changed
+
+- **Theme Workshop: “New theme” and “Edit file” boxes now use the full width** instead of the narrow settings-box width (max-width removed for the workshop boxes); the “New theme” legend stays on one line.
+
 ## [1.98.0] – 2026-12-26
 
 ### Changed
