@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.99.8] – 2026-12-27
+
+### Fixed
+
+- **Theme Workshop editor: width no longer traps itself small** — remembering a shrunk width made the wrapper shrink with the textarea, so the editor could be dragged narrower but never wider again. Now only the height is remembered (`ww-tb-editor-height`, old `ww-tb-editor-size` is cleaned up) and the editor always uses full width (`resize: vertical`). Height behaviour unchanged.
+
 ## [1.99.7] – 2026-12-27
 
 ### Changed

@@ -997,22 +997,23 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         var wrap = ta.closest('.tb-editor-wrap');
         if (!pre || !wrap) return;
         var lang = ta.getAttribute('data-tb-highlight') === 'css' ? 'css' : 'php';
-        /* Hoehe merken (localStorage): einmal gezogen, bleibt sie - auch nach
-           Speichern, Seitenwechsel und Browser-Neustart. */
-        var sizeKey = 'ww-tb-editor-size';
+        /* Nur die Hoehe merken (localStorage): einmal gezogen, bleibt sie - auch
+           nach Speichern, Seitenwechsel und Browser-Neustart. Die Breite bleibt
+           immer volle Breite (resize: vertical) - eine gespeicherte kleine
+           Breite wuerde sich sonst selbst einklemmen und kein Wachsen mehr erlauben. */
+        var sizeKey = 'ww-tb-editor-height';
         var restoredSize = false;
         try {
-            var savedSize = JSON.parse(localStorage.getItem(sizeKey) || 'null');
-            if (savedSize && savedSize.h >= 120) { ta.style.height = savedSize.h + 'px'; restoredSize = true; }
-            if (savedSize && savedSize.w) { ta.style.width = savedSize.w + 'px'; }
+            localStorage.removeItem('ww-tb-editor-size');
+            var savedH = parseInt(localStorage.getItem(sizeKey) || '', 10);
+            if (savedH >= 120) { ta.style.height = savedH + 'px'; restoredSize = true; }
         } catch (e) {}
         function syncWrap() {
             if (ta.offsetHeight > 0) wrap.style.height = ta.offsetHeight + 'px';
-            if (ta.offsetWidth > 0) wrap.style.width = ta.offsetWidth + 'px';
         }
         function saveSize() {
             syncWrap();
-            if (ta.offsetHeight > 0) { try { localStorage.setItem(sizeKey, JSON.stringify({ h: Math.round(ta.offsetHeight), w: Math.round(ta.offsetWidth) })); } catch (e) {} }
+            if (ta.offsetHeight > 0) { try { localStorage.setItem(sizeKey, String(Math.round(ta.offsetHeight))); } catch (e) {} }
         }
         if (typeof ResizeObserver !== 'undefined') {
             var sizeObserver = new ResizeObserver(function () { syncWrap(); if (restoredSize) { restoredSize = false; return; } saveSize(); });
