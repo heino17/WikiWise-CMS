@@ -13,6 +13,15 @@ Server ist ein Dateikopiervorgang.
 
 **Version:** 1.91.3 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
+## 🖼️ Screenshots
+
+| Hell (Deutsch) | Dunkel (Englisch) |
+| --- | --- |
+| ![Frontend hell (Deutsch)](docs/screenshots/Frontend_DE_light.jpg) | ![Frontend dunkel (Englisch)](docs/screenshots/Frontend_EN_dark.jpg) |
+| ![Dashboard hell (Deutsch)](docs/screenshots/Dashboard_DE_light.jpg) | ![Dashboard dunkel (Englisch)](docs/screenshots/Dashboard_EN_dark.jpg) |
+
+![Bildergalerie im Dunkel-Modus](docs/screenshots/A_Gallery_EN_dark.jpg)
+
 ## ✨ Was WikiWise kann
 
 ### ✍️ Inhalte pflegen

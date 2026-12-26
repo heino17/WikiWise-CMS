@@ -11,6 +11,15 @@ is therefore a complete backup, and moving to another server is just a file copy
 
 **Version:** 1.91.3 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
+## 🖼️ Screenshots
+
+| Light (German) | Dark (English) |
+| --- | --- |
+| ![Frontend light (German)](docs/screenshots/Frontend_DE_light.jpg) | ![Frontend dark (English)](docs/screenshots/Frontend_EN_dark.jpg) |
+| ![Dashboard light (German)](docs/screenshots/Dashboard_DE_light.jpg) | ![Dashboard dark (English)](docs/screenshots/Dashboard_EN_dark.jpg) |
+
+![Image gallery in dark mode](docs/screenshots/A_Gallery_EN_dark.jpg)
+
 ## ✨ What WikiWise can do
 
 ### ✍️ Managing content
