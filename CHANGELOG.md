@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.96.3] – 2026-12-26
+
+### Behoben
+
+- **Selbst-Update kaputt (500 auf /admin/update/run):** Die Kopfzeile von handle_admin_update_run() in app/router.php fehlte seit v1.93.0 (beim Einfuegen von handle_admin_update_backup_delete() versehentlich mit ersetzt), sodass der Router eine undefinierte Funktion aufrief. Der Update-Knopf ist damit seit 1.93.0 funktionslos gewesen; die Funktion ist jetzt wieder vorhanden. Lokal per POST auf /admin/update/run verifiziert (kein 500 mehr, saubere Rueckleitung auf /admin/update).
+
 ## [1.96.2] – 2026-12-26
 
 ### Geaendert

@@ -3339,6 +3339,7 @@ function handle_admin_update_backup_delete(): void
 }
 
 /** Neueste Version herunterladen und die Programmdateien ersetzen. */
+function handle_admin_update_run(): void
 {
     require_role('admin');
     if (!is_post()) {
