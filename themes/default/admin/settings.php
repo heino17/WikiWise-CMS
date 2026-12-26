@@ -911,29 +911,30 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 <?php foreach ($tbThemes as $tb): ?>
                     <li class="themebuilder-card<?= $tb['active'] ? ' is-active' : '' ?>">
                         <div class="tb-card-head">
-                            <strong class="tb-card-name"><?= e($tb['name']) ?></strong>
-                            <?php if ($tb['active']): ?><span class="hint">(<?= e(t('themebuilder_active')) ?>)</span><?php endif; ?>
-                            <?php if ($tb['builtin']): ?><span class="hint">· <?= e(t('themebuilder_builtin')) ?></span><?php endif; ?>
-                            <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-card-activate">
-                                <?= csrf_field() ?><input type="hidden" name="action" value="activate"><input type="hidden" name="name" value="<?= e($tb['name']) ?>">
-                                <label class="switch switch-sm" title="<?= e($tb['active'] ? t('themebuilder_active') : t('themebuilder_activate')) ?>">
-                                    <input type="checkbox" onchange="this.form.submit()"<?= $tb['active'] ? ' checked disabled' : '' ?>>
-                                    <span class="slider"></span>
-                                </label>
-                            </form>
+                            <span class="tb-card-title">
+                                <strong class="tb-card-name"><?= e($tb['name']) ?></strong>
+                                <?php if ($tb['active'] || $tb['builtin']): ?><span class="hint tb-card-meta"><?php if ($tb['active']): ?>(<?= e(t('themebuilder_active')) ?>)<?php endif; ?><?= $tb['active'] && $tb['builtin'] ? ' ' : '' ?><?= $tb['builtin'] ? '· ' . e(t('themebuilder_builtin')) : '' ?></span><?php endif; ?>
+                            </span>
+                            <span class="tb-card-controls">
+                                <?php if (!$tb['builtin'] && !$tb['active']): ?>
+                                <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-card-delete" onsubmit="return confirm(<?= e(json_encode(t('themebuilder_delete_confirm') . ' ' . $tb['name'])) ?>)">
+                                    <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="name" value="<?= e($tb['name']) ?>">
+                                    <button type="submit" class="tb-delete-btn" title="<?= e(t('themebuilder_delete')) ?>" aria-label="<?= e(t('themebuilder_delete')) ?>">🗑️</button>
+                                </form>
+                                <?php endif; ?>
+                                <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-card-activate">
+                                    <?= csrf_field() ?><input type="hidden" name="action" value="activate"><input type="hidden" name="name" value="<?= e($tb['name']) ?>">
+                                    <label class="switch switch-sm" title="<?= e($tb['active'] ? t('themebuilder_active') : t('themebuilder_activate')) ?>">
+                                        <input type="checkbox" onchange="this.form.submit()"<?= $tb['active'] ? ' checked disabled' : '' ?>>
+                                        <span class="slider"></span>
+                                    </label>
+                                </form>
+                            </span>
                         </div>
                         <span class="hint tb-card-files">
                             <?php $tbTagKey = 'themebuilder_tag_' . $tb['name']; $tbTag = t($tbTagKey); ?>
                             <?= e($tbTag !== $tbTagKey ? $tbTag : t('themebuilder_tag_custom')) ?>
                         </span>
-                        <?php if (!$tb['builtin'] && !$tb['active']): ?>
-                        <span class="themebuilder-actions tb-card-actions">
-                                <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline" onsubmit="return confirm(<?= e(json_encode(t('themebuilder_delete_confirm') . ' ' . $tb['name'])) ?>)">
-                                    <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="name" value="<?= e($tb['name']) ?>">
-                                    <button type="submit" class="btn-secondary"><?= e(t('themebuilder_delete')) ?></button>
-                                </form>
-                        </span>
-                        <?php endif; ?>
                     </li>
                 <?php endforeach; ?>
             </ul>

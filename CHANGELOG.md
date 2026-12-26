@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.99.4] – 2026-12-27
+
+### Changed
+
+- **Theme Workshop cards: tidy top row, trash button instead of the fat delete row** — the own-theme card no longer gets a full-height bottom delete row that stretched the whole card row. Delete is now a small 🗑️ button at the top-right, directly left of the activate switch (with tooltip/aria-label and the usual confirmation), and cards are no longer stretched to equal height: each card ends directly under its tagline. The name + “(active) · bundled” labels stay on one line.
+
 ## [1.99.3] – 2026-12-26
 
 ### Changed
