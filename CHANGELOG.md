@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.91.5] – 2026-12-26
+
+### Behoben
+
+- **Sidebar springt beim Laden nicht mehr:** Die feste Seitenleiste (`.site-sidebar`, `position: fixed`) hing bis zum ersten JS-Durchlauf am CSS-Fallback `--sidebar-top: 4rem` und sprang erst dann auf die gemessene Header-Unterkante. Ein kleines Inline-Skript direkt nach `</header>` setzt `--sidebar-top` (und `--site-left/right`) jetzt vor dem Rendern des Layout-Blocks; die laufende Neuberechnung bei Scroll/Resize/Umbruch bleibt erhalten (`themes/default|docs|editorial|minimal/site/layout.php`).
+
 ## [1.91.4] – 2026-12-26
 
 ### Behoben

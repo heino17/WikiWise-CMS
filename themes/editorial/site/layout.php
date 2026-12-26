@@ -282,6 +282,27 @@ $bodyStyle .= '; --site-width: ' . $siteWidth . 'px';
             <?php endif; ?>
         </div>
     </header>
+    <script>
+    (function () {
+        var h = document.querySelector('.site-header');
+        if (!h) return;
+        var root = document.documentElement;
+        root.style.setProperty('--sidebar-top', Math.max(0, Math.round(h.getBoundingClientRect().bottom)) + 'px');
+        var shell = document.querySelector('.site-shell');
+        if (shell) {
+            var narrow = false;
+            try { narrow = window.matchMedia('(max-width: 720px)').matches; } catch (e) {}
+            var rect = shell.getBoundingClientRect();
+            if (narrow) {
+                root.style.setProperty('--site-left', '0px');
+                root.style.setProperty('--site-right', '0px');
+            } else {
+                root.style.setProperty('--site-left', Math.max(0, Math.round(rect.left) + 1) + 'px');
+                root.style.setProperty('--site-right', Math.max(0, Math.round(document.documentElement.clientWidth - rect.right) + 1) + 'px');
+            }
+        }
+    })();
+    </script>
     <div class="site-layout">
         <?php $activeSlug = (isset($page) && is_array($page)) ? (string)($page['slug'] ?? '') : ''; ?>
         <?php if ($sidebarShown): ?>
@@ -507,6 +528,9 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
     // Sidebar unter dem Header halten. Die Hoehe wird gemessen, weil der
     // Header je nach Menue umbrechen kann; ist er nicht sticky, wandert die
     // Sidebar beim Scrollen nach oben, sobald der Header aus dem Bild ist.
+    // Die Startposition wurde schon vor dem Layout-Block gesetzt (siehe
+    // Inline-Skript direkt nach </header>), damit die Sidebar beim ersten
+    // Zeichnen nicht von 4rem zur echten Position springt.
     var header = document.querySelector('.site-header');
     if (sidebar && header) {
         var rootStyle = document.documentElement.style;
@@ -527,8 +551,8 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
                 }
             }
         };
-        syncSidebarTop();
         window.addEventListener('load', syncSidebarTop);
+        window.addEventListener('pageshow', syncSidebarTop);
         window.addEventListener('scroll', syncSidebarTop, { passive: true });
         window.addEventListener('resize', syncSidebarTop);
         if (typeof ResizeObserver === 'function') {
