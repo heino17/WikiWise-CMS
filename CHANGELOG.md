@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.91.7] – 2026-12-26
+
+### Behoben
+
+- **Seitlicher Sidebar-Sprung ab Fensterbreite > `site_width` behoben:** Die horizontale Position von `.site-sidebar` wird nicht mehr per JavaScript (`--site-left`/`--site-right`) vor dem Erscheinen der Scrollleiste gemessen, sondern direkt in CSS über `max(1px, calc(50% - (var(--site-width, 1500px) / 2) + 1px))` an `.site-shell` gekoppelt (`assets/css/site.css`, `themes/docs/style.css`, `themes/editorial/style.css`, `themes/*/site/layout.php`). Im Theme `editorial` ist zudem `transition: right` am `.sidebar-toggle` von `0.25s` auf `0.2s` angeglichen.
+
 ## [1.91.6] – 2026-12-26
 
 ### Behoben

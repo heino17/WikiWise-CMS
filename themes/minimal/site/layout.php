@@ -286,21 +286,7 @@ $bodyStyle .= '; --site-width: ' . $siteWidth . 'px';
     (function () {
         var h = document.querySelector('.site-header');
         if (!h) return;
-        var root = document.documentElement;
-        root.style.setProperty('--sidebar-top', Math.max(0, Math.round(h.getBoundingClientRect().bottom)) + 'px');
-        var shell = document.querySelector('.site-shell');
-        if (shell) {
-            var narrow = false;
-            try { narrow = window.matchMedia('(max-width: 720px)').matches; } catch (e) {}
-            var rect = shell.getBoundingClientRect();
-            if (narrow) {
-                root.style.setProperty('--site-left', '0px');
-                root.style.setProperty('--site-right', '0px');
-            } else {
-                root.style.setProperty('--site-left', Math.max(0, Math.round(rect.left) + 1) + 'px');
-                root.style.setProperty('--site-right', Math.max(0, Math.round(document.documentElement.clientWidth - rect.right) + 1) + 'px');
-            }
-        }
+        document.documentElement.style.setProperty('--sidebar-top', Math.max(0, Math.round(h.getBoundingClientRect().bottom)) + 'px');
     })();
     </script>
     <div class="site-layout">
@@ -559,22 +545,9 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
     var header = document.querySelector('.site-header');
     if (sidebar && header) {
         var rootStyle = document.documentElement.style;
-        var shell = document.querySelector('.site-shell');
         var syncSidebarTop = function () {
             var top = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
             rootStyle.setProperty('--sidebar-top', top + 'px');
-            if (shell) {
-                var rect = shell.getBoundingClientRect();
-                if (narrowMq.matches) {
-                    rootStyle.setProperty('--site-left', '0px');
-                    rootStyle.setProperty('--site-right', '0px');
-                } else {
-                    var left = Math.max(0, Math.round(rect.left) + 1);
-                    var right = Math.max(0, Math.round(document.documentElement.clientWidth - rect.right) + 1);
-                    rootStyle.setProperty('--site-left', left + 'px');
-                    rootStyle.setProperty('--site-right', right + 'px');
-                }
-            }
         };
         window.addEventListener('load', syncSidebarTop);
         window.addEventListener('pageshow', syncSidebarTop);
@@ -582,7 +555,6 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
         window.addEventListener('resize', syncSidebarTop);
         if (typeof ResizeObserver === 'function') {
             new ResizeObserver(syncSidebarTop).observe(header);
-            if (shell) new ResizeObserver(syncSidebarTop).observe(shell);
         }
         // Uebergaenge erst nach dem ersten Zeichnen aktivieren, damit
         // Seitenleiste und Griff beim Laden nicht seitlich nachziehen.
