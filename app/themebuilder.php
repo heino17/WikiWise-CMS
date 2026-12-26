@@ -141,7 +141,12 @@ function themebuilder_save_file(string $theme, string $rel, string $content, ?st
         return false;
     }
     if (substr($rel, -4) === '.php') {
-        [$ok, $msg] = themebuilder_lint_php($path);
+        try {
+            [$ok, $msg] = themebuilder_lint_php($path);
+        } catch (Throwable $e) {
+            $ok = false;
+            $msg = $e->getMessage();
+        }
         if (!$ok) {
             if (is_string($old)) {
                 @file_put_contents($path, $old, LOCK_EX);
