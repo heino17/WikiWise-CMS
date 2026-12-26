@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.96.1] – 2026-12-26
+
+### Behoben
+
+- **Sortieren per Griff ging nicht:** Das Pointer-Event-Ziehen (v1.96.0) verschob die gezogene Karte bereits waehrend der Bewegung im DOM; dadurch ging die Pointer-Erfassung am Griff verloren und der Zug brach ab (besonders auf Touch-Geraeten). Jetzt bleibt die Karte waehrend des Ziehens an Ort und Stelle, nur die Zielkarte zeigt die Drop-Markierung, und die Karte wird erst beim Loslassen an der Zielstelle eingesetzt und sofort gespeichert.
+
 ## [1.96.0] – 2026-12-26
 
 ### Neu

@@ -291,30 +291,33 @@ foreach ($wwCards as $wwHtml) { echo $wwHtml; }
     wrap.querySelectorAll('[data-card-pin]').forEach(function (btn) { btn.addEventListener('click', function () { var on = btn.getAttribute('aria-pressed') === 'true'; btn.setAttribute('aria-pressed', on ? 'false' : 'true'); persist(); apply(); }); });
     toggle.addEventListener('click', function () { collapsed = !collapsed; persist(); apply(); });
     // Ziehen per Pointer Events (Maus, Finger, Stift): HTML5-Drag & Drop kennt
-    // kein Touch. Grip druecken, Karte bewegen, ueber Zielkarte loslassen.
-    // Das Ziehen wird erst nach einer kleinen Bewegung aktiv, damit ein
-    // einfacher Tipp auf den Griff nichts verschiebt.
-    var dragCard = null, dragPointer = null, startX = 0, startY = 0, dragging = false;
+    // kein Touch. Wichtig: Die gezogene Karte bleibt, wo sie ist, und wird erst
+    // beim Loslassen an der Zielstelle eingesetzt. Wer sie schon waehrend des
+    // Ziehens im DOM verschiebt, verliert auf vielen Geraeten die Pointer-
+    // Erfassung (grip.setPointerCapture) und der Zug bricht ab.
+    var dragCard = null, dragPointer = null, startX = 0, startY = 0, dragging = false, dropTarget = null, dropAfter = false;
     function cardAt(x, y) {
         var els = document.elementsFromPoint(x, y);
         for (var i = 0; i < els.length; i++) {
             var c = els[i].closest ? els[i].closest('[data-card-id]') : null;
-            if (c && c !== dragCard) return c;
+            if (c && c !== dragCard && !c.hidden) return c;
         }
         return null;
     }
-    function moveDragCardTo(target, x, y) {
-        if (!target) return;
-        var rect = target.getBoundingClientRect();
-        var after = (x - rect.left) > rect.width / 2;
-        if (after) wrap.insertBefore(dragCard, target.nextSibling); else wrap.insertBefore(dragCard, target);
-    }
     function clearDropHints() { wrap.querySelectorAll('.card-drop-hint').forEach(function (c) { c.classList.remove('card-drop-hint'); }); }
+    function placeDragCard() {
+        if (!dragCard || !dropTarget) return;
+        if (dropAfter) wrap.insertBefore(dragCard, dropTarget.nextSibling); else wrap.insertBefore(dragCard, dropTarget);
+    }
     function endDrag(save) {
-        if (dragCard) dragCard.classList.remove('card-wird-gezogen');
+        if (dragCard) {
+            if (save) placeDragCard();
+            dragCard.classList.remove('card-wird-gezogen');
+        }
         clearDropHints();
-        if (dragPointer !== null && dragCard) { try { wrap.releasePointerCapture(dragPointer); } catch (e) {} }
-        dragCard = null; dragPointer = null; dragging = false;
+        var gripEl = dragCard ? dragCard.querySelector('[data-card-grip]') : null;
+        if (dragPointer !== null && gripEl) { try { gripEl.releasePointerCapture(dragPointer); } catch (e) {} }
+        dragCard = null; dragPointer = null; dragging = false; dropTarget = null; dropAfter = false;
         if (save) { persist(); apply(); }
     }
     wrap.querySelectorAll('[data-card-grip]').forEach(function (grip) {
@@ -323,16 +326,23 @@ foreach ($wwCards as $wwHtml) { echo $wwHtml; }
             dragCard = grip.closest('[data-card-id]');
             dragPointer = ev.pointerId;
             startX = ev.clientX; startY = ev.clientY; dragging = false;
-            try { grip.setPointerCapture(ev.pointerId); } catch (e) {}
+            dropTarget = null; dropAfter = false;
+            grip.setPointerCapture(ev.pointerId);
             ev.preventDefault();
         });
         grip.addEventListener('pointermove', function (ev) {
             if (!dragCard || ev.pointerId !== dragPointer) return;
             if (!dragging && Math.hypot(ev.clientX - startX, ev.clientY - startY) < 6) return;
             if (!dragging) { dragging = true; dragCard.classList.add('card-wird-gezogen'); }
+            try { grip.setPointerCapture(ev.pointerId); } catch (e) {}
             clearDropHints();
-            var target = cardAt(ev.clientX, ev.clientY);
-            if (target) { moveDragCardTo(target, ev.clientX, ev.clientY); target.classList.add('card-drop-hint'); }
+            dropTarget = cardAt(ev.clientX, ev.clientY);
+            dropAfter = false;
+            if (dropTarget) {
+                var rect = dropTarget.getBoundingClientRect();
+                dropAfter = (ev.clientX - rect.left) > rect.width / 2;
+                dropTarget.classList.add('card-drop-hint');
+            }
         });
         grip.addEventListener('pointerup', function (ev) {
             if (ev.pointerId !== dragPointer) return;
