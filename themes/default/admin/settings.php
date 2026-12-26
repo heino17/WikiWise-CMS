@@ -940,12 +940,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
 
 
         <fieldset class="settings-extras-box settings-themebuilder-box">
-            <legend><?= e(t('themebuilder_new_legend')) ?></legend>
-            <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline">
-                <?= csrf_field() ?><input type="hidden" name="action" value="create">
-                <label><?= e(t('themebuilder_name')) ?> <input type="text" name="name" required maxlength="40" pattern="[a-z0-9][a-z0-9-]*" placeholder="mein-theme"></label>
-                <button type="submit" class="btn-secondary"><?= e(t('themebuilder_create')) ?></button>
-            </form>
+            <legend><?= e(t('themebuilder_copy_legend')) ?></legend>
+            <p class="hint tb-copy-hint"><?= e(t('themebuilder_copy_hint')) ?></p>
             <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline">
                 <?= csrf_field() ?><input type="hidden" name="action" value="copy">
                 <label><?= e(t('themebuilder_from')) ?>
@@ -979,9 +975,10 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     <input type="hidden" name="action" value="save">
                     <input type="hidden" name="theme" value="<?= e($tbTheme) ?>">
                     <input type="hidden" name="file" value="<?= e($tbFile) ?>">
-                    <p class="hint<?= $tbContent === null ? ' tb-missing-hint' : '' ?>"><?= e($tbTheme) ?> / <?= e($tbFile) ?><?= $tbContent === null ? ' — ' . e(t('themebuilder_new_file')) : '' ?></p>
-                    <textarea class="tb-editor" name="content" rows="18" spellcheck="false" placeholder="<?= e($tbContent === null ? t('themebuilder_new_file') : '') ?>"><?= e($tbContent ?? '') ?></textarea>
-                    <p><button type="submit" class="btn-secondary"><?= e(t('themebuilder_save')) ?></button></p>
+                    <?php $tbBuiltin = themebuilder_is_builtin($tbTheme); ?>
+                    <p class="hint<?= $tbContent === null ? ' tb-missing-hint' : '' ?>"><?= e($tbTheme) ?> / <?= e($tbFile) ?><?= $tbContent === null ? ' — ' . e(t('themebuilder_new_file')) : '' ?><?= $tbBuiltin ? ' — ' . e(t('themebuilder_readonly_hint')) : '' ?></p>
+                    <textarea class="tb-editor" name="content" rows="18" spellcheck="false" placeholder="<?= e($tbContent === null ? t('themebuilder_new_file') : '') ?>"<?= $tbBuiltin ? ' readonly' : '' ?>><?= e($tbContent ?? '') ?></textarea>
+                    <?php if (!$tbBuiltin): ?><p><button type="submit" class="btn-secondary"><?= e(t('themebuilder_save')) ?></button></p><?php endif; ?>
                     <p class="hint"><?= e(t('themebuilder_save_hint')) ?></p>
                 </form>
             <?php endif; ?>

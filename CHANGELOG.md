@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.99.0] – 2026-12-26
+
+### Changed
+
+- **Theme Workshop: removed “Create from template”, copying is the start; bundled themes are now read-only.** The misleading empty-theme button (it only created an empty style.css) and its endpoint are gone. The workshop now presents copying as the way in (“Copy theme — the good start”). The bundled repo themes (default/minimal/editorial/docs) can no longer be overwritten in any way: saving into them is refused server-side, copying onto them is refused, deleting stays refused, and the editor shows them read-only with a hint to edit a copy instead. Your own copies remain fully editable and survive updates.
+
 ## [1.98.7] – 2026-12-26
 
 ### Fixed

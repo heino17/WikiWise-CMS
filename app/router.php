@@ -2175,7 +2175,7 @@ function handle_admin_menus_save(): void
 }
 
 /** Theme-Werkstatt: Listenansicht ist der Settings-Tab; hier nur Aktionen
- *  POST /admin/theme-builder  mit action=create|copy|save|delete|activate.
+ *  POST /admin/theme-builder  mit action=copy|save|delete|activate.
  *  Erfolg/Fehler als Flash + Redirect auf /admin/settings#themebuilder. */
 function handle_admin_themebuilder(): void
 {
@@ -2188,11 +2188,7 @@ function handle_admin_themebuilder(): void
     $action = trim((string)($_POST['action'] ?? ''));
     $back = url('admin/settings') . '#themebuilder';
     $err = null;
-    if ($action === 'create') {
-        $name = trim((string)($_POST['name'] ?? ''));
-        $ok = themebuilder_create_from_template($name, $err);
-        flash($ok ? 'success' : 'error', $ok ? sprintf(t('themebuilder_created'), $name) : (string)$err);
-    } elseif ($action === 'copy') {
+    if ($action === 'copy') {
         $from = trim((string)($_POST['from'] ?? ''));
         $to = trim((string)($_POST['to'] ?? ''));
         $ok = themebuilder_copy($from, $to, $err);

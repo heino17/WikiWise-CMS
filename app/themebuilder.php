@@ -2,17 +2,19 @@
 declare(strict_types=1);
 
 /**
- * Theme-Werkstatt (Einstellungen -> Theme-Werkstatt): eigene Themes anlegen,
- * kopieren, bearbeiten und loeschen. Nur fuer Admins (Router prueft Rolle + CSRF).
+ * Theme-Werkstatt (Einstellungen -> Theme-Werkstatt): ein Theme kopieren
+ * und damit als eigenes Theme starten, bearbeiten und loeschen.
+ * Nur fuer Admins (Router prueft Rolle + CSRF).
  *
  * Erlaubt sind ausschliesslich die bekannten Theme-Dateien; alles andere
  * (admin/, sonstige Pfade) bleibt unangetastet. Beim Speichern einer
  * PHP-Datei wird vorher eine .bak-<Zeitstempel>-Kopie angelegt, danach per
  * php -l geprueft; bei Fehler wird die alte Datei zurueckgeschrieben.
- * Mitgelieferte Themes (default/minimal/editorial/docs) koennen kopiert und
- * bearbeitet werden, lassen sich aber nicht loeschen; ihre Aenderungen
- * werden beim Selbst-Update ueberschrieben - eigene Themes ueberleben Updates,
- * weil der Updater nur ersetzt und nie loescht.
+ * Mitgelieferte Themes (default/minimal/editorial/docs) kommen aus dem Repo
+ * und sind schreibgeschuetzt: Sie koennen kopiert, aber nie bearbeitet,
+ * geloescht oder als Kopier-Ziel ueberschrieben werden. Wer eines anpassen
+ * will, kopiert es zuerst - die Kopie ist ein eigenes Theme und ueberlebt
+ * Updates, weil der Updater nur ersetzt und nie loescht.
  */
 
 /** Feste Liste der editierbaren Theme-Dateien (relativ). */
@@ -33,10 +35,16 @@ function themebuilder_files(): array
     ];
 }
 
-/** Mitgelieferte Themes (Loeschen verboten). */
+/** Mitgelieferte Themes aus dem Repo: schreibgeschuetzt (kein Editieren, Loeschen oder Ueberschreiben). */
 function themebuilder_builtin(): array
 {
     return ['default', 'minimal', 'editorial', 'docs'];
+}
+
+/** Ist das ein mitgeliefertes (Repo-)Theme? Diese sind schreibgeschuetzt. */
+function themebuilder_is_builtin(string $name): bool
+{
+    return in_array($name, themebuilder_builtin(), true);
 }
 
 /** Theme-Name: sicherer Ordnername (Kleinbuchstaben, Ziffern, Bindestrich). */
@@ -116,6 +124,10 @@ function themebuilder_save_file(string $theme, string $rel, string $content, ?st
         $error = 'Ungueltiges Theme oder Datei.';
         return false;
     }
+    if (themebuilder_is_builtin($theme)) {
+        $error = 'Mitgelieferte Themes (aus dem Repo) sind schreibgeschuetzt. Bitte zuerst kopieren und die Kopie bearbeiten.';
+        return false;
+    }
     $dir = themebuilder_dir($theme);
     if (!is_dir($dir)) {
         $error = 'Theme nicht gefunden.';
@@ -160,35 +172,6 @@ function themebuilder_save_file(string $theme, string $rel, string $content, ?st
     return true;
 }
 
-/** Neues Theme aus der Vorlage (leere style.css + Hinweis in den PHP-Dateien von default gespiegelt, wenn vorhanden). */
-function themebuilder_create_from_template(string $name, ?string &$error = null): bool
-{
-    $error = null;
-    if (!themebuilder_valid_name($name)) {
-        $error = 'Name ungueltig (Kleinbuchstaben, Ziffern, Bindestrich, max. 40 Zeichen).';
-        return false;
-    }
-    $dest = themebuilder_dir($name);
-    if (is_dir($dest)) {
-        $error = 'Ein Theme mit diesem Namen existiert bereits.';
-        return false;
-    }
-    if (!@mkdir($dest . '/site', 0775, true) && !is_dir($dest . '/site')) {
-        $error = 'Theme-Ordner nicht anlegbar.';
-        return false;
-    }
-    $css = "/* Eigenes Theme: " . $name . " */\n"
-        . "/* Baut auf den Farbwelten (assets/css/palettes.css) und den\n"
-        . "   Basiskomponenten (assets/css/site.css) auf. Fehlende\n"
-        . "   Template-Dateien fallen auf themes/default/ zurueck. */\n\n"
-        . "body.theme-" . $name . " {\n}\n";
-    if (@file_put_contents($dest . '/style.css', $css) === false) {
-        $error = 'style.css nicht anlegbar.';
-        return false;
-    }
-    return true;
-}
-
 /** Bestehendes Theme nach themes/<neu>/ kopieren (nur erlaubte Dateien + style.css in der Wurzel). */
 function themebuilder_copy(string $from, string $to, ?string &$error = null): bool
 {
@@ -201,6 +184,10 @@ function themebuilder_copy(string $from, string $to, ?string &$error = null): bo
     $dest = themebuilder_dir($to);
     if (!is_dir($src)) {
         $error = 'Quelle nicht gefunden.';
+        return false;
+    }
+    if (themebuilder_is_builtin($to)) {
+        $error = 'Mitgelieferte Themes (aus dem Repo) duerfen nicht ueberschrieben werden.';
         return false;
     }
     if (is_dir($dest)) {
