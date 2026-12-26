@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.99.3] – 2026-12-26
+
+### Changed
+
+- **Theme Workshop cards: small activate switch top-right** — the big “Activate” buttons are replaced by a compact switch in the top-right corner of each card (active theme: on and locked; others: off, clicking activates — there is no off/deactivate). Cards without a delete action now end directly under the tagline, saving vertical space.
+
 ## [1.99.2] – 2026-12-26
 
 ### Changed

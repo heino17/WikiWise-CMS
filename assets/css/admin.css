@@ -3593,7 +3593,13 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .themebuilder-cards { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
 .themebuilder-card { display: flex; flex-direction: column; gap: .55rem; min-width: 0; padding: .9rem 1rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 10px; background: var(--bg-primary, #fff); }
 .themebuilder-card.is-active { border-color: var(--accent-color, #b8860b); box-shadow: 0 0 0 1px var(--accent-color, #b8860b) inset; font-weight: 600; }
-.tb-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; }
+.tb-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; }
+.tb-card-activate { margin-left: auto; }
+.tb-card-activate .tb-inline { margin: 0; }
+.switch-sm { width: 32px; height: 18px; flex: none; }
+.switch-sm .slider:before { width: 12px; height: 12px; left: 3px; bottom: 3px; }
+.switch-sm input:checked + .slider:before { transform: translateX(14px); }
+.switch-sm input:disabled + .slider { cursor: default; }
 .tb-card-name { font-size: 1.05rem; overflow-wrap: anywhere; }
 .tb-card-files { display: block; overflow-wrap: anywhere; flex: 1 1 auto; }
 .tb-card-actions { margin: .35rem 0 0; padding-top: .6rem; border-top: 1px solid var(--border-color, #e0d8c8); justify-content: flex-start; }
