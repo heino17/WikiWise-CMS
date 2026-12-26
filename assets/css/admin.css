@@ -3599,7 +3599,14 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 @media (max-width: 1100px) { .themebuilder-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .themebuilder-cards { grid-template-columns: minmax(0, 1fr); } }
 .themebuilder-actions { margin-left: auto; display: inline-flex; gap: .4rem; flex-wrap: wrap; }
-.tb-inline { display: inline-flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: .3rem 0; }
+.tb-inline { display: flex; align-items: flex-end; gap: .6rem; flex-wrap: wrap; margin: .3rem 0; }
+.tb-inline > label { margin: 0; display: flex; flex-direction: column; gap: .25rem; }
+.tb-inline > label > input, .tb-inline > label > select { width: auto; }
+.tb-inline > button { margin: 0; flex: 0 0 auto; }
+.tb-formrow { display: flex; align-items: flex-end; gap: .6rem; flex-wrap: wrap; margin: .3rem 0; }
+.tb-formrow > label { margin: 0; display: flex; flex-direction: column; gap: .25rem; flex: 0 1 auto; }
+.tb-formrow > label > input, .tb-formrow > label > select { width: auto; min-width: 12rem; margin: 0; }
+.tb-formrow > button { margin: 0; flex: 0 0 auto; }
 .tb-picker { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
 .settings-themebuilder-box { max-width: none; width: 100%; box-sizing: border-box; }
 .settings-themebuilder-box > legend { white-space: nowrap; }

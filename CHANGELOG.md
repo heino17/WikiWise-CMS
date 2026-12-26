@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.98.2] – 2026-12-26
+
+### Fixed
+
+- **Theme Workshop: misaligned buttons in “New theme”** — labels stacked above full-width inputs, so the submit buttons floated mid-row away from their fields. The create/copy rows are now a flex row aligned to the bottom (label above a sized input, button on the same line as the field).
+
 ## [1.98.1] – 2026-12-26
 
 ### Changed
