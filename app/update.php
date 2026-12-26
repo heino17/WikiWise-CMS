@@ -52,7 +52,7 @@ function update_is_newer(string $candidate, string $current): bool
 function update_allowed_roots(): array
 {
     return [
-        'app', 'assets', 'demos', 'lang', 'plugins', 'themes',
+        'app', 'assets', 'demos', 'docs', 'lang', 'plugins', 'themes',
         'index.php', '.htaccess', '.gitignore',
         'README.md', 'README.en.md', 'README_features.md', 'README_features.en.md',
         'CHANGELOG.md', 'LICENSE.md', 'SECURITY.md',

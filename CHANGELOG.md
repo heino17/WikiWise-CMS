@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.91.4] – 2026-12-26
+
+### Behoben
+
+- **Self-Update übernimmt jetzt auch `docs/`:** `update_allowed_roots()` in `app/update.php` enthielt den Ordner `docs/` nicht, deshalb wurden bei einer Aktualisierung über `/admin/update` die Programmdateien ersetzt, die Screenshots unter `docs/screenshots/` aber ausgelassen. Dadurch fehlten nach dem Live-Update die in den READMEs verlinkten Bilder (z. B. auf `cms-readme`). `docs/` wird jetzt wie die anderen Programmordner mitkopiert.
+
 ## [1.91.3] – 2026-12-26
 
 ### Behoben
