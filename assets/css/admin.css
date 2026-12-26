@@ -178,6 +178,9 @@ a { color: var(--link-color, var(--accent-color, #b8860b)); }
     gap: 1rem;
     margin: 1rem 0 1.25rem;
 }
+/* Das JS blendet nicht-angepinnte Karten per hidden-Attribut aus; ohne diese
+   Regel würde display:flex (unten) darüber hinweggehen und die Karte bliebe sichtbar. */
+.card[hidden] { display: none; }
 .card {
     position: relative;
     display: flex;

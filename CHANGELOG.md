@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.94.1] – 2026-12-26
+
+### Behoben
+
+- **Dashboard-Karten ließen sich nicht ausblenden:** Das Script setzte das `hidden`-Attribut, doch `display: flex` an `.card` überschrieb die Browser-Voreinstellung für versteckte Elemente, sodass abgeknipste Karten sichtbar blieben. Neue Regel `.card[hidden] { display: none; }` in `assets/css/admin.css`.
+
 ## [1.94.0] – 2026-12-26
 
 ### Neu
