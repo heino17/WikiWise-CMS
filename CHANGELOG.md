@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.95.2] – 2026-12-26
+
+### Behoben
+
+- **Dashboard-Karten blieben leer:** Die Ausgabe-Schleife am Ende der Kartenreihe (v1.95.0/v1.95.1) stand ausserhalb eines PHP-Blocks und wurde als Text gedruckt, sodass gar keine Karten erschienen. Die Schleife ist jetzt in einen PHP-Block eingebettet; alle Karten werden wieder in der gespeicherten Reihenfolge ausgegeben. Per Test auf localhost verifiziert: Speichern via POST /admin/dashboard-cards legt data/dashboard-cards.json an und die Reihenfolge gilt nach erneutem Laden.
+
 ## [1.95.1] – 2026-12-26
 
 ### Behoben

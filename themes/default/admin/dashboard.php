@@ -184,7 +184,7 @@ ob_start(); ?>
         </div>
     <?php endif; ?>
 <?php $wwCards['security'] = ob_get_clean(); ?>
-foreach ($wwCardOrder as $wwCid) { if (isset($wwCards[$wwCid])) { echo $wwCards[$wwCid]; unset($wwCards[$wwCid]); } }
+<?php foreach ($wwCardOrder as $wwCid) { if (isset($wwCards[$wwCid])) { echo $wwCards[$wwCid]; unset($wwCards[$wwCid]); } }
 foreach ($wwCards as $wwHtml) { echo $wwHtml; }
 ?>
 </div>
