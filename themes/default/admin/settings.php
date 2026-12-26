@@ -916,8 +916,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                             <?php if ($tb['builtin']): ?><span class="hint">· <?= e(t('themebuilder_builtin')) ?></span><?php endif; ?>
                         </div>
                         <span class="hint tb-card-files">
-                            <?php $tbFiles = []; foreach ($tb['files'] as $tbRel => $tbHas) { $tbFiles[] = $tbHas ? $tbRel : ''; } $tbFiles = array_filter($tbFiles); ?>
-                            <?= e($tbFiles ? implode(', ', $tbFiles) : t('themebuilder_no_files')) ?>
+                            <?php $tbTagKey = 'themebuilder_tag_' . $tb['name']; $tbTag = t($tbTagKey); ?>
+                            <?= e($tbTag !== $tbTagKey ? $tbTag : t('themebuilder_tag_custom')) ?>
                         </span>
                         <span class="themebuilder-actions tb-card-actions">
                             <?php if (!$tb['active']): ?>

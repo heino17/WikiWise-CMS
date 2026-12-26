@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.99.2] – 2026-12-26
+
+### Changed
+
+- **Theme Workshop cards: short tagline instead of the file list** — the “site/layout.php, site/page.php, style.css” enumeration per card is replaced by one short sentence from the README theme section (classic layout, breadcrumb + card grid, magazine look, documentation with table of contents); own copies show “Your own copy – shape it your way here.” (all 8 languages).
+
 ## [1.99.1] – 2026-12-26
 
 ### Changed
