@@ -2200,7 +2200,7 @@ function handle_admin_themebuilder(): void
         $ok = themebuilder_save_file($theme, $rel, $content, $err);
         flash($ok ? 'success' : 'error', $ok ? sprintf(t('themebuilder_saved'), $rel) : (string)$err);
         if ($ok) {
-            redirect(url('admin/settings') . '?tb_theme=' . urlencode($theme) . '&tb_file=' . urlencode($rel) . '#themebuilder');
+            redirect(url('admin/settings') . '?tb_theme=' . urlencode($theme) . '&tb_file=' . urlencode($rel) . '#tb-edit');
             return;
         }
     } elseif ($action === 'delete') {

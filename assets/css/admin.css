@@ -3623,14 +3623,15 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .tb-edit-btn { margin: 0; }
 .settings-themebuilder-box { max-width: none; width: 100%; box-sizing: border-box; }
 .settings-themebuilder-box > legend { white-space: nowrap; }
+#tb-edit { scroll-margin-top: 1rem; }
 .tb-missing-hint { color: var(--text-primary, #3d2f1f); font-weight: 600; }
 /* Theme-Werkstatt-Editor: Textarea ueber einer Highlight-Ebene (gleiche Masse). */
-.tb-editor-wrap { position: relative; }
+.tb-editor-wrap { position: relative; max-width: 100%; }
 .tb-editor-wrap .tb-editor { position: relative; z-index: 2; background: transparent; color: transparent; caret-color: var(--text-primary, #3d2f1f); }
 .tb-editor-wrap .tb-editor::selection { background: rgba(184, 134, 11, .35); }
 .tb-highlight { position: absolute; inset: 0; z-index: 1; margin: 0; overflow: hidden; pointer-events: none; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.45; padding: .6rem; border: 1px solid transparent; border-radius: 6px; background: var(--bg-primary, #fff); color: var(--text-primary, #3d2f1f); }
 .tb-highlight code { font: inherit; white-space: pre; }
-.tb-editor { width: 100%; min-height: 24rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.45; padding: .6rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 6px; background: var(--bg-primary, #fff); color: var(--text-primary, #3d2f1f); white-space: pre; overflow-x: auto; }
+.tb-editor { resize: both; max-width: 100%; width: 100%; min-height: 24rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.45; padding: .6rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 6px; background: var(--bg-primary, #fff); color: var(--text-primary, #3d2f1f); white-space: pre; overflow-x: auto; }
 /* Ohne JS (Overlay aus) bleibt die Textarea normal lesbar: */
 .tb-editor-wrap:not(.tb-hl-on) .tb-highlight { display: none; }
 .tb-editor-wrap:not(.tb-hl-on) .tb-editor { color: var(--text-primary, #3d2f1f); background: var(--bg-primary, #fff); }

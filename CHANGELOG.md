@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.99.7] – 2026-12-27
+
+### Changed
+
+- **Theme Workshop editor: remember its size + jump anchor after saving** — the editor is now freely resizable (drag handle bottom-right; height and width are remembered in the browser via `localStorage`, surviving saves, page changes and browser restarts; the highlight overlay follows the wrapper size). After saving a file the redirect lands on `#tb-edit` (the “Edit file” fieldset has that anchor id) and the page scrolls straight to it, in the workshop tab with the edited file selected.
+
 ## [1.99.6] – 2026-12-27
 
 ### Fixed

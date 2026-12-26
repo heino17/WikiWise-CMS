@@ -956,7 +956,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             </form>
         </fieldset>
 
-        <fieldset class="settings-extras-box settings-themebuilder-box">
+        <fieldset class="settings-extras-box settings-themebuilder-box" id="tb-edit">
             <legend><?= e(t('themebuilder_edit_legend')) ?></legend>
             <?php if ($tbTheme !== ''): ?>
                 <form method="get" action="<?= e(url('admin/settings')) ?>" class="tb-picker">
@@ -997,6 +997,30 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         var wrap = ta.closest('.tb-editor-wrap');
         if (!pre || !wrap) return;
         var lang = ta.getAttribute('data-tb-highlight') === 'css' ? 'css' : 'php';
+        /* Hoehe merken (localStorage): einmal gezogen, bleibt sie - auch nach
+           Speichern, Seitenwechsel und Browser-Neustart. */
+        var sizeKey = 'ww-tb-editor-size';
+        var restoredSize = false;
+        try {
+            var savedSize = JSON.parse(localStorage.getItem(sizeKey) || 'null');
+            if (savedSize && savedSize.h >= 120) { ta.style.height = savedSize.h + 'px'; restoredSize = true; }
+            if (savedSize && savedSize.w) { ta.style.width = savedSize.w + 'px'; }
+        } catch (e) {}
+        function syncWrap() {
+            if (ta.offsetHeight > 0) wrap.style.height = ta.offsetHeight + 'px';
+            if (ta.offsetWidth > 0) wrap.style.width = ta.offsetWidth + 'px';
+        }
+        function saveSize() {
+            syncWrap();
+            if (ta.offsetHeight > 0) { try { localStorage.setItem(sizeKey, JSON.stringify({ h: Math.round(ta.offsetHeight), w: Math.round(ta.offsetWidth) })); } catch (e) {} }
+        }
+        if (typeof ResizeObserver !== 'undefined') {
+            var sizeObserver = new ResizeObserver(function () { syncWrap(); if (restoredSize) { restoredSize = false; return; } saveSize(); });
+            sizeObserver.observe(ta);
+        } else {
+            window.addEventListener('resize', saveSize);
+        }
+        window.addEventListener('beforeunload', saveSize);
         function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
         function span(cls, text) { return '<span class="hl-' + cls + '">' + esc(text) + '</span>'; }
         var KEYWORDS = {};
@@ -1186,13 +1210,18 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         }
 
         var initial = '';
-        var hash = (window.location.hash || '').replace(/^#(?:tab-|panel-)?/, '').split('/')[0];
+        var rawHash = (window.location.hash || '').replace(/^#(?:tab-|panel-)?/, '').split('/')[0];
+        var hash = rawHash === 'tb-edit' ? 'themebuilder' : rawHash;
         if (hash) initial = hash;
-        if (!initial && /[?&]tb_(theme|file)=/.test(window.location.search)) initial = 'themebuilder';
+        if (rawHash === 'tb-edit' || /[?&]tb_(theme|file)=/.test(window.location.search)) initial = 'themebuilder';
         if (!initial) {
             try { initial = sessionStorage.getItem(storageKey) || ''; } catch (e) {}
         }
-        activate(initial || tabs[0].getAttribute('data-settings-tab'), false);
+        activate(initial || tabs[0].getAttribute('data-settings-tab'), rawHash === 'tb-edit');
+        if (rawHash === 'tb-edit') {
+            var tbAnchor = document.getElementById('tb-edit');
+            if (tbAnchor) { try { tbAnchor.scrollIntoView(); } catch (e) {} }
+        }
     })();
     </script>
 
