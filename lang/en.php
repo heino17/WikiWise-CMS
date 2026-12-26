@@ -109,7 +109,7 @@ return [
     'themebuilder_file' => 'File',
     'themebuilder_open' => 'Open',
     'themebuilder_new_file' => '(new - created on save)',
-    'themebuilder_save' => 'Save',
+    'themebuilder_save' => 'Save file',
     'themebuilder_save_hint' => 'Before saving we keep a .bak copy; PHP files are checked and restored on error.',
     'themebuilder_created' => 'Theme %s created.',
     'themebuilder_copied' => 'Theme %s copied to %s.',

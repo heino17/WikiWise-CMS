@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.98.6] – 2026-12-26
+
+### Changed
+
+- **Theme Workshop: clarify the two Save buttons** — the top bar saves the CMS settings, the button under the editor saves the edited theme file (different endpoints). It is now labelled “Save file” (“Datei speichern”) in all 8 languages so the two are no longer mistaken for duplicates.
+
 ## [1.98.5] – 2026-12-26
 
 ### Fixed

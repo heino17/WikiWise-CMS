@@ -109,7 +109,7 @@ return [
     'themebuilder_file' => 'Archivo',
     'themebuilder_open' => 'Abrir',
     'themebuilder_new_file' => '(nuevo - se creará al guardar)',
-    'themebuilder_save' => 'Guardar',
+    'themebuilder_save' => 'Guardar archivo',
     'themebuilder_save_hint' => 'Antes de guardar se crea una copia .bak; los archivos PHP se comprueban y se restauran si hay error.',
     'themebuilder_created' => 'Tema %s creado.',
     'themebuilder_copied' => 'Tema %s copiado como %s.',

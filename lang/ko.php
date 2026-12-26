@@ -109,7 +109,7 @@ return [
     'themebuilder_file' => '파일',
     'themebuilder_open' => '열기',
     'themebuilder_new_file' => '(새 파일 - 저장 시 생성)',
-    'themebuilder_save' => '저장',
+    'themebuilder_save' => '파일 저장',
     'themebuilder_save_hint' => '저장 전에 .bak 복사본을 만들고, PHP 오류 시 복원합니다.',
     'themebuilder_created' => '테마 %s 생성됨.',
     'themebuilder_copied' => '테마 %s을(를) %s(으)로 복사함.',

@@ -109,7 +109,7 @@ return [
     'themebuilder_file' => 'Файл',
     'themebuilder_open' => 'Открыть',
     'themebuilder_new_file' => '(новый - создастся при сохранении)',
-    'themebuilder_save' => 'Сохранить',
+    'themebuilder_save' => 'Сохранить файл',
     'themebuilder_save_hint' => 'Перед сохранением создаётся копия .bak; PHP-файлы проверяются и восстанавливаются при ошибке.',
     'themebuilder_created' => 'Тема %s создана.',
     'themebuilder_copied' => 'Тема %s скопирована в %s.',

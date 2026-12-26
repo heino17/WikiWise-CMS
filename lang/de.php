@@ -109,7 +109,7 @@ return [
     'themebuilder_file' => 'Datei',
     'themebuilder_open' => 'Oeffnen',
     'themebuilder_new_file' => '(neu - wird beim Speichern angelegt)',
-    'themebuilder_save' => 'Speichern',
+    'themebuilder_save' => 'Datei speichern',
     'themebuilder_save_hint' => 'Vor dem Speichern wird eine .bak-Kopie angelegt; PHP-Dateien werden geprueft und bei Fehler zurueckgesetzt.',
     'themebuilder_created' => 'Theme %s erstellt.',
     'themebuilder_copied' => 'Theme %s als %s kopiert.',
