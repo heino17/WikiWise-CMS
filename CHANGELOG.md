@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.97.1] – 2026-12-26
+
+### Behoben
+
+- **Theme-Werkstatt: kaputte PHP-Datei ergab 500 statt Fehlermeldung:** token_get_all(..., TOKEN_PARSE) wirft bei Syntaxfehlern eine ParseError-Exception statt false zurueckzugeben. Der Lint-Aufruf ist jetzt in try/catch (Throwable) gefasst; die alte Datei wird sauber wiederhergestellt und eine Fehlermeldung angezeigt.
+
 ## [1.97.0] – 2026-12-26
 
 ### Neu
