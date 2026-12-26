@@ -7,7 +7,7 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.96.3');
+define('WIKIWISE_VERSION', '1.97.0');
 
 /**
  * Zeitzone übernehmen.
@@ -109,6 +109,8 @@ require APP_DIR . '/contact.php';
 require APP_DIR . '/hooks.php';
 require APP_DIR . '/plugins.php';
 require APP_DIR . '/update.php';
+// Theme-Werkstatt (Einstellungen -> Theme-Werkstatt, nur Admins).
+require APP_DIR . '/themebuilder.php';
 
 // Nur aktive Plugins laden (Schalter unter Einstellungen → Plugins).
 plugin_load_all();

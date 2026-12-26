@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.96.3
+- **Version:** 1.97.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -571,7 +571,7 @@ Theme-Ordner: `themes/<name>/` mit `site/` (und optional `admin/`). Fehlt eine T
 | **editorial** | Buch/Magazin-Look: Rubrik/Elternseite, geschätzte **Lesezeit** (≈200 Wörter/Min., min. 1), Ornamente, **Vorherige/Nächste Seite** in Baum-Reihenfolge derselben Sprache. |
 | **docs** | Dokumentations-Look: Breadcrumb, **automatisches Inhaltsverzeichnis** aus H2/H3 mit Scroll-Spy; Sidebar auf Desktop standardmäßig offen. |
 
-- Theme-Auswahl unter **Einstellungen → Darstellung**.
+- **Theme-Werkstatt** unter **Einstellungen → Theme-Werkstatt** (nur Admins): bestehendes Theme kopieren oder aus Vorlage neu anlegen, einzelne erlaubte Dateien im Browser bearbeiten (mit `.bak`-Sicherung und PHP-Lint-Rückstellung bei Fehler), aktivieren oder löschen (mitgelieferte und das aktive Theme sind löschgeschützt). Eigene Themes überleben Selbst-Updates.
 - Jedes Theme kann eigenes CSS mitbringen (`themes/<name>/style.css`).
 - Admin-Templates werden nur überschrieben, wenn das Theme einen `admin/`-Ordner enthält.
 

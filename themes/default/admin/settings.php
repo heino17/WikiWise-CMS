@@ -44,6 +44,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         <button type="button" role="tab" class="settings-tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" data-settings-tab="contact"><?= e(t('settings_tab_contact')) ?></button>
         <button type="button" role="tab" class="settings-tab" id="tab-extras" aria-controls="panel-extras" aria-selected="false" data-settings-tab="extras"><?= e(t('settings_tab_extras')) ?></button>
         <button type="button" role="tab" class="settings-tab" id="tab-plugins" aria-controls="panel-plugins" aria-selected="false" data-settings-tab="plugins"><?= e(t('settings_tab_plugins')) ?></button>
+        <button type="button" role="tab" class="settings-tab" id="tab-themebuilder" aria-controls="panel-themebuilder" aria-selected="false" data-settings-tab="themebuilder"><?= e(t('settings_tab_themebuilder')) ?></button>
     </div>
 
     <section class="settings-panel" role="tabpanel" id="panel-general" aria-labelledby="tab-general" data-settings-panel="general">
@@ -887,6 +888,101 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         </fieldset>
     </section>
 
+    <section class="settings-panel" role="tabpanel" id="panel-themebuilder" aria-labelledby="tab-themebuilder" data-settings-panel="themebuilder" hidden>
+        <?php
+        $tbThemes = function_exists('themebuilder_list') ? themebuilder_list() : [];
+        $tbTheme = trim((string)($_GET['tb_theme'] ?? ''));
+        $tbFile = trim((string)($_GET['tb_file'] ?? 'style.css'));
+        if ($tbTheme === '' && $tbThemes) { $tbTheme = (string)($settings['theme'] ?? $tbThemes[0]['name']); }
+        if (!in_array($tbFile, themebuilder_files(), true)) { $tbFile = 'style.css'; }
+        $tbContent = ($tbTheme !== '' && themebuilder_valid_name($tbTheme)) ? themebuilder_read_file($tbTheme, $tbFile) : null;
+        ?>
+        <fieldset class="settings-extras-box settings-themebuilder-box">
+            <legend><?= e(t('settings_tab_themebuilder')) ?></legend>
+            <p class="hint"><?= e(t('themebuilder_hint')) ?></p>
+            <p class="hint"><?= e(t('themebuilder_update_hint')) ?></p>
+            <?php if (!$tbThemes): ?>
+                <p class="hint"><?= e(t('themebuilder_empty')) ?></p>
+            <?php else: ?>
+                <ul class="themebuilder-list">
+                    <?php foreach ($tbThemes as $tb): ?>
+                        <li class="themebuilder-row<?= $tb['active'] ? ' is-active' : '' ?>">
+                            <strong><?= e($tb['name']) ?></strong>
+                            <?php if ($tb['active']): ?><span class="hint">(<?= e(t('themebuilder_active')) ?>)</span><?php endif; ?>
+                            <?php if ($tb['builtin']): ?><span class="hint">· <?= e(t('themebuilder_builtin')) ?></span><?php endif; ?>
+                            <span class="hint">
+                                <?php $tbFiles = []; foreach ($tb['files'] as $tbRel => $tbHas) { $tbFiles[] = $tbHas ? $tbRel : ''; } $tbFiles = array_filter($tbFiles); ?>
+                                <?= e($tbFiles ? implode(', ', $tbFiles) : t('themebuilder_no_files')) ?>
+                            </span>
+                            <span class="themebuilder-actions">
+                                <?php if (!$tb['active']): ?>
+                                    <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline">
+                                        <?= csrf_field() ?><input type="hidden" name="action" value="activate"><input type="hidden" name="name" value="<?= e($tb['name']) ?>">
+                                        <button type="submit" class="btn-secondary"><?= e(t('themebuilder_activate')) ?></button>
+                                    </form>
+                                <?php endif; ?>
+                                <a class="btn-secondary" href="<?= e(url('admin/settings')) ?>?tb_theme=<?= e($tb['name']) ?>&tb_file=<?= e($tbFile) ?>#themebuilder"><?= e(t('themebuilder_edit')) ?></a>
+                                <?php if (!$tb['builtin'] && !$tb['active']): ?>
+                                    <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline" onsubmit="return confirm(<?= e(json_encode(t('themebuilder_delete_confirm') . ' ' . $tb['name'])) ?>)">
+                                        <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="name" value="<?= e($tb['name']) ?>">
+                                        <button type="submit" class="btn-secondary"><?= e(t('themebuilder_delete')) ?></button>
+                                    </form>
+                                <?php endif; ?>
+                            </span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </fieldset>
+
+        <fieldset class="settings-extras-box settings-themebuilder-box">
+            <legend><?= e(t('themebuilder_new_legend')) ?></legend>
+            <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline">
+                <?= csrf_field() ?><input type="hidden" name="action" value="create">
+                <label><?= e(t('themebuilder_name')) ?> <input type="text" name="name" required maxlength="40" pattern="[a-z0-9][a-z0-9-]*" placeholder="mein-theme"></label>
+                <button type="submit" class="btn-secondary"><?= e(t('themebuilder_create')) ?></button>
+            </form>
+            <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline">
+                <?= csrf_field() ?><input type="hidden" name="action" value="copy">
+                <label><?= e(t('themebuilder_from')) ?>
+                    <select name="from">
+                        <?php foreach ($tbThemes as $tb): ?><option value="<?= e($tb['name']) ?>"><?= e($tb['name']) ?></option><?php endforeach; ?>
+                    </select>
+                </label>
+                <label><?= e(t('themebuilder_to')) ?> <input type="text" name="to" required maxlength="40" pattern="[a-z0-9][a-z0-9-]*" placeholder="mein-theme-2"></label>
+                <button type="submit" class="btn-secondary"><?= e(t('themebuilder_copy')) ?></button>
+            </form>
+        </fieldset>
+
+        <fieldset class="settings-extras-box settings-themebuilder-box">
+            <legend><?= e(t('themebuilder_edit_legend')) ?></legend>
+            <?php if ($tbTheme !== ''): ?>
+                <form method="get" action="<?= e(url('admin/settings')) ?>" class="tb-picker">
+                    <label><?= e(t('theme')) ?>
+                        <select name="tb_theme" onchange="this.form.submit()">
+                            <?php foreach ($tbThemes as $tb): ?><option value="<?= e($tb['name']) ?>"<?= $tb['name'] === $tbTheme ? ' selected' : '' ?>><?= e($tb['name']) ?></option><?php endforeach; ?>
+                        </select>
+                    </label>
+                    <label><?= e(t('themebuilder_file')) ?>
+                        <select name="tb_file" onchange="this.form.submit()">
+                            <?php foreach (themebuilder_files() as $tbRel): ?><option value="<?= e($tbRel) ?>"<?= $tbRel === $tbFile ? ' selected' : '' ?>><?= e($tbRel) ?></option><?php endforeach; ?>
+                        </select>
+                    </label>
+                    <noscript><button type="submit" class="btn-secondary"><?= e(t('themebuilder_open')) ?></button></noscript>
+                </form>
+                <form method="post" action="<?= e(url('admin/theme-builder')) ?>">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="action" value="save">
+                    <input type="hidden" name="theme" value="<?= e($tbTheme) ?>">
+                    <input type="hidden" name="file" value="<?= e($tbFile) ?>">
+                    <p class="hint"><?= e($tbTheme) ?> / <?= e($tbFile) ?><?= $tbContent === null ? ' — ' . e(t('themebuilder_new_file')) : '' ?></p>
+                    <textarea class="tb-editor" name="content" rows="18" spellcheck="false"><?= e($tbContent ?? '') ?></textarea>
+                    <p><button type="submit" class="btn-secondary"><?= e(t('themebuilder_save')) ?></button></p>
+                    <p class="hint"><?= e(t('themebuilder_save_hint')) ?></p>
+                </form>
+            <?php endif; ?>
+        </fieldset>
+    </section>
     <script>
     (function () {
         var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-settings-tab]'));

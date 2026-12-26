@@ -535,6 +535,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_update_backup_delete();
         exit;
     }
+    if ($sub === 'theme-builder') {
+        handle_admin_themebuilder();
+        exit;
+    }
     if ($sub === 'backups') {
         handle_admin_backups();
         exit;
@@ -2168,6 +2172,53 @@ function handle_admin_menus_save(): void
         flash('error', t('save_failed'));
     }
     redirect(url('admin/menus'));
+}
+
+/** Theme-Werkstatt: Listenansicht ist der Settings-Tab; hier nur Aktionen
+ *  POST /admin/theme-builder  mit action=create|copy|save|delete|activate.
+ *  Erfolg/Fehler als Flash + Redirect auf /admin/settings#themebuilder. */
+function handle_admin_themebuilder(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/settings') . '#themebuilder');
+        return;
+    }
+    require_csrf();
+    $action = trim((string)($_POST['action'] ?? ''));
+    $back = url('admin/settings') . '#themebuilder';
+    $err = null;
+    if ($action === 'create') {
+        $name = trim((string)($_POST['name'] ?? ''));
+        $ok = themebuilder_create_from_template($name, $err);
+        flash($ok ? 'success' : 'error', $ok ? sprintf(t('themebuilder_created'), $name) : (string)$err);
+    } elseif ($action === 'copy') {
+        $from = trim((string)($_POST['from'] ?? ''));
+        $to = trim((string)($_POST['to'] ?? ''));
+        $ok = themebuilder_copy($from, $to, $err);
+        flash($ok ? 'success' : 'error', $ok ? sprintf(t('themebuilder_copied'), $from, $to) : (string)$err);
+    } elseif ($action === 'save') {
+        $theme = trim((string)($_POST['theme'] ?? ''));
+        $rel = trim((string)($_POST['file'] ?? ''));
+        $content = (string)($_POST['content'] ?? '');
+        $ok = themebuilder_save_file($theme, $rel, $content, $err);
+        flash($ok ? 'success' : 'error', $ok ? sprintf(t('themebuilder_saved'), $rel) : (string)$err);
+        if ($ok) {
+            redirect(url('admin/settings') . '#themebuilder/' . urlencode($theme) . '/' . urlencode($rel));
+            return;
+        }
+    } elseif ($action === 'delete') {
+        $name = trim((string)($_POST['name'] ?? ''));
+        $ok = themebuilder_delete($name, $err);
+        flash($ok ? 'success' : 'error', $ok ? sprintf(t('themebuilder_deleted'), $name) : (string)$err);
+    } elseif ($action === 'activate') {
+        $name = trim((string)($_POST['name'] ?? ''));
+        $ok = themebuilder_activate($name, $err);
+        flash($ok ? 'success' : 'error', $ok ? sprintf(t('themebuilder_activated'), $name) : (string)$err);
+    } else {
+        flash('error', 'Unbekannte Aktion.');
+    }
+    redirect($back);
 }
 
 function handle_admin_settings_get(): void

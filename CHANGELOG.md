@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.97.0] – 2026-12-26
+
+### Neu
+
+- **Theme-Werkstatt (Einstellungen -> neuer Tab, nur Admins):** Mini-Werkstatt fuer eigene Themes direkt im Admin. Bestehendes Theme kopieren oder leer aus Vorlage neu anlegen, einzelne erlaubte Dateien (site/layout.php, site/page.php, site/river.php, site/404.php, site/contact.php, site/offline.php, site/search.php, site/feed_dialog.php, site/head_meta.php, site/no_content.php, style.css) im Browser bearbeiten, aktivieren oder loeschen. Beim Speichern entsteht eine .bak-<Zeit>-Kopie; PHP-Dateien werden per Lint (token_get_all mit TOKEN_PARSE) geprueft und bei Fehler automatisch zurueckgesetzt - kein halb fertiges Theme. Mitgelieferte Themes koennen kopiert/editiert, aber nie geloescht werden; das aktive Theme ist loeschgeschuetzt. Eigene Themes ueberleben Selbst-Updates in themes/<name>/, weil der Updater nur ersetzt und nie loescht. Helfer in app/themebuilder.php, Endpunkt POST /admin/theme-builder (CSRF), Tab in themes/default/admin/settings.php, alle 8 Sprachdateien.
+
 ## [1.96.3] – 2026-12-26
 
 ### Behoben
