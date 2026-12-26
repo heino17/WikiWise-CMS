@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.92.2
+- **Version:** 1.93.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -137,7 +137,7 @@ The installer checks writability in advance and states this cause in plain text 
 - **Server snapshots:** count, link to backups.
 - **Users:** count, link to user management.
 - **Inbox** (admin only): unread messages as a large number, plus total and spam share; link “Open inbox”. The card appears as soon as the contact form is active or messages exist.
-- **Total size:** sum of all files in the project folder (excluding `.git`), plus file count and upload share; button “↻ Measure again”. The value is cached for 10 minutes (`data/install-size.json`) and discarded after uploads, deletions and snapshots – so the dashboard does not measure the whole folder on every load. With unreadable subfolders it shows “partly (folder not readable)”.
+- **Total size:** sum of all files in the project folder (excluding `.git`), plus file count and shares for uploads, snapshots and update backups (`data/updates/`); button “↻ Measure again”. The value is cached for 10 minutes (`data/install-size.json`) and discarded after uploads, deletions and snapshots – so the dashboard does not measure the whole folder on every load. With unreadable subfolders it shows “partly (folder not readable)”.
 - **Visitor statistics** (admin only): views today as a large number, plus the total of the last 30 days; link “Open statistics”. Signed-in users are not counted and at most one view is counted per browser session, so repeated visits of your own barely change the card.
 - **Security** (admin only): failed attempts of the last 24 hours as a large number, plus the last login with username and “2 hrs ago” as well as currently locked accounts; link “View logins”. As soon as there are failed attempts or a lock, number and border turn red (`has-fails`). The card sits behind “Total size”.
 - **Integrity warning** (all admin pages): if a JSON file in `data/` is empty, unreadable or not valid JSON, a red warning block appears at the top with filename, size, modification time and cause plus links to details and backups. On the Security and Backups pages the detailed blocks appear instead.
@@ -635,6 +635,7 @@ Can be enabled under **Settings → Extras → Enable cookie banner**.
 - **What is replaced:** only `app/`, `assets/`, `demos/`, `lang/`, `plugins/`, `themes/` and `index.php`, `.htaccess`, `.gitignore`, the README files, `CHANGELOG.md`, `LICENSE.md` and `SECURITY.md`. `data/` stays untouched, as do local files such as `AGENTS.md` or `config.local.php`. Files are only overwritten, never deleted.
 - **Backup and rollback:** Before copying, `data/updates/code-v<old version>-<date>.zip` is created with every file that will be replaced. If copying fails, the files already replaced are restored automatically from this backup.
 - **Requirements:** admin role, write access to the program folders (and `data/updates/`), PHP `ZipArchive` extension, `curl` recommended (otherwise `allow_url_fopen`). Admins only; CSRF protection; errors about GitHub, download, archive or permissions are shown on the page.
+- **Backups limited & deletable:** After a successful update only the two newest backup ZIPs remain in `data/updates/`; older ones are removed automatically. A table at the bottom of the page lists all backups (size, date) with a delete button per file.
 - **Badge in the sidebar:** When a newer version is available, the “Update” link in the admin sidebar shows a colourful badge with the new version number. This reads only the `data/update-check.json` cache (`update_available_cached()` in `app/update.php`) – the sidebar itself does not query GitHub; the check happens only on this page, after which the badge appears throughout the admin area (admins only).
 - **Stable tags only:** pre-releases without an `X.Y.Z` tag are skipped; **Check for updates** forces a fresh check. The `update_repo` filter changes the repository.
 

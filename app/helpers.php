@@ -1793,11 +1793,13 @@ function install_size_walk(string $dir, array &$stats, bool $isRoot = false): vo
         }
         $stats['bytes'] += (int)$size;
         $stats['files']++;
-        // Zwei Posten, die man getrennt im Blick behalten will.
+        // Posten, die man getrennt im Blick behalten will.
         if (strpos($path, DATA_DIR . '/uploads/') === 0) {
             $stats['uploadsBytes'] += (int)$size;
         } elseif (strpos($path, DATA_DIR . '/snapshots/') === 0) {
             $stats['snapshotsBytes'] += (int)$size;
+        } elseif (strpos($path, DATA_DIR . '/updates/') === 0) {
+            $stats['updatesBytes'] = ($stats['updatesBytes'] ?? 0) + (int)$size;
         }
     }
     closedir($handle);
@@ -1811,6 +1813,7 @@ function install_size_scan(): array
         'files' => 0,
         'uploadsBytes' => 0,
         'snapshotsBytes' => 0,
+        'updatesBytes' => 0,
         'partial' => false,
     ];
     install_size_walk(ROOT, $stats, true);
@@ -1819,6 +1822,7 @@ function install_size_scan(): array
         'files' => $stats['files'],
         'uploadsBytes' => $stats['uploadsBytes'],
         'snapshotsBytes' => $stats['snapshotsBytes'],
+        'updatesBytes' => $stats['updatesBytes'],
         'partial' => $stats['partial'],
         'computed' => time(),
     ];
@@ -1843,7 +1847,7 @@ function install_size_scan(): array
 function install_size(int $ttl = 600, bool $force = false): array
 {
     $empty = [
-        'bytes' => 0, 'files' => 0, 'uploadsBytes' => 0, 'snapshotsBytes' => 0,
+        'bytes' => 0, 'files' => 0, 'uploadsBytes' => 0, 'snapshotsBytes' => 0, 'updatesBytes' => 0,
         'partial' => false, 'computed' => 0, 'cached' => false,
     ];
     if (!$force) {

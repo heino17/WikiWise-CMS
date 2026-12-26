@@ -21,6 +21,7 @@ const WW_UPDATE_MAX_ZIP_BYTES = 104857600; // 100 MB (Demo-Archive + TinyMCE)
 const WW_UPDATE_MAX_FILES = 6000;
 const WW_UPDATE_CHECK_TTL = 3600;
 const WW_UPDATE_CHECK_TTL_ERROR = 300;
+const WW_UPDATE_BACKUP_RETENTION = 2; // nur die zwei neuesten Sicherungen in data/updates/ behalten
 
 /** Repository der Aktualisierung (per Filter aenderbar). */
 function update_repo(): string
@@ -63,6 +64,49 @@ function update_available_cached(): ?string
     }
     $version = update_normalize_version((string)($cache['version'] ?? ''));
     return update_is_newer($version, WIKIWISE_VERSION) ? $version : null;
+}
+
+/**
+ * Sicherungen in data/updates/ auflisten (neueste zuerst).
+ * Nur die von update_install() angelegten code-v*.zip sind gemeint.
+ */
+function update_backup_list(): array
+{
+    $dir = DATA_DIR . '/updates';
+    $items = [];
+    foreach ((glob($dir . '/code-v*.zip') ?: []) as $path) {
+        $items[] = [
+            'name' => basename($path),
+            'path' => $path,
+            'size' => (int)@filesize($path),
+            'mtime' => (int)@filemtime($path),
+        ];
+    }
+    usort($items, static fn($a, $b) => $b['mtime'] <=> $a['mtime']);
+    return $items;
+}
+
+/** Ältere Sicherungen über die Aufbewahrung hinaus löschen; Rückgabe: Anzahl. */
+function update_backup_prune(int $keep = WW_UPDATE_BACKUP_RETENTION): int
+{
+    $deleted = 0;
+    foreach (array_slice(update_backup_list(), max(1, $keep)) as $item) {
+        if (@unlink((string)$item['path'])) {
+            $deleted++;
+        }
+    }
+    return $deleted;
+}
+
+/** Einzelne Sicherung löschen; Name wird auf code-v*.zip begrenzt. */
+function update_backup_delete(string $name): bool
+{
+    $name = basename($name);
+    if (!preg_match('~^code-v[0-9A-Za-z._-]+\.zip$~', $name)) {
+        return false;
+    }
+    $path = DATA_DIR . '/updates/' . $name;
+    return is_file($path) && @unlink($path);
 }
 
 /** Liste der Programmordner und -dateien, die eine Aktualisierung ersetzen darf. */
@@ -526,6 +570,9 @@ function update_install(string $zipPath, ?string $expectedVersion = null, ?strin
 
     $zip->close();
     update_remove_dir($stage);
+    // Erst nach erfolgreichem Kopieren aufräumen: nur die zwei neuesten
+    // Sicherungen bleiben (aktuelle + ein Schritt zurück), der Rest fliegt.
+    update_backup_prune();
     @unlink(DATA_DIR . '/update-check.json');
     if (function_exists('install_size_forget')) {
         install_size_forget();

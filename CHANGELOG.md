@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.93.0] – 2026-12-26
+
+### Neu
+
+- **Update-Sicherungen werden begrenzt und sind löschbar:** Nach erfolgreichem Selbst-Update bleiben in `data/updates/` nur die **zwei neuesten** Sicherungs-ZIPs (`update_backup_prune()` in `app/update.php`); ältere werden automatisch entfernt. Auf `/admin/update` listet eine Tabelle alle Sicherungen mit Größe und Datum und bietet je Datei einen Lösch-Knopf mit Rückfrage (`/admin/update/backup-delete`, CSRF, nur Admins). Die Dashboard-Karte Gesamtgröße zeigt die Summe der Update-Sicherungen zusätzlich als eigene Zeile (`install_size_updates`).
+
 ## [1.92.2] – 2026-12-26
 
 ### Geändert

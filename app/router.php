@@ -531,6 +531,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_update_run();
         exit;
     }
+    if ($sub === 'update/backup-delete') {
+        handle_admin_update_backup_delete();
+        exit;
+    }
     if ($sub === 'backups') {
         handle_admin_backups();
         exit;
@@ -3291,6 +3295,7 @@ function handle_admin_update(): void
         'writable' => update_writable_ok(),
         'zipAvailable' => class_exists('ZipArchive'),
         'repo' => update_repo(),
+        'backups' => update_backup_list(),
     ], theme_path('admin', 'layout'));
 }
 
@@ -3307,8 +3312,28 @@ function handle_admin_update_check(): void
     redirect(url('admin/update'));
 }
 
+/** Einzelne Update-Sicherung aus data/updates/ löschen (mit Bestätigungsdialog im Formular). */
+function handle_admin_update_backup_delete(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/update'));
+        return;
+    }
+    require_csrf();
+    $name = basename((string)($_POST['backup'] ?? ''));
+    if ($name !== '' && update_backup_delete($name)) {
+        if (function_exists('install_size_forget')) {
+            install_size_forget();
+        }
+        flash('success', sprintf(t('update_backup_deleted'), $name));
+    } else {
+        flash('error', t('update_backup_delete_failed'));
+    }
+    redirect(url('admin/update'));
+}
+
 /** Neueste Version herunterladen und die Programmdateien ersetzen. */
-function handle_admin_update_run(): void
 {
     require_role('admin');
     if (!is_post()) {
