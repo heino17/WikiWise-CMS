@@ -48,6 +48,23 @@ function update_is_newer(string $candidate, string $current): bool
     return version_compare($c, update_normalize_version($current), '>');
 }
 
+/**
+ * Neuere Version nur aus dem Zwischenspeicher (ohne Netzabfrage).
+ * Fuer Hinweise wie das Badge an der Admin-Navigation: Die frische
+ * Pruefung bleibt der Seite /admin/update vorbehalten; hier wird nur
+ * gelesen, was dort (oder beim Aktualisieren) zuletzt ermittelt wurde.
+ * Rueckgabe: Versionsnummer der neueren Version oder NULL.
+ */
+function update_available_cached(): ?string
+{
+    $cache = read_json('update-check.json', []);
+    if (!is_array($cache) || empty($cache['ok'])) {
+        return null;
+    }
+    $version = update_normalize_version((string)($cache['version'] ?? ''));
+    return update_is_newer($version, WIKIWISE_VERSION) ? $version : null;
+}
+
 /** Liste der Programmordner und -dateien, die eine Aktualisierung ersetzen darf. */
 function update_allowed_roots(): array
 {

@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.91.7
+- **Version:** 1.92.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -635,6 +635,7 @@ Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
 - **Was ersetzt wird:** nur `app/`, `assets/`, `demos/`, `lang/`, `plugins/`, `themes/` sowie `index.php`, `.htaccess`, `.gitignore`, die README-Dateien, `CHANGELOG.md`, `LICENSE.md` und `SECURITY.md`. `data/` bleibt unangetastet, ebenso eigene Dateien wie `AGENTS.md` oder `config.local.php`. Es wird nur überschrieben, nichts gelöscht.
 - **Sicherung und Rücknahme:** Vor dem Kopieren entsteht `data/updates/code-v<alte Version>-<Datum>.zip` mit allen Dateien, die ersetzt werden. Schlägt das Kopieren fehl, werden die bereits ersetzten Dateien automatisch aus dieser Sicherung zurückgeholt.
 - **Voraussetzungen:** Admin-Recht, Schreibrechte auf die Programmordner (und `data/updates/`), PHP-Erweiterung `ZipArchive`, `curl` empfohlen (sonst `allow_url_fopen`). Nur Admins; CSRF-Schutz; Fehlermeldungen zu GitHub, Download, Archiv oder Schreibrechten stehen direkt auf der Seite.
+- **Badge in der Sidebar:** Liegt eine neuere Version bereit, zeigt der Link „Aktualisierung“ in der Admin-Sidebar ein buntes Badge mit der neuen Versionsnummer. Dafür wird nur der Zwischenspeicher `data/update-check.json` gelesen (`update_available_cached()` in `app/update.php`) – die Sidebar selbst fragt GitHub nicht ab; die Prüfung geschieht erst auf dieser Seite, danach erscheint das Badge überall im Admin (nur für Admins).
 - **Nur stabile Tags:** Vorabversionen ohne `X.Y.Z`-Tag werden übergangen; die Prüfung lässt sich per **Nach Updates suchen** neu anstoßen. Der Filter `update_repo` ändert das Repository.
 
 ### Demo-Daten (Export und Import)

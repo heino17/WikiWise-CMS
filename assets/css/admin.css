@@ -2288,6 +2288,33 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     vertical-align: middle;
 }
 
+/* Hinweis-Badge am Update-Link der Sidebar: bunt, damit ein bereitstehendes
+   Update sofort ins Auge faellt. Die Versionsnummer steht im Badge selbst;
+   der Link traegt zusaetzlich eine aria-label mit dem vollen Hinweis. */
+.admin-update-badge {
+    display: inline-block;
+    margin-left: .35rem;
+    padding: .08rem .5rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e64980, #f76707, #f59f00);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(230, 73, 128, .35);
+}
+.admin-sidebar nav a.has-update-badge:hover .admin-update-badge,
+.admin-sidebar nav a.has-update-badge:focus-visible .admin-update-badge { filter: brightness(1.08); }
+@media (prefers-reduced-motion: no-preference) {
+    .admin-update-badge { animation: ww-update-badge-pulse 2.2s ease-in-out infinite; }
+    @keyframes ww-update-badge-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.06); }
+    }
+}
+
 /* Einstellungen: Kontakt und Versand */
 .settings-contact-box,
 .settings-mail {

@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.92.0] – 2026-12-26
+
+### Neu
+
+- **Update-Badge in der Admin-Sidebar:** Liegt auf GitHub eine neuere Version bereit, trägt der Link „Aktualisierung“ in der Sidebar ein buntes Badge mit der neuen Versionsnummer (z. B. „Neu 1.93.0 ✨“, `themes/default/admin/layout.php`, `assets/css/admin.css`). Gelesen wird dafür ausschließlich der Zwischenspeicher `data/update-check.json` über die neue Funktion `update_available_cached()` in `app/update.php` – die Sidebar fragt GitHub **nicht** bei jedem Aufruf ab. Die eigentliche Prüfung bleibt der Seite `/admin/update` vorbehalten; nach dem Prüfen dort erscheint das Badge auf allen Admin-Seiten. Sichtbar nur für Admins, ohne Dashboard-Karte.
+
 ## [1.91.7] – 2026-12-26
 
 ### Behoben
