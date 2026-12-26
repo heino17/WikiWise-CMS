@@ -899,43 +899,46 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         if (!in_array($tbFile, themebuilder_files(), true)) { $tbFile = 'style.css'; }
         $tbContent = ($tbTheme !== '' && themebuilder_valid_name($tbTheme)) ? themebuilder_read_file($tbTheme, $tbFile) : null;
         ?>
-        <fieldset class="settings-extras-box settings-themebuilder-box">
-            <legend><?= e(t('settings_tab_themebuilder')) ?></legend>
-            <p class="hint"><?= e(t('themebuilder_hint')) ?></p>
-            <p class="hint"><?= e(t('themebuilder_update_hint')) ?></p>
-            <?php if (!$tbThemes): ?>
-                <p class="hint"><?= e(t('themebuilder_empty')) ?></p>
-            <?php else: ?>
-                <ul class="themebuilder-list">
-                    <?php foreach ($tbThemes as $tb): ?>
-                        <li class="themebuilder-row<?= $tb['active'] ? ' is-active' : '' ?>">
-                            <strong><?= e($tb['name']) ?></strong>
+        <div class="tb-intro">
+            <h3 class="tb-title"><?= e(t('settings_tab_themebuilder')) ?></h3>
+            <p class="hint tb-intro-line"><?= e(t('themebuilder_hint')) ?></p>
+            <p class="hint tb-intro-line"><?= e(t('themebuilder_update_hint')) ?></p>
+        </div>
+        <?php if (!$tbThemes): ?>
+            <p class="hint"><?= e(t('themebuilder_empty')) ?></p>
+        <?php else: ?>
+            <ul class="themebuilder-cards">
+                <?php foreach ($tbThemes as $tb): ?>
+                    <li class="themebuilder-card<?= $tb['active'] ? ' is-active' : '' ?>">
+                        <div class="tb-card-head">
+                            <strong class="tb-card-name"><?= e($tb['name']) ?></strong>
                             <?php if ($tb['active']): ?><span class="hint">(<?= e(t('themebuilder_active')) ?>)</span><?php endif; ?>
                             <?php if ($tb['builtin']): ?><span class="hint">· <?= e(t('themebuilder_builtin')) ?></span><?php endif; ?>
-                            <span class="hint">
-                                <?php $tbFiles = []; foreach ($tb['files'] as $tbRel => $tbHas) { $tbFiles[] = $tbHas ? $tbRel : ''; } $tbFiles = array_filter($tbFiles); ?>
-                                <?= e($tbFiles ? implode(', ', $tbFiles) : t('themebuilder_no_files')) ?>
-                            </span>
-                            <span class="themebuilder-actions">
-                                <?php if (!$tb['active']): ?>
-                                    <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline">
-                                        <?= csrf_field() ?><input type="hidden" name="action" value="activate"><input type="hidden" name="name" value="<?= e($tb['name']) ?>">
-                                        <button type="submit" class="btn-secondary"><?= e(t('themebuilder_activate')) ?></button>
-                                    </form>
-                                <?php endif; ?>
-                                <a class="btn-secondary" href="<?= e(url('admin/settings')) ?>?tb_theme=<?= e($tb['name']) ?>&tb_file=<?= e($tbFile) ?>#themebuilder"><?= e(t('themebuilder_edit')) ?></a>
-                                <?php if (!$tb['builtin'] && !$tb['active']): ?>
-                                    <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline" onsubmit="return confirm(<?= e(json_encode(t('themebuilder_delete_confirm') . ' ' . $tb['name'])) ?>)">
-                                        <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="name" value="<?= e($tb['name']) ?>">
-                                        <button type="submit" class="btn-secondary"><?= e(t('themebuilder_delete')) ?></button>
-                                    </form>
-                                <?php endif; ?>
-                            </span>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php endif; ?>
-        </fieldset>
+                        </div>
+                        <span class="hint tb-card-files">
+                            <?php $tbFiles = []; foreach ($tb['files'] as $tbRel => $tbHas) { $tbFiles[] = $tbHas ? $tbRel : ''; } $tbFiles = array_filter($tbFiles); ?>
+                            <?= e($tbFiles ? implode(', ', $tbFiles) : t('themebuilder_no_files')) ?>
+                        </span>
+                        <span class="themebuilder-actions tb-card-actions">
+                            <?php if (!$tb['active']): ?>
+                                <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline">
+                                    <?= csrf_field() ?><input type="hidden" name="action" value="activate"><input type="hidden" name="name" value="<?= e($tb['name']) ?>">
+                                    <button type="submit" class="btn-secondary"><?= e(t('themebuilder_activate')) ?></button>
+                                </form>
+                            <?php endif; ?>
+                            <a class="btn-secondary" href="<?= e(url('admin/settings')) ?>?tb_theme=<?= e($tb['name']) ?>&tb_file=<?= e($tbFile) ?>#themebuilder"><?= e(t('themebuilder_edit')) ?></a>
+                            <?php if (!$tb['builtin'] && !$tb['active']): ?>
+                                <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline" onsubmit="return confirm(<?= e(json_encode(t('themebuilder_delete_confirm') . ' ' . $tb['name'])) ?>)">
+                                    <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="name" value="<?= e($tb['name']) ?>">
+                                    <button type="submit" class="btn-secondary"><?= e(t('themebuilder_delete')) ?></button>
+                                </form>
+                            <?php endif; ?>
+                        </span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+
 
         <fieldset class="settings-extras-box settings-themebuilder-box">
             <legend><?= e(t('themebuilder_new_legend')) ?></legend>

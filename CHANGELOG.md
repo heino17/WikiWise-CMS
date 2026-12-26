@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.98.0] – 2026-12-26
+
+### Changed
+
+- **Theme Workshop layout:** the two hints now span the full width on their own lines above the themes, and the theme list is shown as cards side by side (default/docs/editorial/minimal, two columns on medium screens, stacked on phones). Actions (activate/edit/delete) sit at the bottom of each card; the active theme is highlighted.
+
 ## [1.97.2] – 2026-12-26
 
 ### Fixed
