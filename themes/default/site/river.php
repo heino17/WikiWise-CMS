@@ -8,6 +8,28 @@ $riverAllTags = isset($riverAllTags) && is_array($riverAllTags) ? $riverAllTags 
 $riverTag = isset($riverTag) ? (string)$riverTag : '';
 $riverFrom = isset($riverFrom) ? (string)$riverFrom : '';
 $riverTagsVisible = frontend_tags_enabled(isset($settings) && is_array($settings) ? $settings : null);
+// Ueberschrift im Fluss: Menue-Beschriftung statt Seitentitel, wie im
+// Seitenbaum auf /admin/menus (z. B. \u201eWas es kann\u201c statt \u201eCMS README\u201c).
+// Reihenfolge: gespeicherte Menue-Labels aus menus.json, sonst
+// pages[].menu_label, erst dann der Titel.
+$riverMenuLabels = [];
+if (function_exists('read_menus')) {
+    foreach (read_menus() as $riverAreaItems) {
+        if (!is_array($riverAreaItems)) {
+            continue;
+        }
+        foreach ($riverAreaItems as $riverItem) {
+            if (!is_array($riverItem)) {
+                continue;
+            }
+            $riverItemSlug = (string)($riverItem['slug'] ?? '');
+            $riverItemLabel = trim((string)($riverItem['label'] ?? ''));
+            if ($riverItemSlug !== '' && $riverItemLabel !== '' && !isset($riverMenuLabels[$riverItemSlug])) {
+                $riverMenuLabels[$riverItemSlug] = $riverItemLabel;
+            }
+        }
+    }
+}
 // „Fluss verlassen“ fuehrt zurueck auf die Seite, von der das Schlagwort
 // angeklickt wurde; ohne from (z. B. direkt aufgerufen) zur Startseite.
 if ($riverFrom !== '' && $riverFrom !== $riverHome) {
@@ -59,7 +81,8 @@ if ($riverFrom !== '' && $riverFrom !== $riverHome) {
             if ($riverSlug === '') {
                 continue;
             }
-            $riverTitle = (string)($riverPage['title'] ?? $riverSlug);
+            $riverOwnLabel = trim((string)($riverPage['menu_label'] ?? ''));
+            $riverTitle = $riverMenuLabels[$riverSlug] ?? ($riverOwnLabel !== '' ? $riverOwnLabel : (string)($riverPage['title'] ?? $riverSlug));
             $riverUrl = url($riverSlug === $riverHome ? '/' : $riverSlug);
             // Wie in page.php: Upload-Pfade auf die tatsaechliche Basis der
             // Installation umschreiben.

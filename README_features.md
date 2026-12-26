@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.96.1
+- **Version:** 1.96.2
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -484,6 +484,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 - Zeigt **alle veröffentlichten Seiten der aktuellen Sprache** hintereinander.
 - Reihenfolge = **Seitenbaum** (Eltern vor Kindern, Geschwister nach `order`).
+- **Überschriften:** Die Menü-Beschriftung statt des Seitentitels (gespeicherte Menü-Labels aus `menus.json`, sonst `menu_label` der Seite, erst dann der Titel) – z. B. „Was es kann“ statt „CMS README“.
 - **Schalter:** Einstellungen → Darstellung → „Fluss im Frontend“ (Standard: an). Ausgeschaltet antwortet `/fluss` mit 404 und Schlagworte verschwinden im Frontend.
 - **Schlagwortfilter** über Dropdown (alle Tags der Sprache, nur bei eingeschalteten Schlagworten); URL: `/fluss?tag=…`.
 - **Drucken**-Button (`window.print()`).

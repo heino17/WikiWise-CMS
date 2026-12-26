@@ -11,7 +11,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.en.md`](README_features.en.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.96.1 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.96.2 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 🖼️ Screenshots
 
@@ -41,7 +41,7 @@ Server ist ein Dateikopiervorgang.
 - 🖼️ **Bildnachweis:** Das mitgelieferte Plugin `bildnachweis` setzt unten im Footer einen Link „Bildnachweise“, der ein Fenster mit Urheber, Quelle, Lizenz und Änderungshinweisen öffnet – die Angaben stehen direkt im Plugin.
 - 🐦‍🔥 **Favicon:** Mitgelieferter Phönix als `favicon.ico` (16/32/48/64 px) samt Apple-Touch-Icon, zentral in allen vier Site-Themes und im Admin eingebunden.
 - 🔎 **Volltextsuche:** Eingebaute Suche im Frontend (`/suche` bzw. `/search`), optional direkt im Header; beim Sprachwechsel bleibt der Suchbegriff erhalten.
-- 📜 **Fluss-Ansicht & Nach-oben-Knopf:** Alle veröffentlichten Seiten einer Sprache hintereinander (filterbar nach Schlagwort, druckbar) und optionaler Nach-oben-Knopf mit Lesefortschrittsring.
+- 📜 **Fluss-Ansicht & Nach-oben-Knopf:** Alle veröffentlichten Seiten einer Sprache hintereinander mit Menü-Beschriftung als Überschrift (filterbar nach Schlagwort, druckbar) und optionaler Nach-oben-Knopf mit Lesefortschrittsring.
 - 🌍 **Mehrsprachigkeit & Sprach-Fallback:** Übersetzungsverweise, Sprachumschalter, zentrale **Übersetzungs-Übersicht** (`/admin/translations`) und optionaler Sprach-Fallback mit Hinweis-Balken.
 - ✉️ **Kontaktformular:** Echte Seite je Sprache (`/kontakt`, `/contact`) mit Pflichtfeldern, Honeypot und Datenschutz-Einwilligung.
 - ♿ **Barrierefreiheit & Cookie-Hinweis:** Sprunglink „Zum Inhalt springen“, Tastatur-Navigation im Seitenbaum, `prefers-reduced-motion` und Cookie-Banner mit notwendigen und optionalen Kategorien.

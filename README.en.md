@@ -9,7 +9,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
 > 🛡️ The security model is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.96.1 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.96.2 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 🖼️ Screenshots
 
@@ -39,7 +39,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 - 🖼️ **Image credits:** The bundled `bildnachweis` plugin adds an “Image credits” link at the bottom of the footer that opens a dialog with author, source, licence and change notes – the entries live directly in the plugin.
 - 🐦‍🔥 **Favicon:** Bundled phoenix as `favicon.ico` (16/32/48/64 px) plus an Apple Touch icon, centrally included in all four site themes and in the admin.
 - 🔎 **Full-text search:** built-in search in the front end (`/suche` or `/search`), optionally right in the header; the search term is kept when switching languages.
-- 📜 **River view & back-to-top button:** all published pages of a language one after another (filterable by tag, printable) and an optional back-to-top button with a reading progress ring.
+- 📜 **River view & back-to-top button:** all published pages of a language one after another with the menu label as heading (filterable by tag, printable) and an optional back-to-top button with a reading progress ring.
 - 🌍 **Multilingual support & language fallback:** translation links, language switcher, central **translation overview** (`/admin/translations`) and an optional language fallback with a notice bar.
 - ✉️ **Contact form:** a real page per language (`/kontakt`, `/contact`) with required fields, honeypot and privacy consent.
 - ♿ **Accessibility & cookie notice:** “Skip to content” link, keyboard navigation in the page tree, `prefers-reduced-motion` and cookie banner with necessary and optional categories.

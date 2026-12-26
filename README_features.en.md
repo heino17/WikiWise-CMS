@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.96.1
+- **Version:** 1.96.2
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -484,6 +484,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 
 - Shows **all published pages of the current language** one after another.
 - Order = **page tree** (parents before children, siblings by `order`).
+- **Headings:** the menu label instead of the page title (saved menu labels from `menus.json`, otherwise the page `menu_label`, then the title) – e.g. “What it can do” instead of “CMS README”.
 - **Toggle:** Settings → Appearance → “River in the front end” (default: on). When off, `/fluss` returns 404 and tags disappear in the front end.
 - **Tag filter** via dropdown (all tags of the language, only when tags are enabled); URL: `/fluss?tag=…`.
 - **Print** button (`window.print()`).

@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.96.2] – 2026-12-26
+
+### Geaendert
+
+- **Fluss-Ansicht zeigt Menue-Beschriftung als Ueberschrift:** Auf /fluss stehen jetzt die gespeicherten Menue-Labels (z. B. \u201eWas es kann\u201c statt \u201eCMS README\u201c) statt der Seitentitel, wie bereits im Seitenbaum auf /admin/menus. Fallback-Reihenfolge: Menue-Labels aus data/menus.json, sonst pages[].menu_label, erst dann der Titel (themes/default/site/river.php). Die normale Seitenansicht bleibt unveraendert.
+
 ## [1.96.1] – 2026-12-26
 
 ### Behoben
