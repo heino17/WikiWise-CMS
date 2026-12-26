@@ -888,6 +888,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         </fieldset>
     </section>
 
+    </form>
+    <!-- themebuilder-outside-settings-form -->
     <section class="settings-panel" role="tabpanel" id="panel-themebuilder" aria-labelledby="tab-themebuilder" data-settings-panel="themebuilder" hidden>
         <?php
         $tbThemes = function_exists('themebuilder_list') ? themebuilder_list() : [];
@@ -2087,7 +2089,6 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         sync(false);
     })();
     </script>
-</form>
 <script>
 (function () {
     var bar = document.querySelector('[data-page-actions]');

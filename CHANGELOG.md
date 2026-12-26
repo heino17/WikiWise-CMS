@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.97.2] – 2026-12-26
+
+### Fixed
+
+- **Theme Workshop: activating `default` in `/admin/settings#themebuilder` did nothing** — the workshop panel was inside the big settings form (`admin/settings/save`), so the browser dropped the nested activate/copy/edit forms and submitted the settings form instead (theme stayed on docs/editorial/minimal). The panel now sits outside the settings form; settings save and workshop actions work independently again.
+
 ## [1.97.1] – 2026-12-26
 
 ### Behoben
