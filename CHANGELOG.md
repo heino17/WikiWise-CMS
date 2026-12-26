@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.95.1] – 2026-12-26
+
+### Behoben
+
+- **Erste drei Dashboard-Karten fehlten:** Bei der serverseitigen Reihenfolge-Renderung (v1.95.0) fehlte vor den ob_start-Aufrufen ab der zweiten Karte das einleitende PHP-Tag, sodass Status, Startseite und Seiten in einen falschen Puffer geschluckt und die uebrigen Karten ungeordnet direkt ausgegeben wurden. Alle 11 Karten-Segmente sind jetzt sauber eroeffnet; der Zieh-Griff zeigt das vorgesehene Zeichen.
+
 ## [1.95.0] – 2026-12-26
 
 ### Neu
