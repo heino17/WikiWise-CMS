@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.99.6] – 2026-12-27
+
+### Fixed
+
+- **Theme Workshop: saving a file no longer lands on the General tab** — the save redirect now returns to the workshop tab with the edited theme/file selected (`?tb_theme=…&tb_file=…#themebuilder`), and the settings tab script robustly understands those params (plus `#themebuilder/theme/file` style hashes) instead of falling back to General. Same landing behaviour kept for copy/delete/activate.
+
 ## [1.99.5] – 2026-12-27
 
 ### Changed

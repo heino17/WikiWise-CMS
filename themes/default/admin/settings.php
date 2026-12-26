@@ -1186,8 +1186,9 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         }
 
         var initial = '';
-        var hash = (window.location.hash || '').replace(/^#(?:tab-|panel-)?/, '');
+        var hash = (window.location.hash || '').replace(/^#(?:tab-|panel-)?/, '').split('/')[0];
         if (hash) initial = hash;
+        if (!initial && /[?&]tb_(theme|file)=/.test(window.location.search)) initial = 'themebuilder';
         if (!initial) {
             try { initial = sessionStorage.getItem(storageKey) || ''; } catch (e) {}
         }
