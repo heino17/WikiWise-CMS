@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.98.5] – 2026-12-26
+
+### Fixed
+
+- **Settings: pin switch for the actions bar had no effect in the Theme Workshop tab** — since the workshop panel moved outside the settings form (1.97.2), the sticky actions bar was trapped inside that form and could not stick while scrolling the workshop panel. The bar now sits outside the form and its Save button submits via form="ww-settings-form", so it sticks across all settings tabs again.
+
 ## [1.98.4] – 2026-12-26
 
 ### Changed

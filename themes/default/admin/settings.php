@@ -22,11 +22,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
 }
 ?>
 <h1><?= e(t('settings')) ?></h1>
-<form method="post" action="<?= e(url('admin/settings/save')) ?>">
-    <?= csrf_field() ?>
-
-    <div class="form-actions page-form-actions is-sticky" data-page-actions data-actions-storage="ww_settings_actions_sticky">
-        <button type="submit"><?= e(t('save')) ?></button>
+<div class="form-actions page-form-actions is-sticky" data-page-actions data-actions-storage="ww_settings_actions_sticky">
+        <button type="submit" form="ww-settings-form"><?= e(t('save')) ?></button>
         <label class="page-actions-pin" title="<?= e(t('page_actions_pin_hint')) ?>">
             <span><?= e(t('page_actions_pin')) ?></span>
             <span class="switch">
@@ -35,6 +32,9 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             </span>
         </label>
     </div>
+
+<form method="post" id="ww-settings-form" action="<?= e(url('admin/settings/save')) ?>">
+    <?= csrf_field() ?>
 
     <div class="settings-tabs" role="tablist" aria-label="<?= e(t('settings')) ?>">
         <button type="button" role="tab" class="settings-tab is-active" id="tab-general" aria-controls="panel-general" aria-selected="true" data-settings-tab="general"><?= e(t('settings_tab_general')) ?></button>
