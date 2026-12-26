@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.91.3] – 2026-12-26
+
+### Behoben
+
+- **Dashboard-Karte „Aktuelle Startseite“ sprachabhängig:** `dashboard_data()` (`app/router.php`) nutzt jetzt `home_slug_for_lang()` für die aktuelle Admin-Sprache (mit Rückfall auf `home_slug`), sodass im englischen Admin z. B. `Startpage` (`/home-en`) statt `Startseite` (`/home`) erscheint.
+
 ## [1.91.2] – 2026-12-26
 
 ### Behoben

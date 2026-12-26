@@ -874,6 +874,13 @@ function dashboard_data(): array
     $settings = read_settings();
 
     $homeSlug = (string)($settings['home_slug'] ?? 'home');
+    $adminLang = function_exists('current_lang') ? (string)current_lang() : (string)($settings['default_lang'] ?? 'de');
+    if (function_exists('home_slug_for_lang')) {
+        $langHome = home_slug_for_lang($adminLang, $pages);
+        if (is_string($langHome) && $langHome !== '' && isset($pages[$langHome])) {
+            $homeSlug = $langHome;
+        }
+    }
     $homePage = $pages[$homeSlug] ?? null;
     $homeTitle = is_array($homePage) && trim((string)($homePage['title'] ?? '')) !== ''
         ? (string)$homePage['title']
