@@ -977,6 +977,7 @@ return [
     'update_current' => '설치된 버전',
     'update_latest' => '최신 버전',
     'update_up_to_date' => '최신 상태입니다.',
+    'update_badge_new' => '새 %s',
     'update_available' => '버전 %s을(를) 사용할 수 있습니다.',
     'update_check' => '업데이트 확인',
     'update_checked' => '마지막 확인: %s',

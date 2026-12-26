@@ -975,6 +975,7 @@ return [
     'update_current' => 'Установленная версия',
     'update_latest' => 'Последняя версия',
     'update_up_to_date' => 'У вас установлена последняя версия.',
+    'update_badge_new' => 'Новая %s',
     'update_available' => 'Доступна версия %s.',
     'update_check' => 'Проверить обновления',
     'update_checked' => 'Последняя проверка: %s',

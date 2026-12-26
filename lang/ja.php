@@ -977,6 +977,7 @@ return [
     'update_current' => 'インストール済みバージョン',
     'update_latest' => '最新バージョン',
     'update_up_to_date' => '最新の状態です。',
+    'update_badge_new' => '新 %s',
     'update_available' => 'バージョン %s が利用可能です。',
     'update_check' => 'アップデートを確認',
     'update_checked' => '最終確認: %s',

@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.92.1] – 2026-12-26
+
+### Behoben
+
+- **Badge-Text in der Admin-Sidebar sprachrichtig:** Das Update-Badge („Neu …“) an der Sidebar nutzt jetzt den neuen Sprachschlüssel `update_badge_new` in allen acht Sprachdateien (de/en/es/fr/ja/ko/ru/zh-CN) statt des hartcodierten deutschen „Neu“. Zudem sind die englischen READMEs (`README.en.md`, `README_features.en.md`) auf den aktuellen Stand gezogen.
+
 ## [1.92.0] – 2026-12-26
 
 ### Neu

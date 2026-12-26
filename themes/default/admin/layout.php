@@ -102,7 +102,7 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
                 // /admin/update, danach erscheint das Badge hier.
                 $wwUpdateBadgeVersion = function_exists('update_available_cached') ? update_available_cached() : null;
                 ?>
-                <a href="<?= e(url('admin/update')) ?>"<?php if ($wwUpdateBadgeVersion !== null): ?> class="has-update-badge" aria-label="<?= e(t('update_title')) ?>: <?= e(sprintf(t('update_available'), $wwUpdateBadgeVersion)) ?>"<?php endif; ?>><?= $wwNavIcon('update') ?><?= e(t('update_title')) ?><?php if ($wwUpdateBadgeVersion !== null): ?> <span class="admin-update-badge" title="<?= e(sprintf(t('update_available'), $wwUpdateBadgeVersion)) ?>">Neu&nbsp;<?= e($wwUpdateBadgeVersion) ?> ✨</span><?php endif; ?></a>
+                <a href="<?= e(url('admin/update')) ?>"<?php if ($wwUpdateBadgeVersion !== null): ?> class="has-update-badge" aria-label="<?= e(t('update_title')) ?>: <?= e(sprintf(t('update_available'), $wwUpdateBadgeVersion)) ?>"<?php endif; ?>><?= $wwNavIcon('update') ?><?= e(t('update_title')) ?><?php if ($wwUpdateBadgeVersion !== null): ?> <span class="admin-update-badge" title="<?= e(sprintf(t('update_available'), $wwUpdateBadgeVersion)) ?>"><?= e(sprintf(t('update_badge_new'), $wwUpdateBadgeVersion)) ?> ✨</span><?php endif; ?></a>
                 <a href="<?= e(url('admin/security')) ?>"><?= $wwNavIcon('security') ?><?= e(t('security')) ?></a>
             <?php endif; ?>
             <a href="<?= e(url('/')) ?>"><?= $wwNavIcon('view_site') ?><?= e(t('view_site')) ?></a>

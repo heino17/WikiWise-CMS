@@ -977,6 +977,7 @@ return [
     'update_current' => 'Version installée',
     'update_latest' => 'Dernière version',
     'update_up_to_date' => 'Vous êtes à jour.',
+    'update_badge_new' => 'Nouveau %s',
     'update_available' => 'La version %s est disponible.',
     'update_check' => 'Rechercher des mises à jour',
     'update_checked' => 'Dernière vérification : %s',

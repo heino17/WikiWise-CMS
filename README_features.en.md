@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.91.7
+- **Version:** 1.92.1
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -635,6 +635,7 @@ Can be enabled under **Settings → Extras → Enable cookie banner**.
 - **What is replaced:** only `app/`, `assets/`, `demos/`, `lang/`, `plugins/`, `themes/` and `index.php`, `.htaccess`, `.gitignore`, the README files, `CHANGELOG.md`, `LICENSE.md` and `SECURITY.md`. `data/` stays untouched, as do local files such as `AGENTS.md` or `config.local.php`. Files are only overwritten, never deleted.
 - **Backup and rollback:** Before copying, `data/updates/code-v<old version>-<date>.zip` is created with every file that will be replaced. If copying fails, the files already replaced are restored automatically from this backup.
 - **Requirements:** admin role, write access to the program folders (and `data/updates/`), PHP `ZipArchive` extension, `curl` recommended (otherwise `allow_url_fopen`). Admins only; CSRF protection; errors about GitHub, download, archive or permissions are shown on the page.
+- **Badge in the sidebar:** When a newer version is available, the “Update” link in the admin sidebar shows a colourful badge with the new version number. This reads only the `data/update-check.json` cache (`update_available_cached()` in `app/update.php`) – the sidebar itself does not query GitHub; the check happens only on this page, after which the badge appears throughout the admin area (admins only).
 - **Stable tags only:** pre-releases without an `X.Y.Z` tag are skipped; **Check for updates** forces a fresh check. The `update_repo` filter changes the repository.
 
 ### Demo data (export and import)

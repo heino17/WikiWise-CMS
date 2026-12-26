@@ -977,6 +977,7 @@ return [
     'update_current' => '已安装版本',
     'update_latest' => '最新版本',
     'update_up_to_date' => '已是最新版本。',
+    'update_badge_new' => '新版 %s',
     'update_available' => '版本 %s 可用。',
     'update_check' => '检查更新',
     'update_checked' => '上次检查：%s',
