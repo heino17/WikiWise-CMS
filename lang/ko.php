@@ -258,6 +258,7 @@ return [
     'dashboard_cards_toggle' => '카드',
     'dashboard_card_pin_hint' => '고정: 카드 행이 접혀 있어도 카드가 표시됩니다. 클릭하여 변경.',
     'dashboard_card_pin_label' => '접힌 상태에서 카드 표시',
+    'dashboard_card_drag_hint' => '카드를 끌어서 행 순서를 바꿀 수 있습니다 (즉시 저장).',
     'manage' => '관리',
     'page_count' => '페이지',
     'user_count' => '사용자',

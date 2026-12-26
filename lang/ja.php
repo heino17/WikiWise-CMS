@@ -258,6 +258,7 @@ return [
     'dashboard_cards_toggle' => 'カード',
     'dashboard_card_pin_hint' => '固定：カード行を折りたたんでも表示されます。クリックで変更。',
     'dashboard_card_pin_label' => '折りたたみ時にカードを表示',
+    'dashboard_card_drag_hint' => 'カードをドラッグして並べ替えます（すぐに保存）。',
     'manage' => '管理',
     'page_count' => 'ページ数',
     'user_count' => 'ユーザー数',

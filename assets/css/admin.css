@@ -170,6 +170,23 @@ a { color: var(--link-color, var(--accent-color, #b8860b)); }
     opacity: .55;
 }
 .card-pin:hover { opacity: 1; }
+/* Zieh-Griff je Karte (⠿): per Drag&Drop Karten in der Reihe ordnen, sofort gespeichert. */
+.card-grip {
+    position: absolute;
+    top: .45rem;
+    left: .55rem;
+    padding: .1rem .3rem;
+    border-radius: 6px;
+    color: var(--text-muted, #8b7355);
+    font-size: .95rem;
+    line-height: 1;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+.card-grip:active { cursor: grabbing; }
+.card-wird-gezogen { opacity: .45; }
+.card-drop-hint { outline: 2px dashed var(--accent-color, #b8860b); outline-offset: -2px; }
 .card-pin[aria-pressed="false"] { opacity: .25; filter: grayscale(1); }
 .card-pin:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; opacity: 1; }
 .cards {

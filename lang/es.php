@@ -258,6 +258,7 @@ return [
     'dashboard_cards_toggle' => 'Tarjetas',
     'dashboard_card_pin_hint' => 'Con chincheta: la tarjeta sigue visible con la fila plegada. Haz clic para cambiar.',
     'dashboard_card_pin_label' => 'Mostrar tarjeta plegada',
+    'dashboard_card_drag_hint' => 'Arrastra la tarjeta para ordenarla en la fila (se guarda al instante).',
     'manage' => 'Gestionar',
     'page_count' => 'Páginas',
     'user_count' => 'Usuarios',

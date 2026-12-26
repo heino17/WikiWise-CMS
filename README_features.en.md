@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.94.2
+- **Version:** 1.95.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -137,7 +137,8 @@ The installer checks writability in advance and states this cause in plain text 
 - **Server snapshots:** count, link to backups.
 - **Users:** count, link to user management.
 - **Inbox** (admin only): unread messages as a large number, plus total and spam share; link “Open inbox”. The card appears as soon as the contact form is active or messages exist.
-- **Cards collapsible:** The “Cards” button at the top right collapses/expands the whole card row; the pin button (📌) on each card decides whether it stays visible when collapsed or is hidden. Remembered in the browser (`localStorage`) – without JS everything stays visible.
+- **Cards reorder & remember (server-side):** The drag handle (⠿) on each card reorders the row; order, visible cards and collapsed state are saved immediately per user in `data/dashboard-cards.json` – clearing the browser storage no longer loses them. The file is excluded from backups.
+- **Cards collapsible:** The “Cards” button at the top right collapses/expands the whole card row; the pin button (📌) on each card decides whether it stays visible when collapsed or is hidden. Remembered server-side per user in `data/dashboard-cards.json` – without JS everything stays visible.
 - **Total size:** sum of all files in the project folder (excluding `.git`), plus file count and shares for uploads, snapshots and update backups (`data/updates/`); button “↻ Measure again”. The value is cached for 10 minutes (`data/install-size.json`) and discarded after uploads, deletions and snapshots – so the dashboard does not measure the whole folder on every load. With unreadable subfolders it shows “partly (folder not readable)”.
 - **Visitor statistics** (admin only): views today as a large number, plus the total of the last 30 days; link “Open statistics”. Signed-in users are not counted and at most one view is counted per browser session, so repeated visits of your own barely change the card.
 - **Security** (admin only): failed attempts of the last 24 hours as a large number, plus the last login with username and “2 hrs ago” as well as currently locked accounts; link “View logins”. As soon as there are failed attempts or a lock, number and border turn red (`has-fails`). The card sits behind “Total size”.

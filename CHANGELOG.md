@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.95.0] – 2026-12-26
+
+### Neu
+
+- **Dashboard-Karten per Drag & Drop ordnen, serverseitig gespeichert:** Jede Karte hat oben links einen Zieh-Griff (⠿); Ziehen und Loslassen ordnet die Karte in der Reihe neu. Reihenfolge, angeknipste Karten und Offen-Stand werden **sofort ohne Extra-Knopf** in `data/dashboard-cards.json` **pro Benutzer** gespeichert (`dashboard_cards_prefs()`/`dashboard_cards_save()` in `app/storage.php`, Endpoint `POST /admin/dashboard-cards` mit CSRF in `app/router.php`) – Browser-Speicher leeren löscht die Einstellungen damit nicht mehr. Die gespeicherte Reihenfolge wird bereits serverseitig gerendert (`themes/default/admin/dashboard.php`); die Datei ist von Sicherungen ausgenommen.
+
 ## [1.94.2] – 2026-12-26
 
 ### Behoben

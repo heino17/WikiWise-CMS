@@ -258,6 +258,7 @@ return [
     'dashboard_cards_toggle' => '卡片',
     'dashboard_card_pin_hint' => '已固定：即使卡片行折叠，此卡片仍可见。点击更改。',
     'dashboard_card_pin_label' => '折叠时显示卡片',
+    'dashboard_card_drag_hint' => '拖动卡片可重新排序（立即保存）。',
     'manage' => '管理',
     'page_count' => '页面数',
     'user_count' => '用户数',

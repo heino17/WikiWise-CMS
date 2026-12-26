@@ -60,6 +60,83 @@ function write_json(string $file, mixed $data): bool
     return rename($tmp, $path);
 }
 
+/** Feste Liste der Dashboard-Karten (IDs in der Standard-Reihenfolge). */
+function dashboard_card_ids(): array
+{
+    return ['status', 'home', 'pages', 'menus', 'uploads', 'snapshots', 'users', 'messages', 'size', 'stats', 'security'];
+}
+
+/**
+ * Dashboard-Karten-Vorliebe eines Benutzers aus data/dashboard-cards.json:
+ * Reihenfolge, sichtbare (angepinnte) Karten und ob die Reihe offen ist.
+ * Pro Benutzer gespeichert, damit Browser-Speicher leeren nichts löscht und
+ * sich Admin/Rédacteur gegenseitig nicht verstellen. Unbekannte oder fehlende
+ * Einträge fallen auf die Standard-Reihenfolge und „alle sichtbar“ zurück.
+ */
+function dashboard_cards_prefs(string $username): array
+{
+    $defaults = [
+        'order' => dashboard_card_ids(),
+        'visible' => dashboard_card_ids(),
+        'open' => true,
+    ];
+    if ($username === '') {
+        return $defaults;
+    }
+    $all = read_json('dashboard-cards.json', []);
+    $mine = is_array($all) && is_array($all[$username] ?? null) ? $all[$username] : [];
+    $known = dashboard_card_ids();
+    $order = [];
+    foreach ((is_array($mine['order'] ?? null) ? $mine['order'] : []) as $id) {
+        $id = (string)$id;
+        if (in_array($id, $known, true) && !in_array($id, $order, true)) {
+            $order[] = $id;
+        }
+    }
+    foreach ($known as $id) {
+        if (!in_array($id, $order, true)) { $order[] = $id; }
+    }
+    $visible = [];
+    foreach ((is_array($mine['visible'] ?? null) ? $mine['visible'] : $known) as $id) {
+        $id = (string)$id;
+        if (in_array($id, $known, true) && !in_array($id, $visible, true)) {
+            $visible[] = $id;
+        }
+    }
+    return [
+        'order' => $order,
+        'visible' => $visible,
+        'open' => !isset($mine['open']) || (bool)$mine['open'],
+    ];
+}
+
+/** Vorliebe eines Benutzers sofort speichern (ohne extra Knopf, wie der Baum). */
+function dashboard_cards_save(string $username, array $prefs): bool
+{
+    if ($username === '') {
+        return false;
+    }
+    $clean = dashboard_cards_prefs($username); // nur bekannte IDs, volle Reihenfolge
+    $known = dashboard_card_ids();
+    $order = [];
+    foreach ((is_array($prefs['order'] ?? null) ? $prefs['order'] : $clean['order']) as $id) {
+        $id = (string)$id;
+        if (in_array($id, $known, true) && !in_array($id, $order, true)) { $order[] = $id; }
+    }
+    foreach ($known as $id) {
+        if (!in_array($id, $order, true)) { $order[] = $id; }
+    }
+    $visible = [];
+    foreach ((is_array($prefs['visible'] ?? null) ? $prefs['visible'] : $clean['visible']) as $id) {
+        $id = (string)$id;
+        if (in_array($id, $known, true) && !in_array($id, $visible, true)) { $visible[] = $id; }
+    }
+    $all = read_json('dashboard-cards.json', []);
+    if (!is_array($all)) { $all = []; }
+    $all[$username] = ['order' => $order, 'visible' => $visible, 'open' => !empty($prefs['open'])];
+    return write_json('dashboard-cards.json', $all);
+}
+
 function read_users(): array
 {
     $data = read_json('users.json', []);

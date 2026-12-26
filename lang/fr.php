@@ -258,6 +258,7 @@ return [
     'dashboard_cards_toggle' => 'Cartes',
     'dashboard_card_pin_hint' => 'Épinglée : la carte reste visible même repliée. Cliquez pour changer.',
     'dashboard_card_pin_label' => 'Afficher la carte repliée',
+    'dashboard_card_drag_hint' => 'Glissez la carte pour la réordonner (enregistré immédiatement).',
     'manage' => 'Gérer',
     'page_count' => 'Pages',
     'user_count' => 'Utilisateurs',

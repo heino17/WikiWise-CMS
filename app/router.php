@@ -653,6 +653,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_page_tree();
         exit;
     }
+    if ($sub === 'dashboard-cards') {
+        handle_admin_dashboard_cards();
+        exit;
+    }
     http_response_code(404);
     echo t('page_not_found');
     exit;
@@ -1007,6 +1011,7 @@ function dashboard_data(): array
         'stats_30d' => $statsMonth,
         'server_info' => $serverInfo,
         'settings' => $settings,
+        'dashboard_cards' => dashboard_cards_prefs((string)((current_user() ?? [])['username'] ?? '')),
         'recent' => array_slice($pages, 0, 5, true),
     ];
 }
@@ -4048,6 +4053,36 @@ function handle_admin_menu_order(): void
     write_pages($pages);
     header('Content-Type: application/json');
     echo json_encode(['ok' => true]);
+    exit;
+}
+
+/** Dashboard-Karten: Reihenfolge, sichtbare Karten und Offen-Stand sofort speichern (JSON, CSRF). */
+function handle_admin_dashboard_cards(): void
+{
+    if (!is_logged_in()) {
+        http_response_code(401);
+        header('Content-Type: application/json');
+        echo json_encode(['ok' => false, 'error' => 'unauthorized']);
+        exit;
+    }
+    if (!is_post()) {
+        http_response_code(405);
+        header('Content-Type: application/json');
+        echo json_encode(['ok' => false, 'error' => 'Method not allowed']);
+        exit;
+    }
+    require_csrf();
+    $username = (string)((current_user() ?? [])['username'] ?? '');
+    $order = $_POST['order'] ?? [];
+    $visible = $_POST['visible'] ?? [];
+    $open = isset($_POST['open']) ? (string)$_POST['open'] === '1' : true;
+    $ok = dashboard_cards_save($username, [
+        'order' => is_array($order) ? $order : [],
+        'visible' => is_array($visible) ? $visible : [],
+        'open' => $open,
+    ]);
+    header('Content-Type: application/json');
+    echo json_encode(['ok' => $ok]);
     exit;
 }
 

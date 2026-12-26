@@ -258,6 +258,7 @@ return [
     'dashboard_cards_toggle' => 'Cards',
     'dashboard_card_pin_hint' => 'Keep pinned: card stays visible even when the card row is collapsed. Click to change.',
     'dashboard_card_pin_label' => 'Show card when collapsed',
+    'dashboard_card_drag_hint' => 'Drag the card to reorder it in the row (saved immediately).',
     'manage' => 'Manage',
     'page_count' => 'Pages',
     'user_count' => 'Users',

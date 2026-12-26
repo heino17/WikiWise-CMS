@@ -258,6 +258,7 @@ return [
     'dashboard_cards_toggle' => 'Karten',
     'dashboard_card_pin_hint' => 'Angeknipst lassen: Karte bleibt auch bei zugeklappter Kartenreihe sichtbar. Anklicken zum Ändern.',
     'dashboard_card_pin_label' => 'Karte im zugeklappten Zustand anzeigen',
+    'dashboard_card_drag_hint' => 'Karte ziehen, um sie in der Reihe zu ordnen (wird sofort gespeichert).',
     'manage' => 'Verwalten',
     'page_count' => 'Seiten',
     'user_count' => 'Benutzer',
