@@ -926,7 +926,6 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                                     <button type="submit" class="btn-secondary"><?= e(t('themebuilder_activate')) ?></button>
                                 </form>
                             <?php endif; ?>
-                            <a class="btn-secondary" href="<?= e(url('admin/settings')) ?>?tb_theme=<?= e($tb['name']) ?>&tb_file=<?= e($tbFile) ?>#themebuilder"><?= e(t('themebuilder_edit')) ?></a>
                             <?php if (!$tb['builtin'] && !$tb['active']): ?>
                                 <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline" onsubmit="return confirm(<?= e(json_encode(t('themebuilder_delete_confirm') . ' ' . $tb['name'])) ?>)">
                                     <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="name" value="<?= e($tb['name']) ?>">
@@ -973,7 +972,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                             <?php foreach (themebuilder_files() as $tbRel): ?><option value="<?= e($tbRel) ?>"<?= $tbRel === $tbFile ? ' selected' : '' ?>><?= e($tbRel) ?></option><?php endforeach; ?>
                         </select>
                     </label>
-                    <noscript><button type="submit" class="btn-secondary"><?= e(t('themebuilder_open')) ?></button></noscript>
+                    <button type="submit" class="btn-secondary tb-edit-btn"><?= e(t('themebuilder_edit')) ?></button>
                 </form>
                 <form method="post" action="<?= e(url('admin/theme-builder')) ?>">
                     <?= csrf_field() ?>

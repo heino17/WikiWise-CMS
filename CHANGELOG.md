@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.98.4] – 2026-12-26
+
+### Changed
+
+- **Theme Workshop: one Edit button instead of four** — the per-card “Edit” links are gone; a single “Edit” button now sits right next to the file select in “Edit file” and opens the file chosen in the theme + file dropdowns.
+
 ## [1.98.3] – 2026-12-26
 
 ### Fixed
