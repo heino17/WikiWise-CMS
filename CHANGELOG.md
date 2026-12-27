@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.103.0] – 2026-12-27
+
+### Added
+
+- **New bundled theme tagebuch (Diary / Travel)** — a diary-styled sibling of editorial: serif reading card, the page date (from created/updated) in the header line above the title, reading time, calm chapters, and previous/next-page navigation as journeying onward. Header and sidebar follow exactly the default theme values; fully palette-compatible like the other bundled themes. Registered as read-only in the Theme Workshop (tagline themebuilder_tag_tagebuch in all 8 languages), selectable as a per-page theme.
+
+
 ## [1.102.0] – 2026-12-27
 
 ### Added

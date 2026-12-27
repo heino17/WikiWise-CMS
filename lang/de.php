@@ -105,6 +105,8 @@ return [
     'themebuilder_tag_docs' => 'Dokumentation mit Inhaltsverzeichnis und Scroll-Spy.',
     'themebuilder_tag_handbuch' => 'Handbuch-Look mit Lesezeit, Stand und Inhaltsverzeichnis.',
     'themebuilder_tag_portfolio' => 'Bilder zuerst: Kopfbild, Galerie und Karten mit Vorschaubild.',
+    'themebuilder_tag_tagebuch' => 'Tagebuch mit Datum, Lesezeit und Vorherige/Naechste-Reise.',
+
 
     'themebuilder_tag_custom' => 'Eigene Kopie – hier nach deinen Wünschen umbauen.',
     'themebuilder_activate' => 'Aktivieren',

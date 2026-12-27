@@ -105,6 +105,8 @@ return [
     'themebuilder_tag_docs' => 'Документация с автоглавлением и scroll-spy.',
     'themebuilder_tag_handbuch' => 'Справочный стиль с временем чтения, датой обновления и оглавлением.',
     'themebuilder_tag_portfolio' => 'Сначала изображения: обложка, галерея и карточки с миниатюрами.',
+    'themebuilder_tag_tagebuch' => 'Дневник с датой, временем чтения и навигацией вперёд/назад.',
+
 
     'themebuilder_tag_custom' => 'Ваша копия – настройте её под себя.',
     'themebuilder_activate' => 'Активировать',

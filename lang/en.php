@@ -105,6 +105,8 @@ return [
     'themebuilder_tag_docs' => 'Documentation with table of contents and scroll spy.',
     'themebuilder_tag_handbuch' => 'Handbook look with reading time, updated date and table of contents.',
     'themebuilder_tag_portfolio' => 'Images first: cover image, gallery and cards with thumbnails.',
+    'themebuilder_tag_tagebuch' => 'Diary with date, reading time and previous/next journey.',
+
 
     'themebuilder_tag_custom' => 'Your own copy – shape it your way here.',
     'themebuilder_activate' => 'Activate',

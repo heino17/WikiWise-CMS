@@ -1,0 +1,247 @@
+/* WikiWise Theme: Tagebuch / Reise
+   Wie editorial aufgebaut (Serif-Lesekarte, Meta-Zeile, Vorherige/Naechste),
+   aber als Tagebuch erzaehlt: Datum in der Kopfzeile, ruhige Kapitel,
+   "Weiterlesen" statt Klick. Header und Sidebar folgen exakt den Werten
+   des default-Themes (site.css); Serif nur im Artikel, UI bleibt Sans. */
+
+/* Header: exakt wie in default (site.css) */
+body.theme-tagebuch .site-header {
+  background-color: var(--header-bg, var(--bg-secondary, #fff));
+  border-bottom: 1px solid var(--border-color, #e0d8c8);
+}
+body.theme-tagebuch .site-header .container {
+  padding: 1rem 2rem;
+}
+body.theme-tagebuch .brand-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+body.theme-tagebuch .brand-slogan {
+  font-size: .78rem;
+}
+
+/* Sidebar: exakt wie in default (site.css), schwebend mit Rahmen */
+body.theme-tagebuch .site-sidebar {
+  font-size: 16px;
+  width: var(--sidebar-width, 250px);
+  max-width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 1px solid var(--border-color, #e0d8c8);
+  border-radius: 8px;
+  padding: .75rem;
+  left: max(1px, calc(50% - (var(--site-width, 1500px) / 2) + 1px));
+  top: var(--sidebar-top, 4rem);
+  bottom: auto;
+  height: calc(100vh - var(--sidebar-top, 4rem));
+  max-height: calc(100vh - var(--sidebar-top, 4rem));
+}
+@media (min-width: 721px) {
+  html.sb-collapsed body.theme-tagebuch .site-sidebar {
+    width: 0;
+    padding: 0;
+    border: none;
+  }
+}
+
+/* Hauptbereich neben der Sidebar (wie default) */
+body.theme-tagebuch .site-content {
+  padding: 1.5rem 2rem 2.5rem;
+  margin-left: calc(var(--sidebar-width, 250px) + 10px);
+}
+html.sb-collapsed body.theme-tagebuch .site-content,
+body.theme-tagebuch.no-sidebar .site-content {
+  margin-left: 0;
+}
+body.theme-tagebuch .site-footer {
+  margin-top: 0;
+  margin-left: calc(var(--sidebar-width, 250px) + 10px);
+  padding: .9rem 2rem;
+  font-size: .85rem;
+}
+html.sb-collapsed body.theme-tagebuch .site-footer,
+body.theme-tagebuch.no-sidebar .site-footer {
+  margin-left: 0;
+}
+
+/* Lesekarte: Serif, folgt --page-width plus festem Zusatz wie editorial (+29px) */
+body.theme-tagebuch article.page.tagebuch-page {
+  max-width: calc(var(--page-width, 1169px) + 29px);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+  background-color: var(--bg-secondary, #fff);
+  border: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 75%, transparent);
+  border-radius: 6px;
+  box-shadow: 0 4px 22px var(--shadow-color, rgba(0, 0, 0, .05));
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+}
+body.theme-tagebuch.hat-hintergrund article.page.tagebuch-page {
+  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+/* UI-Elemente im Artikel bleiben Sans */
+body.theme-tagebuch .tagebuch-meta,
+body.theme-tagebuch .tagebuch-pager-label,
+body.theme-tagebuch .tagebuch-page .page-tags {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Tagebuch-Kopfzeile: Datum zuerst, dann Rubrik und Lesezeit */
+.tagebuch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .35rem .85rem;
+  margin-bottom: .9rem;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-muted, #8b7355);
+}
+.tagebuch-meta a {
+  color: var(--text-muted, #8b7355);
+  text-decoration: none;
+}
+.tagebuch-meta a:hover {
+  color: var(--accent-color, #b8860b);
+  text-decoration: underline;
+}
+.tagebuch-meta time {
+  font-weight: 600;
+  color: var(--text-secondary, #6b5744);
+}
+.tagebuch-meta-dot { opacity: .5; }
+
+/* Titel und Trenner */
+body.theme-tagebuch .tagebuch-page > h1 {
+  margin: 0 0 .75rem;
+  text-align: center;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--text-primary, #3d2f1f);
+}
+body.theme-tagebuch .tagebuch-page .page-tags {
+  justify-content: center;
+  margin-bottom: .75rem;
+}
+.tagebuch-ornament {
+  text-align: center;
+  margin: 1rem 0 1.85rem;
+  color: var(--accent-color, #b8860b);
+  font-size: .9rem;
+  letter-spacing: .55em;
+  opacity: .75;
+  user-select: none;
+}
+.tagebuch-ornament-bottom {
+  margin: 2.25rem 0 1.5rem;
+}
+
+/* Tagebuch-Typografie: ruhige Kapitel, grosse Zeilenhoehe */
+body.theme-tagebuch .tagebuch-page .page-content {
+  font-size: 1.12rem;
+  line-height: 1.85;
+  color: var(--text-primary, #3d2f1f);
+}
+body.theme-tagebuch .tagebuch-page .page-content p {
+  margin: 0 0 1.25em;
+}
+body.theme-tagebuch .tagebuch-page .page-content h2 {
+  margin: 2.1em 0 .65em;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 65%, transparent);
+  padding-bottom: .3rem;
+}
+body.theme-tagebuch .tagebuch-page .page-content h3 {
+  margin: 1.6em 0 .5em;
+  font-size: 1.22rem;
+  font-style: italic;
+}
+body.theme-tagebuch .tagebuch-page .page-content blockquote {
+  margin: 1.75rem 0;
+  padding: .65rem 1.4rem;
+  border-left: 3px solid var(--accent-color, #b8860b);
+  font-style: italic;
+  color: var(--text-secondary, #6b5744);
+  background: color-mix(in srgb, var(--bg-primary, #f7f2e9) 55%, transparent);
+}
+body.theme-tagebuch .tagebuch-page .page-content hr {
+  border: none;
+  text-align: center;
+  margin: 2rem 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--border-color, #e0d8c8) 85%, transparent);
+}
+body.theme-tagebuch .tagebuch-page .page-content img {
+  border-radius: 8px;
+}
+body.theme-tagebuch .tagebuch-page .page-content figure {
+  margin: 1.75rem 0;
+}
+body.theme-tagebuch .tagebuch-page .page-content figcaption {
+  margin-top: .5rem;
+  font-size: .88rem;
+  font-style: italic;
+  color: var(--text-muted, #8b7355);
+  text-align: center;
+}
+
+/* Weiterreisen: Vorherige / Naechste Seite in Baum-Reihenfolge */
+.tagebuch-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 80%, transparent);
+}
+.tagebuch-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--border-color, #e0d8c8);
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+  background: color-mix(in srgb, var(--bg-primary, #f7f2e9) 45%, transparent);
+  transition: border-color .2s ease, background .2s ease;
+}
+.tagebuch-pager-link:hover,
+.tagebuch-pager-link:focus-visible {
+  border-color: var(--accent-color, #b8860b);
+  background: var(--bg-hover, #f0ebe0);
+  color: inherit;
+}
+.tagebuch-pager-next {
+  text-align: right;
+  align-items: flex-end;
+  grid-column: 2;
+}
+.tagebuch-pager-label {
+  font-size: .75rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--text-muted, #8b7355);
+}
+.tagebuch-pager-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-color, #b8860b);
+}
+
+@media (max-width: 900px) {
+  body.theme-tagebuch .site-content,
+  body.theme-tagebuch .site-footer {
+    margin-left: 0;
+  }
+}
+@media (max-width: 720px) {
+  .tagebuch-pager { grid-template-columns: 1fr; }
+  .tagebuch-pager-next { grid-column: auto; text-align: left; align-items: flex-start; }
+}
