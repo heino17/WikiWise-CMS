@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.12] – 2026-12-27
+
+### Removed
+
+- **Per-theme demo archives `wikiwise-demo-docs.zip`, `wikiwise-demo-editorial.zip` and `wikiwise-demo-minimal.zip` removed** (saves ~28.5 MB in the repo) — all four older archives (`default`/`docs`/`editorial`/`minimal`, v1.62.x) held identical content (16 pages, same menus/uploads); they differed only in the preset `theme` in `settings.json`. Since the Theme Workshop (`/admin/settings#themebuilder`) is the single central theme switch, importing `wikiwise-demo-default.zip` and switching the theme there afterwards replaces the three duplicates. Kept: `wikiwise-demo-default.zip` (calm entry point) and `wikiwise-demo-marjan.zip` (own contents, custom palette, 18 pages). No code change needed: `demo_library_list()` reads whatever `.zip` files with a valid `demo.json` lie in `demos/` — the selection now simply shows two entries. All four READMEs and `demos/README.md` updated.
+
+
 ## [1.104.11] – 2026-12-27
 
 ### Changed

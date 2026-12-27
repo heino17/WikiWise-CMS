@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.11
+- **Version:** 1.104.12
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -684,7 +684,7 @@ Demo archives in the project folder under `demos/` appear in the installer, in t
 
 - Only flat `.zip` files with simple names are allowed (letters, digits, dot, underscore, hyphen).
 - Files without a valid `demo.json` are ignored and do not appear in the selection; path escapes such as `../` are rejected.
-- Five archives are bundled: one per theme (`demos/wikiwise-demo-default.zip`, `demos/wikiwise-demo-docs.zip`, `demos/wikiwise-demo-editorial.zip`, `demos/wikiwise-demo-minimal.zip`) plus `demos/wikiwise-demo-marjan.zip` with its own content in the `default` theme (18 pages in German and English, gallery, audio and video preview, custom colour palette). Names without date, aligned with the theme (with its own suffix for `marjan`); details in `demos/README.md`. The newer themes (`handbuch`, `portfolio`, `tagebuch`) do not have demo archives yet.
+- Two archives are bundled: `demos/wikiwise-demo-default.zip` (calm entry point, 16 pages) and `demos/wikiwise-demo-marjan.zip` with its own content in the `default` theme (18 pages in German and English, gallery, audio and video preview, custom colour palette). Names without date, aligned with the theme (with its own suffix for `marjan`); details in `demos/README.md`. Previously there was one archive per theme (`-docs`, `-editorial`, `-minimal`) — they contained the same content and differed only in the preset theme; since the Theme Workshop is the central switching place, you simply switch the theme after importing, so they are gone. The newer themes follow the same path: load a demo, switch the theme in the workshop.
 - The archives are reachable via HTTP (`.zip` is not blocked, `Options -Indexes` prevents listing) – intended for sharing, so do not put anything confidential inside.
 - In the repo, files remain in the Git history permanently; therefore commit once when a demo is finished instead of at every intermediate state.
 - If the demo references a logo missing from the archive, the logo is turned off instead of showing a broken image.

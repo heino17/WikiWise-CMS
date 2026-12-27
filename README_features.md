@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.11
+- **Version:** 1.104.12
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -684,7 +684,7 @@ Demo-Archive, die im Projektordner unter `demos/` liegen, erscheinen beim Instal
 
 - Erlaubt sind nur flache `.zip`-Dateien mit einfachem Namen (Buchstaben, Ziffern, Punkt, Unterstrich, Minus).
 - Dateien ohne gültige `demo.json` werden ignoriert und tauchen nicht in der Auswahl auf; Pfad-Ausbrüche wie `../` werden abgewiesen.
-- Mitgeliefert sind fünf Archive: je eines pro Theme (`demos/wikiwise-demo-default.zip`, `demos/wikiwise-demo-docs.zip`, `demos/wikiwise-demo-editorial.zip`, `demos/wikiwise-demo-minimal.zip`) – sowie `demos/wikiwise-demo-marjan.zip` mit eigenem Inhalt im Theme `default` (18 Seiten auf Deutsch und Englisch, Galerie, Audio- und Video-Vorschau, eigene Farbwelt). Namen ohne Datum, am Theme ausgerichtet (bei `marjan` mit eigenem Namenszusatz); Details in `demos/README.md`. Für die neueren Themes (`handbuch`, `portfolio`, `tagebuch`) gibt es noch keine eigenen Demo-Archive.
+- Mitgeliefert sind zwei Archive: `demos/wikiwise-demo-default.zip` (ruhiger Einstieg, 16 Seiten) und `demos/wikiwise-demo-marjan.zip` mit eigenem Inhalt im Theme `default` (18 Seiten auf Deutsch und Englisch, Galerie, Audio- und Video-Vorschau, eigene Farbwelt). Namen ohne Datum, am Theme ausgerichtet (bei `marjan` mit eigenem Namenszusatz); Details in `demos/README.md`. Früher gab es je ein Archiv pro Theme (`-docs`, `-editorial`, `-minimal`) — sie enthielten denselben Inhalt und unterschieden sich nur im voreingestellten Theme; seit die Theme-Werkstatt die zentrale Schaltstelle ist, stellt man das Theme nach dem Import einfach um, deshalb sind sie entfernt. Die neueren Themes folgen demselben Weg: Demo einspielen, Theme in der Werkstatt wechseln.
 - Die Archive sind per HTTP abrufbar (`.zip` ist nicht gesperrt, `Options -Indexes` verhindert das Auflisten) – gedacht zum Weitergeben, also nichts Vertrauliches hineinlegen.
 - Im Repo liegen die Dateien dauerhaft in der Git-Historie; deshalb lieber einmal committen, wenn eine Demo fertig ist, statt bei jedem Zwischenstand.
 - Referenziert die Demo ein Logo, das im Archiv fehlt, wird das Logo abgeschaltet statt ein kaputtes Bild anzuzeigen.
