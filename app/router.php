@@ -2297,10 +2297,11 @@ function handle_admin_settings_save(): void
     $logoMaxHeight = (int)($_POST['site_logo_max_height'] ?? $current['site_logo_max_height'] ?? 40);
     $settings['site_logo_max_height'] = max(20, min(120, $logoMaxHeight));
     $settings['home_slug'] = trim((string)($_POST['home_slug'] ?? $current['home_slug']));
-    $theme = trim((string)($_POST['theme'] ?? $current['theme'] ?? 'default'));
-    if ($theme !== '' && is_dir(ROOT . '/themes/' . $theme)) {
-        $settings['theme'] = $theme;
-    }
+    // Das aktive Theme wird nur noch in der Theme-Werkstatt umgeschaltet
+    // (dort eigene Formulare). Das grosse Settings-Formular behaelt den
+    // aktuellen Wert, damit ein Speichern hier das aktive Theme nicht
+    // zuruecksetzt - die Werkstatt bleibt die einzige Schaltstelle.
+    $settings['theme'] = (string)($current['theme'] ?? 'default');
     $settings['sticky_header'] = isset($_POST['sticky_header']);
     $settings['show_page_title'] = isset($_POST['show_page_title']);
     // Nach-oben-Knopf im Frontend: reine Darstellung, standardmaessig an.

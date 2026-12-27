@@ -192,14 +192,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     </span>
                 </label>
                 <div class="settings-card-select">
-                    <label><?= e(t('theme')) ?>
-                        <select name="theme">
-                            <?php foreach (glob(ROOT . '/themes/*', GLOB_ONLYDIR) ?: [] as $dir): ?>
-                                <?php $name = basename($dir); ?>
-                                <option value="<?= e($name) ?>" <?= (($settings['theme'] ?? 'default') === $name) ? 'selected' : '' ?>><?= e($name) ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </label>
+                    <span class="hint"><?= e(sprintf(t('settings_theme_hint'), $settings['theme'] ?? 'default')) ?> <a href="<?= e(url('admin/settings') . '#themebuilder') ?>"><?= e(t('settings_tab_themebuilder')) ?> →</a></span>
                 </div>
             </fieldset>
 

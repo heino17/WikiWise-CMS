@@ -479,7 +479,7 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
     <?php if (!$systemPage): ?>
     <fieldset class="page-theme-box">
         <legend><?= e(t('page_theme_legend')) ?></legend>
-        <p class="hint"><?= e(t('page_theme_hint')) ?></p>
+        <p class="hint"><?= e(sprintf(t('page_theme_hint'), url('admin/settings') . '#themebuilder')) ?></p>
         <?php
         $pageThemeOptions = function_exists('themebuilder_list') ? themebuilder_list() : [];
         $pageThemeCurrent = trim((string)($page['page_theme'] ?? ''));

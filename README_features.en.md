@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.7
+- **Version:** 1.104.8
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -413,7 +413,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 | **River in the front end** | Shows the river button in the header and the page `/fluss`; when off, `/fluss` returns 404 and tags are hidden in the front end (default: on). |
 | **Tags in the front end** | Shows tag links under pages/contact/search results and the filter in the river. In the admin, tags always remain editable. Without the river it is greyed out and has no effect (default: on). |
 | **RSS button** | Shows the feed button in the toolbar (default: on). Hidden only removes the button – `/feed.xml` and the links in the page head remain reachable. If the feed is off under Extras, the button always stays hidden. |
-| **Theme** | Selection of all folders under `themes/`. |
+| **Theme** | No dropdown under Appearance anymore – the active theme is switched centrally in the **Theme Workshop** (own tab); here only the active name with a link there. Pages set to “Standard theme” follow the workshop setting immediately, fixed page themes stay put. |
 
 ### “Colours / Background” tab
 - **Colour palette:** Pergament, Nord, Wacholder, Sol, Flexoki, Vanille, Wüste, Dämmerung, **Night**, **Custom**.

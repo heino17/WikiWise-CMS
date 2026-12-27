@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.8] – 2026-12-27
+
+### Changed
+
+- **Theme switching now lives only in the Theme Workshop** — the duplicate theme dropdown in Appearance (`settings-card-select`, `name=theme`) is gone; that card now only shows “Active theme: %s” with a link to `/admin/settings#themebuilder`. Saving the main settings form keeps the current theme instead of reading `theme` from POST, so the workshop (`admin/theme-builder` activate) is the single switching place. The per-page theme hint now explains (with a linked “Theme Workshop”): “Standard theme” follows the workshop setting immediately, a fixed page theme stays put; river/search/404 always stay standard. New `settings_theme_hint` key in all 8 languages.
+
 ## [1.104.7] – 2026-12-27
 
 ### Changed

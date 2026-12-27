@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.7
+- **Version:** 1.104.8
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -413,7 +413,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 | **Fluss im Frontend** | Zeigt den Fluss-Knopf im Kopf und die Seite `/fluss`; ausgeschaltet ist `/fluss` 404 und Schlagworte werden im Frontend ausgeblendet (Standard: an). |
 | **Schlagworte im Frontend** | Zeigt Schlagwort-Links unter Seiten/Kontakt/Suchtreffern und den Filter im Fluss. Im Admin bleiben Schlagworte immer bearbeitbar. Ohne Fluss ausgegraut und wirkungslos (Standard: an). |
 | **RSS-Knopf** | Zeigt den Feed-Knopf in der Werkzeugleiste (Standard: an). Ausgeblendet verschwindet nur der Knopf – `/feed.xml` und die Verweise im Seitenkopf bleiben erreichbar. Ist der Feed unter Extras aus, bleibt der Knopf immer weg. |
-| **Theme** | Auswahl aller Ordner unter `themes/`. |
+| **Theme** | Kein Dropdown mehr unter Darstellung – das aktive Theme wird zentral in der **Theme-Werkstatt** (eigener Tab) umgeschaltet; hier steht nur der aktive Name mit Link dorthin. Seiten mit „Standard-Theme“ folgen dieser Werkstatt-Einstellung sofort, fest gewählte Seiten-Themes bleiben bestehen. |
 
 ### Tab „Farben / Hintergrund“
 - **Farbwelt:** Pergament, Nord, Wacholder, Sol, Flexoki, Vanille, Wüste, Dämmerung, **Nacht**, **Eigene**.
