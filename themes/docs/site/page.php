@@ -2,42 +2,10 @@
 $titleMode = (string)($page['show_title'] ?? 'default');
 $showPageTitle = $titleMode === 'show'
     || ($titleMode !== 'hide' && (!isset($settings['show_page_title']) || !empty($settings['show_page_title'])));
-
-$allPages = read_pages();
-$currentSlug = (string)($page['slug'] ?? '');
-$homeSlug = (string)($settings['home_slug'] ?? 'home');
-
-// Breadcrumb-Pfad (Startseite › Bereich › Aktuelle Seite) mit Zyklusschutz.
-$breadcrumbs = [];
-$seenCrumb = [$currentSlug => true];
-$parentSlug = (string)($page['parent'] ?? '');
-while ($parentSlug !== '' && isset($allPages[$parentSlug]) && !isset($seenCrumb[$parentSlug])) {
-    $seenCrumb[$parentSlug] = true;
-    $pRow = $allPages[$parentSlug];
-    if (page_is_published($pRow)) {
-        $breadcrumbs[] = ['slug' => $parentSlug, 'title' => (string)($pRow['title'] ?? $parentSlug)];
-    }
-    $parentSlug = (string)($pRow['parent'] ?? '');
-}
-$breadcrumbs = array_reverse($breadcrumbs);
-$isHomePage = ($currentSlug === $homeSlug || $currentSlug === 'home');
 ?>
 <div class="docs-shell" data-docs-shell>
     <article class="page docs-page">
         <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
-        <nav class="docs-breadcrumb" aria-label="Breadcrumb">
-            <?php if (!$isHomePage): ?>
-                <a href="<?= e(url('/')) ?>"><?= e(t('home_breadcrumb')) ?></a>
-                <span class="docs-breadcrumb-sep" aria-hidden="true">›</span>
-            <?php endif; ?>
-            <?php foreach ($breadcrumbs as $crumb): ?>
-                <?php if ($crumb['slug'] === $homeSlug) continue; ?>
-                <a href="<?= e(url($crumb['slug'])) ?>"><?= e($crumb['title']) ?></a>
-                <span class="docs-breadcrumb-sep" aria-hidden="true">›</span>
-            <?php endforeach; ?>
-            <span class="docs-breadcrumb-current"><?= e($page['title'] ?? '') ?></span>
-        </nav>
-
         <?php if ($showPageTitle): ?>
             <h1><?= e($page['title'] ?? '') ?></h1>
         <?php endif; ?>

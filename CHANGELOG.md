@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.4] – 2026-12-27
+
+### Removed
+
+- **Docs theme: breadcrumbs removed** — the docs page template no longer renders the Startseite breadcrumb above the title (the generating PHP in themes/docs/site/page.php and the docs-breadcrumb CSS rules including the line underneath in themes/docs/style.css are gone). The page looks like the default theme up top: title directly, then content. The docs TOC and sidebar are unchanged.
+
 ## [1.100.3] – 2026-12-27
 
 ### Changed

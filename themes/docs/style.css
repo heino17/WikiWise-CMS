@@ -113,32 +113,6 @@ body.theme-docs.hat-hintergrund article.page.docs-page {
   -webkit-backdrop-filter: blur(8px);
 }
 
-/* Breadcrumb oben in page.php */
-.docs-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .35rem;
-  margin: 0 0 .85rem;
-  padding-bottom: .65rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 65%, transparent);
-  font-size: .82rem;
-  color: var(--text-muted, #8b7355);
-}
-.docs-breadcrumb a {
-  color: var(--text-muted, #8b7355);
-  text-decoration: none;
-}
-.docs-breadcrumb a:hover {
-  color: var(--accent-color, #b8860b);
-  text-decoration: underline;
-}
-.docs-breadcrumb-sep { opacity: .55; }
-.docs-breadcrumb-current {
-  color: var(--text-primary, #3d2f1f);
-  font-weight: 600;
-}
-
 /* Technische Typografie */
 body.theme-docs .docs-page > h1 {
   margin: 0 0 .9rem;
