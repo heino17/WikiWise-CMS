@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.4
+- **Version:** 1.104.5
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -520,6 +520,7 @@ Ein „Zum Inhalt springen“-Link ist der erste Tab-Stopp; Details unter [Barri
 - **Mehrere Wörter:** alle Begriffe müssen vorkommen; Treffer mit nur einem Teil stehen weiter unten. Groß-/Kleinschreibung und Umlaute sind egal, Wortteile genügen (`druck` findet „Drucker“).
 - **Reihenfolge:** Titel zuerst, dann Schlagworte, dann Text; bei Gleichstand die Seitenreihenfolge. Höchstens 50 Treffer.
 - **Trefferüberschrift:** wie in Menüs und Fluss die Menübeschriftung aus `menus.json` (z. B. „Was es kann“ statt „CMS README“); ohne Menüeintrag bleibt der Seitentitel stehen.
+- **Am Ziel markiert:** Der Klick auf einen Treffer nimmt den Suchbegriff als `?q=` mit; auf der Zielseite werden die Begriffe im Artikeltext farbig markiert und die erste Fundstelle angesprungen (nur Inhalt, nicht Kopf/Menü/Fuß; ohne `?q=` keine Veränderung).
 - **Ausschnitt:** zeigt die erste Fundstelle markiert; ohne Fund im Text (etwa bei einem reinen Schlagwort-Treffer) den Textanfang.
 - **Andere Sprachen:** Findet die aktuelle Sprache nichts, nennt die Seite die Trefferzahlen der anderen Sprachen und wechselt per Klick samt Suchbegriff.
 - **Suchmaschinen:** Die Suchseite sendet `X-Robots-Tag: noindex`.

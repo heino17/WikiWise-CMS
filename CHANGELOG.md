@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.5] – 2026-12-27
+
+### Added
+
+- **Highlighted search terms on the target page** — result links now carry the query as `?q=`; a small script (`assets/js/search-highlight.js`, loaded by all seven theme layouts) wraps matching words in the article text (`.page-content` only — header, menus and footer stay untouched) in `<mark class="search-hit">` using the same colour mix as the result excerpts, and scrolls the first match into view. No `?q=`, no change; the query stays in the URL so a reload keeps working.
+
 ## [1.104.4] – 2026-12-27
 
 ### Changed

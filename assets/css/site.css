@@ -454,7 +454,8 @@ body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-grip { color: inh
 .search-result-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 0; }
 /* Trefferstelle hervorheben. Erste Zeile ist der Rueckfall fuer Browser ohne
    color-mix(); sie wird von der zweiten ueberschrieben, wenn es sie gibt. */
-.search-result mark { padding: 0 .1em; border-radius: 2px; background: #f3e3b8; background: color-mix(in srgb, var(--accent-color, #b8860b) 26%, transparent); color: inherit; }
+.search-result mark,
+mark.search-hit { padding: 0 .1em; border-radius: 2px; background: #f3e3b8; background: color-mix(in srgb, var(--accent-color, #b8860b) 26%, transparent); color: inherit; }
 @media (max-width: 560px) {
   .kopf-suche input[type="search"] { width: 7rem; }
   .search-submit { width: 100%; }

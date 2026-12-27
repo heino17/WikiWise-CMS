@@ -292,7 +292,9 @@ function search_pages(array $pages, string $lang, array $terms, int $limit = 50)
             'title' => $title,
             'menu_label' => $menuLabel,
             'display_title' => $displayTitle,
-            'url' => url((string)$slug),
+            // ?q= mitgeben: Am Ziel markiert search-highlight.js die Begriffe
+            // im Seitentext (wie die Fundstelle in der Trefferliste).
+            'url' => url((string)$slug . '?q=' . rawurlencode(implode(' ', $terms))),
             'excerpt' => search_highlight(search_excerpt($body, $terms), $terms),
             'tags' => array_values(array_map('strval', $tags)),
             'score' => $score,
