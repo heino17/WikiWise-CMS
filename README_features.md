@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.5
+- **Version:** 1.104.6
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -456,7 +456,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
   - 🎨 schaltet zyklisch zur nächsten Farbwelt.
   - Beide bleiben auf der aktuellen Seite (Parameter `from`).
 - **Admin:** Hell/Dunkel-Umschalter unten in der Sidebar; die Farbwelt wird in den Einstellungen gewählt.
-- **Eigene Farbwelt:** gespeicherte Farben überschreiben die Basis-Palette; pro Modus getrennt. Fehlende oder per `↺` zurückgesetzte Werte erben von der Vorlage. Einstellbar sind alle 19 festen Farbvariablen inkl. **Grundfarbe (Basis)** (`--bg-base`) und optionaler **Linkfarbe** (`--link-color`, Standard: `var(--accent-color)`); die Textur-Stärke lässt sich separat von 25–300 % regeln (`--textur-staerke`). Alle 9 eingebauten Farbwelten definieren jetzt zudem eine eigene, abgestimmte `--success-color`. So lassen sich auch Seitenleiste, Menü-Links und Links im Fließtext (in allen vier Themes und im Admin) passend abstimmen.
+- **Eigene Farbwelt:** gespeicherte Farben überschreiben die Basis-Palette; pro Modus getrennt. Fehlende oder per `↺` zurückgesetzte Werte erben von der Vorlage. Einstellbar sind alle 19 festen Farbvariablen inkl. **Grundfarbe (Basis)** (`--bg-base`) und optionaler **Linkfarbe** (`--link-color`, Standard: `var(--accent-color)`); die Textur-Stärke lässt sich separat von 25–300 % regeln (`--textur-staerke`). Alle 9 eingebauten Farbwelten definieren jetzt zudem eine eigene, abgestimmte `--success-color`. So lassen sich auch Seitenleiste, Menü-Links und Links im Fließtext (in allen sieben Themes und im Admin) passend abstimmen.
 - **Nacht:** eingebaute Schwarzwelt – im Dunkel-Modus reines Schwarz mit warmem Goldton, im Hell-Modus ein helles Mondweiß mit demselben Goldton.
 - Hintergrundbilder werden als `data/uploads/<datei>` eingebunden, oben verankert und formatfüllend (`cover`) dargestellt; die Deckkraft steuert direkt die Transparenz des Bildes, die Hintergrundfarbe liegt darüber (bei eigenen Farben mit wählbarer Deckkraft über der Vorlagenfarbe).
 
@@ -501,7 +501,7 @@ Ein „Zum Inhalt springen“-Link ist der erste Tab-Stopp; Details unter [Barri
 
 ### Header
 - **Brand:** Logo (optional, links/rechts), Seitentitel, Slogan; verlinkt auf `/`.
-- **Favicon:** Der Phönix (`assets/favicon.ico`, 16/32/48/64 px, blickt nach rechts) und ein Apple-Touch-Icon (`assets/apple-touch-icon.png`) werden über `favicon_links()` in allen vier Site-Themes (auch Vorschau/Offline) und im Admin eingebunden.
+- **Favicon:** Der Phönix (`assets/favicon.ico`, 16/32/48/64 px, blickt nach rechts) und ein Apple-Touch-Icon (`assets/apple-touch-icon.png`) werden über `favicon_links()` in allen sieben Site-Themes (auch Vorschau/Offline) und im Admin eingebunden.
 - **Header-Menü:** veröffentlichte Seiten mit `show_in_header`, verschachtelt nach Elternseite; Untermenüs öffnen als Dropdown und werden am Fensterrand automatisch verschoben.
 - **Werkzeugleiste rechts:**
   - **Fluss-Button** (🌊) – öffnet `/fluss` bzw. schließt ihn,
@@ -683,7 +683,7 @@ Demo-Archive, die im Projektordner unter `demos/` liegen, erscheinen beim Instal
 
 - Erlaubt sind nur flache `.zip`-Dateien mit einfachem Namen (Buchstaben, Ziffern, Punkt, Unterstrich, Minus).
 - Dateien ohne gültige `demo.json` werden ignoriert und tauchen nicht in der Auswahl auf; Pfad-Ausbrüche wie `../` werden abgewiesen.
-- Mitgeliefert sind fünf Archive: je eines pro Theme (`demos/wikiwise-demo-default.zip`, `demos/wikiwise-demo-docs.zip`, `demos/wikiwise-demo-editorial.zip`, `demos/wikiwise-demo-minimal.zip`) sowie `demos/wikiwise-demo-marjan.zip` mit eigenem Inhalt im Theme `default` (18 Seiten auf Deutsch und Englisch, Galerie, Audio- und Video-Vorschau, eigene Farbwelt). Namen ohne Datum, am Theme ausgerichtet (bei `marjan` mit eigenem Namenszusatz); Details in `demos/README.md`.
+- Mitgeliefert sind fünf Archive: je eines pro Theme (`demos/wikiwise-demo-default.zip`, `demos/wikiwise-demo-docs.zip`, `demos/wikiwise-demo-editorial.zip`, `demos/wikiwise-demo-minimal.zip`) – sowie `demos/wikiwise-demo-marjan.zip` mit eigenem Inhalt im Theme `default` (18 Seiten auf Deutsch und Englisch, Galerie, Audio- und Video-Vorschau, eigene Farbwelt). Namen ohne Datum, am Theme ausgerichtet (bei `marjan` mit eigenem Namenszusatz); Details in `demos/README.md`. Für die neueren Themes (`handbuch`, `portfolio`, `tagebuch`) gibt es noch keine eigenen Demo-Archive.
 - Die Archive sind per HTTP abrufbar (`.zip` ist nicht gesperrt, `Options -Indexes` verhindert das Auflisten) – gedacht zum Weitergeben, also nichts Vertrauliches hineinlegen.
 - Im Repo liegen die Dateien dauerhaft in der Git-Historie; deshalb lieber einmal committen, wenn eine Demo fertig ist, statt bei jedem Zwischenstand.
 - Referenziert die Demo ein Logo, das im Archiv fehlt, wird das Logo abgeschaltet statt ein kaputtes Bild anzuzeigen.
@@ -936,7 +936,7 @@ gebaut, ohne eigene Datei.
 - **Kopfdaten:** Der Seitenkopf verlinkt beide Feeds als
   `<link rel="alternate" type="application/rss+xml">` bzw.
   `application/atom+xml` – solange der Feed eingeschaltet ist.
-- **RSS-Knopf im Kopf:** In allen vier Themes steht in der Werkzeugleiste ein
+- **RSS-Knopf im Kopf:** In allen sieben Themes steht in der Werkzeugleiste ein
   kleiner Feed-Knopf (📡-Symbol) mit dem Titel „RSS-Feed abonnieren“. Ein Klick
   öffnet das Fenster **„Feed abonnieren“** (siehe unten); ohne JavaScript
   öffnet der Knopf direkt `/feed.xml` in der Sprache der gerade geöffneten

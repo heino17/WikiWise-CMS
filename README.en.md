@@ -9,7 +9,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
 > 🛡️ The security model is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.104.5 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.104.6 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 🖼️ Screenshots
 
@@ -33,11 +33,11 @@ is therefore a complete backup, and moving to another server is just a file copy
 - 🕰️ **Versions:** every save automatically stores the previous revision – the last 20 per page, with date, user and title; any revision can be restored with one click.
 
 ### 🎨 Presentation & front end
-- 🧭 **Menus & themes:** language-aware, nestable menus for header, sidebar and footer, plus 4 bundled themes (`default`, `minimal`, `editorial`, `docs`).
+- 🧭 **Menus & themes:** language-aware, nestable menus for header, sidebar and footer, plus 7 bundled themes (`default, minimal, editorial, docs, handbuch, portfolio, tagebuch`).
 - 🎨 **Colour palettes & dark mode:** 9 colour palettes (new: Night) plus custom colours, light/dark toggle, background images and textures.
 - 👋 **Welcome cards:** The bundled `welcome` plugin shows visitors to the home page an invitation to WikiWise CMS (GitHub, ZIP download, docs) and logged-in admins the first steps.
 - 🖼️ **Image credits:** The bundled `bildnachweis` plugin adds an “Image credits” link at the bottom of the footer that opens a dialog with author, source, licence and change notes – the entries live directly in the plugin.
-- 🐦‍🔥 **Favicon:** Bundled phoenix as `favicon.ico` (16/32/48/64 px) plus an Apple Touch icon, centrally included in all four site themes and in the admin.
+- 🐦‍🔥 **Favicon:** Bundled phoenix as `favicon.ico` (16/32/48/64 px) plus an Apple Touch icon, centrally included in all seven site themes and in the admin.
 - 🔎 **Full-text search:** built-in search in the front end (`/suche` or `/search`), optionally right in the header; the search term is kept when switching languages.
 - 📜 **River view & back-to-top button:** all published pages of a language one after another with the menu label as heading (filterable by tag, printable) and an optional back-to-top button with a reading progress ring.
 - 🌍 **Multilingual support & language fallback:** translation links, language switcher, central **translation overview** (`/admin/translations`) and an optional language fallback with a notice bar.
@@ -71,6 +71,7 @@ is therefore a complete backup, and moving to another server is just a file copy
    The `demos/` folder holds five ready-made demo archives: one per theme
    (`default`, `minimal`, `editorial`, `docs`) plus `wikiwise-demo-marjan`
    with its own content (“Normal ist langweilig...” – “Normal is boring...”).
+   The newer themes (`handbuch`, `portfolio`, `tagebuch`) have no demo archive of their own.
 4. After creating the first admin, sign in at `/admin/login`.
 
 The installer also creates a published home page `home` and a
@@ -136,12 +137,14 @@ automatically – so a theme only needs to provide the files it actually changes
 | Theme | Character |
 |---|---|
 | `default` | Classic layout with article, tags, sidebar and cookie banner |
-| `minimal` | Breadcrumb and card grid of direct child pages |
-| `editorial` | Magazine look with reading time and previous/next navigation |
+| `minimal` | Breadcrumb, card grid of direct child pages and previous/next navigation between siblings |
+| `editorial` | Magazine look with reading time (deliberately without previous/next navigation) |
 | `docs` | Documentation with automatic table of contents and scroll spy |
+| `handbuch` | Calm handbook look: header line with reading time and updated date, table of contents with scroll spy |
+| `portfolio` | Images first: large cover image, gallery and child-page cards with thumbnails |
+| `tagebuch` | Diary look: serif reading card, date and reading time in the header line, journeying onward between siblings of the same theme |
 
-Choose the theme under **Settings → Appearance**. Each theme has a matching
-demo archive in the `demos/` folder.
+Choose the theme under **Settings → Appearance**. The four older themes each have a matching demo archive in the `demos/` folder.
 
 ## 🌍 Multilingual support
 

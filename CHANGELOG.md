@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.6] – 2026-12-27
+
+### Fixed
+
+- **READMEs now list all seven bundled themes** — `README.md`/`README.en.md` advertised only `default`, `minimal`, `editorial`, `docs` everywhere (intro feature list, theme table, favicon note) and said “each theme has a matching demo archive”; `handbuch`, `portfolio` and `tagebuch` were missing. All four READMEs now say 7/seven themes, the theme tables include the three newer themes (with editorial pager removed and minimal pager corrected), and the demo-archive paragraphs note that the three newer themes have no archive of their own (five archives stay five: four per older theme plus marjan).
+
 ## [1.104.5] – 2026-12-27
 
 ### Added

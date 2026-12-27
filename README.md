@@ -11,7 +11,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.en.md`](README_features.en.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.104.5 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.104.6 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 🖼️ Screenshots
 
@@ -35,11 +35,11 @@ Server ist ein Dateikopiervorgang.
 - 🕰️ **Versionen:** Bei jedem Speichern wird die vorherige Fassung automatisch abgelegt – je Seite die letzten 20, mit Datum, Benutzer und Titel; jede Fassung lässt sich mit einem Klick wiederherstellen.
 
 ### 🎨 Darstellen & Frontend
-- 🧭 **Menüs & Themes:** Sprachabhängige, verschachtelbare Menüs für Header, Sidebar und Footer sowie 4 mitgelieferte Themes (`default`, `minimal`, `editorial`, `docs`).
+- 🧭 **Menüs & Themes:** Sprachabhängige, verschachtelbare Menüs für Header, Sidebar und Footer sowie 7 mitgelieferte Themes (`default, minimal, editorial, docs, handbuch, portfolio, tagebuch`).
 - 🎨 **Farbwelten & Dark Mode:** 9 Farbwelten (neu: Nacht) plus eigene Farben, Hell/Dunkel-Umschalter, Hintergrundbilder und Texturen.
 - 👋 **Willkommens-Karten:** Das mitgelieferte Plugin `welcome` zeigt Besuchern der Startseite eine Einladung zu WikiWise CMS (GitHub, ZIP-Download, Doku) und angemeldeten Admins die ersten Schritte.
 - 🖼️ **Bildnachweis:** Das mitgelieferte Plugin `bildnachweis` setzt unten im Footer einen Link „Bildnachweise“, der ein Fenster mit Urheber, Quelle, Lizenz und Änderungshinweisen öffnet – die Angaben stehen direkt im Plugin.
-- 🐦‍🔥 **Favicon:** Mitgelieferter Phönix als `favicon.ico` (16/32/48/64 px) samt Apple-Touch-Icon, zentral in allen vier Site-Themes und im Admin eingebunden.
+- 🐦‍🔥 **Favicon:** Mitgelieferter Phönix als `favicon.ico` (16/32/48/64 px) samt Apple-Touch-Icon, zentral in allen sieben Site-Themes und im Admin eingebunden.
 - 🔎 **Volltextsuche:** Eingebaute Suche im Frontend (`/suche` bzw. `/search`), optional direkt im Header; beim Sprachwechsel bleibt der Suchbegriff erhalten.
 - 📜 **Fluss-Ansicht & Nach-oben-Knopf:** Alle veröffentlichten Seiten einer Sprache hintereinander mit Menü-Beschriftung als Überschrift (filterbar nach Schlagwort, druckbar) und optionaler Nach-oben-Knopf mit Lesefortschrittsring.
 - 🌍 **Mehrsprachigkeit & Sprach-Fallback:** Übersetzungsverweise, Sprachumschalter, zentrale **Übersetzungs-Übersicht** (`/admin/translations`) und optionaler Sprach-Fallback mit Hinweis-Balken.
@@ -72,7 +72,8 @@ Server ist ein Dateikopiervorgang.
    fertigen Seiten, Menüs und Marke statt mit einer einzelnen Startseite.
    Im Ordner `demos/` liegen fünf fertige Demo-Archive: je eines pro Theme
    (`default`, `minimal`, `editorial`, `docs`) und `wikiwise-demo-marjan`
-   mit eigenem Inhalt („Normal ist langweilig...“).
+   mit eigenem Inhalt (“Normal ist langweilig...”). Die neueren Themes
+   (`handbuch`, `portfolio`, `tagebuch`) haben kein eigenes Demo-Archiv.
 4. Nach dem Anlegen des ersten Admins unter `/admin/login` anmelden.
 
 Der Installer erzeugt zusätzlich eine veröffentlichte Startseite `home` und ein
@@ -138,12 +139,14 @@ verwendet – ein Theme muss also nur die Dateien mitbringen, die es wirklich ä
 | Theme | Charakter |
 |---|---|
 | `default` | Klassisches Layout mit Artikel, Tags, Sidebar und Cookie-Banner |
-| `minimal` | Breadcrumb und Karten-Grid der direkten Unterseiten |
-| `editorial` | Magazin-Look mit Lesezeit und Vorherige/Nächste-Navigation |
+| `minimal` | Breadcrumb, Karten-Grid der direkten Unterseiten und Vorherige/Nächste-Navigation zwischen Geschwistern |
+| `editorial` | Magazin-Look mit Lesezeit (bewusst ohne Vorherige/Nächste-Navigation) |
 | `docs` | Dokumentation mit automatischem Inhaltsverzeichnis und Scroll-Spy |
+| `handbuch` | Ruhiger Handbuch-Look: Kopfzeile mit Lesezeit und Stand, Inhaltsverzeichnis mit Scroll-Spy |
+| `portfolio` | Bilder zuerst: großes Kopfbild, Galerie und Unterseiten-Karten mit Vorschaubild |
+| `tagebuch` | Tagebuch-Look: Serif-Lesekarte, Datum und Lesezeit in der Kopfzeile, Weiterreisen zwischen Geschwistern gleichen Themes |
 
-Die Auswahl erfolgt unter **Einstellungen → Darstellung**. Zu jedem Theme
-liegt ein passendes Demo-Archiv im Ordner `demos/`.
+Die Auswahl erfolgt unter **Einstellungen → Darstellung**. Zu den vier älteren Themes liegt ein passendes Demo-Archiv im Ordner `demos/`.
 
 ## 🌍 Mehrsprachigkeit
 

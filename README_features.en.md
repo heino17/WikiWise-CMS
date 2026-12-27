@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.5
+- **Version:** 1.104.6
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -456,7 +456,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
   - 🎨 cycles to the next colour palette.
   - Both stay on the current page (parameter `from`).
 - **Admin:** light/dark toggle at the bottom of the sidebar; the colour palette is chosen in the settings.
-- **Custom palette:** stored colours override the base palette; separately per mode. Missing values or fields reset with `↺` inherit from the template. All 19 solid colour variables can be configured, including the **base colour** (`--bg-base`) and an optional **link colour** (`--link-color`, default: `var(--accent-color)`); texture strength can be adjusted separately from 25–300 % (`--textur-staerke`). All 9 built-in palettes now also define their own harmonious `--success-color`. This lets the sidebar, menu links and body links match across all four themes and the admin.
+- **Custom palette:** stored colours override the base palette; separately per mode. Missing values or fields reset with `↺` inherit from the template. All 19 solid colour variables can be configured, including the **base colour** (`--bg-base`) and an optional **link colour** (`--link-color`, default: `var(--accent-color)`); texture strength can be adjusted separately from 25–300 % (`--textur-staerke`). All 9 built-in palettes now also define their own harmonious `--success-color`. This lets the sidebar, menu links and body links match across all seven themes and the admin.
 - **Night:** built-in black world – in dark mode pure black with a warm gold accent, in light mode a pale moon white with the same gold accent.
 - Background images are included as `data/uploads/<file>`, anchored at the top and displayed format-filling (`cover`); opacity directly controls the image transparency, with the background colour layered above it (in custom colours with adjustable opacity over the template colour).
 
@@ -501,7 +501,7 @@ A “Skip to content” link is the first tab stop; details under [Accessibility
 
 ### Header
 - **Brand:** logo (optional, left/right), site title, slogan; links to `/`.
-- **Favicon:** The phoenix (`assets/favicon.ico`, 16/32/48/64 px, facing right) and an Apple Touch icon (`assets/apple-touch-icon.png`) are included via `favicon_links()` in all four site themes (including preview/offline) and in the admin.
+- **Favicon:** The phoenix (`assets/favicon.ico`, 16/32/48/64 px, facing right) and an Apple Touch icon (`assets/apple-touch-icon.png`) are included via `favicon_links()` in all seven site themes (including preview/offline) and in the admin.
 - **Header menu:** published pages with `show_in_header`, nested by parent page; submenus open as a dropdown and are shifted automatically at the window edge.
 - **Toolbar on the right:**
   - **River button** (🌊) – opens `/fluss` or closes it,
@@ -571,11 +571,11 @@ Theme folder: `themes/<name>/` with `site/` (and optionally `admin/`). If a temp
 |---|---|
 | **default** | Classic layout; article, tags, sidebar, header/footer menu, cookie banner. |
 | **minimal** | Breadcrumb from parent pages, card grid of published **direct child pages** with text excerpt (“Read more”), **previous/next page** only between siblings (at root: every root page clickable through), multi-column footer. |
-| **editorial** | Book/magazine look: section/parent page, estimated **reading time** (≈200 words/min, min. 1), ornaments, **previous/next page** in tree order of the same language. |
+| **editorial** | Book/magazine look: section/parent page, estimated **reading time** (≈200 words/min, min. 1), ornaments, **no** previous/next pager (deliberately: standalone magazine look). |
 | **docs** | Documentation look: breadcrumb, **automatic table of contents** from H2/H3 with scroll spy; sidebar open by default on desktop. |
 | **handbuch** | Handbook/docs look: calm reading area, header line with **reading time** and **updated date**, **automatic table of contents** from H2/H3 with scroll spy; sidebar open by default on desktop. Header/sidebar exactly like `default`. |
 | **portfolio** | Portfolio/images look: **images first** — large cover image from the page’s first image, calm image areas with captions, gallery grid, child-page cards with a **thumbnail**. Header/sidebar exactly like `default`. |
-| **tagebuch** | Diary/travel look: serif reading card, **date** in the header line (from created/updated date), reading time, **previous/next page** as journeying onward. Header/sidebar exactly like `default`. |
+| **tagebuch** | Diary/travel look: serif reading card, **date** in the header line (from created/updated date), reading time, **previous/next page** as journeying onward, only between siblings with the same theme and parent page. Header/sidebar exactly like `default`. |
 
 - **Theme Workshop** under **Settings → Theme Workshop** (admins only): copy an existing theme (the good start) and edit the copy (with `.bak` backup and PHP lint rollback on error), then activate or delete it. The bundled repo themes (`default`, `minimal`, `editorial`, `docs`, `handbuch`, `portfolio`, `tagebuch`) are read-only — they can be copied but never edited, deleted or overwritten; the active theme is additionally delete-protected. Your own themes (copies) survive self-updates. Additionally, each individual page can pick its **own theme** (page editor: “Theme for this page” between the menu box and the schedule; empty = standard theme) — layout and content of the single page then appear in the chosen theme (e.g. a long README in `docs`), and the preview already shows it in drafts; if the theme is missing, the standard theme applies again. River, search and error pages always stay in the standard theme. All seven bundled themes (`default`, `minimal`, `editorial`, `docs`, `handbuch`, `portfolio`, `tagebuch`) are fully palette-compatible — they use the same CSS variables as `site.css`/`palettes.css`, including the “Custom” palette header colours (`--header-bg`, `--header-text`, `--header-nav-bg`, `--header-link` …), so a page in a different theme appears exactly in the chosen palette (light/dark).
 - Each theme can bring its own CSS (`themes/<name>/style.css`).
@@ -683,7 +683,7 @@ Demo archives in the project folder under `demos/` appear in the installer, in t
 
 - Only flat `.zip` files with simple names are allowed (letters, digits, dot, underscore, hyphen).
 - Files without a valid `demo.json` are ignored and do not appear in the selection; path escapes such as `../` are rejected.
-- Five archives are bundled: one per theme (`demos/wikiwise-demo-default.zip`, `demos/wikiwise-demo-docs.zip`, `demos/wikiwise-demo-editorial.zip`, `demos/wikiwise-demo-minimal.zip`) plus `demos/wikiwise-demo-marjan.zip` with its own content in the `default` theme (18 pages in German and English, gallery, audio and video preview, custom colour palette). Names without date, aligned with the theme (with its own suffix for `marjan`); details in `demos/README.md`.
+- Five archives are bundled: one per theme (`demos/wikiwise-demo-default.zip`, `demos/wikiwise-demo-docs.zip`, `demos/wikiwise-demo-editorial.zip`, `demos/wikiwise-demo-minimal.zip`) plus `demos/wikiwise-demo-marjan.zip` with its own content in the `default` theme (18 pages in German and English, gallery, audio and video preview, custom colour palette). Names without date, aligned with the theme (with its own suffix for `marjan`); details in `demos/README.md`. The newer themes (`handbuch`, `portfolio`, `tagebuch`) do not have demo archives yet.
 - The archives are reachable via HTTP (`.zip` is not blocked, `Options -Indexes` prevents listing) – intended for sharing, so do not put anything confidential inside.
 - In the repo, files remain in the Git history permanently; therefore commit once when a demo is finished instead of at every intermediate state.
 - If the demo references a logo missing from the archive, the logo is turned off instead of showing a broken image.
@@ -935,7 +935,7 @@ separate file.
 - **Head data:** The page head links both feeds as
   `<link rel="alternate" type="application/rss+xml">` and
   `application/atom+xml` – as long as the feed is enabled.
-- **RSS button in the header:** In all four themes the toolbar contains a small
+- **RSS button in the header:** In all seven themes the toolbar contains a small
   feed button (📡 symbol) titled “Subscribe to RSS feed”. A click opens the
   **“Subscribe to feed”** dialog (see below); without JavaScript the button
   opens `/feed.xml` directly in the language of the currently open page in a new
