@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.5] – 2026-12-27
+
+### Changed
+
+- **Docs theme sidebar now matches the default theme** — the docs-specific docked sidebar (no border, flat bottom-left corner, fixed inner padding, 92% mixed background, smaller menu titles) was replaced by the default values from site.css: transparent background, full 1px border, 8px radius on all corners, .75rem padding, top fallback 4rem instead of 3.6rem, and height calc(100vh - var(--sidebar-top)) instead of bottom: 0. The docked site-layout override (padding: 0, align-items: stretch) and the redundant mobile sidebar rule were removed; the sidebar font-size is 16px like in default so the em-based grips/toggles size identically, while the Inter font family stays. The content/footer margin now uses the same calc(var(--sidebar-width) + 10px) offset as default. Docs article typography, TOC and the two-column shell are unchanged.
+
 ## [1.100.4] – 2026-12-27
 
 ### Removed

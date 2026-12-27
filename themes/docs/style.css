@@ -25,48 +25,36 @@ body.theme-docs .brand-slogan {
   font-size: .78rem;
 }
 
-/* Fest angedockte linke Seitenleiste (ohne schwebenden Rahmen/Abstand) */
-body.theme-docs .site-layout {
-  padding: 0;
-  align-items: stretch;
-}
+/* Wie in default (site.css): schwebende Seitenleiste mit Rahmen.
+   Grundschrift in der Sidebar 16px wie in default, damit die em-Werte
+   (Grip, Toggle) gleich rechnen. Die docs-Schrift (Inter) bleibt. */
 body.theme-docs .site-sidebar {
-  top: var(--sidebar-top, 3.6rem);
-  left: max(1px, calc(50% - (var(--site-width, 1500px) / 2) + 1px));
-  bottom: 0;
+  font-size: 16px;
   width: var(--sidebar-width, 250px);
-  border-radius: 0 0 0 11px;
-  border: none;
-  border-right: 1px solid var(--border-color, #e0d8c8);
-  box-shadow: none;
-  padding: 1rem .85rem;
-  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 92%, var(--bg-primary, #f7f2e9));
-}
-body.theme-docs.hat-hintergrund .site-sidebar {
-  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 86%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-body.theme-docs .site-sidebar .menu-title {
-  border-radius: 4px;
-  padding: .32rem .55rem;
-  font-size: .9rem;
+  max-width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 1px solid var(--border-color, #e0d8c8);
+  border-radius: 8px;
+  padding: .75rem;
+  left: max(1px, calc(50% - (var(--site-width, 1500px) / 2) + 1px));
+  top: var(--sidebar-top, 4rem);
+  bottom: auto;
+  height: calc(100vh - var(--sidebar-top, 4rem));
+  max-height: calc(100vh - var(--sidebar-top, 4rem));
 }
 @media (min-width: 721px) {
   html.sb-collapsed body.theme-docs .site-sidebar {
     width: 0;
     padding: 0;
-    border-right: none;
+    border: none;
   }
-}
-body.theme-docs .sidebar-toggle {
-  border-radius: 0 6px 6px 0;
 }
 
 /* Hauptbereich neben angedockter Sidebar */
 body.theme-docs .site-content {
   padding: 1.5rem 2rem 2.5rem;
-  margin-left: var(--sidebar-width, 250px);
+  margin-left: calc(var(--sidebar-width, 250px) + 10px);
 }
 html.sb-collapsed body.theme-docs .site-content,
 body.theme-docs.no-sidebar .site-content {
@@ -74,7 +62,7 @@ body.theme-docs.no-sidebar .site-content {
 }
 body.theme-docs .site-footer {
   margin-top: 0;
-  margin-left: var(--sidebar-width, 250px);
+  margin-left: calc(var(--sidebar-width, 250px) + 10px);
   padding: .9rem 2rem;
   font-size: .85rem;
 }
@@ -251,9 +239,6 @@ body.theme-docs .docs-page .page-content th {
   .docs-toc-list .toc-level-3 a {
     padding-left: 1.15rem;
   }
-}
-@media (max-width: 720px) {
-  body.theme-docs .site-sidebar { left: 0; border-radius: 0 8px 8px 0; }
 }
 @media (max-width: 900px) {
   body.theme-docs .site-content,
