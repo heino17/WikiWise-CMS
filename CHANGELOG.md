@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.6] – 2026-12-27
+
+### Changed
+
+- **Editorial: article column follows the page-width setting; right sidebar values now explicitly the default ones** — the hard 740px reading-column cap `max-width: min(var(--page-width, 1169px), 740px)` on `article.page.editorial-page` was removed; the article now uses `max-width: var(--page-width, 1169px)` and grows with the page-width setting (still centered, still the editorial book look with ornament, meta line and pager). The right-hand `.site-sidebar` in editorial only overrode left/right before and inherited the rest from site.css; those inherited default values (250px width via --sidebar-width, transparent background, 1px border, 8px radius, .75rem padding, height calc(100vh - var(--sidebar-top)), 16px base size, mobile width min(..., 86vw) with dvh heights and mirrored shadow) are now spelled out in themes/editorial/style.css so the sidebar is verifiably identical to default, mirrored to the right. The content gap next to the sidebar is now the same 10px offset as in default (was +20px).
+
 ## [1.100.5] – 2026-12-27
 
 ### Changed
