@@ -705,19 +705,21 @@ function show_page(string $slug): void
             return; // contact_handle_submit() leitet weiter.
         }
         stats_record_view($slug, $settings);
-        render(theme_path('site', 'contact'), [
+        $pageTheme = page_theme_for_page($page);
+        render(theme_path('site', 'contact', $pageTheme), [
             'page' => $page,
             'settings' => $settings,
             'menus' => $menus,
-        ], theme_path('site', 'layout'));
+        ], theme_path('site', 'layout', $pageTheme));
         return;
     }
     stats_record_view($slug, $settings);
-    render(theme_path('site', 'page'), [
+    $pageTheme = page_theme_for_page($page);
+    render(theme_path('site', 'page', $pageTheme), [
         'page' => $page,
         'settings' => $settings,
         'menus' => $menus,
-    ], theme_path('site', 'layout'));
+    ], theme_path('site', 'layout', $pageTheme));
 }
 
 /**
@@ -752,11 +754,12 @@ function show_preview(string $slug): void
         'previewMode' => true,
         'previewSlug' => $slug,
     ];
+    $pageTheme = page_theme_for_page($page);
     if ((string)($page['system'] ?? '') === WW_CONTACT_SYSTEM && contact_enabled()) {
-        render(theme_path('site', 'contact'), $data, theme_path('site', 'layout'));
+        render(theme_path('site', 'contact', $pageTheme), $data, theme_path('site', 'layout', $pageTheme));
         return;
     }
-    render(theme_path('site', 'page'), $data, theme_path('site', 'layout'));
+    render(theme_path('site', 'page', $pageTheme), $data, theme_path('site', 'layout', $pageTheme));
 }
 
 /**
@@ -1493,6 +1496,11 @@ function handle_admin_page_save(): void
         }
     }
 
+    // Seiten-Theme: leer = Standard-Theme. Nur existierende Theme-Ordner erlauben.
+    $pageTheme = trim((string)($_POST['page_theme'] ?? ($existingPage['page_theme'] ?? '')));
+    if ($pageTheme !== '' && !is_dir(ROOT . '/themes/' . $pageTheme)) {
+        $pageTheme = '';
+    }
     $showTitle = trim((string)($_POST['show_title'] ?? ($existingPage['show_title'] ?? 'default')));
     if (!in_array($showTitle, ['default', 'show', 'hide'], true)) {
         $showTitle = 'default';
@@ -1527,6 +1535,9 @@ function handle_admin_page_save(): void
     }
     if ($note !== '') {
         $pages[$slug]['note'] = $note;
+    }
+    if ($pageTheme !== '') {
+        $pages[$slug]['page_theme'] = $pageTheme;
     }
     if ($systemKey !== '') {
         $pages[$slug]['system'] = $systemKey;

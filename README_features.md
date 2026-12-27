@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.99.8
+- **Version:** 1.100.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -571,7 +571,7 @@ Theme-Ordner: `themes/<name>/` mit `site/` (und optional `admin/`). Fehlt eine T
 | **editorial** | Buch/Magazin-Look: Rubrik/Elternseite, geschätzte **Lesezeit** (≈200 Wörter/Min., min. 1), Ornamente, **Vorherige/Nächste Seite** in Baum-Reihenfolge derselben Sprache. |
 | **docs** | Dokumentations-Look: Breadcrumb, **automatisches Inhaltsverzeichnis** aus H2/H3 mit Scroll-Spy; Sidebar auf Desktop standardmäßig offen. |
 
-- **Theme-Werkstatt** unter **Einstellungen → Theme-Werkstatt** (nur Admins): ein bestehendes Theme kopieren (der gute Anfang) und die Kopie bearbeiten (mit `.bak`-Sicherung und PHP-Lint-Rückstellung bei Fehler), aktivieren oder löschen. Die mitgelieferten Themes aus dem Repo (`default`, `minimal`, `editorial`, `docs`) sind schreibgeschützt – sie können kopiert, aber nie bearbeitet, gelöscht oder überschrieben werden; das aktive Theme ist zusätzlich löschgeschützt. Eigene Themes (Kopien) überleben Selbst-Updates.
+- **Theme-Werkstatt** unter **Einstellungen → Theme-Werkstatt** (nur Admins): ein bestehendes Theme kopieren (der gute Anfang) und die Kopie bearbeiten (mit `.bak`-Sicherung und PHP-Lint-Rückstellung bei Fehler), aktivieren oder löschen. Die mitgelieferten Themes aus dem Repo (`default`, `minimal`, `editorial`, `docs`) sind schreibgeschützt – sie können kopiert, aber nie bearbeitet, gelöscht oder überschrieben werden; das aktive Theme ist zusätzlich löschgeschützt. Eigene Themes (Kopien) überleben Selbst-Updates. Zusätzlich kann jede einzelne Seite ein **eigenes Theme** wählen (Seiten-Editor: „Theme für diese Seite“ zwischen Menü-Box und Zeitplan; leer = Standard-Theme) – Layout und Inhalt der Einzelseite erscheinen dann im gewählten Theme (z. B. langes README in `docs`), die Vorschau zeigt es schon im Entwurf; fehlt das Theme, gilt wieder das Standard-Theme. Fluss, Suche und Fehlerseiten bleiben immer im Standard-Theme.
 - Jedes Theme kann eigenes CSS mitbringen (`themes/<name>/style.css`).
 - Admin-Templates werden nur überschrieben, wenn das Theme einen `admin/`-Ordner enthält.
 

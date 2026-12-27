@@ -528,10 +528,27 @@ function active_theme(): string
     return $theme;
 }
 
-function theme_path(string $area, string $template): string
+/** Gewuenschtes Theme einer Seite (leer = Standard). Fehlt der Ordner, gilt das Standard-Theme. */
+function page_theme_for_page(array $page): string
+{
+    $theme = trim((string)($page['page_theme'] ?? ''));
+    if ($theme === '' || !is_dir(ROOT . '/themes/' . $theme)) {
+        return active_theme();
+    }
+    return $theme;
+}
+
+function theme_path(string $area, string $template, ?string $theme = null): string
 {
     $rel = trim($area, '/') . '/' . ltrim($template, '/') . '.php';
-    $candidate = 'themes/' . active_theme() . '/' . $rel;
+    if ($theme === null || trim($theme) === '') {
+        $theme = active_theme();
+    } elseif (!is_dir(ROOT . '/themes/' . $theme)) {
+        $theme = 'default';
+    } else {
+        $theme = trim($theme);
+    }
+    $candidate = 'themes/' . $theme . '/' . $rel;
     if (is_file(ROOT . '/' . $candidate)) {
         return $candidate;
     }

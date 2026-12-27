@@ -454,6 +454,28 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
     </fieldset>
 
     <?php if (!$systemPage): ?>
+    <fieldset class="page-theme-box">
+        <legend><?= e(t('page_theme_legend')) ?></legend>
+        <p class="hint"><?= e(t('page_theme_hint')) ?></p>
+        <?php
+        $pageThemeOptions = function_exists('themebuilder_list') ? themebuilder_list() : [];
+        $pageThemeCurrent = trim((string)($page['page_theme'] ?? ''));
+        $standardThemeName = active_theme();
+        ?>
+        <div class="form-row">
+            <label><?= e(t('page_theme')) ?>
+                <select name="page_theme">
+                    <option value=""<?= $pageThemeCurrent === '' ? ' selected' : '' ?>><?= e(sprintf(t('page_theme_standard'), $standardThemeName)) ?></option>
+                    <?php foreach ($pageThemeOptions as $tbOpt): ?>
+                        <option value="<?= e($tbOpt['name']) ?>"<?= $pageThemeCurrent === $tbOpt['name'] ? ' selected' : '' ?>><?= e($tbOpt['name']) ?><?= $tbOpt['active'] ? ' (' . e(t('themebuilder_active')) . ')' : '' ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+        </div>
+    </fieldset>
+    <?php endif; ?>
+
+    <?php if (!$systemPage): ?>
     <?php
     // Zeitplan: beide Felder sind optional. Angezeigt wird, was gerade gilt –
     // auch wenn der Status-Schalter etwas anderes sagt ("Entwurf", aber der

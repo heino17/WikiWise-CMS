@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.99.8
+- **Version:** 1.100.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -571,7 +571,7 @@ Theme folder: `themes/<name>/` with `site/` (and optionally `admin/`). If a temp
 | **editorial** | Book/magazine look: section/parent page, estimated **reading time** (≈200 words/min, min. 1), ornaments, **previous/next page** in tree order of the same language. |
 | **docs** | Documentation look: breadcrumb, **automatic table of contents** from H2/H3 with scroll spy; sidebar open by default on desktop. |
 
-- **Theme Workshop** under **Settings → Theme Workshop** (admins only): copy an existing theme (the good start) and edit the copy (with `.bak` backup and PHP lint rollback on error), then activate or delete it. The bundled repo themes (`default`, `minimal`, `editorial`, `docs`) are read-only — they can be copied but never edited, deleted or overwritten; the active theme is additionally delete-protected. Your own themes (copies) survive self-updates.
+- **Theme Workshop** under **Settings → Theme Workshop** (admins only): copy an existing theme (the good start) and edit the copy (with `.bak` backup and PHP lint rollback on error), then activate or delete it. The bundled repo themes (`default`, `minimal`, `editorial`, `docs`) are read-only — they can be copied but never edited, deleted or overwritten; the active theme is additionally delete-protected. Your own themes (copies) survive self-updates. Additionally, each individual page can pick its **own theme** (page editor: “Theme for this page” between the menu box and the schedule; empty = standard theme) — layout and content of the single page then appear in the chosen theme (e.g. a long README in `docs`), and the preview already shows it in drafts; if the theme is missing, the standard theme applies again. River, search and error pages always stay in the standard theme.
 - Each theme can bring its own CSS (`themes/<name>/style.css`).
 - Admin templates are only overridden if the theme contains an `admin/` folder.
 

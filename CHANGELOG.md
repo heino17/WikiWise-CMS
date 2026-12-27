@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.0] – 2026-12-27
+
+### Added
+
+- **Per-page theme** — each page can optionally use a different theme than the site standard (e.g. a long README in `docs` while everything else stays in the standard look). New optional `page_theme` field per page (empty = standard theme); the page editor has a “Theme for this page” dropdown between the menu box and the publish schedule, listing all themes including workshop copies. Single-page views (and preview links) render layout + content template of the chosen theme; a missing/deleted theme automatically falls back to the standard theme. River, search, 404/offline and the admin area always stay in the standard theme.
+
 ## [1.99.8] – 2026-12-27
 
 ### Fixed
