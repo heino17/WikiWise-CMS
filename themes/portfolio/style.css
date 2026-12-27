@@ -1,0 +1,333 @@
+/* WikiWise Theme: Portfolio / Bilder
+   Bilder zuerst: grosses Kopfbild (erstes Bild der Seite), ruhige
+   Bildflaechen mit Unterschriften, Galerie-Grid aus site.css, und
+   Unterseiten-Karten mit Vorschaubild. Header und Sidebar folgen
+   exakt den Werten des default-Themes, alle Farben aus den Farbwelten
+   inkl. "Eigene" (--header-*). */
+
+/* Header: exakt wie in default (site.css) */
+body.theme-portfolio .site-header {
+  background-color: var(--header-bg, var(--bg-secondary, #fff));
+  border-bottom: 1px solid var(--border-color, #e0d8c8);
+}
+body.theme-portfolio .site-header .container {
+  padding: 1rem 2rem;
+}
+body.theme-portfolio .brand-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+body.theme-portfolio .brand-slogan {
+  font-size: .78rem;
+}
+
+/* Sidebar: exakt wie in default (site.css), schwebend mit Rahmen */
+body.theme-portfolio .site-sidebar {
+  font-size: 16px;
+  width: var(--sidebar-width, 250px);
+  max-width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 1px solid var(--border-color, #e0d8c8);
+  border-radius: 8px;
+  padding: .75rem;
+  left: max(1px, calc(50% - (var(--site-width, 1500px) / 2) + 1px));
+  top: var(--sidebar-top, 4rem);
+  bottom: auto;
+  height: calc(100vh - var(--sidebar-top, 4rem));
+  max-height: calc(100vh - var(--sidebar-top, 4rem));
+}
+@media (min-width: 721px) {
+  html.sb-collapsed body.theme-portfolio .site-sidebar {
+    width: 0;
+    padding: 0;
+    border: none;
+  }
+}
+
+/* Hero-Kopf auf der Startseite (schlicht, wie minimal) */
+.portfolio-hero {
+  position: relative;
+  max-width: var(--page-width, 1169px);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.75rem) 2rem clamp(1.8rem, 4vw, 3rem);
+  text-align: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 75%, transparent);
+}
+.portfolio-hero-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.12;
+  color: var(--text-primary, #3d2f1f);
+}
+.portfolio-hero-slogan {
+  margin: .9rem auto 0;
+  max-width: 54ch;
+  font-size: clamp(1rem, 1.8vw, 1.22rem);
+  line-height: 1.55;
+  color: var(--text-muted, #8b7355);
+}
+.portfolio-hero-accent {
+  width: 3.5rem;
+  height: 3px;
+  margin: 1.45rem auto 0;
+  border-radius: 999px;
+  background: var(--accent-color, #b8860b);
+}
+
+/* Inhaltsbereich: normale Abstaende wie in default */
+body.theme-portfolio .site-content {
+  padding-top: 1rem;
+  padding-bottom: 2.5rem;
+  margin-left: calc(var(--sidebar-width, 250px) + 10px);
+}
+html.sb-collapsed body.theme-portfolio .site-content,
+body.theme-portfolio.no-sidebar .site-content {
+  margin-left: 0;
+}
+body.theme-portfolio article.page.portfolio-page {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  max-width: calc(var(--page-width, 1169px) + 86px);
+}
+body.theme-portfolio.hat-hintergrund article.page.portfolio-page {
+  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 90%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 70%, transparent);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+/* Breadcrumb-Zeile */
+.portfolio-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .45rem;
+  margin-bottom: .9rem;
+  font-size: .85rem;
+  color: var(--text-muted, #8b7355);
+}
+.portfolio-breadcrumb a {
+  color: var(--text-muted, #8b7355);
+  text-decoration: none;
+}
+.portfolio-breadcrumb a:hover {
+  color: var(--accent-color, #b8860b);
+  text-decoration: underline;
+}
+.portfolio-breadcrumb-sep { opacity: .55; }
+
+/* Titel und Kopfbild */
+body.theme-portfolio .portfolio-page > h1 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -.02em;
+}
+.portfolio-cover {
+  margin: 0 0 1.75rem;
+}
+.portfolio-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #e0d8c8);
+}
+
+/* Typografie im Artikel: Text tritt hinter die Bilder zurueck */
+body.theme-portfolio .portfolio-page .page-content {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+body.theme-portfolio .portfolio-page .page-content h2 {
+  margin-top: 2.2rem;
+  letter-spacing: -.015em;
+}
+body.theme-portfolio .portfolio-page .page-content blockquote {
+  margin: 1.5rem 0;
+  padding: .85rem 1.25rem;
+  border-left: 3px solid var(--accent-color, #b8860b);
+  background: color-mix(in srgb, var(--bg-secondary, #fff) 65%, transparent);
+  border-radius: 0 10px 10px 0;
+}
+
+/* Bilder im Inhalt: ruhige Flaeche, weiche Kante */
+body.theme-portfolio .portfolio-page .page-content img {
+  border-radius: 10px;
+}
+body.theme-portfolio .portfolio-page .page-content figure {
+  margin: 1.5rem 0;
+}
+body.theme-portfolio .portfolio-page .page-content figcaption {
+  margin-top: .5rem;
+  font-size: .85rem;
+  line-height: 1.45;
+  color: var(--text-muted, #8b7355);
+  text-align: center;
+}
+
+/* Galerie (site.css .ww-gallery): etwas luftiger, runde Ecken */
+body.theme-portfolio .ww-gallery {
+  --ww-gallery-gap: 1rem;
+  margin: 1.5rem 0;
+}
+body.theme-portfolio .ww-gallery-item img {
+  border-radius: 10px;
+}
+
+/* Unterseiten-Karten mit Vorschaubild */
+.portfolio-subpages {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 75%, transparent);
+}
+.portfolio-subpages-heading {
+  margin: 0 0 1.2rem;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-muted, #8b7355);
+}
+.portfolio-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.15rem;
+}
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg-secondary, #fff);
+  border: 1px solid var(--border-color, #e0d8c8);
+  border-radius: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.portfolio-card:hover,
+.portfolio-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--accent-color, #b8860b);
+  box-shadow: 0 10px 26px var(--shadow-color, rgba(0, 0, 0, .09));
+}
+.portfolio-card-thumb {
+  display: block;
+  overflow: hidden;
+  line-height: 0;
+}
+.portfolio-card-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.portfolio-card:hover .portfolio-card-thumb img {
+  transform: scale(1.04);
+}
+.portfolio-card-title {
+  margin: 0;
+  padding: 1.1rem 1.35rem 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary, #3d2f1f);
+}
+.portfolio-card-excerpt {
+  margin: .45rem 0 .9rem;
+  padding: 0 1.35rem;
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--text-muted, #8b7355);
+}
+.portfolio-card-more {
+  margin-top: auto;
+  padding: 0 1.35rem 1.25rem;
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--accent-color, #b8860b);
+}
+
+/* Footer wie minimal, aber schlichter */
+body.theme-portfolio .site-footer {
+  margin-top: 3rem;
+  margin-left: calc(var(--sidebar-width, 250px) + 10px);
+  padding: 2.25rem 2rem 1.8rem;
+  border-top: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 75%, transparent);
+}
+html.sb-collapsed body.theme-portfolio .site-footer,
+body.theme-portfolio.no-sidebar .site-footer {
+  margin-left: 0;
+}
+.portfolio-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+  align-items: start;
+}
+.portfolio-footer-brand {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary, #3d2f1f);
+}
+.portfolio-footer-slogan {
+  margin: .3rem 0 0;
+  font-size: .86rem;
+  line-height: 1.45;
+  color: var(--text-muted, #8b7355);
+}
+.portfolio-footer-links {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1.1rem;
+}
+body.theme-portfolio .portfolio-footer-links a {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--text-secondary, #6b5744);
+  text-decoration: none;
+}
+body.theme-portfolio .portfolio-footer-links a:hover {
+  color: var(--accent-color, #b8860b);
+  text-decoration: underline;
+}
+.portfolio-footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .4rem;
+  text-align: right;
+  font-size: .86rem;
+  color: var(--text-muted, #8b7355);
+}
+.portfolio-footer-copy-row {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+@media (max-width: 900px) {
+  body.theme-portfolio .site-content,
+  body.theme-portfolio .site-footer {
+    margin-left: 0;
+  }
+}
+@media (max-width: 720px) {
+  .portfolio-hero { padding: 2rem 1.25rem 1.5rem; }
+  .portfolio-footer-grid { grid-template-columns: 1fr; gap: 1.15rem; }
+  .portfolio-footer-meta { align-items: flex-start; text-align: left; }
+}

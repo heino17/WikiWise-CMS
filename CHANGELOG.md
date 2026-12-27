@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.102.0] – 2026-12-27
+
+### Added
+
+- **New bundled theme portfolio (Images / Portfolio)** — images first: the first image in the page content becomes a large cover image under the title, images and galleries (site.css .ww-gallery) get calmer frames and captions, and child-page cards show a thumbnail from each child page's first image. Header and sidebar follow exactly the default theme values; fully palette-compatible like the other bundled themes. Registered as read-only in the Theme Workshop (tagline themebuilder_tag_portfolio in all 8 languages), selectable as a per-page theme.
+
+
 ## [1.101.0] – 2026-12-27
 
 ### Added

@@ -104,6 +104,8 @@ return [
     'themebuilder_tag_editorial' => '읽기 시간과 이전/다음 탐색이 있는 매거진 룩.',
     'themebuilder_tag_docs' => '목차와 스크롤 스파이가 있는 문서 스타일.',
     'themebuilder_tag_handbuch' => '읽기 시간, 수정일, 목차가 있는 핸드북 스타일.',
+    'themebuilder_tag_portfolio' => '이미지 우선: 커버 이미지, 갤러리, 썸네일 카드.',
+
     'themebuilder_tag_custom' => '나만의 복사본 – 원하는 대로 다듬어 보세요.',
     'themebuilder_activate' => '활성화',
     'themebuilder_edit' => '편집',

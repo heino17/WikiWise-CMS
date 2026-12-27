@@ -104,6 +104,8 @@ return [
     'themebuilder_tag_editorial' => 'Look magazine avec temps de lecture et navigation précédent/suivant.',
     'themebuilder_tag_docs' => 'Documentation avec sommaire automatique et scroll spy.',
     'themebuilder_tag_handbuch' => 'Style manuel avec temps de lecture, date de mise à jour et sommaire.',
+    'themebuilder_tag_portfolio' => 'Images d’abord : image de couverture, galerie et cartes avec vignette.',
+
     'themebuilder_tag_custom' => 'Votre copie – adaptez-la à votre goût.',
     'themebuilder_activate' => 'Activer',
     'themebuilder_edit' => 'Modifier',
