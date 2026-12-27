@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.1] – 2026-12-27
+
+### Changed
+
+- **Editor media library includes subfolders** — the TinyMCE image/media file picker (custom dialog fed from `themes/default/admin/page_form.php`) previously listed only top-level files in `data/uploads/` (`glob(.../*)` + `is_file` skip). It now walks `data/uploads/` recursively, so images under `uploads/gallery/` (including gallery subfolders) appear too, shown with their relative path (e.g. `gallery/bild.jpg`) and inserted with the correct nested URL.
+
 ## [1.104.0] – 2026-12-27
 
 ### Changed

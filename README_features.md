@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.0
+- **Version:** 1.104.1
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -270,7 +270,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - **Plugins:** lists, link, image, table, media, code, fullscreen, help, wordcount sowie accordion, charmap, emoticons, insertdatetime, searchreplace.
 
 **Medienbibliothek (Bild/Media-Button)**
-- Dialog mit allen Bildern/Videos/PDFs aus `data/uploads/` (neueste zuerst, max. 200 Einträge).
+- Dialog mit allen Bildern/Videos/PDFs aus `data/uploads/` **inklusive Unterordner** (z. B. `gallery/…`, angezeigt mit Pfad; neueste zuerst, max. 200 Einträge).
 - Suchfeld; je nach Aufruf (Bild / Media / Datei) werden nur passende Typen angeboten.
 - Auswahl fügt die Datei mit Alt/Titel (Bild) bzw. Linktext (Datei) ein.
 

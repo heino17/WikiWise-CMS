@@ -81,7 +81,7 @@ if ($pagesJson === false) {
     $pagesJson = '{}';
 }
 
-// Medienbibliothek: nur Dateien, die der Upload auch anlegt. Neueste zuerst,
+// Medienbibliothek: alle Dateien unter data/uploads/ (inkl. Unterordner). Neueste zuerst,
 // damit frisch hochgeladene Bilder/Videos direkt oben stehen.
 $editorMediaTypes = [
     'jpg' => 'image', 'jpeg' => 'image', 'png' => 'image',
@@ -102,26 +102,41 @@ $formatMediaSize = static function (int $bytes): string {
     return $bytes . ' B';
 };
 $editorMediaItems = [];
-foreach (glob(DATA_DIR . '/uploads/*') ?: [] as $mediaFile) {
-    if (!is_file($mediaFile)) {
-        continue;
+// Rekursiv durch data/uploads/ - Unterordner wie gallery/ gehoeren
+// genauso zur Medienbibliothek (Anzeige als gallery/bild.jpg).
+$collectMedia = static function (string $dir, string $prefix) use (&$collectMedia, &$editorMediaItems, $editorMediaTypes, $formatMediaSize): void {
+    foreach (glob($dir . '/*') ?: [] as $mediaFile) {
+        if (is_dir($mediaFile)) {
+            if (basename($mediaFile)[0] === '.') {
+                continue;
+            }
+            $collectMedia($mediaFile, $prefix === '' ? basename($mediaFile) : $prefix . '/' . basename($mediaFile));
+            continue;
+        }
+        if (!is_file($mediaFile)) {
+            continue;
+        }
+        $mediaBase = basename($mediaFile);
+        if ($mediaBase === '' || $mediaBase[0] === '.') {
+            continue;
+        }
+        $mediaExt = strtolower(pathinfo($mediaBase, PATHINFO_EXTENSION));
+        if (!isset($editorMediaTypes[$mediaExt])) {
+            continue;
+        }
+        $mediaRel = $prefix === '' ? $mediaBase : $prefix . '/' . $mediaBase;
+        $editorMediaItems[] = [
+            'name' => $mediaRel,
+            'url' => url('data/uploads/' . implode('/', array_map('rawurlencode', explode('/', $mediaRel)))),
+            'type' => $editorMediaTypes[$mediaExt],
+            'size' => (int)filesize($mediaFile),
+            'sizeLabel' => $formatMediaSize((int)filesize($mediaFile)),
+            'modified' => (int)filemtime($mediaFile),
+        ];
     }
-    $mediaName = basename($mediaFile);
-    if ($mediaName === '' || $mediaName[0] === '.') {
-        continue;
-    }
-    $mediaExt = strtolower(pathinfo($mediaName, PATHINFO_EXTENSION));
-    if (!isset($editorMediaTypes[$mediaExt])) {
-        continue;
-    }
-    $editorMediaItems[] = [
-        'name' => $mediaName,
-        'url' => url('data/uploads/' . rawurlencode($mediaName)),
-        'type' => $editorMediaTypes[$mediaExt],
-        'size' => (int)filesize($mediaFile),
-        'sizeLabel' => $formatMediaSize((int)filesize($mediaFile)),
-        'modified' => (int)filemtime($mediaFile),
-    ];
+};
+if (is_dir(DATA_DIR . '/uploads')) {
+    $collectMedia(DATA_DIR . '/uploads', '');
 }
 usort($editorMediaItems, static fn(array $a, array $b): int => $b['modified'] <=> $a['modified']);
 $editorMediaItems = array_slice($editorMediaItems, 0, 200);
