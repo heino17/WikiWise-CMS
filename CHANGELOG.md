@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.8] – 2026-12-27
+
+### Changed
+
+- **Editorial article edge distance now like the default theme** — measured on screenshots: in default, article.page has no inner padding, so text runs to the --page-width edge (only the container frame gives distance); editorial added clamp(1.25rem, 4vw, 3.25rem) side padding (~52px), making the text column ~100px narrower than the card and visibly further from the edge. Editorial article padding is now 1.5rem 1rem 2rem: side distance 1rem like the container in default, top/bottom keep air for meta line, ornament and pager. The card still follows --page-width, centered, with editorial typography unchanged.
+
 ## [1.100.7] – 2026-12-27
 
 ### Fixed

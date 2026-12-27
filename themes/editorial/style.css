@@ -137,12 +137,13 @@ body.theme-editorial.no-sidebar .site-footer {
 }
 
 /* Lesespalte: folgt der eingestellten Seitenbreite (--page-width),
-   nicht mehr fest auf 740px gekappt. Sie bleibt zentriert und lesbar,
-   waechst aber mit der Einstellung mit. */
+   nicht mehr fest auf 740px gekappt. Abstand vom Kartenrand wie in
+   default (article.page ohne Innen-Padding): nur oben/unten etwas Luft
+   fuer Meta-Zeile, Ornament und Pager, seitlich 1rem wie die Container. */
 body.theme-editorial article.page.editorial-page {
   max-width: var(--page-width, 1169px);
   margin: 0 auto;
-  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.25rem);
+  padding: 1.5rem 1rem 2rem;
   background-color: var(--bg-secondary, #fff);
   border: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 75%, transparent);
   border-radius: 6px;
