@@ -571,6 +571,35 @@ function gallery_handle_folder_delete(): void
     exit;
 }
 
+/** JSON-Endpoint: Galerie-Unterordner direkt aus dem Editor-Dialog umbenennen. */
+function gallery_handle_folder_rename(): void
+{
+    header('Content-Type: application/json; charset=utf-8');
+    if (!is_post()) {
+        http_response_code(405);
+        echo json_encode(['error' => t('save_failed')], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    require_csrf();
+    $oldFolder = trim((string)($_POST['folder'] ?? ''));
+    $newName = (string)($_POST['new_name'] ?? '');
+    $res = gallery_rename_folder($oldFolder, $newName);
+    if (empty($res['ok'])) {
+        http_response_code(400);
+        echo json_encode(['error' => (string)($res['error'] ?? t('save_failed'))], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    echo json_encode([
+        'ok' => true,
+        'folder' => (string)$res['folder'],
+        'old_folder' => $oldFolder,
+        'updated_pages' => (int)($res['updated_pages'] ?? 0),
+        'folders' => gallery_list_folders(),
+        'images' => gallery_catalog()['images'] ?? [],
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 function gallery_same_file_exists(string $path, ?string $dir = null): ?string
 {
     $bytes = (int)@filesize($path);

@@ -1523,6 +1523,12 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     margin: 0 0 .55rem;
 }
 .ww-gallery-folder-new[hidden] { display: none; }
+.ww-gallery-folder-icon-btn {
+    padding: .35rem .5rem;
+    line-height: 1;
+    font-size: 1rem;
+}
+.ww-gallery-folder-icon-btn[hidden] { display: none; }
 .ww-gallery-folder-new input {
     flex: 1 1 auto;
     min-width: 0;

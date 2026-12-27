@@ -601,6 +601,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         gallery_handle_folder_delete();
         exit;
     }
+    if ($sub === 'gallery/folder/rename') {
+        gallery_handle_folder_rename();
+        exit;
+    }
     if ($sub === 'files') {
         handle_admin_files();
         exit;

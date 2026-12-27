@@ -31,11 +31,16 @@ $galleryRootImages = gallery_list_images('');
                     </select>
                 </label>
                 <button type="button" class="btn secondary ww-gallery-folder-btn" data-gallery-folder-toggle><?= e(t('gallery_folder_new')) ?></button>
-                <button type="button" class="btn danger ww-gallery-folder-btn" data-gallery-folder-delete hidden><?= e(t('gallery_folder_delete')) ?></button>
+                <button type="button" class="btn secondary ww-gallery-folder-icon-btn" data-gallery-folder-rename hidden aria-label="<?= e(t('gallery_folder_rename')) ?>" title="<?= e(t('gallery_folder_rename')) ?>">📝</button>
+                <button type="button" class="btn danger ww-gallery-folder-icon-btn" data-gallery-folder-delete hidden aria-label="<?= e(t('gallery_folder_delete')) ?>" title="<?= e(t('gallery_folder_delete')) ?>">🗑️</button>
             </div>
             <div class="ww-gallery-folder-new" data-gallery-folder-new-wrap hidden>
                 <input type="text" data-gallery-folder-input maxlength="64" placeholder="<?= e(t('gallery_folder_placeholder')) ?>" aria-label="<?= e(t('gallery_folder_new')) ?>">
                 <button type="button" class="btn ww-gallery-folder-btn" data-gallery-folder-create><?= e(t('gallery_folder_create')) ?></button>
+            </div>
+            <div class="ww-gallery-folder-new" data-gallery-folder-rename-wrap hidden>
+                <input type="text" data-gallery-folder-rename-input maxlength="64" aria-label="<?= e(t('gallery_folder_rename')) ?>">
+                <button type="button" class="btn ww-gallery-folder-btn" data-gallery-folder-rename-btn><?= e(t('gallery_folder_rename_btn')) ?></button>
             </div>
 
             <p class="ww-gallery-hint"><?= e(sprintf(t('gallery_add_hint'), gallery_max_width(), gallery_max_height())) ?></p>

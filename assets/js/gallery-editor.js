@@ -33,6 +33,10 @@
     var folderInput = dialog ? dialog.querySelector('[data-gallery-folder-input]') : null;
     var folderCreateBtn = dialog ? dialog.querySelector('[data-gallery-folder-create]') : null;
     var folderDeleteBtn = dialog ? dialog.querySelector('[data-gallery-folder-delete]') : null;
+    var folderRenameBtn = dialog ? dialog.querySelector('[data-gallery-folder-rename]') : null;
+    var folderRenameWrap = dialog ? dialog.querySelector('[data-gallery-folder-rename-wrap]') : null;
+    var folderRenameInput = dialog ? dialog.querySelector('[data-gallery-folder-rename-input]') : null;
+    var folderRenameGoBtn = dialog ? dialog.querySelector('[data-gallery-folder-rename-btn]') : null;
     var libraryGrid = dialog ? dialog.querySelector('[data-gallery-library-grid]') : null;
     var libraryCount = dialog ? dialog.querySelector('[data-gallery-library-count]') : null;
     var libraryEmpty = dialog ? dialog.querySelector('[data-gallery-library-empty]') : null;
@@ -813,12 +817,18 @@
     }
 
     function syncFolderDeleteButton() {
-        if (!folderDeleteBtn) {
-            return;
+        var isSub = String(activeFolder || '') !== '';
+        // Nur selbst angelegte Unterordner lassen sich loeschen oder
+        // umbenennen - der Basisordner (gallery/) bleibt immer bestehen.
+        if (folderDeleteBtn) {
+            folderDeleteBtn.hidden = !isSub;
         }
-        // Nur selbst angelegte Unterordner lassen sich loeschen - der
-        // Basisordner (gallery/) bleibt immer bestehen.
-        folderDeleteBtn.hidden = String(activeFolder || '') === '';
+        if (folderRenameBtn) {
+            folderRenameBtn.hidden = !isSub;
+        }
+        if (!isSub && folderRenameWrap) {
+            folderRenameWrap.hidden = true;
+        }
     }
 
     function renderLibrary() {
@@ -1001,6 +1011,76 @@
         } finally {
             busy = false;
             folderDeleteBtn.disabled = false;
+        }
+    }
+
+    async function renameFolder() {
+        if (!folderRenameInput || busy || String(activeFolder || '') === '') {
+            return;
+        }
+        var target = String(activeFolder);
+        var raw = String(folderRenameInput.value || '').trim();
+        if (!raw || raw === target) {
+            if (folderRenameWrap) {
+                folderRenameWrap.hidden = true;
+            }
+            return;
+        }
+        busy = true;
+        if (folderRenameGoBtn) {
+            folderRenameGoBtn.disabled = true;
+        }
+        try {
+            var endpoint = String(cfg.galleryFolderRenameUrl || 'admin/gallery/folder/rename');
+            var data = new FormData();
+            data.append('folder', target);
+            data.append('new_name', raw);
+            data.append('csrf', cfg.csrf || '');
+            data.append('ajax', '1');
+            var response = await fetch(endpoint, {
+                method: 'POST',
+                body: data,
+                credentials: 'same-origin',
+                headers: { 'X-Requested-With': 'fetch' }
+            });
+            var json = null;
+            try {
+                json = await response.json();
+            } catch (e) {
+                json = null;
+            }
+            if (!response.ok || !json || !json.ok || !json.folder) {
+                throw new Error((json && json.error) || ('HTTP ' + response.status));
+            }
+            // Bilder des Ordners im Katalog auf den neuen Namen biegen,
+            // damit die Bibliothek im Dialog sofort stimmt.
+            catalog.images.forEach(function (img) {
+                if (String(img.folder || '') === target) {
+                    img.folder = String(json.folder);
+                    img.url = String(img.url || '').replace('/gallery/' + target + '/', '/gallery/' + json.folder + '/');
+                }
+            });
+            if (Array.isArray(json.folders)) {
+                catalog.folders = json.folders;
+            }
+            activeFolder = String(json.folder);
+            if (folderRenameWrap) {
+                folderRenameWrap.hidden = true;
+            }
+            renderFolderSelect();
+            renderLibrary();
+            var updated = Number(json.updated_pages || 0);
+            var tpl = updated > 0
+                ? label('folder_renamed_pages', 'Ordner „{old}“ in „{new}“ umbenannt ({n} Seiten automatisch angepasst).')
+                : label('folder_renamed', 'Ordner „{old}“ in „{new}“ umbenannt.');
+            setStatus(tpl.replace('{old}', target).replace('{new}', activeFolder).replace('{n}', String(updated)));
+        } catch (error) {
+            setStatus(String(error && error.message ? error.message : error));
+        } finally {
+            busy = false;
+            if (folderRenameGoBtn) {
+                folderRenameGoBtn.disabled = false;
+            }
         }
     }
 
@@ -1264,6 +1344,27 @@
     }
     if (folderDeleteBtn) {
         folderDeleteBtn.addEventListener('click', deleteFolder);
+    }
+    if (folderRenameBtn && folderRenameWrap && folderRenameInput) {
+        folderRenameBtn.addEventListener('click', function () {
+            folderRenameWrap.hidden = !folderRenameWrap.hidden;
+            if (!folderRenameWrap.hidden) {
+                folderRenameInput.value = String(activeFolder || '');
+                folderRenameInput.focus();
+                folderRenameInput.select();
+            }
+        });
+    }
+    if (folderRenameGoBtn) {
+        folderRenameGoBtn.addEventListener('click', renameFolder);
+    }
+    if (folderRenameInput) {
+        folderRenameInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                renameFolder();
+            }
+        });
     }
     if (folderInput) {
         folderInput.addEventListener('keydown', function (event) {

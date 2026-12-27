@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.3] – 2026-12-27
+
+### Changed
+
+- **Gallery dialog: folder actions as icon buttons + rename** — the red “Delete folder” text button in the editor gallery dialog is now a 🗑️ icon button (tooltip/aria-label “Delete folder”), with a 📝 icon button to its left (tooltip/aria-label “Rename folder”). The pencil opens an inline rename row pre-filled with the current folder name; confirming calls the new JSON endpoint `admin/gallery/folder/rename`, which reuses `gallery_rename_folder()` (CSRF; rewrites embedded gallery URLs in pages.json and reports how many pages were updated). Both icons show only for subfolders, never for the base gallery/ folder, exactly like delete.
+
 ## [1.104.2] – 2026-12-27
 
 ### Added

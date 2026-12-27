@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.2
+- **Version:** 1.104.3
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -273,7 +273,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - Dialog mit allen Bildern/Videos/PDFs aus `data/uploads/` **inklusive Unterordner** (z. B. `gallery/…`, angezeigt mit Pfad; neueste zuerst, max. 200 Einträge).
 - Suchfeld; je nach Aufruf (Bild / Media / Datei) werden nur passende Typen angeboten.
 - Auswahl fügt die Datei mit Alt/Titel (Bild) bzw. Linktext (Datei) ein.
-- **Galerie-Ordner im Dialog löschen:** Im Galerie-Dialog lässt sich der aktuell gewählte Unterordner (nicht der Basisordner `gallery/`) nach Rückfrage wieder löschen – inkl. seiner Bilder, sofern keine Seite sie noch verwendet (sonst bleibt der Ordner stehen).
+- **Galerie-Ordner im Dialog löschen:** Im Galerie-Dialog lässt sich der aktuell gewählte Unterordner (nicht der Basisordner `gallery/`) über die Icon-Knöpfe 📝/🗑️ (mit Tooltips) nach Rückfrage wieder löschen bzw. umbenennen – Löschen inkl. seiner Bilder, sofern keine Seite sie noch verwendet (sonst bleibt der Ordner stehen); Umbenennen aktualisiert eingebundene Bild-URLs automatisch.
 
 **Interne Links**
 - Der Link-Dialog bietet veröffentlichte Seiten als Vorschlagsliste, **gruppiert nach Sprache**, aktuelle Sprache zuerst.
