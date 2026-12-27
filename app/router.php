@@ -1290,10 +1290,20 @@ function handle_admin_page_form(): void
                 'slug' => '',
                 'lang' => $prefillLang !== '' ? $prefillLang : translation_default_lang(),
                 'translations' => $prefillTranslations,
-                'show_in_header' => $source !== null ? !empty($source['show_in_header']) : false,
-                'show_in_sidebar' => $source !== null ? !empty($source['show_in_sidebar']) : false,
+                'show_in_header' => $source !== null ? !empty($source['show_in_header']) : true,
+                'show_in_sidebar' => $source !== null ? !empty($source['show_in_sidebar']) : true,
                 'show_in_footer' => $source !== null ? !empty($source['show_in_footer']) : false,
                 'order' => $source !== null ? (int)($source['order'] ?? 0) : 0,
+            ];
+        } else {
+            // Neue Seite: Header- und Sidebar-Menue standardmaessig an
+            // (Footer bleibt aus). Als Entwurf erscheint sie fuer Besucher
+            // ohnehin nicht im Menue, bis sie veroeffentlicht wird.
+            $page = [
+                'slug' => '',
+                'show_in_header' => true,
+                'show_in_sidebar' => true,
+                'show_in_footer' => false,
             ];
         }
     }
