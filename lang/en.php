@@ -103,6 +103,7 @@ return [
     'themebuilder_tag_minimal' => 'Breadcrumb and card grid of direct child pages.',
     'themebuilder_tag_editorial' => 'Magazine look with reading time and previous/next navigation.',
     'themebuilder_tag_docs' => 'Documentation with table of contents and scroll spy.',
+    'themebuilder_tag_handbuch' => 'Handbook look with reading time, updated date and table of contents.',
     'themebuilder_tag_custom' => 'Your own copy – shape it your way here.',
     'themebuilder_activate' => 'Activate',
     'themebuilder_edit' => 'Edit',

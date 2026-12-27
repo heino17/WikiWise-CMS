@@ -103,6 +103,7 @@ return [
     'themebuilder_tag_minimal' => 'Migas de pan y cuadrícula de tarjetas de páginas hijas directas.',
     'themebuilder_tag_editorial' => 'Estilo revista con tiempo de lectura y navegación anterior/siguiente.',
     'themebuilder_tag_docs' => 'Documentación con índice automático y scroll spy.',
+    'themebuilder_tag_handbuch' => 'Estilo manual con tiempo de lectura, fecha de actualización e índice.',
     'themebuilder_tag_custom' => 'Tu propia copia – adáptala a tu gusto.',
     'themebuilder_activate' => 'Activar',
     'themebuilder_edit' => 'Editar',

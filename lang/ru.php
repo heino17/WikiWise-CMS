@@ -103,6 +103,7 @@ return [
     'themebuilder_tag_minimal' => 'Хлебные крошки и сетка карточек прямых дочерних страниц.',
     'themebuilder_tag_editorial' => 'Журнальный вид с временем чтения и навигацией назад/вперёд.',
     'themebuilder_tag_docs' => 'Документация с автоглавлением и scroll-spy.',
+    'themebuilder_tag_handbuch' => 'Справочный стиль с временем чтения, датой обновления и оглавлением.',
     'themebuilder_tag_custom' => 'Ваша копия – настройте её под себя.',
     'themebuilder_activate' => 'Активировать',
     'themebuilder_edit' => 'Изменить',

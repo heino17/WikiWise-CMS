@@ -10,7 +10,7 @@ declare(strict_types=1);
  * (admin/, sonstige Pfade) bleibt unangetastet. Beim Speichern einer
  * PHP-Datei wird vorher eine .bak-<Zeitstempel>-Kopie angelegt, danach per
  * php -l geprueft; bei Fehler wird die alte Datei zurueckgeschrieben.
- * Mitgelieferte Themes (default/minimal/editorial/docs) kommen aus dem Repo
+ * Mitgelieferte Themes (default/minimal/editorial/docs/handbuch) kommen aus dem Repo
  * und sind schreibgeschuetzt: Sie koennen kopiert, aber nie bearbeitet,
  * geloescht oder als Kopier-Ziel ueberschrieben werden. Wer eines anpassen
  * will, kopiert es zuerst - die Kopie ist ein eigenes Theme und ueberlebt
@@ -38,7 +38,7 @@ function themebuilder_files(): array
 /** Mitgelieferte Themes aus dem Repo: schreibgeschuetzt (kein Editieren, Loeschen oder Ueberschreiben). */
 function themebuilder_builtin(): array
 {
-    return ['default', 'minimal', 'editorial', 'docs'];
+    return ['default', 'minimal', 'editorial', 'docs', 'handbuch'];
 }
 
 /** Ist das ein mitgeliefertes (Repo-)Theme? Diese sind schreibgeschuetzt. */

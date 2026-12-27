@@ -103,6 +103,7 @@ return [
     'themebuilder_tag_minimal' => 'Breadcrumb und Karten-Grid der direkten Unterseiten.',
     'themebuilder_tag_editorial' => 'Magazin-Look mit Lesezeit und Vorherige/Nächste-Navigation.',
     'themebuilder_tag_docs' => 'Dokumentation mit Inhaltsverzeichnis und Scroll-Spy.',
+    'themebuilder_tag_handbuch' => 'Handbuch-Look mit Lesezeit, Stand und Inhaltsverzeichnis.',
     'themebuilder_tag_custom' => 'Eigene Kopie – hier nach deinen Wünschen umbauen.',
     'themebuilder_activate' => 'Aktivieren',
     'themebuilder_edit' => 'Bearbeiten',

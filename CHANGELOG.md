@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.101.0] – 2026-12-27
+
+### Added
+
+- **New bundled theme handbuch (Handbook / Docs)** — a calmer sibling of docs: article on the left, automatic on-this-page table of contents with scroll-spy on the right, no breadcrumbs, and a meta line under the title with estimated reading time (~200 words/min) and the last-updated date. Header and sidebar follow exactly the default theme values; fully palette-compatible like the other bundled themes. Registered as read-only in the Theme Workshop (tagline themebuilder_tag_handbuch in all 8 languages), selectable as a per-page theme.
+
+
 ## [1.100.16] – 2026-12-27
 
 ### Changed
