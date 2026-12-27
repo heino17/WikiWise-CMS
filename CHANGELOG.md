@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.9] – 2026-12-27
+
+### Changed
+
+- **Editorial article 17px wider than the page-width setting** — `article.page.editorial-page` now uses `max-width: calc(var(--page-width, 1169px) + 17px)` instead of exactly `--page-width`. The `page_width` setting itself (input in the admin settings) is unchanged and remains the reference value for the default theme and all other layout widths; only the editorial article card grows by the fixed 17px. Side padding stays 1rem like default.
+
 ## [1.100.8] – 2026-12-27
 
 ### Changed
