@@ -176,6 +176,43 @@ function search_highlight(string $text, array $terms): string
     return $safe;
 }
 
+/** Menue-Beschriftungen (slug => label) aus menus.json, inkl. Untereintraege.
+ *
+ * Reihenfolge header, footer, sidebar; der erste nicht-leere Eintrag gewinnt.
+ * Das ist dieselbe Quelle wie in den Menues und im Fluss: Wer eine Seite im
+ * Menue "Was es kann" nennt (Titel z. B. "CMS README"), sieht diese
+ * Beschriftung auch in den Suchtreffern statt des Seitentitels.
+ */
+function search_menu_labels(): array
+{
+    $labels = [];
+    if (!function_exists('read_menus')) {
+        return $labels;
+    }
+    $collect = static function (array $items) use (&$collect, &$labels): void {
+        foreach ($items as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            $slug = (string)($item['slug'] ?? '');
+            $label = trim((string)($item['label'] ?? ''));
+            if ($slug !== '' && $label !== '' && !isset($labels[$slug])) {
+                $labels[$slug] = $label;
+            }
+            if (isset($item['children']) && is_array($item['children'])) {
+                $collect($item['children']);
+            }
+        }
+    };
+    $menus = read_menus();
+    foreach (['header', 'footer', 'sidebar'] as $area) {
+        if (isset($menus[$area]) && is_array($menus[$area])) {
+            $collect($menus[$area]);
+        }
+    }
+    return $labels;
+}
+
 /**
  * Seiten durchsuchen.
  *
@@ -183,7 +220,9 @@ function search_highlight(string $text, array $terms): string
  * $lang   – Sprache, in der gesucht wird
  * $terms  – aus search_terms()
  *
- * Rueckgabe: Liste mit slug, title, url, excerpt (HTML), tags, score.
+ * Rueckgabe: Liste mit slug, title, menu_label, display_title, url, excerpt (HTML), tags, score.
+ * display_title ist die sichtbare Ueberschrift im Treffer: Menue-Beschriftung
+ * aus menus.json, sonst pages[].menu_label (Rueckfall: Seitentitel).
  */
 function search_pages(array $pages, string $lang, array $terms, int $limit = 50): array
 {
@@ -191,6 +230,7 @@ function search_pages(array $pages, string $lang, array $terms, int $limit = 50)
         return [];
     }
     $results = [];
+    $menuLabels = search_menu_labels();
     foreach ($pages as $slug => $page) {
         if (!is_array($page) || !page_is_published($page)) {
             continue;
@@ -199,7 +239,12 @@ function search_pages(array $pages, string $lang, array $terms, int $limit = 50)
             continue;
         }
         $title = (string)($page['title'] ?? $slug);
-        $menuLabel = (string)($page['menu_label'] ?? '');
+        // normalize_page() setzt menu_label auf den Titel; die echte
+        // Beschriftung aus dem Menue (z. B. "Was es kann") steht in
+        // menus.json und hat Vorfahrt - so wie in Menues/Fluss.
+        $menuLabel = $menuLabels[(string)$slug]
+            ?? (trim((string)($page['menu_label'] ?? '')) !== '' ? trim((string)($page['menu_label'] ?? '')) : $title);
+        $displayTitle = $menuLabel !== '' ? $menuLabel : $title;
         $tags = is_array($page['tags'] ?? null) ? $page['tags'] : [];
         $body = search_plain_text((string)($page['content'] ?? ''));
 
@@ -221,7 +266,7 @@ function search_pages(array $pages, string $lang, array $terms, int $limit = 50)
             if ($inTitle) {
                 // Ein Treffer im Titel wiegt am schwersten, im Schlagwort mittel.
                 $score += 50;
-                if (search_lower($title) === $needle) {
+                if (search_lower($title) === $needle || search_lower($menuLabel) === $needle) {
                     $score += 100;
                 }
             }
@@ -245,6 +290,8 @@ function search_pages(array $pages, string $lang, array $terms, int $limit = 50)
         $results[] = [
             'slug' => (string)$slug,
             'title' => $title,
+            'menu_label' => $menuLabel,
+            'display_title' => $displayTitle,
             'url' => url((string)$slug),
             'excerpt' => search_highlight(search_excerpt($body, $terms), $terms),
             'tags' => array_values(array_map('strval', $tags)),

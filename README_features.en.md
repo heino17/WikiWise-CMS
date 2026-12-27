@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.3
+- **Version:** 1.104.4
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -519,6 +519,7 @@ A “Skip to content” link is the first tab stop; details under [Accessibility
 - **What is searched:** only published pages of the current language (scheduled and withdrawn pages are left out) – title, menu label, tags and visible text. HTML tags and class names do not count.
 - **Multiple words:** all terms must occur; results matching only one part appear further down. Case and umlauts do not matter, word parts suffice (`druck` finds “Drucker”).
 - **Order:** title first, then tags, then text; on a tie the page order. At most 50 results.
+- **Result heading:** like in menus and the river, the menu label from `menus.json` (e.g. “What it can do” instead of “CMS README”); without a menu entry the page title stays.
 - **Excerpt:** shows the first match highlighted; without a match in the text (e.g. a pure tag match) the start of the text.
 - **Other languages:** if the current language finds nothing, the page names the result counts of other languages and switches with one click including the search term.
 - **Search engines:** the search page sends `X-Robots-Tag: noindex`.

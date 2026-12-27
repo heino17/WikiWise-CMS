@@ -55,13 +55,20 @@ $searchTagsVisible = frontend_tags_enabled(isset($settings) && is_array($setting
             <?php foreach ($searchResults as $result): ?>
                 <?php
                 $resultTitle = (string)($result['title'] ?? '');
+                // Ueberschrift wie in Menus/Fluss: Menue-Beschriftung statt
+                // Seitentitel (z. B. „Was es kann“ statt „CMS README“); ohne
+                // Eintrag in den Menues bleibt es beim Seitentitel.
+                $resultDisplayTitle = trim((string)($result['display_title'] ?? $result['menu_label'] ?? $resultTitle));
+                if ($resultDisplayTitle === '') {
+                    $resultDisplayTitle = $resultTitle;
+                }
                 $resultUrl = (string)($result['url'] ?? '');
                 $resultExcerpt = (string)($result['excerpt'] ?? '');
                 $resultTags = $searchTagsVisible && isset($result['tags']) && is_array($result['tags']) ? $result['tags'] : [];
                 ?>
                 <li class="search-result">
                     <h2 class="search-result-title">
-                        <a href="<?= e($resultUrl) ?>"><?= search_highlight($resultTitle, $searchTerms) ?></a>
+                        <a href="<?= e($resultUrl) ?>"><?= search_highlight($resultDisplayTitle, $searchTerms) ?></a>
                     </h2>
                     <?php if ($resultExcerpt !== ''): ?>
                         <p class="search-result-excerpt"><?= $resultExcerpt ?></p>

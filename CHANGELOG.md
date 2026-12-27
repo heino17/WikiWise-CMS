@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.4] – 2026-12-27
+
+### Changed
+
+- **Search results show the menu label as heading** — like the menus and the river, a search result title now prefers the stored label from `menus.json` (recursively, header/footer/sidebar; e.g. “Was es kann” instead of “CMS README”), then `pages[].menu_label`, then the page title. `search_pages()` now returns `menu_label`/`display_title` alongside `title`, and the search template highlights the displayed heading.
+
 ## [1.104.3] – 2026-12-27
 
 ### Changed
