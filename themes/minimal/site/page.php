@@ -85,6 +85,23 @@ foreach ($siblingsM as $mIdx => $mItem) {
         break;
     }
 }
+// Pager zeigt die Menue-Beschriftung aus /admin/menus statt des
+// Seitentitels, wie in Menues/Fluss/Suche/Tagebuch: gespeicherte
+// Labels aus menus.json (rekursiv, header -> footer -> sidebar,
+// erster Eintrag gewinnt), sonst pages[].menu_label, erst Titel.
+$minimalMenuLabels = function_exists('search_menu_labels') ? search_menu_labels() : [];
+$minimalPagerTitle = static function (array $pagerPage) use ($minimalMenuLabels): string {
+    $pagerSlug = (string)($pagerPage['slug'] ?? '');
+    $pagerLabel = trim((string)($minimalMenuLabels[$pagerSlug] ?? ''));
+    if ($pagerLabel !== '') {
+        return $pagerLabel;
+    }
+    $pagerOwnLabel = trim((string)($pagerPage['menu_label'] ?? ''));
+    if ($pagerOwnLabel !== '') {
+        return $pagerOwnLabel;
+    }
+    return (string)($pagerPage['title'] ?? $pagerSlug);
+};
 ?>
 <article class="page minimal-page">
     <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
@@ -141,13 +158,13 @@ foreach ($siblingsM as $mIdx => $mItem) {
             <?php if ($prevPageM !== null): ?>
                 <a class="minimal-pager-link minimal-pager-prev" href="<?= e(url((string)$prevPageM['slug'])) ?>">
                     <span class="minimal-pager-label">← <?= e(t('prev_page')) ?></span>
-                    <span class="minimal-pager-title"><?= e((string)($prevPageM['title'] ?? $prevPageM['slug'])) ?></span>
+                    <span class="minimal-pager-title"><?= e($minimalPagerTitle($prevPageM)) ?></span>
                 </a>
             <?php endif; ?>
             <?php if ($nextPageM !== null): ?>
                 <a class="minimal-pager-link minimal-pager-next" href="<?= e(url((string)$nextPageM['slug'])) ?>">
                     <span class="minimal-pager-label"><?= e(t('next_page')) ?> →</span>
-                    <span class="minimal-pager-title"><?= e((string)($nextPageM['title'] ?? $nextPageM['slug'])) ?></span>
+                    <span class="minimal-pager-title"><?= e($minimalPagerTitle($nextPageM)) ?></span>
                 </a>
             <?php endif; ?>
         </nav>

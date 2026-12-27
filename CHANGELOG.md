@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.11] – 2026-12-27
+
+### Changed
+
+- **Minimal pager shows the menu label instead of the page title** — same change as the tagebuch pager (v1.104.10), now in `themes/minimal/site/page.php`: the previous/next titles come from the `/admin/menus` label stored in `menus.json` (recursive `search_menu_labels()`: header → footer → sidebar, first non-empty wins), falling back to `pages[].menu_label` and only then to the page title — the same order as menus, river and search.
+
+
 ## [1.104.10] – 2026-12-27
 
 ### Changed
