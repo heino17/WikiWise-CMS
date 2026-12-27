@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.10] – 2026-12-27
+
+### Changed
+
+- **Editorial article now 29px wider than the page-width setting** — the fixed addition on article.page.editorial-page grows from 17px to 29px (one more request round with the on-screen pixel measure). Setting itself unchanged.
+
 ## [1.100.9] – 2026-12-27
 
 ### Changed

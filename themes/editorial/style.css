@@ -141,7 +141,7 @@ body.theme-editorial.no-sidebar .site-footer {
    default (article.page ohne Innen-Padding): nur oben/unten etwas Luft
    fuer Meta-Zeile, Ornament und Pager, seitlich 1rem wie die Container. */
 body.theme-editorial article.page.editorial-page {
-  max-width: calc(var(--page-width, 1169px) + 17px);
+  max-width: calc(var(--page-width, 1169px) + 29px);
   margin: 0 auto;
   padding: 1.5rem 1rem 2rem;
   background-color: var(--bg-secondary, #fff);
