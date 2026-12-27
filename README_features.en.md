@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.1
+- **Version:** 1.104.2
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -273,6 +273,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 - Dialog with all images/videos/PDFs from `data/uploads/` **including subfolders** (e.g. `gallery/…`, shown with path; newest first, max. 200 entries).
 - Search field; depending on how it is opened (image / media / file) only matching types are offered.
 - Selecting inserts the file with alt/title (image) or link text (file).
+- **Delete gallery folders in the dialog:** the currently selected subfolder (never the base `gallery/` folder) can be deleted from the gallery dialog after confirmation – including its images, unless a page still uses them (then the folder stays).
 
 **Internal links**
 - The link dialog offers published pages as a suggestion list, **grouped by language**, current language first.

@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.2] – 2026-12-27
+
+### Added
+
+- **Delete gallery folders from the editor gallery dialog** — the gallery dialog (ww-gallery-dialog) again offers deleting the currently selected subfolder: a red “Delete folder” button next to “New folder” (visible only for subfolders, never for the base gallery/ folder), with a confirmation naming folder and image count. The new JSON endpoint `admin/gallery/folder/delete` reuses `gallery_delete_folder()` (CSRF, refuses while images are still used by pages, deletes files + folder) — the same logic the file manager has always had; only the dialog button/endpoint had been lost.
+
 ## [1.104.1] – 2026-12-27
 
 ### Changed

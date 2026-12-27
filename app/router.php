@@ -597,6 +597,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         gallery_handle_folder_create();
         exit;
     }
+    if ($sub === 'gallery/folder/delete') {
+        gallery_handle_folder_delete();
+        exit;
+    }
     if ($sub === 'files') {
         handle_admin_files();
         exit;

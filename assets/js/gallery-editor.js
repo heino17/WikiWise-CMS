@@ -32,6 +32,7 @@
     var folderNewWrap = dialog ? dialog.querySelector('[data-gallery-folder-new-wrap]') : null;
     var folderInput = dialog ? dialog.querySelector('[data-gallery-folder-input]') : null;
     var folderCreateBtn = dialog ? dialog.querySelector('[data-gallery-folder-create]') : null;
+    var folderDeleteBtn = dialog ? dialog.querySelector('[data-gallery-folder-delete]') : null;
     var libraryGrid = dialog ? dialog.querySelector('[data-gallery-library-grid]') : null;
     var libraryCount = dialog ? dialog.querySelector('[data-gallery-library-count]') : null;
     var libraryEmpty = dialog ? dialog.querySelector('[data-gallery-library-empty]') : null;
@@ -793,6 +794,7 @@
     }
 
     function renderFolderSelect() {
+        syncFolderDeleteButton();
         if (!folderSelect) {
             return;
         }
@@ -810,7 +812,17 @@
         });
     }
 
+    function syncFolderDeleteButton() {
+        if (!folderDeleteBtn) {
+            return;
+        }
+        // Nur selbst angelegte Unterordner lassen sich loeschen - der
+        // Basisordner (gallery/) bleibt immer bestehen.
+        folderDeleteBtn.hidden = String(activeFolder || '') === '';
+    }
+
     function renderLibrary() {
+        syncFolderDeleteButton();
         var imgs = imagesInFolder(activeFolder);
         if (libraryCount) {
             libraryCount.textContent = String(imgs.length);
@@ -931,6 +943,64 @@
             if (folderCreateBtn) {
                 folderCreateBtn.disabled = false;
             }
+        }
+    }
+
+    async function deleteFolder() {
+        if (!folderDeleteBtn || busy || String(activeFolder || '') === '') {
+            return;
+        }
+        var target = String(activeFolder);
+        var count = imagesInFolder(target).length;
+        var confirmText = label('folder_delete_confirm', 'Ordner "%s" inklusive aller %d Bilder endgültig löschen?')
+            .replace('%s', target).replace('%d', String(count));
+        if (!window.confirm(confirmText)) {
+            return;
+        }
+        busy = true;
+        folderDeleteBtn.disabled = true;
+        try {
+            var endpoint = String(cfg.galleryFolderDeleteUrl || 'admin/gallery/folder/delete');
+            var data = new FormData();
+            data.append('folder', target);
+            data.append('csrf', cfg.csrf || '');
+            data.append('ajax', '1');
+            var response = await fetch(endpoint, {
+                method: 'POST',
+                body: data,
+                credentials: 'same-origin',
+                headers: { 'X-Requested-With': 'fetch' }
+            });
+            var json = null;
+            try {
+                json = await response.json();
+            } catch (e) {
+                json = null;
+            }
+            if (!response.ok || !json || !json.ok) {
+                throw new Error((json && json.error) || ('HTTP ' + response.status));
+            }
+            var deletedFiles = Number(json.deleted_files || 0);
+            catalog.images = catalog.images.filter(function (img) {
+                return String(img.folder || '') !== target;
+            });
+            if (Array.isArray(json.folders)) {
+                catalog.folders = json.folders;
+            } else {
+                catalog.folders = catalog.folders.filter(function (f) {
+                    return String(f.name || '') !== target;
+                });
+            }
+            activeFolder = '';
+            renderFolderSelect();
+            renderLibrary();
+            setStatus(label('folder_deleted', 'Ordner "%s" gelöscht (%d Dateien entfernt).')
+                .replace('%s', target).replace('%d', String(deletedFiles)));
+        } catch (error) {
+            setStatus(String(error && error.message ? error.message : error));
+        } finally {
+            busy = false;
+            folderDeleteBtn.disabled = false;
         }
     }
 
@@ -1191,6 +1261,9 @@
     }
     if (folderCreateBtn) {
         folderCreateBtn.addEventListener('click', createFolder);
+    }
+    if (folderDeleteBtn) {
+        folderDeleteBtn.addEventListener('click', deleteFolder);
     }
     if (folderInput) {
         folderInput.addEventListener('keydown', function (event) {

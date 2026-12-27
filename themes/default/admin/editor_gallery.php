@@ -31,6 +31,7 @@ $galleryRootImages = gallery_list_images('');
                     </select>
                 </label>
                 <button type="button" class="btn secondary ww-gallery-folder-btn" data-gallery-folder-toggle><?= e(t('gallery_folder_new')) ?></button>
+                <button type="button" class="btn danger ww-gallery-folder-btn" data-gallery-folder-delete hidden><?= e(t('gallery_folder_delete')) ?></button>
             </div>
             <div class="ww-gallery-folder-new" data-gallery-folder-new-wrap hidden>
                 <input type="text" data-gallery-folder-input maxlength="64" placeholder="<?= e(t('gallery_folder_placeholder')) ?>" aria-label="<?= e(t('gallery_folder_new')) ?>">

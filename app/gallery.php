@@ -545,6 +545,32 @@ function gallery_handle_folder_create(): void
     exit;
 }
 
+/** JSON-Endpoint: Galerie-Unterordner direkt aus dem Editor-Dialog loeschen. */
+function gallery_handle_folder_delete(): void
+{
+    header('Content-Type: application/json; charset=utf-8');
+    if (!is_post()) {
+        http_response_code(405);
+        echo json_encode(['error' => t('save_failed')], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    require_csrf();
+    $folder = trim((string)($_POST['folder'] ?? ''));
+    $res = gallery_delete_folder($folder);
+    if (empty($res['ok'])) {
+        http_response_code(400);
+        echo json_encode(['error' => (string)($res['error'] ?? t('gallery_folder_delete_failed'))], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    echo json_encode([
+        'ok' => true,
+        'folder' => $folder,
+        'deleted_files' => (int)($res['deleted_files'] ?? 0),
+        'folders' => gallery_list_folders(),
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 function gallery_same_file_exists(string $path, ?string $dir = null): ?string
 {
     $bytes = (int)@filesize($path);

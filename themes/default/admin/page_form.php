@@ -208,6 +208,7 @@ $defaultEditorConfig = [
     // Ordnern unter data/uploads/gallery/.
     'galleryUrl' => url('admin/gallery/upload'),
     'galleryFolderCreateUrl' => url('admin/gallery/folder/create'),
+    'galleryFolderDeleteUrl' => url('admin/gallery/folder/delete'),
     'galleryCatalog' => gallery_catalog(),
     'galleryMaxWidth' => gallery_max_width(),
     'galleryMaxHeight' => gallery_max_height(),
@@ -228,6 +229,9 @@ $defaultEditorConfig = [
         'remove' => t('gallery_remove'),
         'folder_root' => t('gallery_folder_root'),
         'folder_created' => t('gallery_folder_created'),
+        'folder_delete' => t('gallery_folder_delete'),
+        'folder_delete_confirm' => t('gallery_folder_delete_confirm'),
+        'folder_deleted' => t('gallery_folder_deleted'),
         'folder_empty' => t('gallery_folder_empty'),
         'add_all_done' => t('gallery_add_all_done'),
     ],
