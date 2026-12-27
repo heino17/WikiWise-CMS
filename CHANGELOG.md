@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.13] – 2026-12-27
+
+### Changed
+
+- **Minimal article now 62px wider than the page-width setting** — the fixed addition grows from 45px to 62px (17px more, tuned by measuring on screen like the editorial card). Setting itself unchanged.
+
 ## [1.100.12] – 2026-12-27
 
 ### Changed
