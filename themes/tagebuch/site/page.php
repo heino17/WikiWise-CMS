@@ -30,8 +30,13 @@ if ($parentSlug !== '' && isset($allPages[$parentSlug]) && page_is_published($al
     ];
 }
 
-// Vorherige / Naechste Seite in derselben Sprache (veroeffentlicht, nach Baum-Reihenfolge).
-$langPublished = [];
+// Vorherige / Naechste Seite: nur Geschwister (gleiche Elternseite,
+// gleiche Sprache, veroeffentlicht), sortiert nach Reihenfolge.
+// Seiten ohne Elternseite bilden die Root-Gruppe; so bleiben z. B.
+// Systemseiten wie Impressum aus dem Tagebuch-Pager heraus, und zwei
+// Tagebuecher unter verschiedenen Elternseiten vermischen sich nicht.
+$currentParent = trim((string)($page['parent'] ?? ''));
+$siblings = [];
 foreach ($allPages as $pSlug => $pRow) {
     if (!page_is_published($pRow)) {
         continue;
@@ -39,9 +44,17 @@ foreach ($allPages as $pSlug => $pRow) {
     if ((string)($pRow['lang'] ?? $currentLang) !== $currentLang) {
         continue;
     }
-    $langPublished[$pSlug] = $pRow;
+    if (trim((string)($pRow['parent'] ?? '')) !== $currentParent) {
+        continue;
+    }
+    $pRow['slug'] = (string)$pSlug;
+    $siblings[$pSlug] = $pRow;
 }
-$orderedItems = page_tree_items($langPublished);
+usort($siblings, static function (array $a, array $b): int {
+    $order = ((int)($a['order'] ?? 0)) <=> ((int)($b['order'] ?? 0));
+    return $order !== 0 ? $order : strcmp((string)($a['slug'] ?? ''), (string)($b['slug'] ?? ''));
+});
+$orderedItems = array_values($siblings);
 $prevPage = null;
 $nextPage = null;
 foreach ($orderedItems as $idx => $item) {

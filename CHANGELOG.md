@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.103.3] – 2026-12-27
+
+### Changed
+
+- **Pager links only between siblings (editorial & tagebuch)** — the previous/next page navigation now considers only published pages in the same language **with the same parent page**, ordered by the order field. Previously it walked the whole page tree, so neighbours could be unrelated pages (e.g. Impressum before a diary entry, or a portfolio page after it). Diary entries under different parent pages no longer mix, and pages without a parent form the root group.
+
 ## [1.103.2] – 2026-12-27
 
 ### Changed
