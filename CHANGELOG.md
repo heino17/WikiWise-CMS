@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.7] – 2026-12-27
+
+### Fixed
+
+- **Editorial collapsible sidebar no longer shows an empty framed box** — spelling out the sidebar values in the editorial theme (v1.100.6) made its .site-sidebar rule as specific as the collapse rule in site.css but later in load order, so width 0 / padding 0 / border none lost and an empty bordered rectangle stayed visible on the right when collapsed. The editorial stylesheet now repeats the collapse values (width: 0; padding: 0; border: none on desktop) just like site.css does for the default theme.
+
 ## [1.100.6] – 2026-12-27
 
 ### Changed
