@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.3] – 2026-12-27
+
+### Changed
+
+- **Docs theme header fonts now match the default theme** — the docs base font size (15px, for the compact article typography) no longer shrinks the header: `.site-header` now sets `font-size: 16px`, so menu, search, toggles and brand use the same sizes as in `default`. The brand title also drops its tighter `letter-spacing: -.015em` (now `normal`), so the site title renders with the same letter spacing as the default theme. The Inter font family and the 15px size for the article area stay unchanged.
+
 ## [1.100.2] – 2026-12-27
 
 ### Changed
