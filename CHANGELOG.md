@@ -11,7 +11,7 @@ in [`README_features.md`](README_features.md).
 
 ### Changed
 
-- **New pages start with header and sidebar menu switches on** — the blank new-page form (admin/pages/new) now pre-fills show_in_header and show_in_sidebar as true (footer stays off), instead of starting with all menu switches off. As a draft (the default status for a new page) the page still does not appear in any visitor menu, so publishing is enough to make it show up; editors who do not want it in a menu can untick the switches. Existing pages are unchanged.
+- **New pages start with header and sidebar menu switches on** — the blank new-page form (admin/pages/new) now pre-fills show_in_header and show_in_sidebar as true (footer stays off), instead of starting with all menu switches off. As a draft (the default status for a new page) the page still does not appear in any visitor menu, so publishing is enough to make it show up; editors who do not want it in a menu can untick the switches. The save handler applies the same defaults when the menu fields are missing (new page), and keeps the existing flags for existing pages when an old form does not send them. Existing pages are unchanged.
 
 
 ## [1.103.1] – 2026-12-27

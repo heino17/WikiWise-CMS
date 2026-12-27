@@ -1364,9 +1364,25 @@ function handle_admin_page_save(): void
         // Kein Uebersetzungsfeld im Formular: bestehende Zuordnungen behalten.
         $translations = $existingPage['translations'];
     }
-    $showHeader = isset($_POST['show_in_header']);
-    $showSidebar = isset($_POST['show_in_sidebar']);
-    $showFooter = isset($_POST['show_in_footer']);
+    // Fehlende Felder heisst nicht automatisch "aus": Neue Seiten
+    // (kein Bestand) starten mit Header/Sidebar an, Footer aus -
+    // wie im Formular vorangeklickt. Bestehende Seiten behalten
+    // ihre Werte, wenn ein altes Formular die Felder nicht schickt.
+    if ($existingPage === null && !isset($_POST['show_in_header']) && !isset($_POST['show_in_sidebar'])) {
+        $showHeader = true;
+        $showSidebar = true;
+        $showFooter = false;
+    } else {
+        $showHeader = isset($_POST['show_in_header']);
+        $showSidebar = isset($_POST['show_in_sidebar']);
+        $showFooter = isset($_POST['show_in_footer']);
+        if ($existingPage !== null && !array_key_exists('show_in_header', $_POST) && !array_key_exists('show_in_sidebar', $_POST)) {
+            // Altes Formular ohne Menue-Felder: Bestand uebernehmen.
+            $showHeader = !empty($existingPage['show_in_header']);
+            $showSidebar = !empty($existingPage['show_in_sidebar']);
+            $showFooter = !empty($existingPage['show_in_footer']);
+        }
+    }
     $order = (int)($_POST['order'] ?? 0);
     $parent = trim((string)($_POST['parent'] ?? ''));
     if ($parent === '') {
