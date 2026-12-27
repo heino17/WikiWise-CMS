@@ -69,7 +69,7 @@ body.theme-minimal article.page.minimal-page {
   border: none;
   box-shadow: none;
   padding: 0;
-  max-width: calc(var(--page-width, 1169px) + 75px);
+  max-width: calc(var(--page-width, 1169px) + 82px);
 }
 body.theme-minimal.hat-hintergrund article.page.minimal-page {
   background-color: color-mix(in srgb, var(--bg-secondary, #fff) 90%, transparent);
