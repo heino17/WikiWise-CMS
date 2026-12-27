@@ -4,27 +4,25 @@
    Unterseiten-Karten und mehrspaltigem Footer. */
 
 body.theme-minimal {
-  letter-spacing: .005em;
+  letter-spacing: normal;
 }
 
 /* Luftiger, dezenter Kopf */
 body.theme-minimal .site-header {
-  background-color: color-mix(in srgb, var(--header-bg, var(--bg-primary, #f7f2e9)) 88%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 65%, transparent);
+  background-color: var(--header-bg, var(--bg-secondary, #fff));
+  border-bottom: 1px solid var(--border-color, #e0d8c8);
 }
 body.theme-minimal .site-header .container {
-  padding-top: .85rem;
-  padding-bottom: .85rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
 }
 body.theme-minimal .brand-title {
-  font-size: 1.15rem;
-  letter-spacing: -.01em;
+  font-size: 1rem;
+  letter-spacing: normal;
 }
 body.theme-minimal .brand-slogan {
-  margin-left: 0;
-  opacity: .85;
+  margin-left: .5rem;
+  opacity: 1;
 }
 
 /* Hero-Kopf auf der Startseite */

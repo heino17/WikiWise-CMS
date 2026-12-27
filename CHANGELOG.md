@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.11] – 2026-12-27
+
+### Changed
+
+- **Minimal header now matches the default theme** — container padding 1rem top/bottom (was .85rem), brand title 1rem with normal letter spacing (was 1.15rem / -.01em), brand slogan margin .5rem and full opacity (was 0 / .85), header now a solid var(--header-bg, var(--bg-secondary)) surface with a full border-bottom instead of the 88% frosted glass look, and the body-wide letter-spacing .005em removed so header text measures and spaces like in default. The minimal article already follows --page-width like the default .page (max-width var(--page-width)); only its own top/bottom spacing in .site-content stays airy and frameless.
+
 ## [1.100.10] – 2026-12-27
 
 ### Changed
