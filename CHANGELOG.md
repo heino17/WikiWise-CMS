@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.12] – 2026-12-27
+
+### Changed
+
+- **Minimal article 45px wider; content spacing back to normal measures** — article.page.minimal-page now uses max-width calc(var(--page-width, 1169px) + 45px) like the editorial card (fixed addition, page_width setting unchanged). The airy clamp top/bottom padding in .site-content (clamp(1.75rem,3.5vw,3rem) / clamp(2.5rem,5vw,4rem)) is replaced by normal values: padding-top 1rem, padding-bottom 2.5rem.
+
 ## [1.100.11] – 2026-12-27
 
 ### Changed

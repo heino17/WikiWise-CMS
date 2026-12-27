@@ -58,16 +58,18 @@ body.theme-minimal .brand-slogan {
   background: var(--accent-color, #b8860b);
 }
 
-/* Rahmenloser, luftiger Inhaltsbereich */
+/* Inhaltsbereich: normale Abstände wie in default (.site-layout/Content),
+   statt der luftigen clamp-Werte. */
 body.theme-minimal .site-content {
-  padding-top: clamp(1.75rem, 3.5vw, 3rem);
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 1rem;
+  padding-bottom: 2.5rem;
 }
 body.theme-minimal article.page.minimal-page {
   background-color: transparent;
   border: none;
   box-shadow: none;
   padding: 0;
+  max-width: calc(var(--page-width, 1169px) + 45px);
 }
 body.theme-minimal.hat-hintergrund article.page.minimal-page {
   background-color: color-mix(in srgb, var(--bg-secondary, #fff) 90%, transparent);
