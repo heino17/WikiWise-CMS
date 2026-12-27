@@ -893,6 +893,12 @@ function show_river(): void
 
 function dashboard_data(): array
 {
+    // Frische Update-Pruefung einmal ausloesen (gecacht: 1x/Stunde),
+    // damit das Sidebar-Badge schon beim Betreten des Dashboards da
+    // ist und nicht erst nach dem Klick auf Aktualisierung.
+    if ((current_user()['role'] ?? '') === 'admin' && function_exists('update_check_on_dashboard')) {
+        update_check_on_dashboard();
+    }
     $pages = read_pages();
     $users = read_users();
     $settings = read_settings();

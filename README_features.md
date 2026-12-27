@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.12
+- **Version:** 1.104.13
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -641,12 +641,12 @@ Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
 - Ein **Backup-Lock** verhindert parallele Sicherungen/Wiederherstellungen.
 
 ### Aktualisierung (`/admin/update`)
-- **Ablauf:** Die Seite fragt die Tags des GitHub-Repositories (`heino17/WikiWise-CMS`) ab (eine Stunde zwischengespeichert in `data/update-check.json`) und zeigt die neueste stabile Version (`vX.Y.Z`). Der Knopf **Jetzt auf … aktualisieren** lädt das passende GitHub-Archiv (HTTPS, nur GitHub-Hosts, max. 100 MB) und kopiert die Programmdateien über die Installation.
+- **Ablauf:** Das Dashboard fragt beim Betreten die Tags des GitHub-Repositories (`heino17/WikiWise-CMS`) ab (eine Stunde zwischengespeichert in `data/update-check.json`); diese Seite zeigt die neueste stabile Version (`vX.Y.Z`) aus demselben Zwischenspeicher und fragt nur mit dem Knopf **Erneut prüfen** frisch ab. Der Knopf **Jetzt auf … aktualisieren** lädt das passende GitHub-Archiv (HTTPS, nur GitHub-Hosts, max. 100 MB) und kopiert die Programmdateien über die Installation.
 - **Was ersetzt wird:** nur `app/`, `assets/`, `demos/`, `lang/`, `plugins/`, `themes/` sowie `index.php`, `.htaccess`, `.gitignore`, die README-Dateien, `CHANGELOG.md`, `LICENSE.md` und `SECURITY.md`. `data/` bleibt unangetastet, ebenso eigene Dateien wie `AGENTS.md` oder `config.local.php`. Es wird nur überschrieben, nichts gelöscht.
 - **Sicherung und Rücknahme:** Vor dem Kopieren entsteht `data/updates/code-v<alte Version>-<Datum>.zip` mit allen Dateien, die ersetzt werden. Schlägt das Kopieren fehl, werden die bereits ersetzten Dateien automatisch aus dieser Sicherung zurückgeholt.
 - **Voraussetzungen:** Admin-Recht, Schreibrechte auf die Programmordner (und `data/updates/`), PHP-Erweiterung `ZipArchive`, `curl` empfohlen (sonst `allow_url_fopen`). Nur Admins; CSRF-Schutz; Fehlermeldungen zu GitHub, Download, Archiv oder Schreibrechten stehen direkt auf der Seite.
 - **Sicherungen begrenzt & löschbar:** Nach einem erfolgreichen Update bleiben in `data/updates/` nur die zwei neuesten Sicherungs-ZIPs; ältere werden automatisch entfernt. Unten auf der Seite listet eine Tabelle alle Sicherungen (Größe, Datum) mit Lösch-Knopf je Datei.
-- **Badge in der Sidebar:** Liegt eine neuere Version bereit, zeigt der Link „Aktualisierung“ in der Admin-Sidebar ein buntes Badge mit der neuen Versionsnummer. Dafür wird nur der Zwischenspeicher `data/update-check.json` gelesen (`update_available_cached()` in `app/update.php`) – die Sidebar selbst fragt GitHub nicht ab; die Prüfung geschieht erst auf dieser Seite, danach erscheint das Badge überall im Admin (nur für Admins).
+- **Badge in der Sidebar:** Liegt eine neuere Version bereit, zeigt der Link „Aktualisierung“ in der Admin-Sidebar ein buntes Badge mit der neuen Versionsnummer. Das **Dashboard** (`/admin`) löst beim Betreten die frische Prüfung aus (`update_check_on_dashboard()` → `update_latest_tag(false)`) — innerhalb einer Stunde (bei Fehlern 5 Minuten) wird sie aus dem Zwischenspeicher `data/update-check.json` beantwortet, sodass es netto bei einem GitHub-Aufruf pro Stunde bleibt; die Sidebar selbst liest nur den Zwischenspeicher (`update_available_cached()`) und fragt nie selbst ab. Damit steht das Badge schon beim ersten Blick da, statt erst nach dem Klick auf „Aktualisierung“. Auf `/admin/update` gilt derselbe Zwischenspeicher, der Knopf **Erneut prüfen** erzwingt eine frische Abfrage. Nur für Admins.
 - **Nur stabile Tags:** Vorabversionen ohne `X.Y.Z`-Tag werden übergangen; die Prüfung lässt sich per **Nach Updates suchen** neu anstoßen. Der Filter `update_repo` ändert das Repository.
 
 ### Demo-Daten (Export und Import)

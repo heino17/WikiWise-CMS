@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.13] – 2026-12-27
+
+### Changed
+
+- **Update check now starts on the dashboard, so the sidebar badge is there at first sight** — entering `/admin` (admin role only) calls the new `update_check_on_dashboard()` (`app/update.php`), which delegates to the existing `update_latest_tag(false)`: the 1-hour cache (`data/update-check.json`, 5 minutes on error) still applies, so entering the dashboard costs no extra GitHub call within the hour, and `/admin/update` no longer needs to fetch first — it shows the cached latest version and only the “Check again” button forces a fresh query. The sidebar badge itself keeps reading only the cache (`update_available_cached()`), so no admin page ever queries GitHub on its own. Previously the fresh check ran only when opening `/admin/update`, which made the badge appear exactly when it was already too late to notice it.
+
+
 ## [1.104.12] – 2026-12-27
 
 ### Removed

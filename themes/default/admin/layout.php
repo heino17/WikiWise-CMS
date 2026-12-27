@@ -98,8 +98,8 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
                 <a href="<?= e(url('admin/backups')) ?>"><?= $wwNavIcon('backups') ?><?= e(t('backups')) ?></a>
                 <?php
                 // Badge am Update-Link: nur aus dem Zwischenspeicher lesen
-                // (keine GitHub-Abfrage je Aufruf) – geprueft wird auf
-                // /admin/update, danach erscheint das Badge hier.
+                // (keine GitHub-Abfrage je Aufruf) – die frische Pruefung
+                // loest das Dashboard beim Betreten aus (gecacht).
                 $wwUpdateBadgeVersion = function_exists('update_available_cached') ? update_available_cached() : null;
                 ?>
                 <a href="<?= e(url('admin/update')) ?>"<?php if ($wwUpdateBadgeVersion !== null): ?> class="has-update-badge" aria-label="<?= e(t('update_title')) ?>: <?= e(sprintf(t('update_available'), $wwUpdateBadgeVersion)) ?>"<?php endif; ?>><?= $wwNavIcon('update') ?><?= e(t('update_title')) ?><?php if ($wwUpdateBadgeVersion !== null): ?> <span class="admin-update-badge" title="<?= e(sprintf(t('update_available'), $wwUpdateBadgeVersion)) ?>"><?= e(sprintf(t('update_badge_new'), $wwUpdateBadgeVersion)) ?> ✨</span><?php endif; ?></a>

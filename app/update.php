@@ -52,9 +52,9 @@ function update_is_newer(string $candidate, string $current): bool
 /**
  * Neuere Version nur aus dem Zwischenspeicher (ohne Netzabfrage).
  * Fuer Hinweise wie das Badge an der Admin-Navigation: Die frische
- * Pruefung bleibt der Seite /admin/update vorbehalten; hier wird nur
- * gelesen, was dort (oder beim Aktualisieren) zuletzt ermittelt wurde.
- * Rueckgabe: Versionsnummer der neueren Version oder NULL.
+ * Pruefung loest das Dashboard beim Betreten aus (siehe
+ * update_check_on_dashboard()); hier wird nur gelesen. Rueckgabe:
+ * Versionsnummer der neueren Version oder NULL.
  */
 function update_available_cached(): ?string
 {
@@ -64,6 +64,19 @@ function update_available_cached(): ?string
     }
     $version = update_normalize_version((string)($cache['version'] ?? ''));
     return update_is_newer($version, WIKIWISE_VERSION) ? $version : null;
+}
+
+/**
+ * Frische Pruefung beim Betreten des Dashboards (/admin) ausloesen,
+ * damit das Badge in der Sidebar schon beim ersten Blick da ist.
+ * update_latest_tag() entscheidet ueber den Zwischenspeicher: innerhalb
+ * einer Stunde (bei Fehlern 5 Minuten) passiert netto gar kein
+ * GitHub-Aufruf, und auch die Seite /admin/update fragt dann keinen
+ * zweiten frischen Stand ab. Nur fuer Admins aufzurufen.
+ */
+function update_check_on_dashboard(): void
+{
+    update_latest_tag(false);
 }
 
 /**

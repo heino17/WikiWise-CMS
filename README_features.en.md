@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.12
+- **Version:** 1.104.13
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -641,12 +641,12 @@ Can be enabled under **Settings → Extras → Enable cookie banner**.
 - A **backup lock** prevents parallel backups/restores.
 
 ### Update (`/admin/update`)
-- **How it works:** The page queries the tags of the GitHub repository (`heino17/WikiWise-CMS`) (cached for one hour in `data/update-check.json`) and shows the latest stable version (`vX.Y.Z`). The **Update to … now** button downloads the matching GitHub archive (HTTPS, GitHub hosts only, max. 100 MB) and copies the program files over the installation.
+- **How it works:** The dashboard queries the tags of the GitHub repository (`heino17/WikiWise-CMS`) when entered (cached for one hour in `data/update-check.json`); this page shows the latest stable version (`vX.Y.Z`) from the same cache and asks freshly only via the **Check again** button. The **Update to … now** button downloads the matching GitHub archive (HTTPS, GitHub hosts only, max. 100 MB) and copies the program files over the installation.
 - **What is replaced:** only `app/`, `assets/`, `demos/`, `lang/`, `plugins/`, `themes/` and `index.php`, `.htaccess`, `.gitignore`, the README files, `CHANGELOG.md`, `LICENSE.md` and `SECURITY.md`. `data/` stays untouched, as do local files such as `AGENTS.md` or `config.local.php`. Files are only overwritten, never deleted.
 - **Backup and rollback:** Before copying, `data/updates/code-v<old version>-<date>.zip` is created with every file that will be replaced. If copying fails, the files already replaced are restored automatically from this backup.
 - **Requirements:** admin role, write access to the program folders (and `data/updates/`), PHP `ZipArchive` extension, `curl` recommended (otherwise `allow_url_fopen`). Admins only; CSRF protection; errors about GitHub, download, archive or permissions are shown on the page.
 - **Backups limited & deletable:** After a successful update only the two newest backup ZIPs remain in `data/updates/`; older ones are removed automatically. A table at the bottom of the page lists all backups (size, date) with a delete button per file.
-- **Badge in the sidebar:** When a newer version is available, the “Update” link in the admin sidebar shows a colourful badge with the new version number. This reads only the `data/update-check.json` cache (`update_available_cached()` in `app/update.php`) – the sidebar itself does not query GitHub; the check happens only on this page, after which the badge appears throughout the admin area (admins only).
+- **Badge in the sidebar:** When a newer version is available, the “Update” link in the admin sidebar shows a colourful badge with the new version number. The **dashboard** (`/admin`) triggers the fresh check when entered (`update_check_on_dashboard()` → `update_latest_tag(false)`) — within one hour (5 minutes on error) it is answered from the `data/update-check.json` cache, so it stays at one GitHub call per hour net; the sidebar itself only reads the cache (`update_available_cached()`) and never queries on its own. That way the badge is already there at first sight instead of appearing only after clicking “Update”. The `/admin/update` page uses the same cache; the **Check again** button forces a fresh query. Admins only.
 - **Stable tags only:** pre-releases without an `X.Y.Z` tag are skipped; **Check for updates** forces a fresh check. The `update_repo` filter changes the repository.
 
 ### Demo data (export and import)
