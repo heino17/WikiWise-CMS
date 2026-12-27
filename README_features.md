@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.9
+- **Version:** 1.104.10
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -576,7 +576,7 @@ Theme-Ordner: `themes/<name>/` mit `site/` (und optional `admin/`). Fehlt eine T
 | **docs** | Dokumentations-Look: Breadcrumb, **automatisches Inhaltsverzeichnis** aus H2/H3 mit Scroll-Spy; Sidebar auf Desktop standardmäßig offen. |
 | **handbuch** | Handbuch/Doku-Look: ruhige Lesefläche, Kopfzeile mit **Lesezeit** und **Stand**, **automatisches Inhaltsverzeichnis** aus H2/H3 mit Scroll-Spy; Sidebar auf Desktop standardmäßig offen. Header/Sidebar exakt wie `default`. |
 | **portfolio** | Portfolio/Bilder-Look: **Bilder zuerst** — großes Kopfbild aus dem ersten Bild der Seite, ruhige Bildflächen mit Bildunterschriften, Galerie-Grid, Unterseiten-Karten mit **Vorschaubild**. Header/Sidebar exakt wie `default`. |
-| **tagebuch** | Tagebuch/Reise-Look: Serif-Lesekarte, **Datum** in der Kopfzeile (aus Erstell-/Änderungsdatum), Lesezeit, **Vorherige/Nächste Seite** als Weiterreisen, nur zwischen Geschwistern mit gleichem Theme und gleicher Elternseite. Header/Sidebar exakt wie `default`. |
+| **tagebuch** | Tagebuch/Reise-Look: Serif-Lesekarte, **Datum** in der Kopfzeile (aus Erstell-/Änderungsdatum), Lesezeit, **Vorherige/Nächste Seite** als Weiterreisen, nur zwischen Geschwistern mit gleichem Theme und gleicher Elternseite; der Pager zeigt die **Menü-Beschriftung** aus `/admin/menus` (`menus.json`, sonst `pages[].menu_label`, sonst Titel) statt des Seitentitels. Header/Sidebar exakt wie `default`. |
 
 - **Theme-Werkstatt** unter **Einstellungen → Theme-Werkstatt** (nur Admins): ein bestehendes Theme kopieren (der gute Anfang) und die Kopie bearbeiten (mit `.bak`-Sicherung und PHP-Lint-Rückstellung bei Fehler), aktivieren oder löschen. Die mitgelieferten Themes aus dem Repo (`default`, `minimal`, `editorial`, `docs`, `handbuch`, `portfolio`, `tagebuch`) sind schreibgeschützt – sie können kopiert, aber nie bearbeitet, gelöscht oder überschrieben werden; das aktive Theme ist zusätzlich löschgeschützt. Eigene Themes (Kopien) überleben Selbst-Updates. Zusätzlich kann jede einzelne Seite ein **eigenes Theme** wählen (Seiten-Editor: „Theme für diese Seite“ zwischen Menü-Box und Zeitplan; leer = Standard-Theme) – Layout und Inhalt der Einzelseite erscheinen dann im gewählten Theme (z. B. langes README in `docs`), die Vorschau zeigt es schon im Entwurf; fehlt das Theme, gilt wieder das Standard-Theme. Fluss, Suche und Fehlerseiten bleiben immer im Standard-Theme. Alle sieben mitgelieferten Themes (`default`, `minimal`, `editorial`, `docs`, `handbuch`, `portfolio`, `tagebuch`) sind vollständig farbwelt-kompatibel – sie nutzen dieselben CSS-Variablen wie `site.css`/`palettes.css`, inklusive der Header-Farben der Farbwelt „Eigene“ (`--header-bg`, `--header-text`, `--header-nav-bg`, `--header-link` …), sodass eine Seite im abweichenden Theme exakt in der gewählten Farbwelt (hell/dunkel) erscheint.
 - Jedes Theme kann eigenes CSS mitbringen (`themes/<name>/style.css`).

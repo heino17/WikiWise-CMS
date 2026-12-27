@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.10] – 2026-12-27
+
+### Changed
+
+- **Tagebuch pager shows the menu label instead of the page title** — in `themes/tagebuch/site/page.php` the previous/next (Weiterreisen) titles now come from the `/admin/menus` label stored in `menus.json` (via the existing recursive `search_menu_labels()`: header → footer → sidebar, first non-empty wins), falling back to `pages[].menu_label` and only then to the page title — the same order as menus, river and search. This makes e.g. the English diary neighbour show “How it works” instead of “CMS README features” when its menu label differs from the title.
+
+
 ## [1.104.9] – 2026-12-27
 
 ### Fixed

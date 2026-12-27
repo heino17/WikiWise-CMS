@@ -74,6 +74,23 @@ foreach ($orderedItems as $idx => $item) {
         break;
     }
 }
+// Pager zeigt die Menue-Beschriftung aus /admin/menus statt des
+// Seitentitels, wie in Menues/Fluss/Suche: gespeicherte Labels aus
+// menus.json (rekursiv, header -> footer -> sidebar, erster Eintrag
+// gewinnt), sonst pages[].menu_label, erst dann der Titel.
+$tagebuchMenuLabels = function_exists('search_menu_labels') ? search_menu_labels() : [];
+$tagebuchPagerTitle = static function (array $pagerPage) use ($tagebuchMenuLabels): string {
+    $pagerSlug = (string)($pagerPage['slug'] ?? '');
+    $pagerLabel = trim((string)($tagebuchMenuLabels[$pagerSlug] ?? ''));
+    if ($pagerLabel !== '') {
+        return $pagerLabel;
+    }
+    $pagerOwnLabel = trim((string)($pagerPage['menu_label'] ?? ''));
+    if ($pagerOwnLabel !== '') {
+        return $pagerOwnLabel;
+    }
+    return (string)($pagerPage['title'] ?? $pagerSlug);
+};
 ?>
 <article class="page tagebuch-page">
     <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
@@ -119,13 +136,13 @@ foreach ($orderedItems as $idx => $item) {
             <?php if ($prevPage !== null): ?>
                 <a class="tagebuch-pager-link tagebuch-pager-prev" href="<?= e(url((string)$prevPage['slug'])) ?>">
                     <span class="tagebuch-pager-label">← <?= e(t('prev_page')) ?></span>
-                    <span class="tagebuch-pager-title"><?= e((string)($prevPage['title'] ?? $prevPage['slug'])) ?></span>
+                    <span class="tagebuch-pager-title"><?= e($tagebuchPagerTitle($prevPage)) ?></span>
                 </a>
             <?php endif; ?>
             <?php if ($nextPage !== null): ?>
                 <a class="tagebuch-pager-link tagebuch-pager-next" href="<?= e(url((string)$nextPage['slug'])) ?>">
                     <span class="tagebuch-pager-label"><?= e(t('next_page')) ?> →</span>
-                    <span class="tagebuch-pager-title"><?= e((string)($nextPage['title'] ?? $nextPage['slug'])) ?></span>
+                    <span class="tagebuch-pager-title"><?= e($tagebuchPagerTitle($nextPage)) ?></span>
                 </a>
             <?php endif; ?>
         </nav>
