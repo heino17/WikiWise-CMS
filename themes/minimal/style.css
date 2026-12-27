@@ -239,3 +239,52 @@ body.theme-minimal .minimal-footer-links a:hover {
   .minimal-footer-grid { grid-template-columns: 1fr; gap: 1.15rem; }
   .minimal-footer-meta { align-items: flex-start; text-align: left; }
 }
+
+/* Vorherige / Naechste Seite am Artikelende: einfache, ruhige Kette
+   durch die Geschwister (im Root durch alle Root-Eintraege). */
+.minimal-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 80%, transparent);
+}
+.minimal-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--border-color, #e0d8c8);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  background: color-mix(in srgb, var(--bg-primary, #f7f2e9) 45%, transparent);
+  transition: border-color .2s ease, background .2s ease;
+}
+.minimal-pager-link:hover,
+.minimal-pager-link:focus-visible {
+  border-color: var(--accent-color, #b8860b);
+  background: var(--bg-hover, #f0ebe0);
+  color: inherit;
+}
+.minimal-pager-next {
+  text-align: right;
+  align-items: flex-end;
+  grid-column: 2;
+}
+.minimal-pager-label {
+  font-size: .75rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--text-muted, #8b7355);
+}
+.minimal-pager-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-color, #b8860b);
+}
+@media (max-width: 720px) {
+  .minimal-pager { grid-template-columns: 1fr; }
+  .minimal-pager-next { grid-column: auto; text-align: left; align-items: flex-start; }
+}

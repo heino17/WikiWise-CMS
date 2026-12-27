@@ -22,44 +22,7 @@ if ($parentSlug !== '' && isset($allPages[$parentSlug]) && page_is_published($al
     ];
 }
 
-// Vorherige / Naechste Seite: nur Geschwister (gleiche Elternseite,
-// gleiche Sprache, veroeffentlicht), sortiert nach Reihenfolge.
-// Seiten ohne Elternseite bilden die Root-Gruppe; so bleiben z. B.
-// Systemseiten wie Impressum aus dem Tagebuch-Pager heraus, und zwei
-// Tagebuecher unter verschiedenen Elternseiten vermischen sich nicht.
-$currentParent = trim((string)($page['parent'] ?? ''));
-$siblings = [];
-foreach ($allPages as $pSlug => $pRow) {
-    if (!page_is_published($pRow)) {
-        continue;
-    }
-    if ((string)($pRow['lang'] ?? $currentLang) !== $currentLang) {
-        continue;
-    }
-    if (trim((string)($pRow['parent'] ?? '')) !== $currentParent) {
-        continue;
-    }
-    $pRow['slug'] = (string)$pSlug;
-    $siblings[$pSlug] = $pRow;
-}
-usort($siblings, static function (array $a, array $b): int {
-    $order = ((int)($a['order'] ?? 0)) <=> ((int)($b['order'] ?? 0));
-    return $order !== 0 ? $order : strcmp((string)($a['slug'] ?? ''), (string)($b['slug'] ?? ''));
-});
-$orderedItems = array_values($siblings);
-$prevPage = null;
-$nextPage = null;
-foreach ($orderedItems as $idx => $item) {
-    if ((string)($item['slug'] ?? '') === $currentSlug) {
-        if ($idx > 0) {
-            $prevPage = $orderedItems[$idx - 1];
-        }
-        if ($idx + 1 < count($orderedItems)) {
-            $nextPage = $orderedItems[$idx + 1];
-        }
-        break;
-    }
-}
+
 ?>
 <article class="page editorial-page">
     <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
@@ -95,23 +58,6 @@ foreach ($orderedItems as $idx => $item) {
     </div>
 
     <div class="editorial-ornament editorial-ornament-bottom" aria-hidden="true">✦</div>
-
-    <?php if ($prevPage !== null || $nextPage !== null): ?>
-        <nav class="editorial-pager" aria-label="Pagination">
-            <?php if ($prevPage !== null): ?>
-                <a class="editorial-pager-link editorial-pager-prev" href="<?= e(url((string)$prevPage['slug'])) ?>">
-                    <span class="editorial-pager-label">← <?= e(t('prev_page')) ?></span>
-                    <span class="editorial-pager-title"><?= e((string)($prevPage['title'] ?? $prevPage['slug'])) ?></span>
-                </a>
-            <?php endif; ?>
-            <?php if ($nextPage !== null): ?>
-                <a class="editorial-pager-link editorial-pager-next" href="<?= e(url((string)$nextPage['slug'])) ?>">
-                    <span class="editorial-pager-label"><?= e(t('next_page')) ?> →</span>
-                    <span class="editorial-pager-title"><?= e((string)($nextPage['title'] ?? $nextPage['slug'])) ?></span>
-                </a>
-            <?php endif; ?>
-        </nav>
-    <?php endif; ?>
 
     <?php if (is_logged_in() && empty($revisionPreview)): ?>
         <p class="edit-link"><a href="<?= e(url('admin/pages/edit?slug=' . urlencode($page['slug']))) ?>"><?= e(t('edit')) ?></a></p>

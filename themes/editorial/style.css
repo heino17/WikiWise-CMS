@@ -1,6 +1,6 @@
 /* WikiWise Theme: Editorial / Buch / Magazin
    Zentrierter Masthead-Header, klassische Serifenschrift, schmalere Lesespalte,
-   optionale Sidebar rechts, dekorative Trenner, Lesezeit und Vorherige/Naechste-Navigation. */
+   optionale Sidebar rechts, dekorative Trenner, Lesezeit. */
 
 body.theme-editorial {
   font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
@@ -11,7 +11,6 @@ body.theme-editorial .site-nav,
 body.theme-editorial .site-sidebar,
 body.theme-editorial .site-footer,
 body.theme-editorial .editorial-meta,
-body.theme-editorial .editorial-pager-label,
 body.theme-editorial .page-tags,
 body.theme-editorial .cookie-banner {
   font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -242,49 +241,6 @@ body.theme-editorial .editorial-page .page-content hr {
   background: color-mix(in srgb, var(--border-color, #e0d8c8) 85%, transparent);
 }
 
-/* Vorherige / Naechste Seite am Artikelende */
-.editorial-pager {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 80%, transparent);
-}
-.editorial-pager-link {
-  display: flex;
-  flex-direction: column;
-  gap: .2rem;
-  padding: .8rem 1rem;
-  border: 1px solid var(--border-color, #e0d8c8);
-  border-radius: 6px;
-  text-decoration: none;
-  color: inherit;
-  background: color-mix(in srgb, var(--bg-primary, #f7f2e9) 45%, transparent);
-  transition: border-color .2s ease, background .2s ease;
-}
-.editorial-pager-link:hover,
-.editorial-pager-link:focus-visible {
-  border-color: var(--accent-color, #b8860b);
-  background: var(--bg-hover, #f0ebe0);
-  color: inherit;
-}
-.editorial-pager-next {
-  text-align: right;
-  align-items: flex-end;
-  grid-column: 2;
-}
-.editorial-pager-label {
-  font-size: .75rem;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  color: var(--text-muted, #8b7355);
-}
-.editorial-pager-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--accent-color, #b8860b);
-}
-
 @media (max-width: 900px) {
   body.theme-editorial .site-layout { padding: 1rem; }
   body.theme-editorial .site-content,
@@ -309,6 +265,4 @@ body.theme-editorial .editorial-page .page-content hr {
   html.sb-collapsed body.theme-editorial .site-sidebar { transform: translateX(100%); }
   html.sb-collapsed body.theme-editorial .sidebar-toggle { left: auto; right: calc(100% + 1px); }
   html:not(.sb-js) body.theme-editorial .site-sidebar { transform: translateX(100%); }
-  .editorial-pager { grid-template-columns: 1fr; }
-  .editorial-pager-next { grid-column: auto; text-align: left; align-items: flex-start; }
 }

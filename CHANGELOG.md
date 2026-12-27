@@ -7,6 +7,17 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.0] – 2026-12-27
+
+### Changed
+
+- **Tagebuch pager now also requires the same theme** — diary entries link only to siblings with the same parent page **and** the same page theme, so a diary overview at root (e.g. Sommerreise 2026) no longer points at unrelated root pages such as the handbuch test page.
+- **Editorial theme no longer has a pager** — the previous/next navigation was removed (PHP and CSS) so editorial stays a clean standalone magazine look; as a start page it now ends with the content.
+
+### Added
+
+- **Minimal theme gains a previous/next pager** — links only between siblings (same parent page, same language, by order; no theme filter), so at root every root page can be clicked through in sequence.
+
 ## [1.103.3] – 2026-12-27
 
 ### Changed

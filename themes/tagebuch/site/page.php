@@ -30,12 +30,15 @@ if ($parentSlug !== '' && isset($allPages[$parentSlug]) && page_is_published($al
     ];
 }
 
-// Vorherige / Naechste Seite: nur Geschwister (gleiche Elternseite,
-// gleiche Sprache, veroeffentlicht), sortiert nach Reihenfolge.
-// Seiten ohne Elternseite bilden die Root-Gruppe; so bleiben z. B.
-// Systemseiten wie Impressum aus dem Tagebuch-Pager heraus, und zwei
-// Tagebuecher unter verschiedenen Elternseiten vermischen sich nicht.
+// Vorherige / Naechste Seite: nur Geschwister mit gleichem Theme
+// (gleiche Elternseite UND gleiches Seitenthema, gleiche Sprache,
+// veroeffentlicht), sortiert nach Reihenfolge. So bleiben fremde
+// Root-Seiten (z. B. Impressum, Handbuch) aus dem Tagebuch heraus,
+// und zwei Tagebuecher unter verschiedenen Elternseiten vermischen
+// sich nicht. Eine Tagebuch-Uebersicht im Root ohne zweites
+// Tagebuch im Root hat schlicht keinen Pager.
 $currentParent = trim((string)($page['parent'] ?? ''));
+$currentTheme = function_exists('page_theme_for_page') ? page_theme_for_page($page) : '';
 $siblings = [];
 foreach ($allPages as $pSlug => $pRow) {
     if (!page_is_published($pRow)) {
@@ -45,6 +48,9 @@ foreach ($allPages as $pSlug => $pRow) {
         continue;
     }
     if (trim((string)($pRow['parent'] ?? '')) !== $currentParent) {
+        continue;
+    }
+    if ($currentTheme !== '' && function_exists('page_theme_for_page') && page_theme_for_page($pRow) !== $currentTheme) {
         continue;
     }
     $pRow['slug'] = (string)$pSlug;
