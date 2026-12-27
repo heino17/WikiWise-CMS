@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.2] – 2026-12-27
+
+### Changed
+
+- **Docs theme header now matches the default theme height** — the `.site-header .container` padding in `themes/docs/style.css` changed from `.65rem 1.5rem` to `1rem 2rem`, the brand title from `1.05rem` to `1rem` and the brand slogan from `.74rem` to `.78rem`, i.e. exactly the values of the central `site.css` used by the `default` theme (the header markup was already identical; only these three rules made the docs header ~11px lower). The docs-specific typography below the header is untouched. Verified locally on `/home` (default) vs `/cms-readme` (docs).
+
 ## [1.100.1] – 2026-12-27
 
 ### Changed
