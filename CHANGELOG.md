@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.103.1] – 2026-12-27
+
+### Changed
+
+- **Toggle switches are easier to see when off** — the track (.slider) and knob (:before) now get a 1px outline in --text-muted, and the knob a subtle shadow. In the Marjan (custom) palette the off-track was a very pale pink (--bg-active #f6d4d7) with an almost white knob (--bg-secondary), so off switches nearly disappeared on the light background; the outline keeps the switch itself visible in light and dark mode without changing any palette colour or row background.
+
+
 ## [1.103.0] – 2026-12-27
 
 ### Added
