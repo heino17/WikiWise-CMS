@@ -2364,10 +2364,15 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 
 /* Hinweis-Badge am Update-Link der Sidebar: bunt, damit ein bereitstehendes
    Update sofort ins Auge faellt. Die Versionsnummer steht im Badge selbst;
-   der Link traegt zusaetzlich eine aria-label mit dem vollen Hinweis. */
+   der Link traegt zusaetzlich eine aria-label mit dem vollen Hinweis.
+   Das Badge steht in einer eigenen Zeile unter Icon + Beschriftung, damit
+   Icon (20px) + Text + Badge (nowrap) nicht ueber die 200px-Spalte hinaus
+   laufen und einen horizontalen Scrollbalken in der Navigation erzeugen. */
+.admin-sidebar nav a.has-update-badge { flex-wrap: wrap; }
 .admin-update-badge {
-    display: inline-block;
-    margin-left: .35rem;
+    flex: 0 0 auto;
+    margin-left: calc(1.25rem + .45rem);
+    margin-top: .25rem;
     padding: .08rem .5rem;
     border-radius: 999px;
     background: linear-gradient(90deg, #e64980, #f76707, #f59f00);

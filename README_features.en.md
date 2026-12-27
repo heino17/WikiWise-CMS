@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.13
+- **Version:** 1.104.14
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -646,7 +646,7 @@ Can be enabled under **Settings → Extras → Enable cookie banner**.
 - **Backup and rollback:** Before copying, `data/updates/code-v<old version>-<date>.zip` is created with every file that will be replaced. If copying fails, the files already replaced are restored automatically from this backup.
 - **Requirements:** admin role, write access to the program folders (and `data/updates/`), PHP `ZipArchive` extension, `curl` recommended (otherwise `allow_url_fopen`). Admins only; CSRF protection; errors about GitHub, download, archive or permissions are shown on the page.
 - **Backups limited & deletable:** After a successful update only the two newest backup ZIPs remain in `data/updates/`; older ones are removed automatically. A table at the bottom of the page lists all backups (size, date) with a delete button per file.
-- **Badge in the sidebar:** When a newer version is available, the “Update” link in the admin sidebar shows a colourful badge with the new version number. The **dashboard** (`/admin`) triggers the fresh check when entered (`update_check_on_dashboard()` → `update_latest_tag(false)`) — within one hour (5 minutes on error) it is answered from the `data/update-check.json` cache, so it stays at one GitHub call per hour net; the sidebar itself only reads the cache (`update_available_cached()`) and never queries on its own. That way the badge is already there at first sight instead of appearing only after clicking “Update”. The `/admin/update` page uses the same cache; the **Check again** button forces a fresh query. Admins only.
+- **Badge in the sidebar:** When a newer version is available, the “Update” link in the admin sidebar shows a colourful badge with the new version number. The **dashboard** (`/admin`) triggers the fresh check when entered (`update_check_on_dashboard()` → `update_latest_tag(false)`) — within one hour (5 minutes on error) it is answered from the `data/update-check.json` cache, so it stays at one GitHub call per hour net; the sidebar itself only reads the cache (`update_available_cached()`) and never queries on its own. That way the badge is already there at first sight instead of appearing only after clicking “Update”. It sits on its **own line** under icon and label (indented like the text), so icon + label + badge cannot run past the 200 px sidebar and create a horizontal scrollbar in the navigation. The `/admin/update` page uses the same cache; the **Check again** button forces a fresh query. Admins only.
 - **Stable tags only:** pre-releases without an `X.Y.Z` tag are skipped; **Check for updates** forces a fresh check. The `update_repo` filter changes the repository.
 
 ### Demo data (export and import)

@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.13
+- **Version:** 1.104.14
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -646,7 +646,7 @@ Aktivierbar unter **Einstellungen → Extras → Cookie-Banner aktivieren**.
 - **Sicherung und Rücknahme:** Vor dem Kopieren entsteht `data/updates/code-v<alte Version>-<Datum>.zip` mit allen Dateien, die ersetzt werden. Schlägt das Kopieren fehl, werden die bereits ersetzten Dateien automatisch aus dieser Sicherung zurückgeholt.
 - **Voraussetzungen:** Admin-Recht, Schreibrechte auf die Programmordner (und `data/updates/`), PHP-Erweiterung `ZipArchive`, `curl` empfohlen (sonst `allow_url_fopen`). Nur Admins; CSRF-Schutz; Fehlermeldungen zu GitHub, Download, Archiv oder Schreibrechten stehen direkt auf der Seite.
 - **Sicherungen begrenzt & löschbar:** Nach einem erfolgreichen Update bleiben in `data/updates/` nur die zwei neuesten Sicherungs-ZIPs; ältere werden automatisch entfernt. Unten auf der Seite listet eine Tabelle alle Sicherungen (Größe, Datum) mit Lösch-Knopf je Datei.
-- **Badge in der Sidebar:** Liegt eine neuere Version bereit, zeigt der Link „Aktualisierung“ in der Admin-Sidebar ein buntes Badge mit der neuen Versionsnummer. Das **Dashboard** (`/admin`) löst beim Betreten die frische Prüfung aus (`update_check_on_dashboard()` → `update_latest_tag(false)`) — innerhalb einer Stunde (bei Fehlern 5 Minuten) wird sie aus dem Zwischenspeicher `data/update-check.json` beantwortet, sodass es netto bei einem GitHub-Aufruf pro Stunde bleibt; die Sidebar selbst liest nur den Zwischenspeicher (`update_available_cached()`) und fragt nie selbst ab. Damit steht das Badge schon beim ersten Blick da, statt erst nach dem Klick auf „Aktualisierung“. Auf `/admin/update` gilt derselbe Zwischenspeicher, der Knopf **Erneut prüfen** erzwingt eine frische Abfrage. Nur für Admins.
+- **Badge in der Sidebar:** Liegt eine neuere Version bereit, zeigt der Link „Aktualisierung“ in der Admin-Sidebar ein buntes Badge mit der neuen Versionsnummer. Das **Dashboard** (`/admin`) löst beim Betreten die frische Prüfung aus (`update_check_on_dashboard()` → `update_latest_tag(false)`) — innerhalb einer Stunde (bei Fehlern 5 Minuten) wird sie aus dem Zwischenspeicher `data/update-check.json` beantwortet, sodass es netto bei einem GitHub-Aufruf pro Stunde bleibt; die Sidebar selbst liest nur den Zwischenspeicher (`update_available_cached()`) und fragt nie selbst ab. Damit steht das Badge schon beim ersten Blick da, statt erst nach dem Klick auf „Aktualisierung“. Es steht in einer **eigenen Zeile** unter Icon und Beschriftung (eingerückt wie der Text), damit Icon + Text + Badge nicht über die 200-px-Sidebar hinauslaufen und einen horizontalen Scrollbalken in der Navigation erzeugen. Auf `/admin/update` gilt derselbe Zwischenspeicher, der Knopf **Erneut prüfen** erzwingt eine frische Abfrage. Nur für Admins.
 - **Nur stabile Tags:** Vorabversionen ohne `X.Y.Z`-Tag werden übergangen; die Prüfung lässt sich per **Nach Updates suchen** neu anstoßen. Der Filter `update_repo` ändert das Repository.
 
 ### Demo-Daten (Export und Import)

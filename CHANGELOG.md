@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.14] – 2026-12-27
+
+### Fixed
+
+- **Update badge no longer overflows the sidebar** — with an update available, the badge used to sit inline after “Aktualisierung/Update” and push past the 200 px sidebar (`white-space: nowrap` + fixed icon/text widths vs. the narrow column): measured in Chromium the badge ended 70 px beyond the sidebar edge (83 px beyond the nav), was clipped on the right and left a horizontal scrollbar at the bottom of the navigation. The badge now wraps onto its own line under icon + label (indented like the text, `flex-wrap: wrap` on `a.has-update-badge`, badge `flex: 0 0 auto` with `margin-left: calc(1.25rem + .45rem)`), so it fits fully inside the sidebar with no horizontal scroll. Verified by measurement + screenshot in Chromium with a simulated newer version; the mobile (row-wrap) layout is unchanged.
+
+
 ## [1.104.13] – 2026-12-27
 
 ### Changed
