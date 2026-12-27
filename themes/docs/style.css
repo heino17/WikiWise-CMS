@@ -9,7 +9,7 @@ body.theme-docs {
 
 /* Kompakter, klarer Header */
 body.theme-docs .site-header {
-  background-color: var(--bg-secondary, #fff);
+  background-color: var(--header-bg, var(--bg-secondary, #fff));
   border-bottom: 1px solid var(--border-color, #e0d8c8);
 }
 body.theme-docs .site-header .container {

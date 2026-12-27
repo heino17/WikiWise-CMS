@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.100.1] – 2026-12-27
+
+### Changed
+
+- **Bundled themes are now fully palette-compatible, including the “Custom” header colours** — `minimal`, `editorial` and `docs` used their own `.site-header` background (`--bg-secondary`/primary mixes), which outranked `site.css` and ignored the Custom palette's header variables (`--header-bg`, `--header-text`, `--header-nav-bg`, `--header-link` + hover/active/weights). Their header rules now read `var(--header-bg, var(--bg-secondary …))` (editorial brand also `--header-text`), so every bundled theme — and any single page using one via `page_theme` — renders exactly in the active palette, light and dark, including Custom. One hard-coded shadow colour in editorial now uses `--shadow-color`. No visual change with built-in palettes or when no custom header colours are set (fallbacks preserve the previous look).
+
 ## [1.100.0] – 2026-12-27
 
 ### Added

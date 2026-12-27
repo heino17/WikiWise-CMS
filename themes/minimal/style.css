@@ -9,7 +9,7 @@ body.theme-minimal {
 
 /* Luftiger, dezenter Kopf */
 body.theme-minimal .site-header {
-  background-color: color-mix(in srgb, var(--bg-primary, #f7f2e9) 88%, transparent);
+  background-color: color-mix(in srgb, var(--header-bg, var(--bg-primary, #f7f2e9)) 88%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 65%, transparent);

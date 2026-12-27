@@ -19,11 +19,11 @@ body.theme-editorial .cookie-banner {
 
 /* Zentrierter Masthead-Header: Titel gross oben, Navigation darunter */
 body.theme-editorial .site-header {
-  background-color: var(--bg-secondary, #fff);
+  background-color: var(--header-bg, var(--bg-secondary, #fff));
   border-bottom: 1px solid var(--border-color, #e0d8c8);
 }
 body.theme-editorial.hat-hintergrund .site-header {
-  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 88%, transparent);
+  background-color: color-mix(in srgb, var(--header-bg, var(--bg-secondary, #fff)) 88%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -36,6 +36,7 @@ body.theme-editorial .site-header .container {
 body.theme-editorial .brand {
   justify-content: center;
   text-align: center;
+  color: var(--header-text, var(--text-primary, #3d2f1f));
 }
 body.theme-editorial .brand.brand-logo-right {
   justify-content: center;
@@ -278,7 +279,7 @@ body.theme-editorial .editorial-page .page-content hr {
   body.theme-editorial .site-sidebar {
     right: 0;
     border-radius: 8px 0 0 8px;
-    box-shadow: -4px 0 18px rgba(0, 0, 0, .18);
+    box-shadow: -4px 0 18px var(--shadow-color, rgba(0, 0, 0, .18));
   }
   html.sb-collapsed body.theme-editorial .site-sidebar { transform: translateX(100%); }
   html.sb-collapsed body.theme-editorial .sidebar-toggle { left: auto; right: calc(100% + 1px); }
