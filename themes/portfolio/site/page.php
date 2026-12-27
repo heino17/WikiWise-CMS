@@ -27,7 +27,7 @@ foreach ($allPages as $cSlug => $cPage) {
     if ((string)($cPage['parent'] ?? '') !== $currentSlug) {
         continue;
     }
-    if (!page_is_published($cPage)) {
+    if (!page_is_publicly_visible($cPage, $allPages)) {
         continue;
     }
     if ((string)($cPage['lang'] ?? $currentLang) !== $currentLang) {

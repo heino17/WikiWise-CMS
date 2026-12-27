@@ -41,7 +41,7 @@ $currentParent = trim((string)($page['parent'] ?? ''));
 $currentTheme = function_exists('page_theme_for_page') ? page_theme_for_page($page) : '';
 $siblings = [];
 foreach ($allPages as $pSlug => $pRow) {
-    if (!page_is_published($pRow)) {
+    if (!page_is_publicly_visible($pRow, $allPages)) {
         continue;
     }
     if ((string)($pRow['lang'] ?? $currentLang) !== $currentLang) {

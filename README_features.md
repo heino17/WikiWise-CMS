@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.6
+- **Version:** 1.104.7
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -182,6 +182,7 @@ Mit der Tastatur ist der erste Stopp der Sprunglink „Zum Inhalt springen“. O
 ### Seitenliste
 - Tabelle mit Titel, Slug, Sprach-Flagge, Status, **Geändert**, Menü (Ja/Nein) und Aktionen.
 - **Suche** (Titel, Slug, Sprache, Status, Menülabel, Elternseite, Übersetzungen, Datum) und **Sprachfilter**.
+- **Elternteil als Entwurf:** Wird eine Seite auf Entwurf gestellt (oder per Zeitplan), folgen ihre Unterseiten vorübergehend mit – sie bleiben in `pages.json` unverändert veröffentlicht, sind aber öffentlich nicht erreichbar und fehlen in Menüs, Suche, Fluss, Feed, Sitemap und Theme-Karten/Pagern. Sobald das oberste Elternteil wieder veröffentlicht ist, sind sie ohne eigenes Umschalten wieder da; fehlende Eltern oder Kreisläufe gelten als ignoriert (eigener Status zählt).
 - **Sortierung** per Klick auf die Spaltenköpfe (Titel, Slug, Sprache, Status, Geändert, Menü; auf-/absteigend, ▲/▼); die gewählte Sortierung bleibt für die Sitzung (Tab) erhalten.
 - **Deaktivierte Sprachen:** Seiten in Sprachen, die unter Einstellungen → Sprachen ausgeschaltet sind (z. B. zurückgebliebene Kontakt-Systemseiten), erscheinen nicht in der Liste. Wird die Sprache wieder aktiviert, sind sie sofort wieder da.
 - Trefferzähler „x / y Seiten“, Leerzustand bei null Treffern.
@@ -516,7 +517,7 @@ Ein „Zum Inhalt springen“-Link ist der erste Tab-Stopp; Details unter [Barri
 - **Schalter:** Einstellungen → Darstellung → „Suche im Frontend“ (Standard: aus). Ohne Schalter gibt es weder Suchfeld noch Suchseite.
 - **Suchfeld im Kopfbereich:** schmale Zeile in der Werkzeugleiste rechts; Absenden mit Enter oder 🔍. Auf dem Phone liegt es wie die übrigen Werkzeuge hinter dem Griff.
 - **Suchseite:** `/suche` (deutsch) und `/search` (englisch) – beide Pfade sind gleichwertig, der Pfad ist nur Kosmetik. Ist die Suche aus, antworten beide mit 404; existiert eine Seite mit dem Slug `suche` bzw. `search`, wird sie stattdessen angezeigt. Bei eingeschalteter Suche sind diese beiden Slugs reserviert.
-- **Was durchsucht wird:** nur veröffentlichte Seiten der aktuellen Sprache (geplante und zurückgestellte Seiten bleiben außen vor) – Titel, Menübeschriftung, Schlagworte und sichtbarer Text. HTML-Tags und Klassennamen zählen nicht mit.
+- **Was durchsucht wird:** nur veröffentlichte Seiten der aktuellen Sprache (geplante, zurückgestellte und solche unter einem abgeschalteten Elternteil bleiben außen vor) – Titel, Menübeschriftung, Schlagworte und sichtbarer Text. HTML-Tags und Klassennamen zählen nicht mit.
 - **Mehrere Wörter:** alle Begriffe müssen vorkommen; Treffer mit nur einem Teil stehen weiter unten. Groß-/Kleinschreibung und Umlaute sind egal, Wortteile genügen (`druck` findet „Drucker“).
 - **Reihenfolge:** Titel zuerst, dann Schlagworte, dann Text; bei Gleichstand die Seitenreihenfolge. Höchstens 50 Treffer.
 - **Trefferüberschrift:** wie in Menüs und Fluss die Menübeschriftung aus `menus.json` (z. B. „Was es kann“ statt „CMS README“); ohne Menüeintrag bleibt der Seitentitel stehen.

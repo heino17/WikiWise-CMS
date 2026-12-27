@@ -163,7 +163,7 @@ function feed_items(?array $pages = null, ?string $lang = null): array
     }
     $items = [];
     foreach ($pages as $slug => $page) {
-        if (!is_array($page) || !page_is_published($page)) {
+        if (!is_array($page) || !page_is_publicly_visible($page, $pages)) {
             continue;
         }
         if ((string)($page['lang'] ?? '') !== $lang) {

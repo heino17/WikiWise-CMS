@@ -330,6 +330,49 @@ function page_is_published(?array $page): bool
     return page_schedule_state($page)['visible'];
 }
 
+/**
+ * Ist die Seite (inkl. aller Elternseiten) oeffentlich sichtbar?
+ *
+ * Eine einzelne Seite gilt ueber ihren eigenen Status (page_is_published).
+ * Werden Elternseite(n) per Entwurf/Schedule abgeschaltet, folgen ihre
+ * Unterseiten "voruebergehend" mit: Sie bleiben in pages.json unveraendert
+ * published, sind aber oeffentlich nicht erreichbar und tauchen in Menues,
+ * Suche und Fluss nicht auf. Sobald der oberste Vorfahr wieder published
+ * ist, sind auch die Nachfahren wieder da - ohne dass jemand sie einzeln
+ * wieder einschalten muss. Fehlende Eltern (Slug nicht vorhanden) und
+ * Eltern-Kreislaufe fallen auf den eigenen Status zurueck, damit kein
+ * kaputter Verweis eine Seite verschluckt.
+ *
+ * @param array<string,mixed>|null $page
+ * @param array<string,mixed>|null $pages  slug => page (fehlt: wird gelesen)
+ */
+function page_is_publicly_visible(?array $page, ?array $pages = null): bool
+{
+    if (!is_array($page) || !page_is_published($page)) {
+        return false;
+    }
+    if ($pages === null) {
+        $pages = function_exists('read_pages') ? read_pages() : [];
+    }
+    $parent = trim((string)($page['parent'] ?? ''));
+    $seen = [];
+    while ($parent !== '') {
+        if (isset($seen[$parent])) {
+            break;
+        }
+        $seen[$parent] = true;
+        $parentPage = $pages[$parent] ?? null;
+        if (!is_array($parentPage)) {
+            break;
+        }
+        if (!page_is_published($parentPage)) {
+            return false;
+        }
+        $parent = trim((string)($parentPage['parent'] ?? ''));
+    }
+    return true;
+}
+
 /** Anzeigename des Zustands, für Seitenliste, Baum und Editor. */
 function page_status_label(array $page): string
 {
@@ -778,7 +821,7 @@ function menu_pages(string $area, ?string $lang = null): array
     $allPages = read_pages();
     $items = [];
     foreach ($allPages as $slug => $p) {
-        if (!page_is_published($p)) {
+        if (!page_is_publicly_visible($p, $allPages)) {
             continue;
         }
         if (empty($p[$key])) {

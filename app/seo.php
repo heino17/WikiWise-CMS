@@ -454,7 +454,7 @@ function seo_sitemap_entries(?array $pages = null): array
     $home = [];
     $rest = [];
     foreach ($pages as $slug => $page) {
-        if (!is_array($page) || !page_is_published($page)) {
+        if (!is_array($page) || !page_is_publicly_visible($page, $pages)) {
             continue;
         }
         $slug = (string)$slug;

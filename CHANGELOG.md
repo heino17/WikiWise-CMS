@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.7] – 2026-12-27
+
+### Changed
+
+- **Subpages follow a draft parent temporarily** — new `page_is_publicly_visible()` in `app/helpers.php` walks the parent chain: a page whose own status is not visible stays invisible, and any ancestor that is draft/scheduled/withdrawn hides the whole subtree publicly (direct URL 404 for visitors, absent from menus, sidebar, search, river, feed, sitemap and theme child-card/pager lists). Nothing is written to `pages.json`: the children keep their own published switch, so republishing the topmost parent brings them all back at once. Missing parent slugs and cycles fall back to the page’s own status. Admin/preview views are unaffected (logged-in users still see drafts). Applied in `menu_pages()`, `search_candidates()`, `show_page()`, `show_river()`, `feed_items()`, the SEO sitemap, and the minimal/portfolio/tagebuch templates; the admin menu table keeps listing published pages as before.
+
 ## [1.104.6] – 2026-12-27
 
 ### Fixed

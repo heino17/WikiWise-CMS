@@ -319,8 +319,9 @@ function search_pages(array $pages, string $lang, array $terms, int $limit = 50)
 function search_candidates(string $lang): array
 {
     $out = [];
-    foreach (read_pages() as $slug => $page) {
-        if (!is_array($page) || !page_is_published($page)) {
+    $all = read_pages();
+    foreach ($all as $slug => $page) {
+        if (!is_array($page) || !page_is_publicly_visible($page, $all)) {
             continue;
         }
         if ((string)($page['lang'] ?? 'de') !== $lang) {

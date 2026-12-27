@@ -693,7 +693,7 @@ function show_page(string $slug): void
     }
     // Geplante Seiten sind bis zum Stichtag ebenfalls nicht oeffentlich,
     // zeitlich zurueckgestellte ebenso – fuer Angemeldete bleiben sie sichtbar.
-    if (!page_is_published($page) && !is_logged_in()) {
+    if (!page_is_publicly_visible($page, $pages) && !is_logged_in()) {
         http_response_code(404);
         render(theme_path('site', '404'), ['settings' => $settings], theme_path('site', 'layout'));
         return;
@@ -837,11 +837,12 @@ function show_river(): void
     }
     $lang = current_lang();
     $published = [];
-    foreach (read_pages() as $slug => $p) {
+    $allRiverPages = read_pages();
+    foreach ($allRiverPages as $slug => $p) {
         if (!is_array($p)) {
             continue;
         }
-        if (!page_is_published($p)) {
+        if (!page_is_publicly_visible($p, $allRiverPages)) {
             continue;
         }
         if ((string)($p['lang'] ?? 'de') !== $lang) {

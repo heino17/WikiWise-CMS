@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.6
+- **Version:** 1.104.7
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -182,6 +182,7 @@ With the keyboard, the first stop is the “Skip to content” link. Without it,
 ### Page list
 - Table with title, slug, language flag, status, **Updated**, menu (yes/no) and actions.
 - **Search** (title, slug, language, status, menu label, parent page, translations, date) and **language filter**.
+- **Parent as draft:** switching a page to draft (or by schedule) temporarily takes its subpages with it – they stay published in `pages.json` unchanged but are unreachable publicly and absent from menus, search, river, feed, sitemap and theme cards/pagers. As soon as the topmost parent is published again they return without being toggled individually; missing parents or cycles are ignored (the page’s own status counts).
 - **Sorting** by clicking column headers (title, slug, language, status, updated, menu; ascending/descending, ▲/▼); the selected sort order is kept for the session (tab).
 - **Disabled languages:** Pages in languages switched off under Settings → Languages (e.g. leftover contact system pages) do not appear in the list. As soon as the language is enabled again, they are back immediately.
 - Result counter “x / y pages”, empty state when there are no results.
@@ -516,7 +517,7 @@ A “Skip to content” link is the first tab stop; details under [Accessibility
 - **Toggle:** Settings → Appearance → “Search in the front end” (default: off). Without the toggle there is neither a search field nor a search page.
 - **Search field in the header area:** narrow row in the toolbar on the right; submit with Enter or 🔍. On phones it sits behind the handle like the other tools.
 - **Search page:** `/suche` (German) and `/search` (English) – both paths are equivalent, the path is only cosmetic. If search is off, both return 404; if a page with the slug `suche` or `search` exists, it is shown instead. When search is on, these two slugs are reserved.
-- **What is searched:** only published pages of the current language (scheduled and withdrawn pages are left out) – title, menu label, tags and visible text. HTML tags and class names do not count.
+- **What is searched:** only published pages of the current language (scheduled, withdrawn and pages under a switched-off parent are left out) – title, menu label, tags and visible text. HTML tags and class names do not count.
 - **Multiple words:** all terms must occur; results matching only one part appear further down. Case and umlauts do not matter, word parts suffice (`druck` finds “Drucker”).
 - **Order:** title first, then tags, then text; on a tie the page order. At most 50 results.
 - **Result heading:** like in menus and the river, the menu label from `menus.json` (e.g. “What it can do” instead of “CMS README”); without a menu entry the page title stays.
