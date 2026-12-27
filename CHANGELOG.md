@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.9] – 2026-12-27
+
+### Fixed
+
+- **Theme Workshop link in the per-page theme hint now renders as a real link** — the hint is output as (trusted) HTML with the internally generated workshop URL escaped, instead of `e(sprintf(...))` which showed the `<a href="...">` markup as literal text. The hint text itself (all 8 languages) is unchanged: “Standard theme” follows the Theme Workshop setting immediately, a fixed page theme stays put, river/search/404 always stay standard.
+
+
 ## [1.104.8] – 2026-12-27
 
 ### Changed
