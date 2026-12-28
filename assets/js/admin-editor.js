@@ -627,9 +627,17 @@
                 cloakEditing = node;
                 node.setAttribute('contenteditable', 'true');
                 node.setAttribute('data-ww-editing', '1');
-                editor.selection.select(node, true);
+                // Cursor ans Ende legen, statt die ganze Karte zu ersetzen -
+                // so laesst sich direkt weiter- oder umschreiben.
+                const rng = editor.dom.createRng();
+                rng.selectNodeContents(node);
+                rng.collapse(false);
+                editor.selection.setRng(rng);
                 editor.nodeChanged();
+                // Fokus direkt ins Editor-IFrame zurueckgeben: Ohne ihn
+                // landet die Tastatur nicht im Karten-Text (nur BODY aktiv).
                 editor.focus();
+                try { editor.getBody().focus(); } catch (e) {}
             };
             editor.on('click', function (ev) {
                 const node = ev && ev.target ? editor.dom.getParent(ev.target, CLOAK_SEL) : null;
@@ -659,7 +667,8 @@
             // Escape beendet das Bearbeiten, ohne die Karte aufzuklappen zu lassen.
             editor.on('keydown', function (ev) {
                 if (!cloakEditing) return;
-                if (ev && ev.key === 'Escape') closeCloakEdit();
+                const key = (ev && ev.event && ev.event.key) || (ev && ev.key);
+                if (key === 'Escape') closeCloakEdit();
             });
         });
     }
