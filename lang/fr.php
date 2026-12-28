@@ -46,6 +46,7 @@ return [
     'sort_by' => 'Trier par %s',
     'actions' => 'Actions',
     'menu' => 'Menu',
+    'admin_nav_toggle' => 'Afficher ou masquer le menu d’administration',
     'page' => 'Page',
     'content' => 'Contenu',
     'site_title' => 'Titre du site',

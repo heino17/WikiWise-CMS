@@ -46,6 +46,7 @@ return [
     'sort_by' => '%sで並び替え',
     'actions' => '操作',
     'menu' => 'メニュー',
+    'admin_nav_toggle' => '管理メニューを開閉',
     'page' => 'ページ',
     'content' => '本文',
     'site_title' => 'サイトタイトル',

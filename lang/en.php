@@ -46,6 +46,7 @@ return [
     'sort_by' => 'Sort by %s',
     'actions' => 'Actions',
     'menu' => 'Menu',
+    'admin_nav_toggle' => 'Show or hide the admin menu',
     'page' => 'Page',
     'content' => 'Content',
     'site_title' => 'Site title',

@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.16] – 2026-12-28
+
+### Added
+
+- **Collapsible phone admin menu** — on screens up to 670 px the whole sidebar menu (navigation grid plus logout, palette, language switcher and version) can now be collapsed via a ☰ button next to the brand (`assets/js/admin-nav.js`, `data-admin-nav-toggle`, `aria-expanded`/`aria-controls`): it starts collapsed (a stored choice in `localStorage` key `ww-admin-nav-open` wins), tapping a menu item collapses it again so the content is immediately visible, and on desktop (≥ 671 px) the panel is always shown with the button hidden. The logout control is thus no longer in the way of everyday taps; the panel wraps navigation + footer (`display: contents` on desktop keeps the 100vh sidebar layout unchanged).
+
+
 ## [1.104.15] – 2026-12-28
 
 ### Fixed

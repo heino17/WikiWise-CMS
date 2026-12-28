@@ -46,6 +46,7 @@ return [
     'sort_by' => '%s 기준 정렬',
     'actions' => '작업',
     'menu' => '메뉴',
+    'admin_nav_toggle' => '관리자 메뉴 열기/닫기',
     'page' => '페이지',
     'content' => '내용',
     'site_title' => '사이트 제목',

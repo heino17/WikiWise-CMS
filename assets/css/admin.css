@@ -68,6 +68,13 @@ a { color: var(--link-color, var(--accent-color, #b8860b)); }
 .admin-sidebar .brand-slogan { display: block; max-width: 100%; margin: .1rem 0 0 .5rem; font-size: .66rem; font-weight: 400; line-height: 1.3; color: var(--text-muted, #8b7355); overflow-wrap: anywhere; }
 .admin-sidebar nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .15rem; width: 100%; max-width: var(--admin-nav-width, 170px); }
 .admin-sidebar nav a { display: flex; align-items: center; gap: .45rem; color: var(--text-secondary, #6b5744); text-decoration: none; padding: .42rem .7rem; border-radius: 6px; }
+/* Kopf der Sidebar: Marke links, auf dem Phone der Menue-Knopf rechts.
+   Das Panel umgibt Navigation + Footer; am Desktop ist es ein rein
+   transparenter Rahmen, damit die Spaltenhoehe (100vh) unveraendert bleibt. */
+.admin-sidebar-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.admin-sidebar-head .brand { margin-bottom: 0; min-width: 0; }
+.admin-nav-panel { display: contents; }
+.admin-nav-toggle { display: none; }
 /* Deko-Icon vor dem Menue-Text: feste Breite, damit die Beschriftungen
    untereinander stehen. Fehlt das Icon, bleibt die Luecke leer. */
 .admin-nav-icon { flex: 0 0 1.25rem; width: 1.25rem; text-align: center; font-size: 1rem; line-height: 1; }
@@ -712,6 +719,19 @@ label { display: block; margin: .5rem 0; }
     .admin-sidebar nav { flex: none; overflow-y: visible; display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; width: auto; max-width: none; }
     .admin-sidebar nav a { padding: .5rem .6rem; min-height: 2.25rem; box-sizing: border-box; min-width: 0; }
     .admin-sidebar nav a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    /* Einklappbares Phone-Menue: Panel aus Nav + Footer. Eingeklappt nur
+       Kopf (Marke + Knopf) sichtbar; der Knopf bleibt per aria-expanded
+       im Fokus/Tooltip erreichbar. */
+    .admin-sidebar { --admin-nav-collapsed: 0; }
+    .admin-nav-panel { display: block; }
+    .admin-nav-panel.admin-nav-collapsed { display: none; }
+    .admin-nav-toggle { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+        min-width: 2.5rem; min-height: 2.5rem; padding: .35rem .6rem; margin: -.15rem -.25rem 0 0;
+        border: 1px solid var(--border-color, #e0d8c8); border-radius: 8px;
+        background: var(--bg-hover, #f0ebe0); color: var(--text-primary, #3d2f1f);
+        font-size: 1.1rem; line-height: 1; cursor: pointer; }
+    .admin-nav-toggle:hover,
+    .admin-nav-toggle:focus-visible { background: var(--bg-active, #e9e1cf); color: var(--accent-color, #b8860b); }
     .admin-theme { margin-top: .5rem; padding-top: .5rem; }
     .admin-lang { padding-top: .35rem; }
     .admin-main { width: 100%; padding: .5rem 1rem 1.5rem; overflow-x: visible; }

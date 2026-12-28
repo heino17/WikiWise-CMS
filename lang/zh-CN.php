@@ -46,6 +46,7 @@ return [
     'sort_by' => '按%s排序',
     'actions' => '操作',
     'menu' => '菜单',
+    'admin_nav_toggle' => '展开或收起管理菜单',
     'page' => '页面',
     'content' => '正文',
     'site_title' => '网站标题',

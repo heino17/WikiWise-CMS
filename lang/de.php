@@ -46,6 +46,7 @@ return [
     'sort_by' => 'Nach %s sortieren',
     'actions' => 'Aktionen',
     'menu' => 'Menü',
+    'admin_nav_toggle' => 'Admin-Menü ein- oder ausklappen',
     'page' => 'Seite',
     'content' => 'Inhalt',
     'site_title' => 'Seitentitel',

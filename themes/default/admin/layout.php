@@ -52,7 +52,11 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
 <?php endif; ?>
     <aside class="admin-sidebar">
         <?php if (is_logged_in()): ?>
+        <div class="admin-sidebar-head">
         <div class="<?= e($brandClass) ?>"><?= $brandHtml ?></div>
+        <button type="button" class="admin-nav-toggle" data-admin-nav-toggle aria-expanded="true" aria-controls="admin-nav-panel" title="<?= e(t('admin_nav_toggle')) ?>" aria-label="<?= e(t('admin_nav_toggle')) ?>"><span aria-hidden="true">☰</span></button>
+        </div>
+        <div class="admin-nav-panel" id="admin-nav-panel">
         <?php
         // Deko-Icons fuer die Admin-Navigation. Nur Anzeige (aria-hidden),
         // die Beschriftung bleibt daneben stehen. Zum Abschalten reicht es,
@@ -139,6 +143,7 @@ $brandHtml = ($logoShown ? '<img class="brand-logo" src="' . e(url('data/uploads
             <?php endif; ?>
             <div class="admin-version"><a href="https://github.com/heino17/WikiWise-CMS" target="_blank" rel="noopener noreferrer"><?= e(t('version')) ?> <?= e(WIKIWISE_VERSION) ?></a></div>
         </div>
+        </div>
     </aside>
     <main class="admin-main" id="main" tabindex="-1">
         <?php if ($msg = flash('success')): ?>
@@ -191,5 +196,6 @@ window.WW_CSRF = <?= json_encode(csrf_token()) ?>;
 window.WW_BASE = <?= json_encode(base_url()) ?>;
 </script>
 <script src="<?= e(url('assets/js/page-tree.js')) ?>"></script>
+<?php if (is_logged_in()): ?><script src="<?= e(url('assets/js/admin-nav.js')) ?>"></script><?php endif; ?>
 </body>
 </html>

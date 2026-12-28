@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.15
+- **Version:** 1.104.16
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -169,7 +169,7 @@ Die Sidebar ist 180 px breit und damit schmal genug, dass der Inhalt den meisten
 ```css
 .admin-sidebar { --admin-nav-width: 170px; }
 ```
-Auf dem Phone (bis 670 px) steht die Navigation als festes Zweispalten-Raster mit gleich großen Zellen (statt zufälligem Umbruch nach Textlänge); Marke und Slogan sind dort etwas größer.
+Auf dem Phone (bis 670 px) steht die Navigation als festes Zweispalten-Raster mit gleich großen Zellen (statt zufälligem Umbruch nach Textlänge); Marke und Slogan sind dort etwas größer. Zusätzlich ist das ganze Menü (Navigation samt Abmelden, Farbwelt, Sprache und Versionsnummer) dort über den Knopf ☰ rechts neben der Marke **einklappbar**: Es startet eingeklappt (eine gespeicherte Wahl bleibt erhalten), ein Tippen auf einen Menüeintrag klappt es wieder zu, damit der Inhalt sofort sichtbar ist. Am Desktop bleibt alles unverändert sichtbar.
 
 Mit der Tastatur ist der erste Stopp der Sprunglink „Zum Inhalt springen“. Ohne ihn führt der Weg durch alle Navigationspunkte – siehe [Barrierefreiheit](#22-barrierefreiheit).
 
