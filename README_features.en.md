@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.33
+- **Version:** 1.104.34
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -474,7 +474,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
   1. If a **published** translation exists for the current page in the target language, it jumps there.
   2. Otherwise the home page of the target language is determined: home page slug, if published in the target language → otherwise its translation → otherwise the first published page of that language.
   3. If there is **no** page in the target language, the language remains unchanged and a notice appears.
-- **Home page per language:** `home_slug_for_lang()` resolves `/` dynamically (see above). The home page can be a different page per language.
+- **Home page per language:** `home_slug_for_lang()` resolves `/` dynamically (see above). The home page can be a different page per language. In the page list (`/admin/pages`) the home page of **every** language carries the 🏠 badge – resolved via `translations[lang]` on the stored parent slug (`home_slug`), even while still a draft; the badge tooltip names the language.
 - **Menus, sidebar, river, tags** are filtered by the current language.
 - **Admin interface:** the language switcher in the admin sidebar only changes the interface language (not page content). It is also available on the **installer and login page** and returns to the same page after switching (`/lang/switch?to=…&redirect=admin/install`).
 - **TinyMCE:** all installed languages via local language packs (`assets/tinymce/langs/`; English in the core); if a pack is missing, English applies.

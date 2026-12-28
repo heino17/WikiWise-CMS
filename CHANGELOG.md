@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.34] – 2026-12-28
+
+### Fixed
+
+- **Home badge for every language in the page list** — `/admin/pages` now marks the home page of each language (e.g. `home-en`) with the usual 🏠 badge and `is-home` row highlight, resolved via `translations[lang]` on the stored parent slug (`home_slug`) — the same source the page form's translation fields use. Previously only the slug stored in the `home_slug` setting itself was marked, so the English home page was invisible in the list and under the “All languages”/English filters. Resolution is strict — parent slug plus its translation slugs only, with no fallback to the first published page of a language (which wrongly marked the Impressum while the German home page was still a draft). Draft home pages/translations are marked too; the badge tooltip names the language.
+
+
 ## [1.104.33] – 2026-12-28
 
 ### Added

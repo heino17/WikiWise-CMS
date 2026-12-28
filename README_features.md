@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.33
+- **Version:** 1.104.34
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -474,7 +474,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
   1. Existiert für die aktuelle Seite eine **veröffentlichte** Übersetzung in der Zielsprache, wird dorthin gesprungen.
   2. Sonst wird die Startseite der Zielsprache ermittelt: Startseiten-Slug, falls er in der Zielsprache veröffentlicht ist → sonst dessen Übersetzung → sonst die erste veröffentlichte Seite dieser Sprache.
   3. Gibt es in der Zielsprache **keine** Seite, bleibt die Sprache unverändert und es erscheint ein Hinweis.
-- **Startseite pro Sprache:** `home_slug_for_lang()` löst `/` dynamisch auf (siehe oben). Die Startseite kann je Sprache eine andere Seite sein.
+- **Startseite pro Sprache:** `home_slug_for_lang()` löst `/` dynamisch auf (siehe oben). Die Startseite kann je Sprache eine andere Seite sein. In der Seitenliste (`/admin/pages`) ist die Startseite **jeder** Sprache mit dem 🏠-Badge markiert – ermittelt über `translations[lang]` am hinterlegten Erwachsenen-Slug (`home_slug`), auch wenn sie noch Entwurf ist; der Badge-Tooltip nennt die Sprache.
 - **Menüs, Sidebar, Fluss, Tags** werden nach aktueller Sprache gefiltert.
 - **Admin-Oberfläche:** Der Sprachumschalter in der Admin-Sidebar wechselt nur die Oberflächensprache (nicht die Seiteninhalte). Er ist auch auf **Installer und Login-Seite** verfügbar und kehrt nach dem Wechsel auf dieselbe Seite zurück (`/lang/switch?to=…&redirect=admin/install`).
 - **TinyMCE:** alle installierten Sprachen über lokale Sprachpakete (`assets/tinymce/langs/`; Englisch im Core); fehlt ein Paket, gilt Englisch.

@@ -9,6 +9,43 @@ foreach (($pages ?? []) as $pg) {
         $filterLangs[] = $pl;
     }
 }
+// Startseite je Sprache: streng ueber den hinterlegten Eltern-Slug
+// (home_slug) und dessen Uebersetzungen (translations[lang]) ermittelt -
+// dieselbe Quelle wie die Uebersetzungsfelder im Seitenformular. Kein
+// Fallback auf die erste veroeffentlichte Seite einer Sprache: Ist die
+// deutsche Startseite z. B. noch Entwurf, bleibt sie die markierte
+// Startseite (und nicht etwa das Impressum). Sprachen ohne eingetragene
+// Uebersetzung bekommen einfach kein Badge.
+$homeSlugsByLang = [];
+if ($homeSlug !== '' && isset($pages[$homeSlug])) {
+    $homePrimaryLang = (string)($pages[$homeSlug]['lang'] ?? 'de');
+    if ($homePrimaryLang === '') {
+        $homePrimaryLang = 'de';
+    }
+    $homeSlugsByLang[$homePrimaryLang] = $homeSlug;
+    if (is_array($pages[$homeSlug]['translations'] ?? null)) {
+        foreach ($pages[$homeSlug]['translations'] as $trLang => $trSlug) {
+            $trLang = (string)$trLang;
+            $trSlug = (string)$trSlug;
+            if ($trLang !== '' && $trSlug !== '' && isset($pages[$trSlug])) {
+                $homeSlugsByLang[$trLang] = $trSlug;
+            }
+        }
+    }
+    // Rueckwaerts eingetragene Uebersetzungen ergaenzen: Eine Seite in
+    // Sprache X, deren translations[primaer] auf home_slug zeigt, ist die
+    // Startseite ihrer Sprache, auch wenn der Eltern-Slug sie nicht kennt.
+    foreach (($pages ?? []) as $candSlug => $candPage) {
+        $candLang = (string)($candPage['lang'] ?? '');
+        if ($candLang === '' || isset($homeSlugsByLang[$candLang])) {
+            continue;
+        }
+        if ((string)($candPage['translations'][$homePrimaryLang] ?? '') === $homeSlug) {
+            $homeSlugsByLang[$candLang] = (string)$candSlug;
+        }
+    }
+}
+$homeSlugs = array_values(array_filter(array_unique($homeSlugsByLang)));
 $lower = static function (string $value): string {
     return function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : strtolower($value);
 };
@@ -72,7 +109,7 @@ foreach (($pages ?? []) as $pgSlug => $pg) {
         $statusLabel = page_status_label($p);
         $statusNote = page_status_note($p);
         $menuLabel = !empty($p['in_menu']) ? t('yes') : t('no');
-        $isHome = $homeSlug !== '' && (string)$slug === $homeSlug;
+        $isHome = in_array((string)$slug, $homeSlugs, true);
         // Wo die Seite im Menue steht (Header/Sidebar/Footer) fuer den Tooltip.
         $menuPlaces = [];
         if (!empty($p['show_in_header'])) { $menuPlaces[] = t('menu_header'); }
@@ -141,7 +178,7 @@ foreach (($pages ?? []) as $pgSlug => $pg) {
                 <span class="page-title-cell">
                     <a class="page-title-text page-title-link" href="<?= e(url('admin/pages/edit?slug=' . urlencode($slug))) ?>"><?= e($pageTitle) ?></a>
                     <?php if ($isHome): ?>
-                        <span class="page-home-badge" title="<?= e(t('home_slug')) ?>"><span aria-hidden="true">🏠</span> <?= e(t('pages_home')) ?></span>
+                        <span class="page-home-badge" title="<?= e(t('home_slug')) ?> (<?= e(lang_name($pageLang)) ?>)"><span aria-hidden="true">🏠</span> <?= e(t('pages_home')) ?></span>
                     <?php endif; ?>
                     <?php if ((string)($p['system'] ?? '') !== ''): ?>
                         <span class="page-home-badge page-system-badge" title="<?= e(t('page_system_title')) ?>"><span aria-hidden="true">✉️</span> <?= e(t('page_system_short')) ?></span>
