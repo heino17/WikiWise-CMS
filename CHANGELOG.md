@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.28] – 2026-12-28
+
+### Changed
+
+- **Fade duration and pre-delay side by side** — the two page-fade fields under Settings → Appearance → Page & sidebar now share one `.settings-card-fields` row (the same two-column pattern as sidebar/page width), so duration and delay sit next to each other and wrap cleanly on narrow screens. No behaviour change.
+
+
 ## [1.104.27] – 2026-12-28
 
 ### Added
