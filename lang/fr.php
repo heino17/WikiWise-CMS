@@ -609,6 +609,7 @@ return [
     'backup_data' => 'Sauvegarde (données)',
     'backup_full' => 'Sauvegarde (complète)',
     'palette' => 'Palette de couleurs',
+    'palette_field_hint' => 'Détermine quelle palette de couleurs les visiteurs voient lors de leur première visite ; elle sert aussi de norme si le sélecteur de palette est désactivé. Les réglages enregistrés de votre palette personnalisée sont disponibles dans le sélecteur de palette !',
     'palette_pergament' => 'Parchemin',
     'palette_nord' => 'Nord',
     'palette_wacholder' => 'Genévrier',

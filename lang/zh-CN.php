@@ -607,6 +607,7 @@ return [
     'backup_data' => '备份（数据）',
     'backup_full' => '备份（完整）',
     'palette' => '配色方案',
+    'palette_field_hint' => '决定访客首次访问时看到的配色方案；如果配色切换器被停用，它将作为默认方案。已保存的自定义配色设置可在配色切换器中使用！',
     'palette_pergament' => '羊皮纸',
     'palette_nord' => 'Nord',
     'palette_wacholder' => '杜松',

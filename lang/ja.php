@@ -607,6 +607,7 @@ return [
     'backup_data' => 'バックアップ（データ）',
     'backup_full' => 'バックアップ（全体）',
     'palette' => 'カラーテーマ',
+    'palette_field_hint' => '初めての訪問時に訪問者が見るカラーテーマを決めます。カラーテーマ切替が無効な場合は標準として扱われます。保存されたカスタムテーマの設定はカラーテーマ切替で利用できます！',
     'palette_pergament' => '羊皮紙',
     'palette_nord' => 'Nord',
     'palette_wacholder' => 'ジュニパー',

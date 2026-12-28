@@ -292,7 +292,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
 
     <section class="settings-panel" role="tabpanel" id="panel-colors" aria-labelledby="tab-colors" data-settings-panel="colors" hidden>
     <div class="settings-row settings-row-palette">
-        <label class="settings-palette"><?= e(t('palette')) ?>
+        <label class="settings-palette" title="<?= e(t('palette_field_hint')) ?>"><?= e(t('palette')) ?>
             <select name="palette">
                 <?php foreach (available_palettes() as $id => $label): ?>
                     <option value="<?= e($id) ?>" <?= (($settings['palette'] ?? 'pergament') === $id) ? 'selected' : '' ?>><?= e($label) ?></option>

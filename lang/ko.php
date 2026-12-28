@@ -609,6 +609,7 @@ return [
     'backup_data' => '백업(데이터)',
     'backup_full' => '백업(전체)',
     'palette' => '색상 팔레트',
+    'palette_field_hint' => '첫 방문 시 방문자가 보게 될 색상 팔레트를 결정합니다. 팔레트 전환이 비활성화된 경우 기본값으로 사용됩니다. 저장된 사용자 지정 팔레트 설정은 팔레트 전환에서 사용할 수 있습니다!',
     'palette_pergament' => '양피지',
     'palette_nord' => 'Nord',
     'palette_wacholder' => '주니퍼',

@@ -609,6 +609,7 @@ return [
     'backup_data' => 'Backup (Daten)',
     'backup_full' => 'Backup (komplett)',
     'palette' => 'Farbwelt',
+    'palette_field_hint' => 'Legt fest, welche Farbwelt Besucher beim ersten Besuch sehen; sie gilt als Standard, wenn der Farbwelt-Umschalter deaktiviert ist. Gespeicherte Einstellungen der Eigenen Farbwelt stehen im Farbwelt-Umschalter zur Verfügung!',
     'palette_pergament' => 'Pergament',
     'palette_nord' => 'Nord',
     'palette_wacholder' => 'Wacholder',

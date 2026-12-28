@@ -609,6 +609,7 @@ return [
     'backup_data' => 'Copia (datos)',
     'backup_full' => 'Copia (completa)',
     'palette' => 'Paleta de colores',
+    'palette_field_hint' => 'Determina qué paleta de colores ven los visitantes en su primera visita; también sirve como estándar si el selector de paleta está desactivado. ¡Los ajustes guardados de tu paleta propia están disponibles en el selector de paleta!',
     'palette_pergament' => 'Pergamino',
     'palette_nord' => 'Nord',
     'palette_wacholder' => 'Enebro',

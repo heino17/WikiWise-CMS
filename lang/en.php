@@ -609,6 +609,7 @@ return [
     'backup_data' => 'Backup (data)',
     'backup_full' => 'Backup (full)',
     'palette' => 'Color palette',
+    'palette_field_hint' => 'Sets which color palette visitors see on their first visit; it also acts as the standard when the palette switcher is disabled. Saved settings of the custom palette are available in the palette switcher!',
     'palette_pergament' => 'Parchment',
     'palette_nord' => 'Nord',
     'palette_wacholder' => 'Juniper',

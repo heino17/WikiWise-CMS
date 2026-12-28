@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.30] – 2026-12-28
+
+### Added
+
+- **Tooltip on the palette field** — the “Color palette” label under Settings → Colors now carries a title tooltip (`palette_field_hint`, all eight languages) explaining that it sets the palette first-time visitors see (and the standard when the palette switcher is disabled), and that saved custom-palette settings stay available via the palette switcher.
+
+
 ## [1.104.29] – 2026-12-28
 
 ### Changed
