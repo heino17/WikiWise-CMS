@@ -564,8 +564,11 @@
                     const anchors = node.querySelectorAll('a');
                     targets.forEach(function (target, i) {
                         const clean = String(target || '').trim();
-                        if (!clean || !anchors[i]) return;
-                        anchors[i].setAttribute('href', clean);
+                        const a = anchors[i];
+                        // Nur echte Ziele uebernehmen (kein Emoji/Text-Muell aus
+                        // alten Speicherungen): http/https/mailto/tel, #, /
+                        if (!clean || !a || !/^(https?:|mailto:|tel:)/i.test(clean) && clean.charAt(0) !== '#' && clean.charAt(0) !== '/') return;
+                        a.setAttribute('href', clean);
                         if (clean.indexOf('mailto:') !== 0 && clean.indexOf('tel:') !== 0) {
                             anchors[i].setAttribute('target', '_blank');
                             anchors[i].setAttribute('rel', 'noopener noreferrer');
@@ -578,6 +581,16 @@
                 // und an eine andere Stelle ziehen (wie ein Bild).
                 // Editieren geht per Doppelklick (s.u.).
                 node.setAttribute('contenteditable', 'false');
+                // Im Editor sichtbare Autolinks fuer reine Text-Adressen
+                // hinzufuegen, falls noch kein <a> da ist (z. B. Altdaten).
+                if (!node.querySelector('a[href]')) {
+                    const plain2 = plain.replace(/\s+/g, ' ');
+                    const isUrl = /^https?:\/\//i.test(plain2) || /^www\./i.test(plain2);
+                    if (isUrl && plain2.indexOf(' ') === -1) {
+                        const href = /^www\./i.test(plain2) ? 'https://' + plain2 : plain2;
+                        node.innerHTML = '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(plain2) + '</a>';
+                    }
+                }
             };
             // Zeilen aus dem sichtbaren Karten-HTML holen: <br> und </p> sind
             // Zeilenumbrueche. innerText ist in einem losen (nicht im Dokument
