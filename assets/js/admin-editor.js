@@ -546,16 +546,23 @@
                 try { plain = decodeText(node.getAttribute('data-ww-cipher') || ''); } catch (e) { plain = ''; }
                 node.innerHTML = plain ? emailize(plain) : escapeHtml(labels.text || '');
             };
+            // Zeilen aus dem sichtbaren Karten-HTML holen: <br> und </p> sind
+            // Zeilenumbrueche. innerText ist in einem losen (nicht im Dokument
+            // haengenden) Knoten leer - textContent kennt keine Umbrueche.
+            const cloakTextFromNode = function (node) {
+                const clone = node.cloneNode(true);
+                clone.querySelectorAll('br').forEach(function (br) { br.replaceWith('\n'); });
+                clone.querySelectorAll('p, div, li').forEach(function (el) { el.appendChild(document.createTextNode('\n')); });
+                return (clone.textContent || '').replace(/\u00a0/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n{2,}/g, '\n').trim();
+            };
             const syncCloakFromDom = function (node) {
                 if (!node || !node.getAttribute) return;
                 const current = node.getAttribute('data-ww-cipher') || '';
                 let plain = '';
                 try { plain = current ? decodeText(current) : ''; } catch (e) { plain = ''; }
-                const shown = (node.innerText || '').replace(/\u00a0/g, ' ');
-                const trimmedShown = shown.trim();
-                const trimmedPlain = plain.trim();
-                if (trimmedShown !== trimmedPlain) {
-                    node.setAttribute('data-ww-cipher', encodeText(shown.replace(/\s+$/, '')));
+                const shown = cloakTextFromNode(node);
+                if (shown && shown !== plain.trim()) {
+                    node.setAttribute('data-ww-cipher', encodeText(shown));
                 }
             };
             // Beim Laden: Karten-Inhalt aus dem Cipher aufbauen.
