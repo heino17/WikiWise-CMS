@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.22] – 2026-12-28
+
+### Documentation
+
+- **README wording pass after the user audit (DE+EN, synchronized)** — clarified that `SECURITY.md` describes the CMS security model including the TinyMCE hardening (not TinyMCE alone); “What the WikiWise CMS can do” as the section title; the editor line now names the image-gallery and image/video toolbar buttons; consistent “WikiWise CMS” wording in the 301-redirect lines; documented the “Inbox only” mail mode (contact form stores in the CMS inbox without sending mail); the front-end/tools paragraph now lists the RSS feed tool, drops the “(optional)” on search and notes that each header tool can be disabled separately; noted that individual pages can be set to a specific theme; merged the duplicated short “Search engines” section at the bottom into the top “What … can do” summary (now a single cross-reference) to avoid repetition.
+
+
 ## [1.104.21] – 2026-12-28
 
 ### Documentation

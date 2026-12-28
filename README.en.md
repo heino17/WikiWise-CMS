@@ -7,9 +7,9 @@ is therefore a complete backup, and moving to another server is just a file copy
 > 📖 **Detailed documentation:** Every feature and how to use it is described in
 > [`README_features.en.md`](README_features.en.md). The German version is
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
-> 🛡️ The security model is described in [`SECURITY.md`](SECURITY.md).
+> 🛡️ The CMS security model (including the TinyMCE hardening) is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.104.21 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.104.22 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 🖼️ Screenshots
 
@@ -20,11 +20,11 @@ is therefore a complete backup, and moving to another server is just a file copy
 
 ![Image gallery in dark mode](docs/screenshots/A_Gallery_EN_dark.jpg)
 
-## ✨ What WikiWise can do
+## ✨ What the WikiWise CMS can do
 
 ### ✍️ Managing content
 - 📄 **Pages & drafts:** create, edit and duplicate pages, save them as drafts or publish them – with a **pinnable action bar** at the top of the editor (“Pin to top” toggle; also in Settings and Menus).
-- 🖊️ **WYSIWYG editor:** TinyMCE 6 (bundled locally – no external requests), including a toolbar button for **callout and collapsible blocks** (note, tip, warning, `<details>`).
+- 🖊️ **WYSIWYG editor:** TinyMCE 6 (bundled locally – no external requests), including a toolbar button for **image gallery, image/video, callout and collapsible blocks** (note, tip, warning, `<details>`).
 - 🖼️ **Image gallery:** images are scaled down to 1920 × 1080 pixels when inserted (images that already fit stay unchanged), displayed as a grid or slideshow; the large view supports **swiping (touch & mouse)**, arrows and keyboard navigation.
 - 📎 **Media & internal links:** upload images, videos, audio and PDFs directly in the editor; media library and internal page link picker.
 - ⏰ **Scheduling & draft previews:** publish or withdraw pages on a schedule (no cron job needed) and share unpublished drafts via secret preview links (`/vorschau/<slug>?t=…`).
@@ -49,13 +49,13 @@ is therefore a complete backup, and moving to another server is just a file copy
 - 🔎 **SERP preview & JSON-LD:** Google search preview right in the page editor (title, address and description update live) and structured data (JSON-LD) for every published page.
 - 🗺️ **Sitemap & robots.txt:** automatic `/sitemap.xml` (including language versions and cache headers) and `/robots.txt` with no manual maintenance.
 - 📡 **RSS & Atom feed:** published pages per language as `/feed.xml` (RSS 2.0) and `/atom.xml` (Atom 1.0), automatically linked in the page head, with an RSS button in the toolbar (opens a “Subscribe to feed” dialog with addresses to copy; can be shown/hidden under Settings → Appearance) and can be turned off under Settings → Extras.
-- ↪️ **301 redirects:** when a slug changes, WikiWise remembers the old address and automatically redirects to the new page with a 301 (easy to manage under `/admin/pages`).
+- ↪️ **301 redirects:** when a slug changes, the WikiWise CMS remembers the old address and automatically redirects to the new page with a 301 (easy to manage under `/admin/pages`).
 
 ### ⚙️ Administration & security
 - 👥 **Roles & account locking:** **Admin** (everything) and **Editor** (pages, tags, Markdown), immediate account locking and protection of the last admin.
 - 🛡️ **Security area & device management:** login log (`/admin/security`), “Security” dashboard card, optional **“Remember me”** (adjustable duration) and **“Sign out all devices”** to end all sessions immediately.
 - 📈 **Visitor statistics (privacy-friendly):** count page views without statistics cookies, IP addresses or external services – at most once per browser session, with 30-day history, most popular pages, dashboard card and a toggle under Settings → Extras.
-- 📬 **Contact inbox & SMTP:** filters (New/Read/Answered/Spam), unread counter, direct replies from the CMS, acknowledgement emails, retention period, CSV export and inbox card on the dashboard; mail sending via host SMTP (STARTTLS/SSL) or PHP `mail()` including test mail.
+- 📬 **Contact inbox & SMTP:** filters (New/Read/Answered/Spam), unread counter, direct replies from the CMS, acknowledgement emails, retention period, CSV export and inbox card on the dashboard; mail sending via host SMTP (STARTTLS/SSL) or PHP `mail()` including test mail. With “Inbox only”, the contact form can store the message directly in the CMS inbox without sending any mail.
 - 🗂️ **File management & total size:** upload manager for all files with search and preview (including audio), plus a dashboard card for the total size of the installation.
 - 💾 **Backups & demo data:** server snapshots, data and full backup as ZIP, restore by upload and exportable demo archives.
 - 🧩 **JSON file integrity check:** every `data/*.json` file is checked for readability and valid JSON; damaged files are preserved as a `.kaputt` copy under `data/corrupt/` before they can be overwritten. Warning in the admin, check status under Security and Backups.
@@ -115,8 +115,8 @@ be deleted. A lock takes effect immediately, including for active sessions.
 ## 🎨 Front end
 
 The header contains the logo, site title, slogan and header menu. On the right are
-the tools: search field (optional), river view, light/dark, colour palette, language switcher
-(when multiple languages are active) and – when signed in – the admin link. The sidebar
+the tools: search field, river view, light/dark, colour palette, RSS feed, language switcher
+(when multiple languages are active) and – when signed in – the admin link; each tool can be disabled separately. The sidebar
 shows the sidebar menu; signed-in admins see the complete page tree there and
 can edit it directly. The footer contains the flat footer menu, the
 copyright text and optionally the cookie button. Header, content and footer sit in a
@@ -146,6 +146,7 @@ automatically – so a theme only needs to provide the files it actually changes
 | `tagebuch` | Diary look: serif reading card, date and reading time in the header line, journeying onward between siblings of the same theme |
 
 Choose the theme in the **Theme Workshop** (Settings). A demo starts in the `default` theme; switch to the desired theme there afterwards.
+Individual pages can also be set to a specific theme if needed.
 
 ## 🌍 Multilingual support
 
@@ -165,10 +166,7 @@ Korean and Simplified Chinese. An additional language is added as
 
 ## 🔍 Search engines & redirects
 
-- **Meta tags:** each page can carry its own meta description (otherwise automatically taken from the start of the text). Canonical links, `hreflang` references between language versions as well as Open Graph and Twitter Cards are output automatically.
-- **SERP preview & JSON-LD:** in the page editor, a card shows live how title, address and description appear in Google search. Every published page also provides JSON-LD (organisation, website, page) for search engines.
-- **Sitemap & robots.txt:** `/sitemap.xml` lists all published pages including language versions and last-modified date; `/robots.txt` automatically blocks admin, preview and search (and the whole website in offline mode).
-- **301 redirects:** when a page's slug changes, WikiWise automatically creates a 301 redirect from the old to the new address. Active redirects can be viewed and removed under **Pages**.
+The points on meta data, the SERP preview & JSON-LD, sitemap/robots.txt, feed and 301 redirects are summarised above under **“What the WikiWise CMS can do” → “Search engines & technical details”**.
 
 ## 💾 Backup & restore
 

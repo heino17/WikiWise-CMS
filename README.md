@@ -9,9 +9,9 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.md`](README_features.md).
 > 🇬🇧 **English version:** [`README.en.md`](README.en.md) und
 > [`README_features.en.md`](README_features.en.md).
-> 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
+> 🛡️ Das Sicherheitsmodell des CMS (inklusive der TinyMCE-Härtung) beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.104.21 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.104.22 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 🖼️ Screenshots
 
@@ -22,11 +22,11 @@ Server ist ein Dateikopiervorgang.
 
 ![Bildergalerie im Dunkel-Modus](docs/screenshots/A_Gallery_EN_dark.jpg)
 
-## ✨ Was WikiWise kann
+## ✨ Was das WikiWise CMS kann
 
 ### ✍️ Inhalte pflegen
 - 📄 **Seiten & Entwürfe:** Seiten anlegen, bearbeiten, duplizieren, als Entwurf speichern oder veröffentlichen – mit **fixierbarer Aktionsleiste** oben im Editor (Schalter „Oben anheften“; ebenso in Einstellungen und Menüs).
-- 🖊️ **WYSIWYG-Editor:** TinyMCE 6 (lokal gebündelt – keine externen Aufrufe) inklusive Toolbar-Button für **Hinweis- und Aufklapp-Blöcke** (Hinweis, Tipp, Warnung, `<details>`).
+- 🖊️ **WYSIWYG-Editor:** TinyMCE 6 (lokal gebündelt – keine externen Aufrufe) inklusive Toolbar-Button für **Bildergalerie, Bild/Video, Hinweis- und Aufklapp-Blöcke** (Hinweis, Tipp, Warnung, `<details>`).
 - 🖼️ **Bildergalerie:** Bilder werden beim Einfügen auf 1920 × 1080 Pixel verkleinert (passende bleiben unverändert), Darstellung als Raster oder Slideshow; große Ansicht mit **Wischen (Touch & Maus)**, Pfeilen und Tastaturbedienung.
 - 📎 **Medien & interne Links:** Bilder, Videos, Audio und PDFs direkt im Editor hochladen, Medienbibliothek und interner Seiten-Link-Picker.
 - ⏰ **Zeitplan & Entwurfs-Vorschau:** Seiten zeitgesteuert veröffentlichen oder zurückziehen (ganz ohne Cronjob) und unveröffentlichte Entwürfe über geheime Vorschau-Links (`/vorschau/<slug>?t=…`) teilen.
@@ -51,13 +51,13 @@ Server ist ein Dateikopiervorgang.
 - 🔎 **SERP-Vorschau & JSON-LD:** Vorschau in der Google-Suche direkt im Seiten-Editor (Titel, Adresse und Beschreibung ziehen live nach) und strukturierte Daten (JSON-LD) für jede veröffentlichte Seite.
 - 🗺️ **Sitemap & robots.txt:** Automatische `/sitemap.xml` (inklusive Sprachfassungen und Cache-Headern) sowie `/robots.txt` ohne manuelle Pflege.
 - 📡 **RSS- & Atom-Feed:** Veröffentlichte Seiten je Sprache als `/feed.xml` (RSS 2.0) und `/atom.xml` (Atom 1.0), automatisch im Seitenkopf verlinkt, mit RSS-Knopf in der Werkzeugleiste (öffnet ein Fenster „Feed abonnieren“ mit Adressen zum Kopieren; unter Einstellungen → Darstellung ein-/ausblendbar) und unter Einstellungen → Extras abschaltbar.
-- ↪️ **301-Weiterleitungen:** Bei Slug-Änderungen merkt sich WikiWise die alte Adresse und leitet automatisch per 301 auf die neue Seite weiter (übersichtlich verwaltbar unter `/admin/pages`).
+- ↪️ **301-Weiterleitungen:** Bei Slug-Änderungen merkt sich das WikiWise CMS die alte Adresse und leitet automatisch per 301 auf die neue Seite weiter (übersichtlich verwaltbar unter `/admin/pages`).
 
 ### ⚙️ Verwalten & Sicherheit
 - 👥 **Rollen & Kontosperre:** **Admin** (alles) und **Editor** (Seiten, Schlagworte, Markdown), sofort wirkende Kontosperre und Schutz des letzten Admins.
 - 🛡️ **Sicherheits-Bereich & Geräteverwaltung:** Anmeldeprotokoll (`/admin/security`), Dashboard-Karte „Sicherheit“, optionales **„Angemeldet bleiben“** (einstellbare Dauer) und **„Alle Geräte abmelden“** für das sofortige Beenden aller Sitzungen.
 - 📈 **Besucherstatistik (datensparsam):** Seitenaufrufe ohne Statistik-Cookies, IP-Adressen oder externe Dienste zählen – pro Browser-Sitzung höchstens einmal, mit 30-Tage-Verlauf, beliebtesten Seiten, Dashboard-Karte und Schalter unter Einstellungen → Extras.
-- 📬 **Kontakt-Postfach & SMTP:** Filter (Neu/Gelesen/Beantwortet/Spam), Ungelesen-Zähler, direktes Antworten aus dem CMS, Eingangsbestätigung, Löschfrist, CSV-Export und Postfach-Karte im Dashboard; Mailversand über Hoster-SMTP (STARTTLS/SSL) oder PHP `mail()` inkl. Testmail.
+- 📬 **Kontakt-Postfach & SMTP:** Filter (Neu/Gelesen/Beantwortet/Spam), Ungelesen-Zähler, direktes Antworten aus dem CMS, Eingangsbestätigung, Löschfrist, CSV-Export und Postfach-Karte im Dashboard; Mailversand über Hoster-SMTP (STARTTLS/SSL) oder PHP `mail()` inkl. Testmail. Per „Nur Postfach“ kann das Kontaktformular die Nachricht direkt im CMS-Postfach speichern, ohne eine Mail zu versenden.
 - 🗂️ **Dateiverwaltung & Gesamtgröße:** Upload-Manager für alle Dateien mit Suche und Vorschau (inkl. Audio) sowie Dashboard-Karte zur Gesamtgröße der Installation.
 - 💾 **Sicherung & Demo-Daten:** Server-Snapshots, Daten- und Komplett-Backup als ZIP, Wiederherstellung per Upload und exportierbare Demo-Archive.
 - 🧩 **Integritätsprüfung der JSON-Dateien:** Alle `data/*.json` werden auf Lesbarkeit und gültiges JSON geprüft; beschädigte Dateien werden als `.kaputt`-Kopie unter `data/corrupt/` gesichert, bevor sie überschrieben werden können. Warnung im Admin, Prüfstatus unter Sicherheit und Sicherung.
@@ -117,8 +117,8 @@ nicht gelöscht werden. Eine Sperre wirkt sofort, auch für laufende Sitzungen.
 ## 🎨 Frontend
 
 Der Header enthält Logo, Seitentitel, Slogan und das Header-Menü. Rechts sitzen die
-Werkzeuge: Suchfeld (optional), Fluss-Ansicht, Hell/Dunkel, Farbwelt, Sprachumschalter
-(bei mehreren aktiven Sprachen) und – angemeldet – der Admin-Link. Die Seitenleiste
+Werkzeuge: Suchfeld, Fluss-Ansicht, Hell/Dunkel, Farbwelt, RSS-Feed, Sprachumschalter
+(bei mehreren aktiven Sprachen) und – angemeldet – der Admin-Link, jedes Werkzeug kann separat deaktiviert werden. Die Seitenleiste
 zeigt das Sidebar-Menü; angemeldete Admins sehen dort den kompletten Seitenbaum und
 können ihn direkt bearbeiten. Der Footer nimmt das flache Footer-Menü, den
 Copyright-Text und optional den Cookie-Button auf. Header, Inhalt und Footer stehen
@@ -148,6 +148,7 @@ verwendet – ein Theme muss also nur die Dateien mitbringen, die es wirklich ä
 | `tagebuch` | Tagebuch-Look: Serif-Lesekarte, Datum und Lesezeit in der Kopfzeile, Weiterreisen zwischen Geschwistern gleichen Themes |
 
 Die Auswahl erfolgt in der **Theme-Werkstatt** (Einstellungen). Eine Demo startet im `default`-Theme; das gewünschte Theme stellt man danach dort um.
+Nach Bedarf können einzelne Seiten gezielt auf ein bestimmtes Theme eingestellt werden.
 
 ## 🌍 Mehrsprachigkeit
 
@@ -167,10 +168,7 @@ Japanisch, Koreanisch und vereinfachtes Chinesisch. Eine weitere Sprache wird al
 
 ## 🔍 Suchmaschinen & Weiterleitungen
 
-- **Meta-Tags:** Jede Seite kann eine eigene Meta-Beschreibung tragen (sonst automatisch aus dem Textanfang). Canonical-Links, `hreflang`-Verweise zwischen Sprachfassungen sowie Open-Graph- und Twitter-Cards werden automatisch ausgegeben.
-- **SERP-Vorschau & JSON-LD:** Im Seiten-Editor zeigt eine Karte live, wie Titel, Adresse und Beschreibung in der Google-Suche erscheinen. Jede veröffentlichte Seite liefert zusätzlich JSON-LD (Organisation, Website, Seite) für Suchmaschinen.
-- **Sitemap & robots.txt:** `/sitemap.xml` listet alle veröffentlichten Seiten samt Sprachfassungen und Änderungsdatum; `/robots.txt` sperrt Admin, Vorschau und Suche automatisch (bei Offline-Modus die gesamte Website).
-- **301-Weiterleitungen:** Wird der Slug einer Seite geändert, legt WikiWise automatisch eine 301-Weiterleitung von der alten auf die neue Adresse an. Aktive Weiterleitungen lassen sich unter **Seiten** einsehen und entfernen.
+Die Punkte zu Meta-Daten, SERP-Vorschau & JSON-LD, Sitemap/robots.txt, Feed und 301-Weiterleitungen stehen zusammengefasst oben unter **„Was das WikiWise CMS kann“ → „Suchmaschinen & Technik“**.
 
 ## 💾 Backup & Wiederherstellung
 
