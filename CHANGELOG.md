@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.23] – 2026-12-28
+
+### Fixed
+
+- **Skip link no longer prints in Chromium** — “Skip to content” is hidden with `display: none` in `@media print` (`assets/css/site.css`). On screen it was only shifted out of view with `translateY(-200%)`, which Chromium still printed as a box at the top of the page (Firefox did not); the print stylesheet now removes it entirely. Also removed the local `README-Notizen.md` audit notes file from the repository at the user request.
+
+
 ## [1.104.22] – 2026-12-28
 
 ### Documentation
