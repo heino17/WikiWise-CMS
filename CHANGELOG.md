@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.38] – 2026-12-28
+
+### Added
+
+- **Links inside cloaked address blocks** — web addresses (http/https/www.) in a cloaked block now become clickable links opening in a new window in the browser, and real editor links in the selection (including custom link text and “open in new window”) are carried along encrypted in `data-ww-links` and restored on reveal. Emails keep their automatic `mailto:` links; only http/https/mailto/tel targets are honored.
+
+
+
 ## [1.104.37] – 2026-12-28
 
 ### Added

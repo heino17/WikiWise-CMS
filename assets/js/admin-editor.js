@@ -545,6 +545,23 @@
                 let plain = '';
                 try { plain = decodeText(node.getAttribute('data-ww-cipher') || ''); } catch (e) { plain = ''; }
                 node.innerHTML = plain ? emailize(plain) : escapeHtml(labels.text || '');
+                // Gespeicherte Link-Ziele wieder einsetzen (fuer die
+                // Doppelklick-Bearbeitung und die Editor-Ansicht).
+                const linksCipher = node.getAttribute('data-ww-links') || '';
+                if (linksCipher) {
+                    let targets = [];
+                    try { targets = linksCipher.split('\n').map(decodeText); } catch (e) { targets = []; }
+                    const anchors = node.querySelectorAll('a');
+                    targets.forEach(function (target, i) {
+                        const clean = String(target || '').trim();
+                        if (!clean || !anchors[i]) return;
+                        anchors[i].setAttribute('href', clean);
+                        if (clean.indexOf('mailto:') !== 0 && clean.indexOf('tel:') !== 0) {
+                            anchors[i].setAttribute('target', '_blank');
+                            anchors[i].setAttribute('rel', 'noopener noreferrer');
+                        }
+                    });
+                }
                 node.removeAttribute('data-ww-editing');
                 // Als nicht-editierbaren Block behandeln: Einfachklick
                 // markiert die ganze Karte, und sie laesst sich greifen
@@ -561,6 +578,18 @@
                 clone.querySelectorAll('p, div, li').forEach(function (el) { el.appendChild(document.createTextNode('\n')); });
                 return (clone.textContent || '').replace(/\u00a0/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n{2,}/g, '\n').trim();
             };
+            // Link-Ziele (href) aus der sichtbaren Karte in Reihenfolge holen.
+            // Echte Editor-Links kommen hier mit; reine Text-Adressen werden
+            // erst im Frontend automatisch verlinkt.
+            const cloakLinksFromNode = function (node) {
+                if (!node || !node.querySelectorAll) return [];
+                const out = [];
+                node.querySelectorAll('a[href]').forEach(function (a) {
+                    const href = (a.getAttribute('href') || '').trim();
+                    out.push(href);
+                });
+                return out;
+            };
             const syncCloakFromDom = function (node) {
                 if (!node || !node.getAttribute) return;
                 // Schalter aus: Block bleibt als Text sichtbar und wird
@@ -572,6 +601,14 @@
                 const shown = cloakTextFromNode(node);
                 if (shown && shown !== plain.trim()) {
                     node.setAttribute('data-ww-cipher', encodeText(shown));
+                }
+                // Link-Ziele der Karte ebenfalls verschluesseln (je Link ein
+                // Eintrag; Auto-Links fuer E-Mail/www. entstehen im Frontend).
+                const cloakLinks = cloakLinksFromNode(node);
+                if (cloakLinks.length) {
+                    node.setAttribute('data-ww-links', cloakLinks.map(encodeText).join('\n'));
+                } else {
+                    node.removeAttribute('data-ww-links');
                 }
                 // Sichtbare Karten-Beschriftung komplett entfernen: Gespeichert
                 // wird nur der Cipher. Ohne das blieben Name/E-Mail im Klartext
@@ -596,8 +633,19 @@
                 const sel = editor.selection.getContent({ format: 'text' }) || '';
                 const text = sel.trim() ? sel : String(labels.text || '');
                 const cipher = encodeText(text);
+                // Links in der Auswahl mitnehmen: Ziele verschluesselt in
+                // data-ww-links ablegen, damit sie im Frontend als echte
+                // Links (ggf. neues Fenster) wieder auftauchen.
+                let linksAttr = '';
+                try {
+                    const selHtml = editor.selection.getContent({ format: 'html' }) || '';
+                    const tmp = document.createElement('div');
+                    tmp.innerHTML = selHtml;
+                    const found = cloakLinksFromNode(tmp);
+                    if (found.length) linksAttr = ' data-ww-links="' + found.map(encodeText).join('\n') + '"';
+                } catch (e) { linksAttr = ''; }
                 const draft = 'wwcloak' + Math.random().toString(36).slice(2, 9);
-                const html = '<div id="' + draft + '" class="ww-cloak" data-ww-cipher="' + cipher + '" contenteditable="false"><p>' + emailize(text) + '</p></div>';
+                const html = '<div id="' + draft + '" class="ww-cloak" data-ww-cipher="' + cipher + '"' + linksAttr + ' contenteditable="false"><p>' + emailize(text) + '</p></div>';
                 editor.undoManager.transact(function () {
                     editor.insertContent(html);
                 });

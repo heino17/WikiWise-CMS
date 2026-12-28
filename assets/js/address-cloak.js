@@ -31,10 +31,50 @@
             .replace(/"/g, '&quot;');
     }
 
+    // E-Mails als mailto-Links; Adressen (http/https/www.) als Links in
+    // einem neuen Fenster. Laeuft auf dem entschluesselten Text im Browser.
     function emailize(plain) {
         const esc = escapeHtml(plain).replace(/\n/g, '<br>');
-        return esc.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, function (addr) {
-            return '<a href="mailto:' + escapeHtml(addr) + '">' + escapeHtml(addr) + '</a>';
+        return esc
+            .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, function (addr) {
+                return '<a href="mailto:' + escapeHtml(addr) + '">' + escapeHtml(addr) + '</a>';
+            })
+            .replace(/\bhttps?:\/\/[^\s<>"']+|\bwww\.[^\s<>"']+/gi, function (addr) {
+                const href = /^www\./i.test(addr) ? 'https://' + addr : addr;
+                return '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(addr) + '</a>';
+            });
+    }
+
+    // Im Editor gesetzte Link-Ziele stehen verschluesselt in data-ww-links
+    // (je Zeile ein Ziel, leer = kein Ziel). Nur sichere Protokolle erlaubt.
+    function applyCloakLinks(wrap, node) {
+        const cipher = node.getAttribute('data-ww-links') || '';
+        if (!cipher) return;
+        let targets = [];
+        try { targets = atob(cipher + '='.repeat((4 - (cipher.length % 4)) % 4)).split('\n'); } catch (e) { return; }
+        try {
+            targets = targets.map(function (t) {
+                const padded = String(t) + '='.repeat((4 - (String(t).length % 4)) % 4);
+                const bin = atob(padded);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ KEY.charCodeAt(i % KEY.length);
+                return new TextDecoder().decode(bytes);
+            });
+        } catch (e) { return; }
+        const anchors = wrap.querySelectorAll('a');
+        targets.forEach(function (target, i) {
+            const clean = String(target || '').trim();
+            const a = anchors[i];
+            if (!clean || !a) return;
+            if (!/^(https?:|mailto:|tel:)/i.test(clean) && clean.charAt(0) !== '#' && clean.charAt(0) !== '/') return;
+            a.setAttribute('href', clean);
+            if (clean.indexOf('mailto:') !== 0 && clean.indexOf('tel:') !== 0) {
+                a.setAttribute('target', '_blank');
+                a.setAttribute('rel', 'noopener noreferrer');
+            } else {
+                a.removeAttribute('target');
+                a.removeAttribute('rel');
+            }
         });
     }
 
@@ -57,6 +97,7 @@
         const wrap = document.createElement('address');
         wrap.className = 'ww-cloak-revealed';
         wrap.innerHTML = emailize(plain);
+        applyCloakLinks(wrap, node);
         node.replaceWith(wrap);
     }
 
