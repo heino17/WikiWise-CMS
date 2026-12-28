@@ -193,6 +193,7 @@ $defaultEditorConfig = [
         'gallery' => true,
         'notes' => true,
         'addressCloak' => true,
+        'cloakEnabled' => !isset($settings['address_cloak_enabled']) || !empty($settings['address_cloak_enabled']),
     ],
     'plugins' => ['lists', 'link', 'image', 'table', 'media', 'code', 'fullscreen', 'help', 'wordcount'],
     'toolbar' => [

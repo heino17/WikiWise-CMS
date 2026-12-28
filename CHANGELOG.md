@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.36] – 2026-12-28
+
+### Fixed
+
+- **Address cloaking: no cleartext left in the source** — the visible editor-card label inside a cloaked block was being stored and delivered along with the cipher, so name/email still appeared in plain text in the page source (found on a test imprint page). The editor now strips the card content on save (keeping only `data-ww-cipher`), and the sanitizer empties cloaked cards server-side as a safety net whenever the cloaking switch is on — existing pages are cleaned on their next save. With the switch off, blocks stay visible as text as before.
+
+
 ## [1.104.35] – 2026-12-28
 
 ### Added

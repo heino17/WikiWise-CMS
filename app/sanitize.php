@@ -189,6 +189,28 @@ function sanitize_page_element(DOMElement $element): void
         $element->setAttribute('rel', implode(' ', array_filter($rel)));
     }
 
+    // Adress-Cloaking (v1.104.35): Die sichtbare Karten-Beschriftung eines
+    // geschuetzten Blocks ist nur Editor-Ansicht und darf weder gespeichert
+    // noch ausgeliefert werden - sonst steht Name/E-Mail trotz Cipher im
+    // Klartext im Quelltext. Entschluesselt wird ausschliesslich zur
+    // Laufzeit (assets/js/address-cloak.js). Ist der Schalter aus, bleibt
+    // der Block als Text stehen (die Karten-Beschriftung dient dann als
+    // sichtbarer Inhalt).
+    if ($tag === 'div' && $element->hasAttribute('data-ww-cipher')) {
+        $classes = preg_split('/\s+/', trim($element->getAttribute('class'))) ?: [];
+        if (in_array('ww-cloak', $classes, true)) {
+            $cloakSettings = function_exists('read_settings') ? read_settings() : [];
+            $cloakOn = !isset($cloakSettings['address_cloak_enabled'])
+                || !empty($cloakSettings['address_cloak_enabled']);
+            if ($cloakOn) {
+                while ($element->firstChild) {
+                    $element->removeChild($element->firstChild);
+                }
+                return;
+            }
+        }
+    }
+
     sanitize_page_children($element);
 }
 

@@ -557,6 +557,9 @@
             };
             const syncCloakFromDom = function (node) {
                 if (!node || !node.getAttribute) return;
+                // Schalter aus: Block bleibt als Text sichtbar und wird
+                // unveraendert gespeichert (kein Cipher, keine Leerung).
+                if (features.cloakEnabled === false) return;
                 const current = node.getAttribute('data-ww-cipher') || '';
                 let plain = '';
                 try { plain = current ? decodeText(current) : ''; } catch (e) { plain = ''; }
@@ -564,6 +567,11 @@
                 if (shown && shown !== plain.trim()) {
                     node.setAttribute('data-ww-cipher', encodeText(shown));
                 }
+                // Sichtbare Karten-Beschriftung komplett entfernen: Gespeichert
+                // wird nur der Cipher. Ohne das blieben Name/E-Mail im Klartext
+                // im Quelltext stehen (Fehler im Testobjekt v1.104.35).
+                while (node.firstChild) node.removeChild(node.firstChild);
+                node.removeAttribute('contenteditable');
             };
             // Beim Laden: Karten-Inhalt aus dem Cipher aufbauen.
             editor.on('init SetContent', function () {
