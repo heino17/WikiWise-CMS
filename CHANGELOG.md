@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.17] – 2026-12-28
+
+### Added
+
+- **Loose images open in the large view** — images outside a gallery (simply pasted screenshots or a hand-copied image grid, e.g. in a table, like the screenshots on `/cms-readme`) now open in the existing lightbox on click (`gallery.js` collects them in `.page-content`, excluding gallery images, already-linked images and `class="no-lightbox"`): neighbouring loose images form a browsable set (arrows, counter, swipe, keyboard), a single image opens without navigation; caption from `figcaption`, otherwise `alt`; keyboard-operable (`role="button"`, Enter/Space) with a zoom cursor/focus ring. New toggle **“Open loose images large”** under Settings → Appearance → Page & sidebar (`lightbox_loose_images`, default on; passed to the script as `#ww-lightbox-i18n`, also honoured by demo settings copies). Real galleries are unchanged and never double-collected; without JavaScript pages stay as before.
+
+
 ## [1.104.16] – 2026-12-28
 
 ### Added

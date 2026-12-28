@@ -2331,6 +2331,8 @@ function handle_admin_settings_save(): void
     // Der Feed selbst bleibt davon unberuehrt (Schalter unter Extras).
     $settings['feed_button'] = isset($_POST['feed_button']);
     $settings['cookie_banner_enabled'] = isset($_POST['cookie_banner_enabled']);
+    // Lose Bilder gross ansehen: Checkbox ohne verstecktes Feld.
+    $settings['lightbox_loose_images'] = isset($_POST['lightbox_loose_images']);
     $settings['dark_mode'] = ((string)($_POST['dark_mode'] ?? '0') === '1');
     // Offline-Schalter: Checkbox ohne verstecktes Feld, fehlt sie, ist die
     // Seite wieder online.

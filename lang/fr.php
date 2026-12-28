@@ -58,6 +58,8 @@ return [
     'show_page_title' => 'Afficher le titre de la page dans le contenu',
     'to_top_enabled' => 'Afficher le bouton « Haut de page »',
     'to_top_hint' => 'Affiche une flèche ronde en bas à droite dès que la page défile. L’anneau autour indique la progression de lecture ; un clic ramène en haut.',
+    'lightbox_loose_images' => 'Ouvrir les images libres en grand',
+    'lightbox_loose_hint' => 'Ouvre les images hors galerie — aussi une grille d’images simplement collée ou des captures uniques — dans la grande vue au clic. Les images avec légende (figcaption/alt) l’affichent. Les images individuelles peuvent être exclues avec class="no-lightbox".',
     'to_top' => 'Haut de page',
     'cookie_banner_enabled' => 'Activer la bannière de cookies',
     'cookie_banner_hint' => 'Avis de cookies conforme aux directives européennes, au RGPD et au TTDSG.',

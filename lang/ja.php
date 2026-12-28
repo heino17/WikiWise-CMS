@@ -58,6 +58,8 @@ return [
     'show_page_title' => 'ページ本文にタイトルを表示',
     'to_top_enabled' => '「トップへ戻る」ボタンを表示',
     'to_top_hint' => 'ページをスクロールすると右下に丸い矢印ボタンを表示します。外周のリングが読了進捗を示し、クリックで先頭に戻ります。',
+    'lightbox_loose_images' => '個別画像を大きく開く',
+    'lightbox_loose_hint' => 'ギャラリー外の画像（貼り付けた画像グリッドや単独のスクリーンショットなど）もクリックで大きく開きます。キャプション（figcaption/alt）がある画像はそれを表示します。class="no-lightbox" を付けた画像は除外できます。',
     'to_top' => 'トップへ戻る',
     'cookie_banner_enabled' => 'Cookieバナーを有効にする',
     'cookie_banner_hint' => 'EU Cookie指令・GDPR・TTDSGに準拠したCookie通知です。',

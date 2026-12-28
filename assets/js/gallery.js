@@ -11,9 +11,6 @@
     'use strict';
 
     var galleries = document.querySelectorAll('.ww-gallery');
-    if (!galleries.length) {
-        return;
-    }
 
     var translations = {};
     var i18nNode = document.getElementById('ww-gallery-i18n');
@@ -596,4 +593,119 @@
             });
         });
     });
+
+    /* ------------------------------------------------- Lose Bilder (kein Galerie-Pfad)
+     * Bilder ausserhalb einer .ww-gallery (z. B. einzeln eingefuegte
+     * Screenshots oder ein von Hand kopiertes Bilder-Gitter) bekommen die
+     * gleiche grosse Ansicht. Voraussetzung: Schalter an
+     * (#ww-lightbox-i18n loose:true, Standard an), Bild nicht in einer
+     * Galerie, nicht schon in einem Link, nicht class=no-lightbox.
+     * Zusammenhaengende lose Bilder (nur durch Leerraum/<br> getrennt,
+     * auch in Tabellen-Zellen) bilden ein Set mit Pfeilen; ein einzelnes
+     * Bild oeffnet ohne Navigation. Ohne JS bleibt die Seite unveraendert. */
+    (function looseImages() {
+        var cfg = null;
+        var cfgNode = document.getElementById('ww-lightbox-i18n');
+        if (cfgNode) { try { cfg = JSON.parse(cfgNode.textContent || '{}'); } catch (e) { cfg = null; } }
+        if (cfg && cfg.loose === false) return;
+        var scopes = document.querySelectorAll('.page-content');
+        if (!scopes.length) return;
+        function isLoose(img) {
+            if (img.classList && img.classList.contains('no-lightbox')) return false;
+            if (img.closest && img.closest('.ww-gallery')) return false;
+            if (img.closest && img.closest('a')) return false;
+            var src = img.getAttribute('src') || '';
+            if (!src) return false;
+            if (/^(data:|blob:)/i.test(src)) return false;
+            return true;
+        }
+        function figureFor(img) {
+            var fig = img.closest ? img.closest('figure') : null;
+            var wrap = {
+                querySelector: function (sel) {
+                    if (sel !== 'figcaption') return null;
+                    if (fig) { var c = fig.querySelector('figcaption'); if (c) return c; }
+                    return null;
+                },
+                querySelectorAll: function () { return []; }
+            };
+            // captionOf() nutzt querySelector('figcaption'); fuer lose Bilder
+            // faellt die Unterschrift auf alt zurueck (siehe unten).
+            wrap._img = img; wrap._fig = fig;
+            return wrap;
+        }
+        function captionFor(img) {
+            var fig = img.closest ? img.closest('figure') : null;
+            var cap = '';
+            if (fig) { var c = fig.querySelector('figcaption'); cap = c ? c.textContent.trim() : ''; }
+            if (!cap) cap = (img.getAttribute('alt') || '').trim();
+            return cap;
+        }
+        function setCloseTogether(a, b) {
+            // Direkte Nachbarn in Dokumentreihenfolge: gleiches Elternelement
+            // (oder naechstes Geschwister-Paar) und nur Text/Br dazwischen.
+            var el = a;
+            while (el && el !== b) {
+                var n = el.nextSibling;
+                if (!n) return false;
+                if (n === b) return true;
+                if (n.nodeType === 3 && n.textContent.trim() === '') { el = n; continue; }
+                if (n.nodeType === 1 && n.tagName === 'BR') { el = n; continue; }
+                return false;
+            }
+            return false;
+        }
+        function sameRow(a, b) {
+            // Bilder in nebeneinander liegenden Tabellen-Zellen einer Zeile
+            // oder Geschwister-<figure>/<p>-Kinden gelten als zusammen.
+            var ra = a.closest ? a.closest('tr') : null;
+            var rb = b.closest ? b.closest('tr') : null;
+            if (ra && rb && ra === rb) return true;
+            return setCloseTogether(a, b);
+        }
+        scopes.forEach(function (scope) {
+            var imgs = Array.prototype.slice.call(scope.querySelectorAll('img')).filter(isLoose);
+            if (!imgs.length) return;
+            // Sets bilden: aufeinanderfolgende lose Bilder, die zusammenhaengen.
+            var sets = [];
+            imgs.forEach(function (img, idx) {
+                if (idx === 0) { sets.push([img]); return; }
+                var prev = imgs[idx - 1];
+                var cur = sets[sets.length - 1];
+                if (sameRow(prev, img)) cur.push(img); else sets.push([img]);
+            });
+            sets.forEach(function (setImgs) {
+                var figures = setImgs.map(figureFor);
+                // captionOf() fuer lose Wrapper patchen: alt als Unterschrift.
+                figures.forEach(function (w) {
+                    var img = w._img;
+                    w.querySelector = function (sel) {
+                        if (sel === 'figcaption') {
+                            var cap = captionFor(img);
+                            if (!cap) return null;
+                            return { textContent: cap };
+                        }
+                        if (sel === 'img') return img;
+                        return null;
+                    };
+                });
+                setImgs.forEach(function (img, index) {
+                    img.classList.add('ww-loose-open');
+                    if (!img.hasAttribute('tabindex')) img.setAttribute('tabindex', '0');
+                    img.setAttribute('role', 'button');
+                    var cap = captionFor(img);
+                    img.setAttribute('aria-label', cap || t('open'));
+                    img.setAttribute('title', t('open'));
+                    function open(ev) {
+                        if (ev) ev.preventDefault();
+                        openLightbox(figures, index, img);
+                    }
+                    img.addEventListener('click', open);
+                    img.addEventListener('keydown', function (ev) {
+                        if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') open(ev);
+                    });
+                });
+            });
+        });
+    })();
 })();

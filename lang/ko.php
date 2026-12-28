@@ -58,6 +58,8 @@ return [
     'show_page_title' => '본문에 페이지 제목 표시',
     'to_top_enabled' => '「맨 위로」 버튼 표시',
     'to_top_hint' => '페이지를 스크롤하면 오른쪽 아래에 둥근 화살표 버튼이 나타납니다. 테두리 링이 읽기 진행률을 표시하며 클릭하면 맨 위로 이동합니다.',
+    'lightbox_loose_images' => '개별 이미지 크게 보기',
+    'lightbox_loose_hint' => '갤러리 밖의 이미지(붙여넣은 이미지 격자나 단일 스크린샷 포함)도 클릭하면 크게 열립니다. 캡션(figcaption/alt)이 있는 이미지는 캡션으로 표시됩니다. class="no-lightbox"를 붙인 이미지는 제외할 수 있습니다.',
     'to_top' => '맨 위로',
     'cookie_banner_enabled' => '쿠키 배너 활성화',
     'cookie_banner_hint' => 'EU 쿠키 지침, GDPR 및 TTDSG를 준수하는 쿠키 안내입니다.',

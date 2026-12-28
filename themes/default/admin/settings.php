@@ -183,6 +183,16 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 </label>
                 <label class="switch-label settings-toggle-row">
                     <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('lightbox_loose_images')) ?></span>
+                        <span class="hint"><?= e(t('lightbox_loose_hint')) ?></span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="lightbox_loose_images" id="lightbox_loose_images" value="1" <?= !isset($settings['lightbox_loose_images']) || !empty($settings['lightbox_loose_images']) ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
                         <span class="settings-toggle-name"><?= e(t('to_top_enabled')) ?></span>
                         <span class="hint"><?= e(t('to_top_hint')) ?></span>
                     </span>

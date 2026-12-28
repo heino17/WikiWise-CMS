@@ -189,7 +189,14 @@ function gallery_i18n_json(): string
  */
 function gallery_assets(): string
 {
+    // Lose-Bilder-Großansicht: Standard an, nur abschalten wenn explizit aus.
+    // settings.php liefert die Daten; preview.php ohne $settings = an.
+    $looseSettings = function_exists('read_settings') ? read_settings() : [];
+    $loose = !isset($looseSettings['lightbox_loose_images'])
+        || !empty($looseSettings['lightbox_loose_images']);
+    $json = json_encode(['loose' => $loose], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     return '<script type="application/json" id="ww-gallery-i18n">' . gallery_i18n_json() . '</script>' . "\n"
+        . '<script type="application/json" id="ww-lightbox-i18n">' . ($json === false ? '{}' : $json) . '</script>' . "\n"
         . '<script src="' . e(url('assets/js/gallery.js')) . '"></script>';
 }
 

@@ -233,6 +233,8 @@ function read_settings(): array
         'show_page_title' => true,
         // „Nach oben“-Knopf im Frontend (erscheint nach dem Scrollen).
         'to_top_enabled' => true,
+        // Lose Bilder (ausserhalb einer Galerie) in der grossen Ansicht oeffnen.
+        'lightbox_loose_images' => true,
         'cookie_banner_enabled' => false,
         'sidebar_width' => 250,
         'sidebar_enabled' => true,
