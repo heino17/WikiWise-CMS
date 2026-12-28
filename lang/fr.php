@@ -62,6 +62,8 @@ return [
     'lightbox_loose_hint' => 'Ouvre les images hors galerie — aussi une grille d’images simplement collée ou des captures uniques — dans la grande vue au clic. Les images avec légende (figcaption/alt) l’affichent. Les images individuelles peuvent être exclues avec class="no-lightbox".',
     'page_fade_ms' => 'Afficher la page en fondu au chargement',
     'page_fade_hint' => 'Toute la vue apparaît en fondu à chaque chargement ; le délai jusqu’à l’affichage complet est en millisecondes (500 = une demi-seconde). 0 désactive entièrement l’effet. Avec un mouvement réduit, la page apparaît immédiatement.',
+    'page_fade_delay_ms' => 'Reporter l’apparition (délai préalable)',
+    'page_fade_delay_hint' => 'La page reste d’abord invisible (blanche ou noire selon la palette et clair/sombre) et l’apparition ne démarre qu’après ce délai en millisecondes (0–1000). Ne s’applique que si « Afficher la page en fondu au chargement » est supérieur à 0.',
     'to_top' => 'Haut de page',
     'cookie_banner_enabled' => 'Activer la bannière de cookies',
     'cookie_banner_hint' => 'Avis de cookies conforme aux directives européennes, au RGPD et au TTDSG.',

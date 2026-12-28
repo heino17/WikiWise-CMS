@@ -237,6 +237,8 @@ function read_settings(): array
         'lightbox_loose_images' => true,
         // Gesamte Seite beim Laden weich einblenden (Dauer in ms, 0 = aus).
         'page_fade_ms' => 500,
+        // Vorverzoegerung der Seiten-Einblendung in ms (0 = sofort starten).
+        'page_fade_delay_ms' => 0,
         'cookie_banner_enabled' => false,
         'sidebar_width' => 250,
         'sidebar_enabled' => true,

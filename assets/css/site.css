@@ -15,10 +15,14 @@ html.hat-sticky-header { scroll-padding-top: var(--header-offset, 5.5rem); }
    damit die Deckkraft der Hintergrundfarbe sichtbar bleibt. */
 body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; color: var(--text-primary, #222); background-color: var(--bg-base, #f7f7f9); background-image: linear-gradient(var(--bg-primary, #f7f7f9), var(--bg-primary, #f7f7f9)); display: flex; flex-direction: column; min-height: 100vh; }
 /* Gesamte Seite beim Laden einblenden (Einstellung page_fade_ms, Standard
-   500). Die Body-Klasse setzt das Layout nur, wenn der Wert > 0 ist; die
-   Dauer kommt als --ww-page-fade mit. Startet mit dem ersten Zeichnen
-   (kein JS noetig); ohne Klasse oder bei reduzierter Bewegung sofort da. */
-body.ww-page-fade { animation: ww-page-fade-in var(--ww-page-fade, 500ms) ease-out both; }
+   500; page_fade_delay_ms = Vorverzoegerung 0-1000, Standard 0). Die
+   Body-Klasse setzt das Layout nur, wenn die Dauer > 0 ist; Dauer und
+   Verzoegerung kommen als --ww-page-fade / --ww-page-fade-delay mit.
+   animation-delay + fill-mode backwards haelt die Seite waehrend der
+   Wartezeit auf opacity 0 (nur Hintergrundfarbe sichtbar). Startet mit
+   dem ersten Zeichnen (kein JS noetig); ohne Klasse oder bei reduzierter
+   Bewegung sofort da. */
+body.ww-page-fade { animation: ww-page-fade-in var(--ww-page-fade, 500ms) ease-out var(--ww-page-fade-delay, 0ms) backwards; }
 @keyframes ww-page-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
     body.ww-page-fade { animation: none; }

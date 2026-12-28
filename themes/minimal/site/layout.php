@@ -150,6 +150,7 @@ $bodyStyle = trim($customStyle, " ;");
 $bodyStyle .= ($bodyStyle !== '' ? '; ' : '') . '--sidebar-width: ' . $sidebarWidthCss;
 $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
 $bodyStyle .= '; --ww-page-fade: ' . max(0, min(2000, (int)($settings['page_fade_ms'] ?? 500))) . 'ms';
+$bodyStyle .= '; --ww-page-fade-delay: ' . max(0, min(1000, (int)($settings['page_fade_delay_ms'] ?? 0))) . 'ms';
 $bodyStyle .= '; --site-width: ' . $siteWidth . 'px';
 ?>
 <body class="<?= e($bodyClass) ?>" style="<?= e($bodyStyle) ?>">

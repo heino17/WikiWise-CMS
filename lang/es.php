@@ -62,6 +62,8 @@ return [
     'lightbox_loose_hint' => 'Abre las imágenes fuera de una galería — también una cuadrícula de imágenes pegada simplemente o capturas únicas — en la vista grande al hacer clic. Las imágenes con título (figcaption/alt) lo muestran como leyenda. Las imágenes individuales pueden excluirse con class="no-lightbox".',
     'page_fade_ms' => 'Desvanecer la página al cargar',
     'page_fade_hint' => 'Toda la vista aparece suavemente al cargar cada página; el tiempo hasta mostrarse por completo está en milisegundos (500 = medio segundo). 0 desactiva el efecto por completo. Con movimiento reducido la página aparece de inmediato.',
+    'page_fade_delay_ms' => 'Retrasar el fundido (espera previa)',
+    'page_fade_delay_hint' => 'La página permanece invisible al principio (blanca o negra según la paleta y claro/oscuro) y el fundido solo comienza tras esta espera en milisegundos (0–1000). Solo se aplica si “Desvanecer la página al cargar” es mayor que 0.',
     'to_top' => 'Volver arriba',
     'cookie_banner_enabled' => 'Activar banner de cookies',
     'cookie_banner_hint' => 'Aviso de cookies conforme a las directivas de la UE, RGPD y TTDSG.',

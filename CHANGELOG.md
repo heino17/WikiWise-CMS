@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.27] – 2026-12-28
+
+### Added
+
+- **Pre-delay for the page fade-in (setting)** — new field “Delay fade-in (pre-delay)” directly next to “Fade in page on load” under Settings → Appearance → Page & sidebar (`page_fade_delay_ms`, 0–1000 ms, default 0, also copied by demo settings). The page first stays invisible (background colour only — white or black depending on palette and light/dark) and the fade-in animation only starts after the waiting time: implemented in CSS with `animation-delay` + backwards fill via a `--ww-page-fade-delay` variable emitted by all seven site layouts (only meaningful when the fade duration is > 0; with reduced motion the page still appears immediately).
+
+
 ## [1.104.26] – 2026-12-28
 
 ### Fixed
