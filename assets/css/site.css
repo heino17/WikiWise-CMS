@@ -50,7 +50,7 @@ a:focus-visible { color: var(--accent-hover, #9a7209); }
     box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
     transform: translateY(-200%);
 }
-".skip-link:focus { transform: none; }
+.skip-link:focus { transform: none; }
 /* Im Druck hat der Sprunglink nichts zu suchen. Er liegt sonst nur per
    Transform ausserhalb des Bildes; Chromium druckt die verschobene Box
    trotzdem mit (Firefox nicht). Sicherer ist display:none im Druck. */

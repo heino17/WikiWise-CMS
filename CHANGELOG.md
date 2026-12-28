@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.24] – 2026-12-28
+
+### Fixed
+
+- **Skip link print fix actually applied** — the previous change (v1.104.23) accidentally left a stray double quote in front of `.skip-link:focus` in `site.css`, which made the browser drop that rule (and the following print rule). Removing the stray quote restores both the focus rule and `@media print { .skip-link { display: none !important; } }`, so Chromium no longer prints the “Skip to content” box. Verified with a Chromium print-to-PDF run.
+
+
 ## [1.104.23] – 2026-12-28
 
 ### Fixed
