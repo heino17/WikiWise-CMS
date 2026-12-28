@@ -1,6 +1,6 @@
 # Sicherheit
 
-Stand: 2026-12-05
+Stand: 2026-12-29
 
 ## TinyMCE 6.8.5
 
@@ -21,6 +21,9 @@ Sicherheitsfixes. Für die folgenden bekannten Lücken gibt es keinen offizielle
 | CVE-2026-47762 / GHSA-v98h-vmpc-fpqv | Stored XSS über gefälschte `mce:protected`-Kommentare; lokal gepatcht |
 | CVE-2024-29203 / GHSA-438c-3975-5x3f | Iframe-XSS; `sandbox_iframes` ist jetzt aktiv |
 | CVE-2024-29881 / GHSA-5359-pvf2-pw78 | Externe SVGs über `object`/`embed`; `convert_unsafe_embeds` ist jetzt aktiv |
+| GHSA-hr8p-3p6h-9fw3 (2026-12-03) | Stored XSS über Iframe-URLs mit eingebetteter `data:`-URI; lokal gepatcht (TINY-15344) |
+| GHSA-4pv6-c8h9-q8v6 (2026-12-03) | Media-Plugin umging `sandbox_iframes`/`convert_unsafe_embeds` (Video/Audio-Platzhalter); lokal gepatcht (TINY-15349) + serverseitig `sandbox` und Host-Allowlist |
+| GHSA-4fq4-f4jg-3vmx (2026-12-03) | `sandbox_iframes_exclusions`-Bypass (ab 7.0.0); die Option existiert in 6.8.5 nicht, Iframe-Hosts werden serverseitig geprüft |
 
 Zusätzlich enthält 6.8.5 eine veraltete DOMPurify-Version (3.1.7). Ein
 isolierter Austausch ist im kompilierten Bundle nicht praktikabel.
@@ -63,7 +66,8 @@ werden, wenn eine vertrauenswürdige Person bösartigen Inhalt einfügt. Das
 Media-Plugin bleibt für die Video-Unterstützung aktiv.
 
 Ein vollständiger Fix ist ein Upgrade auf eine gepflegte TinyMCE-Version
-(aktuell 8.11.1). Ab TinyMCE 7 steht die Community-Version unter GPL-2.0-or-later
+(aktuell 8.12.0, Stand 2026-12-29; die Dezember-Meldungen sind in
+8.11.1 behoben). Ab TinyMCE 7 steht die Community-Version unter GPL-2.0-or-later
 oder einer kommerziellen Lizenz; 6.8.5 ist noch MIT-lizenziert. Das Upgrade
 wurde deshalb bewusst nicht vorgenommen, zumal es API- und
 Konfigurationsänderungen erfordern würde.

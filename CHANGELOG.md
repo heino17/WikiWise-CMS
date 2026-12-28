@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.42] – 2026-12-29
+
+### Security
+
+- **TinyMCE December security advisories assessed and documented** — upstream TinyMCE 8.11.1 (2026-12-03) fixes stored XSS via an embedded `data:` URI in iframe URLs (GHSA-hr8p-3p6h-9fw3) and a media-plugin bypass of `sandbox_iframes`/`convert_unsafe_embeds` (GHSA-4pv6-c8h9-q8v6); both were already mitigated locally (PATCHES.md #4/#5) plus server-side. The `sandbox_iframes_exclusions` bypass (GHSA-4fq4-f4jg-3vmx) needs ≥7.0.0 and does not apply (option absent in 6.8.5; hosts checked server-side). `SECURITY.md` updated; no code change required.
+
+
 ## [1.104.41] – 2026-12-29
 
 ### Changed
