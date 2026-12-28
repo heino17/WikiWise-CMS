@@ -546,6 +546,11 @@
                 try { plain = decodeText(node.getAttribute('data-ww-cipher') || ''); } catch (e) { plain = ''; }
                 node.innerHTML = plain ? emailize(plain) : escapeHtml(labels.text || '');
                 node.removeAttribute('data-ww-editing');
+                // Als nicht-editierbaren Block behandeln: Einfachklick
+                // markiert die ganze Karte, und sie laesst sich greifen
+                // und an eine andere Stelle ziehen (wie ein Bild).
+                // Editieren geht per Doppelklick (s.u.).
+                node.setAttribute('contenteditable', 'false');
             };
             // Zeilen aus dem sichtbaren Karten-HTML holen: <br> und </p> sind
             // Zeilenumbrueche. innerText ist in einem losen (nicht im Dokument
@@ -616,7 +621,7 @@
                 if (!cloakEditing) return;
                 const node = cloakEditing;
                 cloakEditing = null;
-                node.removeAttribute('contenteditable');
+                node.setAttribute('contenteditable', 'false');
                 node.removeAttribute('data-ww-editing');
                 renderCloak(node);
                 editor.nodeChanged();
@@ -639,6 +644,16 @@
                 editor.focus();
                 try { editor.getBody().focus(); } catch (e) {}
             };
+            // Greif-Modus: Die Karte faehrt in der Auswahl als ein Block und
+            // laesst sich an eine andere Stelle ziehen (wie ein Bild).
+            // TinyMCE setzt beim Klick in eine contenteditable=false-Karte
+            // sonst keinen brauchbaren Anker - darum die Karte selbst
+            // waehlen, sobald der Maus-Klick in ihr landet (mousedown).
+            editor.on('mousedown', function (ev) {
+                const node = ev && ev.target ? editor.dom.getParent(ev.target, CLOAK_SEL) : null;
+                if (!node || node === cloakEditing) return;
+                editor.selection.select(node, true);
+            });
             editor.on('click', function (ev) {
                 const node = ev && ev.target ? editor.dom.getParent(ev.target, CLOAK_SEL) : null;
                 if (!node) return;
