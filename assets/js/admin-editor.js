@@ -248,6 +248,9 @@
         convert_urls: false,
         images_upload_handler: uploadHandler,
         font_family_formats: cfg.fontFamilyFormats || '',
+        // Cloak-Karten: Cipher + verschluesselte Link-Ziele duerfen beim
+        // Serialisieren nicht wegfallen (TinyMCE-Schema filtert sonst).
+        extended_valid_elements: 'div[data-ww-cipher|data-ww-links|class]',
         font_size_formats: cfg.fontSizeFormats || ''
     };
 
@@ -607,7 +610,9 @@
                 const cloakLinks = cloakLinksFromNode(node);
                 if (cloakLinks.length) {
                     node.setAttribute('data-ww-links', cloakLinks.map(encodeText).join('\n'));
-                } else {
+                } else if (shown && shown !== plain.trim()) {
+                    // Text geaendert, aber keine sichtbaren <a> mehr: alte
+                    // Ziele fallen weg (Karte neu aufgebaut).
                     node.removeAttribute('data-ww-links');
                 }
                 // Sichtbare Karten-Beschriftung komplett entfernen: Gespeichert
@@ -627,6 +632,16 @@
                 const tmp = document.createElement('div');
                 tmp.innerHTML = ev.content;
                 tmp.querySelectorAll(CLOAK_SEL).forEach(syncCloakFromDom);
+                // Sicherheitsnetz: TinyMCE kann data-ww-links beim
+                // Serialisieren abstreifen - aus dem Live-DOM (gleiche
+                // Reihenfolge) zurueckholen, was noch fehlt.
+                const domCards = editor.getBody().querySelectorAll(CLOAK_SEL);
+                tmp.querySelectorAll(CLOAK_SEL).forEach(function (node, i) {
+                    const dom = domCards[i];
+                    if (dom && !node.getAttribute('data-ww-links') && dom.getAttribute('data-ww-links')) {
+                        node.setAttribute('data-ww-links', dom.getAttribute('data-ww-links'));
+                    }
+                });
                 ev.content = tmp.innerHTML;
             });
             const insertCloaked = function () {
@@ -638,10 +653,13 @@
                 // Links (ggf. neues Fenster) wieder auftauchen.
                 let linksAttr = '';
                 try {
-                    const selHtml = editor.selection.getContent({ format: 'html' }) || '';
-                    const tmp = document.createElement('div');
-                    tmp.innerHTML = selHtml;
-                    const found = cloakLinksFromNode(tmp);
+                    // Links direkt aus dem (geklonten) Auswahl-DOM lesen:
+                    // getContent('html') kann <a> beim Kopieren verlieren.
+                    const rng = editor.selection.getRng();
+                    const frag = rng ? rng.cloneContents() : null;
+                    const holder = document.createElement('div');
+                    if (frag) holder.appendChild(frag);
+                    const found = cloakLinksFromNode(holder);
                     if (found.length) linksAttr = ' data-ww-links="' + found.map(encodeText).join('\n') + '"';
                 } catch (e) { linksAttr = ''; }
                 const draft = 'wwcloak' + Math.random().toString(36).slice(2, 9);
