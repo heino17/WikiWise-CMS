@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.26] – 2026-12-28
+
+### Fixed
+
+- **Table first column no longer breaks simple words** — the previous fix (v1.104.25) only protected `<code>` cells; plain one-word first-column cells such as “Admin”/“Editor” in the roles table were still split mid-word by `overflow-wrap: anywhere`. The first column of article tables now uses normal wrapping (breaks only at spaces, column sized to the longest word), while `<code>` in that column stays on one line; long prose in the remaining columns still wraps anywhere.
+
+
 ## [1.104.25] – 2026-12-28
 
 ### Fixed
