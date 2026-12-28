@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.39] – 2026-12-28
+
+### Fixed
+
+- **Cloak-card links are visible in the editor** — web addresses inside a cloaked block are now linked (new window) in the editor card as well, not only after reveal in the browser; links inside the card are always shown in the link color underlined, like the mailto address.
+
+
+
 ## [1.104.38] – 2026-12-28
 
 ### Added

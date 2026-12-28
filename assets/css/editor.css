@@ -140,6 +140,11 @@ body.dark-mode .ww-note-warning {
 .ww-cloak[contenteditable="false"] {
     cursor: grab;
 }
+.ww-cloak a {
+    color: var(--link-color, #1a5fb4);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
 .ww-cloak[contenteditable="false"]:active {
     cursor: grabbing;
 }

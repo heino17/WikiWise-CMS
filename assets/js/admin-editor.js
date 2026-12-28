@@ -537,11 +537,18 @@
                 }
                 return new TextDecoder().decode(bytes);
             };
+            // Wie im Frontend: E-Mails als mailto, Webadressen als Links
+            // in einem neuen Fenster - im Editor sichtbar verlinkt.
             const emailize = function (plain) {
                 const esc = escapeHtml(plain).replace(/\n/g, '<br>');
-                return esc.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, function (addr) {
-                    return '<a href="mailto:' + escapeHtml(addr) + '">' + escapeHtml(addr) + '</a>';
-                });
+                return esc
+                    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, function (addr) {
+                        return '<a href="mailto:' + escapeHtml(addr) + '">' + escapeHtml(addr) + '</a>';
+                    })
+                    .replace(/\bhttps?:\/\/[^\s<>"']+|\bwww\.[^\s<>"']+/gi, function (addr) {
+                        const href = /^www\./i.test(addr) ? 'https://' + addr : addr;
+                        return '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(addr) + '</a>';
+                    });
             };
             const renderCloak = function (node) {
                 if (!node || !node.getAttribute) return;
