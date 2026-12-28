@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.17
+- **Version:** 1.104.18
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -530,7 +530,7 @@ A “Skip to content” link is the first tab stop; details under [Accessibility
 ### Image gallery
 - **Grid:** all images the same size (4:3, centre-cropped), click opens the large view. The images sit on a soft shadow and lift slightly on hover (mouse/stylus) or keyboard focus; on dark backgrounds a fine light edge provides separation. In print the shadow is omitted.
 - **Slideshow:** one image per area, swipeable sideways. The photo gets the same shadow as in the grid, but as a drop shadow at the real photo edge – the frame is fixed, the image fits inside it, so the shadow always sits directly on the image for portrait, landscape and flat formats. It is kept short and quiet and wraps the photo on all four sides, even at full width. With JavaScript additionally arrows, dots and – if set – auto-advance; it pauses on hover, keyboard focus and after manual navigation.
-- **Large view:** dark dialog with counter, caption, arrows and close. ←/→ navigate, Escape closes, focus returns to the clicked image. **Swiping** also switches: drag the image left (next) or right (previous) with finger, mouse or stylus. A short flick suffices, the image follows the pointer slightly; at the first and last image there is only a short give. Vertical scrolling remains untouched, and a swipe does not close the view.
+- **Large view:** dark dialog with counter, caption, arrows and close — it fades in and out softly (with the gallery magnifier cursor `zoom-in` on the images); with reduced motion it is instant as before. ←/→ navigate, Escape closes, focus returns to the clicked image. **Swiping** also switches: drag the image left (next) or right (previous) with finger, mouse or stylus. A short flick suffices, the image follows the pointer slightly; at the first and last image there is only a short give. Vertical scrolling remains untouched, and a swipe does not close the view.
 - **Without JavaScript** both remain usable: the grid shows all images, the slideshow can be scrolled, a click opens the image file directly. With `prefers-reduced-motion` no auto-advance starts.
 - **Loose images:** Images outside a gallery (simply inserted screenshots or a hand-pasted image grid, e.g. in a table) also open the large view on click — neighbouring loose images can be browsed in it, a single image opens without arrows. Toggle **“Open loose images large”** under Settings → Appearance → Page & sidebar (default on); an individual image can be excluded with `class="no-lightbox"`. Caption from `figcaption`, otherwise `alt`.
 - The gallery brings its own CSS and a small script (`assets/css/site.css`, `assets/js/gallery.js`); themes do not need to add anything. The shadow can be replaced via the variables `--ww-gallery-shadow` (grid) and `--ww-gallery-drop` (slideshow) or disabled with `none`.

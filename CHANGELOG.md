@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.18] – 2026-12-28
+
+### Changed
+
+- **Lightbox fades in and out softly, magnifier cursor on gallery images** — opening/closing the large view (Gallery and loose images share it) now fades dialog + backdrop (`is-opening`/`is-closing` classes in `gallery.js`, `.22s` ease-out opacity in `site.css`): the `×`/backdrop click and the Escape key first fade out (200 ms), then the native `dialog.close()` runs; with `prefers-reduced-motion` everything stays instant as before. Gallery images also get the `zoom-in` magnifier cursor like loose images (`.ww-gallery a.ww-gallery-open img`), so clickable images read consistently.
+
+
 ## [1.104.17] – 2026-12-28
 
 ### Added

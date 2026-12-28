@@ -695,10 +695,11 @@ body.dark-mode .ww-gallery {
 .ww-gallery a.ww-gallery-open { display: block; border-radius: 8px; }
 .ww-gallery a.ww-gallery-open:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
 
-/* Lose Bilder ausserhalb einer Galerie: klickbar fuer die grosse Ansicht.
-   Nur Markierung (Luupen-Zeiger + Fokus-Ring); das Bild selbst bleibt
-   unveraendert. Ausnehmen mit class="no-lightbox" am Bild. */
+/* Bilder, die die grosse Ansicht oeffnen (Galerie + lose Bilder):
+   Luupen-Zeiger. Lose Bilder sind ausserdem per Tastatur erreichbar.
+   Ausnehmen eines losen Bildes mit class="no-lightbox" am Bild. */
 .ww-loose-open { cursor: zoom-in; }
+.ww-gallery a.ww-gallery-open img { cursor: zoom-in; }
 .ww-loose-open:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; border-radius: 6px; }
 /* Grosse Ansicht (Lightbox) */
 /* Bewusst dunkel und unabhaengig vom Theme: Bilder wirken auf dunklem Grund
@@ -716,6 +717,27 @@ body.dark-mode .ww-gallery {
     overflow: hidden;
 }
 .ww-lightbox::backdrop { background: rgba(0, 0, 0, .82); }
+/* Weiches Oeffnen/Schliessen: Der Dialog blendet mit dem Hintergrund
+   ein bzw. aus. Die Klassen setzt gallery.js (is-opening/is-closing);
+   bei reduzierter Bewegung bleibt alles sofort, wie frueher. */
+.ww-lightbox { transition: opacity .22s ease-out; }
+.ww-lightbox::backdrop { transition: opacity .22s ease-out; }
+.ww-lightbox.is-opening { animation: ww-lightbox-in .24s ease-out; }
+.ww-lightbox.is-opening::backdrop { animation: ww-lightbox-in .24s ease-out; }
+.ww-lightbox.is-closing { opacity: 0; }
+.ww-lightbox.is-closing::backdrop { opacity: 0; }
+@keyframes ww-lightbox-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ww-lightbox,
+    .ww-lightbox::backdrop,
+    .ww-lightbox.is-opening,
+    .ww-lightbox.is-opening::backdrop { transition: none !important; animation: none !important; }
+    .ww-lightbox.is-closing,
+    .ww-lightbox.is-closing::backdrop { opacity: 1 !important; }
+}
 .ww-lightbox-inner {
     display: flex;
     flex-direction: column;

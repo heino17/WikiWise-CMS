@@ -121,6 +121,29 @@
             next.disabled = state.index === total - 1;
         }
 
+        // Weiches Oeffnen/Schliessen: Beim Schliessen erst kurz ausblenden
+        // (CSS-Klasse is-closing), dann das native dialog.close() ausloesen.
+        // Bei reduzierter Bewegung oder ohne Transition sofort schliessen.
+        var closeTimer = null;
+        function requestClose() {
+            if (!dialog.open) return;
+            if (reduceMotion()) { dialog.close(); return; }
+            if (dialog.classList.contains('is-closing')) return;
+            dialog.classList.add('is-closing');
+            closeTimer = window.setTimeout(function () {
+                closeTimer = null;
+                dialog.classList.remove('is-closing');
+                if (dialog.open) dialog.close();
+            }, 200);
+        }
+        dialog.addEventListener('cancel', function (event) {
+            // Esc: weich schliessen statt sofort (natives cancel abfangen).
+            if (dialog.open && !reduceMotion()) {
+                event.preventDefault();
+                requestClose();
+            }
+        });
+
         dialog.addEventListener('click', function (event) {
             // Direkt nach einem Wisch nicht als Klick auf den Hintergrund
             // deuten – sonst schliesst die Ansicht beim Loslassen.
@@ -128,10 +151,10 @@
                 return;
             }
             if (event.target === dialog) {
-                dialog.close();
+                requestClose();
             }
             if (event.target.closest('[data-lb-close]')) {
-                dialog.close();
+                requestClose();
             }
             if (event.target.closest('[data-lb-prev]')) {
                 transitionTo(state.index - 1, -1);
@@ -356,6 +379,8 @@
         });
 
         dialog.addEventListener('close', function () {
+            if (closeTimer) { window.clearTimeout(closeTimer); closeTimer = null; }
+            dialog.classList.remove('is-closing');
             image.removeAttribute('src');
             clearImageStyle();
             dialog.classList.remove('is-dragging');
@@ -372,9 +397,17 @@
             open: function (figures, index, opener) {
                 state.items = figures;
                 state.opener = opener || null;
+                if (closeTimer) { window.clearTimeout(closeTimer); closeTimer = null; }
+                dialog.classList.remove('is-closing');
                 show(index);
-                if (typeof dialog.showModal === 'function') {
+                if (typeof dialog.showModal === 'function' && !dialog.open) {
                     dialog.showModal();
+                    if (!reduceMotion()) {
+                        dialog.classList.remove('is-opening');
+                        void dialog.offsetWidth;
+                        dialog.classList.add('is-opening');
+                        window.setTimeout(function () { dialog.classList.remove('is-opening'); }, 260);
+                    }
                 }
             }
         };
