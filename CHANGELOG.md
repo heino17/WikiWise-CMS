@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.25] – 2026-12-28
+
+### Fixed
+
+- **Table first-column code no longer breaks mid-word** — in article tables (e.g. the imported README theme table on `/cms-readme`) short one-word cells such as `editorial`/`portfolio` were wrapped inside the word because `overflow-wrap: anywhere` was meant for long prose. `<code>` in the first column now keeps `white-space: nowrap` (and normal wrapping), so the browser widens that column instead; the second column still wraps normally. Mobile table scrolling behaviour is unchanged.
+
+
 ## [1.104.24] – 2026-12-28
 
 ### Fixed

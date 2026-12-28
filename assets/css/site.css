@@ -1193,6 +1193,9 @@ body.no-sidebar .site-footer { margin-left: 0; }
 .page-content pre code { overflow-wrap: normal; word-break: normal; }
 .page-content :not(pre) > code { overflow-wrap: anywhere; }
 .page-content table { width: 100%; max-width: 100%; border-collapse: collapse; border: 1px solid var(--border-color, #e0d8c8); margin: .75rem 0; }
+/* Automatische Spaltenverteilung darf kurze Ein-Wort-Zellen (z. B. Theme-Namen in <code>) nicht mitten im Wort umbrechen. */
+.page-content table { table-layout: auto; }
+.page-content td:first-child code, .page-content th:first-child code { overflow-wrap: normal; word-break: normal; white-space: nowrap; }
 .page-content th, .page-content td { border: 1px solid var(--border-color, #e0d8c8); padding: .4rem .6rem; overflow-wrap: anywhere; word-break: break-word; }
 .page-content th { background: var(--table-header-bg, var(--bg-hover, #f0ebe0)); text-align: left; }
 @media (max-width: 720px) {
