@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.31] – 2026-12-28
+
+### Added
+
+- **Remembered page-editor height** — the TinyMCE editor on the page form (`/admin/pages/new` and edit, same form) now remembers its dragged height in the browser (`localStorage` key `ww-page-editor-height`, min 120 px), like the Theme Workshop editor: the next page form starts at that height. Height only, never the width; fullscreen size is ignored. The “Content” field label/textarea also gets a `scroll-margin-top` aligned to the pinned `.page-form-actions.is-sticky` bar, so jumping to/focusing it never slides underneath the sticky bar.
+
+
 ## [1.104.30] – 2026-12-28
 
 ### Added

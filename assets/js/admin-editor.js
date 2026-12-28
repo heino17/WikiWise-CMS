@@ -209,6 +209,19 @@
         }
     }
 
+    // Wie in der Theme-Werkstatt: Die einmal gezogene Editor-Hoehe bleibt im
+    // Browser gespeichert (localStorage) und wird beim naechsten Seitenformular
+    // (/admin/pages/new wie beim Bearbeiten) wiederhergestellt. Nur die Hoehe,
+    // nie die Breite - die bleibt immer volle Breite.
+    const HEIGHT_KEY = 'ww-page-editor-height';
+    let rememberedHeight = null;
+    try {
+        const savedH = parseInt(window.localStorage.getItem(HEIGHT_KEY) || '', 10);
+        if (savedH >= 120 && savedH <= 8192) {
+            rememberedHeight = savedH;
+        }
+    } catch (e) {}
+
     const init = {
         selector: cfg.selector,
         base_url: cfg.baseUrl || 'assets/tinymce',
@@ -219,7 +232,7 @@
         content_css: cfg.contentCss || [],
         body_class: cfg.bodyClass || '',
         content_style: cfg.contentStyle || '',
-        height: cfg.height || 600,
+        height: rememberedHeight || cfg.height || 600,
         menubar: true,
         plugins: plugins.join(' '),
         toolbar: toolbar,
@@ -479,6 +492,53 @@
             });
         });
     }
+
+    // Jede echte Hoehenaenderung (Ziehen am Editor-Rand) sofort merken, wie in
+    // der Theme-Werkstatt. Das erste ResizeObserver-Ereignis nach dem
+    // Wiederherstellen wird uebersprungen, damit der gespeicherte Wert nicht
+    // durch die Anfangs-Groesse von TinyMCE ueberschrieben wird. Der Vollbild-
+    // modus (tox-fullscreen) zaehlt nicht als gewuenschte Hoehe.
+    setupHooks.push(function (editor) {
+        let skipNext = rememberedHeight !== null;
+        function currentHeight() {
+            const box = editor.getContainer();
+            if (!box || box.classList.contains('tox-fullscreen')) {
+                return 0;
+            }
+            return box.offsetHeight || 0;
+        }
+        function saveHeight() {
+            const h = currentHeight();
+            if (h >= 120) {
+                try { window.localStorage.setItem(HEIGHT_KEY, String(Math.round(h))); } catch (e) {}
+            }
+        }
+        // TinyMCE meldet sein Ziehen selbst (ResizeEditor), und das Loslassen
+        // der Maus/des Fingers beendet jeden Zug am unteren Rand - beides
+        // loest das Speichern unabhaengig vom ResizeObserver aus.
+        editor.on('ResizeEditor', saveHeight);
+        document.addEventListener('mouseup', saveHeight, true);
+        document.addEventListener('touchend', saveHeight, true);
+        editor.on('init', function () {
+            const box = editor.getContainer();
+            if (!box) return;
+            const start = function () {
+                if (typeof ResizeObserver !== 'undefined') {
+                    const observer = new ResizeObserver(function () {
+                        if (skipNext) { skipNext = false; return; }
+                        saveHeight();
+                    });
+                    observer.observe(box);
+                }
+            };
+            if (window.requestAnimationFrame) {
+                window.requestAnimationFrame(start);
+            } else {
+                start();
+            }
+        });
+        window.addEventListener('beforeunload', saveHeight);
+    });
 
     if (setupHooks.length > 0) {
         init.setup = function (editor) {

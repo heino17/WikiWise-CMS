@@ -1124,6 +1124,10 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     box-shadow: 0 4px 14px var(--shadow-color, rgba(0, 0, 0, .09));
 }
 .page-form-actions.tb-hidden-bar { display: none !important; }
+/* Anker am Feld "Inhalt": Beim Anspringen/Fokussieren bleibt das Label unter
+   der fixierten Aktionsleiste sichtbar (Leiste: oben .5rem + eigene Hoehe). */
+.page-content-field { scroll-margin-top: 4.75rem; }
+.page-content-field textarea { scroll-margin-top: 4.75rem; }
 .page-actions-pin {
     display: inline-flex;
     align-items: center;
