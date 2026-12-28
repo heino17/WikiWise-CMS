@@ -71,6 +71,8 @@ Calle Ejemplo 1
 Correo: ',
     'address_cloak_email_hint' => 'Si la selección contiene una dirección de correo, se inserta como enlace mailto.',
     'address_cloak_no_js' => 'Active JavaScript para ver esta dirección o use nuestro formulario de contacto.',
+    'address_cloak_edit_title' => 'Editar tarjeta protegida',
+    'address_cloak_edit_text' => 'Edite el texto como se muestra en la tarjeta. El bloque se vuelve a cifrar al guardar.',
     'page_fade_ms' => 'Desvanecer la página al cargar',
     'page_fade_hint' => 'Toda la vista aparece suavemente al cargar cada página; el tiempo hasta mostrarse por completo está en milisegundos (500 = medio segundo). 0 desactiva el efecto por completo. Con movimiento reducido la página aparece de inmediato.',
     'page_fade_delay_ms' => 'Retrasar el fundido (espera previa)',

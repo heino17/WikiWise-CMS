@@ -71,6 +71,8 @@ return [
 电子邮件：',
     'address_cloak_email_hint' => '如果所选内容包含电子邮件地址，它会被插入为可点击的 mailto 链接。',
     'address_cloak_no_js' => '请启用 JavaScript 查看此地址，或使用我们的联系表单。',
+    'address_cloak_edit_title' => '编辑保护卡片',
+    'address_cloak_edit_text' => '按卡片所示编辑文本。保存时该块会重新加密。',
     'page_fade_ms' => '页面加载时淡入',
     'page_fade_hint' => '每次加载页面时，整个视图都会柔和淡入；完全显示所需时间以毫秒为单位（500 = 半秒）。0 完全关闭该效果。减少动态效果时，页面会立即显示。',
     'page_fade_delay_ms' => '淡入延迟（预延迟）',

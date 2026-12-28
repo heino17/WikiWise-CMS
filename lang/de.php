@@ -71,6 +71,8 @@ Musterstraße 1
 E-Mail: ',
     'address_cloak_email_hint' => 'Wenn die Auswahl eine E-Mail enthält, wird sie als klickbarer mailto-Link eingesetzt.',
     'address_cloak_no_js' => 'Bitte aktivieren Sie JavaScript, um diese Adresse zu sehen, oder nutzen Sie unser Kontaktformular.',
+    'address_cloak_edit_title' => 'Cloak-Karte bearbeiten',
+    'address_cloak_edit_text' => 'Text wie in der Karte bearbeiten. Beim Speichern wird der Block neu verschlüsselt.',
     'page_fade_ms' => 'Seite beim Laden einblenden',
     'page_fade_hint' => 'Die komplette Ansicht blendet bei jedem Seitenladen weich ein; die Dauer bis zur vollen Darstellung steht in Millisekunden (500 = eine halbe Sekunde). 0 schaltet den Effekt ganz aus. Bei reduzierter Bewegung erscheint die Seite sofort.',
     'page_fade_delay_ms' => 'Einblendung verzögern',

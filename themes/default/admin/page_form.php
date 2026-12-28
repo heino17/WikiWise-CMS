@@ -250,6 +250,8 @@ $defaultEditorConfig = [
         'text' => t('address_cloak_text'),
         'emailHint' => t('address_cloak_email_hint'),
         'noJs' => t('address_cloak_no_js'),
+        'editTitle' => t('address_cloak_edit_title'),
+        'editText' => t('address_cloak_edit_text'),
     ],
     'noteLabels' => [
         'title' => t('note_title'),

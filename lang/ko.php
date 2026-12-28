@@ -71,6 +71,8 @@ return [
 이메일: ',
     'address_cloak_email_hint' => '선택 영역에 이메일이 있으면 클릭 가능한 mailto 링크로 삽입됩니다.',
     'address_cloak_no_js' => '이 주소를 보려면 JavaScript를 활성화하거나 문의 양식을 이용하세요.',
+    'address_cloak_edit_title' => '클로크 카드 편집',
+    'address_cloak_edit_text' => '카드에 표시된 대로 텍스트를 수정하세요. 저장할 때 블록이 다시 암호화됩니다.',
     'page_fade_ms' => '페이지 불러올 때 페이드 인',
     'page_fade_hint' => '모든 화면이 페이지가 불러올 때마다 부드럽게 페이드 인됩니다. 완전히 표시될 때까지의 시간은 밀리초 단위입니다(500 = 0.5초). 0으로 설정하면 효과를 완전히 끕니다. 동작 줄이기 설정에서는 페이지가 즉시 나타납니다.',
     'page_fade_delay_ms' => '페이드 인 지연 (프리 딜레이)',

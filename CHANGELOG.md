@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.37] – 2026-12-28
+
+### Added
+
+- **Editable cloak cards in the editor** — double-click (or double-tap) a cloaked address card to edit its text in place: the card becomes editable with a solid outline, every keystroke re-encrypts the cipher, and clicking elsewhere or pressing Esc closes it again. Single-click still selects the whole card (delete with Del keeps working), and the save path still stores only the cipher.
+
+
+
 ## [1.104.36] – 2026-12-28
 
 ### Fixed

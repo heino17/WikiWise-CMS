@@ -545,6 +545,7 @@
                 let plain = '';
                 try { plain = decodeText(node.getAttribute('data-ww-cipher') || ''); } catch (e) { plain = ''; }
                 node.innerHTML = plain ? emailize(plain) : escapeHtml(labels.text || '');
+                node.removeAttribute('data-ww-editing');
             };
             // Zeilen aus dem sichtbaren Karten-HTML holen: <br> und </p> sind
             // Zeilenumbrueche. innerText ist in einem losen (nicht im Dokument
@@ -572,6 +573,7 @@
                 // im Quelltext stehen (Fehler im Testobjekt v1.104.35).
                 while (node.firstChild) node.removeChild(node.firstChild);
                 node.removeAttribute('contenteditable');
+                node.removeAttribute('data-ww-editing');
             };
             // Beim Laden: Karten-Inhalt aus dem Cipher aufbauen.
             editor.on('init SetContent', function () {
@@ -605,12 +607,59 @@
                 tooltip: (labels.title || 'Adressblock schützen') + (labels.emailHint ? ' — ' + labels.emailHint : ''),
                 onAction: insertCloaked
             });
-            // Klick in die Karte: Inhalt markieren und tippen laesst ihn aendern
-            // (die Karte selbst bleibt als Block stehen).
+            // Klick in die Karte: ganze Karte markieren (loeschen mit Entf
+            // bleibt moeglich). Doppelklick/Doppel-Tap: Karte im Editor
+            // aufklappen - Inhalt normal bearbeitbar, woanders klicken
+            // klappt sie wieder zu (und verschluesselt den neuen Text).
+            let cloakEditing = null;
+            const closeCloakEdit = function () {
+                if (!cloakEditing) return;
+                const node = cloakEditing;
+                cloakEditing = null;
+                node.removeAttribute('contenteditable');
+                node.removeAttribute('data-ww-editing');
+                renderCloak(node);
+                editor.nodeChanged();
+            };
+            const openCloakEdit = function (node) {
+                if (!node || node === cloakEditing) return;
+                closeCloakEdit();
+                cloakEditing = node;
+                node.setAttribute('contenteditable', 'true');
+                node.setAttribute('data-ww-editing', '1');
+                editor.selection.select(node, true);
+                editor.nodeChanged();
+                editor.focus();
+            };
             editor.on('click', function (ev) {
                 const node = ev && ev.target ? editor.dom.getParent(ev.target, CLOAK_SEL) : null;
                 if (!node) return;
+                if (node === cloakEditing) return;
                 editor.selection.select(node, true);
+            });
+            editor.on('dblclick', function (ev) {
+                const node = ev && ev.target ? editor.dom.getParent(ev.target, CLOAK_SEL) : null;
+                if (!node) return;
+                openCloakEdit(node);
+            });
+            editor.on('mousedown', function (ev) {
+                if (!cloakEditing) return;
+                const node = ev && ev.target ? editor.dom.getParent(ev.target, CLOAK_SEL) : null;
+                if (node !== cloakEditing) closeCloakEdit();
+            });
+            // Tippen im Bearbeitungsmodus loest den Cipher sofort neu aus,
+            // damit die Karte nie mit altem Cipher und neuem Text dasteht.
+            editor.on('keyup', function () {
+                if (!cloakEditing) return;
+                const shown = cloakTextFromNode(cloakEditing);
+                if (shown) {
+                    cloakEditing.setAttribute('data-ww-cipher', encodeText(shown));
+                }
+            });
+            // Escape beendet das Bearbeiten, ohne die Karte aufzuklappen zu lassen.
+            editor.on('keydown', function (ev) {
+                if (!cloakEditing) return;
+                if (ev && ev.key === 'Escape') closeCloakEdit();
             });
         });
     }

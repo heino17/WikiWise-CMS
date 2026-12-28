@@ -71,6 +71,8 @@ Rue exemple 1
 E-mail : ',
     'address_cloak_email_hint' => 'Si la sélection contient un e-mail, il devient un lien mailto cliquable.',
     'address_cloak_no_js' => 'Veuillez activer JavaScript pour voir cette adresse, ou utilisez notre formulaire de contact.',
+    'address_cloak_edit_title' => 'Modifier la carte protégée',
+    'address_cloak_edit_text' => 'Modifiez le texte tel qu’il apparaît sur la carte. Le bloc est re-chiffré à l’enregistrement.',
     'page_fade_ms' => 'Afficher la page en fondu au chargement',
     'page_fade_hint' => 'Toute la vue apparaît en fondu à chaque chargement ; le délai jusqu’à l’affichage complet est en millisecondes (500 = une demi-seconde). 0 désactive entièrement l’effet. Avec un mouvement réduit, la page apparaît immédiatement.',
     'page_fade_delay_ms' => 'Reporter l’apparition (délai préalable)',

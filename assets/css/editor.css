@@ -137,6 +137,12 @@ body.dark-mode .ww-note-warning {
 }
 .ww-cloak > :first-child { margin-top: 0; }
 .ww-cloak > :last-child { margin-bottom: 0; }
+.ww-cloak[data-ww-editing] {
+    border-style: solid;
+    outline: 2px solid var(--link-color, #1a5fb4);
+    outline-offset: 2px;
+    cursor: text;
+}
 .ww-cloak-revealed {
     margin: 1.25rem 0;
     font-style: normal;

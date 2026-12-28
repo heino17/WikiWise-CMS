@@ -71,6 +71,8 @@ Sample Street 1
 Email: ',
     'address_cloak_email_hint' => 'If the selection contains an email address, it becomes a clickable mailto link.',
     'address_cloak_no_js' => 'Please enable JavaScript to see this address, or use our contact form.',
+    'address_cloak_edit_title' => 'Edit cloak card',
+    'address_cloak_edit_text' => 'Edit the text as shown on the card. The block is re-encrypted when you save.',
     'page_fade_ms' => 'Fade in page on load',
     'page_fade_hint' => 'The whole view fades in softly on every page load; the time until fully shown is in milliseconds (500 = half a second). 0 turns the effect off entirely. With reduced motion the page appears immediately.',
     'page_fade_delay_ms' => 'Delay fade-in',
