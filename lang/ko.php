@@ -62,6 +62,15 @@ return [
     'to_top_hint' => '페이지를 스크롤하면 오른쪽 아래에 둥근 화살표 버튼이 나타납니다. 테두리 링이 읽기 진행률을 표시하며 클릭하면 맨 위로 이동합니다.',
     'lightbox_loose_images' => '개별 이미지 크게 보기',
     'lightbox_loose_hint' => '갤러리 밖의 이미지(붙여넣은 이미지 격자나 단일 스크린샷 포함)도 클릭하면 크게 열립니다. 캡션(figcaption/alt)이 있는 이미지는 캡션으로 표시됩니다. class="no-lightbox"를 붙인 이미지는 제외할 수 있습니다.',
+    'address_cloak_enabled' => '주소 블록 보호(클로킹)',
+    'address_cloak_hint' => '페이지 편집기에서 표시한 주소 블록은 암호화된 데이터 블록으로 저장됩니다. 이름, 우편 주소, 이메일은 브라우저의 JavaScript로만 표시되고 소스에는 코드만 보입니다. JavaScript가 없으면 안내가 남습니다. 끄면 블록이 평문으로 다시 표시됩니다.',
+    'address_cloak_title' => '주소 블록 보호',
+    'address_cloak_text' => '이름
+예시 거리 1
+12345 예시시
+이메일: ',
+    'address_cloak_email_hint' => '선택 영역에 이메일이 있으면 클릭 가능한 mailto 링크로 삽입됩니다.',
+    'address_cloak_no_js' => '이 주소를 보려면 JavaScript를 활성화하거나 문의 양식을 이용하세요.',
     'page_fade_ms' => '페이지 불러올 때 페이드 인',
     'page_fade_hint' => '모든 화면이 페이지가 불러올 때마다 부드럽게 페이드 인됩니다. 완전히 표시될 때까지의 시간은 밀리초 단위입니다(500 = 0.5초). 0으로 설정하면 효과를 완전히 끕니다. 동작 줄이기 설정에서는 페이지가 즉시 나타납니다.',
     'page_fade_delay_ms' => '페이드 인 지연 (프리 딜레이)',

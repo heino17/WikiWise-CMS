@@ -62,6 +62,15 @@ return [
     'to_top_hint' => 'Muestra una flecha redonda abajo a la derecha al desplazarse. El anillo del borde indica el progreso de lectura; un clic vuelve al inicio.',
     'lightbox_loose_images' => 'Abrir imágenes sueltas en grande',
     'lightbox_loose_hint' => 'Abre las imágenes fuera de una galería — también una cuadrícula de imágenes pegada simplemente o capturas únicas — en la vista grande al hacer clic. Las imágenes con título (figcaption/alt) lo muestran como leyenda. Las imágenes individuales pueden excluirse con class="no-lightbox".',
+    'address_cloak_enabled' => 'Proteger bloques de dirección (cloaking)',
+    'address_cloak_hint' => 'Los bloques de dirección marcados en el editor se guardan como bloque de datos cifrado; el nombre, la dirección postal y el correo aparecen solo con JavaScript en el navegador: el código fuente muestra solo código. Sin JavaScript queda un aviso. Desactivarlo vuelve a mostrar los bloques en texto claro.',
+    'address_cloak_title' => 'Proteger bloque de dirección',
+    'address_cloak_text' => 'Su nombre
+Calle Ejemplo 1
+12345 Ciudad Ejemplo
+Correo: ',
+    'address_cloak_email_hint' => 'Si la selección contiene una dirección de correo, se inserta como enlace mailto.',
+    'address_cloak_no_js' => 'Active JavaScript para ver esta dirección o use nuestro formulario de contacto.',
     'page_fade_ms' => 'Desvanecer la página al cargar',
     'page_fade_hint' => 'Toda la vista aparece suavemente al cargar cada página; el tiempo hasta mostrarse por completo está en milisegundos (500 = medio segundo). 0 desactiva el efecto por completo. Con movimiento reducido la página aparece de inmediato.',
     'page_fade_delay_ms' => 'Retrasar el fundido (espera previa)',

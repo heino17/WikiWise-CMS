@@ -62,6 +62,15 @@ return [
     'to_top_hint' => '向下滚动页面后，右下角会出现圆形箭头按钮。外圈圆环显示阅读进度，点击即可回到页面顶部。',
     'lightbox_loose_images' => '大图查看散列图片',
     'lightbox_loose_hint' => '点击即可在大型视图中打开画廊之外的图片（包括简单粘贴的图片网格或单个截图）。带标题（figcaption/alt）的图片会显示标题。可使用 class="no-lightbox" 排除单个图片。',
+    'address_cloak_enabled' => '保护地址块（Cloaking）',
+    'address_cloak_hint' => '在页面编辑器中标记的地址块会以加密数据块保存；姓名、邮寄地址和电子邮件只通过浏览器中的 JavaScript 显示——源代码仅呈现代码。无 JavaScript 时会留下一条提示。关闭后块将重新以明文显示。',
+    'address_cloak_title' => '保护地址块',
+    'address_cloak_text' => '您的姓名
+示例街道 1
+12345 示例市
+电子邮件：',
+    'address_cloak_email_hint' => '如果所选内容包含电子邮件地址，它会被插入为可点击的 mailto 链接。',
+    'address_cloak_no_js' => '请启用 JavaScript 查看此地址，或使用我们的联系表单。',
     'page_fade_ms' => '页面加载时淡入',
     'page_fade_hint' => '每次加载页面时，整个视图都会柔和淡入；完全显示所需时间以毫秒为单位（500 = 半秒）。0 完全关闭该效果。减少动态效果时，页面会立即显示。',
     'page_fade_delay_ms' => '淡入延迟（预延迟）',

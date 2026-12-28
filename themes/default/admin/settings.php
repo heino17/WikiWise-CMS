@@ -183,6 +183,16 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 </label>
                 <label class="switch-label settings-toggle-row">
                     <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('address_cloak_enabled')) ?></span>
+                        <span class="hint"><?= e(t('address_cloak_hint')) ?></span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="address_cloak_enabled" id="address_cloak_enabled" value="1" <?= !isset($settings['address_cloak_enabled']) || !empty($settings['address_cloak_enabled']) ? 'checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
                         <span class="settings-toggle-name"><?= e(t('lightbox_loose_images')) ?></span>
                         <span class="hint"><?= e(t('lightbox_loose_hint')) ?></span>
                     </span>

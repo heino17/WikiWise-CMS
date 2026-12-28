@@ -62,6 +62,15 @@ return [
     'to_top_hint' => 'Affiche une flèche ronde en bas à droite dès que la page défile. L’anneau autour indique la progression de lecture ; un clic ramène en haut.',
     'lightbox_loose_images' => 'Ouvrir les images libres en grand',
     'lightbox_loose_hint' => 'Ouvre les images hors galerie — aussi une grille d’images simplement collée ou des captures uniques — dans la grande vue au clic. Les images avec légende (figcaption/alt) l’affichent. Les images individuelles peuvent être exclues avec class="no-lightbox".',
+    'address_cloak_enabled' => 'Protéger les blocs d’adresse (cloaking)',
+    'address_cloak_hint' => 'Les blocs d’adresse marqués dans l’éditeur sont enregistrés comme bloc de données chiffré ; nom, adresse postale et e-mail n’apparaissent que via JavaScript dans le navigateur – le code source ne montre que du code. Sans JavaScript, un avis reste affiché. Désactivez pour réafficher les blocs en clair.',
+    'address_cloak_title' => 'Protéger le bloc d’adresse',
+    'address_cloak_text' => 'Votre nom
+Rue exemple 1
+12345 Ville exemple
+E-mail : ',
+    'address_cloak_email_hint' => 'Si la sélection contient un e-mail, il devient un lien mailto cliquable.',
+    'address_cloak_no_js' => 'Veuillez activer JavaScript pour voir cette adresse, ou utilisez notre formulaire de contact.',
     'page_fade_ms' => 'Afficher la page en fondu au chargement',
     'page_fade_hint' => 'Toute la vue apparaît en fondu à chaque chargement ; le délai jusqu’à l’affichage complet est en millisecondes (500 = une demi-seconde). 0 désactive entièrement l’effet. Avec un mouvement réduit, la page apparaît immédiatement.',
     'page_fade_delay_ms' => 'Reporter l’apparition (délai préalable)',

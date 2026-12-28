@@ -201,6 +201,29 @@ function gallery_assets(): string
 }
 
 /**
+ * Adress-Cloaking fuer die Site-Layouts.
+ *
+ * Geschuetzte Adressbloecke stehen im Seiteninhalt als verschluesselter
+ * Datenblock (div.ww-cloak mit data-ww-cipher). Name, Anschrift und E-Mail
+ * werden erst zur Laufzeit per JavaScript eingesetzt; ohne JavaScript
+ * bleibt nur ein Hinweis stehen. Ist der Schalter aus, laedt dieses Skript
+ * nicht und die Bloecke bleiben (nur server-dekodiert) als Text sichtbar.
+ * Die No-JS-Notiz kommt aus dem Seitenkopf-JSON, wie bei der Galerie.
+ */
+function cloak_assets(): string
+{
+    $cloakSettings = function_exists('read_settings') ? read_settings() : [];
+    $cloakOn = !isset($cloakSettings['address_cloak_enabled'])
+        || !empty($cloakSettings['address_cloak_enabled']);
+    if (!$cloakOn) {
+        return '';
+    }
+    $json = json_encode(['noJs' => t('address_cloak_no_js')], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+    return '<script type="application/json" id="ww-cloak-i18n">' . ($json === false ? '{}' : $json) . '</script>' . "\n"
+        . '<script src="' . e(url('assets/js/address-cloak.js')) . '"></script>';
+}
+
+/**
  * Liegt diese Datei schon im Upload-Ordner?
  *
  * Beim wiederholten Einfuegen desselben Bibliotheksbildes laedt der Browser

@@ -207,6 +207,11 @@
                 return String(row).replace(/\btable\b/, 'table wwhint');
             });
         }
+        if (features.addressCloak) {
+            toolbar = toolbar.map(function (row) {
+                return String(row).replace(/\bwwhint\b/, 'wwhint wwcloak');
+            });
+        }
     }
 
     // Wie in der Theme-Werkstatt: Die einmal gezogene Editor-Hoehe bleibt im
@@ -489,6 +494,108 @@
                     }
                     callback(items);
                 }
+            });
+        });
+    }
+
+    // Adress-Cloaking: Markierten Text (oder einen Platzhalter) als
+    // verschluesselten Datenblock verpacken. Im Editor bleibt der Block als
+    // Karte sichtbar und editierbar-klickbar; gespeichert wird nur Cipher.
+    // Die Entschluesselung laeuft im Frontend (assets/js/address-cloak.js).
+    if (features.addressCloak) {
+        setupHooks.push(function (editor) {
+            const labels = cfg.cloakLabels || {};
+            const CLOAK_SEL = 'div.ww-cloak';
+            const escapeHtml = function (value) {
+                return String(value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            };
+            // XOR mit laufendem Schluessel + Base64 (UTF-8-sicher). Kein echtes
+            // Geheimnis - nur Schutz vor dem Roh-Quelltext der Seite.
+            const KEY = 'WikiWise-Address-Cloak-2026';
+            const encodeText = function (text) {
+                const bytes = new TextEncoder().encode(String(text));
+                const xored = new Uint8Array(bytes.length);
+                for (let i = 0; i < bytes.length; i++) {
+                    xored[i] = bytes[i] ^ KEY.charCodeAt(i % KEY.length);
+                }
+                let bin = '';
+                xored.forEach(function (b) { bin += String.fromCharCode(b); });
+                return btoa(bin).replace(/=+$/, '');
+            };
+            const decodeText = function (cipher) {
+                const bin = atob(String(cipher || '') + '='.repeat((4 - (String(cipher || '').length % 4)) % 4));
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) {
+                    bytes[i] = bin.charCodeAt(i) ^ KEY.charCodeAt(i % KEY.length);
+                }
+                return new TextDecoder().decode(bytes);
+            };
+            const emailize = function (plain) {
+                const esc = escapeHtml(plain).replace(/\n/g, '<br>');
+                return esc.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, function (addr) {
+                    return '<a href="mailto:' + escapeHtml(addr) + '">' + escapeHtml(addr) + '</a>';
+                });
+            };
+            const renderCloak = function (node) {
+                if (!node || !node.getAttribute) return;
+                let plain = '';
+                try { plain = decodeText(node.getAttribute('data-ww-cipher') || ''); } catch (e) { plain = ''; }
+                node.innerHTML = plain ? emailize(plain) : escapeHtml(labels.text || '');
+            };
+            const syncCloakFromDom = function (node) {
+                if (!node || !node.getAttribute) return;
+                const current = node.getAttribute('data-ww-cipher') || '';
+                let plain = '';
+                try { plain = current ? decodeText(current) : ''; } catch (e) { plain = ''; }
+                const shown = (node.innerText || '').replace(/\u00a0/g, ' ');
+                const trimmedShown = shown.trim();
+                const trimmedPlain = plain.trim();
+                if (trimmedShown !== trimmedPlain) {
+                    node.setAttribute('data-ww-cipher', encodeText(shown.replace(/\s+$/, '')));
+                }
+            };
+            // Beim Laden: Karten-Inhalt aus dem Cipher aufbauen.
+            editor.on('init SetContent', function () {
+                editor.getBody().querySelectorAll(CLOAK_SEL).forEach(renderCloak);
+            });
+            // Vor dem Speichern: was im Editor steht, wird zum Cipher.
+            editor.on('GetContent', function (ev) {
+                if (!ev || !ev.content) return;
+                const tmp = document.createElement('div');
+                tmp.innerHTML = ev.content;
+                tmp.querySelectorAll(CLOAK_SEL).forEach(syncCloakFromDom);
+                ev.content = tmp.innerHTML;
+            });
+            const insertCloaked = function () {
+                const sel = editor.selection.getContent({ format: 'text' }) || '';
+                const text = sel.trim() ? sel : String(labels.text || '');
+                const cipher = encodeText(text);
+                const draft = 'wwcloak' + Math.random().toString(36).slice(2, 9);
+                const html = '<div id="' + draft + '" class="ww-cloak" data-ww-cipher="' + cipher + '" contenteditable="false"><p>' + emailize(text) + '</p></div>';
+                editor.undoManager.transact(function () {
+                    editor.insertContent(html);
+                });
+                const inserted = editor.getBody().querySelector('[id="' + draft + '"]');
+                if (inserted) inserted.removeAttribute('id');
+                editor.nodeChanged();
+                editor.focus();
+            };
+            editor.ui.registry.addIcon('wwcloak', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"></circle></svg>');
+            editor.ui.registry.addButton('wwcloak', {
+                icon: 'wwcloak',
+                tooltip: (labels.title || 'Adressblock schützen') + (labels.emailHint ? ' — ' + labels.emailHint : ''),
+                onAction: insertCloaked
+            });
+            // Klick in die Karte: Inhalt markieren und tippen laesst ihn aendern
+            // (die Karte selbst bleibt als Block stehen).
+            editor.on('click', function (ev) {
+                const node = ev && ev.target ? editor.dom.getParent(ev.target, CLOAK_SEL) : null;
+                if (!node) return;
+                editor.selection.select(node, true);
             });
         });
     }

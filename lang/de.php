@@ -62,6 +62,15 @@ return [
     'to_top_hint' => 'Blendet unten rechts einen runden Pfeil ein, sobald die Seite gescrollt ist. Der Ring am Rand zeigt den Lesefortschritt; ein Klick springt an den Seitenanfang.',
     'lightbox_loose_images' => 'Lose Bilder groß ansehen',
     'lightbox_loose_hint' => 'Öffnet Bilder außerhalb einer Galerie — auch ein einfach eingefügtes Bilder-Gitter oder Einzelscreenshots — per Klick in der großen Ansicht. Bilder mit Überschrift (figcaption/alt) zeigen diese als Unterschrift. Einzelne Bilder lassen sich mit class="no-lightbox" ausnehmen.',
+    'address_cloak_enabled' => 'Adressblock schützen (Cloaking)',
+    'address_cloak_hint' => 'Im Seiten-Editor markierte Adressblöcke werden als verschlüsselter Datenblock gespeichert; Name, Anschrift und E-Mail erscheinen erst per JavaScript im Browser – der Quelltext zeigt nur Code. Ohne JavaScript bleibt ein Hinweis stehen. Ausschalten zeigt die Blöcke wieder als Klartext.',
+    'address_cloak_title' => 'Adressblock schützen',
+    'address_cloak_text' => 'Ihr Name
+Musterstraße 1
+12345 Musterstadt
+E-Mail: ',
+    'address_cloak_email_hint' => 'Wenn die Auswahl eine E-Mail enthält, wird sie als klickbarer mailto-Link eingesetzt.',
+    'address_cloak_no_js' => 'Bitte aktivieren Sie JavaScript, um diese Adresse zu sehen, oder nutzen Sie unser Kontaktformular.',
     'page_fade_ms' => 'Seite beim Laden einblenden',
     'page_fade_hint' => 'Die komplette Ansicht blendet bei jedem Seitenladen weich ein; die Dauer bis zur vollen Darstellung steht in Millisekunden (500 = eine halbe Sekunde). 0 schaltet den Effekt ganz aus. Bei reduzierter Bewegung erscheint die Seite sofort.',
     'page_fade_delay_ms' => 'Einblendung verzögern',

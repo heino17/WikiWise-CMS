@@ -895,6 +895,38 @@ body.dark-mode .ww-note-warning {
     --ww-note-bg: rgba(224, 177, 112, .15);
 }
 
+/* Geschuetzter Adressblock (Adress-Cloaking). Im Frontend ersetzt das
+   Skript die Karte durch eine <address>; im Editor bleibt die Karte als
+   sichtbarer, klickbarer Block stehen. */
+.ww-cloak {
+    margin: 1.25rem 0;
+    padding: .8rem 1rem;
+    border: 1px dashed var(--border-color, #c8bfb0);
+    border-radius: 8px;
+    background: var(--bg-secondary, #fff);
+}
+.ww-cloak::before {
+    content: "🔒";
+    display: block;
+    font-size: .8rem;
+    margin-bottom: .35rem;
+}
+.ww-cloak > :first-child { margin-top: 0; }
+.ww-cloak > :last-child { margin-bottom: 0; }
+.ww-cloak-revealed {
+    margin: 1.25rem 0;
+    font-style: normal;
+    line-height: 1.5;
+}
+.ww-cloak-hint {
+    margin: 1.25rem 0;
+    padding: .8rem 1rem;
+    border: 1px dashed var(--border-color, #c8bfb0);
+    border-radius: 8px;
+    background: var(--bg-secondary, #fff);
+    color: var(--text-muted, #8b7355);
+}
+
 /* Begrüßungskarte des Plugins „welcome“ auf der Startseite. Farbe und
    Rahmen folgen der Farbwelt, damit sie in Hell und Dunkel passt. */
 .ww-welcome {

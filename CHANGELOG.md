@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.35] – 2026-12-28
+
+### Added
+
+- **Address cloaking for whole imprint blocks** — select a name/address/email block in the page editor and click the new 🔒 toolbar button (right after the callout-block button): the block is stored only as an encrypted data block (`div.ww-cloak` with `data-ww-cipher`); name, postal address and email are revealed in the browser by `assets/js/address-cloak.js` (emails become clickable `mailto:` links automatically). Without JavaScript a notice appears instead of the address. The new “Protect address blocks (cloaking)” switch under Settings → Appearance (default on) disables the script; sanitizer already allows the block, and the editor shows the cloaked block as a visible, editable card. This stops plain source-scraping harvesters; it is no substitute for a contact form.
+
+
 ## [1.104.34] – 2026-12-28
 
 ### Fixed

@@ -192,6 +192,7 @@ $defaultEditorConfig = [
         'extras' => true,
         'gallery' => true,
         'notes' => true,
+        'addressCloak' => true,
     ],
     'plugins' => ['lists', 'link', 'image', 'table', 'media', 'code', 'fullscreen', 'help', 'wordcount'],
     'toolbar' => [
@@ -243,6 +244,12 @@ $defaultEditorConfig = [
     'csrf' => csrf_token(),
     // Hinweis-Blöcke (Info/Tipp/Warnung) und Aufklapp-Blöcke. Reines HTML,
     // damit der Inhalt auch ohne Skript und nach einem Theme-Wechsel steht.
+    'cloakLabels' => [
+        'title' => t('address_cloak_title'),
+        'text' => t('address_cloak_text'),
+        'emailHint' => t('address_cloak_email_hint'),
+        'noJs' => t('address_cloak_no_js'),
+    ],
     'noteLabels' => [
         'title' => t('note_title'),
         'info' => t('note_info'),

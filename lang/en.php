@@ -62,6 +62,15 @@ return [
     'to_top_hint' => 'Shows a round arrow at the bottom right once the page is scrolled. The ring around it shows your reading progress; a click jumps back to the top.',
     'lightbox_loose_images' => 'Open loose images large',
     'lightbox_loose_hint' => 'Opens images outside a gallery — also a simply pasted image grid or single screenshots — in the large view on click. Images with a caption (figcaption/alt) show it as the caption. Individual images can be excluded with class="no-lightbox".',
+    'address_cloak_enabled' => 'Protect address blocks (cloaking)',
+    'address_cloak_hint' => 'Address blocks marked in the page editor are stored as an encrypted data block; name, postal address and email appear only via JavaScript in the browser – the source shows code only. Without JavaScript a notice remains. Turning this off shows the blocks as plain text again.',
+    'address_cloak_title' => 'Protect address block',
+    'address_cloak_text' => 'Your name
+Sample Street 1
+12345 Sample Town
+Email: ',
+    'address_cloak_email_hint' => 'If the selection contains an email address, it becomes a clickable mailto link.',
+    'address_cloak_no_js' => 'Please enable JavaScript to see this address, or use our contact form.',
     'page_fade_ms' => 'Fade in page on load',
     'page_fade_hint' => 'The whole view fades in softly on every page load; the time until fully shown is in milliseconds (500 = half a second). 0 turns the effect off entirely. With reduced motion the page appears immediately.',
     'page_fade_delay_ms' => 'Delay fade-in',

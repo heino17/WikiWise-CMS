@@ -2336,6 +2336,7 @@ function handle_admin_settings_save(): void
     $settings['cookie_banner_enabled'] = isset($_POST['cookie_banner_enabled']);
     // Lose Bilder gross ansehen: Checkbox ohne verstecktes Feld.
     $settings['lightbox_loose_images'] = isset($_POST['lightbox_loose_images']);
+    $settings['address_cloak_enabled'] = isset($_POST['address_cloak_enabled']);
     // Seiten-Einblendung: Dauer in ms (0-2000), 0 = aus.
     $settings['page_fade_ms'] = max(0, min(2000, (int)($_POST['page_fade_ms'] ?? $current['page_fade_ms'] ?? 500)));
     $settings['page_fade_delay_ms'] = max(0, min(1000, (int)($_POST['page_fade_delay_ms'] ?? $current['page_fade_delay_ms'] ?? 0)));
