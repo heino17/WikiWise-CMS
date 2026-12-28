@@ -62,7 +62,7 @@ return [
     'lightbox_loose_hint' => 'Opens images outside a gallery — also a simply pasted image grid or single screenshots — in the large view on click. Images with a caption (figcaption/alt) show it as the caption. Individual images can be excluded with class="no-lightbox".',
     'page_fade_ms' => 'Fade in page on load',
     'page_fade_hint' => 'The whole view fades in softly on every page load; the time until fully shown is in milliseconds (500 = half a second). 0 turns the effect off entirely. With reduced motion the page appears immediately.',
-    'page_fade_delay_ms' => 'Delay fade-in (pre-delay)',
+    'page_fade_delay_ms' => 'Delay fade-in',
     'page_fade_delay_hint' => 'The page first stays invisible (white or black depending on palette and light/dark) and the fade-in only starts after this waiting time in milliseconds (0–1000). Only applies when “Fade in page on load” is greater than 0.',
     'to_top' => 'Back to top',
     'cookie_banner_enabled' => 'Enable cookie banner',

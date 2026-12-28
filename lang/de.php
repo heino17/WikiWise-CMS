@@ -62,7 +62,7 @@ return [
     'lightbox_loose_hint' => 'Öffnet Bilder außerhalb einer Galerie — auch ein einfach eingefügtes Bilder-Gitter oder Einzelscreenshots — per Klick in der großen Ansicht. Bilder mit Überschrift (figcaption/alt) zeigen diese als Unterschrift. Einzelne Bilder lassen sich mit class="no-lightbox" ausnehmen.',
     'page_fade_ms' => 'Seite beim Laden einblenden',
     'page_fade_hint' => 'Die komplette Ansicht blendet bei jedem Seitenladen weich ein; die Dauer bis zur vollen Darstellung steht in Millisekunden (500 = eine halbe Sekunde). 0 schaltet den Effekt ganz aus. Bei reduzierter Bewegung erscheint die Seite sofort.',
-    'page_fade_delay_ms' => 'Einblendung verzögern (Vorverzögerung)',
+    'page_fade_delay_ms' => 'Einblendung verzögern',
     'page_fade_delay_hint' => 'Die Seite bleibt zunächst unsichtbar (weiß bzw. schwarz je nach Farbwelt und Hell/Dunkel) und die Einblendung startet erst nach dieser Wartezeit in Millisekunden (0–1000). Wirkt nur, wenn „Seite beim Laden einblenden“ größer als 0 ist.',
     'to_top' => 'Nach oben',
     'cookie_banner_enabled' => 'Cookie-Banner aktivieren',

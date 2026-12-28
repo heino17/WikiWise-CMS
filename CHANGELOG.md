@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.29] – 2026-12-28
+
+### Changed
+
+- **Shorter pre-delay label** — the field under Settings → Appearance now reads “Einblendung verzögern (ms)” / “Delay fade-in (ms)” instead of “… (Vorverzögerung)” / “… (pre-delay)”; the explanatory tooltip is unchanged.
+
+
 ## [1.104.28] – 2026-12-28
 
 ### Changed
