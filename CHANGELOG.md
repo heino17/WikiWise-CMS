@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.19] – 2026-12-28
+
+### Fixed
+
+- **Real magnifier cursor instead of the bare `zoom-in` keyword** — `cursor: zoom-in` alone is rendered as a plain arrow by Firefox/Chromium depending on platform and is easily overlooked, so gallery and loose images now use a small self-hosted SVG cursor graphic (`assets/images/cursor-zoom-in.svg`, hotspot 12 12 at the lens centre, `zoom-in` as fallback) in `site.css`.
+
+
 ## [1.104.18] – 2026-12-28
 
 ### Changed

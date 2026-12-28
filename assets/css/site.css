@@ -696,10 +696,15 @@ body.dark-mode .ww-gallery {
 .ww-gallery a.ww-gallery-open:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; }
 
 /* Bilder, die die grosse Ansicht oeffnen (Galerie + lose Bilder):
-   Luupen-Zeiger. Lose Bilder sind ausserdem per Tastatur erreichbar.
-   Ausnehmen eines losen Bildes mit class="no-lightbox" am Bild. */
-.ww-loose-open { cursor: zoom-in; }
-.ww-gallery a.ww-gallery-open img { cursor: zoom-in; }
+   ECHTER Luupen-Zeiger (eigene SVG-Grafik). Das Schluesselwort zoom-in
+   allein faellt in Firefox/Chromium je nach Plattform auf einen
+   Standard-Pfeil zurueck und ist leicht zu uebersehen; die Grafik ist
+   ueberall sichtbar. Heissstelle 12 12 (Linsenmitte). Fallback zoom-in
+   greift, wo die Grafik nicht laedt. Lose Bilder sind ausserdem per
+   Tastatur erreichbar. Ausnehmen eines losen Bildes mit
+   class="no-lightbox" am Bild. */
+.ww-loose-open { cursor: url(../images/cursor-zoom-in.svg) 12 12, zoom-in; }
+.ww-gallery a.ww-gallery-open img { cursor: url(../images/cursor-zoom-in.svg) 12 12, zoom-in; }
 .ww-loose-open:focus-visible { outline: 2px solid var(--accent-color, #b8860b); outline-offset: 2px; border-radius: 6px; }
 /* Grosse Ansicht (Lightbox) */
 /* Bewusst dunkel und unabhaengig vom Theme: Bilder wirken auf dunklem Grund
