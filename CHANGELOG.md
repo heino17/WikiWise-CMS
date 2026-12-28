@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.41] – 2026-12-29
+
+### Changed
+
+- **Unicode toolbar icons** — WikiWise's own TinyMCE buttons (gallery 🖼️, callout 💡, remove 🗑️, cloak 🔒) now use compact UTF-8 glyphs instead of hand-drawn SVG markup; the icons render identically in every browser, need no skin-fill guarding, and keep the inspector tidy. TinyMCE's built-in buttons keep their skin SVGs.
+
+
+
 ## [1.104.40] – 2026-12-29
 
 ### Fixed

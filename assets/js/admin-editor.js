@@ -338,7 +338,7 @@
         setupHooks.push(function (editor) {
             // TinyMCE setzt fill:currentColor auf das svg; ohne fill="none" an
             // jeder Form wuerden die Flaechen zugekleistert.
-            editor.ui.registry.addIcon('wwgallery', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="11" rx="1.5" fill="none"></rect><path d="M3 13l3.5-3 3 2.5" fill="none"></path><rect x="8" y="9" width="13" height="10" rx="1.5" fill="none"></rect></svg>');
+            editor.ui.registry.addIcon('wwgallery', '🖼️');
             editor.ui.registry.addButton('wwgallery', {
                 icon: 'wwgallery',
                 tooltip: cfg.galleryLabels && cfg.galleryLabels.title ? cfg.galleryLabels.title : 'Galerie',
@@ -466,8 +466,8 @@
                 ev.preventDefault();
                 removeCurrentBlock();
             });
-            editor.ui.registry.addIcon('wwhint', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none"></rect><path d="M12 10.5v6" fill="none"></path><circle cx="12" cy="7.6" r=".95" fill="currentColor" stroke="none"></circle></svg>');
-            editor.ui.registry.addIcon('wwhintremove', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16" fill="none"></path><path d="M10 11v6" fill="none"></path><path d="M14 11v6" fill="none"></path><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" fill="none"></path><path d="M9 7V4h6v3" fill="none"></path></svg>');
+            editor.ui.registry.addIcon('wwhint', '💡');
+            editor.ui.registry.addIcon('wwhintremove', '🗑️');
             editor.ui.registry.addButton('wwhintremove', {
                 icon: 'wwhintremove',
                 tooltip: labels.remove || 'Block entfernen',
@@ -692,7 +692,7 @@
                 editor.nodeChanged();
                 editor.focus();
             };
-            editor.ui.registry.addIcon('wwcloak', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><rect x="4" y="10" width="16" height="10" rx="2" style="fill:none"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3" style="fill:none"></path><circle cx="12" cy="15" r="1.6" style="fill:currentColor"></circle></svg>');
+            editor.ui.registry.addIcon('wwcloak', '🔒');
             editor.ui.registry.addButton('wwcloak', {
                 icon: 'wwcloak',
                 tooltip: (labels.title || 'Adressblock schützen') + (labels.emailHint ? ' — ' + labels.emailHint : ''),
