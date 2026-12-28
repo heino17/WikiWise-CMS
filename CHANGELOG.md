@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.15] – 2026-12-28
+
+### Fixed
+
+- **Phone admin navigation as a fixed two-column grid** — on screens up to 670 px the sidebar navigation used to wrap by text length (short items three per row, long ones two, the final item alone), which looked irregular and wasted space. It now sits in a fixed two-column grid (`display: grid; grid-template-columns: 1fr 1fr`) with equal cell widths and a minimum tap height (`min-height: 2.25rem`); an odd final item spans both columns. The update badge keeps its own line under icon + label and fits the cell without overflowing. Verified by Chromium screenshots at 390 px (before / grid / single-column comparison); desktop sidebar unchanged.
+
+
 ## [1.104.14] – 2026-12-27
 
 ### Fixed

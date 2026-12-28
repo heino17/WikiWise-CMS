@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.14
+- **Version:** 1.104.15
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -169,7 +169,7 @@ The sidebar is 180 px wide, narrow enough to give the content most of the space.
 ```css
 .admin-sidebar { --admin-nav-width: 170px; }
 ```
-On phones (up to 670 px) it becomes a wrapping row of links as usual; brand and slogan are somewhat larger there.
+On phones (up to 670 px) the navigation sits as a fixed two-column grid with equal-sized cells (instead of wrapping by text length); brand and slogan are somewhat larger there.
 
 With the keyboard, the first stop is the “Skip to content” link. Without it, you have to go through all navigation items – see [Accessibility](#22-accessibility).
 

@@ -704,8 +704,14 @@ label { display: block; margin: .5rem 0; }
     }
     .admin-sidebar .brand { margin-bottom: .5rem; }
     .admin-sidebar .brand-slogan { font-size: .72rem; }
-    .admin-sidebar nav { flex: none; overflow-y: visible; flex-direction: row; flex-wrap: wrap; gap: .15rem .5rem; width: auto; max-width: none; }
-    .admin-sidebar nav a { padding: .35rem .6rem; }
+    /* Phone-Navigation als festes Zweispalten-Raster: frueher umbrach die
+       Zeile zufaellig nach Laenge (kurze Eintraege zu dritt, lange zu zweit,
+       am Ende einer allein). Jetzt hat jede Zelle gleiche Breite/Hoehe;
+       ein ungerades letztes Item spannt beide Spalten. Das Update-Badge
+       bleibt als eigene Zeile unter Icon+Text (nowrap passt in die Zelle). */
+    .admin-sidebar nav { flex: none; overflow-y: visible; display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; width: auto; max-width: none; }
+    .admin-sidebar nav a { padding: .5rem .6rem; min-height: 2.25rem; box-sizing: border-box; min-width: 0; }
+    .admin-sidebar nav a:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .admin-theme { margin-top: .5rem; padding-top: .5rem; }
     .admin-lang { padding-top: .35rem; }
     .admin-main { width: 100%; padding: .5rem 1rem 1.5rem; overflow-x: visible; }
