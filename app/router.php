@@ -2333,6 +2333,8 @@ function handle_admin_settings_save(): void
     $settings['cookie_banner_enabled'] = isset($_POST['cookie_banner_enabled']);
     // Lose Bilder gross ansehen: Checkbox ohne verstecktes Feld.
     $settings['lightbox_loose_images'] = isset($_POST['lightbox_loose_images']);
+    // Seiten-Einblendung: Dauer in ms (0-2000), 0 = aus.
+    $settings['page_fade_ms'] = max(0, min(2000, (int)($_POST['page_fade_ms'] ?? $current['page_fade_ms'] ?? 500)));
     $settings['dark_mode'] = ((string)($_POST['dark_mode'] ?? '0') === '1');
     // Offline-Schalter: Checkbox ohne verstecktes Feld, fehlt sie, ist die
     // Seite wieder online.

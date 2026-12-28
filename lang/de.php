@@ -60,6 +60,8 @@ return [
     'to_top_hint' => 'Blendet unten rechts einen runden Pfeil ein, sobald die Seite gescrollt ist. Der Ring am Rand zeigt den Lesefortschritt; ein Klick springt an den Seitenanfang.',
     'lightbox_loose_images' => 'Lose Bilder groß ansehen',
     'lightbox_loose_hint' => 'Öffnet Bilder außerhalb einer Galerie — auch ein einfach eingefügtes Bilder-Gitter oder Einzelscreenshots — per Klick in der großen Ansicht. Bilder mit Überschrift (figcaption/alt) zeigen diese als Unterschrift. Einzelne Bilder lassen sich mit class="no-lightbox" ausnehmen.',
+    'page_fade_ms' => 'Seite beim Laden einblenden',
+    'page_fade_hint' => 'Die komplette Ansicht blendet bei jedem Seitenladen weich ein; die Dauer bis zur vollen Darstellung steht in Millisekunden (500 = eine halbe Sekunde). 0 schaltet den Effekt ganz aus. Bei reduzierter Bewegung erscheint die Seite sofort.',
     'to_top' => 'Nach oben',
     'cookie_banner_enabled' => 'Cookie-Banner aktivieren',
     'cookie_banner_hint' => 'Cookie-Hinweis nach EU-Cookie-Richtlinien, DSGVO und TTDSG.',

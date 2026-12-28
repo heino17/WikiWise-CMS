@@ -60,6 +60,8 @@ return [
     'to_top_hint' => 'Affiche une flèche ronde en bas à droite dès que la page défile. L’anneau autour indique la progression de lecture ; un clic ramène en haut.',
     'lightbox_loose_images' => 'Ouvrir les images libres en grand',
     'lightbox_loose_hint' => 'Ouvre les images hors galerie — aussi une grille d’images simplement collée ou des captures uniques — dans la grande vue au clic. Les images avec légende (figcaption/alt) l’affichent. Les images individuelles peuvent être exclues avec class="no-lightbox".',
+    'page_fade_ms' => 'Afficher la page en fondu au chargement',
+    'page_fade_hint' => 'Toute la vue apparaît en fondu à chaque chargement ; le délai jusqu’à l’affichage complet est en millisecondes (500 = une demi-seconde). 0 désactive entièrement l’effet. Avec un mouvement réduit, la page apparaît immédiatement.',
     'to_top' => 'Haut de page',
     'cookie_banner_enabled' => 'Activer la bannière de cookies',
     'cookie_banner_hint' => 'Avis de cookies conforme aux directives européennes, au RGPD et au TTDSG.',

@@ -235,6 +235,8 @@ function read_settings(): array
         'to_top_enabled' => true,
         // Lose Bilder (ausserhalb einer Galerie) in der grossen Ansicht oeffnen.
         'lightbox_loose_images' => true,
+        // Gesamte Seite beim Laden weich einblenden (Dauer in ms, 0 = aus).
+        'page_fade_ms' => 500,
         'cookie_banner_enabled' => false,
         'sidebar_width' => 250,
         'sidebar_enabled' => true,

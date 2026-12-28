@@ -191,6 +191,9 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                         <span class="slider"></span>
                     </span>
                 </label>
+                <label class="settings-card-field" title="<?= e(t('page_fade_hint')) ?>"><?= e(t('page_fade_ms')) ?> (ms)
+                    <input type="number" name="page_fade_ms" min="0" max="2000" step="50" inputmode="numeric" value="<?= (int)($settings['page_fade_ms'] ?? 500) ?>">
+                </label>
                 <label class="switch-label settings-toggle-row">
                     <span class="settings-toggle-text">
                         <span class="settings-toggle-name"><?= e(t('to_top_enabled')) ?></span>

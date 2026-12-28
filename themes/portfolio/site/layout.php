@@ -118,6 +118,7 @@ $bgOpacity = $dark ? (int)($settings['bg_dark_opacity'] ?? 100) : (int)($setting
 $hasBg = $bgImage !== '';
 $customStyle = palette_css_vars($settings, $dark, false, $palette);
 $bodyClass = palette_body_class($palette, $dark, trim(($hasBg ? 'hat-hintergrund ' : '') . 'theme-portfolio'), $settings);
+if (max(0, min(2000, (int)($settings['page_fade_ms'] ?? 500))) > 0) { $bodyClass .= ' ww-page-fade'; }
 if (!$sidebarShown) {
     $bodyClass .= ' no-sidebar';
 }
@@ -148,6 +149,7 @@ $sidebarWidthCss = $sidebarAdmin ? ('calc(' . $sidebarWidth . 'px + 1.45rem)') :
 $bodyStyle = trim($customStyle, " ;");
 $bodyStyle .= ($bodyStyle !== '' ? '; ' : '') . '--sidebar-width: ' . $sidebarWidthCss;
 $bodyStyle .= '; --page-width: ' . $pageWidth . 'px';
+$bodyStyle .= '; --ww-page-fade: ' . max(0, min(2000, (int)($settings['page_fade_ms'] ?? 500))) . 'ms';
 $bodyStyle .= '; --site-width: ' . $siteWidth . 'px';
 ?>
 <body class="<?= e($bodyClass) ?>" style="<?= e($bodyStyle) ?>">

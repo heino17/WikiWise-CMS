@@ -60,6 +60,8 @@ return [
     'to_top_hint' => '向下滚动页面后，右下角会出现圆形箭头按钮。外圈圆环显示阅读进度，点击即可回到页面顶部。',
     'lightbox_loose_images' => '大图查看散列图片',
     'lightbox_loose_hint' => '点击即可在大型视图中打开画廊之外的图片（包括简单粘贴的图片网格或单个截图）。带标题（figcaption/alt）的图片会显示标题。可使用 class="no-lightbox" 排除单个图片。',
+    'page_fade_ms' => '页面加载时淡入',
+    'page_fade_hint' => '每次加载页面时，整个视图都会柔和淡入；完全显示所需时间以毫秒为单位（500 = 半秒）。0 完全关闭该效果。减少动态效果时，页面会立即显示。',
     'to_top' => '返回顶部',
     'cookie_banner_enabled' => '启用 Cookie 横幅',
     'cookie_banner_hint' => '符合欧盟 Cookie 指令、GDPR 及 TTDSG 要求的 Cookie 提示。',

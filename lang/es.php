@@ -60,6 +60,8 @@ return [
     'to_top_hint' => 'Muestra una flecha redonda abajo a la derecha al desplazarse. El anillo del borde indica el progreso de lectura; un clic vuelve al inicio.',
     'lightbox_loose_images' => 'Abrir imágenes sueltas en grande',
     'lightbox_loose_hint' => 'Abre las imágenes fuera de una galería — también una cuadrícula de imágenes pegada simplemente o capturas únicas — en la vista grande al hacer clic. Las imágenes con título (figcaption/alt) lo muestran como leyenda. Las imágenes individuales pueden excluirse con class="no-lightbox".',
+    'page_fade_ms' => 'Desvanecer la página al cargar',
+    'page_fade_hint' => 'Toda la vista aparece suavemente al cargar cada página; el tiempo hasta mostrarse por completo está en milisegundos (500 = medio segundo). 0 desactiva el efecto por completo. Con movimiento reducido la página aparece de inmediato.',
     'to_top' => 'Volver arriba',
     'cookie_banner_enabled' => 'Activar banner de cookies',
     'cookie_banner_hint' => 'Aviso de cookies conforme a las directivas de la UE, RGPD y TTDSG.',

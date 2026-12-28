@@ -60,6 +60,8 @@ return [
     'to_top_hint' => 'ページをスクロールすると右下に丸い矢印ボタンを表示します。外周のリングが読了進捗を示し、クリックで先頭に戻ります。',
     'lightbox_loose_images' => '個別画像を大きく開く',
     'lightbox_loose_hint' => 'ギャラリー外の画像（貼り付けた画像グリッドや単独のスクリーンショットなど）もクリックで大きく開きます。キャプション（figcaption/alt）がある画像はそれを表示します。class="no-lightbox" を付けた画像は除外できます。',
+    'page_fade_ms' => 'ページ読み込み時にフェードイン',
+    'page_fade_hint' => 'すべての表示がページ読み込みごとにやわらかくフェードインします。完全に表示されるまでの時間はミリ秒単位です（500＝0.5秒）。0で効果を完全に無効にします。動きを減らす設定ではページはすぐに表示されます。',
     'to_top' => 'トップへ戻る',
     'cookie_banner_enabled' => 'Cookieバナーを有効にする',
     'cookie_banner_hint' => 'EU Cookie指令・GDPR・TTDSGに準拠したCookie通知です。',

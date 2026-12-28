@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.20] – 2026-12-28
+
+### Added
+
+- **Whole page fades in on load (setting, default 500 ms)** — the entire view now fades in softly on every page load (`body.ww-page-fade` with a `--ww-page-fade` duration in `site.css`, pure CSS, no JavaScript; the class/variable are set by all seven site layouts only when the value is > 0). New setting **“Fade in page on load”** in milliseconds under Settings → Appearance → Page & sidebar (`page_fade_ms`, clamped 0–2000, default 500, 0 = off; also copied by demo settings). With `prefers-reduced-motion` the page appears immediately.
+
+
 ## [1.104.19] – 2026-12-28
 
 ### Fixed
