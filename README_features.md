@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.20
+- **Version:** 1.104.21
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -384,7 +384,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 ## 10. Einstellungen
 
-`/admin/settings` (nur Admin) – sieben Tabs, ein gemeinsames Formular. Die fixierbare Aktionsleiste mit **Speichern** und **Oben anheften** steht oben über den Tabs. Der Tab **Kontakt** wird in Abschnitt 23 beschrieben, **Plugins** in Abschnitt 20.
+`/admin/settings` (nur Admin) – acht Tabs, ein gemeinsames Formular. Die fixierbare Aktionsleiste mit **Speichern** und **Oben anheften** steht oben über den Tabs. Der Tab **Kontakt** wird in Abschnitt 23 beschrieben, **Plugins** in Abschnitt 20.
 
 ### Tab „Allgemein“
 | Feld | Wirkung |
@@ -457,7 +457,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
   - 🎨 schaltet zyklisch zur nächsten Farbwelt.
   - Beide bleiben auf der aktuellen Seite (Parameter `from`).
 - **Admin:** Hell/Dunkel-Umschalter unten in der Sidebar; die Farbwelt wird in den Einstellungen gewählt.
-- **Eigene Farbwelt:** gespeicherte Farben überschreiben die Basis-Palette; pro Modus getrennt. Fehlende oder per `↺` zurückgesetzte Werte erben von der Vorlage. Einstellbar sind alle 19 festen Farbvariablen inkl. **Grundfarbe (Basis)** (`--bg-base`) und optionaler **Linkfarbe** (`--link-color`, Standard: `var(--accent-color)`); die Textur-Stärke lässt sich separat von 25–300 % regeln (`--textur-staerke`). Alle 9 eingebauten Farbwelten definieren jetzt zudem eine eigene, abgestimmte `--success-color`. So lassen sich auch Seitenleiste, Menü-Links und Links im Fließtext (in allen sieben Themes und im Admin) passend abstimmen.
+- **Eigene Farbwelt:** gespeicherte Farben überschreiben die Basis-Palette; pro Modus getrennt. Fehlende oder per `↺` zurückgesetzte Werte erben von der Vorlage. Einstellbar sind alle 19 festen Farbvariablen inkl. **Grundfarbe (Basis)** (`--bg-base`) und optionaler **Linkfarbe** (`--link-color`, Standard: `var(--accent-color)`); die Textur-Stärke lässt sich separat von 25–300 % regeln (`--textur-staerke`). Alle 10 eingebauten Farbwelten definieren jetzt zudem eine eigene, abgestimmte `--success-color`. So lassen sich auch Seitenleiste, Menü-Links und Links im Fließtext (in allen sieben Themes und im Admin) passend abstimmen.
 - **Nacht:** eingebaute Schwarzwelt – im Dunkel-Modus reines Schwarz mit warmem Goldton, im Hell-Modus ein helles Mondweiß mit demselben Goldton.
 - Hintergrundbilder werden als `data/uploads/<datei>` eingebunden, oben verankert und formatfüllend (`cover`) dargestellt; die Deckkraft steuert direkt die Transparenz des Bildes, die Hintergrundfarbe liegt darüber (bei eigenen Farben mit wählbarer Deckkraft über der Vorlagenfarbe).
 

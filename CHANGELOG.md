@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.21] – 2026-12-28
+
+### Documentation
+
+- **README audit against the code (DE+EN, synchronized)** — corrected the palette count (10 built-in palettes including custom, not 9), the Settings tab count (eight tabs including the Theme Workshop, not seven), added the missing hooks/filters (`site_footer_after`, `page_revisions_limit`, `feed_limit`, `update_repo`, `demo_readme_github_base`, `demo_readme_github_blob_base`) to the short README, noted that the revision limit is adjustable (default 20, global 0-500) in the limits table, and documented draft-parent subtree hiding and search-term highlighting on the target page in the short README. Everything else in README.md/README.en.md (themes, limits, roles, security, backup, markdown) already matched the code.
+
+
 ## [1.104.20] – 2026-12-28
 
 ### Added

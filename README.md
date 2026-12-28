@@ -11,7 +11,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.en.md`](README_features.en.md).
 > 🛡️ Das Sicherheitsmodell beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.104.20 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.104.21 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 🖼️ Screenshots
 
@@ -31,16 +31,16 @@ Server ist ein Dateikopiervorgang.
 - 📎 **Medien & interne Links:** Bilder, Videos, Audio und PDFs direkt im Editor hochladen, Medienbibliothek und interner Seiten-Link-Picker.
 - ⏰ **Zeitplan & Entwurfs-Vorschau:** Seiten zeitgesteuert veröffentlichen oder zurückziehen (ganz ohne Cronjob) und unveröffentlichte Entwürfe über geheime Vorschau-Links (`/vorschau/<slug>?t=…`) teilen.
 - 🗒️ **Redaktionsnotizen & Schlagworte:** Interne Notizen pro Seite (nur im Admin sichtbar) sowie zentrale Schlagwort-Verwaltung (umbenennen, zusammenführen, entfernen).
-- 🌳 **Seitenbaum & Markdown:** Beliebig verschachtelbarer Baum per Drag & Drop oder Tastatur (Autosave), plus Markdown-Import (mehrere `.md`-Dateien) und Markdown-Export als ZIP.
-- 🕰️ **Versionen:** Bei jedem Speichern wird die vorherige Fassung automatisch abgelegt – je Seite die letzten 20, mit Datum, Benutzer und Titel; jede Fassung lässt sich mit einem Klick wiederherstellen.
+- 🌳 **Seitenbaum & Markdown:** Beliebig verschachtelbarer Baum per Drag & Drop oder Tastatur (Autosave), plus Markdown-Import (mehrere `.md`-Dateien) und Markdown-Export als ZIP. Wird eine Elternseite zum Entwurf, sind ihre Unterseiten öffentlich vorübergehend mit ausgeblendet (Menüs, Suche, Fluss, Feed und Sitemap), bis die Elternseite wieder veröffentlicht ist.
+- 🕰️ **Versionen:** Bei jedem Speichern wird die vorherige Fassung automatisch abgelegt – je Seite die letzten 20 (unter **Seiten** einstellbar: global 0–500, 0 = aus), mit Datum, Benutzer und Titel; jede Fassung lässt sich mit einem Klick wiederherstellen.
 
 ### 🎨 Darstellen & Frontend
 - 🧭 **Menüs & Themes:** Sprachabhängige, verschachtelbare Menüs für Header, Sidebar und Footer sowie 7 mitgelieferte Themes (`default, minimal, editorial, docs, handbuch, portfolio, tagebuch`).
-- 🎨 **Farbwelten & Dark Mode:** 9 Farbwelten (neu: Nacht) plus eigene Farben, Hell/Dunkel-Umschalter, Hintergrundbilder und Texturen.
+- 🎨 **Farbwelten & Dark Mode:** 10 Farbwelten (inklusive eigener Farben), Hell/Dunkel-Umschalter, Hintergrundbilder und Texturen.
 - 👋 **Willkommens-Karten:** Das mitgelieferte Plugin `welcome` zeigt Besuchern der Startseite eine Einladung zu WikiWise CMS (GitHub, ZIP-Download, Doku) und angemeldeten Admins die ersten Schritte.
 - 🖼️ **Bildnachweis:** Das mitgelieferte Plugin `bildnachweis` setzt unten im Footer einen Link „Bildnachweise“, der ein Fenster mit Urheber, Quelle, Lizenz und Änderungshinweisen öffnet – die Angaben stehen direkt im Plugin.
 - 🐦‍🔥 **Favicon:** Mitgelieferter Phönix als `favicon.ico` (16/32/48/64 px) samt Apple-Touch-Icon, zentral in allen sieben Site-Themes und im Admin eingebunden.
-- 🔎 **Volltextsuche:** Eingebaute Suche im Frontend (`/suche` bzw. `/search`), optional direkt im Header; beim Sprachwechsel bleibt der Suchbegriff erhalten.
+- 🔎 **Volltextsuche:** Eingebaute Suche im Frontend (`/suche` bzw. `/search`), optional direkt im Header; beim Sprachwechsel bleibt der Suchbegriff erhalten. Treffer-Überschriften folgen der Menü-Beschriftung der Seite, und auf der Zielseite sind die Suchbegriffe im Artikeltext farbig markiert (erster Treffer wird angesprungen).
 - 📜 **Fluss-Ansicht & Nach-oben-Knopf:** Alle veröffentlichten Seiten einer Sprache hintereinander mit Menü-Beschriftung als Überschrift (filterbar nach Schlagwort, druckbar) und optionaler Nach-oben-Knopf mit Lesefortschrittsring.
 - 🌍 **Mehrsprachigkeit & Sprach-Fallback:** Übersetzungsverweise, Sprachumschalter, zentrale **Übersetzungs-Übersicht** (`/admin/translations`) und optionaler Sprach-Fallback mit Hinweis-Balken.
 - ✉️ **Kontaktformular:** Echte Seite je Sprache (`/kontakt`, `/contact`) mit Pflichtfeldern, Honeypot und Datenschutz-Einwilligung.
@@ -100,7 +100,7 @@ passendes Header-Menü. Danach ist er nicht mehr erreichbar.
 - 🗂️ **Dateien** (`/admin/files`): Uploads per Drag & Drop, Suche, Vorschau (inkl. Audio) und Löschen.
 - 📬 **Postfach** (`/admin/messages`): Eingehende Kontaktanfragen filtern, direkt beantworten oder als CSV exportieren.
 - 🛡️ **Sicherheit** (`/admin/security`): Anmeldeprotokoll, gesperrte Zugänge, „Angemeldet bleiben“-Dauer und „Alle Geräte abmelden“.
-- ⚙️ **Einstellungen** (`/admin/settings`): sieben Tabs für Allgemein, Darstellung, Farben/Hintergrund, Sprachen, Kontakt, Extras und Plugins.
+- ⚙️ **Einstellungen** (`/admin/settings`): acht Tabs für Allgemein, Darstellung, Farben/Hintergrund, Sprachen, Kontakt, Extras, Plugins und die **Theme-Werkstatt** (Theme-Umstellung, Kopieren und Bearbeiten eigener Themes).
 - 💾 **Sicherung** (`/admin/backups`): Snapshots, ZIP-Backups und Demo-Daten.
 - 👁️ **Seite ansehen**: öffnet das Frontend; angemeldete Nutzer sehen auch Entwürfe und einen Bearbeiten-Link.
 
@@ -244,6 +244,7 @@ Sicherheitsgrenze. Details und Restrisiko: [`SECURITY.md`](SECURITY.md).
 | Markdown-Import | 50 Dateien, 1 MB je Datei |
 | Medienbibliothek im Editor | 200 Einträge |
 | Schlagworte | 50 Zeichen, 30 je Seite |
+| Seiten-Versionen | 20 je Seite (einstellbar 0–500) |
 | Snapshots | 20 Stück |
 
 Weitere Eigenheiten (etwa verwaiste Unterseiten nach dem Umbenennen eines Slugs)
@@ -253,8 +254,8 @@ stehen in [`README_features.md`](README_features.md#25-voraussetzungen--grenzen)
 
 - **Themes:** neuer Ordner unter `themes/<name>/`; nur abweichende Templates anlegen, der Rest fällt auf `default` zurück.
 - **Plugins:** Unterordner in `plugins/` mit `plugin.php`, standardmäßig beim Start geladen und unter **Einstellungen → Plugins** einzeln ein-/ausschaltbar (aus = wird nicht geladen, Dateien und Schalter bleiben erhalten). Optional beschreibt `plugins/<name>/plugin.json` Name und Beschreibung (auch mehrsprachig).
-  - Actions: `page_saved`, `page_deleted`, `user_saved`, `user_deleted`, `menus_saved`, `settings_saved`, `pages_reordered`
-  - Filter: `site_footer_text`, `page_content`, `admin_editor_config`, `admin_files_config`, `page_html_iframe_hosts`, `gallery_max_width`, `gallery_max_height`, `gallery_max_pixels`
+  - Actions: `page_saved`, `page_deleted`, `user_saved`, `user_deleted`, `menus_saved`, `settings_saved`, `pages_reordered`, `site_footer_after`
+  - Filter: `site_footer_text`, `page_content`, `admin_editor_config`, `admin_files_config`, `page_html_iframe_hosts`, `gallery_max_width`, `gallery_max_height`, `gallery_max_pixels`, `page_revisions_limit`, `feed_limit`, `update_repo`, `demo_readme_github_base`, `demo_readme_github_blob_base`
 
 Ein minimales Plugin:
 

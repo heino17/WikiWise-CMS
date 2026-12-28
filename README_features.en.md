@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.20
+- **Version:** 1.104.21
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -384,7 +384,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 
 ## 10. Settings
 
-`/admin/settings` (admin only) – seven tabs, one shared form with a pin-able action bar at the top (**Save**, **Pin to top**). The **Contact** tab is described in section 23, **Plugins** in section 20.
+`/admin/settings` (admin only) – eight tabs, one shared form with a pin-able action bar at the top (**Save**, **Pin to top**). The **Contact** tab is described in section 23, **Plugins** in section 20.
 
 ### “General” tab
 | Field | Effect |
@@ -457,7 +457,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
   - 🎨 cycles to the next colour palette.
   - Both stay on the current page (parameter `from`).
 - **Admin:** light/dark toggle at the bottom of the sidebar; the colour palette is chosen in the settings.
-- **Custom palette:** stored colours override the base palette; separately per mode. Missing values or fields reset with `↺` inherit from the template. All 19 solid colour variables can be configured, including the **base colour** (`--bg-base`) and an optional **link colour** (`--link-color`, default: `var(--accent-color)`); texture strength can be adjusted separately from 25–300 % (`--textur-staerke`). All 9 built-in palettes now also define their own harmonious `--success-color`. This lets the sidebar, menu links and body links match across all seven themes and the admin.
+- **Custom palette:** stored colours override the base palette; separately per mode. Missing values or fields reset with `↺` inherit from the template. All 19 solid colour variables can be configured, including the **base colour** (`--bg-base`) and an optional **link colour** (`--link-color`, default: `var(--accent-color)`); texture strength can be adjusted separately from 25–300 % (`--textur-staerke`). All 10 built-in palettes now also define their own harmonious `--success-color`. This lets the sidebar, menu links and body links match across all seven themes and the admin.
 - **Night:** built-in black world – in dark mode pure black with a warm gold accent, in light mode a pale moon white with the same gold accent.
 - Background images are included as `data/uploads/<file>`, anchored at the top and displayed format-filling (`cover`); opacity directly controls the image transparency, with the background colour layered above it (in custom colours with adjustable opacity over the template colour).
 

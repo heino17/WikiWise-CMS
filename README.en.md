@@ -9,7 +9,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
 > 🛡️ The security model is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.104.20 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.104.21 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 🖼️ Screenshots
 
@@ -29,16 +29,16 @@ is therefore a complete backup, and moving to another server is just a file copy
 - 📎 **Media & internal links:** upload images, videos, audio and PDFs directly in the editor; media library and internal page link picker.
 - ⏰ **Scheduling & draft previews:** publish or withdraw pages on a schedule (no cron job needed) and share unpublished drafts via secret preview links (`/vorschau/<slug>?t=…`).
 - 🗒️ **Editorial notes & tags:** internal notes per page (visible in the admin only) plus central tag management (rename, merge, remove).
-- 🌳 **Page tree & Markdown:** arbitrarily nested tree via drag & drop or keyboard (autosave), plus Markdown import (multiple `.md` files) and Markdown export as ZIP.
-- 🕰️ **Versions:** every save automatically stores the previous revision – the last 20 per page, with date, user and title; any revision can be restored with one click.
+- 🌳 **Page tree & Markdown:** arbitrarily nested tree via drag & drop or keyboard (autosave), plus Markdown import (multiple `.md` files) and Markdown export as ZIP. If a parent page becomes a draft, its children are temporarily hidden from the public (menus, search, river, feed and sitemap) until the parent is published again.
+- 🕰️ **Versions:** every save automatically stores the previous revision – the last 20 per page (adjustable under **Pages**: global 0–500, 0 = off), with date, user and title; any revision can be restored with one click.
 
 ### 🎨 Presentation & front end
 - 🧭 **Menus & themes:** language-aware, nestable menus for header, sidebar and footer, plus 7 bundled themes (`default, minimal, editorial, docs, handbuch, portfolio, tagebuch`).
-- 🎨 **Colour palettes & dark mode:** 9 colour palettes (new: Night) plus custom colours, light/dark toggle, background images and textures.
+- 🎨 **Colour palettes & dark mode:** 10 colour palettes (including custom colours), light/dark toggle, background images and textures.
 - 👋 **Welcome cards:** The bundled `welcome` plugin shows visitors to the home page an invitation to WikiWise CMS (GitHub, ZIP download, docs) and logged-in admins the first steps.
 - 🖼️ **Image credits:** The bundled `bildnachweis` plugin adds an “Image credits” link at the bottom of the footer that opens a dialog with author, source, licence and change notes – the entries live directly in the plugin.
 - 🐦‍🔥 **Favicon:** Bundled phoenix as `favicon.ico` (16/32/48/64 px) plus an Apple Touch icon, centrally included in all seven site themes and in the admin.
-- 🔎 **Full-text search:** built-in search in the front end (`/suche` or `/search`), optionally right in the header; the search term is kept when switching languages.
+- 🔎 **Full-text search:** built-in search in the front end (`/suche` or `/search`), optionally right in the header; the search term is kept when switching languages. Result headings follow the page's menu label, and on the target page the search terms are highlighted in the article text (first match is scrolled into view).
 - 📜 **River view & back-to-top button:** all published pages of a language one after another with the menu label as heading (filterable by tag, printable) and an optional back-to-top button with a reading progress ring.
 - 🌍 **Multilingual support & language fallback:** translation links, language switcher, central **translation overview** (`/admin/translations`) and an optional language fallback with a notice bar.
 - ✉️ **Contact form:** a real page per language (`/kontakt`, `/contact`) with required fields, honeypot and privacy consent.
@@ -98,7 +98,7 @@ matching header menu. After that, the installer is no longer reachable.
 - 🗂️ **Files** (`/admin/files`): uploads via drag & drop, search, preview (including audio) and delete.
 - 📬 **Inbox** (`/admin/messages`): filter incoming contact requests, reply directly or export as CSV.
 - 🛡️ **Security** (`/admin/security`): login log, locked accounts, “Remember me” duration and “Sign out all devices”.
-- ⚙️ **Settings** (`/admin/settings`): seven tabs for General, Appearance, Colours/Background, Languages, Contact, Extras and Plugins.
+- ⚙️ **Settings** (`/admin/settings`): eight tabs for General, Appearance, Colours/Background, Languages, Contact, Extras, Plugins and the **Theme Workshop** (theme switching, copying and editing your own themes).
 - 💾 **Backups** (`/admin/backups`): snapshots, ZIP backups and demo data.
 - 👁️ **View page**: opens the front end; signed-in users also see drafts and an edit link.
 
@@ -241,6 +241,7 @@ security boundary. Details and residual risk: [`SECURITY.md`](SECURITY.md).
 | Markdown import | 50 files, 1 MB per file |
 | Media library in the editor | 200 entries |
 | Tags | 50 characters, 30 per page |
+| Page revisions | 20 per page (adjustable 0–500) |
 | Snapshots | 20 |
 
 Further quirks (for example orphaned child pages after renaming a slug)
@@ -250,8 +251,8 @@ are described in [`README_features.en.md`](README_features.en.md#25-requirements
 
 - **Themes:** new folder under `themes/<name>/`; create only the templates that differ, the rest falls back to `default`.
 - **Plugins:** subfolder in `plugins/` with `plugin.php`, loaded at startup by default and individually switchable under **Settings → Plugins** (off = not loaded, files and toggle remain). Optionally `plugins/<name>/plugin.json` describes the name and description (also multilingual).
-  - Actions: `page_saved`, `page_deleted`, `user_saved`, `user_deleted`, `menus_saved`, `settings_saved`, `pages_reordered`
-  - Filters: `site_footer_text`, `page_content`, `admin_editor_config`, `admin_files_config`, `page_html_iframe_hosts`, `gallery_max_width`, `gallery_max_height`, `gallery_max_pixels`
+  - Actions: `page_saved`, `page_deleted`, `user_saved`, `user_deleted`, `menus_saved`, `settings_saved`, `pages_reordered`, `site_footer_after`
+  - Filters: `site_footer_text`, `page_content`, `admin_editor_config`, `admin_files_config`, `page_html_iframe_hosts`, `gallery_max_width`, `gallery_max_height`, `gallery_max_pixels`, `page_revisions_limit`, `feed_limit`, `update_repo`, `demo_readme_github_base`, `demo_readme_github_blob_base`
 
 A minimal plugin:
 
