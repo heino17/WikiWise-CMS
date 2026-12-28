@@ -113,7 +113,9 @@ return [
     'themebuilder_tag_minimal' => '面包屑与直属子页面的卡片网格。',
     'themebuilder_tag_editorial' => '杂志风：阅读时长与上一篇/下一篇导航。',
     'themebuilder_tag_docs' => '文档风：自动目录与滚动高亮。',
-    'themebuilder_tag_handbuch' => '手册风：阅读时长、更新日期与目录。',    'themebuilder_tag_portfolio' => '图片优先：封面图、图库与带缩略图的卡片。.',    'themebuilder_tag_tagebuch' => '日记风：日期、阅读时长与前后篇导航。',
+    'themebuilder_tag_handbuch' => '手册风：阅读时长、更新日期与目录。',
+    'themebuilder_tag_portfolio' => '图片优先：封面图、图库与带缩略图的卡片。.',
+    'themebuilder_tag_tagebuch' => '日记风：日期、阅读时长与前后篇导航。',
 
 
     'themebuilder_tag_custom' => '您自己的副本——按您的喜好塑形。',

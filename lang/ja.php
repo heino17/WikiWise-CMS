@@ -113,7 +113,9 @@ return [
     'themebuilder_tag_minimal' => 'パンくずと直下の子ページのカードグリッド。',
     'themebuilder_tag_editorial' => '読書時間と前へ/次へナビ付きのマガジン風デザイン。',
     'themebuilder_tag_docs' => '目次とスクロールスパイ付きのドキュメントデザイン。',
-    'themebuilder_tag_handbuch' => '読書時間、更新日、目次付きのハンドブック風デザイン。',    'themebuilder_tag_portfolio' => '画像優先：カバー画像、ギャラリー、サムネイル付きカード。.',    'themebuilder_tag_tagebuch' => '日付、読書時間、前後の旅ナビ付きの日記風デザイン。',
+    'themebuilder_tag_handbuch' => '読書時間、更新日、目次付きのハンドブック風デザイン。',
+    'themebuilder_tag_portfolio' => '画像優先：カバー画像、ギャラリー、サムネイル付きカード。.',
+    'themebuilder_tag_tagebuch' => '日付、読書時間、前後の旅ナビ付きの日記風デザイン。',
 
 
     'themebuilder_tag_custom' => 'あなたのコピーです。お好みに仕上げてください。',
