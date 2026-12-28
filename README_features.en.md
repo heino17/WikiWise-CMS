@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.31
+- **Version:** 1.104.32
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -267,7 +267,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
 
 - **Language** of the editor interface follows the admin language; English is in the core, the other seven installed languages use local language packs under `assets/tinymce/langs/` (`de`, `es`, `fr_FR`, `ja`, `ko_KR`, `ru`, `zh_CN`), otherwise English applies.
 - **Skin** follows the active light/dark mode (oxide / oxide-dark).
-- **Remembered editor height:** As in the Theme Workshop, the browser also remembers the height you dragged to here (localStorage `ww-page-editor-height`) – the next page form (new or edit) starts the editor at that height. Height only, never width. The “Content” field carries a `scroll-margin-top` aligned to the pinned action bar, so its label and the editor top stay visible when jumped to instead of sliding underneath it.
+- **Remembered editor height:** As in the Theme Workshop, the browser also remembers the height you dragged to here (localStorage `ww-page-editor-height`) – the next page form (new or edit) starts the editor at that height. Height only, never width. The “Content” field carries a `scroll-margin-top` aligned to the pinned action bar, so its label and the editor top stay visible when jumped to instead of sliding underneath it; “Save & stay” returns with the `#content-field` anchor, and a small correction repositions the label right below the sticky bar once TinyMCE has started.
 - **Two toolbar rows:** Undo/Redo · Formats · Bold/Italic/Underline · Alignment · Lists · Link/Unlink · Image · Gallery · Media · Table · Callout block; second row font family/size, text/background colour, clear formatting, find/replace, special characters, emoticons, date, code, fullscreen.
 - **Plugins:** lists, link, image, table, media, code, fullscreen, help, wordcount plus accordion, charmap, emoticons, insertdatetime, searchreplace.
 

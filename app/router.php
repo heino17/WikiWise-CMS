@@ -1406,7 +1406,7 @@ function handle_admin_page_save(): void
 
     if ($title === '') {
         flash('error', t('title_required'));
-        redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : ''));
+        redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : '') . '#content-field');
         return;
     }
     $slug = $slugInput !== '' ? slugify($slugInput) : slugify($title);
@@ -1605,10 +1605,10 @@ function handle_admin_page_save(): void
             redirect(url('admin/pages'));
         }
         // Nach dem Speichern im Editor bleiben, auch wenn der Slug geaendert wurde.
-        redirect(url('admin/pages/edit') . '?slug=' . urlencode($slug));
+        redirect(url('admin/pages/edit') . '?slug=' . urlencode($slug) . '#content-field');
     }
     flash('error', t('save_failed'));
-    redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : ''));
+    redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : '') . '#content-field');
 }
 
 function handle_admin_page_duplicate(): void

@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.32] – 2026-12-28
+
+### Fixed
+
+- **Content anchor after saving** — “Save & stay” on the page form now redirects back to the edit form with the `#content-field` anchor on the “Content” label (success and error redirects alike), so you land at the editor again instead of at the top of the form. A small script in the page form re-anchors the label after TinyMCE has initialised (its remembered/custom height shifts everything below it) and keeps the label clear of the pinned `.page-form-actions.is-sticky` bar.
+
+
 ## [1.104.31] – 2026-12-28
 
 ### Added

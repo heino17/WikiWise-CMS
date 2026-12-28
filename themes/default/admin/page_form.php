@@ -447,7 +447,7 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
         </div>
     </details>
 
-    <label class="page-content-field"><?= e(t('content')) ?>
+    <label class="page-content-field" id="content-field"><?= e(t('content')) ?>
         <textarea name="content" id="content" rows="18"><?= e(content_upload_urls_absolute((string)($page['content'] ?? ''))) ?></textarea>
     </label>
 
@@ -677,6 +677,43 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
 <script>window.WW_EDITOR_CONFIG = <?= $editorJson ?>;</script>
 <script src="<?= e(url('assets/js/gallery-editor.js')) ?>"></script>
 <script src="<?= e(url('assets/js/admin-editor.js')) ?>"></script>
+<script>
+// Anker am Feld "Inhalt" nach dem Speichern ("Speichern & bleiben" schickt
+// #content-field mit): Erst zieht TinyMCE die Textarea auf die gemerkte
+// Hoehe und verschiebt alles darunter; der native Hash-Sprung von vorhin
+// sitzt dann nicht mehr. Diese kleine Nachkorrektur setzt das Label erneut
+// oben an - mit Abstand unter der fixierten Aktionsleiste, falls sie klebt.
+(function () {
+    if (window.location.hash !== '#content-field' && window.location.hash !== '#content') return;
+    var label = document.getElementById('content-field');
+    if (!label) return;
+    function scrollToAnchor() {
+        var bar = document.querySelector('[data-page-actions]');
+        var offset = 12;
+        if (bar && bar.classList.contains('is-sticky')) {
+            offset = Math.round(bar.getBoundingClientRect().bottom) + 12;
+            if (offset < 12) offset = 12;
+        }
+        var target = window.scrollY + label.getBoundingClientRect().top - offset;
+        window.scrollTo(0, Math.max(0, target));
+    }
+    function schedule() {
+        if (window.requestAnimationFrame) {
+            window.requestAnimationFrame(function () { window.requestAnimationFrame(scrollToAnchor); });
+        } else {
+            scrollToAnchor();
+        }
+    }
+    window.addEventListener('load', schedule);
+    if (document.readyState === 'complete') schedule();
+    [300, 1000, 2000].forEach(function (ms) { window.setTimeout(schedule, ms); });
+    if (window.tinymce && typeof window.tinymce.on === 'function') {
+        window.tinymce.on('AddEditor', function (event) {
+            if (event && event.editor) { event.editor.on('init', schedule); }
+        });
+    }
+})();
+</script>
 <script>
 // Schlagwort-Feld: Die vorhandenen Schlagworte aus dem kommagetrennten Feld
 // werden zu Pillen. Das Feld selbst bleibt das Eingabefeld fuer neue; beim

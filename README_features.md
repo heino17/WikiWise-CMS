@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.31
+- **Version:** 1.104.32
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -267,7 +267,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 
 - **Sprache** der Editor-Oberfläche folgt der Admin-Sprache; Englisch ist im Core, die übrigen sieben installierten Sprachen nutzen lokale Sprachpakete unter `assets/tinymce/langs/` (`de`, `es`, `fr_FR`, `ja`, `ko_KR`, `ru`, `zh_CN`), sonst gilt Englisch.
 - **Skin** folgt dem aktiven Hell/Dunkel-Modus (oxide / oxide-dark).
-- **Editor-Höhe merken:** Wie in der Theme-Werkstatt merkt sich der Browser auch hier die einmal gezogene Höhe (localStorage `ww-page-editor-height`) – beim nächsten Seitenformular (neu wie bearbeiten) startet der Editor mit dieser Höhe. Nur die Höhe, nie die Breite. Das Feld „Inhalt“ ist per `scroll-margin-top` gegen die fixierte Aktionsleiste oben angedockt, damit Label und Editor-Anfang beim Anspringen nicht unter ihr verschwinden.
+- **Editor-Höhe merken:** Wie in der Theme-Werkstatt merkt sich der Browser auch hier die einmal gezogene Höhe (localStorage `ww-page-editor-height`) – beim nächsten Seitenformular (neu wie bearbeiten) startet der Editor mit dieser Höhe. Nur die Höhe, nie die Breite. Das Feld „Inhalt“ ist per `scroll-margin-top` gegen die fixierte Aktionsleiste oben angedockt, damit Label und Editor-Anfang beim Anspringen nicht unter ihr verschwinden; „Speichern & bleiben“ liefert gleich den Anker `#content-field` mit, und eine kleine Nachkorrektur setzt das Label nach dem TinyMCE-Start wieder exakt unter die klebende Leiste.
 - **Zwei Toolbar-Zeilen:** Undo/Redo · Formate · Fett/Kursiv/Unterstrichen · Ausrichtung · Listen · Link/Unlink · Bild · Galerie · Media · Tabelle · Hinweis-Block; zweite Zeile Schriftart/-größe, Text-/Hintergrundfarbe, Format entfernen, Suchen/Ersetzen, Sonderzeichen, Emoticons, Datum, Code, Vollbild.
 - **Plugins:** lists, link, image, table, media, code, fullscreen, help, wordcount sowie accordion, charmap, emoticons, insertdatetime, searchreplace.
 
