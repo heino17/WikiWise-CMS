@@ -49,6 +49,8 @@ return [
     'admin_nav_toggle' => 'Afficher ou masquer le menu d’administration',
     'page' => 'Page',
     'content' => 'Contenu',
+    'content_anchor_jump' => 'Ancre : aller au contenu après l’enregistrement',
+    'content_anchor_jump_hint' => 'Après l’enregistrement (« Enregistrer et rester »), revenir au champ « Contenu », sous la barre d’actions épinglée. Désactivez si le formulaire doit commencer en haut (p. ex. Brouillon → Publié uniquement). Le navigateur mémorise le choix.',
     'site_title' => 'Titre du site',
     'site_slogan' => 'Slogan (facultatif)',
     'site_slogan_placeholder' => 'ex. : La routine, très peu pour nous',

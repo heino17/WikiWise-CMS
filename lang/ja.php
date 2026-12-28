@@ -49,6 +49,8 @@ return [
     'admin_nav_toggle' => '管理メニューを開閉',
     'page' => 'ページ',
     'content' => '本文',
+    'content_anchor_jump' => 'アンカー：保存後に本文へ移動',
+    'content_anchor_jump_hint' => '保存後（「保存して続ける」）、固定されたアクションバーの下にある「本文」フィールドに戻ります。フォームを先頭から始める場合はオフにしてください（例：下書き→公開のみ変更）。選択はブラウザが覚えます。',
     'site_title' => 'サイトタイトル',
     'site_slogan' => 'スローガン（任意）',
     'site_slogan_placeholder' => '例：普通じゃつまらない',

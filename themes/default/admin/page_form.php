@@ -447,9 +447,18 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
         </div>
     </details>
 
-    <label class="page-content-field" id="content-field"><?= e(t('content')) ?>
-        <textarea name="content" id="content" rows="18"><?= e(content_upload_urls_absolute((string)($page['content'] ?? ''))) ?></textarea>
-    </label>
+    <div class="page-content-head">
+        <label class="page-content-field" id="content-field" for="content"><?= e(t('content')) ?></label>
+        <label class="page-content-anchor" title="<?= e(t('content_anchor_jump_hint')) ?>">
+            <span><?= e(t('content_anchor_jump')) ?></span>
+            <span class="switch">
+                <input type="checkbox" data-content-anchor checked>
+                <span class="slider"></span>
+            </span>
+        </label>
+    </div>
+    <input type="hidden" name="content_anchor" data-content-anchor-value value="1">
+    <textarea name="content" id="content" rows="18"><?= e(content_upload_urls_absolute((string)($page['content'] ?? ''))) ?></textarea>
 
     <fieldset>
         <legend><?= e(t('in_menu_show')) ?></legend>
@@ -678,6 +687,28 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
 <script src="<?= e(url('assets/js/gallery-editor.js')) ?>"></script>
 <script src="<?= e(url('assets/js/admin-editor.js')) ?>"></script>
 <script>
+// Schalter neben "Inhalt": Soll "Speichern & bleiben" wieder zum Editor
+// springen (Anker #content-field) oder oben landen? Die Wahl merkt sich der
+// Browser (localStorage); ein verstecktes Feld schickt sie beim Speichern
+// mit, damit der Redirect im Server den Anker nur bei "an" anhaengt.
+(function () {
+    var box = document.querySelector('[data-content-anchor]');
+    var hidden = document.querySelector('[data-content-anchor-value]');
+    if (!box || !hidden) return;
+    function apply(on) {
+        box.checked = on;
+        hidden.value = on ? '1' : '0';
+    }
+    var enabled = true;
+    try { enabled = window.localStorage.getItem('ww_content_anchor') !== '0'; } catch (e) {}
+    apply(enabled);
+    box.addEventListener('change', function () {
+        apply(box.checked);
+        try { window.localStorage.setItem('ww_content_anchor', box.checked ? '1' : '0'); } catch (e) {}
+    });
+})();
+</script>
+<script>
 // Anker am Feld "Inhalt" nach dem Speichern ("Speichern & bleiben" schickt
 // #content-field mit): Erst zieht TinyMCE die Textarea auf die gemerkte
 // Hoehe und verschiebt alles darunter; der native Hash-Sprung von vorhin
@@ -685,6 +716,9 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
 // oben an - mit Abstand unter der fixierten Aktionsleiste, falls sie klebt.
 (function () {
     if (window.location.hash !== '#content-field' && window.location.hash !== '#content') return;
+    var anchorEnabled = true;
+    try { anchorEnabled = window.localStorage.getItem('ww_content_anchor') !== '0'; } catch (e) {}
+    if (!anchorEnabled) return;
     var label = document.getElementById('content-field');
     if (!label) return;
     function scrollToAnchor() {

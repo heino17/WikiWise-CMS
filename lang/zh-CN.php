@@ -49,6 +49,8 @@ return [
     'admin_nav_toggle' => '展开或收起管理菜单',
     'page' => '页面',
     'content' => '正文',
+    'content_anchor_jump' => '锚点：保存后跳到正文',
+    'content_anchor_jump_hint' => '保存后（“保存并继续”）返回固定操作栏下方的“正文”字段。如果希望表单从顶部开始（例如仅从草稿切换为已发布），请关闭。浏览器的选择会被记住。',
     'site_title' => '网站标题',
     'site_slogan' => '副标题（可选）',
     'site_slogan_placeholder' => '例如：拒绝平庸',

@@ -49,6 +49,8 @@ return [
     'admin_nav_toggle' => '관리자 메뉴 열기/닫기',
     'page' => '페이지',
     'content' => '내용',
+    'content_anchor_jump' => '앵커: 저장 후 내용으로 이동',
+    'content_anchor_jump_hint' => '저장 후(“저장하고 계속”) 고정된 작업 표시줄 아래의 “내용” 필드로 돌아갑니다. 양식이 맨 위에서 시작해야 할 경우 끄세요(예: 초안 → 게시만 변경). 선택은 브라우저가 기억합니다.',
     'site_title' => '사이트 제목',
     'site_slogan' => '슬로건(선택)',
     'site_slogan_placeholder' => '예: 평범한 건 지루하니까',

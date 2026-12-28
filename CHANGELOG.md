@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.33] – 2026-12-28
+
+### Added
+
+- **Content-anchor switch** — next to the “Content” label on the page form now sits a small switch (“Anchor: jump to content after saving”, with tooltip, all eight languages). The browser remembers the choice (`localStorage` `ww_content_anchor`); it travels as the hidden `content_anchor` field, and the save redirects only append `#content-field` when it is on. Turn it off when a save should land at the top instead — e.g. only switching Draft → Published — while keeping the jump for normal editing saves.
+
+
 ## [1.104.32] – 2026-12-28
 
 ### Fixed

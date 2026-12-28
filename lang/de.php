@@ -49,6 +49,8 @@ return [
     'admin_nav_toggle' => 'Admin-Menü ein- oder ausklappen',
     'page' => 'Seite',
     'content' => 'Inhalt',
+    'content_anchor_jump' => 'Anker: nach Speichern zum Inhalt springen',
+    'content_anchor_jump_hint' => 'Nach dem Speichern („Speichern & bleiben“) wieder am Feld „Inhalt“ landen, unter der fixierten Aktionsleiste. Ausschalten, wenn die Seite stattdessen oben starten soll (z. B. nur Entwurf → Veröffentlicht). Die Wahl merkt sich der Browser.',
     'site_title' => 'Seitentitel',
     'site_slogan' => 'Slogan (optional)',
     'site_slogan_placeholder' => 'z. B. Normal ist langweilig',

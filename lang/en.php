@@ -49,6 +49,8 @@ return [
     'admin_nav_toggle' => 'Show or hide the admin menu',
     'page' => 'Page',
     'content' => 'Content',
+    'content_anchor_jump' => 'Anchor: jump to content after saving',
+    'content_anchor_jump_hint' => 'After saving (“Save & stay”), land back at the “Content” field, below the pinned action bar. Turn off if the form should start at the top instead (e.g. only switching Draft → Published). The browser remembers the choice.',
     'site_title' => 'Site title',
     'site_slogan' => 'Slogan (optional)',
     'site_slogan_placeholder' => 'e.g. Normal is boring',

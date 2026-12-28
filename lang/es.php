@@ -49,6 +49,8 @@ return [
     'admin_nav_toggle' => 'Mostrar u ocultar el menú de administración',
     'page' => 'Página',
     'content' => 'Contenido',
+    'content_anchor_jump' => 'Ancla: ir al contenido al guardar',
+    'content_anchor_jump_hint' => 'Después de guardar («Guardar y permanecer»), volver al campo «Contenido», debajo de la barra de acciones fijada. Desactivar si el formulario debe empezar arriba (p. ej. solo cambiar Borrador → Publicado). El navegador recuerda la elección.',
     'site_title' => 'Título del sitio',
     'site_slogan' => 'Eslogan (opcional)',
     'site_slogan_placeholder' => 'p. ej., Lo normal es aburrido',

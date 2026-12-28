@@ -1343,6 +1343,9 @@ function handle_admin_page_save(): void
     // Der normale Speichern-Button bleibt im Editor; nur "Speichern/schliessen"
     // schickt "close" und fuehrt zurueck zur Seitenliste.
     $closeAfterSave = ((string)($_POST['save_action'] ?? 'stay')) === 'close';
+    // Schalter neben "Inhalt": Anker nur anhaengen, wenn er an ist (fehlt das
+    // Feld - altes Formular - gilt wie bisher "an").
+    $contentAnchorSuffix = (!isset($_POST['content_anchor']) || (string)$_POST['content_anchor'] === '1') ? '#content-field' : '';
     $originalSlug = trim((string)($_POST['original_slug'] ?? ''));
     $title = trim((string)($_POST['title'] ?? ''));
     $slugInput = trim((string)($_POST['slug'] ?? ''));
@@ -1406,7 +1409,7 @@ function handle_admin_page_save(): void
 
     if ($title === '') {
         flash('error', t('title_required'));
-        redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : '') . '#content-field');
+        redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : '') . $contentAnchorSuffix);
         return;
     }
     $slug = $slugInput !== '' ? slugify($slugInput) : slugify($title);
@@ -1419,7 +1422,7 @@ function handle_admin_page_save(): void
     // erreichbar. Deshalb hier frueh und deutlich ablehnen.
     if ($slug === 'fluss') {
         flash('error', t('slug_reserved'));
-        redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : ''));
+        redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : '') . $contentAnchorSuffix);
         return;
     }
 
@@ -1605,10 +1608,10 @@ function handle_admin_page_save(): void
             redirect(url('admin/pages'));
         }
         // Nach dem Speichern im Editor bleiben, auch wenn der Slug geaendert wurde.
-        redirect(url('admin/pages/edit') . '?slug=' . urlencode($slug) . '#content-field');
+        redirect(url('admin/pages/edit') . '?slug=' . urlencode($slug) . $contentAnchorSuffix);
     }
     flash('error', t('save_failed'));
-    redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : '') . '#content-field');
+    redirect(url('admin/pages/edit') . ($originalSlug !== '' ? '?slug=' . urlencode($originalSlug) : '') . $contentAnchorSuffix);
 }
 
 function handle_admin_page_duplicate(): void
