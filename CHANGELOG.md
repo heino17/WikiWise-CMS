@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.40] – 2026-12-29
+
+### Fixed
+
+- **Cloak toolbar icon no longer filled black** — TinyMCES skin paints toolbar SVGs with a dark fill (`.tox .tox-tbtn svg`), which filled the open lock drawing of the 🔒 cloak button; the icon now sets `fill: none` inline (and the admin CSS guards it), so only the currentColor outline shows.
+
+
+
 ## [1.104.39] – 2026-12-28
 
 ### Fixed

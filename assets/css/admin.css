@@ -558,7 +558,14 @@ label { display: block; margin: .5rem 0; }
     .settings-appearance-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .settings-row-palette { align-items: flex-start; }
-.settings-row-palette .settings-palette { flex: 0 1 18rem; min-width: 0; }
+.settings-row-palette /* Cloak-Toolbar-Icon: TinyMCES Skin fuellt SVGs dunkel (.tox-tbtn svg).
+   Fuer den Schloss-Button (wwcloak) bleibt die Zeichnung offen (nur
+   currentColor-Strich), wie gezeichnet. */
+.tox .tox-tbtn[aria-label^="Adressblock schützen"] svg,
+.tox .tox-tbtn[aria-label^="Protect address block"] svg {
+    fill: none !important;
+}
+.settings-palette { flex: 0 1 18rem; min-width: 0; }
 .settings-row-palette .settings-default-mode { flex: 0 1 15rem; min-width: 0; }
 .settings-row-palette .custom-colors { flex: 1 1 100%; width: 100%; min-width: 0; }
 .settings-tabs {

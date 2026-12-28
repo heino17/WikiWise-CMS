@@ -692,7 +692,7 @@
                 editor.nodeChanged();
                 editor.focus();
             };
-            editor.ui.registry.addIcon('wwcloak', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"></circle></svg>');
+            editor.ui.registry.addIcon('wwcloak', '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><rect x="4" y="10" width="16" height="10" rx="2" style="fill:none"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3" style="fill:none"></path><circle cx="12" cy="15" r="1.6" style="fill:currentColor"></circle></svg>');
             editor.ui.registry.addButton('wwcloak', {
                 icon: 'wwcloak',
                 tooltip: (labels.title || 'Adressblock schützen') + (labels.emailHint ? ' — ' + labels.emailHint : ''),
