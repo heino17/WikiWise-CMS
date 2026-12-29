@@ -1515,7 +1515,7 @@ function custom_font_weight_css(string $weight): string
 {
     $map = [
         'medium' => '500',
-        'mediumplus' => '550',
+        'mediumplus' => '500',
         'semibold' => '600',
         'bold' => '700',
     ];
@@ -1727,15 +1727,16 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
         if ($maxWeightNum > 400) {
             $parts[] = '--header-link-max-weight: ' . $maxWeightNum . $suffix;
         }
-        // Mittel+ (550) wird in statischen Schriften zu 600 gesnappt;
-        // ein hauchduenner farbgleicher Schatten macht 500 dagegen sichtbar
-        // kraeftiger, ohne die Stufe zu wechseln (Fake-Bold-Trick).
+        // Mittel+ laeuft als 500 mit Fake-Bold-Schatten: 550 wird in
+        // statischen Schriften sonst zu 600 gesnappt (= Halbfett). Ein
+        // farbgleicher Schatten auf 500 liegt optisch zwischen 500 und
+        // 600, ohne die Stufe zu wechseln.
         $hasMediumPlus = false;
         foreach (custom_font_weight_keys() as $wKey) {
             if (strtolower(trim((string)($settings[$group][$wKey . '_weight'] ?? ''))) === 'mediumplus') { $hasMediumPlus = true; break; }
         }
         if ($hasMediumPlus) {
-            $parts[] = '--header-link-faux-shadow: 0 0 .35px currentColor' . $suffix;
+            $parts[] = '--header-link-faux-shadow: 0 0 .8px currentColor' . $suffix;
         }
     }
     return implode('; ', $parts);

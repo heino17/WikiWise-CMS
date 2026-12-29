@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.48] – 2026-12-29
+
+### Changed
+
+- **Medium+ is now true 500 + fake-bold, not 550** — measured on the system font: 550 snaps to (pixel-identical) 600, so “Medium+” was just Semi-bold. Medium+ now runs as weight 500 with a stronger same-colour text-shadow (`.8px`), landing optically between Medium and Semi-bold (ink coverage sits midway); in variable fonts the shadow thickens the interpolated step alike.
+
+
 ## [1.104.47] – 2026-12-29
 
 ### Changed
