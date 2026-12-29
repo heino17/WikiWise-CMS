@@ -18,6 +18,59 @@
     font-display: swap;
 }
 
+/* Selbst gehostete Header-/Editor-Schriften (alle SIL OFL 1.1, Lizenzen in assets/fonts/*-OFL.txt).
+   Nur Latin-Subset, zusammen ca. 240 KB; @font-face wird vom Browser erst geladen,
+   wenn eine Seite die Schrift wirklich verwendet (0 Bytes sonst). */
+@font-face {
+    font-family: 'Cinzel';
+    src: url('../fonts/Cinzel-VF.woff2') format('woff2');
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Marcellus';
+    src: url('../fonts/Marcellus-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('../fonts/CormorantGaramond-VF.woff2') format('woff2');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('../fonts/CormorantGaramond-Italic-VF.woff2') format('woff2');
+    font-weight: 300 700;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Italiana';
+    src: url('../fonts/Italiana-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Great Vibes';
+    src: url('../fonts/GreatVibes-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Metal Mania';
+    src: url('../fonts/MetalMania-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 @font-face {
     font-family: 'Source Han Serif CN';
     src: url('../fonts/SourceHanSerifCN-VF.otf.woff2') format('woff2');

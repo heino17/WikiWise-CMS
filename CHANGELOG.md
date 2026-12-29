@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.53] – 2026-12-29
+
+### Added
+
+- **Six self-hosted header/editor fonts (SIL OFL 1.1)** — Cinzel (variable 400–900, classical Roman capitals), Marcellus, Cormorant Garamond (variable 300–700, incl. italic), Italiana, Great Vibes (formal script) and Metal Mania (the user-supplied `MetalMania-Regular.ttf`, verified against Google Fonts: SIL OFL 1.1, © Open Window) join the system fonts in the header-font dropdowns and the editor; latin subset only, ~240 KB total, licence texts in `assets/fonts/*-OFL.txt`. @font-face files load lazily, so pages that do not use a font pay nothing.
+
+
 ## [1.104.52] – 2026-12-29
 
 ### Fixed

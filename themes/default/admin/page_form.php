@@ -200,7 +200,7 @@ $defaultEditorConfig = [
         'undo redo | styles | bold italic underline | alignleft aligncenter alignright | bullist numlist | link unlink image media table',
         'fontfamily fontsize | forecolor backcolor | removeformat | searchreplace charmap emoticons insertdatetime | code fullscreen',
     ],
-    'fontFamilyFormats' => 'System=system-ui,-apple-system,Segoe UI,Roboto,sans-serif;Arial=Arial,Helvetica,sans-serif;Georgia=Georgia,serif;Verdana=Verdana,Geneva,sans-serif;Courier New=Courier New,Courier,monospace',
+    'fontFamilyFormats' => 'System=system-ui,-apple-system,Segoe UI,Roboto,sans-serif;Arial=Arial,Helvetica,sans-serif;Georgia=Georgia,serif;Verdana=Verdana,Geneva,sans-serif;Courier New=Courier New,Courier,monospace;Cinzel=Cinzel,Georgia,serif;Marcellus=Marcellus,Georgia,serif;Cormorant Garamond=Cormorant Garamond,Georgia,serif;Italiana=Italiana,Georgia,serif;Great Vibes=Great Vibes,Georgia,serif;Metal Mania=Metal Mania,Georgia,serif',
     'fontSizeFormats' => '12px 14px 16px 18px 24px 32px',
     'linkGroups' => $editorLinksByLang,
     'linkLabels' => $editorLangLabels,

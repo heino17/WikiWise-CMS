@@ -1513,13 +1513,20 @@ function custom_font_weight_options(): array
 
 function header_font_family_options(): array
 {
-    // Gleiche Auswahl wie im Editor (font_family_formats in page_form.php).
+    // Gleiche Auswahl wie im Editor (font_family_formats in page_form.php)
+    // plus sechs selbst gehostete OFL-Schriften (assets/fonts/, siehe fonts.css).
     return [
         '' => 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
         'arial' => 'Arial, Helvetica, sans-serif',
         'georgia' => 'Georgia, serif',
         'verdana' => 'Verdana, Geneva, sans-serif',
         'courier' => 'Courier New, Courier, monospace',
+        'cinzel' => 'Cinzel, Georgia, serif',
+        'marcellus' => 'Marcellus, Georgia, serif',
+        'cormorant' => 'Cormorant Garamond, Georgia, serif',
+        'italiana' => 'Italiana, Georgia, serif',
+        'greatvibes' => 'Great Vibes, Georgia, serif',
+        'metalmania' => 'Metal Mania, Georgia, serif',
     ];
 }
 

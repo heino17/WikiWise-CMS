@@ -447,7 +447,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                             </div>
                         </div>
                     <?php endforeach; ?>
-                    <?php $headerFontOptions = ['' => t('custom_header_font_system'), 'arial' => 'Arial', 'georgia' => 'Georgia', 'verdana' => 'Verdana', 'courier' => 'Courier New']; ?>
+                    <?php $headerFontOptions = ['' => t('custom_header_font_system'), 'arial' => 'Arial', 'georgia' => 'Georgia', 'verdana' => 'Verdana', 'courier' => 'Courier New', 'cinzel' => 'Cinzel', 'marcellus' => 'Marcellus', 'cormorant' => 'Cormorant Garamond', 'italiana' => 'Italiana', 'greatvibes' => 'Great Vibes', 'metalmania' => 'Metal Mania']; ?>
                     <?php $headerFontValue = strtolower(trim((string)($settings[$group]['header_font_family'] ?? ''))); ?>
                     <div class="custom-color-group" data-color-group="header-font">
                         <h4 class="custom-color-group-title"><?= e(t('custom_group_header')) ?></h4>

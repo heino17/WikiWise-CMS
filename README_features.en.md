@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.52
+- **Version:** 1.104.53
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -428,7 +428,7 @@ Self-hosted **TinyMCE 6.8.5** under `assets/tinymce/`, no external requests.
   - **Live preview cards (light and dark side by side)** with automatic **WCAG contrast check** (text/surface, link/surface, button text/accent),
   - per mode (light/dark) **19 colours** in five groups: **Surfaces & borders** (base colour, background, secondary surface, hover, active, border), **Text** (text, secondary text, muted text), **Accent & links** (accent, hover, accent text, links), **States** (danger, hover, success) and **Code, tables & quotes** (code surface, table header, blockquote line); each field sits in a subtly bordered card with a colour picker and an editable **hex input**,
   - surfaces, borders, accents, states as well as code/table/blockquote colours have an **opacity slider** (0–100 %) and a **transparent** checkbox (0 % equals `transparent`; below 100 % `rgba(...)` is stored). The last chosen colour is remembered when switching to 0 % / “transparent” and returns immediately when moving back above 0 %,
-  - **Header font** (per light/dark, Custom palette only): the same choice as in the editor (system font, Arial, Georgia, Verdana, Courier New) for the site title, header menu and – when “Header menu colours in the sidebar” is on – the sidebar; stored as `header_font_family` per mode, emitted as `--header-font-family`.
+  - **Header font** (per light/dark, Custom palette only): the same choice as in the editor (system font, Arial, Georgia, Verdana, Courier New plus six self-hosted OFL fonts: Cinzel, Marcellus, Cormorant Garamond, Italiana, Great Vibes, Metal Mania) for the site title, header menu and – when “Header menu colours in the sidebar” is on – the sidebar; stored as `header_font_family` per mode, emitted as `--header-font-family`.
   - **text, link and base colours** (`text_primary`, `text_secondary`, `text_muted`, `on_accent`, `link_color`, `bg_base`) deliberately have neither an opacity slider nor a transparent checkbox and remain fully opaque; `transparent` is also ignored on save.
 - **Background image:** one card per light/dark (light left, dark right; stacked on narrow windows) with filename from `data/uploads`, upload, preview and opacity 0–100 % (applied directly to the image). The background colour sits on top with its own opacity – above the opaque **base colour** (`--bg-base`), so even 2 % or 70 % in “Custom colours” has a visible effect.
 - **Surface textures:** hatching in the header, dot grid in content & sidebar (follow colour palette and mode) plus a **texture strength slider** (25–300 %, default 100 %) with live preview for all colour palettes.
