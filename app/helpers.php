@@ -1727,6 +1727,16 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
         if ($maxWeightNum > 400) {
             $parts[] = '--header-link-max-weight: ' . $maxWeightNum . $suffix;
         }
+        // Mittel+ (550) wird in statischen Schriften zu 600 gesnappt;
+        // ein hauchduenner farbgleicher Schatten macht 500 dagegen sichtbar
+        // kraeftiger, ohne die Stufe zu wechseln (Fake-Bold-Trick).
+        $hasMediumPlus = false;
+        foreach (custom_font_weight_keys() as $wKey) {
+            if (strtolower(trim((string)($settings[$group][$wKey . '_weight'] ?? ''))) === 'mediumplus') { $hasMediumPlus = true; break; }
+        }
+        if ($hasMediumPlus) {
+            $parts[] = '--header-link-faux-shadow: 0 0 .35px currentColor' . $suffix;
+        }
     }
     return implode('; ', $parts);
 }

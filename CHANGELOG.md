@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.47] – 2026-12-29
+
+### Changed
+
+- **Medium+ header links get a subtle fake-bold** — the new 550 weight snaps to 600 in static system fonts, so “Medium+” now also emits `--header-link-faux-shadow: 0 0 .35px currentColor`-style text-shadow (value only when any of the three header weights is `mediumplus`), applied to the header menu titles and the header-coloured sidebar rows. In variable fonts this slightly thickens the already interpolated 550; in static fonts it makes the step visibly stronger than 500 without jumping to a different face.
+
+
 ## [1.104.46] – 2026-12-29
 
 ### Added
