@@ -2438,10 +2438,6 @@ function handle_admin_settings_save(): void
         if (header_letter_spacing_css($spacingVal) !== '') {
             $out['header_letter_spacing'] = max(-5, min(30, $spacingVal));
         }
-        $stretchVal = array_key_exists('header_font_stretch', $posted) ? (int)$posted['header_font_stretch'] : (int)($current[$group]['header_font_stretch'] ?? 100);
-        if (header_font_stretch_css($stretchVal) !== '') {
-            $out['header_font_stretch'] = max(50, min(150, $stretchVal));
-        }
         $settings[$group] = $out;
     }
     $settings['bg_light'] = trim((string)($_POST['bg_light'] ?? $current['bg_light'] ?? ''));

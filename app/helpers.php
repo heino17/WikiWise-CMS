@@ -1551,12 +1551,6 @@ function header_letter_spacing_css($hundredths): string
     return $v === 0 ? '' : rtrim(rtrim(number_format($v / 100, 2, '.', ''), '0'), '.') . 'em';
 }
 
-function header_font_stretch_css($percent): string
-{
-    $pct = max(50, min(150, (int)$percent));
-    return $pct === 100 ? '' : $pct . '%';
-}
-
 function custom_font_weight_css(string $weight): string
 {
     $map = [
@@ -1795,10 +1789,6 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
         $headerSpacing = header_letter_spacing_css($settings[$group]['header_letter_spacing'] ?? 0);
         if ($headerSpacing !== '') {
             $parts[] = '--header-letter-spacing: ' . $headerSpacing . $suffix;
-        }
-        $headerStretch = header_font_stretch_css($settings[$group]['header_font_stretch'] ?? 100);
-        if ($headerStretch !== '') {
-            $parts[] = '--header-font-stretch: ' . $headerStretch . $suffix;
         }
     }
     return implode('; ', $parts);

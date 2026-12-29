@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.57] – 2026-12-29
+
+### Changed
+
+- **Removed the ineffective “Font stretch” slider** — none of the bundled or system fonts provides a `wdth` axis, so the control never visibly changed anything (nothing was broken, it was simply inert). The Header font card is now followed by one stacked card holding **font size** and **letter spacing**, which matches the taller Header font card better. Stored legacy `header_font_stretch` values are ignored.
+
+
 ## [1.104.56] – 2026-12-29
 
 ### Changed
