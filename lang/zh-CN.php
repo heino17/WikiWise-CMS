@@ -651,6 +651,7 @@ return [
     'custom_font_weight_label' => '字重',
     'custom_font_weight_normal' => '常规',
     'custom_font_weight_medium' => '中等',
+    'custom_font_weight_mediumplus' => '中等+',
     'custom_font_weight_semibold' => '半粗',
     'custom_font_weight_bold' => '粗体',
     'custom_alpha_opaque' => '不透明',

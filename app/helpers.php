@@ -1489,6 +1489,7 @@ function custom_font_weight_options(): array
     $defaults = [
         '' => 'Normal',
         'medium' => 'Mittel',
+        'mediumplus' => 'Mittel+',
         'semibold' => 'Halbfett',
         'bold' => 'Fett',
     ];
@@ -1499,6 +1500,7 @@ function custom_font_weight_options(): array
     $keyMap = [
         '' => 'custom_font_weight_normal',
         'medium' => 'custom_font_weight_medium',
+        'mediumplus' => 'custom_font_weight_mediumplus',
         'semibold' => 'custom_font_weight_semibold',
         'bold' => 'custom_font_weight_bold',
     ];
@@ -1513,6 +1515,7 @@ function custom_font_weight_css(string $weight): string
 {
     $map = [
         'medium' => '500',
+        'mediumplus' => '550',
         'semibold' => '600',
         'bold' => '700',
     ];

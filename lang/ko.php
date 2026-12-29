@@ -651,6 +651,7 @@ return [
     'custom_font_weight_label' => '글꼴 굵기',
     'custom_font_weight_normal' => '보통',
     'custom_font_weight_medium' => '중간',
+    'custom_font_weight_mediumplus' => '중간+',
     'custom_font_weight_semibold' => '약간 굵게',
     'custom_font_weight_bold' => '굵게',
     'custom_alpha_opaque' => '불투명',

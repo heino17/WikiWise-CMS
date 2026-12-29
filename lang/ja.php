@@ -651,6 +651,7 @@ return [
     'custom_font_weight_label' => '文字の太さ',
     'custom_font_weight_normal' => '標準',
     'custom_font_weight_medium' => 'やや太め',
+    'custom_font_weight_mediumplus' => 'やや太め+',
     'custom_font_weight_semibold' => '中太',
     'custom_font_weight_bold' => '太字',
     'custom_alpha_opaque' => '不透明',

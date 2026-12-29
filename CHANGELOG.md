@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.46] – 2026-12-29
+
+### Added
+
+- **New header-link weight “Medium+” (550)** — between Medium (500) and Semi-bold (600) in the custom-palette font-weight dropdowns (header link/hover/active); lang key `custom_font_weight_mediumplus` in all eight languages. Renders as a true in-between step in variable fonts (e.g. CJK); with static system fonts the browser snaps to the nearest available weight.
+
+
 - **Pending for the next release:** rebuild `wikiwise-demo-marjan.zip` with the current state (including v1.104.45 blur removal), then push/tag.
 
 ## [1.104.45] – 2026-12-29
