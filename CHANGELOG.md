@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.49] – 2026-12-29
+
+### Changed
+
+- **Medium+ shadow tuned to .5px; weight snapping documented** — the fake-bold shadow on Medium+ is now `.5px` (measured ink: 500 pur 257 → Medium+ 322 → 600/Bold 401 on the local system font, a smaller step). Also measured: the local system font ships only Regular and Bold faces, so 400/500 render identical and 600/700/800/900 render identical — Semi-bold and Bold therefore look the same with static fonts; only variable fonts show all steps.
+
+
 ## [1.104.48] – 2026-12-29
 
 ### Changed
