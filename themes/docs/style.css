@@ -9,7 +9,7 @@ body.theme-docs {
 
 /* Kompakter, klarer Header */
 body.theme-docs .site-header {
-  font-size: 16px;
+  font-size: calc(16px * var(--header-font-scale, 1));
   background-color: var(--header-bg, var(--bg-secondary, #fff));
   border-bottom: 1px solid var(--border-color, #e0d8c8);
 }
@@ -17,9 +17,7 @@ body.theme-docs .site-header .container {
   padding: 1rem 2rem;
 }
 body.theme-docs .brand-title {
-  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: normal;
 }
 body.theme-docs .brand-slogan {
   font-size: .78rem;

@@ -40,16 +40,13 @@ body.theme-editorial .brand-text {
 }
 body.theme-editorial .brand-title {
   font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
-  font-size: clamp(1.55rem, 3vw, 2.25rem);
   font-weight: 700;
-  letter-spacing: .01em;
 }
 body.theme-editorial .brand-slogan {
   margin-left: 0;
   margin-top: .25rem;
   font-size: .88rem;
   font-style: italic;
-  letter-spacing: .02em;
 }
 body.theme-editorial .site-nav.header-nav {
   width: 100%;

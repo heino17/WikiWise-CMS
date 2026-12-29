@@ -17,8 +17,7 @@ body.theme-minimal .site-header .container {
   padding-bottom: 1rem;
 }
 body.theme-minimal .brand-title {
-  font-size: 1rem;
-  letter-spacing: normal;
+  font-weight: 700;
 }
 body.theme-minimal .brand-slogan {
   margin-left: .5rem;

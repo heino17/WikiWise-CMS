@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.55] – 2026-12-29
+
+### Fixed
+
+- **Bundled themes aligned to default header** — docs, handbuch, editorial, minimal, portfolio and tagebuch no longer pin the site title to a fixed 16px/1rem with `letter-spacing: normal`, so the Custom-palette header font, size slider and letter spacing now apply in every theme (docs keeps its compact 16px base, scaled via `--header-font-scale`); editorial keeps its centred masthead layout, its title follows the header values like the menu.
+
+
 ## [1.104.54] – 2026-12-29
 
 ### Added
