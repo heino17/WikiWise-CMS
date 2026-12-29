@@ -14,6 +14,10 @@
     background-repeat: no-repeat;
     background-size: cover;
     background-image: none;
+    /* Eingestellte Bild-Deckkraft (Layout setzt --bg-opacity inline).
+       Ohne Variable gilt die volle Deckkraft. Animiert wird nur, wenn der
+       Body die Klasse ww-page-fade trägt (site.css). */
+    opacity: var(--bg-opacity, 1);
 }
 
 /* Flächen, die das Bild durchscheinen lassen. */

@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.43] – 2026-12-29
+
+### Changed
+
+- **Page fade-in now animates only the background image** — the load fade no longer dims the whole `<body>` (which multiplied body opacity × image opacity and made the image jump at the end when the configured background opacity was below 100%, e.g. 40%). Instead `.sw-bg-bild` animates from 0 to its configured opacity (`--bg-opacity`), so the surface and content stay constant and the end value is reached smoothly at every setting; without a background image the page is simply there immediately. The settings' live preview updates the same CSS variable.
+
+
 ## [1.104.42] – 2026-12-29
 
 ### Security
