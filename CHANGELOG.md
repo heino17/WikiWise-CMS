@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.52] – 2026-12-29
+
+### Fixed
+
+- **Header font “Default” no longer emits a CSS variable** — an empty choice now leaves the theme font untouched (previously the mapped system stack was always emitted, which would have overridden theme brand fonts). Only a concrete choice (Arial/Georgia/Verdana/Courier New) sets `--header-font-family`.
+
+
 ## [1.104.51] – 2026-12-29
 
 ### Added

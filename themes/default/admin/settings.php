@@ -457,9 +457,9 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                                     <label class="custom-color-name" for="hf_<?= e($group) ?>"><?= e(t('custom_header_font_label')) ?></label>
                                 </div>
                                 <div class="custom-color-controls">
-                                    <select id="hf_<?= e($group) ?>" name="<?= e($group) ?>[header_font_family]" data-header-font-group="<?= e($group) ?>" style="font-family: <?= e(header_font_family_css($headerFontValue)) ?>">
+                                    <select id="hf_<?= e($group) ?>" name="<?= e($group) ?>[header_font_family]" data-header-font-group="<?= e($group) ?>" style="font-family: <?= e(header_font_family_options()[$headerFontValue] ?? '') ?>">
                                         <?php foreach ($headerFontOptions as $hfVal => $hfLabel): ?>
-                                        <option value="<?= e($hfVal) ?>" <?= ($headerFontValue === $hfVal) ? 'selected' : '' ?> style="font-family: <?= e(header_font_family_css($hfVal)) ?>"><?= e($hfLabel) ?></option>
+                                        <option value="<?= e($hfVal) ?>" <?= ($headerFontValue === $hfVal) ? 'selected' : '' ?> style="font-family: <?= e(header_font_family_options()[$hfVal] ?? '') ?>"><?= e($hfLabel) ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                 </div>

@@ -1526,6 +1526,9 @@ function header_font_family_options(): array
 function header_font_family_css(string $font): string
 {
     $font = strtolower(trim($font));
+    if ($font === '') {
+        return ''; // leer = Theme-/Systemschrift unangetastet
+    }
     return header_font_family_options()[$font] ?? '';
 }
 
