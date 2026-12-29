@@ -145,9 +145,9 @@ body.sidebar-drawer-open { overflow: hidden; }
 /* Optional: Header-Menue-Farben & Hintergrund auch auf die Seitenleiste anwenden. */
 body.custom-palette.has-header-nav-sidebar .site-sidebar { background-color: var(--header-nav-bg, var(--header-bg, transparent)); }
 body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-row,
-body.custom-palette.has-header-nav-sidebar .site-sidebar .tree-row.menu-item { color: var(--header-link, var(--text-secondary, #6b5744)); font-weight: var(--header-link-weight, 400); text-shadow: var(--header-link-faux-shadow, none); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .tree-row.menu-item { font-family: var(--header-font-family); color: var(--header-link, var(--text-secondary, #6b5744)); font-weight: var(--header-link-weight, 400); text-shadow: var(--header-link-faux-shadow, none); }
 body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-row:hover,
-body.custom-palette.has-header-nav-sidebar .site-sidebar .tree-row.menu-item:hover { color: var(--header-link-hover, var(--accent-color, #b8860b)); font-weight: var(--header-link-hover-weight, var(--header-link-weight, 400)); text-shadow: var(--header-link-faux-shadow, none); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .tree-row.menu-item:hover { font-family: var(--header-font-family); color: var(--header-link-hover, var(--accent-color, #b8860b)); font-weight: var(--header-link-hover-weight, var(--header-link-weight, 400)); text-shadow: var(--header-link-faux-shadow, none); }
 body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-item.active > .menu-row,
 body.custom-palette.has-header-nav-sidebar .site-sidebar .tree-row.menu-item.active { color: var(--header-link-active, var(--accent-color, #b8860b)); font-weight: var(--header-link-active-weight, var(--header-link-weight, 400)); }
 body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-toggle,
@@ -212,7 +212,7 @@ body.custom-palette.has-header-nav-sidebar .site-sidebar .menu-grip { color: inh
 .site-header.sticky { position: sticky; top: 0; z-index: 100; }
 .site-header.sticky.is-scrolled { -webkit-backdrop-filter: blur(12px) saturate(1.05); backdrop-filter: blur(12px) saturate(1.05); }
 .site-header .container { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.25rem; }
-.brand { display: inline-flex; align-items: center; gap: .65rem; flex: 0 1 auto; min-width: 0; max-width: 100%; line-height: 1.2; font-weight: 700; text-decoration: none; color: var(--header-text, var(--text-primary, #3d2f1f)); }
+.brand { font-family: var(--header-font-family); display: inline-flex; align-items: center; gap: .65rem; flex: 0 1 auto; min-width: 0; max-width: 100%; line-height: 1.2; font-weight: 700; text-decoration: none; color: var(--header-text, var(--text-primary, #3d2f1f)); }
 .brand.brand-logo-right { flex-direction: row-reverse; justify-content: flex-end; }
 .brand-logo { display: block; flex-shrink: 0; width: auto; height: auto; max-height: 40px; max-width: 240px; object-fit: contain; }
 .brand-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
@@ -1140,6 +1140,8 @@ html:not(.nav-right-collapsed) .nav-right-toggle {
 .site-nav.header-nav .menu-item { position: relative; padding: .35rem .6rem; border-radius: 6px; color: var(--header-link, var(--text-secondary, #6b5744)); }
 .site-nav.header-nav .menu-item:hover { background: var(--bg-hover, #f1f3f5); color: var(--header-link-hover, var(--accent-color, #b8860b)); }
 .site-nav.header-nav .menu-item.active { background: var(--bg-active, #e8f0fe); color: var(--header-link-active, var(--accent-color, #b8860b)); }
+.site-nav.header-nav, .site-nav.header-nav .menu-title, .site-nav.header-nav a { font-family: var(--header-font-family); }
+body.custom-palette .site-header, body.custom-palette .site-header a, body.custom-palette .site-header .brand-title, body.custom-palette .site-header .brand-slogan { font-family: var(--header-font-family); }
 .site-nav.header-nav .menu-title { display: inline-block; text-align: center; margin-left: 0; text-decoration: none; color: inherit; font-weight: var(--header-link-weight, 400); text-shadow: var(--header-link-faux-shadow, none); white-space: nowrap; }
 /* Reserviert unsichtbar die Breite der staerksten gewaehlten Schriftstaerke, damit das Menue beim Hover nicht wabbelt. */
 .site-nav.header-nav .menu-title::before { display: block; content: attr(data-label); content: attr(data-label) / ""; height: 0; visibility: hidden; overflow: hidden; user-select: none; pointer-events: none; font-weight: var(--header-link-max-weight, var(--header-link-weight, 400)); }

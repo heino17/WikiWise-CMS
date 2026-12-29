@@ -2424,6 +2424,12 @@ function handle_admin_settings_save(): void
                 $out[$wField] = $wVal;
             }
         }
+        $fontVal = array_key_exists('header_font_family', $posted)
+            ? strtolower(trim((string)$posted['header_font_family']))
+            : strtolower(trim((string)($current[$group]['header_font_family'] ?? '')));
+        if (header_font_family_css($fontVal) !== '') {
+            $out['header_font_family'] = $fontVal;
+        }
         $settings[$group] = $out;
     }
     $settings['bg_light'] = trim((string)($_POST['bg_light'] ?? $current['bg_light'] ?? ''));

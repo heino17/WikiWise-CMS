@@ -19,6 +19,10 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             $customForJs[$mode][$key] = $value;
         }
     }
+    $fontVal = strtolower(trim((string)($settings[$group]['header_font_family'] ?? '')));
+    if (header_font_family_css($fontVal) !== '') {
+        $customForJs[$mode]['header_font_family'] = $fontVal;
+    }
 }
 ?>
 <h1><?= e(t('settings')) ?></h1>
@@ -443,6 +447,26 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                             </div>
                         </div>
                     <?php endforeach; ?>
+                    <?php $headerFontOptions = ['' => t('custom_header_font_system'), 'arial' => 'Arial', 'georgia' => 'Georgia', 'verdana' => 'Verdana', 'courier' => 'Courier New']; ?>
+                    <?php $headerFontValue = strtolower(trim((string)($settings[$group]['header_font_family'] ?? ''))); ?>
+                    <div class="custom-color-group" data-color-group="header-font">
+                        <h4 class="custom-color-group-title"><?= e(t('custom_group_header')) ?></h4>
+                        <div class="custom-color-grid">
+                            <div class="custom-color-item">
+                                <div class="custom-color-header">
+                                    <label class="custom-color-name" for="hf_<?= e($group) ?>"><?= e(t('custom_header_font_label')) ?></label>
+                                </div>
+                                <div class="custom-color-controls">
+                                    <select id="hf_<?= e($group) ?>" name="<?= e($group) ?>[header_font_family]" data-header-font-group="<?= e($group) ?>" style="font-family: <?= e(header_font_family_css($headerFontValue)) ?>">
+                                        <?php foreach ($headerFontOptions as $hfVal => $hfLabel): ?>
+                                        <option value="<?= e($hfVal) ?>" <?= ($headerFontValue === $hfVal) ? 'selected' : '' ?> style="font-family: <?= e(header_font_family_css($hfVal)) ?>"><?= e($hfLabel) ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                                <p class="hint"><?= e(t('custom_header_font_hint')) ?></p>
+                            </div>
+                        </div>
+                    </div>
                 </fieldset>
             <?php endforeach; ?>
             <div class="settings-row custom-header-sidebar-row">
@@ -1376,6 +1400,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         var resetOneButtons = Array.prototype.slice.call(document.querySelectorAll('button[data-reset-group]'));
         var weightSelects = Array.prototype.slice.call(document.querySelectorAll('select[data-weight-group]'));
         var weightCssMap = { medium: '500', semibold: '600', bold: '700' };
+        var headerFontCssMap = <?= json_encode(header_font_family_options(), $jsonFlags) ?>;
+        var headerFontSelects = Array.prototype.slice.call(document.querySelectorAll('select[data-header-font-group]'));
 
         function showIoStatus(msg, isError) {
             if (!ioStatus) return;
@@ -1482,6 +1508,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             keys.forEach(function (key) {
                 document.body.style.removeProperty(varName(key));
             });
+            document.body.style.removeProperty('--header-font-family');
+            document.body.style.removeProperty('--header-link-faux-shadow');
         }
 
         function applyVar(key, value) {
@@ -1814,6 +1842,12 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         }
 
         function fillInputs(values) {
+            headerFontSelects.forEach(function (sel) {
+                var mode = shortMode(sel.getAttribute('data-header-font-group') || '');
+                var val = (values[mode] && values[mode].header_font_family) ? values[mode].header_font_family : '';
+                sel.value = headerFontCssMap[val] ? val : '';
+                sel.style.fontFamily = headerFontCssMap[sel.value] || '';
+            });
             inputs.forEach(function (input) {
                 var match = parseName(input.name);
                 if (!match) return;
@@ -1939,6 +1973,12 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                             textureRange.value = String(ts);
                             if (textureOut) textureOut.textContent = ts + ' %';
                         }
+                        [['light', nextLight], ['dark', nextDark]].forEach(function (pair) {
+                            var src = data[pair[0]];
+                            if (!src || typeof src !== 'object') return;
+                            var fv = typeof src.header_font_family === 'string' ? src.header_font_family.trim().toLowerCase() : '';
+                            if (headerFontCssMap[fv]) pair[1].header_font_family = fv;
+                        });
                         custom = { light: nextLight, dark: nextDark };
                         fillInputs(custom);
                         select.value = 'eigene';
@@ -1952,6 +1992,28 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 reader.readAsText(file);
             });
         }
+
+        headerFontSelects.forEach(function (sel) {
+            sel.addEventListener('change', function () {
+                var mode = shortMode(sel.getAttribute('data-header-font-group') || '');
+                if (!mode) return;
+                if (!custom[mode]) custom[mode] = {};
+                var cssVal = headerFontCssMap[sel.value] || '';
+                sel.style.fontFamily = cssVal;
+                if (sel.value) {
+                    custom[mode].header_font_family = sel.value;
+                } else {
+                    delete custom[mode].header_font_family;
+                }
+                if (select.value === 'eigene' && ((mode === 'dark') === dark)) {
+                    if (cssVal) {
+                        document.body.style.setProperty('--header-font-family', cssVal);
+                    } else {
+                        document.body.style.removeProperty('--header-font-family');
+                    }
+                }
+            });
+        });
 
         if (textureRange) {
             textureRange.addEventListener('input', function () {

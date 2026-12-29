@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.51] – 2026-12-29
+
+### Added
+
+- **Header font choice (Custom palette)** — next to the header-link weights, each mode (light/dark) now offers a "`header_font_family`" dropdown with the same five choices the editor uses (System, Arial, Georgia, Verdana, Courier New). Stored per mode in `custom_light`/`custom_dark`, emitted as `--header-font-family` and applied to the site title, the header menu and – where enabled – the header-coloured sidebar rows; travels through palette export/import and previews live in Settings. The CJK `:lang()` rules stay untouched, so CJK pages still render their Source Han Serif faces.
+
+
 ## [1.104.50] – 2026-12-29
 
 ### Changed

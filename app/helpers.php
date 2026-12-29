@@ -1511,6 +1511,24 @@ function custom_font_weight_options(): array
     return $result;
 }
 
+function header_font_family_options(): array
+{
+    // Gleiche Auswahl wie im Editor (font_family_formats in page_form.php).
+    return [
+        '' => 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
+        'arial' => 'Arial, Helvetica, sans-serif',
+        'georgia' => 'Georgia, serif',
+        'verdana' => 'Verdana, Geneva, sans-serif',
+        'courier' => 'Courier New, Courier, monospace',
+    ];
+}
+
+function header_font_family_css(string $font): string
+{
+    $font = strtolower(trim($font));
+    return header_font_family_options()[$font] ?? '';
+}
+
 function custom_font_weight_css(string $weight): string
 {
     $map = [
@@ -1737,6 +1755,10 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
         }
         if ($hasMediumPlus) {
             $parts[] = '--header-link-faux-shadow: 0 0 .4px currentColor' . $suffix;
+        }
+        $headerFontCss = header_font_family_css((string)($settings[$group]['header_font_family'] ?? ''));
+        if ($headerFontCss !== '') {
+            $parts[] = '--header-font-family: ' . $headerFontCss . $suffix;
         }
     }
     return implode('; ', $parts);
