@@ -1736,7 +1736,7 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
             if (strtolower(trim((string)($settings[$group][$wKey . '_weight'] ?? ''))) === 'mediumplus') { $hasMediumPlus = true; break; }
         }
         if ($hasMediumPlus) {
-            $parts[] = '--header-link-faux-shadow: 0 0 .5px currentColor' . $suffix;
+            $parts[] = '--header-link-faux-shadow: 0 0 .4px currentColor' . $suffix;
         }
     }
     return implode('; ', $parts);

@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.50] – 2026-12-29
+
+### Changed
+
+- **Medium+ shadow refined to .4px** — tuned down from .5px after on-screen comparison (live setting verified: `header_link_weight: mediumplus`, computed 500 + .4px shadow). Still visibly stronger than plain Medium, a smaller step towards Semi-bold/Bold.
+
+
 ## [1.104.49] – 2026-12-29
 
 ### Changed
