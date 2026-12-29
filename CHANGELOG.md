@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.44] – 2026-12-29
+
+### Changed
+
+- **Page fade-in reverted to the whole-body fade (v1.104.43 undone)** — animating only the background image (v1.104.43) drifted away from the proven behaviour: the fade must dim the whole `<body>`, because the page surface is part of the effect. `/home` (standard theme, image shining through over Marjan's head) fades cleanly under the body animation, while the docs-theme cards (`/cms-readme`, `/readme-features`) carry their own near-opaque 92% + blur surface — fading only the image made those jump differently. Back to `body.ww-page-fade` (opacity 0→1) as of v1.104.42; the `--bg-opacity` variable approach is removed again.
+
+
 ## [1.104.43] – 2026-12-29
 
 ### Changed

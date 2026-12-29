@@ -1257,7 +1257,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                 var value = Math.max(0, Math.min(100, parseInt(input.value, 10) || 0));
                 if (output) output.textContent = value + ' %';
                 if (bgImage && input.getAttribute('data-mode') === (isDark ? 'dark' : 'light')) {
-                    bgImage.style.setProperty('--bg-opacity', String(value / 100));
+                    bgImage.style.opacity = String(value / 100);
                 }
             }
             input.addEventListener('input', render);
