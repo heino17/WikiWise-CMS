@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.56] – 2026-12-29
+
+### Changed
+
+- **Header colours in sidebar: colours yes, font no** — with “Header menu colours in the sidebar” on, the sidebar keeps taking background and link colours from the Header group, but no longer inherits the header font family, size, letter spacing or stretch; it stays a clear, easily readable menu (decorative header/script fonts belong in the header only).
+
+
 ## [1.104.55] – 2026-12-29
 
 ### Fixed
