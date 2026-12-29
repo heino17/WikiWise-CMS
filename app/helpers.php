@@ -1539,6 +1539,24 @@ function header_font_family_css(string $font): string
     return header_font_family_options()[$font] ?? '';
 }
 
+function header_font_size_css($percent): string
+{
+    $pct = max(80, min(150, (int)$percent));
+    return $pct === 100 ? '' : rtrim(rtrim(number_format($pct / 100, 2, '.', ''), '0'), '.');
+}
+
+function header_letter_spacing_css($hundredths): string
+{
+    $v = max(-5, min(30, (int)$hundredths));
+    return $v === 0 ? '' : rtrim(rtrim(number_format($v / 100, 2, '.', ''), '0'), '.') . 'em';
+}
+
+function header_font_stretch_css($percent): string
+{
+    $pct = max(50, min(150, (int)$percent));
+    return $pct === 100 ? '' : $pct . '%';
+}
+
 function custom_font_weight_css(string $weight): string
 {
     $map = [
@@ -1769,6 +1787,18 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
         $headerFontCss = header_font_family_css((string)($settings[$group]['header_font_family'] ?? ''));
         if ($headerFontCss !== '') {
             $parts[] = '--header-font-family: ' . $headerFontCss . $suffix;
+        }
+        $headerScale = header_font_size_css($settings[$group]['header_font_size'] ?? 100);
+        if ($headerScale !== '') {
+            $parts[] = '--header-font-scale: ' . $headerScale . $suffix;
+        }
+        $headerSpacing = header_letter_spacing_css($settings[$group]['header_letter_spacing'] ?? 0);
+        if ($headerSpacing !== '') {
+            $parts[] = '--header-letter-spacing: ' . $headerSpacing . $suffix;
+        }
+        $headerStretch = header_font_stretch_css($settings[$group]['header_font_stretch'] ?? 100);
+        if ($headerStretch !== '') {
+            $parts[] = '--header-font-stretch: ' . $headerStretch . $suffix;
         }
     }
     return implode('; ', $parts);

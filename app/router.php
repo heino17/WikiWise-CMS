@@ -2430,6 +2430,18 @@ function handle_admin_settings_save(): void
         if (header_font_family_css($fontVal) !== '') {
             $out['header_font_family'] = $fontVal;
         }
+        $sizeVal = array_key_exists('header_font_size', $posted) ? (int)$posted['header_font_size'] : (int)($current[$group]['header_font_size'] ?? 100);
+        if (header_font_size_css($sizeVal) !== '') {
+            $out['header_font_size'] = max(80, min(150, $sizeVal));
+        }
+        $spacingVal = array_key_exists('header_letter_spacing', $posted) ? (int)$posted['header_letter_spacing'] : (int)($current[$group]['header_letter_spacing'] ?? 0);
+        if (header_letter_spacing_css($spacingVal) !== '') {
+            $out['header_letter_spacing'] = max(-5, min(30, $spacingVal));
+        }
+        $stretchVal = array_key_exists('header_font_stretch', $posted) ? (int)$posted['header_font_stretch'] : (int)($current[$group]['header_font_stretch'] ?? 100);
+        if (header_font_stretch_css($stretchVal) !== '') {
+            $out['header_font_stretch'] = max(50, min(150, $stretchVal));
+        }
         $settings[$group] = $out;
     }
     $settings['bg_light'] = trim((string)($_POST['bg_light'] ?? $current['bg_light'] ?? ''));

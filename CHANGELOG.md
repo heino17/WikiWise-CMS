@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.54] – 2026-12-29
+
+### Added
+
+- **Header typography neighbours** — next to the Header font card, each mode (light/dark, Custom palette) now gets three sliders: font size (80–150 %, emitted as `--header-font-scale`), letter spacing (−0.05–0.30 em, `--header-letter-spacing`) and font stretch (50–150 %, `--header-font-stretch`; only takes effect with variable-width fonts such as Cinzel). All three preview live, travel through palette export/import, and apply to the site title, header menu and – where enabled – the header-coloured sidebar.
+
+
 ## [1.104.53] – 2026-12-29
 
 ### Added

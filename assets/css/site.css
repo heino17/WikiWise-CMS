@@ -1142,6 +1142,8 @@ html:not(.nav-right-collapsed) .nav-right-toggle {
 .site-nav.header-nav .menu-item.active { background: var(--bg-active, #e8f0fe); color: var(--header-link-active, var(--accent-color, #b8860b)); }
 .site-nav.header-nav, .site-nav.header-nav .menu-title, .site-nav.header-nav a { font-family: var(--header-font-family); }
 body.custom-palette .site-header, body.custom-palette .site-header a, body.custom-palette .site-header .brand-title, body.custom-palette .site-header .brand-slogan { font-family: var(--header-font-family); }
+body.custom-palette .site-header { font-size: calc(100% * var(--header-font-scale, 1)); letter-spacing: var(--header-letter-spacing, normal); font-stretch: var(--header-font-stretch, normal); }
+body.custom-palette.has-header-nav-sidebar .site-sidebar .tree-row.menu-item { font-size: calc(100% * var(--header-font-scale, 1)); letter-spacing: var(--header-letter-spacing, normal); font-stretch: var(--header-font-stretch, normal); }
 .site-nav.header-nav .menu-title { display: inline-block; text-align: center; margin-left: 0; text-decoration: none; color: inherit; font-weight: var(--header-link-weight, 400); text-shadow: var(--header-link-faux-shadow, none); white-space: nowrap; }
 /* Reserviert unsichtbar die Breite der staerksten gewaehlten Schriftstaerke, damit das Menue beim Hover nicht wabbelt. */
 .site-nav.header-nav .menu-title::before { display: block; content: attr(data-label); content: attr(data-label) / ""; height: 0; visibility: hidden; overflow: hidden; user-select: none; pointer-events: none; font-weight: var(--header-link-max-weight, var(--header-link-weight, 400)); }
