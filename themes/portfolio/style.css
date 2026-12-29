@@ -97,8 +97,6 @@ body.theme-portfolio article.page.portfolio-page {
 }
 body.theme-portfolio.hat-hintergrund article.page.portfolio-page {
   background-color: color-mix(in srgb, var(--bg-secondary, #fff) 90%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   border: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 70%, transparent);
   border-radius: 16px;
   padding: clamp(1.5rem, 3.5vw, 2.75rem);

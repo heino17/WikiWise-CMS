@@ -95,11 +95,6 @@ body.theme-handbuch article.page.handbuch-page {
   border-radius: 6px;
   box-shadow: none;
 }
-body.theme-handbuch.hat-hintergrund article.page.handbuch-page {
-  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
 
 /* Handbuch-Meta: Lesezeit / Stand unter dem Titel */
 .handbuch-meta {

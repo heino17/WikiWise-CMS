@@ -95,11 +95,6 @@ body.theme-docs article.page.docs-page {
   border-radius: 6px;
   box-shadow: none;
 }
-body.theme-docs.hat-hintergrund article.page.docs-page {
-  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
 
 /* Technische Typografie */
 body.theme-docs .docs-page > h1 {

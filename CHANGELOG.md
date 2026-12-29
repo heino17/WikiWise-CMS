@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.45] – 2026-12-29
+
+### Fixed
+
+- **Docs-theme card no longer “pops” at the end of the page fade** — the article cards in docs/handbuch/editorial/tagebuch carried `backdrop-filter: blur(8px)` under `hat-hintergrund`; Chromium does not apply a child’s backdrop-filter while a parent’s opacity animates, so the blur only kicked in after the fade ended and the card jumped last. The redundant `hat-hintergrund` card rules (92% colour-mix + blur over an already opaque `--bg-secondary` base) are removed; minimal/portfolio keep their 90% card surface (transparent base) but lose the blur lines. The editorial header’s matching blur rule is removed too. Card surfaces are now fully controlled by `--bg-secondary` (custom palettes included), and the page fade is smooth at every background-image opacity.
+
+
 ## [1.104.44] – 2026-12-29
 
 ### Changed

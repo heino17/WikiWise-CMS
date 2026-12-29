@@ -76,11 +76,6 @@ body.theme-tagebuch article.page.tagebuch-page {
   box-shadow: 0 4px 22px var(--shadow-color, rgba(0, 0, 0, .05));
   font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
 }
-body.theme-tagebuch.hat-hintergrund article.page.tagebuch-page {
-  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
 /* UI-Elemente im Artikel bleiben Sans */
 body.theme-tagebuch .tagebuch-meta,
 body.theme-tagebuch .tagebuch-pager-label,

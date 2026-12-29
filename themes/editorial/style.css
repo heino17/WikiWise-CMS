@@ -21,11 +21,6 @@ body.theme-editorial .site-header {
   background-color: var(--header-bg, var(--bg-secondary, #fff));
   border-bottom: 1px solid var(--border-color, #e0d8c8);
 }
-body.theme-editorial.hat-hintergrund .site-header {
-  background-color: color-mix(in srgb, var(--header-bg, var(--bg-secondary, #fff)) 88%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
 body.theme-editorial .site-header .container {
   flex-direction: column;
   align-items: center;
@@ -147,11 +142,6 @@ body.theme-editorial article.page.editorial-page {
   border: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 75%, transparent);
   border-radius: 6px;
   box-shadow: 0 4px 22px var(--shadow-color, rgba(0, 0, 0, .05));
-}
-body.theme-editorial.hat-hintergrund article.page.editorial-page {
-  background-color: color-mix(in srgb, var(--bg-secondary, #fff) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 /* Metazeile (Breadcrumb + Lesezeit) */
