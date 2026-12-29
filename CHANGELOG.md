@@ -7,6 +7,8 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+- **Pending for the next release:** rebuild `wikiwise-demo-marjan.zip` with the current state (including v1.104.45 blur removal), then push/tag.
+
 ## [1.104.45] – 2026-12-29
 
 ### Fixed
@@ -18,7 +20,7 @@ in [`README_features.md`](README_features.md).
 
 ### Changed
 
-- **Page fade-in reverted to the whole-body fade (v1.104.43 undone)** — animating only the background image (v1.104.43) drifted away from the proven behaviour: the fade must dim the whole `<body>`, because the page surface is part of the effect. `/home` (standard theme, image shining through over Marjan's head) fades cleanly under the body animation, while the docs-theme cards (`/cms-readme`, `/readme-features`) carry their own near-opaque 92% + blur surface — fading only the image made those jump differently. Back to `body.ww-page-fade` (opacity 0→1) as of v1.104.42; the `--bg-opacity` variable approach is removed again.
+- **Page fade-in reverted to the whole-body fade (v1.104.43 undone)** — animating only the background image (v1.104.43) drifted away from the proven behaviour: the fade must dim the whole `<body>`, because the page surface is part of the effect. `/home` (standard theme, image shining through over Marjan's head) fades cleanly under the body animation, while the docs-theme cards (`/cms-readme`, `/readme-features`) carry their own near-opaque 92% + blur surface — fading only the image made those jump differently. Back to `body.ww-page-fade` (opacity 0→1) as of v1.104.42; the `--bg-opacity` variable approach is removed again. The actual end-of-fade pop on docs-theme pages was later traced to the cards’ `backdrop-filter` (see 1.104.45), not to the body fade.
 
 
 ## [1.104.43] – 2026-12-29
