@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.59] – 2026-12-30
+
+### Added
+
+- **Portfolio theme: overlay header image + dedicated gallery folder** — a page using the `portfolio` theme can pick one gallery folder in the page editor ("Portfolio gallery folder" dropdown, shown only for that theme; folders are created under Files → Gallery or in the editor gallery dialog). The first image of that folder becomes the overlay header image with the page title on top of it; the remaining folder images appear below the content as the page's own portfolio gallery. Foreign `ww-gallery` images never mix in. Without a folder there is no cover and the content renders unchanged — the old duplicate (first content image shown twice) is gone. Renaming a gallery folder now also updates `portfolio_folder` on pages.
+
+
 ## [1.104.58] – 2026-12-30
 
 ### Fixed

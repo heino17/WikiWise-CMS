@@ -48,25 +48,40 @@ foreach ($allPages as $cSlug => $cPage) {
 }
 usort($childCards, static fn(array $a, array $b): int => $a['order'] <=> $b['order']);
 
-// Erstes Bild im Inhalt (fuer die Kopfansicht / Cover) und erstes Bild je
-// Unterseite (fuer Karten-Vorschaubilder) aus dem Content-HTML holen.
+// Erstes Bild je Unterseite (fuer Karten-Vorschaubilder) aus dem Content-HTML holen.
+// Das Kopfbild kommt NICHT mehr blind aus dem Inhalt (das ergab Duplikate):
+// Nur wenn ein Portfolio-Ordner gewaehlt ist, wird dessen erstes Bild zum
+// Overlay-Kopfbild; die uebrigen Ordner-Bilder bilden die Portfolio-Galerie.
+// Ohne Ordner bleibt der Inhalt unveraendert (kein Cover, kein Duplikat).
 $firstImageOf = static function (string $html): ?string {
     if (preg_match("/<img\\b[^>]*\\bsrc\\s*=\\s*[\"']([^\"']+)[\"']/i", $html, $m)) {
         return html_entity_decode(trim($m[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
     return null;
 };
-$coverImage = null;
-$rawContent = (string)($page['content'] ?? '');
-if ($rawContent !== '') {
-    $coverAbs = content_upload_urls_absolute($rawContent);
-    $coverImage = $firstImageOf($coverAbs);
-}
 foreach ($childCards as &$card) {
     $cardContent = (string)($allPages[$card['slug']]['content'] ?? '');
     $card['image'] = $cardContent !== '' ? $firstImageOf(content_upload_urls_absolute($cardContent)) : null;
 }
 unset($card);
+
+$portfolioFolder = trim((string)($page['portfolio_folder'] ?? ''));
+$portfolioImages = [];
+$portfolioHero = null;
+$portfolioRest = [];
+if ($portfolioFolder !== '' && function_exists('gallery_is_valid_folder') && gallery_is_valid_folder($portfolioFolder)
+    && function_exists('gallery_list_images')) {
+    $portfolioImages = gallery_list_images($portfolioFolder);
+    if ($portfolioImages !== []) {
+        $portfolioHero = $portfolioImages[0];
+        $portfolioRest = array_reverse(array_slice($portfolioImages, 1));
+    }
+}
+$portfolioAlt = static function (array $img): string {
+    $name = (string)($img['name'] ?? '');
+    $label = trim(preg_replace('/[-_]+/', ' ', pathinfo($name, PATHINFO_FILENAME) ?? ''));
+    return $label !== '' ? ucfirst($label) : $name;
+};
 
 ?>
 <article class="page portfolio-page">
@@ -81,14 +96,16 @@ unset($card);
         </nav>
     <?php endif; ?>
 
-    <?php if ($showPageTitle): ?>
+    <?php if ($portfolioHero !== null): ?>
+        <div class="portfolio-overlay-hero">
+            <img class="portfolio-overlay-hero-img" src="<?= e($portfolioHero['url'] ?? '') ?>" alt="<?= e($portfolioAlt($portfolioHero)) ?>" loading="eager">
+            <div class="portfolio-overlay-hero-shade" aria-hidden="true"></div>
+            <?php if ($showPageTitle): ?>
+                <h1 class="portfolio-overlay-hero-title"><?= e($page['title'] ?? '') ?></h1>
+            <?php endif; ?>
+        </div>
+    <?php elseif ($showPageTitle): ?>
         <h1><?= e($page['title'] ?? '') ?></h1>
-    <?php endif; ?>
-
-    <?php if ($coverImage !== null && $coverImage !== ''): ?>
-        <figure class="portfolio-cover">
-            <img src="<?= e($coverImage) ?>" alt="<?= e($page['title'] ?? '') ?>" loading="lazy">
-        </figure>
     <?php endif; ?>
 
     <?php $pageTags = frontend_tags_enabled(isset($settings) && is_array($settings) ? $settings : null) ? normalize_tags($page['tags'] ?? []) : []; ?>
@@ -107,6 +124,22 @@ unset($card);
         echo $pageContent;
         ?>
     </div>
+
+    <?php if ($portfolioRest !== []): ?>
+        <section class="portfolio-folder-gallery" aria-label="<?= e(t('portfolio_gallery_title')) ?>">
+            <h2 class="portfolio-folder-gallery-heading"><?= e(t('portfolio_gallery_title')) ?></h2>
+            <div class="ww-gallery portfolio-own-gallery" data-mode="grid">
+                <?php foreach ($portfolioRest as $img): ?>
+                    <figure class="ww-gallery-item">
+                        <a class="ww-gallery-open" href="<?= e($img['url'] ?? '') ?>">
+                            <img src="<?= e($img['url'] ?? '') ?>" alt="<?= e($portfolioAlt($img)) ?>" loading="lazy">
+                        </a>
+                        <figcaption><?= e($portfolioAlt($img)) ?></figcaption>
+                    </figure>
+                <?php endforeach; ?>
+            </div>
+        </section>
+    <?php endif; ?>
 
     <?php if (!empty($childCards)): ?>
         <section class="portfolio-subpages" aria-label="<?= e(t('subpages')) ?>">

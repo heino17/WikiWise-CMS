@@ -1545,6 +1545,14 @@ function handle_admin_page_save(): void
     if ($pageTheme !== '' && !is_dir(ROOT . '/themes/' . $pageTheme)) {
         $pageTheme = '';
     }
+    // Portfolio-Galerieordner: nur Theme 'portfolio' nutzt ihn; leer = kein Ordner. Kein Mischbetrieb mit ww-gallery.
+    $portfolioFolder = trim((string)($_POST['portfolio_folder'] ?? ($existingPage['portfolio_folder'] ?? '')));
+    if (!function_exists('gallery_is_valid_folder') || !gallery_is_valid_folder($portfolioFolder) || $portfolioFolder === '' || !is_dir(gallery_folder_dir($portfolioFolder))) {
+        $portfolioFolder = '';
+    }
+    if (page_theme_for_page(['page_theme' => $pageTheme]) !== 'portfolio') {
+        $portfolioFolder = '';
+    }
     $showTitle = trim((string)($_POST['show_title'] ?? ($existingPage['show_title'] ?? 'default')));
     if (!in_array($showTitle, ['default', 'show', 'hide'], true)) {
         $showTitle = 'default';
@@ -1582,6 +1590,9 @@ function handle_admin_page_save(): void
     }
     if ($pageTheme !== '') {
         $pages[$slug]['page_theme'] = $pageTheme;
+    }
+    if ($portfolioFolder !== '') {
+        $pages[$slug]['portfolio_folder'] = $portfolioFolder;
     }
     if ($systemKey !== '') {
         $pages[$slug]['system'] = $systemKey;

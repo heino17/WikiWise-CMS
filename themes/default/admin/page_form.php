@@ -506,7 +506,7 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
         ?>
         <div class="form-row">
             <label><?= e(t('page_theme')) ?>
-                <select name="page_theme">
+                <select name="page_theme" data-page-theme-select>
                     <option value=""<?= $pageThemeCurrent === '' ? ' selected' : '' ?>><?= e(sprintf(t('page_theme_standard'), $standardThemeName)) ?></option>
                     <?php foreach ($pageThemeOptions as $tbOpt): ?>
                         <option value="<?= e($tbOpt['name']) ?>"<?= $pageThemeCurrent === $tbOpt['name'] ? ' selected' : '' ?>><?= e($tbOpt['name']) ?><?= $tbOpt['active'] ? ' (' . e(t('themebuilder_active')) . ')' : '' ?></option>
@@ -514,6 +514,39 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
                 </select>
             </label>
         </div>
+        <?php
+        $portfolioFolderCurrent = trim((string)($page['portfolio_folder'] ?? ''));
+        $portfolioFolders = function_exists('gallery_list_folders') ? gallery_list_folders() : [];
+        $portfolioIsActive = ($pageThemeCurrent === 'portfolio') || ($pageThemeCurrent === '' && function_exists('active_theme') && active_theme() === 'portfolio');
+        ?>
+        <div class="form-row" data-portfolio-folder-row<?= $portfolioIsActive ? '' : ' hidden' ?>>
+            <label><?= e(t('portfolio_folder_label')) ?>
+                <select name="portfolio_folder">
+                    <option value=""<?= $portfolioFolderCurrent === '' ? ' selected' : '' ?>><?= e(t('portfolio_folder_none')) ?></option>
+                    <?php foreach ($portfolioFolders as $pfFolder): ?>
+                        <?php if ((string)($pfFolder['name'] ?? '') === '') { continue; } ?>
+                        <option value="<?= e((string)$pfFolder['name']) ?>"<?= $portfolioFolderCurrent === (string)$pfFolder['name'] ? ' selected' : '' ?>><?= e((string)$pfFolder['name']) ?> (<?= e((string)($pfFolder['count'] ?? 0)) ?>)</option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+        </div>
+        <p class="hint" data-portfolio-folder-hint<?= $portfolioIsActive ? '' : ' hidden' ?>><?= sprintf(t('portfolio_folder_hint'), e(url('admin/files?tab=gallery'))) ?></p>
+        <script>
+        (function () {
+            var sel = document.querySelector('[data-page-theme-select]');
+            var row = document.querySelector('[data-portfolio-folder-row]');
+            var hint = document.querySelector('[data-portfolio-folder-hint]');
+            var standardTheme = <?= json_encode(function_exists('active_theme') ? active_theme() : 'default') ?>;
+            function update() {
+                var val = sel ? sel.value : '';
+                var effective = val !== '' ? val : standardTheme;
+                var show = effective === 'portfolio';
+                if (row) row.hidden = !show;
+                if (hint) hint.hidden = !show;
+            }
+            if (sel) { sel.addEventListener('change', update); update(); }
+        })();
+        </script>
     </fieldset>
     <?php endif; ?>
 

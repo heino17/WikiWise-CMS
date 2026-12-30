@@ -1,5 +1,5 @@
 /* WikiWise Theme: Portfolio / Bilder
-   Bilder zuerst: grosses Kopfbild (erstes Bild der Seite), ruhige
+   Bilder zuerst: Overlay-Kopfbild aus dem Portfolio-Ordner (ohne Ordner kein Cover), ruhige
    Bildflaechen mit Unterschriften, Galerie-Grid aus site.css, und
    Unterseiten-Karten mit Vorschaubild. Header und Sidebar folgen
    exakt den Werten des default-Themes, alle Farben aus den Farbwelten
@@ -127,17 +127,49 @@ body.theme-portfolio .portfolio-page > h1 {
   line-height: 1.18;
   letter-spacing: -.02em;
 }
-.portfolio-cover {
+/* Overlay-Kopfbild: Bild als Hintergrund, Titel darueber (nur mit Portfolio-Ordner) */
+.portfolio-overlay-hero {
+  position: relative;
   margin: 0 0 1.75rem;
-}
-.portfolio-cover img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 62vh;
-  object-fit: cover;
-  border-radius: 12px;
+  min-height: clamp(240px, 52vh, 520px);
+  border-radius: 16px;
+  overflow: hidden;
   border: 1px solid var(--border-color, #e0d8c8);
+  display: flex;
+  align-items: flex-end;
+}
+.portfolio-overlay-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portfolio-overlay-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .28) 45%, rgba(0, 0, 0, .05) 75%);
+}
+.portfolio-overlay-hero-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  color: var(--header-text, #fff);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .45);
+}
+/* Eigene Portfolio-Galerie (nur Ordner-Bilder) */
+.portfolio-folder-gallery { margin-top: 2.5rem; }
+.portfolio-folder-gallery-heading {
+  margin: 0 0 1rem;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-muted, #8b7355);
 }
 
 /* Typografie im Artikel: Text tritt hinter die Bilder zurueck */

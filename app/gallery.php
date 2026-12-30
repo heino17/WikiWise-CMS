@@ -535,6 +535,11 @@ function gallery_rename_folder(string $oldFolder, string $rawNewName): array
             if (!is_array($page)) {
                 continue;
             }
+            if (trim((string)($page['portfolio_folder'] ?? '')) === $oldFolder) {
+                $page['portfolio_folder'] = $newSlug;
+                $updatedPages++;
+                $changed = true;
+            }
             $content = (string)($page['content'] ?? '');
             if ($content !== '' && strpos($content, $oldNeedle) !== false) {
                 $page['content'] = str_replace($oldNeedle, $newNeedle, $content);
