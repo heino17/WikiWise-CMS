@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.60] – 2026-12-30
+
+### Changed
+
+- **Portfolio child cards take their thumbnail from the child's portfolio folder** — the card image now comes from the first (oldest) image of the child's chosen gallery folder, exactly like the overlay header image on the child page itself; only without a folder does the first content image serve as thumbnail. Cards no longer appear imageless when a portfolio child page has text-only content.
+
 ## [1.104.59] – 2026-12-30
 
 ### Added

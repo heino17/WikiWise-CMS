@@ -60,8 +60,25 @@ $firstImageOf = static function (string $html): ?string {
     return null;
 };
 foreach ($childCards as &$card) {
-    $cardContent = (string)($allPages[$card['slug']]['content'] ?? '');
-    $card['image'] = $cardContent !== '' ? $firstImageOf(content_upload_urls_absolute($cardContent)) : null;
+    // Kartenbild: zuerst das Overlay-Kopfbild aus dem Portfolio-Ordner der
+    // Unterseite (aeltestes Bild), erst dann das erste Bild im Inhalt.
+    $card['image'] = null;
+    $cardFolder = trim((string)($allPages[$card['slug']]['portfolio_folder'] ?? ''));
+    if ($cardFolder !== '' && function_exists('gallery_is_valid_folder') && gallery_is_valid_folder($cardFolder)
+        && function_exists('gallery_list_images')) {
+        $cardImages = gallery_list_images($cardFolder);
+        if ($cardImages !== []) {
+            usort($cardImages, static function (array $a, array $b): int {
+                $ma = (int)($a['modified'] ?? 0); $mb = (int)($b['modified'] ?? 0);
+                return $ma !== $mb ? $ma <=> $mb : strcasecmp((string)($a['name'] ?? ''), (string)($b['name'] ?? ''));
+            });
+            $card['image'] = (string)($cardImages[0]['url'] ?? '');
+        }
+    }
+    if ($card['image'] === null) {
+        $cardContent = (string)($allPages[$card['slug']]['content'] ?? '');
+        $card['image'] = $cardContent !== '' ? $firstImageOf(content_upload_urls_absolute($cardContent)) : null;
+    }
 }
 unset($card);
 
