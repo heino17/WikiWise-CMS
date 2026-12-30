@@ -538,6 +538,99 @@ function gallery_copy_images(string $fromFolder, array $names, string $toFolder)
 }
 
 /**
+ * Verschiebt Bilder aus einem Galerie-Ordner in einen anderen.
+ *
+ * Wie gallery_copy_images (Dedup: gleicher Inhalt im Ziel wird uebersprungen
+ * und die Quelle dann entfernt), zusaetzlich: Eingebundene/verwendete Bilder
+ * werden NICHT verschoben (sie bleiben stehen und zaehlen als uebersprungen),
+ * damit keine Seite ins Leere verlinkt. Die Pruefung laeuft hier im Kern und
+ * nicht nur im Handler.
+ *
+ * @param string[] $names Dateinamen im Quellordner
+ * @return array{ok:bool,copied:int,skipped:int,failed:int,error?:string}
+ */
+function gallery_move_images(string $fromFolder, array $names, string $toFolder): array
+{
+    $fromFolder = trim($fromFolder);
+    $toFolder = trim($toFolder);
+    if (!gallery_is_valid_folder($fromFolder) || !gallery_is_valid_folder($toFolder)) {
+        return ['ok' => false, 'copied' => 0, 'skipped' => 0, 'failed' => 0, 'error' => t('gallery_folder_invalid')];
+    }
+    if ($fromFolder === $toFolder) {
+        return ['ok' => false, 'copied' => 0, 'skipped' => 0, 'failed' => 0, 'error' => t('gallery_copy_same_folder')];
+    }
+    $srcDir = gallery_folder_dir($fromFolder);
+    $dstDir = gallery_folder_dir($toFolder);
+    if (!is_dir($srcDir)) {
+        return ['ok' => false, 'copied' => 0, 'skipped' => 0, 'failed' => 0, 'error' => t('gallery_folder_not_found')];
+    }
+    if (!is_dir($dstDir) && !@mkdir($dstDir, 0755, true)) {
+        return ['ok' => false, 'copied' => 0, 'skipped' => 0, 'failed' => 0, 'error' => t('save_failed')];
+    }
+    $copied = 0; $skipped = 0; $failed = 0;
+    foreach ($names as $rawName) {
+        $name = basename((string)$rawName);
+        if ($name === '' || $name[0] === '.' || !gallery_is_image_filename($name)) {
+            $failed++;
+            continue;
+        }
+        $src = $srcDir . '/' . $name;
+        if (!is_file($src) || is_link($src)) {
+            $failed++;
+            continue;
+        }
+        // Verwendete Bilder bleiben stehen (kein Verschieben).
+        $relative = 'gallery/' . ($fromFolder !== '' ? $fromFolder . '/' : '') . $name;
+        if (function_exists('upload_is_used') && upload_is_used($relative)) {
+            $skipped++;
+            continue;
+        }
+        // Gleicher Inhalt schon im Ziel? Quelle dann entfernen.
+        $existing = gallery_same_file_exists($src, $dstDir);
+        $sameName = $dstDir . '/' . $name;
+        if ($existing === null && is_file($sameName)
+            && (int)@filesize($sameName) === (int)@filesize($src)
+            && @hash_file('sha256', $sameName) === @hash_file('sha256', $src)) {
+            $existing = $name;
+        }
+        if ($existing !== null) {
+            if (@unlink($src)) {
+                $copied++;
+            } else {
+                $failed++;
+            }
+            continue;
+        }
+        $targetName = $name;
+        $target = $dstDir . '/' . $targetName;
+        if (file_exists($target)) {
+            $stem = (string)(pathinfo($targetName, PATHINFO_FILENAME) ?? $targetName);
+            $ext = (string)(pathinfo($targetName, PATHINFO_EXTENSION) ?? '');
+            $n = 2;
+            do {
+                $targetName = $stem . '-' . $n . ($ext !== '' ? '.' . $ext : '');
+                $target = $dstDir . '/' . $targetName;
+                $n++;
+            } while (file_exists($target));
+        }
+        if (!@copy($src, $target)) {
+            $failed++;
+            continue;
+        }
+        if (@unlink($src)) {
+            $copied++;
+        } else {
+            $failed++;
+        }
+    }
+    if ($copied > 0 || $skipped > 0) {
+        install_size_forget();
+        return ['ok' => true, 'copied' => $copied, 'skipped' => $skipped, 'failed' => $failed];
+    }
+    return ['ok' => false, 'copied' => 0, 'skipped' => $skipped, 'failed' => $failed, 'error' => t('gallery_move_failed')];
+}
+
+/**
  * Loescht einen Galerie-Unterordner (niemals den Basisordner '') samt Inhalt.
  *
  * @return array{ok:bool,deleted_files?:int,error?:string}

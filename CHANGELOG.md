@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.70] – 2026-12-30
+
+### Added
+
+- **Move gallery images between folders** — next to “Copy” in the file manager's gallery tab there is now a “Move” button: it moves the ticked images to the chosen folder and removes the originals. If any ticked image is in use (🔒), the button greys out; the server additionally refuses to move used images, so no page can end up linking into the void.
+
+### Changed
+
+- **Narrow selection column** in the gallery tab — the checkbox column is slimmer now, leaving more room for filenames.
+
 ## [1.104.69] – 2026-12-30
 
 ### Added

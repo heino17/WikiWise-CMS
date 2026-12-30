@@ -1929,6 +1929,8 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .gallery-copy-bar label { display: flex; flex-direction: column; gap: .2rem; font-size: .84rem; font-weight: 600; }
 .gallery-copy-count { padding-bottom: .55rem; font-size: .85rem; font-weight: 600; }
 .files-select-head { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+.files-select-col { width: 3.2rem; min-width: 3.2rem; text-align: center; }
+.files-select-col input[type="checkbox"] { width: 1.05rem; height: 1.05rem; margin: 0; vertical-align: middle; cursor: pointer; }
 .files-name-cell { display: flex; align-items: center; gap: .6rem; min-width: 0; }
 .files-name-cell a { overflow-wrap: anywhere; }
 .files-thumb {

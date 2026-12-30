@@ -633,6 +633,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_files_gallery_copy();
         exit;
     }
+    if ($sub === 'files/gallery/move') {
+        handle_admin_files_gallery_move();
+        exit;
+    }
     if ($sub === 'size/refresh') {
         handle_admin_size_refresh();
         exit;
@@ -3163,6 +3167,53 @@ function handle_admin_files_gallery_copy(): void
     flash('success', $msg);
     $destQs = '?tab=gallery&folder=' . rawurlencode($to);
     redirect(url('admin/files') . $destQs);
+}
+
+function handle_admin_files_gallery_move(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/files') . '?tab=gallery');
+        return;
+    }
+    require_csrf();
+    $from = trim((string)($_POST['from_folder'] ?? ''));
+    $to = trim((string)($_POST['to_folder'] ?? ''));
+    $names = $_POST['names'] ?? [];
+    $names = is_array($names) ? array_values(array_filter(array_map('strval', $names), static fn($n): bool => $n !== '')) : [];
+    $qs = '?tab=gallery' . ($from !== '' ? '&folder=' . rawurlencode($from) : '');
+    if ($names === []) {
+        flash('error', t('gallery_copy_none'));
+        redirect(url('admin/files') . $qs);
+        return;
+    }
+    // Defense in depth: verwendete Bilder gar nicht erst verschieben
+    // (gallery_move_images prueft das zusaetzlich im Kern).
+    $movable = [];
+    foreach ($names as $name) {
+        $base = basename($name);
+        $relative = 'gallery/' . ($from !== '' ? $from . '/' : '') . $base;
+        if (!upload_is_used($relative)) {
+            $movable[] = $base;
+        }
+    }
+    if ($movable === []) {
+        flash('error', t('gallery_move_inuse'));
+        redirect(url('admin/files') . $qs);
+        return;
+    }
+    $res = gallery_move_images($from, $movable, $to);
+    if (empty($res['ok'])) {
+        flash('error', (string)($res['error'] ?? t('gallery_move_failed')));
+        redirect(url('admin/files') . $qs);
+        return;
+    }
+    $msg = sprintf(t('gallery_move_done'), (int)$res['copied'], (int)$res['skipped'], $to === '' ? t('gallery_folder_root') : $to);
+    if (!empty($res['failed'])) {
+        $msg .= ' ' . sprintf(t('gallery_copy_failed_n'), (int)$res['failed']);
+    }
+    flash('success', $msg);
+    redirect(url('admin/files') . '?tab=gallery&folder=' . rawurlencode($to));
 }
 
 function handle_admin_files_upload(): void
