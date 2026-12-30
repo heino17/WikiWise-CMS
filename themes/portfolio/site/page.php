@@ -72,9 +72,15 @@ $portfolioRest = [];
 if ($portfolioFolder !== '' && function_exists('gallery_is_valid_folder') && gallery_is_valid_folder($portfolioFolder)
     && function_exists('gallery_list_images')) {
     $portfolioImages = gallery_list_images($portfolioFolder);
+    // Aelteste zuerst: Das zuerst hochgeladene Bild wird das Kopfbild,
+    // die Reihenfolge im Ordner bleibt die Anzeige-Reihenfolge.
+    usort($portfolioImages, static function (array $a, array $b): int {
+        $ma = (int)($a['modified'] ?? 0); $mb = (int)($b['modified'] ?? 0);
+        return $ma !== $mb ? $ma <=> $mb : strcasecmp((string)($a['name'] ?? ''), (string)($b['name'] ?? ''));
+    });
     if ($portfolioImages !== []) {
         $portfolioHero = $portfolioImages[0];
-        $portfolioRest = array_reverse(array_slice($portfolioImages, 1));
+        $portfolioRest = array_slice($portfolioImages, 1);
     }
 }
 $portfolioAlt = static function (array $img): string {
