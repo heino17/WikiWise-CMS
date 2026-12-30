@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.73] – 2026-12-30
+
+### Changed
+
+- **Gallery copy/move bar is now a two-row icon card** — **Files → Galleries**: row 1 shows “Copy to folder: N image(s) selected”, row 2 holds the target dropdown plus three large icon buttons (📋 copy, ✂️ move with the in-use confirmation, ❌ clear the selection). All carry tooltips and accessible labels, and the two-row layout also holds on phones.
+
 ## [1.104.72] – 2026-12-30
 
 ### Added

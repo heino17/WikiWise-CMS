@@ -144,18 +144,24 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
 <form method="post" action="<?= e(url('admin/files/gallery/copy')) ?>" class="gallery-copy-bar" data-gallery-copy-bar hidden>
     <?= csrf_field() ?>
     <input type="hidden" name="from_folder" value="<?= e($activeGalleryFolder) ?>">
-    <span class="gallery-copy-count" data-gallery-copy-count></span>
-    <label><?= e(t('gallery_copy_to')) ?>
-        <select name="to_folder" required>
-            <?php foreach ($galleryFolders as $gf): ?>
-                <?php $gfName = (string)$gf['name']; if ($gfName === $activeGalleryFolder) { continue; } ?>
-                <option value="<?= e($gfName) ?>"><?= e($gfName === '' ? t('gallery_folder_root') : $gfName) ?> (<?= (int)$gf['count'] ?>)</option>
-            <?php endforeach; ?>
-        </select>
-    </label>
-    <span data-gallery-copy-names hidden></span>
-    <button type="submit" class="btn secondary"><?= e(t('gallery_copy_btn')) ?></button>
-    <button type="submit" class="btn secondary" formaction="<?= e(url('admin/files/gallery/move')) ?>" data-gallery-move-btn data-gallery-move-confirm="<?= e(t('gallery_move_confirm')) ?>" title="<?= e(t('gallery_move_hint')) ?>"><?= e(t('gallery_move_btn')) ?></button>
+    <div class="gallery-copy-top">
+        <span class="gallery-copy-title"><?= e(t('gallery_copy_to')) ?>:</span>
+        <span class="gallery-copy-count" data-gallery-copy-count></span>
+    </div>
+    <div class="gallery-copy-controls">
+        <label class="gallery-copy-target"><span class="sr-only"><?= e(t('gallery_copy_to')) ?></span>
+            <select name="to_folder" required aria-label="<?= e(t('gallery_copy_to')) ?>">
+                <?php foreach ($galleryFolders as $gf): ?>
+                    <?php $gfName = (string)$gf['name']; if ($gfName === $activeGalleryFolder) { continue; } ?>
+                    <option value="<?= e($gfName) ?>"><?= e($gfName === '' ? t('gallery_folder_root') : $gfName) ?> (<?= (int)$gf['count'] ?>)</option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <span data-gallery-copy-names hidden></span>
+        <button type="submit" class="gallery-copy-icon" title="<?= e(t('gallery_copy_btn')) ?>" aria-label="<?= e(t('gallery_copy_btn')) ?>"><span aria-hidden="true">📋</span></button>
+        <button type="submit" class="gallery-copy-icon" formaction="<?= e(url('admin/files/gallery/move')) ?>" data-gallery-move-btn data-gallery-move-confirm="<?= e(t('gallery_move_confirm')) ?>" title="<?= e(t('gallery_move_hint')) ?>" aria-label="<?= e(t('gallery_move_btn')) ?>"><span aria-hidden="true">✂️</span></button>
+        <button type="button" class="gallery-copy-icon" data-gallery-clear-btn title="<?= e(t('gallery_copy_clear')) ?>" aria-label="<?= e(t('gallery_copy_clear')) ?>"><span aria-hidden="true">❌</span></button>
+    </div>
 </form>
 <?php endif; ?>
 
@@ -537,6 +543,15 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
             if (hasUsed && !window.confirm(moveBtn.dataset.galleryMoveConfirm || moveBtn.title || '')) {
                 event.preventDefault();
             }
+        });
+    }
+
+    // Auswahl aufheben (Icon-Karte): alle Haken loeschen, Leiste schliesst.
+    const clearBtn = copyBar ? copyBar.querySelector('[data-gallery-clear-btn]') : null;
+    if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+            document.querySelectorAll('[data-gallery-select]').forEach(function (cb) { cb.checked = false; });
+            syncCopyBar();
         });
     }
 

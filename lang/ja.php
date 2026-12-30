@@ -907,6 +907,7 @@ return [
     'gallery_copy_failed_n' => '%d 枚のコピーに失敗しました。',
     'gallery_copy_none' => '画像を1枚以上選択してください。',
     'gallery_copy_same_folder' => 'コピー元とコピー先が同じフォルダです。',
+    'gallery_copy_clear' => '選択を解除',
     'gallery_move_btn' => '移動',
     'gallery_move_hint' => '選択した画像を移動先フォルダへ移動します。使用中の画像は移動できません（元の画像が残ります）。',
     'gallery_move_done' => '%d 枚を移動、%d 枚は使用中/スキップのため元のフォルダに残ります → %s。',

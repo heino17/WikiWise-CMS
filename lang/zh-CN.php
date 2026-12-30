@@ -907,6 +907,7 @@ return [
     'gallery_copy_failed_n' => '%d 张图片无法复制。',
     'gallery_copy_none' => '请至少选择一张图片。',
     'gallery_copy_same_folder' => '源文件夹和目标文件夹相同。',
+    'gallery_copy_clear' => '清除选择',
     'gallery_move_btn' => '移动',
     'gallery_move_hint' => '将所选图片移动到目标文件夹。正在使用的图片无法移动（原图保留）。',
     'gallery_move_done' => '已移动 %d 张图片，%d 张正在使用/已跳过，仍留在源文件夹 → %s。',

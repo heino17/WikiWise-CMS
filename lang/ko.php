@@ -907,6 +907,7 @@ return [
     'gallery_copy_failed_n' => '이미지 %d개를 복사하지 못했습니다.',
     'gallery_copy_none' => '이미지를 하나 이상 선택하세요.',
     'gallery_copy_same_folder' => '원본과 대상이 같은 폴더입니다.',
+    'gallery_copy_clear' => '선택 지우기',
     'gallery_move_btn' => '이동',
     'gallery_move_hint' => '선택한 이미지를 대상 폴더로 이동합니다. 사용 중인 이미지는 이동할 수 없습니다(원본 유지).',
     'gallery_move_done' => '이미지 %d개 이동, %d개는 사용 중/건너뜀으로 원본 폴더에 유지 → %s.',
