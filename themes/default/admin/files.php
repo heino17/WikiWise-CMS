@@ -155,14 +155,14 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
     </label>
     <span data-gallery-copy-names hidden></span>
     <button type="submit" class="btn secondary"><?= e(t('gallery_copy_btn')) ?></button>
-    <button type="submit" class="btn secondary" formaction="<?= e(url('admin/files/gallery/move')) ?>" data-gallery-move-btn title="<?= e(t('gallery_move_hint')) ?>"><?= e(t('gallery_move_btn')) ?></button>
+    <button type="submit" class="btn secondary" formaction="<?= e(url('admin/files/gallery/move')) ?>" data-gallery-move-btn data-gallery-move-confirm="<?= e(t('gallery_move_confirm')) ?>" title="<?= e(t('gallery_move_hint')) ?>"><?= e(t('gallery_move_btn')) ?></button>
 </form>
 <?php endif; ?>
 
 <table class="table users-table files-table" data-files-table>
     <thead>
         <tr>
-            <th class="files-select-col"><span class="files-select-head"><input type="checkbox" data-gallery-select-all aria-label="<?= e(t('gallery_copy_select_all')) ?>"> <?= e(t('gallery_copy_select')) ?></span></th>
+            <th class="files-select-col"><span class="files-select-head"><input type="checkbox" data-gallery-select-all aria-label="<?= e(t('gallery_copy_select_all')) ?>" title="<?= e(t('gallery_copy_select')) ?>"><span class="files-select-icon" aria-hidden="true" title="<?= e(t('gallery_copy_select')) ?>">☑</span></span></th>
             <th><?= e(t('files_name')) ?></th>
             <th><?= e(t('files_type')) ?></th>
             <th><?= e(t('files_size')) ?></th>
@@ -461,19 +461,17 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
     const selectAll = document.querySelector('[data-gallery-select-all]');
     const copyTpl = <?= json_encode(t('gallery_copy_selected_n'), JSON_UNESCAPED_UNICODE) ?>;
     const moveBtn = copyBar ? copyBar.querySelector('[data-gallery-move-btn]') : null;
-    function syncCopyBar() {
-        if (!copyBar) return;
-        const checked = Array.from(document.querySelectorAll('[data-gallery-select]:checked')).filter(function (cb) {
+    function visibleChecked() {
+        return Array.from(document.querySelectorAll('[data-gallery-select]:checked')).filter(function (cb) {
             const row = cb.closest('[data-file-row]');
             return row && !row.hidden;
         });
-        if (moveBtn) {
-            const hasUsed = checked.some(function (cb) {
-                const row = cb.closest('[data-file-row]');
-                return row && row.dataset.used === '1';
-            });
-            moveBtn.disabled = hasUsed;
-        }
+    }
+    function syncCopyBar() {
+        if (!copyBar) return;
+        const checked = visibleChecked();
+        // Verschieben bleibt aktiv: verwendete Bilder werden nach Rueckfrage
+        // stehen gelassen (serverseitig doppelt abgesichert).
         copyBar.hidden = checked.length === 0;
         if (copyCount) copyCount.textContent = copyTpl.replace('%d', String(checked.length));
         if (copyNames) {
@@ -508,6 +506,20 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
     }
     if (search) search.addEventListener('input', syncCopyBar);
     syncCopyBar();
+
+    // Verschieben mit verwendeten Bildern: erst Rueckfrage, sonst abbrechen.
+    if (copyBar && moveBtn) {
+        copyBar.addEventListener('submit', function (event) {
+            if (event.submitter !== moveBtn) return;
+            const hasUsed = visibleChecked().some(function (cb) {
+                const row = cb.closest('[data-file-row]');
+                return row && row.dataset.used === '1';
+            });
+            if (hasUsed && !window.confirm(moveBtn.dataset.galleryMoveConfirm || moveBtn.title || '')) {
+                event.preventDefault();
+            }
+        });
+    }
 
     document.querySelectorAll('[data-files-delete]').forEach(function (form) {
         form.addEventListener('submit', function (event) {

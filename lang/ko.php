@@ -912,6 +912,7 @@ return [
     'gallery_move_done' => '이미지 %d개 이동, %d개는 사용 중/건너뜀으로 원본 폴더에 유지 → %s.',
     'gallery_move_failed' => '이동에 실패했습니다.',
     'gallery_move_inuse' => '선택한 이미지가 모두 사용 중이라 이동할 수 없습니다.',
+    'gallery_move_confirm' => '주의: 선택한 이미지 중 일부는 사용 중(🔒)이라 원본 폴더에 남습니다. 나머지는 이동됩니다. 계속할까요?',
     'gallery_folder_empty' => '이 폴더에는 아직 이미지가 없습니다 — 위에서 업로드해 주세요.',
     'gallery_from_folder' => '이 폴더의 이미지',
     'gallery_add_all' => '폴더의 이미지 모두 추가',

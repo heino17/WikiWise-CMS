@@ -912,6 +912,7 @@ return [
     'gallery_move_done' => '已移动 %d 张图片，%d 张正在使用/已跳过，仍留在源文件夹 → %s。',
     'gallery_move_failed' => '移动失败。',
     'gallery_move_inuse' => '所选图片都在使用中，无法移动。',
+    'gallery_move_confirm' => '注意：部分所选图片正在使用中（🔒），将保留在源文件夹中。其余图片将被移动。是否继续？',
     'gallery_folder_empty' => '此文件夹中还没有图片 — 请在上方上传。',
     'gallery_from_folder' => '此文件夹中的图片',
     'gallery_add_all' => '添加文件夹中全部图片',

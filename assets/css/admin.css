@@ -1929,8 +1929,12 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .gallery-copy-bar label { display: flex; flex-direction: column; gap: .2rem; font-size: .84rem; font-weight: 600; }
 .gallery-copy-count { padding-bottom: .55rem; font-size: .85rem; font-weight: 600; }
 .files-select-head { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
-.files-select-col { width: 3.2rem; min-width: 3.2rem; text-align: center; }
-.files-select-col input[type="checkbox"] { width: 1.05rem; height: 1.05rem; margin: 0; vertical-align: middle; cursor: pointer; }
+.files-select-col { width: 2.4rem; min-width: 2.4rem; text-align: center; }
+'.files-select-col input[type="checkbox"] { width: 1.05rem; height: 1.05rem; margin: 0; vertical-align: middle; cursor: pointer; }
+.files-select-icon { font-size: 1.05rem; line-height: 1; color: var(--text-primary, #3d2f1f); pointer-events: none; }
+/* Deaktiviert muss in Hell UND Dunkel klar lesbar sein: blass + Not-allowed. */
+.gallery-copy-bar .btn.secondary:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(1); }
+.gallery-copy-bar .btn.secondary:disabled:hover { background: var(--bg-secondary, #fff); }
 .files-name-cell { display: flex; align-items: center; gap: .6rem; min-width: 0; }
 .files-name-cell a { overflow-wrap: anywhere; }
 .files-thumb {

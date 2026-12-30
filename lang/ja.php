@@ -912,6 +912,7 @@ return [
     'gallery_move_done' => '%d 枚を移動、%d 枚は使用中/スキップのため元のフォルダに残ります → %s。',
     'gallery_move_failed' => '移動に失敗しました。',
     'gallery_move_inuse' => '選択した画像はすべて使用中で移動できません。',
+    'gallery_move_confirm' => '注意：選択した画像の一部は使用中（🔒）で、元のフォルダに残ります。その他は移動します。続けますか？',
     'gallery_folder_empty' => 'このフォルダにはまだ画像がありません — 上からアップロードしてください。',
     'gallery_from_folder' => 'このフォルダ内の画像',
     'gallery_add_all' => 'フォルダ内をすべて追加',

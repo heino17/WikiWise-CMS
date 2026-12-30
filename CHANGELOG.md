@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.71] – 2026-12-30
+
+### Changed
+
+- **Move button stays usable, with a safety prompt** — instead of greying out, “Move” now asks for confirmation when ticked images include in-use ones (🔒): you can cancel, or proceed knowing the in-use ones stay put (the server still refuses to move them). The disabled state is also styled clearly in both light and dark mode (pale + not-allowed cursor). The selection column is now headed by a checkbox icon (☑) instead of the word, making it even narrower.
+
 ## [1.104.70] – 2026-12-30
 
 ### Added
