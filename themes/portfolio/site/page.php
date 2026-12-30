@@ -100,10 +100,30 @@ if ($portfolioFolder !== '' && function_exists('gallery_is_valid_folder') && gal
         $portfolioRest = array_slice($portfolioImages, 1);
     }
 }
-$portfolioAlt = static function (array $img): string {
-    $name = (string)($img['name'] ?? '');
-    $label = trim(preg_replace('/[-_]+/', ' ', pathinfo($name, PATHINFO_FILENAME) ?? ''));
-    return $label !== '' ? ucfirst($label) : $name;
+// Unterschrift/Alt fuer Ordner-Bilder: nur lesbare Dateinamen bekommen eine.
+// Zufalls-Hashes aus dem Upload (z. B. 10610b5074706805.webp) zeigen nichts.
+$portfolioLabel = static function (array $img): string {
+    $stem = (string)(pathinfo((string)($img['name'] ?? ''), PATHINFO_FILENAME) ?? '');
+    $label = trim(preg_replace('/[-_]+/', ' ', $stem) ?? '');
+    if ($label === '') {
+        return '';
+    }
+    $compact = preg_replace('/\s+/', '', $label) ?? '';
+    // Hex-/Zufallsnamen: lang, ohne Vokale-Gefuehl, v. a. 16-stellige Upload-IDs.
+    if (preg_match('/^[a-f0-9]{12,}$/i', $compact)) {
+        return '';
+    }
+    if (preg_match('/^[a-z0-9]{16,}$/i', $compact) && !preg_match('/[aeiou]/i', $compact)) {
+        return '';
+    }
+    return function_exists('mb_strtoupper') && function_exists('mb_substr')
+        ? mb_strtoupper(mb_substr($label, 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($label, 1, null, 'UTF-8')
+        : ucfirst($label);
+};
+// Alt-Text fuer Screenreader: lesbare Beschriftung oder Seitentitel, nie der Hash.
+$portfolioAlt = static function (array $img) use ($portfolioLabel): string {
+    $label = $portfolioLabel($img);
+    return $label !== '' ? $label : '';
 };
 
 ?>
@@ -157,7 +177,9 @@ $portfolioAlt = static function (array $img): string {
                         <a class="ww-gallery-open" href="<?= e($img['url'] ?? '') ?>">
                             <img src="<?= e($img['url'] ?? '') ?>" alt="<?= e($portfolioAlt($img)) ?>" loading="lazy">
                         </a>
-                        <figcaption><?= e($portfolioAlt($img)) ?></figcaption>
+                        <?php $cap = $portfolioLabel($img); if ($cap !== ''): ?>
+                            <figcaption><?= e($cap) ?></figcaption>
+                        <?php endif; ?>
                     </figure>
                 <?php endforeach; ?>
             </div>

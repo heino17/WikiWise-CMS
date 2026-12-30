@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.64] – 2026-12-30
+
+### Fixed
+
+- **Portfolio gallery: no more hash filenames as captions** — uploaded images get random names (`10610b5074706805.webp`) which the portfolio theme previously turned into the caption under the image. Only readable filenames (e.g. `duenen.webp` → “Duenen”) now become a caption and alt text; random upload hashes show no caption at all. A proper caption can still be given through the normal `ww-gallery` in the page content, as before.
+
 ## [1.104.63] – 2026-12-30
 
 ### Fixed
