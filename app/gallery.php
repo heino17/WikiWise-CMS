@@ -684,7 +684,9 @@ function gallery_upload_safe_name(string $original, string $dir): string
     }
     // Kamera-/serienartige Namen sind keine Beschriftung.
     $isCameraLike = (bool)preg_match('/^(img|dsc|dscn|mv_|file|pxl|vid|mm|pano|burst)[_-]?[0-9]{2,}$/i', $slug)
-        || (bool)preg_match('/^[0-9]+$/', $slug);
+        || (bool)preg_match('/^[0-9]+$/', $slug)
+        // Reiner Zufalls-Hash (16-stellig wie bisher): keine Beschriftung.
+        || (bool)preg_match('/^[a-f0-9]{16,}$/i', $slug);
     if ($slug === '' || $isCameraLike) {
         return bin2hex(random_bytes(8));
     }
