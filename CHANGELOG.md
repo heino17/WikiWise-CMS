@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.62] – 2026-12-30
+
+### Changed
+
+- **Portfolio folder field: explained before choosing, kept when switching themes** — the page editor now shows a short intro line directly above the folder dropdown (“first image becomes the overlay header, the rest the gallery”), so the field explains itself the moment you pick the `portfolio` theme. Changing a page away from `portfolio` no longer deletes a chosen folder; other themes simply ignore it, and it is there again when you switch back.
+
 ## [1.104.61] – 2026-12-30
 
 ### Changed

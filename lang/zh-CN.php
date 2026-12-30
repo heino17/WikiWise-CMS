@@ -104,6 +104,7 @@ return [
     'page_theme_standard' => '标准主题 (%s)',
     'page_theme_hint' => '可选：以固定主题（布局+内容）显示本页。选择“标准主题”后，本页将遵循<a href="%s">主题工坊</a>中的设置，那里的更改会立即生效。在此处选定的固定主题则保持不变。河流、搜索和错误页面始终使用标准主题。',
     'portfolio_folder_label' => '作品集画廊文件夹',
+    'portfolio_folder_intro' => '作品集页面：此文件夹中的第一张图片成为带标题的叠加页眉图片，其余成为画廊。在此处选择文件夹，或在<a href="%s">文件 → 画廊</a>中创建。',
     'portfolio_folder_none' => '无文件夹（仅内容）',
     'portfolio_folder_hint' => '使用“portfolio”主题时，本页仅显示此画廊文件夹中的图片：第一张成为带标题的叠加页眉图片，其余显示为画廊——其他 ww-gallery 图片不会混入。请在<a href="%s">文件 → 画廊</a>或编辑器画廊对话框中创建文件夹。',
     'portfolio_folder_count' => '%d 张图片',

@@ -1550,9 +1550,9 @@ function handle_admin_page_save(): void
     if (!function_exists('gallery_is_valid_folder') || !gallery_is_valid_folder($portfolioFolder) || $portfolioFolder === '' || !is_dir(gallery_folder_dir($portfolioFolder))) {
         $portfolioFolder = '';
     }
-    if (page_theme_for_page(['page_theme' => $pageTheme]) !== 'portfolio') {
-        $portfolioFolder = '';
-    }
+    // Bei anderem Theme wird der Ordner nur ignoriert, nicht geloescht:
+    // Wechselt man spaeter zurueck zu 'portfolio', ist die Wahl wieder da.
+    // (Das Theme selbst entscheidet beim Rendern, ob ein Ordner genutzt wird.)
     $showTitle = trim((string)($_POST['show_title'] ?? ($existingPage['show_title'] ?? 'default')));
     if (!in_array($showTitle, ['default', 'show', 'hide'], true)) {
         $showTitle = 'default';

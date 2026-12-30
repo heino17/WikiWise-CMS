@@ -530,11 +530,13 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
                 </select>
             </label>
         </div>
+        <p class="hint" data-portfolio-folder-intro<?= $portfolioIsActive ? '' : ' hidden' ?>><?= sprintf(t('portfolio_folder_intro'), e(url('admin/files?tab=gallery'))) ?></p>
         <p class="hint" data-portfolio-folder-hint<?= $portfolioIsActive ? '' : ' hidden' ?>><?= sprintf(t('portfolio_folder_hint'), e(url('admin/files?tab=gallery'))) ?></p>
         <script>
         (function () {
             var sel = document.querySelector('[data-page-theme-select]');
             var row = document.querySelector('[data-portfolio-folder-row]');
+            var intro = document.querySelector('[data-portfolio-folder-intro]');
             var hint = document.querySelector('[data-portfolio-folder-hint]');
             var standardTheme = <?= json_encode(function_exists('active_theme') ? active_theme() : 'default') ?>;
             function update() {
@@ -542,6 +544,7 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
                 var effective = val !== '' ? val : standardTheme;
                 var show = effective === 'portfolio';
                 if (row) row.hidden = !show;
+                if (intro) intro.hidden = !show;
                 if (hint) hint.hidden = !show;
             }
             if (sel) { sel.addEventListener('change', update); update(); }
