@@ -543,9 +543,11 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
                 var val = sel ? sel.value : '';
                 var effective = val !== '' ? val : standardTheme;
                 var show = effective === 'portfolio';
-                if (row) row.hidden = !show;
-                if (intro) intro.hidden = !show;
-                if (hint) hint.hidden = !show;
+                [row, intro, hint].forEach(function (el) {
+                    if (!el) return;
+                    el.hidden = !show;
+                    el.style.display = show ? '' : 'none';
+                });
             }
             if (sel) { sel.addEventListener('change', update); update(); }
         })();

@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.63] – 2026-12-30
+
+### Fixed
+
+- **Portfolio folder field was visible with the standard theme** — `.form-row { display: flex }` overrode the `hidden` attribute, so “Portfolio gallery folder” showed even on new pages with “Standard theme (default)”. A `.form-row[hidden]` rule (plus the toggle script setting `display` directly) now hides it reliably; it appears only when the effective theme is `portfolio` — either chosen for the page or as “Standard theme (portfolio)”.
+
 ## [1.104.62] – 2026-12-30
 
 ### Changed
