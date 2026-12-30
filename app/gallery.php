@@ -659,6 +659,47 @@ function gallery_same_file_exists(string $path, ?string $dir = null): ?string
 }
 
 /**
+ * Lesbarer, sicherer Dateiname fuer einen Galerie-Upload.
+ *
+ * Der originale Dateiname traegt haeufig schon die gewuenschte
+ * Beschriftung (z. B. `duenen2.webp`): Bleibt er erhalten, kann das
+ * Portfolio-Theme aus dem Namen die Bildunterschrift ableiten, statt
+ * einen Zufalls-Hash zu zeigen. Kamera-Namen (`IMG_1234`, `DSC0001`)
+ * und leere Stems bekommen dagegen weiter einen Zufallsnamen, damit sie
+ * nicht als sinnlose Unterschrift auftauchen. Umlaute werden wie bei
+ * Seiten-Slugs zu ASCII (`duenen`), Kollisionen per Zusaetzchen (-2,
+ * -3 ...) aufgeloest; wer die gleiche Datei schon im Ordner hat, loest
+ * weiter den Dedup-Pfad aus.
+ */
+function gallery_upload_safe_name(string $original, string $dir): string
+{
+    $base = basename(str_replace('\\', '/', $original));
+    $stem = (string)(pathinfo($base, PATHINFO_FILENAME) ?? '');
+    $stem = preg_replace('/[\x00-\x1F\x7F]+/u', '', $stem) ?? '';
+    $slug = function_exists('slugify') ? slugify($stem) : strtolower($stem);
+    $slug = preg_replace('/[^a-z0-9_-]+/', '-', strtolower($slug)) ?? '';
+    $slug = trim($slug, '-_');
+    if (strlen($slug) > 80) {
+        $slug = rtrim(substr($slug, 0, 80), '-_');
+    }
+    // Kamera-/serienartige Namen sind keine Beschriftung.
+    $isCameraLike = (bool)preg_match('/^(img|dsc|dscn|mv_|file|pxl|vid|mm|pano|burst)[_-]?[0-9]{2,}$/i', $slug)
+        || (bool)preg_match('/^[0-9]+$/', $slug);
+    if ($slug === '' || $isCameraLike) {
+        return bin2hex(random_bytes(8));
+    }
+    // Bereits vorhandene Datei im selben Ordner? Nummer erhoehen.
+    if (!glob($dir . '/' . $slug . '.*')) {
+        return $slug;
+    }
+    $n = 2;
+    while (glob($dir . '/' . $slug . '-' . $n . '.*')) {
+        $n++;
+    }
+    return $slug . '-' . $n;
+}
+
+/**
  * Nimmt ein Bild fuer die Galerie entgegen und antwortet mit JSON.
  *
  * Aufgerufen aus dem Editor-Dialog. Erlaubt sind nur Bilder (kein PDF, kein
@@ -724,7 +765,8 @@ function gallery_handle_upload(): void
     }
 
     $uploadBytes = (int)($file['size'] ?? 0);
-    $base = bin2hex(random_bytes(8));
+    // Lesbarer Name aus der Originaldatei, wenn sinnvoll (s. o.).
+    $base = gallery_upload_safe_name((string)($file['name'] ?? ''), $uploadDir);
     $keepOriginal = gallery_fits_limits($info, $uploadBytes, $file['tmp_name'], $mime);
     $processed = $keepOriginal
         ? ['ok' => false, 'reason' => 'already_fits']

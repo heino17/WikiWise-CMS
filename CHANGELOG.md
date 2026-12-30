@@ -7,6 +7,16 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.66] – 2026-12-30
+
+### Changed
+
+- **Gallery uploads keep a readable filename** — instead of always storing a random hash (`10610b5074706805.webp`), a gallery/portfolio upload now keeps a cleaned version of the original name (`duenen2.webp` stays `duenen2.webp`, umlauts become ASCII, collisions get `-2`, `-3`, …). Camera-style names (`IMG_1234`, `DSC0001`) and already-random names still get a random name, so they never show up as a nonsense caption. The portfolio theme can therefore use the filename as its caption out of the box; real captions in the normal gallery editor are unchanged.
+
+### Fixed
+
+- **Slideshow captions are centred** — captions added in the gallery editor now also show (centred under the image) in slider mode, matching the grid view.
+
 ## [1.104.65] – 2026-12-30
 
 ### Fixed
