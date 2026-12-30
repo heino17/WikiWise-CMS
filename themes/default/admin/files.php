@@ -8,6 +8,17 @@ $activeGalleryFolder = (string)($activeGalleryFolder ?? '');
 $galleryImages = $galleryImages ?? [];
 $uploadUsage = is_array($uploadUsage ?? null) ? $uploadUsage : upload_usage_map();
 $galleryFolderPrefix = 'gallery/' . ($activeGalleryFolder !== '' ? $activeGalleryFolder . '/' : '');
+$fileFolders = is_array($fileFolders ?? null) ? $fileFolders : files_list_folders();
+$fileTotal = (int)($fileTotal ?? array_sum(array_map(static fn($f): int => (int)($f['count'] ?? 0), $fileFolders)));
+$activeFileFolder = (string)($activeFileFolder ?? '');
+$fileFilter = (string)($fileFilter ?? 'root');
+$fileFolderUsed = [];
+if ($fileFilter === 'folder' && $activeFileFolder !== '') {
+    foreach ($files as $ff) {
+        $fk = (string)($ff['key'] ?? '');
+        if ($fk !== '' && upload_is_used($fk, $uploadUsage)) { $fileFolderUsed[] = (string)($ff['name'] ?? ''); }
+    }
+}
 $galleryFolderUsed = [];
 foreach ($galleryImages as $gi) {
     $giName = (string)($gi['name'] ?? '');
@@ -28,7 +39,7 @@ $typeLabels = [
 <nav class="files-tabs" aria-label="<?= e(t('files')) ?>">
     <a class="files-tab<?= $activeTab === 'files' ? ' is-active' : '' ?>" href="<?= e(url('admin/files')) ?>"<?= $activeTab === 'files' ? ' aria-current="page"' : '' ?>>
         <span><?= e(t('files_tab_files')) ?></span>
-        <span class="files-tab-badge">(<?= count($files) ?>)</span>
+        <span class="files-tab-badge">(<?= $fileTotal ?>)</span>
     </a>
     <a class="files-tab<?= $activeTab === 'gallery' ? ' is-active' : '' ?>" href="<?= e(url('admin/files') . '?tab=gallery') ?>"<?= $activeTab === 'gallery' ? ' aria-current="page"' : '' ?>>
         <span><?= e(t('files_tab_galleries')) ?></span>
@@ -223,7 +234,8 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="folder" value="<?= e($activeGalleryFolder) ?>">
                                 <input type="hidden" name="name" value="<?= e($name) ?>">
-                                <button type="submit" class="icon-action icon-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($name) ?>"><span aria-hidden="true">🗑️</span></button>
+                                <input type="hidden" name="folder" value="<?= e($fileFolder) ?>">
+                                <button type="submit" class="icon-action icon-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($fileKey) ?>"><span aria-hidden="true">🗑️</span></button>
                             </form>
                         <?php endif; ?>
                     </div>
@@ -254,10 +266,65 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
 <p class="ww-media-empty" data-files-no-results hidden><?= e(t('files_no_results')) ?></p>
 
 <?php else: ?>
+<div class="gallery-manager-bar files-folder-bar">
+    <form method="get" action="<?= e(url('admin/files')) ?>">
+        <label><?= e(t('files_folder')) ?>
+            <select name="folder" onchange="this.form.submit()">
+                <option value="__all__"<?= $fileFilter === 'all' ? ' selected' : '' ?>><?= e(t('files_folder_all')) ?> (<?= $fileTotal ?>)</option>
+                <?php foreach ($fileFolders as $ff): ?>
+                    <?php $ffName = (string)$ff['name']; ?>
+                    <option value="<?= e($ffName === '' ? '__root__' : $ffName) ?>"<?= ($fileFilter !== 'all' && $ffName === $activeFileFolder) ? ' selected' : '' ?>>
+                        <?= e($ffName === '' ? t('files_folder_root') : $ffName) ?> (<?= (int)$ff['count'] ?>)
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+    </form>
+
+    <form method="post" action="<?= e(url('admin/files/folder-create')) ?>">
+        <?= csrf_field() ?>
+        <label><?= e(t('files_folder_new')) ?>
+            <input type="text" name="name" maxlength="64" required placeholder="<?= e(t('gallery_folder_placeholder')) ?>">
+        </label>
+        <button type="submit" class="btn secondary"><?= e(t('gallery_folder_create')) ?></button>
+    </form>
+
+    <?php if ($fileFilter === 'folder' && $activeFileFolder !== ''): ?>
+        <form method="post" action="<?= e(url('admin/files/folder-rename')) ?>">
+            <?= csrf_field() ?>
+            <input type="hidden" name="folder" value="<?= e($activeFileFolder) ?>">
+            <label><?= e(t('files_folder_rename')) ?>
+                <input type="text" name="new_name" maxlength="64" required value="<?= e($activeFileFolder) ?>">
+            </label>
+            <button type="submit" class="btn secondary"><?= e(t('gallery_folder_rename_btn')) ?></button>
+        </form>
+        <span class="gallery-manager-spacer"></span>
+        <?php if ($fileFolderUsed !== []): ?>
+            <?php $filesFolderUsedHint = sprintf(t('files_folder_inuse'), implode(', ', $fileFolderUsed)); ?>
+            <span class="btn files-locked-btn" title="<?= e($filesFolderUsedHint) ?>" aria-label="<?= e($filesFolderUsedHint) ?>">
+                <span aria-hidden="true">🔒</span> <?= e(t('files_folder_delete')) ?>
+            </span>
+        <?php else: ?>
+            <?php $ffCount = 0; foreach ($fileFolders as $ff) { if ((string)$ff['name'] === $activeFileFolder) { $ffCount = (int)$ff['count']; } } ?>
+            <form method="post" action="<?= e(url('admin/files/folder-delete')) ?>" data-files-delete data-confirm="<?= e(sprintf(t('files_folder_delete_confirm'), $activeFileFolder, $ffCount)) ?>">
+                <?= csrf_field() ?>
+                <input type="hidden" name="folder" value="<?= e($activeFileFolder) ?>">
+                <button type="submit" class="btn danger"><?= e(t('files_folder_delete')) ?></button>
+            </form>
+        <?php endif; ?>
+    <?php endif; ?>
+</div>
+
 <details class="files-upload" open>
     <summary><?= e(t('files_upload')) ?></summary>
     <form method="post" action="<?= e(url('admin/files/upload')) ?>" enctype="multipart/form-data" class="files-upload-form" data-files-upload-form>
         <?= csrf_field() ?>
+        <input type="hidden" name="folder" value="<?= e($fileFilter === 'folder' ? $activeFileFolder : '') ?>">
+        <div class="files-upload-row">
+            <div class="files-upload-target">
+                <?= e(t('files_upload_to')) ?>: <strong><?= e($fileFilter === 'folder' && $activeFileFolder !== '' ? $activeFileFolder : t('files_folder_root')) ?></strong>
+            </div>
+        </div>
         <div class="files-upload-row">
             <label class="files-dropzone" data-files-dropzone>
                 <input type="file" name="files[]" multiple required class="files-dropzone-input" data-files-input>
@@ -281,7 +348,7 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
 <table class="table users-table files-table" data-files-table>
     <thead>
         <tr>
-            <th><?= e(t('files_name')) ?></th>
+            <th><?= e(t('files_name')) ?></th><?php if ($fileFilter === 'all'): ?><th><?= e(t('files_folder')) ?></th><?php endif; ?>
             <th><?= e(t('files_type')) ?></th>
             <th><?= e(t('files_size')) ?></th>
             <th><?= e(t('files_date')) ?></th>
@@ -290,7 +357,7 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
     </thead>
     <tbody>
     <?php if ($files === []): ?>
-        <tr><td colspan="5"><?= e(t('files_empty')) ?></td></tr>
+        <tr><td colspan="<?= $fileFilter === 'all' ? 6 : 5 ?>"><?= e(t('files_empty')) ?></td></tr>
     <?php else: ?>
         <?php foreach ($files as $file): ?>
             <?php
@@ -301,10 +368,12 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                 : ($type === 'audio' ? '♪'
                 : ($type === 'pdf' ? 'PDF' : strtoupper(substr($ext, 0, 4))));
             $previewMeta = ($typeLabels[$type] ?? $typeLabels['file']) . ' · ' . $file['sizeLabel'];
-            $used = upload_is_used($name, $uploadUsage);
-            $usedDesc = $used ? upload_usage_describe($name, $uploadUsage) : '';
+            $fileFolder = (string)($file['folder'] ?? '');
+            $fileKey = (string)($file['key'] ?? ($fileFolder !== '' ? $fileFolder . '/' : '') . $name);
+            $used = upload_is_used($fileKey, $uploadUsage);
+            $usedDesc = $used ? upload_usage_describe($fileKey, $uploadUsage) : '';
             ?>
-            <tr data-file-row data-name="<?= e($name) ?>">
+            <tr data-file-row data-name="<?= e($name) ?>" data-folder="<?= e($fileFolder) ?>" data-display-name="<?= e($fileKey) ?>">
                 <td data-label="<?= e(t('files_name')) ?>">
                     <span class="files-name-cell">
                         <?php if ($type === 'image'): ?>
@@ -322,6 +391,7 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                         <?php endif; ?>
                     </span>
                 </td>
+                <?php if ($fileFilter === 'all'): ?><td data-label="<?= e(t('files_folder')) ?>"><?= e($fileFolder === '' ? t('files_folder_root') : $fileFolder) ?></td><?php endif; ?>
                 <td data-label="<?= e(t('files_type')) ?>"><?= e($typeLabels[$type] ?? $typeLabels['file']) ?></td>
                 <td data-label="<?= e(t('files_size')) ?>"><?= e($file['sizeLabel']) ?></td>
                 <td data-label="<?= e(t('files_date')) ?>"><?= e(date('Y-m-d H:i', (int)$file['modified'])) ?></td>

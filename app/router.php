@@ -613,6 +613,18 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_files_upload();
         exit;
     }
+    if ($sub === 'files/folder-create') {
+        handle_admin_files_folder_create();
+        exit;
+    }
+    if ($sub === 'files/folder-rename') {
+        handle_admin_files_folder_rename();
+        exit;
+    }
+    if ($sub === 'files/folder-delete') {
+        handle_admin_files_folder_delete();
+        exit;
+    }
     if ($sub === 'files/gallery/folder-create') {
         handle_admin_files_gallery_folder_create();
         exit;
@@ -2875,16 +2887,244 @@ function admin_files_safe_name(string $original, string $ext): string
     return $name;
 }
 
-function admin_files_entries(): array
+/**
+ * Dateien-Unterordner (Tab „Dateien“): eine Ebene unter data/uploads/.
+ * Der Ordner „gallery“ ist reserviert (Galerien-Tab) und wird hier nie
+ * als Dateien-Ordner gezählt oder angeboten. Der Hauptordner heisst
+ * intern '' (Anzeige: „Allgemein“), sein Verwendungs-Schluessel ist nur
+ * der Dateiname; Unterordner-Schluessel sind „ordner/datei.endung“.
+ */
+function files_folder_is_valid(string $folder): bool
+{
+    return $folder === '' || ($folder !== 'gallery' && gallery_is_valid_folder($folder));
+}
+
+function files_folder_dir(string $folder = ''): string
+{
+    $base = admin_files_dir();
+    if ($folder === '' || !files_folder_is_valid($folder)) {
+        return $base;
+    }
+    return $base . '/' . $folder;
+}
+
+/** Schl\u00fcssel relativ zu data/uploads/ fuer eine Datei im Dateien-Tab. */
+function files_file_key(string $folder, string $name): string
+{
+    $folder = trim($folder);
+    $name = basename($name);
+    return ($folder !== '' ? $folder . '/' : '') . $name;
+}
+
+/**
+ * Alle Dateien-Tab-Ordner: zuerst '' (Hauptordner), dann Unterordner A-Z,
+ * jeweils mit Dateianzahl (nur direkte Dateien, keine Dotfiles/Links).
+ *
+ * @return array<int, array{name:string,count:int}>
+ */
+function files_list_folders(): array
+{
+    $base = admin_files_dir();
+    $countIn = static function (string $dir): int {
+        $n = 0;
+        foreach (glob($dir . '/*') ?: [] as $f) {
+            $b = basename($f);
+            if ($b !== '' && $b[0] !== '.' && is_file($f) && !is_link($f)) {
+                $n++;
+            }
+        }
+        return $n;
+    };
+    $folders = [['name' => '', 'count' => $countIn($base)]];
+    if (!is_dir($base)) {
+        return $folders;
+    }
+    $sub = [];
+    foreach (scandir($base) ?: [] as $entry) {
+        if ($entry === '' || $entry[0] === '.' || $entry === 'gallery' || !gallery_is_valid_folder($entry)) {
+            continue;
+        }
+        $path = $base . '/' . $entry;
+        if (!is_dir($path) || is_link($path)) {
+            continue;
+        }
+        $sub[] = $entry;
+    }
+    natcasesort($sub);
+    foreach ($sub as $name) {
+        $folders[] = ['name' => $name, 'count' => $countIn($base . '/' . $name)];
+    }
+    return $folders;
+}
+
+/** Legt einen neuen Dateien-Unterordner an (Umlaute bleiben, s. gallery_normalize_folder). */
+function files_create_folder(string $rawName): array
+{
+    $slug = gallery_normalize_folder($rawName);
+    if ($slug === '' || $slug === 'gallery' || !gallery_is_valid_folder($slug)) {
+        return ['ok' => false, 'error' => t('files_folder_invalid')];
+    }
+    $base = admin_files_dir();
+    if (!is_dir($base) && !@mkdir($base, 0755, true)) {
+        return ['ok' => false, 'error' => t('save_failed')];
+    }
+    $target = $base . '/' . $slug;
+    if (is_dir($target) || file_exists($target)) {
+        return ['ok' => false, 'error' => t('gallery_folder_exists')];
+    }
+    if (!@mkdir($target, 0755, true)) {
+        return ['ok' => false, 'error' => t('save_failed')];
+    }
+    install_size_forget();
+    return ['ok' => true, 'folder' => $slug];
+}
+
+/**
+ * Benennt einen Dateien-Unterordner um und laesst Verweise in Seiten und
+ * Einstellungen (Logo/Hintergrund) automatisch mitwandern, damit keine
+ * Links brechen. Pfade koennen roh oder URL-kodiert gespeichert sein.
+ *
+ * @return array{ok:bool,folder?:string,updated?:int,error?:string}
+ */
+function files_rename_folder(string $oldFolder, string $rawNewName): array
+{
+    $oldFolder = trim($oldFolder);
+    if ($oldFolder === '' || $oldFolder === 'gallery' || !gallery_is_valid_folder($oldFolder)) {
+        return ['ok' => false, 'error' => t('files_folder_invalid')];
+    }
+    $newSlug = gallery_normalize_folder($rawNewName);
+    if ($newSlug === '' || $newSlug === 'gallery' || !gallery_is_valid_folder($newSlug)) {
+        return ['ok' => false, 'error' => t('files_folder_invalid')];
+    }
+    if ($newSlug === $oldFolder) {
+        return ['ok' => false, 'error' => t('gallery_folder_exists')];
+    }
+    $oldDir = files_folder_dir($oldFolder);
+    if (!is_dir($oldDir) || is_link($oldDir)) {
+        return ['ok' => false, 'error' => t('files_folder_not_found')];
+    }
+    $newDir = files_folder_dir($newSlug);
+    if (is_dir($newDir) || file_exists($newDir)) {
+        return ['ok' => false, 'error' => t('gallery_folder_exists')];
+    }
+    if (!@rename($oldDir, $newDir)) {
+        return ['ok' => false, 'error' => t('save_failed')];
+    }
+    $pairs = [
+        ['data/uploads/' . rawurlencode($oldFolder) . '/', 'data/uploads/' . rawurlencode($newSlug) . '/'],
+        ['data/uploads/' . $oldFolder . '/', 'data/uploads/' . $newSlug . '/'],
+    ];
+    $updated = 0;
+    if (function_exists('read_pages') && function_exists('write_pages')) {
+        $pages = read_pages();
+        $changed = false;
+        foreach ($pages as &$page) {
+            if (!is_array($page)) {
+                continue;
+            }
+            $content = (string)($page['content'] ?? '');
+            $orig = $content;
+            foreach ($pairs as [$o, $n]) {
+                if ($o !== $n && strpos($content, $o) !== false) {
+                    $content = str_replace($o, $n, $content);
+                }
+            }
+            if ($content !== $orig) {
+                $page['content'] = $content;
+                $updated++;
+                $changed = true;
+            }
+        }
+        unset($page);
+        if ($changed) {
+            write_pages($pages);
+        }
+    }
+    if (function_exists('read_settings') && function_exists('write_settings')) {
+        $settings = read_settings();
+        $changed = false;
+        foreach (['site_logo', 'bg_light', 'bg_dark', 'header_bg_light', 'header_bg_dark', 'header_bg_image'] as $field) {
+            $val = trim((string)($settings[$field] ?? ''));
+            if ($val === '') {
+                continue;
+            }
+            foreach ([[$oldFolder . '/', $newSlug . '/'], [rawurlencode($oldFolder) . '/', rawurlencode($newSlug) . '/']] as [$o, $n]) {
+                if (strpos($val, $o) === 0) {
+                    $settings[$field] = $n . substr($val, strlen($o));
+                    $updated++;
+                    $changed = true;
+                    break;
+                }
+            }
+        }
+        if ($changed) {
+            write_settings($settings);
+        }
+    }
+    install_size_forget();
+    return ['ok' => true, 'folder' => $newSlug, 'updated' => $updated];
+}
+
+/**
+ * Loescht einen Dateien-Unterordner samt Inhalt. Enth\u00e4lt er verwendete
+ * Dateien, bleibt er komplett stehen (Schutz wie beim Galerie-Ordner).
+ *
+ * @return array{ok:bool,deleted_files?:int,error?:string}
+ */
+function files_delete_folder(string $folder): array
+{
+    $folder = trim($folder);
+    if ($folder === '' || $folder === 'gallery' || !gallery_is_valid_folder($folder)) {
+        return ['ok' => false, 'error' => t('files_folder_invalid')];
+    }
+    $dir = files_folder_dir($folder);
+    if (!is_dir($dir) || is_link($dir)) {
+        return ['ok' => false, 'error' => t('files_folder_not_found')];
+    }
+    if (function_exists('upload_is_used')) {
+        $used = [];
+        foreach (scandir($dir) ?: [] as $entry) {
+            if ($entry === '.' || $entry === '..') {
+                continue;
+            }
+            $path = $dir . '/' . $entry;
+            if (is_file($path) && upload_is_used(files_file_key($folder, $entry))) {
+                $used[] = $entry;
+            }
+        }
+        if ($used !== []) {
+            return ['ok' => false, 'error' => sprintf(t('files_folder_inuse'), implode(', ', $used))];
+        }
+    }
+    $deleted = 0;
+    foreach (scandir($dir) ?: [] as $entry) {
+        if ($entry === '.' || $entry === '..') {
+            continue;
+        }
+        $path = $dir . '/' . $entry;
+        if (is_file($path) || is_link($path)) {
+            if (@unlink($path)) {
+                $deleted++;
+            }
+        }
+    }
+    if (!@rmdir($dir)) {
+        return ['ok' => false, 'error' => t('files_folder_delete_failed')];
+    }
+    install_size_forget();
+    return ['ok' => true, 'deleted_files' => $deleted];
+}
+
+/** Dateien einer Ebene ('' = Hauptordner) fuer den Dateien-Tab auflisten. */
+function admin_files_entries_in_folder(string $folder = ''): array
 {
     $imageExt = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'];
     $videoExt = ['mp4', 'webm', 'ogv', 'ogg', 'mov', 'm4v'];
-    // Audio inkl. der Formate, die Apple-Geraete produzieren (m4a, aac,
-    // aiff, caf); ogg/opus kommen aus dem freien Lager dazu.
     $audioExt = ['mp3', 'm4a', 'm4b', 'aac', 'aif', 'aiff', 'caf', 'wav', 'flac', 'oga', 'opus', 'wma'];
+    $dir = files_folder_dir($folder);
     $entries = [];
-    foreach (glob(admin_files_dir() . '/*') ?: [] as $file) {
-        if (!is_file($file)) {
+    foreach (glob($dir . '/*') ?: [] as $file) {
+        if (!is_file($file) || is_link($file)) {
             continue;
         }
         $name = basename($file);
@@ -2904,9 +3144,12 @@ function admin_files_entries(): array
             $type = 'file';
         }
         $size = (int)filesize($file);
+        $encFolder = $folder !== '' ? rawurlencode($folder) . '/' : '';
         $entries[] = [
             'name' => $name,
-            'url' => url('data/uploads/' . rawurlencode($name)),
+            'folder' => $folder,
+            'key' => files_file_key($folder, $name),
+            'url' => url('data/uploads/' . $encFolder . rawurlencode($name)),
             'type' => $type,
             'ext' => $ext,
             'size' => $size,
@@ -2916,6 +3159,11 @@ function admin_files_entries(): array
     }
     usort($entries, static fn(array $a, array $b): int => $b['modified'] <=> $a['modified']);
     return $entries;
+}
+
+function admin_files_entries(): array
+{
+    return admin_files_entries_in_folder('');
 }
 
 /** $_FILES fuer einzelne und multiple Uploads auf ein Format bringen. */
@@ -2947,7 +3195,7 @@ function admin_files_normalize_uploads(): array
 }
 
 /** Eine Datei speichern. Erfolg und doppelte Dateien werden unterschieden. */
-function admin_files_store(array $file, array $config): array
+function admin_files_store(array $file, array $config, string $folder = '', bool $allowDuplicateReuse = true): array
 {
     $err = (int)($file['error'] ?? UPLOAD_ERR_NO_FILE);
     $effectiveMax = admin_files_effective_max_size($config);
@@ -2990,20 +3238,20 @@ function admin_files_store(array $file, array $config): array
     }
 
     $name = admin_files_safe_name($original, $ext);
-    $dir = admin_files_dir();
-    if (!is_dir($dir)) {
-        mkdir($dir, 0755, true);
+    $dir = files_folder_dir($folder);
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
+        return ['ok' => false, 'error' => t('save_failed')];
     }
 
     // Identische Dateien einmal ablegen, statt Kopien zu haeufen.
     $hash = hash_file('sha256', $tmp);
-    if ($hash !== false) {
+    if ($allowDuplicateReuse && $hash !== false) {
         foreach (glob($dir . '/*') ?: [] as $existing) {
             if (!is_file($existing) || filesize($existing) !== (int)($file['size'] ?? 0)) {
                 continue;
             }
             if (hash_file('sha256', $existing) === $hash) {
-                return ['ok' => true, 'name' => basename($existing), 'duplicate' => true];
+                return ['ok' => true, 'name' => basename($existing), 'duplicate' => true, 'folder' => $folder];
             }
         }
     }
@@ -3016,7 +3264,7 @@ function admin_files_store(array $file, array $config): array
     if (!move_uploaded_file($tmp, $target)) {
         return ['ok' => false, 'error' => t('save_failed')];
     }
-    return ['ok' => true, 'name' => $name, 'duplicate' => false];
+    return ['ok' => true, 'name' => $name, 'duplicate' => false, 'folder' => $folder];
 }
 
 function handle_admin_files(): void
@@ -3036,9 +3284,48 @@ function handle_admin_files(): void
     }
     $galleryImages = $tab === 'gallery' ? gallery_list_images($activeFolder) : [];
 
+    // Dateien-Tab: Ordner-Auswahl ('' = Hauptordner). Der Filter-Wert ist
+    // 'alle' fuer alle Ebenen, '__root__' fuer nur den Hauptordner;
+    // ohne ?folder= bleibt es bei der bisherigen Hauptordner-Sicht.
+    $fileFolders = files_list_folders();
+    $fileFolderNames = [];
+    $fileTotal = 0;
+    foreach ($fileFolders as $ff) {
+        $fileFolderNames[] = (string)$ff['name'];
+        $fileTotal += (int)$ff['count'];
+    }
+    $fileFilterRaw = isset($_GET['folder']) ? trim((string)$_GET['folder']) : null;
+    $activeFileFolder = '';
+    $fileFilter = 'root';
+    if ($fileFilterRaw === 'alle' || $fileFilterRaw === '__all__' || $fileFilterRaw === 'all') {
+        $fileFilter = 'all';
+    } elseif ($fileFilterRaw === '__root__' || $fileFilterRaw === '') {
+        $fileFilter = 'root';
+        $activeFileFolder = '';
+    } elseif ($fileFilterRaw !== null && in_array($fileFilterRaw, $fileFolderNames, true) && $fileFilterRaw !== '') {
+        $fileFilter = 'folder';
+        $activeFileFolder = $fileFilterRaw;
+    }
+    $fileItems = [];
+    $fileItemFolders = []; // folder-name => [name => entry] fuer dedup bei 'alle'
+    if ($fileFilter === 'all') {
+        foreach ($fileFolders as $ff) {
+            foreach (admin_files_entries_in_folder((string)$ff['name']) as $entry) {
+                $fileItems[] = $entry;
+            }
+        }
+        usort($fileItems, static fn(array $a, array $b): int => $b['modified'] <=> $a['modified']);
+    } else {
+        $fileItems = admin_files_entries_in_folder($activeFileFolder);
+    }
+
     render(theme_path('admin', 'files'), [
         'settings' => read_settings(),
-        'files' => admin_files_entries(),
+        'files' => $fileItems,
+        'fileFolders' => $fileFolders,
+        'fileTotal' => $fileTotal,
+        'activeFileFolder' => $activeFileFolder,
+        'fileFilter' => $fileFilter,
         'config' => admin_files_config(),
         'activeTab' => $tab,
         'galleryFolders' => $galleryFolders,
@@ -3248,6 +3535,66 @@ function handle_admin_files_gallery_move(): void
     redirect(url('admin/files') . '?tab=gallery&folder=' . rawurlencode($to));
 }
 
+function handle_admin_files_folder_create(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/files'));
+        return;
+    }
+    require_csrf();
+    $res = files_create_folder((string)($_POST['name'] ?? ''));
+    if (empty($res['ok'])) {
+        flash('error', (string)($res['error'] ?? t('save_failed')));
+        redirect(url('admin/files'));
+        return;
+    }
+    $folder = (string)$res['folder'];
+    flash('success', str_replace('{name}', $folder, t('files_folder_created')));
+    redirect(url('admin/files') . '?folder=' . rawurlencode($folder));
+}
+
+function handle_admin_files_folder_rename(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/files'));
+        return;
+    }
+    require_csrf();
+    $oldFolder = trim((string)($_POST['folder'] ?? ''));
+    $res = files_rename_folder($oldFolder, (string)($_POST['new_name'] ?? ''));
+    if (empty($res['ok'])) {
+        flash('error', (string)($res['error'] ?? t('save_failed')));
+        redirect(url('admin/files') . '?folder=' . rawurlencode($oldFolder));
+        return;
+    }
+    $newFolder = (string)$res['folder'];
+    $updated = (int)($res['updated'] ?? 0);
+    $tpl = $updated > 0 ? t('files_folder_renamed_refs') : t('files_folder_renamed');
+    flash('success', str_replace(['{old}', '{new}', '{n}'], [$oldFolder, $newFolder, (string)$updated], $tpl));
+    redirect(url('admin/files') . '?folder=' . rawurlencode($newFolder));
+}
+
+function handle_admin_files_folder_delete(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/files'));
+        return;
+    }
+    require_csrf();
+    $folder = trim((string)($_POST['folder'] ?? ''));
+    $res = files_delete_folder($folder);
+    if (empty($res['ok'])) {
+        flash('error', (string)($res['error'] ?? t('save_failed')));
+        redirect(url('admin/files'));
+        return;
+    }
+    flash('success', sprintf(t('files_folder_deleted'), $folder, (int)($res['deleted_files'] ?? 0)));
+    redirect(url('admin/files'));
+}
+
 function handle_admin_files_upload(): void
 {
     require_role('admin');
@@ -3257,18 +3604,23 @@ function handle_admin_files_upload(): void
     }
     require_csrf();
 
+    $folder = trim((string)($_POST['folder'] ?? ''));
+    $folderNames = [];
+    foreach (files_list_folders() as $ff) { $folderNames[] = (string)$ff['name']; }
+    if (!in_array($folder, $folderNames, true)) { $folder = ''; }
+    $qs = '?folder=' . rawurlencode($folder === '' ? '__root__' : $folder);
     $config = admin_files_config();
     $uploads = admin_files_normalize_uploads();
     if ($uploads === []) {
         flash('error', t('no_file'));
-        redirect(url('admin/files'));
+        redirect(url('admin/files') . $qs);
         return;
     }
 
     $ok = [];
     $errors = [];
     foreach ($uploads as $file) {
-        $result = admin_files_store($file, $config);
+        $result = admin_files_store($file, $config, $folder);
         if (!empty($result['ok'])) {
             $ok[] = (string)$result['name'];
         } else {
@@ -3287,7 +3639,7 @@ function handle_admin_files_upload(): void
     if ($errors !== []) {
         flash('error', t('files_upload_failed') . ' ' . implode(' ', array_unique(array_slice($errors, 0, 3))));
     }
-    redirect(url('admin/files'));
+    redirect(url('admin/files') . $qs);
 }
 
 /**
@@ -3523,19 +3875,25 @@ function handle_admin_files_delete(): void
     require_csrf();
 
     $name = basename((string)($_POST['name'] ?? ''));
-    $dir = admin_files_dir();
+    $folder = trim((string)($_POST['folder'] ?? ''));
+    $folderNames = [];
+    foreach (files_list_folders() as $ff) { $folderNames[] = (string)$ff['name']; }
+    if (!in_array($folder, $folderNames, true)) { $folder = ''; }
+    $qs = '?folder=' . rawurlencode($folder === '' ? '__root__' : $folder);
+    $dir = files_folder_dir($folder);
     $realDir = realpath($dir);
     $realFile = ($name !== '' && $name[0] !== '.') ? realpath($dir . '/' . $name) : false;
     if ($realDir === false || $realFile === false
         || strpos($realFile, $realDir . DIRECTORY_SEPARATOR) !== 0
         || !is_file($realFile)) {
         flash('error', t('files_delete_failed'));
-        redirect(url('admin/files'));
+        redirect(url('admin/files') . $qs);
         return;
     }
-    if (upload_is_used($name)) {
-        flash('error', sprintf(t('upload_delete_inuse'), upload_usage_describe($name)));
-        redirect(url('admin/files'));
+    $key = files_file_key($folder, $name);
+    if (upload_is_used($key)) {
+        flash('error', sprintf(t('upload_delete_inuse'), upload_usage_describe($key)));
+        redirect(url('admin/files') . $qs);
         return;
     }
     if (@unlink($realFile)) {
@@ -3544,7 +3902,7 @@ function handle_admin_files_delete(): void
     } else {
         flash('error', t('files_delete_failed'));
     }
-    redirect(url('admin/files'));
+    redirect(url('admin/files') . $qs);
 }
 
 /**

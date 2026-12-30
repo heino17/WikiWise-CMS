@@ -1921,6 +1921,7 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .gallery-manager-spacer {
     flex: 1 1 auto;
 }
+.files-upload-target { padding: .35rem 0; font-size: .9rem; }
 .files-tools { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; margin: 1rem 0 .6rem; }
 .files-tools .files-search { flex: 1 1 16rem; margin: 0; }
 .files-count { padding-bottom: .55rem; color: var(--text-muted, #8b7355); font-size: .85rem; }

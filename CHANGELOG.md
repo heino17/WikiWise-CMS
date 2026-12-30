@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.74] – 2026-12-30
+
+### Added
+
+- **Subfolders in the Files tab** — **Files → Files** now supports one level of subfolders (e.g. `rechnungen/`, `formulare/`): create, rename and delete folders from the folder bar, filter the list by folder (or “All folders”), and uploads go to the folder currently shown. The main folder stays the default, the gallery area is untouched (its `gallery/` folder is reserved and never counted here), folder renames update page/settings references automatically, and a folder containing in-use files cannot be deleted.
+
 ## [1.104.73] – 2026-12-30
 
 ### Changed
