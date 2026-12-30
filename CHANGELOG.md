@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.65] – 2026-12-30
+
+### Fixed
+
+- **Demo export now includes portfolio folder images** — images referenced only through a page’s `portfolio_folder` (e.g. `gallery/portfolio-theme-1/lavendel.webp`) were previously missed by the “used uploads” scan, so a used-only demo export dropped them and the imported portfolio page lost its header/gallery images. Portfolio folder images now count as used — also in the file manager’s delete protection, so they are no longer shown as unused. Snapshots/backups already carried them (they archive all of `data/uploads/`).
+
 ## [1.104.64] – 2026-12-30
 
 ### Fixed

@@ -295,8 +295,8 @@ function demo_upload_files(): array
 }
 
 /**
- * Uploads, auf die die uebergebenen Seiten oder die Bild-Einstellungen
- * verweisen (Pfade relativ zu data/uploads/).
+ * Uploads, auf die die uebergebenen Seiten (Inhalt oder Portfolio-Ordner)
+ * oder die Bild-Einstellungen verweisen (Pfade relativ zu data/uploads/).
  *
  * @return array<int,string>
  */
@@ -306,6 +306,13 @@ function demo_used_upload_keys(array $pages, array $settings): array
     foreach ($pages as $page) {
         if (!is_array($page)) {
             continue;
+        }
+        // Portfolio-Galerieordner: Bilder, die nur ueber `portfolio_folder`
+        // referenziert sind (nicht im Inhalt), muessen mitwandern.
+        if (function_exists('portfolio_folder_upload_keys')) {
+            foreach (portfolio_folder_upload_keys($page) as $key) {
+                $used[$key] = true;
+            }
         }
         $content = (string)($page['content'] ?? '');
         if ($content === '' || stripos($content, 'data/uploads/') === false) {

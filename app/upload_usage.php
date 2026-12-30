@@ -43,6 +43,38 @@ function upload_usage_key_from_path(string $path): string
 }
 
 /**
+ * Upload-Schluessel aller Bilder eines Portfolio-Ordners einer Seite.
+ *
+ * Die Portfolio-Galerie verweist nicht im Seiteninhalt auf ihre Bilder,
+ * sondern nur ueber das Feld `portfolio_folder` auf den Ordner. Ohne diese
+ * Aufnahme wuerden die Bilder beim Demo-Export fehlen und im Dateimanager
+ * faelschlich als ungenutzt (und loeschbar) gelten.
+ *
+ * @return array<int,string> Schluessel relativ zu data/uploads/
+ */
+function portfolio_folder_upload_keys(array $page): array
+{
+    $folder = trim((string)($page['portfolio_folder'] ?? ''));
+    if ($folder === '' || !function_exists('gallery_is_valid_folder')
+        || !function_exists('gallery_list_images')
+        || !gallery_is_valid_folder($folder)) {
+        return [];
+    }
+    $keys = [];
+    foreach (gallery_list_images($folder) as $img) {
+        $name = trim((string)($img['name'] ?? ''));
+        if ($name === '') {
+            continue;
+        }
+        $key = upload_usage_key_from_path('data/uploads/gallery/' . $folder . '/' . $name);
+        if ($key !== '') {
+            $keys[] = $key;
+        }
+    }
+    return $keys;
+}
+
+/**
  * Zuordnung aller verwendeten Dateien (Pfad relativ zu data/uploads/).
  *
  * @return array<string,array{pages:array<string,array{slug:string,title:string}>,settings:array<int,string>}>
@@ -82,6 +114,14 @@ function upload_usage_map(bool $fresh = false): array
     foreach ($pages as $slug => $page) {
         if (!is_array($page)) {
             continue;
+        }
+        $title = trim((string)($page['title'] ?? ''));
+        if ($title === '') {
+            $title = (string)$slug;
+        }
+        // Portfolio-Ordner-Bilder: werden nur ueber das Ordnerfeld genutzt.
+        foreach (portfolio_folder_upload_keys($page) as $key) {
+            $addPage($key, (string)$slug, $title);
         }
         $content = (string)($page['content'] ?? '');
         if ($content === '' || stripos($content, 'data/uploads/') === false) {
