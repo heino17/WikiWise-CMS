@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.72] – 2026-12-30
+
+### Added
+
+- **Rename unused gallery images** — in **Files → Galleries**, every unused image now has a pencil (✏️) action that opens an inline rename form under its row (name stem editable, extension is kept; umlauts are preserved, everything is cleaned like an upload name). In-use images (🔒) get no rename button, and the server refuses renaming them anyway; a name that already exists in the folder is refused instead of overwritten.
+
 ## [1.104.71] – 2026-12-30
 
 ### Changed

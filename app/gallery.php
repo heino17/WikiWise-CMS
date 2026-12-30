@@ -456,6 +456,68 @@ function gallery_delete_image(string $folder, string $name): bool
 }
 
 /**
+ * Benennt ein nicht verwendetes Galerie-Bild um (Dateiendung bleibt).
+ * Der neue Stamm wird wie bei gallery_upload_safe_name() bereinigt
+ * (Umlaute bleiben erhalten, Kleinschreibung). Kollisionen und
+ * verwendete Bilder werden verweigert statt ueberschrieben/umgangen.
+ *
+ * @return array{ok:bool,name?:string,error?:string}
+ */
+function gallery_rename_image(string $folder, string $name, string $rawNewStem): array
+{
+    $folder = trim($folder);
+    $name = basename($name);
+    if (!gallery_is_valid_folder($folder) || $name === '' || $name[0] === '.' || !gallery_is_image_filename($name)) {
+        return ['ok' => false, 'error' => t('gallery_rename_failed')];
+    }
+    $relative = 'gallery/' . ($folder !== '' ? $folder . '/' : '') . $name;
+    if (function_exists('upload_is_used') && upload_is_used($relative)) {
+        return ['ok' => false, 'error' => sprintf(t('gallery_rename_inuse'), $name)];
+    }
+    $dir = gallery_folder_dir($folder);
+    $src = $dir . '/' . $name;
+    if (!is_file($src) || is_link($src)) {
+        return ['ok' => false, 'error' => t('gallery_rename_failed')];
+    }
+    // Eingegebene Endung abstreifen (die originale bleibt massgeblich).
+    $rawBase = basename(str_replace('\\', '/', trim($rawNewStem)));
+    $stem = (string)(pathinfo($rawBase, PATHINFO_FILENAME) ?? '');
+    $stem = preg_replace('/[\x00-\x1F\x7F]+/u', '', $stem) ?? '';
+    if (class_exists('Normalizer')) {
+        $norm = \Normalizer::normalize($stem, \Normalizer::FORM_C);
+        if (is_string($norm) && $norm !== '') {
+            $stem = $norm;
+        }
+    }
+    $stem = function_exists('mb_strtolower') ? mb_strtolower($stem, 'UTF-8') : strtolower($stem);
+    $stem = preg_replace('/[^\pL\pN_-]+/u', '-', $stem) ?? '';
+    $stem = preg_replace('/-{2,}/', '-', $stem) ?? $stem;
+    $stem = trim($stem, '-_');
+    if (function_exists('mb_strlen') && mb_strlen($stem, 'UTF-8') > 80) {
+        $stem = rtrim(mb_substr($stem, 0, 80, 'UTF-8'), '-_');
+    } elseif (strlen($stem) > 80) {
+        $stem = rtrim(substr($stem, 0, 80), '-_');
+    }
+    if ($stem === '') {
+        return ['ok' => false, 'error' => t('gallery_rename_invalid')];
+    }
+    $ext = strtolower((string)(pathinfo($name, PATHINFO_EXTENSION) ?? ''));
+    $newName = $stem . ($ext !== '' ? '.' . $ext : '');
+    if ($newName === $name) {
+        return ['ok' => true, 'name' => $newName];
+    }
+    $dst = $dir . '/' . $newName;
+    if (file_exists($dst) || is_link($dst)) {
+        return ['ok' => false, 'error' => sprintf(t('gallery_rename_exists'), $newName)];
+    }
+    if (!@rename($src, $dst)) {
+        return ['ok' => false, 'error' => t('gallery_rename_failed')];
+    }
+    install_size_forget();
+    return ['ok' => true, 'name' => $newName];
+}
+
+/**
  * Kopiert Bilder aus einem Galerie-Ordner in einen anderen (Original bleibt).
  *
  * Gleiche Inhalte im Ziel werden uebersprungen (kein Duplikat); belegt ein

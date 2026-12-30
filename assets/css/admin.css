@@ -1999,6 +1999,12 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     cursor: help;
     opacity: .85;
 }
+/* Inline-Umbenennen nicht verwendeter Galerie-Bilder. */
+.gallery-rename-form { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: 0; }
+.gallery-rename-form label { display: inline-flex; align-items: center; gap: .5rem; }
+.gallery-rename-input { display: inline-flex; align-items: center; gap: .15rem; }
+.gallery-rename-input input[type="text"] { width: 16rem; max-width: 60vw; }
+.gallery-rename-ext { color: var(--text-muted, #8b7355); }
 .files-table td:last-child { white-space: nowrap; }
 /* Datei-Vorschau: nutzt den Medien-Dialog, zeigt Bilder, Videos, PDFs und
    einen Hinweis fuer nicht inline darstellbare Dateien. */

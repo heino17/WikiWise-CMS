@@ -629,6 +629,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_files_gallery_delete();
         exit;
     }
+    if ($sub === 'files/gallery/rename') {
+        handle_admin_files_gallery_rename();
+        exit;
+    }
     if ($sub === 'files/gallery/copy') {
         handle_admin_files_gallery_copy();
         exit;
@@ -3133,6 +3137,34 @@ function handle_admin_files_gallery_delete(): void
     } else {
         flash('error', t('files_delete_failed'));
     }
+    redirect(url('admin/files') . $qs);
+}
+
+function handle_admin_files_gallery_rename(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/files') . '?tab=gallery');
+        return;
+    }
+    require_csrf();
+    $folder = trim((string)($_POST['folder'] ?? ''));
+    $name = basename((string)($_POST['name'] ?? ''));
+    $newStem = trim((string)($_POST['new_name'] ?? ''));
+    $qs = '?tab=gallery' . ($folder !== '' ? '&folder=' . rawurlencode($folder) : '');
+    $relative = 'gallery/' . ($folder !== '' ? $folder . '/' : '') . $name;
+    if (upload_is_used($relative)) {
+        flash('error', sprintf(t('gallery_rename_inuse'), $name));
+        redirect(url('admin/files') . $qs);
+        return;
+    }
+    $res = gallery_rename_image($folder, $name, $newStem);
+    if (empty($res['ok'])) {
+        flash('error', (string)($res['error'] ?? t('gallery_rename_failed')));
+        redirect(url('admin/files') . $qs);
+        return;
+    }
+    flash('success', sprintf(t('gallery_rename_done'), $name, (string)$res['name']));
     redirect(url('admin/files') . $qs);
 }
 

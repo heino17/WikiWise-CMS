@@ -174,7 +174,7 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
     <?php if ($galleryImages === []): ?>
         <tr><td colspan="6"><?= e(t('gallery_folder_empty')) ?></td></tr>
     <?php else: ?>
-        <?php foreach ($galleryImages as $file): ?>
+        <?php $loopIndex = 0; foreach ($galleryImages as $file): $loopIndex++; ?>
             <?php
             $name = (string)$file['name'];
             $previewMeta = $typeLabels['image'] . ' · ' . $file['sizeLabel'];
@@ -212,6 +212,7 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                         <?php if ($used): ?>
                             <span class="icon-action icon-action-locked" title="<?= e($usedDesc) ?>" aria-label="<?= e($usedDesc) ?>"><span aria-hidden="true">🔒</span></span>
                         <?php else: ?>
+                            <button type="button" class="icon-action" data-gallery-rename-toggle title="<?= e(t('gallery_rename_btn')) ?>" aria-expanded="false" aria-controls="gallery-rename-<?= (int)$loopIndex ?>" aria-label="<?= e(t('gallery_rename_btn')) ?>: <?= e($name) ?>"><span aria-hidden="true">✏️</span></button>
                             <form method="post" action="<?= e(url('admin/files/gallery/delete')) ?>" data-files-delete data-confirm="<?= e(t('files_delete_confirm')) ?>">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="folder" value="<?= e($activeGalleryFolder) ?>">
@@ -222,6 +223,24 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                     </div>
                 </td>
             </tr>
+            <?php if (!$used): ?>
+            <tr class="gallery-rename-row" data-gallery-rename="<?= (int)$loopIndex ?>" hidden>
+                <td colspan="6">
+                    <form method="post" action="<?= e(url('admin/files/gallery/rename')) ?>" class="gallery-rename-form">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="folder" value="<?= e($activeGalleryFolder) ?>">
+                        <input type="hidden" name="name" value="<?= e($name) ?>">
+                        <label><?= e(t('gallery_rename_btn')) ?>
+                            <span class="gallery-rename-input">
+                                <input type="text" name="new_name" maxlength="120" required value="<?= e(pathinfo($name, PATHINFO_FILENAME)) ?>" aria-label="<?= e(t('gallery_rename_btn')) ?>: <?= e($name) ?>"><span class="gallery-rename-ext">.<?= e(strtolower((string)pathinfo($name, PATHINFO_EXTENSION))) ?></span>
+                            </span>
+                        </label>
+                        <button type="submit" class="btn secondary"><?= e(t('gallery_rename_btn')) ?></button>
+                        <button type="button" class="btn secondary" data-gallery-rename-cancel><?= e(t('gallery_cancel')) ?></button>
+                    </form>
+                </td>
+            </tr>
+            <?php endif; ?>
         <?php endforeach; ?>
     <?php endif; ?>
     </tbody>
@@ -520,6 +539,29 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
             }
         });
     }
+
+    // Galerie-Bild umbenennen: Inline-Formular unter der Zeile oeffnen/schliessen.
+    document.querySelectorAll('[data-gallery-rename-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const id = (btn.getAttribute('aria-controls') || '').replace('gallery-rename-', '');
+            const row = document.querySelector('[data-gallery-rename="' + id + '"]');
+            if (!row) return;
+            document.querySelectorAll('[data-gallery-rename]').forEach(function (r) { if (r !== row) r.hidden = true; });
+            document.querySelectorAll('[data-gallery-rename-toggle]').forEach(function (b) { if (b !== btn) b.setAttribute('aria-expanded', 'false'); });
+            row.hidden = !row.hidden;
+            btn.setAttribute('aria-expanded', row.hidden ? 'false' : 'true');
+            if (!row.hidden) {
+                const input = row.querySelector('input[name="new_name"]');
+                if (input) { input.focus(); input.select(); }
+            }
+        });
+    });
+    document.querySelectorAll('[data-gallery-rename-cancel]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const row = btn.closest('[data-gallery-rename]');
+            if (row) row.hidden = true;
+        });
+    });
 
     document.querySelectorAll('[data-files-delete]').forEach(function (form) {
         form.addEventListener('submit', function (event) {
