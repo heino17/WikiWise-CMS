@@ -629,6 +629,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_files_gallery_delete();
         exit;
     }
+    if ($sub === 'files/gallery/copy') {
+        handle_admin_files_gallery_copy();
+        exit;
+    }
     if ($sub === 'size/refresh') {
         handle_admin_size_refresh();
         exit;
@@ -3126,6 +3130,39 @@ function handle_admin_files_gallery_delete(): void
         flash('error', t('files_delete_failed'));
     }
     redirect(url('admin/files') . $qs);
+}
+
+function handle_admin_files_gallery_copy(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/files') . '?tab=gallery');
+        return;
+    }
+    require_csrf();
+    $from = trim((string)($_POST['from_folder'] ?? ''));
+    $to = trim((string)($_POST['to_folder'] ?? ''));
+    $names = $_POST['names'] ?? [];
+    $names = is_array($names) ? array_values(array_filter(array_map('strval', $names), static fn($n): bool => $n !== '')) : [];
+    $qs = '?tab=gallery' . ($from !== '' ? '&folder=' . rawurlencode($from) : '');
+    if ($names === []) {
+        flash('error', t('gallery_copy_none'));
+        redirect(url('admin/files') . $qs);
+        return;
+    }
+    $res = gallery_copy_images($from, $names, $to);
+    if (empty($res['ok'])) {
+        flash('error', (string)($res['error'] ?? t('gallery_copy_failed')));
+        redirect(url('admin/files') . $qs);
+        return;
+    }
+    $msg = sprintf(t('gallery_copy_done'), (int)$res['copied'], (int)$res['skipped'], $to === '' ? t('gallery_folder_root') : $to);
+    if (!empty($res['failed'])) {
+        $msg .= ' ' . sprintf(t('gallery_copy_failed_n'), (int)$res['failed']);
+    }
+    flash('success', $msg);
+    $destQs = '?tab=gallery&folder=' . rawurlencode($to);
+    redirect(url('admin/files') . $destQs);
 }
 
 function handle_admin_files_upload(): void

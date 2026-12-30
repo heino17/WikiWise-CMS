@@ -1924,6 +1924,11 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .files-tools { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; margin: 1rem 0 .6rem; }
 .files-tools .files-search { flex: 1 1 16rem; margin: 0; }
 .files-count { padding-bottom: .55rem; color: var(--text-muted, #8b7355); font-size: .85rem; }
+.gallery-copy-bar { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; margin: 0 0 .8rem; padding: .7rem .9rem; border: 1px solid var(--border-color, #d8d8df); border-radius: 8px; background: var(--bg-secondary, #fff); }
+.gallery-copy-bar[hidden] { display: none; }
+.gallery-copy-bar label { display: flex; flex-direction: column; gap: .2rem; font-size: .84rem; font-weight: 600; }
+.gallery-copy-count { padding-bottom: .55rem; font-size: .85rem; font-weight: 600; }
+.files-select-head { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
 .files-name-cell { display: flex; align-items: center; gap: .6rem; min-width: 0; }
 .files-name-cell a { overflow-wrap: anywhere; }
 .files-thumb {

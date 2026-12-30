@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.69] – 2026-12-30
+
+### Added
+
+- **Copy gallery images between folders** — in the file manager's gallery tab you can now tick one or several images (or “select all visible”) and copy them into another gallery folder via the copy bar; the originals stay untouched. Identical contents already in the target are skipped, name collisions with different content become `-2`, `-3`, …; umlaut filenames are preserved.
+
 ## [1.104.68] – 2026-12-30
 
 ### Fixed
