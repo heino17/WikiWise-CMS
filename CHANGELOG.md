@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.68] – 2026-12-30
+
+### Fixed
+
+- **Umlauts survive every import and export path** — audited all upload, export and restore routes so names like `Dünen-gewebt.webp` are not mangled anywhere: the general editor upload (`handle_upload`) now keeps a readable cleaned name instead of a random hash, demo export names and the demo library accept Unicode letters, and gallery folder names keep umlauts (created as `größe`, URL-encoded in links). ZIP round-trips (demo export/import, snapshot/backup restore, full backup) already preserved UTF-8 entry names and were verified end to end. Page slugs stay ASCII on purpose — they are URLs, not filenames.
+
 ## [1.104.67] – 2026-12-30
 
 ### Fixed

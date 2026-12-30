@@ -2709,13 +2709,24 @@ function handle_upload(): void
         }
     }
     if (!$reused) {
-        $name = bin2hex(random_bytes(8)) . '.' . $ext;
+        // Lesbaren Originalnamen behalten (Umlaute bleiben erhalten, s.
+        // admin_files_safe_name); nur bei Namensgleichheit nummerieren.
+        $name = admin_files_safe_name((string)($file['name'] ?? ''), $ext);
+        if (file_exists($uploadDir . '/' . $name)) {
+            $stem = pathinfo($name, PATHINFO_FILENAME);
+            $n = 2;
+            do {
+                $candidate = $stem . '-' . $n . '.' . $ext;
+                $n++;
+            } while (file_exists($uploadDir . '/' . $candidate));
+            $name = $candidate;
+        }
         if (!move_uploaded_file($file['tmp_name'], $uploadDir . '/' . $name)) {
             $fail(t('save_failed'));
         }
     }
 
-    $location = url('data/uploads/' . $name);
+    $location = url('data/uploads/' . rawurlencode($name));
     // Die Karte auf dem Dashboard zeigt die Groesse; nach einem Upload ist der
     // gemerkte Wert veraltet.
     install_size_forget();

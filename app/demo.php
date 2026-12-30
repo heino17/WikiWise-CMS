@@ -32,7 +32,7 @@ function demo_library_dir(): string
  */
 function demo_library_name_valid(string $name): bool
 {
-    return (bool)preg_match('/^[A-Za-z0-9][A-Za-z0-9._-]*\.zip$/', $name);
+    return (bool)preg_match('/^[\pL\pN][\pL\pN._-]*\.zip$/u', $name);
 }
 
 /**
@@ -248,10 +248,19 @@ function demo_export_sanitize_name(string $name, string $theme = 'default'): str
     $name = trim($name);
     $name = preg_replace('~\.zip$~i', '', $name) ?? $name;
     $name = basename(str_replace('\\', '/', $name));
-    $name = preg_replace('~[^A-Za-z0-9._-]+~', '-', $name) ?? '';
+    if (class_exists('Normalizer')) {
+        $norm = \Normalizer::normalize($name, \Normalizer::FORM_C);
+        if (is_string($norm) && $norm !== '') {
+            $name = $norm;
+        }
+    }
+    // Buchstaben (inkl. Umlaute) statt nur ASCII: "Dünen" bleibt "Dünen".
+    $name = preg_replace('~[^\pL\pN._-]+~u', '-', $name) ?? '';
     $name = preg_replace('~-{2,}~', '-', $name) ?? $name;
     $name = trim($name, '-._');
-    if (strlen($name) > 80) {
+    if (function_exists('mb_strlen') && mb_strlen($name, 'UTF-8') > 80) {
+        $name = mb_substr($name, 0, 80, 'UTF-8');
+    } elseif (strlen($name) > 80) {
         $name = substr($name, 0, 80);
     }
     $name = rtrim($name, '-._');

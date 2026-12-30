@@ -248,10 +248,22 @@ function gallery_normalize_folder(string $raw): string
     if ($raw === '') {
         return '';
     }
-    $slug = function_exists('slugify') ? slugify($raw) : strtolower($raw);
-    $slug = preg_replace('/[^a-z0-9_-]+/', '-', strtolower($slug)) ?? '';
+    if (class_exists('Normalizer')) {
+        $norm = \Normalizer::normalize($raw, \Normalizer::FORM_C);
+        if (is_string($norm) && $norm !== '') {
+            $raw = $norm;
+        }
+    }
+    // Umlaute bleiben im Ordnernamen ("Größe" bleibt lesbar) -- nur
+    // unsichere Zeichen werden zu Bindestrichen, anders als bei
+    // Seiten-Slugs, die bewusst ASCII bleiben (das sind URL-Adressen).
+    $slug = function_exists('mb_strtolower') ? mb_strtolower($raw, 'UTF-8') : strtolower($raw);
+    $slug = preg_replace('/[^\pL\pN_-]+/u', '-', $slug) ?? '';
+    $slug = preg_replace('/-{2,}/', '-', $slug) ?? $slug;
     $slug = trim($slug, '-_');
-    if (strlen($slug) > 64) {
+    if (function_exists('mb_strlen') && mb_strlen($slug, 'UTF-8') > 64) {
+        $slug = rtrim(mb_substr($slug, 0, 64, 'UTF-8'), '-_');
+    } elseif (strlen($slug) > 64) {
         $slug = rtrim(substr($slug, 0, 64), '-_');
     }
     return $slug;
@@ -263,7 +275,7 @@ function gallery_is_valid_folder(string $folder): bool
     if ($folder === '') {
         return true;
     }
-    return preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $folder) === 1;
+    return preg_match('/^[\pL\pN][\pL\pN_-]{0,63}$/u', $folder) === 1;
 }
 
 /** Absoluter Dateisystempfad eines Galerie-Ordners ('' = Basisordner). */
@@ -282,7 +294,7 @@ function gallery_folder_url_prefix(string $folder = ''): string
     if ($folder === '' || !gallery_is_valid_folder($folder)) {
         return 'data/uploads/gallery/';
     }
-    return 'data/uploads/gallery/' . $folder . '/';
+    return 'data/uploads/gallery/' . rawurlencode($folder) . '/';
 }
 
 /** Prueft, ob eine Dateiendung zu den erlaubten Galerie-Bildformaten gehoert. */
