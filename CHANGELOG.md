@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.58] – 2026-12-30
+
+### Fixed
+
+- **docs/handbuch sidebar now honours “Open on first visit”** — both themes forced the sidebar open on desktop and ignored `sidebar_auto_open`; they now follow the same rule as default (admin tree always open, visitors start collapsed when the switch is off). The head script that restores the visitor's stored choice applies unchanged in all themes.
+
+
 ## [1.104.57] – 2026-12-29
 
 ### Changed

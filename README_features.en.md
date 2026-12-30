@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.57
+- **Version:** 1.104.58
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -578,8 +578,8 @@ Theme folder: `themes/<name>/` with `site/` (and optionally `admin/`). If a temp
 | **default** | Classic layout; article, tags, sidebar, header/footer menu, cookie banner. |
 | **minimal** | Breadcrumb from parent pages, card grid of published **direct child pages** with text excerpt (“Read more”), **previous/next page** only between siblings (at root: every root page clickable through) — the pager shows the **menu label** from `/admin/menus` (`menus.json`, else `pages[].menu_label`, else title) instead of the page title — multi-column footer. |
 | **editorial** | Book/magazine look: section/parent page, estimated **reading time** (≈200 words/min, min. 1), ornaments, **no** previous/next pager (deliberately: standalone magazine look). |
-| **docs** | Documentation look: breadcrumb, **automatic table of contents** from H2/H3 with scroll spy; sidebar open by default on desktop. |
-| **handbuch** | Handbook/docs look: calm reading area, header line with **reading time** and **updated date**, **automatic table of contents** from H2/H3 with scroll spy; sidebar open by default on desktop. Header/sidebar exactly like `default`. |
+| **docs** | Documentation look: breadcrumb, **automatic table of contents** from H2/H3 with scroll spy; sidebar follows the “Open on first visit” switch. |
+| **handbuch** | Handbook/docs look: calm reading area, header line with **reading time** and **updated date**, **automatic table of contents** from H2/H3 with scroll spy; sidebar follows the “Open on first visit” switch. Header/sidebar exactly like `default`. |
 | **portfolio** | Portfolio/images look: **images first** — large cover image from the page’s first image, calm image areas with captions, gallery grid, child-page cards with a **thumbnail**. Header/sidebar exactly like `default`. |
 | **tagebuch** | Diary/travel look: serif reading card, **date** in the header line (from created/updated date), reading time, **previous/next page** as journeying onward, only between siblings with the same theme and parent page; the pager shows the **menu label** from `/admin/menus` (`menus.json`, else `pages[].menu_label`, else title) instead of the page title. Header/sidebar exactly like `default`. |
 

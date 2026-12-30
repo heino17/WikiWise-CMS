@@ -16,9 +16,8 @@ $sidebarPages = $isOfflineView ? [] : menu_pages('sidebar');
 $sidebarAdmin = is_logged_in() && (current_user()['role'] ?? '') === 'admin';
 $sidebarShown = !$isOfflineView && $sidebarEnabled && ($sidebarAdmin || !empty($sidebarPages));
 $sidebarTree = $sidebarShown && $sidebarAdmin;
-// Im Doku-Theme startet die angedockte linke Seitenleiste auf Desktop standardmaessig offen.
-$sidebarDefaultOpen = $sidebarShown;
-$sidebarCollapsed = false;
+$sidebarDefaultOpen = $sidebarTree || !empty($settings['sidebar_auto_open']);
+$sidebarCollapsed = $sidebarShown && !$sidebarDefaultOpen;
 
 // Werkzeugleiste im Kopf: Schalter unter Einstellungen -> Darstellung.
 // Ohne jedes Werkzeug entfallen Panel und Griff ganz (der Admin-Link bleibt).

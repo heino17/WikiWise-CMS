@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.57
+- **Version:** 1.104.58
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -578,8 +578,8 @@ Theme-Ordner: `themes/<name>/` mit `site/` (und optional `admin/`). Fehlt eine T
 | **default** | Klassisches Layout; Artikel, Tags, Sidebar, Header/Footer-Menü, Cookie-Banner. |
 | **minimal** | Breadcrumb aus Elternseiten, Karten-Grid veröffentlichter **direkter Unterseiten** mit Textauszug („Weiterlesen“), **Vorherige/Nächste Seite** nur zwischen Geschwistern (im Root: alle Root-Einträge durchklickbar) — der Pager zeigt die **Menü-Beschriftung** aus `/admin/menus` (`menus.json`, sonst `pages[].menu_label`, sonst Titel) statt des Seitentitels — mehrspaltiger Footer. |
 | **editorial** | Buch/Magazin-Look: Rubrik/Elternseite, geschätzte **Lesezeit** (≈200 Wörter/Min., min. 1), Ornamente, **kein** Vorherige/Nächste-Pager (bewusst: eigenständige Magazin-Optik). |
-| **docs** | Dokumentations-Look: Breadcrumb, **automatisches Inhaltsverzeichnis** aus H2/H3 mit Scroll-Spy; Sidebar auf Desktop standardmäßig offen. |
-| **handbuch** | Handbuch/Doku-Look: ruhige Lesefläche, Kopfzeile mit **Lesezeit** und **Stand**, **automatisches Inhaltsverzeichnis** aus H2/H3 mit Scroll-Spy; Sidebar auf Desktop standardmäßig offen. Header/Sidebar exakt wie `default`. |
+| **docs** | Dokumentations-Look: Breadcrumb, **automatisches Inhaltsverzeichnis** aus H2/H3 mit Scroll-Spy; Sidebar folgt dem Schalter „Beim ersten Besuch geöffnet“. |
+| **handbuch** | Handbuch/Doku-Look: ruhige Lesefläche, Kopfzeile mit **Lesezeit** und **Stand**, **automatisches Inhaltsverzeichnis** aus H2/H3 mit Scroll-Spy; Sidebar folgt dem Schalter „Beim ersten Besuch geöffnet“. Header/Sidebar exakt wie `default`. |
 | **portfolio** | Portfolio/Bilder-Look: **Bilder zuerst** — großes Kopfbild aus dem ersten Bild der Seite, ruhige Bildflächen mit Bildunterschriften, Galerie-Grid, Unterseiten-Karten mit **Vorschaubild**. Header/Sidebar exakt wie `default`. |
 | **tagebuch** | Tagebuch/Reise-Look: Serif-Lesekarte, **Datum** in der Kopfzeile (aus Erstell-/Änderungsdatum), Lesezeit, **Vorherige/Nächste Seite** als Weiterreisen, nur zwischen Geschwistern mit gleichem Theme und gleicher Elternseite; der Pager zeigt die **Menü-Beschriftung** aus `/admin/menus` (`menus.json`, sonst `pages[].menu_label`, sonst Titel) statt des Seitentitels. Header/Sidebar exakt wie `default`. |
 
