@@ -106,7 +106,7 @@ $portfolioAlt = static function (array $img): string {
         <div class="portfolio-overlay-hero">
             <img class="portfolio-overlay-hero-img" src="<?= e($portfolioHero['url'] ?? '') ?>" alt="<?= e($portfolioAlt($portfolioHero)) ?>" loading="eager">
             <div class="portfolio-overlay-hero-shade" aria-hidden="true"></div>
-            <?php if ($showPageTitle): ?>
+            <?php if ($titleMode !== 'hide'): ?>
                 <h1 class="portfolio-overlay-hero-title"><?= e($page['title'] ?? '') ?></h1>
             <?php endif; ?>
         </div>
