@@ -508,9 +508,9 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
     syncCopyBar();
 
     // Verschieben mit verwendeten Bildern: erst Rueckfrage, sonst abbrechen.
-    if (copyBar && moveBtn) {
-        copyBar.addEventListener('submit', function (event) {
-            if (event.submitter !== moveBtn) return;
+    // Klick-basiert (nicht submit/submitter) -- zuverlaessig in allen Browsern.
+    if (moveBtn) {
+        moveBtn.addEventListener('click', function (event) {
             const hasUsed = visibleChecked().some(function (cb) {
                 const row = cb.closest('[data-file-row]');
                 return row && row.dataset.used === '1';
