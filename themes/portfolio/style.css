@@ -344,8 +344,15 @@ body.theme-portfolio .portfolio-footer-links a:hover {
 }
 .portfolio-footer-copy-row {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: .35rem;
+  line-height: 1.5;
+}
+.portfolio-footer-powered {
+  display: inline-block;
+  margin-top: .15rem;
+  font-size: .8rem;
+  color: var(--text-muted, #8b7355);
 }
 
 @media (max-width: 900px) {

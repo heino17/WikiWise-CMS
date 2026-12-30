@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.61] – 2026-12-30
+
+### Changed
+
+- **Portfolio footer: “Powered by …” on its own line** — the extra footer text appended by the `site_footer_text` filter (e.g. by the Hello plugin) now renders below the copyright line instead of breaking awkwardly mid-line in the narrow right column, so the footer wraps cleanly after “© year site title” in most views.
+
 ## [1.104.60] – 2026-12-30
 
 ### Changed

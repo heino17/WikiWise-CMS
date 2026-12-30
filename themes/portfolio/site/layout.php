@@ -368,7 +368,18 @@ $bodyStyle .= '; --site-width: ' . $siteWidth . 'px';
             </div>
             <div class="portfolio-footer-col portfolio-footer-meta">
                 <div class="portfolio-footer-copy-row">
-                    <span><?= apply_filters('site_footer_text', '© ' . date('Y') . ' ' . (string)($settings['site_title'] ?? '')) ?></span>
+                    <span>
+                        <?php
+                        $footerText = (string)apply_filters('site_footer_text', '© ' . date('Y') . ' ' . (string)($settings['site_title'] ?? ''));
+                        $footerBase = '© ' . date('Y') . ' ' . (string)($settings['site_title'] ?? '');
+                        $footerExtra = trim(substr($footerText, strlen($footerBase)));
+                        $footerExtra = ltrim($footerExtra, " ·-");
+                        echo e(trim($footerBase));
+                        if ($footerExtra !== '') {
+                            echo '<br><span class="portfolio-footer-powered">' . e($footerExtra) . '</span>';
+                        }
+                        ?>
+                    </span>
                     <?php if (!empty($settings['cookie_banner_enabled'])): ?>
                         <button type="button" class="footer-cookie-btn" data-cookie-open title="<?= e(t('cookie_reopen')) ?>" aria-label="<?= e(t('cookie_reopen')) ?>"><span aria-hidden="true">🍪</span></button>
                     <?php endif; ?>
