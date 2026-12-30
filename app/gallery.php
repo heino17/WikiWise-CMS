@@ -666,20 +666,31 @@ function gallery_same_file_exists(string $path, ?string $dir = null): ?string
  * Portfolio-Theme aus dem Namen die Bildunterschrift ableiten, statt
  * einen Zufalls-Hash zu zeigen. Kamera-Namen (`IMG_1234`, `DSC0001`)
  * und leere Stems bekommen dagegen weiter einen Zufallsnamen, damit sie
- * nicht als sinnlose Unterschrift auftauchen. Umlaute werden wie bei
- * Seiten-Slugs zu ASCII (`duenen`), Kollisionen per Zusaetzchen (-2,
- * -3 ...) aufgeloest; wer die gleiche Datei schon im Ordner hat, loest
- * weiter den Dedup-Pfad aus.
+ * nicht als sinnlose Unterschrift auftauchen. Umlaute und andere
+ * Buchstaben bleiben im Namen (`Dünen-gewebt.webp` bleibt lesbar und
+ * wird zur Unterschrift „Dünen gewebt“); nur unsichere Zeichen werden
+ * bereinigt. Kollisionen per Zusaetzchen (-2, -3 ...) aufgeloest; wer die
+ * gleiche Datei schon im Ordner hat, loest weiter den Dedup-Pfad aus.
  */
 function gallery_upload_safe_name(string $original, string $dir): string
 {
     $base = basename(str_replace('\\', '/', $original));
     $stem = (string)(pathinfo($base, PATHINFO_FILENAME) ?? '');
     $stem = preg_replace('/[\x00-\x1F\x7F]+/u', '', $stem) ?? '';
-    $slug = function_exists('slugify') ? slugify($stem) : strtolower($stem);
-    $slug = preg_replace('/[^a-z0-9_-]+/', '-', strtolower($slug)) ?? '';
+    // Unicode normalisieren, damit z. B. Doppelpunkt-Folgen nicht zerfallen.
+    if (class_exists('Normalizer')) {
+        $norm = \Normalizer::normalize($stem, \Normalizer::FORM_C);
+        if (is_string($norm) && $norm !== '') { $stem = $norm; }
+    }
+    // Nur Buchstaben/Zahlen (inkl. Umlaute) plus - und _ behalten;
+    // alles andere wird ein Bindestrich. Kleinschreibung: Umlaute bleiben.
+    $slug = function_exists('mb_strtolower') ? mb_strtolower($stem, 'UTF-8') : strtolower($stem);
+    $slug = preg_replace('/[^\pL\pN_-]+/u', '-', $slug) ?? '';
+    $slug = preg_replace('/-{2,}/', '-', $slug) ?? $slug;
     $slug = trim($slug, '-_');
-    if (strlen($slug) > 80) {
+    if (function_exists('mb_strlen') && mb_strlen($slug, 'UTF-8') > 80) {
+        $slug = rtrim(mb_substr($slug, 0, 80, 'UTF-8'), '-_');
+    } elseif (strlen($slug) > 80) {
         $slug = rtrim(substr($slug, 0, 80), '-_');
     }
     // Kamera-/serienartige Namen sind keine Beschriftung.

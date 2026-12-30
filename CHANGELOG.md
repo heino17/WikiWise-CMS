@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.67] – 2026-12-30
+
+### Fixed
+
+- **Gallery uploads keep umlauts in the filename** — `Dünen-gewebt.webp` previously became `dunen-gewebt.webp` (and showed as “Dunen gewebt” in the portfolio), because the readable-name cleanup reused ASCII slugification. It now keeps letters including ä/ö/ü (and other Unicode letters), only replacing unsafe characters, so the portfolio caption reads “Dünen gewebt” again. Camera-style names and random hashes still get a random name.
+
 ## [1.104.66] – 2026-12-30
 
 ### Changed
