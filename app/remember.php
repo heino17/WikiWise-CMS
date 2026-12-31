@@ -236,6 +236,13 @@ function remember_auto_login(): bool
         remember_set_cookie('', time() - 42000);
         return false;
     }
+    // 2FA: Das gemerkte Geraet winkt NICHT automatisch durch. Wer einen
+    // zweiten Faktor eingerichtet hat, muss ihn bei jeder Anmeldung
+    // durchlaufen – sonst waere die 2FA leer.
+    if (function_exists('twofa_blocks_remember') && twofa_blocks_remember($username)) {
+        remember_set_cookie('', time() - 42000);
+        return false;
+    }
 
     if (session_status() === PHP_SESSION_ACTIVE) {
         session_regenerate_id(true);

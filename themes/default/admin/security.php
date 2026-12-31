@@ -162,6 +162,13 @@ $wait = static function (int $seconds): string {
     </div>
 </div>
 
+<section class="security-remember-box" aria-labelledby="security-2fa-heading">
+    <h2 id="security-2fa-heading"><?= e(t('twofa_manage_title')) ?></h2>
+    <p class="hint"><?= e(t('twofa_manage_intro')) ?></p>
+    <p><a class="btn" href="<?= e(url('admin/2fa')) ?>"><?= e(t('twofa_nav')) ?></a></p>
+    <p class="hint"><?= e(t('twofa_security_note')) ?></p>
+</section>
+
 <section class="security-remember-box" aria-labelledby="security-remember-heading">
     <h2 id="security-remember-heading"><?= e(t('security_remember_title')) ?></h2>
     <p class="hint"><?= e(t('security_remember_hint')) ?></p>

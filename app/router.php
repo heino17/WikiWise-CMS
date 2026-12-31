@@ -351,6 +351,12 @@ if ($path === '/admin/login') {
         }
         $loginError = null;
         if (login_user($username, $password, $loginError)) {
+            if ($loginError === '2fa') {
+                // Passwort stimmt, zweiter Faktor fehlt noch.
+                twofa_begin($username, !empty($_POST['remember']));
+                redirect(url('admin/login/2fa'));
+                exit;
+            }
             if (!empty($_POST['remember']) && remember_enabled()) {
                 remember_issue($username);
             } else {
@@ -369,6 +375,79 @@ if ($path === '/admin/login') {
         exit;
     }
     render(theme_path('admin', 'login'), ['settings' => read_settings()], theme_path('admin', 'layout'));
+    exit;
+}
+
+if ($path === '/admin/login/2fa') {
+    if (is_logged_in()) {
+        redirect(url('admin'));
+        exit;
+    }
+    $pending = twofa_pending();
+    if ($pending === null) {
+        flash('error', t('twofa_session_expired'));
+        redirect(url('admin/login'));
+        exit;
+    }
+    $pendingUser = (string)$pending['user'];
+    $status = twofa_status($pendingUser);
+    if (is_post()) {
+        require_csrf();
+        $ipHash = login_ip_hash();
+        if (login_is_blocked($ipHash)) {
+            login_log_add($pendingUser, 'blocked');
+            twofa_forget();
+            flash('error', t('too_many_attempts'));
+            redirect(url('admin/login'));
+            exit;
+        }
+        $action = (string)($_POST['action'] ?? 'verify');
+        if ($action === 'mail') {
+            $send = twofa_send_mail_code($pendingUser);
+            if (!empty($send['ok'])) {
+                flash('success', t('twofa_mail_sent'));
+            } else {
+                flash('error', $send['error'] === 'no_email' ? t('twofa_no_email') : t('twofa_mail_failed'));
+            }
+            redirect(url('admin/login/2fa'));
+            exit;
+        }
+        $code = trim((string)($_POST['code'] ?? ''));
+        $result = twofa_verify_code($pendingUser, $code);
+        if ($result === 'ok') {
+            $rememberWanted = !empty($pending['remember']);
+            twofa_forget();
+            twofa_start_session($pendingUser);
+            if ($rememberWanted && remember_enabled() && !twofa_enabled_for($pendingUser)) {
+                remember_issue($pendingUser);
+            } else {
+                remember_clear_current();
+            }
+            login_clear_failures($ipHash);
+            login_log_add($pendingUser, 'ok');
+            flash('success', sprintf(t('welcome_user'), $pendingUser));
+            redirect(url('admin'));
+            exit;
+        }
+        $tooMany = twofa_register_attempt();
+        login_record_failure($ipHash);
+        login_log_add($pendingUser, 'fail');
+        if ($tooMany) {
+            twofa_forget();
+            flash('error', t('twofa_too_many'));
+            redirect(url('admin/login'));
+            exit;
+        }
+        flash('error', $result === 'expired' ? t('twofa_code_expired') : t('twofa_code_invalid'));
+        redirect(url('admin/login/2fa'));
+        exit;
+    }
+    render(theme_path('admin', 'login-2fa'), [
+        'settings' => read_settings(),
+        'pending_user' => $pendingUser,
+        'twofa_status' => $status,
+        'attempts_left' => max(0, WW_2FA_MAX_ATTEMPTS - (int)($pending['attempts'] ?? 0)),
+    ], theme_path('admin', 'layout'));
     exit;
 }
 
@@ -480,6 +559,14 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
     }
     if ($sub === 'users/delete') {
         handle_admin_user_delete();
+        exit;
+    }
+    if ($sub === 'users/2fa-reset') {
+        handle_admin_user_2fa_reset();
+        exit;
+    }
+    if ($sub === '2fa') {
+        handle_admin_2fa();
         exit;
     }
 
@@ -2214,6 +2301,159 @@ function handle_admin_user_delete(): void
         flash('error', t('delete_failed_last_admin'));
     }
     redirect(url('admin/users'));
+}
+
+/** Admin-Notausgang: 2FA einer Benutzerperson komplett zurücksetzen. */
+function handle_admin_user_2fa_reset(): void
+{
+    require_role('admin');
+    if (!is_post()) {
+        redirect(url('admin/users'));
+        return;
+    }
+    require_csrf();
+    $username = trim((string)($_POST['username'] ?? ''));
+    $users = read_users();
+    if ($username === '' || !isset($users[$username])) {
+        flash('error', t('user_not_found'));
+        redirect(url('admin/users'));
+        return;
+    }
+    if (twofa_admin_reset($username)) {
+        do_action('user_saved', $username);
+        flash('success', sprintf(t('twofa_reset_done'), $username));
+    } else {
+        flash('error', t('update_failed'));
+    }
+    redirect(url('admin/users'));
+}
+
+/**
+ * Eigenes 2FA-Konto verwalten (Einrichten, Methoden an/aus, Notfall-Codes).
+ * QR-Code und Geheimnis werden nur bei der Einrichtung gezeigt; alle
+ * Aktionen sind POST + CSRF. Deaktivieren verlangt hier kein Passwort
+ * (die Sitzung ist ja schon die erste Haelfte), loescht aber alles
+ * Sofort und widerruft gemerkte Geraete.
+ */
+function handle_admin_2fa(): void
+{
+    require_auth();
+    $username = (string)(current_user()['username'] ?? '');
+    if ($username === '') {
+        redirect(url('admin/login'));
+        return;
+    }
+    if (is_post()) {
+        require_csrf();
+        $action = (string)($_POST['action'] ?? '');
+        $back = url('admin/2fa');
+        if ($action === 'begin_totp') {
+            twofa_begin_totp_setup($username);
+            redirect($back);
+            return;
+        }
+        if ($action === 'confirm_totp') {
+            $code = trim((string)($_POST['code'] ?? ''));
+            if (twofa_confirm_totp_setup($username, $code)) {
+                $codes = twofa_new_recovery_codes($username);
+                $_SESSION['ww_2fa_new_codes'] = $codes;
+                flash('success', t('twofa_totp_on_done'));
+            } else {
+                flash('error', t('twofa_code_invalid'));
+            }
+            redirect($back);
+            return;
+        }
+        if ($action === 'cancel_totp') {
+            $u = twofa_user_record($username);
+            if ($u !== null) {
+                $cfg = twofa_config($u);
+                $cfg['pending_secret'] = '';
+                twofa_store($username, $cfg);
+            }
+            redirect($back);
+            return;
+        }
+        if ($action === 'begin_mail') {
+            $send = twofa_send_mail_code($username);
+            if (!empty($send['ok'])) {
+                $_SESSION['ww_2fa_mail_setup'] = true;
+                flash('success', t('twofa_mail_sent'));
+            } else {
+                flash('error', $send['error'] === 'no_email' ? t('twofa_no_email') : t('twofa_mail_failed'));
+            }
+            redirect($back);
+            return;
+        }
+        if ($action === 'confirm_mail') {
+            $code = trim((string)($_POST['code'] ?? ''));
+            $digits = preg_replace('/[^0-9]/', '', $code) ?? '';
+            $u = twofa_user_record($username);
+            $mail = is_array($u['twofa_mail'] ?? null) ? $u['twofa_mail'] : [];
+            $ok = $u !== null && (int)($mail['expires'] ?? 0) > time()
+                && hash_equals((string)($mail['hash'] ?? ''), hash('sha256', $digits));
+            if ($ok) {
+                twofa_clear_mail_code($username);
+                twofa_set_mail($username, true);
+                unset($_SESSION['ww_2fa_mail_setup']);
+                $st = twofa_status($username);
+                if (($st['recovery'] ?? 0) === 0) {
+                    $_SESSION['ww_2fa_new_codes'] = twofa_new_recovery_codes($username);
+                }
+                flash('success', t('twofa_mail_on_done'));
+            } else {
+                flash('error', t('twofa_code_invalid'));
+            }
+            redirect($back);
+            return;
+        }
+        if ($action === 'disable_totp') {
+            twofa_disable($username, 'totp');
+            flash('success', t('twofa_totp_off_done'));
+            redirect($back);
+            return;
+        }
+        if ($action === 'disable_mail') {
+            twofa_disable($username, 'mail');
+            flash('success', t('twofa_mail_off_done'));
+            redirect($back);
+            return;
+        }
+        if ($action === 'disable_all') {
+            twofa_disable($username, 'all');
+            flash('success', t('twofa_all_off_done'));
+            redirect($back);
+            return;
+        }
+        if ($action === 'new_recovery') {
+            $_SESSION['ww_2fa_new_codes'] = twofa_new_recovery_codes($username);
+            flash('success', t('twofa_recovery_new_done'));
+            redirect($back);
+            return;
+        }
+        redirect($back);
+        return;
+    }
+    $u = twofa_user_record($username);
+    $cfg = $u !== null ? twofa_config($u) : [];
+    $pendingSecret = (string)($cfg['pending_secret'] ?? '');
+    $qrSvg = '';
+    if ($pendingSecret !== '' && empty($cfg['totp_on'])) {
+        $account = trim((string)($u['email'] ?? '')) !== '' ? (string)$u['email'] : $username;
+        $qrSvg = totp_qr_svg(totp_otpauth_uri($pendingSecret, $account, twofa_issuer()));
+    }
+    $newCodes = $_SESSION['ww_2fa_new_codes'] ?? [];
+    unset($_SESSION['ww_2fa_new_codes']);
+    render(theme_path('admin', 'twofa'), [
+        'settings' => read_settings(),
+        'menus' => read_menus(),
+        'target_username' => $username,
+        'twofa_status' => twofa_status($username),
+        'pending_secret' => $pendingSecret,
+        'qr_svg' => $qrSvg,
+        'recovery_plain' => is_array($newCodes) ? $newCodes : [],
+        'mail_pending' => !empty($_SESSION['ww_2fa_mail_setup']),
+    ], theme_path('admin', 'layout'));
 }
 
 function handle_admin_menus_get(): void

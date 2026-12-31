@@ -7,7 +7,7 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.104.80');
+define('WIKIWISE_VERSION', '1.105.0');
 
 /**
  * Zeitzone übernehmen.
@@ -80,6 +80,9 @@ require APP_DIR . '/upload_usage.php';
 require APP_DIR . '/backup.php';
 require APP_DIR . '/demo.php';
 require APP_DIR . '/auth.php';
+// Zwei-Faktor-Anmeldung (TOTP-Apps, E-Mail-Code, Notfall-Codes).
+require APP_DIR . '/totp.php';
+require APP_DIR . '/twofa.php';
 // „Angemeldet bleiben“ per Split-Token (eigene Datei data/remember.json).
 require APP_DIR . '/remember.php';
 // Anmeldeversuche: protokolliert Fehlversuche und sperrt nach zu vielen.

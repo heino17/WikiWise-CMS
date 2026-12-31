@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.104.80
+- **Version:** 1.105.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -105,6 +105,7 @@ The installer checks writability in advance and states this cause in plain text 
 - **Rate limit:** max. 5 failed attempts per IP in 15 minutes; afterwards “Too many attempts”. Only failed attempts are counted; a successful login resets the counter.
 - Locked accounts are rejected with their own message.
 - After a successful login, a welcome flash message and redirect to the dashboard.
+- **Two-factor sign-in (2FA, since 1.105.0)** – optional per user under *Two-factor sign-in* in the admin sidebar (every signed-in person, including editors). After the password, a code step (`/admin/login/2fa`) follows; only a valid code creates the session. Methods: **authenticator app** (TOTP, QR code + manual secret, 30-second codes) and/or **email code** (6 digits, valid 10 minutes, stored hashed only; sent via the existing mail setup). Both may be active at once. Plus 8 single-use **recovery codes** (shown once on setup, stored hashed only) for a lost phone. Wrong codes count towards the login rate limit and the sign-in log; after 5 failed attempts in the intermediate step, a fresh password sign-in is required. With 2FA enabled, “Keep me signed in” does **not** bypass it. Admins can wipe a person’s 2FA from the user list via *Reset 2FA* (emergency exit if a device is lost).
 - **Login log:** every attempt is stored in `data/login-log.json` with time, attempted name, result (`Signed in`, `Failed attempt`, `Account locked`, `Rejected`) and browser; the IP is stored only as a hash. The file keeps 30 days or at most 500 entries and is not part of backups.
 - **“Security” page** (`/admin/security`, admins only): metrics of the last 24 hours, last login, currently locked accounts with remaining time and the log; “Clear log” clears it after confirmation. Also the **Data integrity** section with check status of all `data/*.json`, list of damaged files (name, size, modification time, error) and the preserved `.kaputt` versions; “Check again” starts a new check.
 
@@ -788,7 +789,7 @@ add_filter('site_footer_text', function (string $text): string {
 ## 21. Security behaviour (summary)
 
 - **CSRF tokens** in all admin forms and JSON endpoints.
-- **Passwords** with `password_hash()` (PASSWORD_DEFAULT), login rate limit (only failed attempts count), login log with hashed IP.
+- **Passwords** with `password_hash()` (PASSWORD_DEFAULT), login rate limit (only failed attempts count), login log with hashed IP. **2FA (since 1.105.0):** optional authenticator app (TOTP) and/or email code per user, single-use hashed recovery codes, remember-me does not bypass an enabled 2FA.
 - **Sessions:** HttpOnly, SameSite=Lax, Secure on HTTPS, session ID regeneration after login/logout/restore.
 - **Page content:** server-side HTML allowlist on write **and** read; removes scripts, styles, SVGs, forms, event handlers, `data-mce-*`, dangerous URLs; iframes only from allowed video hosts, with `sandbox`/`referrerpolicy`.
 - **Uploads:** MIME check, size limits, random/security names, active formats blocked, `.htaccess` protection.

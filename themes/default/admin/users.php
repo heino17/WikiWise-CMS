@@ -79,6 +79,15 @@
                     <input type="password" name="password" aria-label="<?= e(t('password')) ?>" placeholder="<?= e(t('password') . ' ' . t('contact_optional')) ?>">
                     <button type="submit"><?= e(t('save')) ?></button>
                 </form>
+                <?php $ww2fa = function_exists('twofa_status') ? twofa_status($uname) : ['enabled' => false]; ?>
+                <?php if (!empty($ww2fa['enabled'])): ?>
+                <span class="twofa-badge" title="<?= e(t('twofa_badge_on')) ?>">🔐 2FA</span>
+                <form method="post" action="<?= e(url('admin/users/2fa-reset')) ?>" style="display:inline" onsubmit="return confirm(<?= e(json_encode(sprintf(t('twofa_reset_confirm'), $uname), JSON_UNESCAPED_UNICODE)) ?>);">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="username" value="<?= e($uname) ?>">
+                    <button type="submit" class="link-btn"><?= e(t('twofa_reset_button')) ?></button>
+                </form>
+                <?php endif; ?>
                 <?php if ($uname !== (current_user()['username'] ?? '')): ?>
                 <form method="post" action="<?= e(url('admin/users/delete')) ?>" style="display:inline" onsubmit="return confirm(<?= e(json_encode(t('user_delete_confirm'), JSON_UNESCAPED_UNICODE)) ?>);">
                     <?= csrf_field() ?>

@@ -3764,3 +3764,14 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .hl-prop { color: #1d5fa8; }
 .hl-sel { color: #7b2d8b; }
 .hl-at { color: #b3541e; font-weight: 600; }
+
+/* Zwei-Faktor-Anmeldung (Code-Seite, Profil, Benutzerliste) */
+.twofa-mail-form { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color, #d9cbb4); }
+.twofa-section { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 1px solid var(--border-color, #d9cbb4); border-radius: 10px; background: var(--bg-secondary, #fff); }
+.twofa-section h2 { margin-top: 0; }
+.twofa-qr { margin: .75rem 0; }
+.twofa-qr svg { width: 220px; height: 220px; max-width: 70vw; height: auto; background: #fff; padding: .5rem; border-radius: 8px; }
+.twofa-recovery-box { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 2px solid var(--accent-color, #b3541e); border-radius: 10px; background: var(--bg-secondary, #fff); }
+.twofa-codes { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; line-height: 1.7; letter-spacing: .08em; background: var(--bg-primary, #fdfaf3); border: 1px dashed var(--border-color, #d9cbb4); border-radius: 8px; padding: .75rem 1rem; white-space: pre-wrap; }
+.twofa-badge { display: inline-block; margin-right: .4rem; font-size: .8rem; font-weight: 600; padding: .1rem .45rem; border: 1px solid var(--border-color, #d9cbb4); border-radius: 999px; background: var(--bg-secondary, #fff); vertical-align: middle; }
+.twofa-danger { border-color: var(--danger-color, #c0392b); }

@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.0] – 2026-12-31
+
+### Added
+
+- **Two-factor sign-in (2FA), per user** — optional second factor after the password, manageable by each user under Admin → Two-factor sign-in: authenticator app (TOTP, RFC 6238, with QR code + manual secret) and/or a 6-digit code by email (10 minutes, stored hashed only). Both methods can be active at once; the login step accepts either, plus single-use recovery codes (8, shown once, stored hashed). “Keep me signed in” deliberately does not bypass an enabled 2FA, and admins can reset a user’s 2FA completely from the user list (the emergency exit if a device is lost). Wrong codes count towards the existing login rate limit, attempts are capped, and everything is self-contained (pure-PHP QR library vendored in `app/qr/`, MIT – see `app/qr/NOTICE.txt`; no Composer, no database).
+
 ## [1.104.80] – 2026-12-31
 
 ### Fixed

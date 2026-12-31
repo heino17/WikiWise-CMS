@@ -165,6 +165,24 @@ function login_user(string $username, string $password, ?string &$error = null):
     }
     session_regenerate_id(true);
     $finalHash = (string)($users[$username]['password'] ?? '');
+    // Zweiter Faktor: Ist fuer diesen Benutzer 2FA eingerichtet, entsteht
+    // noch keine gueltige Sitzung, sondern nur der Pending-Zustand.
+    // login_user() meldet dann '2fa' zurueck (siehe app/twofa.php).
+    if (function_exists('twofa_enabled_for') && twofa_enabled_for($username)) {
+        $error = '2fa';
+        return true;
+    }
+    twofa_start_session($username, $finalHash);
+    return true;
+}
+
+/** Legt die echte Admin-Sitzung an (nach Passwort bzw. nach 2FA-Code). */
+function twofa_start_session(string $username, string $finalHash = ''): void
+{
+    $users = read_users();
+    if ($finalHash === '') {
+        $finalHash = (string)($users[$username]['password'] ?? '');
+    }
     $_SESSION['user'] = [
         'username' => $username,
         'role' => (string)($users[$username]['role'] ?? 'editor'),
@@ -172,7 +190,6 @@ function login_user(string $username, string $password, ?string &$error = null):
         'epoch' => auth_session_epoch(),
         'pw' => $finalHash !== '' ? substr(hash('sha256', $finalHash), 0, 16) : '',
     ];
-    return true;
 }
 
 function logout_user(): void
