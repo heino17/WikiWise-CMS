@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.2] – 2026-12-31
+
+### Changed
+
+- **Gallery images glow white on dark backgrounds** — in dark mode the gallery images no longer carry a black drop shadow (invisible on dark ground): the grid images now get a soft white halo from a layered bright glow plus a fine light edge, and the slideshow's drop shadows follow the photo's visible edge with the same white light instead of black. Hover/focus glow is slightly stronger; light mode is unchanged.
+
 ## [1.105.1] – 2026-12-31
 
 ### Changed
