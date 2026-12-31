@@ -2,6 +2,15 @@
    Fest angedockte linke Seitenleiste ohne schwebenden Rahmen, klare technische
    Typografie, Breadcrumb-Pfad und automatisch erzeugtes "Auf dieser Seite"-TOC rechts. */
 
+html:has(body.theme-docs) {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.theme-docs) {
+    scroll-behavior: auto;
+  }
+}
+
 body.theme-docs {
   font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   font-size: 15px;

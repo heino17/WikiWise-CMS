@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.8] – 2026-12-31
+
+### Changed
+
+- **Gentle anchor scrolling in the docs theme** — clicking a link in the “On this page” table of contents now glides smoothly to the heading instead of jumping, respecting the sticky header offset and the visitor's `prefers-reduced-motion` setting (instant jump when reduced motion is requested). Native in-page anchor links on docs pages glide the same way via CSS.
+
 ## [1.105.7] – 2026-12-31
 
 ### Changed

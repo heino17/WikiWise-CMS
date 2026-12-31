@@ -108,6 +108,28 @@ $showPageTitle = $titleMode === 'show'
             item.link.classList.toggle('is-active', item === active);
         });
     };
+    // TOC-Klicks sanft zur Ueberschrift fahren statt hart zu springen.
+    // Wer "Bewegung reduzieren" eingestellt hat, bekommt den harten Sprung.
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    list.addEventListener('click', function (event) {
+        var link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+        var id = (link.getAttribute('href') || '').slice(1);
+        var target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        event.preventDefault();
+        var padTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        var y = target.getBoundingClientRect().top + window.scrollY - padTop;
+        window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        if (window.history && window.history.pushState) {
+            window.history.pushState(null, '', '#' + encodeURIComponent(id));
+        }
+        if (!target.hasAttribute('tabindex')) {
+            target.setAttribute('tabindex', '-1');
+        }
+        target.focus({ preventScroll: true });
+    });
+
     window.addEventListener('scroll', setActive, { passive: true });
     setActive();
 })();
