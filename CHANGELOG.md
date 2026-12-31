@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.80] – 2026-12-31
+
+### Fixed
+
+- **Internal page links stored relatively** — like uploads, absolute links pointing exactly at this installation (same host + install path) are now rewritten to the plain slug on save (editor and Markdown import, via <code>content_internal_links_relative()</code> in <code>app/helpers.php</code>), so moving a backup between folders/domains no longer leaves dead <code>http://localhost/…</code> links behind. Foreign hosts, other installs and upload URLs are untouched. A one-off cleanup relativized the existing absolute page/upload links in the live pages (`home`, `home-en`, `tagebuch-theme`, `medienvorschau-en`); page revisions were left as-is and relativize themselves when restored/re-saved.
+
 ## [1.104.79] – 2026-12-31
 
 ### Added

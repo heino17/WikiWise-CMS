@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.104.79
+- **Version:** 1.104.80
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -282,7 +282,7 @@ Self-hosted **TinyMCE 6.8.5** unter `assets/tinymce/`, keine externen Aufrufe.
 - **Galerie-Ordner im Dialog löschen:** Im Galerie-Dialog lässt sich der aktuell gewählte Unterordner (nicht der Basisordner `gallery/`) über die Icon-Knöpfe 📝/🗑️ (mit Tooltips) nach Rückfrage wieder löschen bzw. umbenennen – Löschen inkl. seiner Bilder, sofern keine Seite sie noch verwendet (sonst bleibt der Ordner stehen); Umbenennen aktualisiert eingebundene Bild-URLs automatisch.
 
 **Interne Links**
-- Der Link-Dialog bietet veröffentlichte Seiten als Vorschlagsliste, **gruppiert nach Sprache**, aktuelle Sprache zuerst.
+- Der Link-Dialog bietet veröffentlichte Seiten als Vorschlagsliste, **gruppiert nach Sprache**, aktuelle Sprache zuerst. Absolute Links auf genau diese Installation werden beim Speichern automatisch auf den reinen Slug relativiert (wie Uploads) – ein Ordner-/Domainwechsel bricht sie nicht. Fremde Hosts bleiben unverändert.
 
 **Upload im Editor**
 - Upload-Button im Editor lädt über `/admin/upload?ajax=1` hoch (CSRF-geschützt, Fortschrittsanzeige).

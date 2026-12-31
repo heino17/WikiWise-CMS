@@ -547,6 +547,53 @@ function content_upload_urls_relative(string $html): string
 }
 
 /**
+ * Interne Seiten-Links beim Speichern relativieren: absolute Adressen, die
+ * exakt auf diese Installation zeigen (gleicher Host + Installationspfad),
+ * werden auf den reinen Slug zurueckgeschrieben ("galerie", "galerie#anker",
+ * mit Query). Fremde Hosts/Pfade und Uploads bleiben unangetastet — Uploads
+ * erledigt content_upload_urls_relative(). So bleibt ein Domain- oder
+ * Ordnerwechsel (z. B. Backup-Umzug) folgenlos.
+ */
+function content_internal_links_relative(string $html): string
+{
+    if ($html === '' || stripos($html, 'http') === false) {
+        return $html;
+    }
+    $base = rtrim(base_url(), '/');
+    if ($base === '') {
+        return $html;
+    }
+    $out = preg_replace_callback(
+        '#\bhref\s*=\s*(["\'])([^"\']*)\1#i',
+        static function (array $m) use ($base): string {
+            $decoded = trim(html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            if ($decoded === '' || $decoded[0] === '#') {
+                return $m[0];
+            }
+            if (strncasecmp($decoded, $base, strlen($base)) !== 0) {
+                return $m[0];
+            }
+            $rest = substr($decoded, strlen($base));
+            // Nur "", "/", "/slug..." zur eigenen Installation gehoeren hierher;
+            // ein laengerer Pfad-Praefix (cms-wikiwiseX) ist eine andere Installation.
+            if ($rest === '') {
+                $rest = '/';
+            }
+            if ($rest[0] !== '/' || str_starts_with($rest, '//')) {
+                return $m[0];
+            }
+            $rel = ltrim($rest, '/');
+            if ($rel === '' || stripos($rel, 'data/uploads/') === 0 || stripos($rel, '/data/uploads/') !== false) {
+                return $m[0];
+            }
+            return 'href=' . $m[1] . htmlspecialchars($rel, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . $m[1];
+        },
+        $html
+    );
+    return $out ?? $html;
+}
+
+/**
  * Verweise auf Favicon und Apple-Touch-Icon (Phönix blickt nach rechts).
  * Werden in allen Site-Layouts über head_meta.php und im Admin-Layout gesetzt.
  */
