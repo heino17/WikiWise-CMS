@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.75] – 2026-12-31
+
+### Added
+
+- **Select, copy and move in the Files tab** — the **Files** tab now has the same selection card as the gallery tab (two-row icon card: how many files are selected, target folder dropdown, 📋 copy / ✂️ move / ❌ clear). Files can be copied or moved between the main folder and the one-level subfolders — also from mixed sources in the “All folders” view. Identical contents are skipped, name collisions get `-2`, `-3`, …; in-use files (🔒) may be copied but are never moved (confirmation popup first).
+
 ## [1.104.74] – 2026-12-30
 
 ### Added

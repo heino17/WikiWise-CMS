@@ -164,7 +164,7 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
             <select name="to_folder" required aria-label="<?= e(t('gallery_copy_to')) ?>">
                 <?php foreach ($galleryFolders as $gf): ?>
                     <?php $gfName = (string)$gf['name']; if ($gfName === $activeGalleryFolder) { continue; } ?>
-                    <option value="<?= e($gfName) ?>"><?= e($gfName === '' ? t('gallery_folder_root') : $gfName) ?> (<?= (int)$gf['count'] ?>)</option>
+                    <option value="<?= e($gfName === '' ? '__root__' : $gfName) ?>"><?= e($gfName === '' ? t('gallery_folder_root') : $gfName) ?> (<?= (int)$gf['count'] ?>)</option>
                 <?php endforeach; ?>
             </select>
         </label>
@@ -345,9 +345,36 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
     <span class="files-count" data-files-count data-label="<?= e(t('files_count')) ?>"><?= count($files) ?> <?= e(t('files_count')) ?></span>
 </div>
 
+<?php if ($files !== []): ?>
+<form method="post" action="<?= e(url('admin/files/copy')) ?>" class="gallery-copy-bar" data-files-copy-bar hidden>
+    <?= csrf_field() ?>
+    <input type="hidden" name="view" value="<?= e($fileFilter) ?>">
+    <input type="hidden" name="back_folder" value="<?= e($activeFileFolder) ?>">
+    <div class="gallery-copy-top">
+        <span class="gallery-copy-title"><?= e(t('files_copy_to')) ?>:</span>
+        <span class="gallery-copy-count" data-files-copy-count></span>
+    </div>
+    <div class="gallery-copy-controls">
+        <label class="gallery-copy-target"><span class="sr-only"><?= e(t('files_copy_to')) ?></span>
+            <select name="to_folder" required aria-label="<?= e(t('files_copy_to')) ?>">
+                <?php foreach ($fileFolders as $ff): ?>
+                    <?php $ffName = (string)$ff['name']; ?>
+                    <option value="<?= e($ffName === '' ? '__root__' : $ffName) ?>"><?= e($ffName === '' ? t('files_folder_root') : $ffName) ?> (<?= (int)$ff['count'] ?>)</option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <span data-files-copy-names hidden></span>
+        <button type="submit" class="gallery-copy-icon" title="<?= e(t('files_copy_btn')) ?>" aria-label="<?= e(t('files_copy_btn')) ?>"><span aria-hidden="true">📋</span></button>
+        <button type="submit" class="gallery-copy-icon" formaction="<?= e(url('admin/files/move')) ?>" data-files-move-btn data-files-move-confirm="<?= e(t('files_move_confirm')) ?>" title="<?= e(t('files_move_hint')) ?>" aria-label="<?= e(t('files_move_btn')) ?>"><span aria-hidden="true">✂️</span></button>
+        <button type="button" class="gallery-copy-icon" data-files-clear-btn title="<?= e(t('files_copy_clear')) ?>" aria-label="<?= e(t('files_copy_clear')) ?>"><span aria-hidden="true">❌</span></button>
+    </div>
+</form>
+<?php endif; ?>
+
 <table class="table users-table files-table" data-files-table>
     <thead>
         <tr>
+            <th class="files-select-col"><span class="files-select-head"><input type="checkbox" data-files-select-all aria-label="<?= e(t('files_select_all_files')) ?>" title="<?= e(t('files_copy_select')) ?>"><span class="files-select-icon" aria-hidden="true" title="<?= e(t('files_copy_select')) ?>">☑</span></span></th>
             <th><?= e(t('files_name')) ?></th><?php if ($fileFilter === 'all'): ?><th><?= e(t('files_folder')) ?></th><?php endif; ?>
             <th><?= e(t('files_type')) ?></th>
             <th><?= e(t('files_size')) ?></th>
@@ -357,7 +384,7 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
     </thead>
     <tbody>
     <?php if ($files === []): ?>
-        <tr><td colspan="<?= $fileFilter === 'all' ? 6 : 5 ?>"><?= e(t('files_empty')) ?></td></tr>
+        <tr><td colspan="<?= $fileFilter === 'all' ? 7 : 6 ?>"><?= e(t('files_empty')) ?></td></tr>
     <?php else: ?>
         <?php foreach ($files as $file): ?>
             <?php
@@ -373,7 +400,10 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
             $used = upload_is_used($fileKey, $uploadUsage);
             $usedDesc = $used ? upload_usage_describe($fileKey, $uploadUsage) : '';
             ?>
-            <tr data-file-row data-name="<?= e($name) ?>" data-folder="<?= e($fileFolder) ?>" data-display-name="<?= e($fileKey) ?>">
+            <tr data-file-row data-name="<?= e($name) ?>" data-folder="<?= e($fileFolder) ?>" data-display-name="<?= e($fileKey) ?>"<?= $used ? ' data-used="1"' : '' ?>>
+                <td class="files-select-col" data-label="<?= e(t('files_copy_select')) ?>">
+                    <input type="checkbox" data-files-select value="<?= e($fileKey) ?>" aria-label="<?= e($fileKey) ?>">
+                </td>
                 <td data-label="<?= e(t('files_name')) ?>">
                     <span class="files-name-cell">
                         <?php if ($type === 'image'): ?>
@@ -409,6 +439,7 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
                             <form method="post" action="<?= e(url('admin/files/delete')) ?>" data-files-delete data-confirm="<?= e(t('files_delete_confirm')) ?>">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="name" value="<?= e($name) ?>">
+                                <input type="hidden" name="folder" value="<?= e($fileFolder) ?>">
                                 <button type="submit" class="icon-action icon-action-danger" title="<?= e(t('delete')) ?>" aria-label="<?= e(t('delete')) ?>: <?= e($name) ?>"><span aria-hidden="true">🗑️</span></button>
                             </form>
                         <?php endif; ?>
@@ -622,6 +653,75 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
         clearBtn.addEventListener('click', function () {
             document.querySelectorAll('[data-gallery-select]').forEach(function (cb) { cb.checked = false; });
             syncCopyBar();
+        });
+    }
+
+    // Dateien-Kopieren: gleiche Idee wie oben, eigener Auswahl-Satz (Schluessel statt Namen).
+    const filesBar = document.querySelector('[data-files-copy-bar]');
+    const filesCount = filesBar ? filesBar.querySelector('[data-files-copy-count]') : null;
+    const filesNames = filesBar ? filesBar.querySelector('[data-files-copy-names]') : null;
+    const filesSelectAll = document.querySelector('[data-files-select-all]');
+    const filesTpl = <?= json_encode(t('files_copy_selected_n'), JSON_UNESCAPED_UNICODE) ?>;
+    const filesMoveBtn = filesBar ? filesBar.querySelector('[data-files-move-btn]') : null;
+    function visibleCheckedFiles() {
+        return Array.from(document.querySelectorAll('[data-files-select]:checked')).filter(function (cb) {
+            const row = cb.closest('[data-file-row]');
+            return row && !row.hidden;
+        });
+    }
+    function syncFilesBar() {
+        if (!filesBar) return;
+        const checked = visibleCheckedFiles();
+        filesBar.hidden = checked.length === 0;
+        if (filesCount) filesCount.textContent = filesTpl.replace('%d', String(checked.length));
+        if (filesNames) {
+            filesNames.innerHTML = '';
+            checked.forEach(function (cb) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'keys[]';
+                input.value = cb.value;
+                filesNames.appendChild(input);
+            });
+        }
+        if (filesSelectAll) {
+            const visible = Array.from(document.querySelectorAll('[data-files-select]')).filter(function (cb) {
+                const row = cb.closest('[data-file-row]');
+                return row && !row.hidden;
+            });
+            filesSelectAll.checked = visible.length > 0 && visible.every(function (cb) { return cb.checked; });
+        }
+    }
+    document.querySelectorAll('[data-files-select]').forEach(function (cb) {
+        cb.addEventListener('change', syncFilesBar);
+    });
+    if (filesSelectAll) {
+        filesSelectAll.addEventListener('change', function () {
+            document.querySelectorAll('[data-files-select]').forEach(function (cb) {
+                const row = cb.closest('[data-file-row]');
+                if (row && !row.hidden) cb.checked = filesSelectAll.checked;
+            });
+            syncFilesBar();
+        });
+    }
+    if (search) search.addEventListener('input', syncFilesBar);
+    syncFilesBar();
+    if (filesMoveBtn) {
+        filesMoveBtn.addEventListener('click', function (event) {
+            const hasUsed = visibleCheckedFiles().some(function (cb) {
+                const row = cb.closest('[data-file-row]');
+                return row && row.dataset.used === '1';
+            });
+            if (hasUsed && !window.confirm(filesMoveBtn.dataset.filesMoveConfirm || filesMoveBtn.title || '')) {
+                event.preventDefault();
+            }
+        });
+    }
+    const filesClearBtn = filesBar ? filesBar.querySelector('[data-files-clear-btn]') : null;
+    if (filesClearBtn) {
+        filesClearBtn.addEventListener('click', function () {
+            document.querySelectorAll('[data-files-select]').forEach(function (cb) { cb.checked = false; });
+            syncFilesBar();
         });
     }
 

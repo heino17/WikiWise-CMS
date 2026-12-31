@@ -645,6 +645,14 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_files_gallery_rename();
         exit;
     }
+    if ($sub === 'files/copy') {
+        handle_admin_files_copy();
+        exit;
+    }
+    if ($sub === 'files/move') {
+        handle_admin_files_move();
+        exit;
+    }
     if ($sub === 'files/gallery/copy') {
         handle_admin_files_gallery_copy();
         exit;
@@ -2979,6 +2987,110 @@ function files_create_folder(string $rawName): array
     return ['ok' => true, 'folder' => $slug];
 }
 
+/** Zerlegt einen Dateien-Schluessel „ordner/datei“ bzw. „datei“ (Hauptordner). */
+function files_parse_key(string $key): ?array
+{
+    $key = trim(str_replace('\\', '/', $key));
+    if ($key === '' || str_starts_with($key, '/') || str_contains($key, "\0")) {
+        return null;
+    }
+    $parts = explode('/', $key);
+    if (count($parts) === 1) {
+        $folder = '';
+        $name = $parts[0];
+    } elseif (count($parts) === 2) {
+        [$folder, $name] = $parts;
+    } else {
+        return null;
+    }
+    if ($name === '' || $name[0] === '.' || basename($name) !== $name) {
+        return null;
+    }
+    if (!files_folder_is_valid($folder)) {
+        return null;
+    }
+    return ['folder' => $folder, 'name' => $name];
+}
+
+/**
+ * Kopiert (oder verschiebt) Dateien des Dateien-Tabs in einen Zielordner.
+ * Schluessel sind „ordner/datei“ (Hauptordner: nur Dateiname); gemischte
+ * Quellordner sind erlaubt (wichtig fuer die Ansicht „Alle Ordner“).
+ * Gleicher Inhalt im Ziel wird uebersprungen (beim Verschieben wird die
+ * Quelle dann entfernt); Namenskollision -> -2, -3, ...; beim Verschieben
+ * bleiben verwendete Dateien immer stehen. Die gallery/ ist tabu.
+ *
+ * @param string[] $keys
+ * @return array{ok:bool,copied:int,skipped:int,failed:int,error?:string}
+ */
+function files_copy_or_move_files(array $keys, string $toFolder, bool $move): array
+{
+    $toFolder = trim($toFolder);
+    $folderNames = [];
+    foreach (files_list_folders() as $ff) { $folderNames[] = (string)$ff['name']; }
+    if (!in_array($toFolder, $folderNames, true)) {
+        return ['ok' => false, 'copied' => 0, 'skipped' => 0, 'failed' => 0, 'error' => t('files_folder_invalid')];
+    }
+    $dstDir = files_folder_dir($toFolder);
+    if (!is_dir($dstDir) && !@mkdir($dstDir, 0755, true)) {
+        return ['ok' => false, 'copied' => 0, 'skipped' => 0, 'failed' => 0, 'error' => t('save_failed')];
+    }
+    $copied = 0; $skipped = 0; $failed = 0;
+    foreach ($keys as $rawKey) {
+        $parsed = files_parse_key((string)$rawKey);
+        if ($parsed === null) { $failed++; continue; }
+        $fromFolder = $parsed['folder'];
+        $name = $parsed['name'];
+        if (!in_array($fromFolder, $folderNames, true)) { $failed++; continue; }
+        $srcDir = files_folder_dir($fromFolder);
+        $src = $srcDir . '/' . $name;
+        if (!is_file($src) || is_link($src)) { $failed++; continue; }
+        // Bereits im Zielordner: stehen lassen (nie die Quelle loeschen).
+        if ($srcDir === $dstDir) { $skipped++; continue; }
+        $key = files_file_key($fromFolder, $name);
+        if ($move && function_exists('upload_is_used') && upload_is_used($key)) {
+            $skipped++;
+            continue;
+        }
+        $existing = gallery_same_file_exists($src, $dstDir);
+        $sameName = $dstDir . '/' . $name;
+        if ($existing === null && is_file($sameName)
+            && (int)@filesize($sameName) === (int)@filesize($src)
+            && @hash_file('sha256', $sameName) === @hash_file('sha256', $src)) {
+            $existing = $name;
+        }
+        if ($existing !== null) {
+            if ($move) {
+                if (@unlink($src)) { $copied++; } else { $failed++; }
+            } else {
+                $skipped++;
+            }
+            continue;
+        }
+        $targetName = $name;
+        $target = $dstDir . '/' . $targetName;
+        if (file_exists($target)) {
+            $stem = (string)(pathinfo($targetName, PATHINFO_FILENAME) ?? $targetName);
+            $ext = (string)(pathinfo($targetName, PATHINFO_EXTENSION) ?? '');
+            $n = 2;
+            do {
+                $targetName = $stem . '-' . $n . ($ext !== '' ? '.' . $ext : '');
+                $target = $dstDir . '/' . $targetName;
+                $n++;
+            } while (file_exists($target));
+        }
+        if (!@copy($src, $target)) { $failed++; continue; }
+        if ($move && !@unlink($src)) { $failed++; continue; }
+        $copied++;
+    }
+    if ($copied > 0 || $skipped > 0) {
+        install_size_forget();
+        return ['ok' => true, 'copied' => $copied, 'skipped' => $skipped, 'failed' => $failed];
+    }
+    return ['ok' => false, 'copied' => 0, 'skipped' => $skipped, 'failed' => $failed,
+        'error' => t($move ? 'files_move_failed' : 'files_copy_failed')];
+}
+
 /**
  * Benennt einen Dateien-Unterordner um und laesst Verweise in Seiten und
  * Einstellungen (Logo/Hintergrund) automatisch mitwandern, damit keine
@@ -2986,6 +3098,7 @@ function files_create_folder(string $rawName): array
  *
  * @return array{ok:bool,folder?:string,updated?:int,error?:string}
  */
+
 function files_rename_folder(string $oldFolder, string $rawNewName): array
 {
     $oldFolder = trim($oldFolder);
@@ -3464,7 +3577,7 @@ function handle_admin_files_gallery_copy(): void
     }
     require_csrf();
     $from = trim((string)($_POST['from_folder'] ?? ''));
-    $to = trim((string)($_POST['to_folder'] ?? ''));
+    $to = trim((string)($_POST['to_folder'] ?? '')); if ($to === '__root__') { $to = ''; }
     $names = $_POST['names'] ?? [];
     $names = is_array($names) ? array_values(array_filter(array_map('strval', $names), static fn($n): bool => $n !== '')) : [];
     $qs = '?tab=gallery' . ($from !== '' ? '&folder=' . rawurlencode($from) : '');
@@ -3497,7 +3610,7 @@ function handle_admin_files_gallery_move(): void
     }
     require_csrf();
     $from = trim((string)($_POST['from_folder'] ?? ''));
-    $to = trim((string)($_POST['to_folder'] ?? ''));
+    $to = trim((string)($_POST['to_folder'] ?? '')); if ($to === '__root__') { $to = ''; }
     $names = $_POST['names'] ?? [];
     $names = is_array($names) ? array_values(array_filter(array_map('strval', $names), static fn($n): bool => $n !== '')) : [];
     $qs = '?tab=gallery' . ($from !== '' ? '&folder=' . rawurlencode($from) : '');
@@ -3533,6 +3646,86 @@ function handle_admin_files_gallery_move(): void
     }
     flash('success', $msg);
     redirect(url('admin/files') . '?tab=gallery&folder=' . rawurlencode($to));
+}
+
+
+function files_copy_move_redirect_back(): string
+{
+    $view = trim((string)($_POST['view'] ?? ''));
+    if ($view === 'all' || $view === '__all__') {
+        return '?folder=' . rawurlencode('__all__');
+    }
+    if ($view === 'folder') {
+        $folder = trim((string)($_POST['back_folder'] ?? ''));
+        $folderNames = [];
+        foreach (files_list_folders() as $ff) { $folderNames[] = (string)$ff['name']; }
+        if ($folder !== '' && in_array($folder, $folderNames, true)) {
+            return '?folder=' . rawurlencode($folder);
+        }
+    }
+    return '?folder=' . rawurlencode('__root__');
+}
+
+function handle_admin_files_copy(): void
+{
+    require_role('admin');
+    if (!is_post()) { redirect(url('admin/files')); return; }
+    require_csrf();
+    $to = trim((string)($_POST['to_folder'] ?? '')); if ($to === '__root__') { $to = ''; }
+    $keys = $_POST['keys'] ?? [];
+    $keys = is_array($keys) ? array_values(array_filter(array_map('strval', $keys), static fn($k): bool => trim($k) !== '')) : [];
+    if ($keys === []) {
+        flash('error', t('files_copy_none'));
+        redirect(url('admin/files') . files_copy_move_redirect_back());
+        return;
+    }
+    $res = files_copy_or_move_files($keys, $to, false);
+    if (empty($res['ok'])) {
+        flash('error', (string)($res['error'] ?? t('files_copy_failed')));
+        redirect(url('admin/files') . files_copy_move_redirect_back());
+        return;
+    }
+    $msg = sprintf(t('files_copy_done'), (int)$res['copied'], (int)$res['skipped'], $to === '' ? t('files_folder_root') : $to);
+    if (!empty($res['failed'])) { $msg .= ' ' . sprintf(t('files_copy_failed_n'), (int)$res['failed']); }
+    flash('success', $msg);
+    redirect(url('admin/files') . '?folder=' . rawurlencode($to === '' ? '__root__' : $to));
+}
+
+function handle_admin_files_move(): void
+{
+    require_role('admin');
+    if (!is_post()) { redirect(url('admin/files')); return; }
+    require_csrf();
+    $to = trim((string)($_POST['to_folder'] ?? '')); if ($to === '__root__') { $to = ''; }
+    $keys = $_POST['keys'] ?? [];
+    $keys = is_array($keys) ? array_values(array_filter(array_map('strval', $keys), static fn($k): bool => trim($k) !== '')) : [];
+    if ($keys === []) {
+        flash('error', t('files_copy_none'));
+        redirect(url('admin/files') . files_copy_move_redirect_back());
+        return;
+    }
+    $movable = [];
+    foreach ($keys as $key) {
+        $parsed = files_parse_key($key);
+        if ($parsed === null) { $movable[] = $key; continue; }
+        $fileKey = files_file_key($parsed['folder'], $parsed['name']);
+        if (!upload_is_used($fileKey)) { $movable[] = $key; }
+    }
+    if ($movable === []) {
+        flash('error', t('files_move_inuse'));
+        redirect(url('admin/files') . files_copy_move_redirect_back());
+        return;
+    }
+    $res = files_copy_or_move_files($movable, $to, true);
+    if (empty($res['ok'])) {
+        flash('error', (string)($res['error'] ?? t('files_move_failed')));
+        redirect(url('admin/files') . files_copy_move_redirect_back());
+        return;
+    }
+    $msg = sprintf(t('files_move_done'), (int)$res['copied'], (int)$res['skipped'], $to === '' ? t('files_folder_root') : $to);
+    if (!empty($res['failed'])) { $msg .= ' ' . sprintf(t('files_copy_failed_n'), (int)$res['failed']); }
+    flash('success', $msg);
+    redirect(url('admin/files') . '?folder=' . rawurlencode($to === '' ? '__root__' : $to));
 }
 
 function handle_admin_files_folder_create(): void
