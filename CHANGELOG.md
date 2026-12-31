@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.7] – 2026-12-31
+
+### Changed
+
+- **The tagebuch theme always shows the page heading** — the diary theme now permanently displays the heading (menu label) in the page content, independently of the global “Show page title” switch, which can stay off for all other themes/pages. A per-page “hide title” (`show_title = hide`) still wins.
+
 ## [1.105.6] – 2026-12-31
 
 ### Changed

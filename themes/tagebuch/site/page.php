@@ -1,7 +1,9 @@
 <?php
 $titleMode = (string)($page['show_title'] ?? 'default');
-$showPageTitle = $titleMode === 'show'
-    || ($titleMode !== 'hide' && (!isset($settings['show_page_title']) || !empty($settings['show_page_title'])));
+// Tagebuch zeigt den Seitentitel (Menue-Beschriftung) immer im Inhalt:
+// Der globale Schalter "Seitentitel anzeigen" gilt hier nicht, ein
+// explizites Ausblenden pro Seite (show_title = hide) geht weiterhin vor.
+$showPageTitle = $titleMode !== 'hide';
 
 $allPages = read_pages();
 $currentSlug = (string)($page['slug'] ?? '');
