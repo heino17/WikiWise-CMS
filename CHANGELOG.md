@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.11] – 2026-12-31
+
+### Changed
+
+- **Slogan back to a readable share of the header** — the brand slogan now takes `0.78em` of the header base size again (editorial `0.88em`), as a relative size that scales with the header-font slider and per-font base instead of the fixed `rem` it had before. The earlier `0.62em` read too small at realistic sizes (e.g. Georgia at 90%), especially the thin strokes of script fonts.
+
 ## [1.105.10] – 2026-12-31
 
 ### Changed
