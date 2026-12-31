@@ -15,7 +15,7 @@ while ($parentSlug !== '' && isset($allPages[$parentSlug]) && !isset($seenCrumb[
     $seenCrumb[$parentSlug] = true;
     $pRow = $allPages[$parentSlug];
     if (page_is_published($pRow)) {
-        $breadcrumbs[] = ['slug' => $parentSlug, 'title' => (string)($pRow['title'] ?? $parentSlug)];
+        $breadcrumbs[] = ['slug' => $parentSlug, 'title' => page_display_title($pRow, $parentSlug)];
     }
     $parentSlug = (string)($pRow['parent'] ?? '');
 }
@@ -41,7 +41,7 @@ foreach ($allPages as $cSlug => $cPage) {
     }
     $childCards[] = [
         'slug' => (string)$cSlug,
-        'title' => (string)($cPage['title'] ?? $cSlug),
+        'title' => page_display_title($cPage, (string)$cSlug),
         'excerpt' => $plain,
         'order' => (int)($cPage['order'] ?? 0),
     ];
@@ -135,7 +135,7 @@ $portfolioAlt = static function (array $img) use ($portfolioLabel): string {
                 <a href="<?= e(url($crumb['slug'])) ?>"><?= e($crumb['title']) ?></a>
                 <span class="portfolio-breadcrumb-sep" aria-hidden="true">›</span>
             <?php endforeach; ?>
-            <span><?= e($page['title'] ?? '') ?></span>
+            <span><?= e(page_display_title($page)) ?></span>
         </nav>
     <?php endif; ?>
 
@@ -144,11 +144,11 @@ $portfolioAlt = static function (array $img) use ($portfolioLabel): string {
             <img class="portfolio-overlay-hero-img" src="<?= e($portfolioHero['url'] ?? '') ?>" alt="<?= e($portfolioAlt($portfolioHero)) ?>" loading="eager">
             <div class="portfolio-overlay-hero-shade" aria-hidden="true"></div>
             <?php if ($titleMode !== 'hide'): ?>
-                <h1 class="portfolio-overlay-hero-title"><?= e($page['title'] ?? '') ?></h1>
+                <h1 class="portfolio-overlay-hero-title"><?= e(page_display_title($page)) ?></h1>
             <?php endif; ?>
         </div>
     <?php elseif ($showPageTitle): ?>
-        <h1><?= e($page['title'] ?? '') ?></h1>
+        <h1><?= e(page_display_title($page)) ?></h1>
     <?php endif; ?>
 
     <?php $pageTags = frontend_tags_enabled(isset($settings) && is_array($settings) ? $settings : null) ? normalize_tags($page['tags'] ?? []) : []; ?>

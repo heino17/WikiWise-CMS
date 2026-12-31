@@ -17,7 +17,6 @@ $readingMinutes = max(1, (int)ceil($wordCount / 200));
 $diaryRaw = (string)(($page['created'] ?? '') !== '' ? $page['created'] : ($page['updated'] ?? ''));
 $diaryTs = $diaryRaw !== '' ? strtotime($diaryRaw) : false;
 $diaryDate = ($diaryTs !== false && $diaryTs > 0) ? date('d. F Y', $diaryTs) : '';
-$diaryParent = $parentCrumb['title'] ?? '';
 
 
 // Uebergeordnete Seite (fuer dezente Rubrik/Breadcrumb-Zeile).
@@ -26,9 +25,10 @@ $parentSlug = (string)($page['parent'] ?? '');
 if ($parentSlug !== '' && isset($allPages[$parentSlug]) && page_is_published($allPages[$parentSlug])) {
     $parentCrumb = [
         'slug' => $parentSlug,
-        'title' => (string)($allPages[$parentSlug]['title'] ?? $parentSlug),
+        'title' => page_display_title($allPages[$parentSlug], $parentSlug),
     ];
 }
+$diaryParent = $parentCrumb['title'] ?? '';
 
 // Vorherige / Naechste Seite: nur Geschwister mit gleichem Theme
 // (gleiche Elternseite UND gleiches Seitenthema, gleiche Sprache,
@@ -78,19 +78,7 @@ foreach ($orderedItems as $idx => $item) {
 // Seitentitels, wie in Menues/Fluss/Suche: gespeicherte Labels aus
 // menus.json (rekursiv, header -> footer -> sidebar, erster Eintrag
 // gewinnt), sonst pages[].menu_label, erst dann der Titel.
-$tagebuchMenuLabels = function_exists('search_menu_labels') ? search_menu_labels() : [];
-$tagebuchPagerTitle = static function (array $pagerPage) use ($tagebuchMenuLabels): string {
-    $pagerSlug = (string)($pagerPage['slug'] ?? '');
-    $pagerLabel = trim((string)($tagebuchMenuLabels[$pagerSlug] ?? ''));
-    if ($pagerLabel !== '') {
-        return $pagerLabel;
-    }
-    $pagerOwnLabel = trim((string)($pagerPage['menu_label'] ?? ''));
-    if ($pagerOwnLabel !== '') {
-        return $pagerOwnLabel;
-    }
-    return (string)($pagerPage['title'] ?? $pagerSlug);
-};
+$tagebuchPagerTitle = static fn(array $pagerPage): string => page_display_title($pagerPage, (string)($pagerPage['slug'] ?? ''));
 ?>
 <article class="page tagebuch-page">
     <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
@@ -107,7 +95,7 @@ $tagebuchPagerTitle = static function (array $pagerPage) use ($tagebuchMenuLabel
     </div>
 
     <?php if ($showPageTitle): ?>
-        <h1><?= e($page['title'] ?? '') ?></h1>
+        <h1><?= e(page_display_title($page)) ?></h1>
     <?php endif; ?>
 
     <?php $pageTags = frontend_tags_enabled(isset($settings) && is_array($settings) ? $settings : null) ? normalize_tags($page['tags'] ?? []) : []; ?>

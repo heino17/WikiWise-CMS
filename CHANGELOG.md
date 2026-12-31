@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.6] – 2026-12-31
+
+### Changed
+
+- **Headings, breadcrumbs, cards and pagers show the menu label** — every bundled theme now prints the `/admin/menus` label (e.g. “Tag 1 – Aufbruch” for a diary page) as the page heading instead of the raw page title, following the same chain as menus/search/river: label from menus.json first, then the page's own `menu_label`, then the title. Applies to the h1 in all seven themes (including the portfolio hero and the contact page), to breadcrumbs/parent crumbs and child-card titles (editorial, minimal, portfolio, tagebuch), and to the tagebuch/minimal pagers, which were already using it and now share one helper (`page_display_title()`). Pages without a menu entry keep showing their title. The browser tab title deliberately still uses the real page title.
+
 ## [1.105.5] – 2026-12-31
 
 ### Changed

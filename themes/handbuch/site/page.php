@@ -7,7 +7,7 @@ $showPageTitle = $titleMode === 'show'
     <article class="page handbuch-page">
         <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
         <?php if ($showPageTitle): ?>
-            <h1><?= e($page['title'] ?? '') ?></h1>
+            <h1><?= e(page_display_title($page)) ?></h1>
         <?php endif; ?>
 
         <?php

@@ -214,6 +214,40 @@ function search_menu_labels(): array
 }
 
 /**
+ * Sichtbare Seitenbezeichnung fuer Ueberschriften, Breadcrumbs, Karten und
+ * Pager: Menue-Beschriftung aus menus.json (die Eingabe unter /admin/menus),
+ * sonst pages[].menu_label, erst dann der Seitentitel.
+ *
+ * Dieselbe Kette wie in Menues, Suche und Fluss. Achtung: normalize_page()
+ * setzt menu_label auf den Titel, darum ist Stufe 2 ohne eigene Beschriftung
+ * faktisch der Titel – das ist gewollt und harmlos.
+ */
+function page_display_title(array $page, ?string $fallbackSlug = null): string
+{
+    $slug = trim((string)($page['slug'] ?? ''));
+    if ($slug === '' && $fallbackSlug !== null) {
+        $slug = trim($fallbackSlug);
+    }
+    static $menuLabels = null;
+    if ($menuLabels === null) {
+        $menuLabels = function_exists('search_menu_labels') ? search_menu_labels() : [];
+    }
+    $label = trim((string)($menuLabels[$slug] ?? ''));
+    if ($label !== '') {
+        return $label;
+    }
+    $own = trim((string)($page['menu_label'] ?? ''));
+    if ($own !== '') {
+        return $own;
+    }
+    $title = trim((string)($page['title'] ?? ''));
+    if ($title !== '') {
+        return $title;
+    }
+    return $slug;
+}
+
+/**
  * Seiten durchsuchen.
  *
  * $pages  – alle Seiten (slug => page)

@@ -7,7 +7,7 @@ $showPageTitle = $titleMode === 'show'
     <article class="page docs-page">
         <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
         <?php if ($showPageTitle): ?>
-            <h1><?= e($page['title'] ?? '') ?></h1>
+            <h1><?= e(page_display_title($page)) ?></h1>
         <?php endif; ?>
 
         <?php $pageTags = frontend_tags_enabled(isset($settings) && is_array($settings) ? $settings : null) ? normalize_tags($page['tags'] ?? []) : []; ?>

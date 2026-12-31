@@ -15,7 +15,7 @@ while ($parentSlug !== '' && isset($allPages[$parentSlug]) && !isset($seenCrumb[
     $seenCrumb[$parentSlug] = true;
     $pRow = $allPages[$parentSlug];
     if (page_is_published($pRow)) {
-        $breadcrumbs[] = ['slug' => $parentSlug, 'title' => (string)($pRow['title'] ?? $parentSlug)];
+        $breadcrumbs[] = ['slug' => $parentSlug, 'title' => page_display_title($pRow, $parentSlug)];
     }
     $parentSlug = (string)($pRow['parent'] ?? '');
 }
@@ -41,7 +41,7 @@ foreach ($allPages as $cSlug => $cPage) {
     }
     $childCards[] = [
         'slug' => (string)$cSlug,
-        'title' => (string)($cPage['title'] ?? $cSlug),
+        'title' => page_display_title($cPage, (string)$cSlug),
         'excerpt' => $plain,
         'order' => (int)($cPage['order'] ?? 0),
     ];
@@ -89,19 +89,7 @@ foreach ($siblingsM as $mIdx => $mItem) {
 // Seitentitels, wie in Menues/Fluss/Suche/Tagebuch: gespeicherte
 // Labels aus menus.json (rekursiv, header -> footer -> sidebar,
 // erster Eintrag gewinnt), sonst pages[].menu_label, erst Titel.
-$minimalMenuLabels = function_exists('search_menu_labels') ? search_menu_labels() : [];
-$minimalPagerTitle = static function (array $pagerPage) use ($minimalMenuLabels): string {
-    $pagerSlug = (string)($pagerPage['slug'] ?? '');
-    $pagerLabel = trim((string)($minimalMenuLabels[$pagerSlug] ?? ''));
-    if ($pagerLabel !== '') {
-        return $pagerLabel;
-    }
-    $pagerOwnLabel = trim((string)($pagerPage['menu_label'] ?? ''));
-    if ($pagerOwnLabel !== '') {
-        return $pagerOwnLabel;
-    }
-    return (string)($pagerPage['title'] ?? $pagerSlug);
-};
+$minimalPagerTitle = static fn(array $pagerPage): string => page_display_title($pagerPage, (string)($pagerPage['slug'] ?? ''));
 ?>
 <article class="page minimal-page">
     <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
@@ -111,12 +99,12 @@ $minimalPagerTitle = static function (array $pagerPage) use ($minimalMenuLabels)
                 <a href="<?= e(url($crumb['slug'])) ?>"><?= e($crumb['title']) ?></a>
                 <span class="minimal-breadcrumb-sep" aria-hidden="true">›</span>
             <?php endforeach; ?>
-            <span><?= e($page['title'] ?? '') ?></span>
+            <span><?= e(page_display_title($page)) ?></span>
         </nav>
     <?php endif; ?>
 
     <?php if ($showPageTitle): ?>
-        <h1><?= e($page['title'] ?? '') ?></h1>
+        <h1><?= e(page_display_title($page)) ?></h1>
     <?php endif; ?>
 
     <?php $pageTags = frontend_tags_enabled(isset($settings) && is_array($settings) ? $settings : null) ? normalize_tags($page['tags'] ?? []) : []; ?>

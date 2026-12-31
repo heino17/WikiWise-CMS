@@ -29,7 +29,7 @@ $describedBy = static function (string $key) use ($errors): string {
 ?>
 <article class="page ww-contact-page">
     <?php if ($showPageTitle): ?>
-        <h1><?= e($page['title'] ?? '') ?></h1>
+        <h1><?= e(page_display_title($page)) ?></h1>
     <?php endif; ?>
     <?php $pageTags = frontend_tags_enabled(isset($settings) && is_array($settings) ? $settings : null) ? normalize_tags($page['tags'] ?? []) : []; ?>
     <?php if ($pageTags): ?>

@@ -18,7 +18,7 @@ $parentSlug = (string)($page['parent'] ?? '');
 if ($parentSlug !== '' && isset($allPages[$parentSlug]) && page_is_published($allPages[$parentSlug])) {
     $parentCrumb = [
         'slug' => $parentSlug,
-        'title' => (string)($allPages[$parentSlug]['title'] ?? $parentSlug),
+        'title' => page_display_title($allPages[$parentSlug], $parentSlug),
     ];
 }
 
@@ -35,7 +35,7 @@ if ($parentSlug !== '' && isset($allPages[$parentSlug]) && page_is_published($al
     </div>
 
     <?php if ($showPageTitle): ?>
-        <h1><?= e($page['title'] ?? '') ?></h1>
+        <h1><?= e(page_display_title($page)) ?></h1>
     <?php endif; ?>
 
     <?php $pageTags = frontend_tags_enabled(isset($settings) && is_array($settings) ? $settings : null) ? normalize_tags($page['tags'] ?? []) : []; ?>
