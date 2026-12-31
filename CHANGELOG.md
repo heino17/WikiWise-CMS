@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.10] – 2026-12-31
+
+### Changed
+
+- **Brand title and slogan scale with the header** — the site title now renders 25% larger than the header base size (a clear hierarchy step above the navigation) and the slogan is sized relative to the header (`0.62em`, editorial `0.7em`) instead of a fixed `rem`, so both grow and shrink together with the header-font slider and the per-font base (Great Vibes etc.) in every theme instead of staying tiny while the navigation scales.
+
 ## [1.105.9] – 2026-12-31
 
 ### Changed

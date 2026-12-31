@@ -27,9 +27,10 @@ body.theme-docs .site-header .container {
 }
 body.theme-docs .brand-title {
   font-weight: 700;
+  font-size: 1.25em;
 }
 body.theme-docs .brand-slogan {
-  font-size: .78rem;
+  font-size: .62em;
 }
 
 /* Wie in default (site.css): schwebende Seitenleiste mit Rahmen.

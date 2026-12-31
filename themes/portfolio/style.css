@@ -15,9 +15,10 @@ body.theme-portfolio .site-header .container {
 }
 body.theme-portfolio .brand-title {
   font-weight: 700;
+  font-size: 1.25em;
 }
 body.theme-portfolio .brand-slogan {
-  font-size: .78rem;
+  font-size: .62em;
 }
 
 /* Sidebar: exakt wie in default (site.css), schwebend mit Rahmen */
