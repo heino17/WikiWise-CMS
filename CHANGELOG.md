@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.12] – 2026-12-31
+
+### Changed
+
+- **Editorial brand title gets its own larger step** — in the editorial theme the centered brand title now renders at `1.4em` of the header base size (other themes: `1.25em`) while the slogan keeps its readable `0.88em`. The hierarchy title > navigation > slogan is restored without shrinking the slogan back down.
+
 ## [1.105.11] – 2026-12-31
 
 ### Changed

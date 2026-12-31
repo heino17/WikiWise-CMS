@@ -41,6 +41,7 @@ body.theme-editorial .brand-text {
 body.theme-editorial .brand-title {
   font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
   font-weight: 700;
+  font-size: 1.4em;
 }
 body.theme-editorial .brand-slogan {
   margin-left: 0;
