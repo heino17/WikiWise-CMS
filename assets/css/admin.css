@@ -1922,6 +1922,39 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     flex: 1 1 auto;
 }
 .files-upload-target { padding: .35rem 0; font-size: .9rem; }
+/* Kompakte Kopfzeile beider Dateien-Tabs: Ordner-Auswahl, „Neuer Ordner“
+   und Dropzone in einer Zeile (Desktop); Hinweise bleiben darunter. */
+.files-topbar { align-items: flex-end; }
+.files-top-hint { margin: -.35rem 0 .8rem; }
+.files-top-upload { margin-left: auto; display: flex; align-items: flex-end; gap: .6rem; }
+.files-top-form { display: flex; flex-direction: column; gap: .3rem; margin: 0; }
+.files-top-form .files-upload-target { padding: 0; }
+/* Im Spalten-Formular zaehlt flex-basis als Hoehe: Breite statt Basis setzen. */
+.files-top-form .files-dropzone-compact { flex: 0 0 auto; width: min(19rem, 100%); }
+.files-dropzone-compact {
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .45rem .8rem;
+    text-align: left;
+}
+.files-dropzone-compact .files-dropzone-icon { font-size: 1.1rem; }
+.files-dropzone-compact .files-dropzone-text { font-size: .9rem; white-space: nowrap; }
+.files-dropzone-compact .ww-gallery-drop-text { white-space: nowrap; }
+.files-dropzone-compact .files-dropzone-selected { flex-basis: 100%; text-align: center; }
+.files-top-upload .ww-gallery-status { margin: 0; }
+/* Dropzone ist ein label in der Ordnerleiste: dessen Spalten-Regel gezielt aufheben. */
+.files-topbar label.files-dropzone-compact { flex-direction: row; flex-wrap: nowrap; }
+@media (max-width: 1100px) {
+    .files-top-upload { margin-left: 0; flex: 1 1 100%; }
+    .files-top-form { flex: 1 1 100%; }
+    .files-dropzone-compact { flex: 1 1 auto; width: auto; }
+}
+
 .files-tools { display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap; margin: 1rem 0 .6rem; }
 .files-tools .files-search { flex: 1 1 16rem; margin: 0; }
 .files-count { padding-bottom: .55rem; color: var(--text-muted, #8b7355); font-size: .85rem; }

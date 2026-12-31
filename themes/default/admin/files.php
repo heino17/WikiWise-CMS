@@ -64,7 +64,7 @@ $typeLabels = [
 <?php endif; ?>
 
 <?php if ($activeTab === 'gallery'): ?>
-<div class="gallery-manager-bar">
+<div class="gallery-manager-bar files-topbar" data-gallery-manager-upload>
     <form method="get" action="<?= e(url('admin/files')) ?>">
         <input type="hidden" name="tab" value="gallery">
         <label><?= e(t('gallery_folder')) ?>
@@ -110,22 +110,18 @@ $typeLabels = [
             </form>
         <?php endif; ?>
     <?php endif; ?>
-</div>
 
-<details class="files-upload" open data-gallery-manager-upload>
-    <summary><?= e(t('gallery_add')) ?></summary>
-    <p class="ww-gallery-hint"><?= e(sprintf(t('gallery_add_hint'), gallery_max_width(), gallery_max_height())) ?></p>
-    <div class="files-upload-row">
-        <label class="files-dropzone" data-gallery-drop>
+    <div class="files-top-upload">
+        <label class="files-dropzone files-dropzone-compact" data-gallery-drop>
             <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple class="files-dropzone-input" data-gallery-file>
             <span class="files-dropzone-icon" aria-hidden="true">⬆️</span>
             <span class="files-dropzone-text"><?= e(t('gallery_add_files')) ?></span>
             <span class="ww-gallery-drop-text"><?= e(t('gallery_drop')) ?></span>
         </label>
+        <p class="ww-gallery-status" data-gallery-manager-status role="status" aria-live="polite"></p>
     </div>
-    <p class="ww-gallery-status" data-gallery-manager-status role="status" aria-live="polite" style="margin:.45rem 0 0;"></p>
-    <p class="hint" style="margin:.45rem 0 0;"><?= e(t('gallery_manager_hint')) ?></p>
-</details>
+</div>
+<p class="hint files-top-hint"><?= e(sprintf(t('gallery_add_hint'), gallery_max_width(), gallery_max_height())) ?> <?= e(t('gallery_manager_hint')) ?></p>
 
 <script>
 window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
@@ -266,7 +262,7 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
 <p class="ww-media-empty" data-files-no-results hidden><?= e(t('files_no_results')) ?></p>
 
 <?php else: ?>
-<div class="gallery-manager-bar files-folder-bar">
+<div class="gallery-manager-bar files-folder-bar files-topbar">
     <form method="get" action="<?= e(url('admin/files')) ?>">
         <label><?= e(t('files_folder')) ?>
             <select name="folder" onchange="this.form.submit()">
@@ -313,30 +309,25 @@ window.WW_GALLERY_MANAGER_CONFIG = <?= json_encode([
             </form>
         <?php endif; ?>
     <?php endif; ?>
-</div>
 
-<details class="files-upload" open>
-    <summary><?= e(t('files_upload')) ?></summary>
-    <form method="post" action="<?= e(url('admin/files/upload')) ?>" enctype="multipart/form-data" class="files-upload-form" data-files-upload-form>
-        <?= csrf_field() ?>
-        <input type="hidden" name="folder" value="<?= e($fileFilter === 'folder' ? $activeFileFolder : '') ?>">
-        <div class="files-upload-row">
+    <div class="files-top-upload">
+        <?php $filesMax = admin_files_effective_max_size($config); ?>
+        <form method="post" action="<?= e(url('admin/files/upload')) ?>" enctype="multipart/form-data" class="files-upload-form files-top-form" data-files-upload-form>
+            <?= csrf_field() ?>
+            <input type="hidden" name="folder" value="<?= e($fileFilter === 'folder' ? $activeFileFolder : '') ?>">
             <div class="files-upload-target">
                 <?= e(t('files_upload_to')) ?>: <strong><?= e($fileFilter === 'folder' && $activeFileFolder !== '' ? $activeFileFolder : t('files_folder_root')) ?></strong>
             </div>
-        </div>
-        <div class="files-upload-row">
-            <label class="files-dropzone" data-files-dropzone>
+            <label class="files-dropzone files-dropzone-compact" data-files-dropzone>
                 <input type="file" name="files[]" multiple required class="files-dropzone-input" data-files-input>
                 <span class="files-dropzone-icon" aria-hidden="true">⬆️</span>
                 <span class="files-dropzone-text"><?= e(t('files_dropzone_label')) ?></span>
                 <span class="files-dropzone-selected" data-files-selected hidden></span>
             </label>
-        </div>
-    </form>
-    <?php $filesMax = admin_files_effective_max_size($config); ?>
-    <p class="hint"><?= e(t('files_hint')) ?> <?= e(t('files_max_size')) ?>: <?= $filesMax > 0 ? max(1, (int)floor($filesMax / 1048576)) . ' MB' : e(t('files_max_unlimited')) ?>.</p>
-</details>
+        </form>
+    </div>
+</div>
+<p class="hint files-top-hint"><?= e(t('files_hint')) ?> <?= e(t('files_max_size')) ?>: <?= $filesMax > 0 ? max(1, (int)floor($filesMax / 1048576)) . ' MB' : e(t('files_max_unlimited')) ?>.</p>
 
 <div class="files-tools">
     <div class="files-search">

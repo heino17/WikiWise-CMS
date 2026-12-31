@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.76] – 2026-12-31
+
+### Changed
+
+- **Compact header in both Files tabs** — the folder dropdown, “new folder” form and the upload dropzone now share one row (desktop); the separate upload box and its summary are gone, the hints stay as one small line underneath. On narrower screens the row wraps again.
+
 ## [1.104.75] – 2026-12-31
 
 ### Added
