@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.9] – 2026-12-31
+
+### Changed
+
+- **Per-font base size for the header font size slider** — fine script/display fonts (Great Vibes and friends) no longer need the slider cranked up just to be legible: each font now has a fixed base (Great Vibes 150%, Italiana 115%, Cinzel/Cormorant 110%, Marcellus 105%, everything else 100%) and the slider shifts from there (slider 110% with Great Vibes = 160% actual). The percentage shown next to the slider is the actual rendered size. Existing sliders/settings are unchanged in meaning.
+
 ## [1.105.8] – 2026-12-31
 
 ### Changed

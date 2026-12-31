@@ -23,7 +23,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
     if (header_font_family_css($fontVal) !== '') {
         $customForJs[$mode]['header_font_family'] = $fontVal;
     }
-    if (header_font_size_css($settings[$group]['header_font_size'] ?? 100) !== '') {
+    if (header_font_size_css($settings[$group]['header_font_size'] ?? 100, $fontVal) !== '') {
         $customForJs[$mode]['header_font_size'] = max(80, min(150, (int)($settings[$group]['header_font_size'] ?? 100)));
     }
     if (header_letter_spacing_css($settings[$group]['header_letter_spacing'] ?? 0) !== '') {
@@ -477,7 +477,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                                 </div>
                                 <div class="custom-color-controls">
                                     <input type="range" min="80" max="150" step="1" id="hfs_<?= e($group) ?>" name="<?= e($group) ?>[header_font_size]" value="<?= max(80, min(150, (int)($settings[$group]['header_font_size'] ?? 100))) ?>" data-header-font-size-group="<?= e($group) ?>">
-                                    <output for="hfs_<?= e($group) ?>" data-header-font-size-output><?= max(80, min(150, (int)($settings[$group]['header_font_size'] ?? 100))) ?> %</output>
+                                    <output for="hfs_<?= e($group) ?>" data-header-font-size-output><?= header_font_effective_percent($headerFontValue, $settings[$group]['header_font_size'] ?? 100) ?> %</output>
                                 </div>
                                 <div class="custom-color-header" style="margin-top:.6rem">
                                     <label class="custom-color-name" for="hls_<?= e($group) ?>"><?= e(t('custom_header_letter_spacing_label')) ?></label>
@@ -1431,9 +1431,11 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         var weightSelects = Array.prototype.slice.call(document.querySelectorAll('select[data-weight-group]'));
         var weightCssMap = { medium: '500', semibold: '600', bold: '700' };
         var headerFontCssMap = <?= json_encode(header_font_family_options(), $jsonFlags) ?>;
+        var headerFontBaseMap = {"": {"base": 100}, "arial": {"base": 100}, "georgia": {"base": 100}, "verdana": {"base": 100}, "courier": {"base": 100}, "cinzel": {"base": 110}, "marcellus": {"base": 105}, "cormorant": {"base": 110}, "italiana": {"base": 115}, "greatvibes": {"base": 150}, "metalmania": {"base": 100}};
         var headerFontSelects = Array.prototype.slice.call(document.querySelectorAll('select[data-header-font-group]'));
         var headerSizeInputs = Array.prototype.slice.call(document.querySelectorAll('input[data-header-font-size-group]'));
         var headerSpacingInputs = Array.prototype.slice.call(document.querySelectorAll('input[data-header-letter-spacing-group]'));
+
 
         function showIoStatus(msg, isError) {
             if (!ioStatus) return;
@@ -1787,13 +1789,13 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             var badgeTitle = inheritedBadgeText.replace('{base}', baseName);
             headerSizeInputs.forEach(function (inp) {
                 var mode = shortMode(inp.getAttribute('data-header-font-size-group') || '');
-                var v = (values[mode] && values[mode].header_font_size) ? parseInt(values[mode].header_font_size, 10) : 100;
+                var v = (custom[mode] && custom[mode].header_font_size) ? parseInt(custom[mode].header_font_size, 10) : 100;
                 inp.value = String(Math.max(80, Math.min(150, isNaN(v) ? 100 : v)));
-                var out = inp.closest('.custom-color-item').querySelector('[data-header-font-size-output]'); if (out) out.textContent = inp.value + ' %';
+                var out = inp.closest('.custom-color-item').querySelector('[data-header-font-size-output]'); if (out) out.textContent = headerEffective(mode, inp.value) + ' %';
             });
             headerSpacingInputs.forEach(function (inp) {
                 var mode = shortMode(inp.getAttribute('data-header-letter-spacing-group') || '');
-                var v = (values[mode] && values[mode].header_letter_spacing) ? parseInt(values[mode].header_letter_spacing, 10) : 0;
+                var v = (custom[mode] && custom[mode].header_letter_spacing) ? parseInt(custom[mode].header_letter_spacing, 10) : 0;
                 inp.value = String(Math.max(-5, Math.min(30, isNaN(v) ? 0 : v)));
                 var out = inp.closest('.custom-color-item').querySelector('[data-header-letter-spacing-output]'); if (out) out.textContent = (parseInt(inp.value,10)/100).toString().replace(/0$/, '') + 'em';
             });
@@ -1886,6 +1888,16 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         }
 
         function fillInputs(values) {
+            headerSizeInputs.forEach(function (inp) {
+                var mode = shortMode(inp.getAttribute('data-header-font-size-group') || '');
+                var v = (values[mode] && values[mode].header_font_size) ? parseInt(values[mode].header_font_size, 10) : 100;
+                inp.value = String(Math.max(80, Math.min(150, isNaN(v) ? 100 : v)));
+            });
+            headerSpacingInputs.forEach(function (inp) {
+                var mode = shortMode(inp.getAttribute('data-header-letter-spacing-group') || '');
+                var v = (values[mode] && values[mode].header_letter_spacing) ? parseInt(values[mode].header_letter_spacing, 10) : 0;
+                inp.value = String(Math.max(-5, Math.min(30, isNaN(v) ? 0 : v)));
+            });
             headerFontSelects.forEach(function (sel) {
                 var mode = shortMode(sel.getAttribute('data-header-font-group') || '');
                 var val = (values[mode] && values[mode].header_font_family) ? values[mode].header_font_family : '';
@@ -2057,10 +2069,35 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     } else {
                         document.body.style.removeProperty('--header-font-family');
                     }
+                    var sizeInp = document.querySelector('input[data-header-font-size-group="' + mode + '"]');
+                    var eff = headerEffective(mode, sizeInp ? sizeInp.value : 100);
+                    if (eff !== 100) {
+                        document.body.style.setProperty('--header-font-scale', String(eff / 100));
+                    } else {
+                        document.body.style.removeProperty('--header-font-scale');
+                    }
                 }
+                refreshHeaderSizeOutput(mode);
             });
         });
 
+        var headerBaseFor = function (mode) {
+            var sel = document.querySelector('select[data-header-font-group="' + mode + '"]') || document.querySelector('select[data-header-font-group="custom_' + mode + '"]');
+            var fv = sel ? (sel.value || '') : '';
+            var entry = (headerFontBaseMap && headerFontBaseMap[fv]) ? headerFontBaseMap[fv] : null;
+            var b = entry ? entry.base : 100;
+            return Math.max(50, Math.min(250, parseInt(b, 10) || 100));
+        };
+        var headerEffective = function (mode, sliderVal) {
+            var v = Math.max(80, Math.min(150, parseInt(sliderVal, 10) || 100));
+            return Math.max(50, headerBaseFor(mode) + (v - 100));
+        };
+        var refreshHeaderSizeOutput = function (mode) {
+            var sel = document.querySelector('input[data-header-font-size-group="' + mode + '"]') || document.querySelector('input[data-header-font-size-group="custom_' + mode + '"]');
+            if (!sel) return;
+            var out = sel.closest('.custom-color-item') ? sel.closest('.custom-color-item').querySelector('[data-header-font-size-output]') : null;
+            if (out) out.textContent = headerEffective(mode, sel.value) + ' %';
+        };
         function applyHeaderMetric(mode, varName, cssVal, key, rawVal, defVal) {
             if (!custom[mode]) custom[mode] = {};
             if (rawVal !== defVal) custom[mode][key] = rawVal; else delete custom[mode][key];
@@ -2071,8 +2108,10 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         headerSizeInputs.forEach(function (inp) {
             inp.addEventListener('input', function () {
                 var mode = shortMode(inp.getAttribute('data-header-font-size-group') || '');
-                var out = inp.closest('.custom-color-item').querySelector('[data-header-font-size-output]'); if (out) out.textContent = inp.value + ' %';
-                var v = parseInt(inp.value, 10); applyHeaderMetric(mode, '--header-font-scale', v === 100 ? '' : String(v/100), 'header_font_size', v, 100);
+                var out = inp.closest('.custom-color-item').querySelector('[data-header-font-size-output]'); if (out) out.textContent = headerEffective(mode, inp.value) + ' %';
+                var v = parseInt(inp.value, 10);
+                var eff = headerEffective(mode, v);
+                applyHeaderMetric(mode, '--header-font-scale', eff === 100 ? '' : String(eff/100), 'header_font_size', v, 100);
             });
         });
         headerSpacingInputs.forEach(function (inp) {

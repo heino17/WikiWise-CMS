@@ -720,7 +720,7 @@ return [
     'custom_font_weight_bold' => '굵게',
     'custom_header_font_label' => '헤더 글꼴',
     'custom_header_font_system' => '기본값 (시스템 글꼴)',
-    'custom_header_font_hint' => '편집기와 동일한 선택입니다. 사이트 제목, 헤더 메뉴, 활성화된 경우 헤더 색상의 사이드바에 적용됩니다. 사용자 지정 팔레트에서만 사용할 수 있습니다.',
+    'custom_header_font_hint' => '특히 가는 글꼴(예: Great Vibes)은 자동으로 더 크게 시작합니다. 표시되는 비율이 실제 크기입니다. Great Vibes에서는 슬라이더 100%가 이미 150%입니다.',
     'custom_header_font_size_label' => '글꼴 크기',
     'custom_header_letter_spacing_label' => '글자 간격',
     'custom_alpha_opaque' => '불투명',

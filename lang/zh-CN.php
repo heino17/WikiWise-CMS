@@ -720,7 +720,7 @@ return [
     'custom_font_weight_bold' => '粗体',
     'custom_header_font_label' => '页眉字体',
     'custom_header_font_system' => '默认（系统字体）',
-    'custom_header_font_hint' => '与编辑器中相同的选择。适用于网站标题、页眉菜单，以及启用时使用页眉颜色的侧栏。仅限自定义调色板。',
+    'custom_header_font_hint' => '特别细的字体（如 Great Vibes）会自动从更大开始：显示的百分比就是实际大小——Great Vibes 时滑块 100% 已是 150%。',
     'custom_header_font_size_label' => '字体大小',
     'custom_header_letter_spacing_label' => '字符间距',
     'custom_alpha_opaque' => '不透明',

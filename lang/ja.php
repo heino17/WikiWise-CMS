@@ -720,7 +720,7 @@ return [
     'custom_font_weight_bold' => '太字',
     'custom_header_font_label' => 'ヘッダーのフォント',
     'custom_header_font_system' => '標準（システムフォント）',
-    'custom_header_font_hint' => 'エディターと同じ選択肢です。サイト名、ヘッダーメニュー、および有効時はヘッダー色のサイドバーに適用されます。カスタムパレットのみ。',
+    'custom_header_font_hint' => '特に細いフォント（例：Great Vibes）は自動的に大きめから始まります。表示される割合が実際のサイズです。Great Vibes ではスライダー 100% で既に 150% です。',
     'custom_header_font_size_label' => '文字サイズ',
     'custom_header_letter_spacing_label' => '文字間隔',
     'custom_alpha_opaque' => '不透明',

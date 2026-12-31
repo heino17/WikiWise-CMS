@@ -1586,9 +1586,35 @@ function header_font_family_css(string $font): string
     return header_font_family_options()[$font] ?? '';
 }
 
-function header_font_size_css($percent): string
+/**
+ * Grundgroesse je Header-Schriftart (in Prozent zur Systemschrift).
+ * Manche Schriften wirken bei 100 % viel zu klein (Great Vibes ist ein
+ * feines Script): Sie bekommen einen festen Aufschlag, der sich mit dem
+ * Groessen-Regler verschiebt. Regler 100 = System 100 %, Great Vibes 150 %;
+ * Regler 110 = System 110 %, Great Vibes 160 %.
+ */
+function header_font_base_percent(string $font): int
+{
+    $map = [
+        'greatvibes' => 150,
+        'cinzel' => 110,
+        'italiana' => 115,
+        'cormorant' => 110,
+        'marcellus' => 105,
+    ];
+    return $map[strtolower(trim($font))] ?? 100;
+}
+
+/** Tatsaechliche Groesse: Basis der Schriftart + (Regler - 100). */
+function header_font_effective_percent(string $font, $percent): int
 {
     $pct = max(80, min(150, (int)$percent));
+    return max(50, header_font_base_percent($font) + ($pct - 100));
+}
+
+function header_font_size_css($percent, string $font = ''): string
+{
+    $pct = header_font_effective_percent($font, $percent);
     return $pct === 100 ? '' : rtrim(rtrim(number_format($pct / 100, 2, '.', ''), '0'), '.');
 }
 
@@ -1829,7 +1855,7 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
         if ($headerFontCss !== '') {
             $parts[] = '--header-font-family: ' . $headerFontCss . $suffix;
         }
-        $headerScale = header_font_size_css($settings[$group]['header_font_size'] ?? 100);
+        $headerScale = header_font_size_css($settings[$group]['header_font_size'] ?? 100, (string)($settings[$group]['header_font_family'] ?? ''));
         if ($headerScale !== '') {
             $parts[] = '--header-font-scale: ' . $headerScale . $suffix;
         }

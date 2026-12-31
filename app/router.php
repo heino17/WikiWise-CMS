@@ -2728,7 +2728,7 @@ function handle_admin_settings_save(): void
             $out['header_font_family'] = $fontVal;
         }
         $sizeVal = array_key_exists('header_font_size', $posted) ? (int)$posted['header_font_size'] : (int)($current[$group]['header_font_size'] ?? 100);
-        if (header_font_size_css($sizeVal) !== '') {
+        if (header_font_size_css($sizeVal, $fontVal) !== '') {
             $out['header_font_size'] = max(80, min(150, $sizeVal));
         }
         $spacingVal = array_key_exists('header_letter_spacing', $posted) ? (int)$posted['header_letter_spacing'] : (int)($current[$group]['header_letter_spacing'] ?? 0);
