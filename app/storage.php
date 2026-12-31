@@ -211,6 +211,8 @@ function read_settings(): array
         'default_lang' => 'de',
         'languages' => ['de', 'en'],
         'show_lang_switcher' => true,
+        // Ersatzsprache fuer den Sprach-Fallback (leer = nur Standardsprache).
+        'lang_fallback_lang' => '',
         // Werkzeugleiste im Kopf: Hell/Dunkel, Farbwelt, Fluss und Schlagworte.
         // Alles standardmaessig an, damit bestehende Installationen nach dem
         // Update nichts verlieren. Ohne Fluss sind auch Schlagworte aus.

@@ -502,6 +502,8 @@ label { display: block; margin: .5rem 0; }
 .settings-row-cookie .settings-cookie-hint { margin: 0; flex: 1 1 18rem; }
 .settings-default-lang { flex: 0 1 14rem; }
 .settings-lang-hint { margin: 0; flex: 1 1 18rem; align-self: center; }
+.settings-fallback-lang { flex: 0 1 15rem; }
+.settings-row-lang-fallback { align-items: center; }
 .settings-lang-list { max-width: 34rem; }
 .lang-toggle-row {
     display: flex;

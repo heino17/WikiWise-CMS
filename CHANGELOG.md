@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.4] – 2026-12-31
+
+### Added
+
+- **Configurable fallback language for the language fallback** — under Settings → Languages, next to the “Enable language fallback” switch, a “Fallback language” selector chooses which language is shown first when a translation is missing (e.g. English for a Russian visitor on a German-default site). The chain is now: requested language → fallback language → default language. It applies to the language switcher, same-page redirects, the home page lookup and menus (missing pages now fill in from the fallback language first, with the correct badge). “Default language” keeps the previous behaviour exactly; an unconfigured fallback language behaves as before, so existing installs are unchanged until you pick one.
+
 ## [1.105.3] – 2026-12-31
 
 ### Added

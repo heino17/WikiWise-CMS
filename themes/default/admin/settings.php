@@ -697,6 +697,14 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     <span class="slider"></span>
                 </span>
             </label>
+            <label class="settings-fallback-lang" for="settings_lang_fallback_lang"><?= e(t('lang_fallback_lang')) ?>
+                <select name="lang_fallback_lang" id="settings_lang_fallback_lang">
+                    <option value="" <?= (($settings['lang_fallback_lang'] ?? '') === '') ? 'selected' : '' ?>><?= e(t('lang_fallback_default_only')) ?></option>
+                    <?php foreach ($activeLangs as $code): ?>
+                        <option value="<?= e($code) ?>" <?= (($settings['lang_fallback_lang'] ?? '') === $code) ? 'selected' : '' ?>><?= e(lang_label($code)) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
             <p class="hint settings-lang-hint"><?= e(t('lang_fallback_hint')) ?></p>
         </div>
     </section>

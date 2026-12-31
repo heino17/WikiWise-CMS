@@ -27,6 +27,55 @@ function translation_fallback_enabled(): bool
 }
 
 /**
+ * Ersatzsprache fuer den Sprach-Fallback: die in den Einstellungen gewaehlte
+ * (`lang_fallback_lang`, leer = wie bisher nur die Standardsprache). Sie wird
+ * nur akzeptiert, wenn sie aktiviert und nicht die Standardsprache ist.
+ */
+function translation_fallback_lang(): string
+{
+    $settings = function_exists('read_settings') ? read_settings() : [];
+    $lang = (string)($settings['lang_fallback_lang'] ?? '');
+    if ($lang === '') {
+        return '';
+    }
+    $available = function_exists('available_langs') ? available_langs() : [];
+    return in_array($lang, $available, true) ? $lang : '';
+}
+
+/**
+ * Fallback-Kette fuer eine Zielsprache: zuerst die Ersatzsprache, dann die
+ * Standardsprache. Zielsprache und Unbekannte fliegen heraus.
+ */
+function translation_fallback_chain(string $targetLang): array
+{
+    $chain = [];
+    $fallbackLang = translation_fallback_lang();
+    if ($fallbackLang !== '' && $fallbackLang !== $targetLang) {
+        $chain[] = $fallbackLang;
+    }
+    $defaultLang = translation_default_lang();
+    if ($defaultLang !== $targetLang && !in_array($defaultLang, $chain, true)) {
+        $chain[] = $defaultLang;
+    }
+    return $chain;
+}
+
+/**
+ * Findet ueber die Fallback-Kette eine veroeffentlichte Fassung derselben
+ * Seite (Ersatzsprache zuerst, dann Standardsprache). Null wenn keine da ist.
+ */
+function translation_fallback_target(array $pages, string $fromSlug, string $targetLang): ?string
+{
+    foreach (translation_fallback_chain($targetLang) as $code) {
+        $slug = translation_target_for_lang($pages, $fromSlug, $code);
+        if ($slug !== null) {
+            return $slug;
+        }
+    }
+    return null;
+}
+
+/**
  * Alle aktiven Sprachen (Standardsprache zuerst), ergaenzt um weitere in
  * pages.json verwendete Sprachcodes.
  */
@@ -305,7 +354,7 @@ function translation_fallback_banner($page, bool $previewMode = false): string
 
 /**
  * Ergaenzt ein Menue (header/sidebar/footer) bei aktivem Sprach-Fallback um
- * veroeffentlichte Seiten der Standardsprache, die in der Zielsprache noch
+ * veroeffentlichte Seiten der Ersatz-/Standardsprache, die in der Zielsprache noch
  * keine eigene veroeffentlichte Uebersetzung haben.
  */
 function translation_menu_fallback_pages(string $area, string $lang, array $existingItems, array $allPages, array $labels): array
@@ -313,8 +362,8 @@ function translation_menu_fallback_pages(string $area, string $lang, array $exis
     if (!translation_fallback_enabled()) {
         return $existingItems;
     }
-    $defaultLang = translation_default_lang();
-    if ($lang === $defaultLang) {
+    $chain = translation_fallback_chain($lang);
+    if ($chain === []) {
         return $existingItems;
     }
 
@@ -333,9 +382,17 @@ function translation_menu_fallback_pages(string $area, string $lang, array $exis
         if (isset($g['by_lang'][$lang]) && page_is_published($g['by_lang'][$lang])) {
             continue;
         }
-        // Ansonsten pruefen, ob die Standardsprache eine veroeffentlichte Seite
-        // fuer diesen Menuebereich hat.
-        $fallback = $g['by_lang'][$defaultLang] ?? null;
+        // Ansonsten die erste Fassung entlang der Fallback-Kette nehmen
+        // (Ersatzsprache zuerst, dann Standardsprache).
+        $fallback = null;
+        $fallbackLang = '';
+        foreach ($chain as $code) {
+            if (isset($g['by_lang'][$code])) {
+                $fallback = $g['by_lang'][$code];
+                $fallbackLang = $code;
+                break;
+            }
+        }
         if (!is_array($fallback) || !page_is_published($fallback) || empty($fallback[$key])) {
             continue;
         }
@@ -347,7 +404,7 @@ function translation_menu_fallback_pages(string $area, string $lang, array $exis
             $fallback['menu_label'] = $labels[$slug];
         }
         $fallback['is_fallback'] = true;
-        $fallback['fallback_lang'] = $defaultLang;
+        $fallback['fallback_lang'] = $fallbackLang;
         $added[] = $fallback;
     }
 

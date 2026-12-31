@@ -60,17 +60,27 @@ if ($path === '/lang/switch') {
     if ($from !== '' && isset($pages[$from])) {
         $redirectSlug = translation_target_for_lang($pages, $from, $to);
     }
-    if ($redirectSlug === null) {
-        if (translation_fallback_enabled() && $from !== '' && isset($pages[$from]) && page_is_published($pages[$from])) {
-            // Bei aktivem Sprach-Fallback bleibt der Besucher auf dem Inhalt
-            // und sieht die vorhandene Fassung samt Hinweis-Balken.
-            $redirectSlug = $from;
-        } else {
+    if ($redirectSlug === null && translation_fallback_enabled()) {
+        // Fallback-Kette: Ersatzsprache zuerst (z. B. Englisch), dann die
+        // Standardsprache – dieselbe Seite, wenn moeglich, sonst deren
+        // Startseite, zuletzt die Ausgangsseite mit Hinweis-Balken.
+        if ($from !== '' && isset($pages[$from]) && function_exists('translation_fallback_target')) {
+            $redirectSlug = translation_fallback_target($pages, $from, $to);
+        }
+        if ($redirectSlug === null) {
             $redirectSlug = home_slug_for_lang($to, $pages);
-            if ($redirectSlug === null && translation_fallback_enabled()) {
-                $redirectSlug = home_slug_for_lang(translation_default_lang(), $pages);
+            foreach (translation_fallback_chain($to) as $code) {
+                if ($redirectSlug === null) {
+                    $redirectSlug = home_slug_for_lang($code, $pages);
+                }
+            }
+            if ($redirectSlug === null && $from !== '' && isset($pages[$from]) && page_is_published($pages[$from])) {
+                // Letzte Stufe: auf dem Inhalt bleiben, Hinweis-Balken zeigt es.
+                $redirectSlug = $from;
             }
         }
+    } elseif ($redirectSlug === null) {
+        $redirectSlug = home_slug_for_lang($to, $pages);
     }
 
     // Gibt es in der Zielsprache keine Seite, bleibt die Sprache unveraendert.
@@ -2766,6 +2776,13 @@ function handle_admin_settings_save(): void
     $settings['languages'] = $enabledLangs;
     $settings['show_lang_switcher'] = isset($_POST['show_lang_switcher']);
     $settings['lang_fallback'] = isset($_POST['lang_fallback']);
+    // Ersatzsprache fuer den Fallback (leer = nur Standardsprache). Nur eine
+    // aktivierte, installierte Sprache (auch die Standardsprache selbst ist erlaubt).
+    $fallbackLang = trim((string)($_POST['lang_fallback_lang'] ?? ''));
+    if ($fallbackLang === '' || !in_array($fallbackLang, $enabledLangs, true)) {
+        $fallbackLang = '';
+    }
+    $settings['lang_fallback_lang'] = $fallbackLang;
 
     // Extras: Demo-Funktion ein-/ausschalten. Fehlt die Checkbox (Schalter
     // aus), verschwinden Export, Import und die Bibliothek aus dem Admin;
