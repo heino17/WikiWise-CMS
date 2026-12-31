@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.79] – 2026-12-31
+
+### Added
+
+- **Rename unused files in the Files tab** — like the gallery tab, unused files (any type) can now be renamed inline (✏️ → inline form, original extension kept, umlauts preserved). In-use files (🔒) stay protected server-side; name collisions are refused instead of overwritten.
+
 ## [1.104.78] – 2026-12-31
 
 ### Changed

@@ -641,6 +641,10 @@ if ($path === '/admin' || strpos($path, '/admin/') === 0) {
         handle_admin_files_gallery_delete();
         exit;
     }
+    if ($sub === 'files/rename') {
+        handle_admin_files_rename();
+        exit;
+    }
     if ($sub === 'files/gallery/rename') {
         handle_admin_files_gallery_rename();
         exit;
@@ -3092,12 +3096,72 @@ function files_copy_or_move_files(array $keys, string $toFolder, bool $move): ar
 }
 
 /**
+ * Benennt eine nicht verwendete Datei des Dateien-Tabs um (Stamm neu,
+ * originale Endung bleibt). Wie gallery_rename_image, aber fuer beliebige
+ * Dateitypen und ohne Zugriff auf den reservierten gallery/-Bereich.
+ * Umlaute bleiben erhalten; Namenskonflikt wird verweigert (kein -2).
+ *
+ * @return array{ok:bool,name?:string,error?:string}
+ */
+function files_rename_file(string $folder, string $name, string $rawNewStem): array
+{
+    $folder = trim($folder);
+    $name = basename($name);
+    if (!files_folder_is_valid($folder) || $name === '' || $name[0] === '.') {
+        return ['ok' => false, 'error' => t('files_rename_failed')];
+    }
+    $key = files_file_key($folder, $name);
+    if (function_exists('upload_is_used') && upload_is_used($key)) {
+        return ['ok' => false, 'error' => sprintf(t('files_rename_inuse'), $name)];
+    }
+    $dir = files_folder_dir($folder);
+    $src = $dir . '/' . $name;
+    if (!is_file($src) || is_link($src)) {
+        return ['ok' => false, 'error' => t('files_rename_failed')];
+    }
+    $rawBase = basename(str_replace('\\', '/', trim($rawNewStem)));
+    $stem = (string)(pathinfo($rawBase, PATHINFO_FILENAME) ?? '');
+    $stem = preg_replace('/[\x00-\x1F\x7F]+/u', '', $stem) ?? '';
+    if (class_exists('Normalizer')) {
+        $norm = \Normalizer::normalize($stem, \Normalizer::FORM_C);
+        if (is_string($norm) && $norm !== '') { $stem = $norm; }
+    }
+    $stem = function_exists('mb_strtolower') ? mb_strtolower($stem, 'UTF-8') : strtolower($stem);
+    $stem = preg_replace('/[^\pL\pN_-]+/u', '-', $stem) ?? '';
+    $stem = preg_replace('/-{2,}/', '-', $stem) ?? $stem;
+    $stem = trim($stem, '-_');
+    if (function_exists('mb_strlen') && mb_strlen($stem, 'UTF-8') > 80) {
+        $stem = rtrim(mb_substr($stem, 0, 80, 'UTF-8'), '-_');
+    } elseif (strlen($stem) > 80) {
+        $stem = rtrim(substr($stem, 0, 80), '-_');
+    }
+    if ($stem === '') {
+        return ['ok' => false, 'error' => t('files_rename_invalid')];
+    }
+    $ext = strtolower((string)(pathinfo($name, PATHINFO_EXTENSION) ?? ''));
+    $newName = $stem . ($ext !== '' ? '.' . $ext : '');
+    if ($newName === $name) {
+        return ['ok' => true, 'name' => $newName];
+    }
+    $dst = $dir . '/' . $newName;
+    if (file_exists($dst) || is_link($dst)) {
+        return ['ok' => false, 'error' => sprintf(t('files_rename_exists'), $newName)];
+    }
+    if (!@rename($src, $dst)) {
+        return ['ok' => false, 'error' => t('files_rename_failed')];
+    }
+    install_size_forget();
+    return ['ok' => true, 'name' => $newName];
+}
+
+/**
  * Benennt einen Dateien-Unterordner um und laesst Verweise in Seiten und
  * Einstellungen (Logo/Hintergrund) automatisch mitwandern, damit keine
  * Links brechen. Pfade koennen roh oder URL-kodiert gespeichert sein.
  *
  * @return array{ok:bool,folder?:string,updated?:int,error?:string}
  */
+
 
 function files_rename_folder(string $oldFolder, string $rawNewName): array
 {
@@ -3537,6 +3601,40 @@ function handle_admin_files_gallery_delete(): void
     } else {
         flash('error', t('files_delete_failed'));
     }
+    redirect(url('admin/files') . $qs);
+}
+
+
+function handle_admin_files_rename(): void
+{
+    require_role('admin');
+    if (!is_post()) { redirect(url('admin/files')); return; }
+    require_csrf();
+    $folder = trim((string)($_POST['folder'] ?? ''));
+    $folderNames = [];
+    foreach (files_list_folders() as $ff) { $folderNames[] = (string)$ff['name']; }
+    if (!in_array($folder, $folderNames, true)) { $folder = ''; }
+    $name = basename((string)($_POST['name'] ?? ''));
+    $newStem = trim((string)($_POST['new_name'] ?? ''));
+    $view = trim((string)($_POST['view'] ?? ''));
+    if ($view === 'all' || $view === '__all__') {
+        $qs = '?folder=' . rawurlencode('__all__');
+    } else {
+        $qs = '?folder=' . rawurlencode($folder === '' ? '__root__' : $folder);
+    }
+    $key = files_file_key($folder, $name);
+    if (upload_is_used($key)) {
+        flash('error', sprintf(t('files_rename_inuse'), $name));
+        redirect(url('admin/files') . $qs);
+        return;
+    }
+    $res = files_rename_file($folder, $name, $newStem);
+    if (empty($res['ok'])) {
+        flash('error', (string)($res['error'] ?? t('files_rename_failed')));
+        redirect(url('admin/files') . $qs);
+        return;
+    }
+    flash('success', sprintf(t('files_rename_done'), $name, (string)$res['name']));
     redirect(url('admin/files') . $qs);
 }
 
