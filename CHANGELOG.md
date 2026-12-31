@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.77] – 2026-12-31
+
+### Fixed
+
+- **Dropzone text overflow in the compact Files header** — the one-line label (“… or drop images here” / “Dateien hierher ziehen …”) no longer spills out of the dropzone on desktop or phone; long labels now wrap inside the box.
+
 ## [1.104.76] – 2026-12-31
 
 ### Changed
