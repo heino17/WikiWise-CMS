@@ -797,7 +797,7 @@ body.dark-mode .ww-gallery {
     border-radius: 6px;
     -webkit-user-drag: none;
     user-select: none;
-    cursor: grab;
+    cursor: pointer;
 }
 .ww-lightbox.is-dragging .ww-lightbox-figure img { cursor: grabbing; }
 .ww-lightbox-caption {

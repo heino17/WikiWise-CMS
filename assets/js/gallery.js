@@ -150,17 +150,21 @@
             if (Date.now() - dragEndedAt < 350) {
                 return;
             }
-            if (event.target === dialog) {
-                requestClose();
-            }
-            if (event.target.closest('[data-lb-close]')) {
-                requestClose();
-            }
             if (event.target.closest('[data-lb-prev]')) {
                 transitionTo(state.index - 1, -1);
+                return;
             }
             if (event.target.closest('[data-lb-next]')) {
                 transitionTo(state.index + 1, 1);
+                return;
+            }
+            // Schliessen per Klick: aufs Bild, auf die Flaeche daneben im
+            // Fenster, auf den dunklen Hintergrund (target === dialog)
+            // oder auf den x-Knopf. Knoepfe oben bleiben ausgenommen.
+            if (event.target === dialog ||
+                event.target.closest('[data-lb-close]') ||
+                !event.target.closest('button, a')) {
+                requestClose();
             }
         });
 

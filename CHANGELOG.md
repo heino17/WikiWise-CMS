@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.1] – 2026-12-31
+
+### Changed
+
+- **Lightbox closes on click anywhere** — in the gallery large view (and for loose images), clicking the image itself or the area beside it inside the dialog now closes the view with the soft fade, just like clicking the dark backdrop outside or the × button. The ‹/› buttons keep navigating, and the 350 ms guard so a swipe/drag does not count as a closing click is preserved. The image cursor now shows a hand (pointer) instead of grab; while dragging it still shows grabbing.
+
 ## [1.105.0] – 2026-12-31
 
 ### Added
