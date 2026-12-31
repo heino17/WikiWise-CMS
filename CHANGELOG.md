@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.14] – 2026-12-31
+
+### Changed
+
+- **Handbuch TOC eases out at the target** — the smooth scroll to a heading now runs as a requestAnimationFrame glide with a `cubic-bezier(0.1, 0.1, 0.25, 1)` ease-out, so it lands softly at the anchor instead of stopping abruptly (duration scales with distance; `prefers-reduced-motion` still jumps instantly).
+- **Footer slogan indented (portfolio, minimal)** — the footer slogan under the brand name now sits `margin-left: .5rem` indented, reading as a quiet sub-line set into the brand block.
+
 ## [1.105.13] – 2026-12-31
 
 ### Changed

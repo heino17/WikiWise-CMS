@@ -126,7 +126,37 @@ $showPageTitle = $titleMode === 'show'
     };
     // TOC-Klicks sanft zur Ueberschrift fahren statt hart zu springen.
     // Wer "Bewegung reduzieren" eingestellt hat, bekommt den harten Sprung.
+    // Der Anlauf laeuft mit cubic-bezier(0.1, 0.1, 0.25, 1) weich aus, damit
+    // der Scroll am Ziel sanft landet statt hart stehenzubleiben.
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var scrollAnim = null;
+    var easeOutToc = function (t) {
+        // cubic-bezier(0.1, 0.1, 0.25, 1) per Newton-Schritten ausgewertet.
+        var x1 = 0.1, y1 = 0.1, x2 = 0.25, y2 = 1, x = t, u = null;
+        var bx = function (u) { var v = 1 - u; return 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u; };
+        var by = function (u) { var v = 1 - u; return 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u; };
+        var dbx = function (u) { var v = 1 - u; return 3 * v * v * x1 + 6 * v * u * (x2 - x1) + 3 * u * u * (1 - x2); };
+        u = x;
+        for (var i = 0; i < 8; i++) { var err = bx(u) - x; if (Math.abs(err) < 1e-6) break; var d = dbx(u); if (Math.abs(d) < 1e-6) break; u -= err / d; }
+        return by(Math.max(0, Math.min(1, u)));
+    };
+    var glideTo = function (y) {
+        if (scrollAnim) { cancelAnimationFrame(scrollAnim); scrollAnim = null; }
+        if (reduceMotion.matches) { window.scrollTo(0, y); return; }
+        var startY = window.scrollY;
+        var dist = y - startY;
+        if (Math.abs(dist) < 4) { window.scrollTo(0, y); return; }
+        var dur = Math.min(1200, Math.max(350, Math.abs(dist) * 0.45));
+        var t0 = null;
+        var step = function (ts) {
+            if (t0 === null) t0 = ts;
+            var p = Math.min(1, (ts - t0) / dur);
+            window.scrollTo(0, startY + dist * easeOutToc(p));
+            if (p < 1) { scrollAnim = requestAnimationFrame(step); }
+            else { scrollAnim = null; window.scrollTo(0, y); }
+        };
+        scrollAnim = requestAnimationFrame(step);
+    };
     list.addEventListener('click', function (event) {
         var link = event.target.closest('a[href^="#"]');
         if (!link) return;
@@ -136,7 +166,7 @@ $showPageTitle = $titleMode === 'show'
         event.preventDefault();
         var padTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
         var y = target.getBoundingClientRect().top + window.scrollY - padTop;
-        window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        glideTo(Math.max(0, y));
         if (window.history && window.history.pushState) {
             window.history.pushState(null, '', '#' + encodeURIComponent(id));
         }

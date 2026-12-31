@@ -195,6 +195,7 @@ body.theme-minimal .site-footer {
 }
 .minimal-footer-slogan {
   margin: .3rem 0 0;
+  margin-left: .5rem;
   font-size: .78rem;
   line-height: 1.45;
   color: var(--text-muted, #8b7355);
