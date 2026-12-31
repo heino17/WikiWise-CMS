@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.3] – 2026-12-31
+
+### Added
+
+- **Fullscreen button in the lightbox** — a ⛶ button now sits left of the ‹/› arrows in the large view (gallery and loose images) and toggles native fullscreen on the dialog, like pressing F11: the view fills the whole screen, and clicking the button again, pressing Esc, or closing the view exits fullscreen again. The button hides itself automatically in browsers without the Fullscreen API (or inside frames without permission).
+
 ## [1.105.2] – 2026-12-31
 
 ### Changed

@@ -1054,6 +1054,8 @@ return [
     'gallery_start' => '自動再生を開始',
     'gallery_stop' => '自動再生を停止',
     'gallery_dots' => '画像一覧',
+    'gallery_fullscreen' => '全画面',
+    'gallery_fullscreen_exit' => '全画面を終了',
     'note_title' => '囲みブロック',
     'note_info' => 'メモ',
     'note_tip' => 'ヒント',

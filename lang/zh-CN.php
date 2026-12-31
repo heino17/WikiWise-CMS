@@ -1054,6 +1054,8 @@ return [
     'gallery_start' => '开始自动轮播',
     'gallery_stop' => '停止自动轮播',
     'gallery_dots' => '图片切换',
+    'gallery_fullscreen' => '全屏',
+    'gallery_fullscreen_exit' => '退出全屏',
     'note_title' => '提示框',
     'note_info' => '提示',
     'note_tip' => '技巧',

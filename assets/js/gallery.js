@@ -31,7 +31,9 @@
         counter: '{current} von {total}',
         start: 'Automatik starten',
         stop: 'Automatik anhalten',
-        dots: 'Bilder'
+        dots: 'Bilder',
+        fullscreen: 'Vollbild',
+        fullscreen_exit: 'Vollbild verlassen'
     };
 
     function t(key) {
@@ -64,6 +66,7 @@
             '<div class="ww-lightbox-bar">' +
             '<span class="ww-lightbox-count" data-lb-count></span>' +
             '<span class="ww-lightbox-nav">' +
+            '<button type="button" class="ww-lightbox-btn" data-lb-fullscreen aria-label="' + t('fullscreen') + '" title="' + t('fullscreen') + '">⛶</button>' +
             '<button type="button" class="ww-lightbox-btn" data-lb-prev aria-label="' + t('prev') + '">‹</button>' +
             '<button type="button" class="ww-lightbox-btn" data-lb-next aria-label="' + t('next') + '">›</button>' +
             '<button type="button" class="ww-lightbox-btn" data-lb-close aria-label="' + t('close') + '">×</button>' +
@@ -78,6 +81,7 @@
         var counter = dialog.querySelector('[data-lb-count]');
         var prev = dialog.querySelector('[data-lb-prev]');
         var next = dialog.querySelector('[data-lb-next]');
+        var fullscreenBtn = dialog.querySelector('[data-lb-fullscreen]');
         var state = { items: [], index: 0, opener: null };
 
         // Nachbarbild vorladen, damit ein Wisch nicht auf das Netz warten muss.
@@ -144,10 +148,52 @@
             }
         });
 
+        // Vollbild wie F11: Natives Fullscreen auf dem Dialog (das Bild
+        // fuellt dann den Bildschirm). Erneuter Klick, Esc oder das
+        // Schliessen der Ansicht beendet es wieder. Browser ohne die API
+        // (oder in einem iframe ohne Erlaubnis) bekommen den Knopf gar
+        // nicht zu sehen.
+        function syncFullscreenBtn() {
+            if (!fullscreenBtn) return;
+            var active = !!document.fullscreenElement;
+            fullscreenBtn.textContent = active ? '⛶' : '⛶';
+            fullscreenBtn.setAttribute('aria-label', active ? t('fullscreen_exit') : t('fullscreen'));
+            fullscreenBtn.title = active ? t('fullscreen_exit') : t('fullscreen');
+            fullscreenBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+        function toggleFullscreen() {
+            try {
+                if (document.fullscreenElement) {
+                    var p = document.exitFullscreen();
+                    if (p && p.catch) p.catch(function () {});
+                } else if (dialog.requestFullscreen) {
+                    // Ziel ist die innere Flaeche, nicht der <dialog> selbst:
+                    // manche Browser lehnen Fullscreen auf Dialogen ab.
+                    var fsTarget = dialog.querySelector('.ww-lightbox-inner') || dialog;
+                    var q = (fsTarget.requestFullscreen || dialog.requestFullscreen).call(fsTarget);
+                    if (q && q.catch) q.catch(function () {});
+                }
+            } catch (error) {
+                // Still: manche Browser verweigern Vollbild ohne Geste.
+            }
+        }
+        if (fullscreenBtn) {
+            if (!(dialog.requestFullscreen || dialog.webkitRequestFullscreen || (dialog.querySelector('.ww-lightbox-inner')||{}).requestFullscreen)) {
+                fullscreenBtn.hidden = true;
+            }
+            document.addEventListener('fullscreenchange', syncFullscreenBtn);
+            document.addEventListener('webkitfullscreenchange', syncFullscreenBtn);
+            syncFullscreenBtn();
+        }
+
         dialog.addEventListener('click', function (event) {
             // Direkt nach einem Wisch nicht als Klick auf den Hintergrund
             // deuten – sonst schliesst die Ansicht beim Loslassen.
             if (Date.now() - dragEndedAt < 350) {
+                return;
+            }
+            if (event.target.closest('[data-lb-fullscreen]')) {
+                toggleFullscreen();
                 return;
             }
             if (event.target.closest('[data-lb-prev]')) {
@@ -383,6 +429,11 @@
         });
 
         dialog.addEventListener('close', function () {
+            // Ansicht zu: Vollbild sicher mit beenden, damit nichts
+            // Schwarzes uebrig bleibt.
+            if (document.fullscreenElement) {
+                try { var pf = document.exitFullscreen(); if (pf && pf.catch) pf.catch(function () {}); } catch (error) {}
+            }
             if (closeTimer) { window.clearTimeout(closeTimer); closeTimer = null; }
             dialog.classList.remove('is-closing');
             image.removeAttribute('src');

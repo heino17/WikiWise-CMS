@@ -748,6 +748,17 @@ body.dark-mode .ww-gallery {
     overflow: hidden;
 }
 .ww-lightbox::backdrop { background: rgba(0, 0, 0, .82); }
+/* Vollbild (⛶-Knopf): Die innere Flaeche fuellt den ganzen Bildschirm;
+   der Dialog selbst waere als Fullscreen-Ziel zu klein/falsch platziert. */
+.ww-lightbox:fullscreen,
+.ww-lightbox-inner:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    background: #141414;
+}
 /* Weiches Oeffnen/Schliessen: Der Dialog blendet mit dem Hintergrund
    ein bzw. aus. Die Klassen setzt gallery.js (is-opening/is-closing);
    bei reduzierter Bewegung bleibt alles sofort, wie frueher. */

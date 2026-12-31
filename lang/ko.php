@@ -1054,6 +1054,8 @@ return [
     'gallery_start' => '자동 재생 시작',
     'gallery_stop' => '자동 재생 정지',
     'gallery_dots' => '이미지 선택',
+    'gallery_fullscreen' => '전체 화면',
+    'gallery_fullscreen_exit' => '전체 화면 종료',
     'note_title' => '강조 상자',
     'note_info' => '안내',
     'note_tip' => '팁',

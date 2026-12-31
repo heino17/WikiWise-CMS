@@ -172,7 +172,7 @@ function gallery_extension_for(int $type): string
  */
 function gallery_i18n_json(): string
 {
-    $keys = ['title', 'open', 'prev', 'next', 'close', 'counter', 'start', 'stop', 'dots'];
+    $keys = ['title', 'open', 'prev', 'next', 'close', 'counter', 'start', 'stop', 'dots', 'fullscreen', 'fullscreen_exit'];
     $data = [];
     foreach ($keys as $key) {
         $data[$key] = t('gallery_' . $key);
