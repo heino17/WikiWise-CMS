@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.5] – 2026-12-31
+
+### Changed
+
+- **English is the automatic fallback step** — when no fallback language is chosen in Settings → Languages (“Default language”), an enabled English now comes before the default language in the fallback chain instead of going straight to the default (e.g. a Russian visitor on a German-default site with no Russian translation now sees the English page first, with the notice naming American). A deliberately chosen fallback language still takes precedence, and if English is not enabled the chain is unchanged. No settings were changed on existing installs.
+
 ## [1.105.4] – 2026-12-31
 
 ### Added

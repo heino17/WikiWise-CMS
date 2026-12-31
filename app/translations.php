@@ -28,23 +28,26 @@ function translation_fallback_enabled(): bool
 
 /**
  * Ersatzsprache fuer den Sprach-Fallback: die in den Einstellungen gewaehlte
- * (`lang_fallback_lang`, leer = wie bisher nur die Standardsprache). Sie wird
- * nur akzeptiert, wenn sie aktiviert und nicht die Standardsprache ist.
+ * (`lang_fallback_lang`). Ist dort nichts gewaehlt (leer), greift automatisch
+ * Englisch, sofern es aktiviert ist – die meisten Menschen lesen eher
+ * Englisch als die Standardsprache. Eine gewaehlte Ersatzsprache hat immer
+ * Vorrang; nur eine aktivierte, installierte Sprache wird akzeptiert.
  */
 function translation_fallback_lang(): string
 {
     $settings = function_exists('read_settings') ? read_settings() : [];
-    $lang = (string)($settings['lang_fallback_lang'] ?? '');
-    if ($lang === '') {
-        return '';
-    }
     $available = function_exists('available_langs') ? available_langs() : [];
-    return in_array($lang, $available, true) ? $lang : '';
+    $lang = (string)($settings['lang_fallback_lang'] ?? '');
+    if ($lang !== '' && in_array($lang, $available, true)) {
+        return $lang;
+    }
+    return in_array('en', $available, true) ? 'en' : '';
 }
 
 /**
- * Fallback-Kette fuer eine Zielsprache: zuerst die Ersatzsprache, dann die
- * Standardsprache. Zielsprache und Unbekannte fliegen heraus.
+ * Fallback-Kette fuer eine Zielsprache: zuerst die Ersatzsprache (gewaehlt
+ * oder automatisch Englisch), dann die Standardsprache. Zielsprache und
+ * Unbekannte fliegen heraus.
  */
 function translation_fallback_chain(string $targetLang): array
 {
