@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.104.78] – 2026-12-31
+
+### Changed
+
+- **Dropzone fills the available width** — in the compact header of both Files tabs the dropzone (<code>.files-dropzone-compact</code> inside <code>.files-top-upload</code>) now stretches across the whole remaining space (desktop and phone, root folder and subfolders alike); the empty upload-status line no longer reserves width.
+
 ## [1.104.77] – 2026-12-31
 
 ### Fixed
