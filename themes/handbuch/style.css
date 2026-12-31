@@ -1,3 +1,12 @@
+html:has(body.theme-handbuch) {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.theme-handbuch) {
+    scroll-behavior: auto;
+  }
+}
+
 /* WikiWise Theme: Handbuch / Doku-Anleitung
    Wie docs aufgebaut (Artikel links, "Auf dieser Seite"-TOC rechts), aber
    ruhiger: serifenlose Lese-Typografie, Kopfzeile mit Meta-Angaben

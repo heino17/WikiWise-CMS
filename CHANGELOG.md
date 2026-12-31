@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.13] – 2026-12-31
+
+### Changed
+
+- **Handbuch TOC glides like the docs TOC** — clicking a link in the handbuch theme's “On this page” jump list now scrolls smoothly to the heading instead of jumping, respecting the sticky-header offset and `prefers-reduced-motion` (same treatment the docs theme got in 1.105.8, plus the CSS `scroll-behavior` fallback).
+- **Calmer footer slogan in portfolio and minimal** — the footer slogan under the brand name drops from `.86rem` to `.78rem` in both themes, back to a quiet sub-line under the 1rem footer brand instead of rivaling it.
+
 ## [1.105.12] – 2026-12-31
 
 ### Changed
