@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.6] – 2027-01-02
+
+### Fixed
+
+- **Live search suggestions no longer clipped in the mobile tools panel** — on narrow windows (`max-width: 1180px`) the opened `.nav-right` panel used `overflow-x: auto`, which also clipped vertical overflow and hid the suggestion dropdown below the panel. The panel now wraps its items onto multiple lines with `overflow: visible` instead of scrolling horizontally, and on phones (`max-width: 720px`) the suggestion list opens left-aligned from the search field so it stays inside the viewport (`assets/css/site.css`).
+
 ## [1.109.5] – 2027-01-01
 
 ### Fixed

@@ -1279,17 +1279,21 @@ body.custom-palette .site-header { font-size: calc(100% * var(--header-font-scal
     position: absolute;
     top: calc(100% + .45rem);
     right: 0;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    width: max-content;
     padding: .5rem .65rem;
     border-radius: 8px;
     border: 1px solid var(--border-color, #e0d8c8);
     background: var(--bg-secondary, #fff);
     box-shadow: 0 8px 24px var(--shadow-color, rgba(0, 0, 0, .14));
     max-width: calc(100vw - 2rem);
-    overflow-x: auto;
+    overflow: visible;
   }
 }
 @media (max-width: 720px) {
+  /* Im aufgeklappten Werkzeug-Panel sitzt die Suche links; die Vorschlagsliste
+     klappt deshalb nach rechts auf, damit sie nicht links aus dem Bild ragt. */
+  .kopf-suche-liste { left: 0; right: auto; width: min(24rem, calc(100vw - 2.5rem)); }
   .brand { flex: 1 1 100%; overflow-wrap: anywhere; }
   .brand-logo { max-width: min(180px, 45vw); }
   .brand-title,
