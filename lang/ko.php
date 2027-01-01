@@ -641,6 +641,8 @@ return [
     'search_other_langs' => '다른 언어:',
     'search_other_lang_hits' => '%s(%d건)',
     'search_multiple_hint' => '일부 단어만 일치하는 결과는 아래에 표시됩니다.',
+    'search_all_results' => '모든 결과 보기',
+    'search_suggest_empty' => '결과 없음',
     'search_enabled' => '공개 사이트 검색 활성화',
     'search_enabled_hint' => '헤더에 검색창을 표시하고 /search(독일어: /suche)를 활성화합니다. 끄면 둘 다 404를 반환합니다.',
     'appearance_layout_legend' => '페이지 및 사이드바',

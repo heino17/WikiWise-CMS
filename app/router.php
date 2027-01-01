@@ -931,6 +931,37 @@ function show_search(string $slug = ''): void
     $terms = search_terms($query);
     $candidates = search_candidates($lang);
     $results = $terms !== [] ? search_pages($candidates, $lang, $terms) : [];
+    // Suchergebnisse gehoeren nicht in den Index: Sie entstehen aus einer
+    // Eingabe und sind fuer Suchmaschinen nur eine leere Seite.
+    header('X-Robots-Tag: noindex');
+    // Live-Vorschlaege im Suchfeld: dieselbe Suche, nur als JSON und auf die
+    // ersten Treffer gekuerzt. Der Ausschnitt ist wie auf der Suchseite
+    // bereits escaped und mit <mark> versehen.
+    if ((string)($_GET['format'] ?? '') === 'json') {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        $suggestions = [];
+        foreach (array_slice($results, 0, 6) as $result) {
+            $suggestionTitle = trim((string)($result['display_title'] ?? $result['title'] ?? ''));
+            if ($suggestionTitle === '') {
+                $suggestionTitle = (string)($result['title'] ?? '');
+            }
+            $suggestions[] = [
+                'title' => $suggestionTitle,
+                'url' => (string)($result['url'] ?? ''),
+                'excerpt' => (string)($result['excerpt'] ?? ''),
+            ];
+        }
+        echo json_encode([
+            'query' => $query,
+            'results' => $suggestions,
+            'total' => count($results),
+            'allUrl' => search_url($query),
+            'allLabel' => t('search_all_results'),
+            'emptyLabel' => t('search_suggest_empty'),
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        return;
+    }
     // Treffer in anderen Sprachen: Wer auf Deutsch sucht, waehrend die
     // Information nur auf Englisch steht, soll das sehen und wechseln koennen.
     $otherHits = [];
@@ -946,9 +977,6 @@ function show_search(string $slug = ''): void
             }
         }
     }
-    // Suchergebnisse gehoeren nicht in den Index: Sie entstehen aus einer
-    // Eingabe und sind fuer Suchmaschinen nur eine leere Seite.
-    header('X-Robots-Tag: noindex');
     render(theme_path('site', 'search'), [
         'settings' => $settings,
         'menus' => $menus,

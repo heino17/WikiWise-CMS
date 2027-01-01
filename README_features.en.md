@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.106.1
+- **Version:** 1.107.0
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -524,6 +524,7 @@ A “Skip to content” link is the first tab stop; details under [Accessibility
 ### Search
 - **Toggle:** Settings → Appearance → “Search in the front end” (default: off). Without the toggle there is neither a search field nor a search page.
 - **Search field in the header area:** narrow row in the toolbar on the right; submit with Enter or 🔍. On phones it sits behind the handle like the other tools.
+- **Live suggestions:** while typing (from two characters) up to six results appear below the field with their menu label and a highlighted excerpt; arrow keys select, Enter opens, Escape closes, “Show all results” leads to the search page with the total count. The suggestions are an addition only: without JavaScript (or if the request fails) the form keeps using the normal search. The data comes as JSON from the search page itself (`?format=json`), so there is no second search path.
 - **Search page:** `/suche` (German) and `/search` (English) – both paths are equivalent, the path is only cosmetic. If search is off, both return 404; if a page with the slug `suche` or `search` exists, it is shown instead. When search is on, these two slugs are reserved.
 - **What is searched:** only published pages of the current language (scheduled, withdrawn and pages under a switched-off parent are left out) – title, menu label, tags and visible text. HTML tags and class names do not count.
 - **Multiple words:** all terms must occur; results matching only one part appear further down. Case and umlauts do not matter, word parts suffice (`druck` finds “Drucker”).

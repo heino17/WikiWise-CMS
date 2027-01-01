@@ -737,6 +737,7 @@ window.WW_BASE = <?= json_encode(base_url()) ?>;
 <?= gallery_assets() ?>
 <?= cloak_assets() ?>
 <script src="<?= e(url('assets/js/search-highlight.js')) ?>"></script>
+<script src="<?= e(url('assets/js/search-suggest.js')) ?>"></script>
 <script src="<?= e(url('assets/js/to-top.js')) ?>"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.en.md`](README_features.en.md).
 > 🛡️ Das Sicherheitsmodell des CMS (inklusive der TinyMCE-Härtung) beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.106.1 · **Stand:** Dezember 2026 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.107.0 · **Stand:** Januar 2027 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 🖼️ Screenshots
 
@@ -40,7 +40,7 @@ Server ist ein Dateikopiervorgang.
 - 👋 **Willkommens-Karten:** Das mitgelieferte Plugin `welcome` zeigt Besuchern der Startseite eine Einladung zu WikiWise CMS (GitHub, ZIP-Download, Doku) und angemeldeten Admins die ersten Schritte.
 - 🖼️ **Bildnachweis:** Das mitgelieferte Plugin `bildnachweis` setzt unten im Footer einen Link „Bildnachweise“, der ein Fenster mit Urheber, Quelle, Lizenz und Änderungshinweisen öffnet – die Angaben stehen direkt im Plugin.
 - 🐦‍🔥 **Favicon:** Mitgelieferter Phönix als `favicon.ico` (16/32/48/64 px) samt Apple-Touch-Icon, zentral in allen sieben Site-Themes und im Admin eingebunden.
-- 🔎 **Volltextsuche:** Eingebaute Suche im Frontend (`/suche` bzw. `/search`), optional direkt im Header; beim Sprachwechsel bleibt der Suchbegriff erhalten. Treffer-Überschriften folgen der Menü-Beschriftung der Seite, und auf der Zielseite sind die Suchbegriffe im Artikeltext farbig markiert (erster Treffer wird angesprungen).
+- 🔎 **Volltextsuche:** Eingebaute Suche im Frontend (`/suche` bzw. `/search`), optional direkt im Header; beim Sprachwechsel bleibt der Suchbegriff erhalten. Beim Tippen im Kopffeld erscheinen Live-Vorschläge. Treffer-Überschriften folgen der Menü-Beschriftung der Seite, und auf der Zielseite sind die Suchbegriffe im Artikeltext farbig markiert (erster Treffer wird angesprungen).
 - 📜 **Fluss-Ansicht & Nach-oben-Knopf:** Alle veröffentlichten Seiten einer Sprache hintereinander mit Menü-Beschriftung als Überschrift (filterbar nach Schlagwort, druckbar) und optionaler Nach-oben-Knopf mit Lesefortschrittsring.
 - ↔️ **Seiten-Pagination:** Vorherige/Nächste-Navigation zwischen Geschwistern in **allen** Themes (und auf Kontaktseiten), global in der Theme-Werkstatt schaltbar und pro Seite auf „Immer anzeigen“ oder „Ausblenden“ (nimmt die Seite aus der Seitenfolge) einstellbar; der Pager zeigt den Seitentitel.
 - 🌍 **Mehrsprachigkeit & Sprach-Fallback:** Übersetzungsverweise, Sprachumschalter, zentrale **Übersetzungs-Übersicht** (`/admin/translations`) und optionaler Sprach-Fallback mit Hinweis-Balken.

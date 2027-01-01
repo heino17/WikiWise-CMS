@@ -641,6 +641,8 @@ return [
     'search_other_langs' => '他の言語：',
     'search_other_lang_hits' => '%s（%d件）',
     'search_multiple_hint' => '一部の語句のみ一致する結果は下部に表示されます。',
+    'search_all_results' => 'すべての結果を表示',
+    'search_suggest_empty' => '該当する結果はありません',
     'search_enabled' => '公開サイトで検索を有効にする',
     'search_enabled_hint' => 'ヘッダーに検索欄を表示し、/search（ドイツ語：/suche）を有効にします。オフにすると両方404になります。',
     'appearance_layout_legend' => 'ページとサイドバー',

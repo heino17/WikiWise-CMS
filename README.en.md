@@ -9,7 +9,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
 > 🛡️ The CMS security model (including the TinyMCE hardening) is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.106.1 · **Updated:** December 2026 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.107.0 · **Updated:** January 2027 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 🖼️ Screenshots
 
@@ -38,7 +38,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 - 👋 **Welcome cards:** The bundled `welcome` plugin shows visitors to the home page an invitation to WikiWise CMS (GitHub, ZIP download, docs) and logged-in admins the first steps.
 - 🖼️ **Image credits:** The bundled `bildnachweis` plugin adds an “Image credits” link at the bottom of the footer that opens a dialog with author, source, licence and change notes – the entries live directly in the plugin.
 - 🐦‍🔥 **Favicon:** Bundled phoenix as `favicon.ico` (16/32/48/64 px) plus an Apple Touch icon, centrally included in all seven site themes and in the admin.
-- 🔎 **Full-text search:** built-in search in the front end (`/suche` or `/search`), optionally right in the header; the search term is kept when switching languages. Result headings follow the page's menu label, and on the target page the search terms are highlighted in the article text (first match is scrolled into view).
+- 🔎 **Full-text search:** built-in search in the front end (`/suche` or `/search`), optionally right in the header; the search term is kept when switching languages. Typing in the header field shows live suggestions. Result headings follow the page's menu label, and on the target page the search terms are highlighted in the article text (first match is scrolled into view).
 - 📜 **River view & back-to-top button:** all published pages of a language one after another with the menu label as heading (filterable by tag, printable) and an optional back-to-top button with a reading progress ring.
 - ↔️ **Page pagination:** previous/next navigation between siblings in **all** themes (and on contact pages), switchable globally in the Theme Workshop and per page to “Always show” or “Hide” (which removes the page from the sequence); the pager shows the page title.
 - 🌍 **Multilingual support & language fallback:** translation links, language switcher, central **translation overview** (`/admin/translations`) and an optional language fallback with a notice bar.

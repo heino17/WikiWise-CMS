@@ -641,6 +641,8 @@ return [
     'search_other_langs' => '其他语言：',
     'search_other_lang_hits' => '%s（%d 条）',
     'search_multiple_hint' => '仅匹配部分关键词的结果显示在下方。',
+    'search_all_results' => '显示所有结果',
+    'search_suggest_empty' => '没有结果',
     'search_enabled' => '启用前台搜索',
     'search_enabled_hint' => '在页眉显示搜索框并启用 /search（德语为 /suche）。关闭后两者均返回 404。',
     'appearance_layout_legend' => '页面与侧边栏',

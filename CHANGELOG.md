@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.107.0] – 2027-01-01
+
+### Added
+
+- **Live search suggestions in the header** — typing in the header search field (`form.kopf-suche`) now shows up to six matching pages in a dropdown below the field, fetched as JSON from the search page (`?format=json`) with a 180 ms debounce. Each suggestion shows the menu label and a highlighted excerpt; arrow keys select, Enter opens, Escape closes, and “Show all results” leads to the search page with the total count. Works in all seven themes without changing the form: without JavaScript (or if the request fails) it stays a normal GET search. New script `assets/js/search-suggest.js`, styles in `assets/css/site.css`, two new labels in all eight language files.
+
 ### Documentation
 
 - **Pagination documented in all four READMEs** — `README.md`, `README.en.md`, `README_features.md` and `README_features.en.md` now cover the global `pager_enabled` switch in the Theme Workshop, the per-page `show_pager` select, and pager availability in all seven themes and on contact pages. Outdated theme-table claims (pager only in `minimal`/`tagebuch`, “no pager” in `editorial`, pager showing the menu label) were corrected.

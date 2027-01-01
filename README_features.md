@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.106.1
+- **Version:** 1.107.0
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -524,6 +524,7 @@ Ein „Zum Inhalt springen“-Link ist der erste Tab-Stopp; Details unter [Barri
 ### Suche
 - **Schalter:** Einstellungen → Darstellung → „Suche im Frontend“ (Standard: aus). Ohne Schalter gibt es weder Suchfeld noch Suchseite.
 - **Suchfeld im Kopfbereich:** schmale Zeile in der Werkzeugleiste rechts; Absenden mit Enter oder 🔍. Auf dem Phone liegt es wie die übrigen Werkzeuge hinter dem Griff.
+- **Live-Vorschläge:** Beim Tippen (ab zwei Zeichen) erscheinen unter dem Feld bis zu sechs Treffer mit Menübeschriftung und hervorgehobenem Ausschnitt; Pfeiltasten wählen, Enter öffnet, Escape schließt, „Alle Treffer anzeigen“ führt mit der Gesamtzahl zur Suchseite. Die Vorschläge sind nur eine Zugabe: Ohne JavaScript (oder wenn die Abfrage scheitert) bleibt das Formular bei der normalen Suche. Die Daten kommen als JSON von der Suchseite selbst (`?format=json`), es gibt also keinen zweiten Suchweg.
 - **Suchseite:** `/suche` (deutsch) und `/search` (englisch) – beide Pfade sind gleichwertig, der Pfad ist nur Kosmetik. Ist die Suche aus, antworten beide mit 404; existiert eine Seite mit dem Slug `suche` bzw. `search`, wird sie stattdessen angezeigt. Bei eingeschalteter Suche sind diese beiden Slugs reserviert.
 - **Was durchsucht wird:** nur veröffentlichte Seiten der aktuellen Sprache (geplante, zurückgestellte und solche unter einem abgeschalteten Elternteil bleiben außen vor) – Titel, Menübeschriftung, Schlagworte und sichtbarer Text. HTML-Tags und Klassennamen zählen nicht mit.
 - **Mehrere Wörter:** alle Begriffe müssen vorkommen; Treffer mit nur einem Teil stehen weiter unten. Groß-/Kleinschreibung und Umlaute sind egal, Wortteile genügen (`druck` findet „Drucker“).
