@@ -7,6 +7,14 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.106.1] – 2027-01-01
+
+### Changed
+
+- **Pagination select moved next to the page theme** — in `/admin/pages/new` and `/admin/pages/edit`, “Pagination” now shares the form row with “Page theme”, so both selects sit side by side on wide screens.
+- **Contact pages have a pager too** — the shared contact template (`themes/default/site/contact.php`, used by all themes) renders the same previous/next navigation after the form and respects `show_pager` and the global `pager_enabled` switch.
+
+
 ## [1.106.0] – 2027-01-01
 
 ### Added
