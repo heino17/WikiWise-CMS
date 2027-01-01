@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.5] – 2027-01-01
+
+### Fixed
+
+- **Header font size and letter spacing values match the shadow card** — the `<output>` values (90 %, 0.04em) were unstyled browser defaults, oversized and wrapping inside the narrow card. They now use the same small muted tabular style as the shadow outputs, and the range inputs fill the remaining width (`assets/css/admin.css`).
+
 ## [1.109.4] – 2027-01-01
 
 ### Changed
