@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.107.2] – 2027-01-01
+
+### Changed
+
+- **Sidebar menu indentation further reduced** — one more notch finer: 9 px per level (was 11 px) from the 8 px base, in the sidebar and the admin page tree (`assets/css/site.css`, `assets/css/tree.css`).
+
 ## [1.107.1] – 2027-01-01
 
 ### Changed

@@ -3,7 +3,7 @@
 This file describes the **actual feature set** and **usage** of the CMS as implemented in the code. It complements `README.en.md` (overview/installation) and `SECURITY.md` (security model).
 
 - **Updated:** December 2026
-- **Version:** 1.107.1
+- **Version:** 1.107.2
 - **System:** file-based PHP CMS without a database
 - **All data** lives in `data/` (JSON + uploads). A folder copy is a complete backup.
 
@@ -551,7 +551,7 @@ A “Skip to content” link is the first tab stop; details under [Accessibility
 - Expand/collapse via the burger button; state is stored **separately for desktop and phone** – also for signed-in admins with the page tree (default there: open until collapsed).
 - On phones it opens as a drawer with a background overlay; Escape or clicking the background closes it; a navigation click also closes it.
 - The active page and its path are expanded automatically.
-- Indentation is 11 px per level (8 px base), so even deep menus keep their room in the narrow sidebar; the admin page tree uses the same spacing.
+- Indentation is 9 px per level (8 px base), so even deep menus keep their room in the narrow sidebar; the admin page tree uses the same spacing.
 
 ### Content
 - Page title (depending on setting/page option), tags as links into the river, content.

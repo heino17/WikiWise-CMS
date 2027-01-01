@@ -3,7 +3,7 @@
 Diese Datei beschreibt den **tatsächlichen Funktionsumfang** und die **Bedienung** des CMS, wie er im Code umgesetzt ist. Sie ergänzt `README.md` (Überblick/Installation) und `SECURITY.md` (Sicherheitsmodell). Die englische Fassung steht in [`README_features.en.md`](README_features.en.md) (Überblick: [`README.en.md`](README.en.md)).
 
 - **Stand:** Dezember 2026
-- **Version:** 1.107.1
+- **Version:** 1.107.2
 - **System:** dateibasiertes PHP-CMS ohne Datenbank
 - **Alle Daten** liegen in `data/` (JSON + Uploads). Eine Ordnerkopie ist ein vollständiges Backup.
 
@@ -551,7 +551,7 @@ Ein „Zum Inhalt springen“-Link ist der erste Tab-Stopp; Details unter [Barri
 - Ein-/Ausklappen über den Burger-Button; Zustand wird **getrennt für Desktop und Phone** gespeichert – auch für angemeldete Admins mit Seitenbaum (Standard dort: offen, bis man zuklappt).
 - Auf dem Phone öffnet sie als Drawer mit Hintergrund-Overlay; Escape oder Klick auf den Hintergrund schließt sie; ein Navigationsklick schließt sie ebenfalls.
 - Die aktive Seite und ihr Pfad werden automatisch aufgeklappt.
-- Die Einrückung nimmt 11 px je Ebene (8 px Grundabstand), damit auch tiefe Menüs in der schmalen Leiste Platz behalten; der Admin-Seitenbaum nutzt dieselbe Staffelung.
+- Die Einrückung nimmt 9 px je Ebene (8 px Grundabstand), damit auch tiefe Menüs in der schmalen Leiste Platz behalten; der Admin-Seitenbaum nutzt dieselbe Staffelung.
 
 ### Inhalt
 - Seitentitel (je nach Einstellung/Seitenoption), Tags als Links in den Fluss, Inhalt.
