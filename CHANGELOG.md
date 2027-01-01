@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.16] – 2027-01-01
+
+### Fixed
+
+- **Centered audio also in the editor preview** — the TinyMCE content CSS (`assets/css/editor.css`) now centers `<audio>` players the same way as the frontend. TinyMCE wraps audio in a narrow inline-block preview span, so the wrapper itself becomes a full-width block that centers the player; the editor now shows what the page will look like instead of leaving the player at the left edge.
+
 ## [1.105.15] – 2027-01-01
 
 ### Fixed
