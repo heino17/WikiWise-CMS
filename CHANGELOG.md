@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.7] – 2027-01-02
+
+### Changed
+
+- **Tools panel frame also on wide screens** — `.nav-right` now has the same bordered, rounded frame with matching padding and secondary background above 1180 px as the floating panel on narrow screens; below 1180 px the panel sits slightly further below the menu (`top: calc(100% + .75rem)`) (`assets/css/site.css`).
+
 ## [1.109.6] – 2027-01-02
 
 ### Fixed
