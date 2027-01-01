@@ -2774,6 +2774,21 @@ function handle_admin_settings_save(): void
         if (header_letter_spacing_css($spacingVal) !== '') {
             $out['header_letter_spacing'] = max(-5, min(30, $spacingVal));
         }
+        // Header-Schatten: Deckkraft 0 bedeutet aus; sonst alle Werte speichern.
+        $shadowOpacity = max(0, min(100, (int)($posted['header_shadow_opacity'] ?? 0)));
+        if ($shadowOpacity > 0) {
+            $shadowColor = strtolower(trim((string)($posted['header_shadow_color'] ?? '#000000')));
+            if (!preg_match('/^#[0-9a-f]{6}$/', $shadowColor)) {
+                $shadowColor = '#000000';
+            }
+            $out['header_shadow_color'] = $shadowColor;
+            $out['header_shadow_blur'] = max(0, min(80, (int)($posted['header_shadow_blur'] ?? 16)));
+            $out['header_shadow_spread'] = max(-40, min(80, (int)($posted['header_shadow_spread'] ?? 0)));
+            $out['header_shadow_opacity'] = $shadowOpacity;
+            if (!empty($posted['header_shadow_inset'])) {
+                $out['header_shadow_inset'] = '1';
+            }
+        }
         $settings[$group] = $out;
     }
     $settings['bg_light'] = trim((string)($_POST['bg_light'] ?? $current['bg_light'] ?? ''));

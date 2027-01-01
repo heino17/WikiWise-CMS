@@ -19,6 +19,20 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             $customForJs[$mode][$key] = $value;
         }
     }
+    $shadowOpacity = max(0, min(100, (int)($settings[$group]['header_shadow_opacity'] ?? 0)));
+    if ($shadowOpacity > 0) {
+        $shadowColor = strtolower(trim((string)($settings[$group]['header_shadow_color'] ?? '#000000')));
+        if (!preg_match('/^#[0-9a-f]{6}$/', $shadowColor)) {
+            $shadowColor = '#000000';
+        }
+        $customForJs[$mode]['header_shadow_color'] = $shadowColor;
+        $customForJs[$mode]['header_shadow_blur'] = max(0, min(80, (int)($settings[$group]['header_shadow_blur'] ?? 16)));
+        $customForJs[$mode]['header_shadow_spread'] = max(-40, min(80, (int)($settings[$group]['header_shadow_spread'] ?? 0)));
+        $customForJs[$mode]['header_shadow_opacity'] = $shadowOpacity;
+        if (!empty($settings[$group]['header_shadow_inset'])) {
+            $customForJs[$mode]['header_shadow_inset'] = '1';
+        }
+    }
     $fontVal = strtolower(trim((string)($settings[$group]['header_font_family'] ?? '')));
     if (header_font_family_css($fontVal) !== '') {
         $customForJs[$mode]['header_font_family'] = $fontVal;
@@ -403,6 +417,47 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                             <h4 class="custom-color-group-title"><?= e($groupMeta['label']) ?></h4>
                             <div class="custom-color-grid">
                                 <?php foreach ($groupMeta['keys'] as $key): ?>
+                                    <?php if ($key === 'header_nav_bg'): ?>
+                                    <?php
+                                    $shadowColor = strtolower(trim((string)($settings[$group]['header_shadow_color'] ?? '')));
+                                    if (!preg_match('/^#[0-9a-f]{6}$/', $shadowColor)) { $shadowColor = '#000000'; }
+                                    $shadowBlur = max(0, min(80, (int)($settings[$group]['header_shadow_blur'] ?? 16)));
+                                    $shadowSpread = max(-40, min(80, (int)($settings[$group]['header_shadow_spread'] ?? 0)));
+                                    $shadowOpacity = max(0, min(100, (int)($settings[$group]['header_shadow_opacity'] ?? 0)));
+                                    $shadowInset = !empty($settings[$group]['header_shadow_inset']);
+                                    $shadowActive = $shadowOpacity > 0;
+                                    ?>
+                                    <div class="custom-color-item custom-shadow-item<?= $shadowActive ? ' is-override' : ' is-inherited' ?>" data-shadow-item data-shadow-mode="<?= e($group) ?>">
+                                        <div class="custom-color-header">
+                                            <span class="custom-color-name"><?= e(t('custom_header_shadow')) ?></span>
+                                            <button type="button" class="custom-color-reset" data-shadow-reset="<?= e($group) ?>" title="<?= e(t('custom_color_reset_one')) ?>" aria-label="<?= e(t('custom_color_reset_one') . ' – ' . t('custom_header_shadow')) ?>"<?= $shadowActive ? '' : ' hidden' ?>>↺</button>
+                                        </div>
+                                        <p class="custom-shadow-hint"><?= e(t('custom_header_shadow_hint')) ?></p>
+                                        <div class="custom-color-controls">
+                                            <input type="color" id="cs_<?= e($group) ?>_color" name="<?= e($group) ?>[header_shadow_color]" value="<?= e($shadowColor) ?>" data-shadow-color-group="<?= e($group) ?>">
+                                            <input type="text" class="custom-color-hex" value="<?= e($shadowColor) ?>" placeholder="#rrggbb" maxlength="7" spellcheck="false" autocomplete="off" aria-label="<?= e(t('custom_header_shadow') . ' – ' . t('custom_shadow_color')) ?>" data-shadow-hex-group="<?= e($group) ?>">
+                                        </div>
+                                        <div class="custom-shadow-row">
+                                            <label for="cs_<?= e($group) ?>_blur"><?= e(t('custom_shadow_blur')) ?></label>
+                                            <input type="range" id="cs_<?= e($group) ?>_blur" name="<?= e($group) ?>[header_shadow_blur]" min="0" max="80" step="1" value="<?= $shadowBlur ?>" data-shadow-range-group="<?= e($group) ?>" data-shadow-range-key="header_shadow_blur">
+                                            <output data-shadow-output="<?= e($group) ?>:header_shadow_blur"><?= $shadowBlur ?> px</output>
+                                        </div>
+                                        <div class="custom-shadow-row">
+                                            <label for="cs_<?= e($group) ?>_spread"><?= e(t('custom_shadow_spread')) ?></label>
+                                            <input type="range" id="cs_<?= e($group) ?>_spread" name="<?= e($group) ?>[header_shadow_spread]" min="-40" max="80" step="1" value="<?= $shadowSpread ?>" data-shadow-range-group="<?= e($group) ?>" data-shadow-range-key="header_shadow_spread">
+                                            <output data-shadow-output="<?= e($group) ?>:header_shadow_spread"><?= $shadowSpread ?> px</output>
+                                        </div>
+                                        <div class="custom-shadow-row">
+                                            <label for="cs_<?= e($group) ?>_opacity"><?= e(t('custom_shadow_opacity')) ?></label>
+                                            <input type="range" id="cs_<?= e($group) ?>_opacity" name="<?= e($group) ?>[header_shadow_opacity]" min="0" max="100" step="1" value="<?= $shadowOpacity ?>" data-shadow-range-group="<?= e($group) ?>" data-shadow-range-key="header_shadow_opacity">
+                                            <output data-shadow-output="<?= e($group) ?>:header_shadow_opacity"><?= $shadowOpacity ?> %</output>
+                                        </div>
+                                        <label class="custom-shadow-inset">
+                                            <input type="checkbox" name="<?= e($group) ?>[header_shadow_inset]" value="1" <?= $shadowInset ? 'checked' : '' ?> data-shadow-inset-group="<?= e($group) ?>">
+                                            <span><?= e(t('custom_shadow_inset')) ?></span>
+                                        </label>
+                                    </div>
+                                    <?php endif; ?>
                                     <?php if (!isset($allColorKeys[$key])) continue; ?>
                                     <?php $name = $allColorKeys[$key]; ?>
                                     <?php $value = custom_color_value($settings, $group, $key); ?>
@@ -1451,6 +1506,11 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
         var headerFontSelects = Array.prototype.slice.call(document.querySelectorAll('select[data-header-font-group]'));
         var headerSizeInputs = Array.prototype.slice.call(document.querySelectorAll('input[data-header-font-size-group]'));
         var headerSpacingInputs = Array.prototype.slice.call(document.querySelectorAll('input[data-header-letter-spacing-group]'));
+        var shadowColorInputs = Array.prototype.slice.call(document.querySelectorAll('input[data-shadow-color-group]'));
+        var shadowHexInputs = Array.prototype.slice.call(document.querySelectorAll('input[data-shadow-hex-group]'));
+        var shadowRangeInputs = Array.prototype.slice.call(document.querySelectorAll('input[data-shadow-range-group]'));
+        var shadowInsetBoxes = Array.prototype.slice.call(document.querySelectorAll('input[data-shadow-inset-group]'));
+        var shadowResetButtons = Array.prototype.slice.call(document.querySelectorAll('button[data-shadow-reset]'));
 
 
         function showIoStatus(msg, isError) {
@@ -1560,6 +1620,79 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             });
             document.body.style.removeProperty('--header-font-family');
             document.body.style.removeProperty('--header-link-faux-shadow');
+            document.body.style.removeProperty('--header-shadow');
+        }
+
+        // Header-Schatten: Werte wie im Server (Blur 16 px, Spread 0, Deckkraft 0 = aus).
+        function shadowVal(mode, key, def) {
+            var g = custom[mode] || {};
+            return (Object.prototype.hasOwnProperty.call(g, key) && g[key] !== '' && g[key] !== null) ? g[key] : def;
+        }
+
+        function shadowCss(mode) {
+            var opacity = Math.max(0, Math.min(100, parseInt(shadowVal(mode, 'header_shadow_opacity', 0), 10) || 0));
+            if (opacity <= 0) return '';
+            var color = cssHex(shadowVal(mode, 'header_shadow_color', '#000000')) || '#000000';
+            var blur = Math.max(0, Math.min(80, parseInt(shadowVal(mode, 'header_shadow_blur', 16), 10) || 0));
+            var spread = Math.max(-40, Math.min(80, parseInt(shadowVal(mode, 'header_shadow_spread', 0), 10) || 0));
+            var inset = String(shadowVal(mode, 'header_shadow_inset', '')) === '1';
+            var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/.exec(color);
+            var rgba = m ? 'rgba(' + parseInt(m[1], 16) + ', ' + parseInt(m[2], 16) + ', ' + parseInt(m[3], 16) + ', ' + (opacity / 100).toFixed(2) + ')' : color;
+            return (inset ? 'inset ' : '') + '0 0 ' + blur + 'px ' + spread + 'px ' + rgba;
+        }
+
+        function applyShadowVar(mode) {
+            if (select.value !== 'eigene' || ((mode === 'dark') !== dark)) return;
+            var css = shadowCss(mode);
+            if (css) {
+                document.body.style.setProperty('--header-shadow', css);
+            } else {
+                document.body.style.removeProperty('--header-shadow');
+            }
+        }
+
+        function syncShadowItem(mode) {
+            var item = document.querySelector('[data-shadow-item][data-shadow-mode="custom_' + mode + '"]');
+            if (!item) return;
+            var opacity = parseInt(shadowVal(mode, 'header_shadow_opacity', 0), 10) || 0;
+            item.classList.toggle('is-override', opacity > 0);
+            item.classList.toggle('is-inherited', opacity <= 0);
+            var btn = item.querySelector('[data-shadow-reset]');
+            if (btn) btn.hidden = opacity <= 0;
+        }
+
+        function updateShadowOutputs(mode) {
+            shadowRangeInputs.forEach(function (inp) {
+                if (shortMode(inp.getAttribute('data-shadow-range-group') || '') !== mode) return;
+                var key = inp.getAttribute('data-shadow-range-key') || '';
+                var out = document.querySelector('[data-shadow-output="custom_' + mode + ':' + key + '"]');
+                if (out) out.textContent = inp.value + (key === 'header_shadow_opacity' ? ' %' : ' px');
+            });
+        }
+
+        function setShadowInputs(mode) {
+            var group = 'custom_' + mode;
+            var color = cssHex(shadowVal(mode, 'header_shadow_color', '#000000')) || '#000000';
+            var blur = Math.max(0, Math.min(80, parseInt(shadowVal(mode, 'header_shadow_blur', 16), 10) || 0));
+            var spread = Math.max(-40, Math.min(80, parseInt(shadowVal(mode, 'header_shadow_spread', 0), 10) || 0));
+            var opacity = Math.max(0, Math.min(100, parseInt(shadowVal(mode, 'header_shadow_opacity', 0), 10) || 0));
+            var inset = String(shadowVal(mode, 'header_shadow_inset', '')) === '1';
+            var cInp = document.querySelector('input[data-shadow-color-group="' + group + '"]');
+            var hx = document.querySelector('input[data-shadow-hex-group="' + group + '"]');
+            if (cInp) cInp.value = color;
+            if (hx) { hx.value = color; hx.classList.remove('is-invalid'); }
+            shadowRangeInputs.forEach(function (inp) {
+                if (shortMode(inp.getAttribute('data-shadow-range-group') || '') !== mode) return;
+                var key = inp.getAttribute('data-shadow-range-key');
+                if (key === 'header_shadow_blur') inp.value = String(blur);
+                else if (key === 'header_shadow_spread') inp.value = String(spread);
+                else if (key === 'header_shadow_opacity') inp.value = String(opacity);
+            });
+            shadowInsetBoxes.forEach(function (box) {
+                if (shortMode(box.getAttribute('data-shadow-inset-group') || '') === mode) box.checked = inset;
+            });
+            updateShadowOutputs(mode);
+            syncShadowItem(mode);
         }
 
         function applyVar(key, value) {
@@ -1852,8 +1985,11 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             if (palette === 'eigene') {
                 var group = dark ? (custom.dark || {}) : (custom.light || {});
                 Object.keys(group).forEach(function (key) {
+                    if (key.indexOf('header_shadow_') === 0) return;
                     applyVar(key, group[key]);
                 });
+                var shadowCssValue = shadowCss(dark ? 'dark' : 'light');
+                if (shadowCssValue) document.body.style.setProperty('--header-shadow', shadowCssValue);
             }
             if (textureRange) {
                 var tVal = Math.max(25, Math.min(300, parseInt(textureRange.value, 10) || 100));
@@ -1960,6 +2096,8 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                     setItemOverrideState(match.mode, match.key, true, false);
                 }
             });
+            setShadowInputs('light');
+            setShadowInputs('dark');
         }
 
         if (copyButton) {
@@ -2052,6 +2190,14 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                             if (headerFontCssMap[fv]) pair[1].header_font_family = fv;
                             if (typeof src.header_font_size === 'number') { var sv = Math.max(80, Math.min(150, Math.round(src.header_font_size))); if (sv !== 100) pair[1].header_font_size = sv; }
                             if (typeof src.header_letter_spacing === 'number') { var lv = Math.max(-5, Math.min(30, Math.round(src.header_letter_spacing))); if (lv !== 0) pair[1].header_letter_spacing = lv; }
+                            var shOpacity = Math.max(0, Math.min(100, parseInt(src.header_shadow_opacity, 10) || 0));
+                            if (shOpacity > 0) {
+                                pair[1].header_shadow_color = cssHex(typeof src.header_shadow_color === 'string' ? src.header_shadow_color : '') || '#000000';
+                                pair[1].header_shadow_blur = Math.max(0, Math.min(80, parseInt(src.header_shadow_blur, 10) || 0));
+                                pair[1].header_shadow_spread = Math.max(-40, Math.min(80, parseInt(src.header_shadow_spread, 10) || 0));
+                                pair[1].header_shadow_opacity = shOpacity;
+                                if (src.header_shadow_inset === '1' || src.header_shadow_inset === 1 || src.header_shadow_inset === true) pair[1].header_shadow_inset = '1';
+                            }
                         });
                         custom = { light: nextLight, dark: nextDark };
                         fillInputs(custom);
@@ -2379,6 +2525,91 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             });
         });
 
+        // Header-Schatten: Farbe, Blur, Spread, Deckkraft, Inset sofort anzeigen.
+        function setShadowValue(mode, key, value) {
+            if (!custom[mode]) custom[mode] = {};
+            if (value === '' || value === null || value === undefined) {
+                delete custom[mode][key];
+            } else {
+                custom[mode][key] = String(value);
+            }
+        }
+
+        shadowColorInputs.forEach(function (input) {
+            input.addEventListener('input', function () {
+                var mode = shortMode(input.getAttribute('data-shadow-color-group') || '');
+                if (!mode) return;
+                var group = 'custom_' + mode;
+                var hx = document.querySelector('input[data-shadow-hex-group="' + group + '"]');
+                if (hx) { hx.value = input.value.toLowerCase(); hx.classList.remove('is-invalid'); }
+                setShadowValue(mode, 'header_shadow_color', input.value.toLowerCase());
+                syncShadowItem(mode);
+                applyShadowVar(mode);
+            });
+        });
+
+        shadowHexInputs.forEach(function (hx) {
+            hx.addEventListener('input', function () {
+                var mode = shortMode(hx.getAttribute('data-shadow-hex-group') || '');
+                if (!mode) return;
+                var raw = hx.value.trim();
+                if (raw && raw[0] !== '#') raw = '#' + raw;
+                var valid = cssHex(raw);
+                hx.classList.toggle('is-invalid', raw !== '' && !valid);
+                if (!valid) return;
+                var group = 'custom_' + mode;
+                var colorInp = document.querySelector('input[data-shadow-color-group="' + group + '"]');
+                if (colorInp) colorInp.value = valid;
+                setShadowValue(mode, 'header_shadow_color', valid);
+                syncShadowItem(mode);
+                applyShadowVar(mode);
+            });
+            hx.addEventListener('blur', function () {
+                var raw = hx.value.trim();
+                if (raw && raw[0] !== '#') raw = '#' + raw;
+                var valid = cssHex(raw);
+                if (valid) { hx.value = valid; hx.classList.remove('is-invalid'); }
+            });
+        });
+
+        shadowRangeInputs.forEach(function (range) {
+            range.addEventListener('input', function () {
+                var mode = shortMode(range.getAttribute('data-shadow-range-group') || '');
+                var key = range.getAttribute('data-shadow-range-key') || '';
+                if (!mode || !key) return;
+                setShadowValue(mode, key, parseInt(range.value, 10) || 0);
+                updateShadowOutputs(mode);
+                syncShadowItem(mode);
+                applyShadowVar(mode);
+            });
+        });
+
+        shadowInsetBoxes.forEach(function (box) {
+            box.addEventListener('change', function () {
+                var mode = shortMode(box.getAttribute('data-shadow-inset-group') || '');
+                if (!mode) return;
+                setShadowValue(mode, 'header_shadow_inset', box.checked ? '1' : '');
+                syncShadowItem(mode);
+                applyShadowVar(mode);
+            });
+        });
+
+        shadowResetButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var mode = shortMode(btn.getAttribute('data-shadow-reset') || '');
+                if (!mode) return;
+                if (custom[mode]) {
+                    ['header_shadow_color', 'header_shadow_blur', 'header_shadow_spread', 'header_shadow_opacity', 'header_shadow_inset'].forEach(function (key) {
+                        delete custom[mode][key];
+                    });
+                }
+                setShadowInputs(mode);
+                applyShadowVar(mode);
+            });
+        });
+
+        setShadowInputs('light');
+        setShadowInputs('dark');
         apply(select.value);
     })();
     </script>

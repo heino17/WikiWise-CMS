@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.108.0] – 2027-01-01
+
+### Added
+
+- **Header shadow in the custom palette** — a new “Header shadow” card in `/admin/settings#colors` (Custom palette, header group, between header background and header menu background) casts a configurable shadow under `.site-header`, separately for light and dark. Controls: colour with hex input, blur (0–80 px), spread (−40–80 px), opacity (0–100 %, 0 = off) and inset; stored per mode as `header_shadow_*`, emitted as `--header-shadow` only when opacity > 0 and applied to `.site-header` including the sticky header (`app/helpers.php`, `app/router.php`, `assets/css/site.css`). The admin card (`themes/default/admin/settings.php`, `assets/css/admin.css`) has live preview, reset (`↺`) and export/import support; seven new labels in all eight language files.
+
 ## [1.107.2] – 2027-01-01
 
 ### Changed

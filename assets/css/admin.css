@@ -3696,6 +3696,54 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     color: var(--text-muted, #8b7355);
     font-variant-numeric: tabular-nums;
 }
+/* Header-Schatten: eigene Karte in der Header-Gruppe, volle Breite. */
+.custom-colors fieldset .custom-shadow-item {
+    grid-column: 1 / -1;
+}
+.custom-colors fieldset .custom-shadow-hint {
+    margin: 0;
+    font-size: .72rem;
+    line-height: 1.35;
+    color: var(--text-muted, #8b7355);
+}
+.custom-colors fieldset .custom-shadow-row {
+    display: grid;
+    grid-template-columns: 4.6rem 1fr 3.2rem;
+    align-items: center;
+    gap: .45rem;
+    min-width: 0;
+    font-size: .76rem;
+    color: var(--text-secondary, #6b5744);
+}
+.custom-colors fieldset .custom-shadow-row input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    height: 1rem;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--accent-color, #b8860b);
+}
+.custom-colors fieldset .custom-shadow-row output {
+    text-align: right;
+    font-size: .72rem;
+    color: var(--text-muted, #8b7355);
+    font-variant-numeric: tabular-nums;
+}
+.custom-colors fieldset .custom-shadow-inset {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin: 0;
+    font-size: .76rem;
+    color: var(--text-secondary, #6b5744);
+    cursor: pointer;
+}
+.custom-colors fieldset .custom-shadow-inset input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--accent-color, #b8860b);
+}
 .settings-texture-row {
     align-items: center;
     flex-wrap: wrap;

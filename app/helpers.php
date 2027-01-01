@@ -1891,6 +1891,27 @@ function header_bg_image_css(array $settings): string
         . "</style>\n";
 }
 
+/**
+ * Header-Schatten der eigenen Farbwelt als box-shadow-Wert.
+ * Farbe + Deckkraft getrennt gespeichert (Opacity 0 = aus); Blur und Spread
+ * in px, optional inset fuer einen Schatten nach innen.
+ */
+function custom_header_shadow_css(array $settings, string $group): string
+{
+    $opacity = max(0, min(100, (int)($settings[$group]['header_shadow_opacity'] ?? 0)));
+    if ($opacity <= 0) {
+        return '';
+    }
+    $color = strtolower(trim((string)($settings[$group]['header_shadow_color'] ?? '#000000')));
+    if (!preg_match('/^#[0-9a-f]{6}$/', $color)) {
+        $color = '#000000';
+    }
+    $blur = max(0, min(80, (int)($settings[$group]['header_shadow_blur'] ?? 16)));
+    $spread = max(-40, min(80, (int)($settings[$group]['header_shadow_spread'] ?? 0)));
+    $inset = !empty($settings[$group]['header_shadow_inset']);
+    return ($inset ? 'inset ' : '') . '0 0 ' . $blur . 'px ' . $spread . 'px ' . custom_color_with_alpha($color, $opacity);
+}
+
 function palette_css_vars(array $settings, bool $dark, bool $important = false, ?string $palette = null): string
 {
     // Die aktive Welt kann per Cookie/Session von der gespeicherten abweichen.
@@ -1953,6 +1974,10 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
         $headerSpacing = header_letter_spacing_css($settings[$group]['header_letter_spacing'] ?? 0);
         if ($headerSpacing !== '') {
             $parts[] = '--header-letter-spacing: ' . $headerSpacing . $suffix;
+        }
+        $headerShadow = custom_header_shadow_css($settings, $group);
+        if ($headerShadow !== '') {
+            $parts[] = '--header-shadow: ' . $headerShadow . $suffix;
         }
     }
     return implode('; ', $parts);
