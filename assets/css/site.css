@@ -1266,6 +1266,8 @@ body.no-sidebar .site-footer { margin-left: 0; }
 .page-content video { max-width: 100%; height: auto; }
 .page-content iframe,
 .page-content audio { max-width: 100%; }
+/* Audio-Player: als Block zentrieren (margin:auto wirkt nur bei Block-Elementen). */
+.page-content audio { display: block; margin-left: auto; margin-right: auto; }
 .edit-link { font-size: .9rem; margin-top: 1rem; }
 .lang-switch { margin-bottom: 1rem; }
 .lang-switch a, .lang-switch span { margin-right: .5rem; padding: .2rem .5rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 4px; text-decoration: none; color: var(--text-secondary, #6b5744); }

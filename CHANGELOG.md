@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.15] – 2027-01-01
+
+### Fixed
+
+- **Audio players are centered in page content** — `<audio>` elements are inline by default, so `margin: auto` (as inserted by the editor) had no effect and the player stuck to the left. Audio in `.page-content` is now `display: block` with auto side margins, centering every player without any per-element inline style.
+
 ## [1.105.14] – 2026-12-31
 
 ### Changed
