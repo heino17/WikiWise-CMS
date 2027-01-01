@@ -1658,7 +1658,7 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             var opacity = Math.max(0, Math.min(100, parseInt(shadowVal(mode, 'header_shadow_opacity', 0), 10) || 0));
             if (opacity <= 0) return '';
             if (String(shadowVal(mode, 'header_shadow_inset', '')) === '1') return '';
-            return String(shadowVal(mode, 'header_shadow_bottom', '')) === '1' ? 'inset(0 0 -100vh 0)' : '';
+            return String(shadowVal(mode, 'header_shadow_bottom', '')) === '1' ? 'inset(0 0 -100vh 0 round var(--header-shadow-clip-radius, 0px) var(--header-shadow-clip-radius, 0px) 0 0)' : '';
         }
 
         function applyShadowVar(mode) {

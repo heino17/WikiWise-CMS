@@ -1926,7 +1926,9 @@ function custom_header_shadow_clip(array $settings, string $group): string
     if (empty($settings[$group]['header_shadow_bottom'])) {
         return '';
     }
-    return 'inset(0 0 -100vh 0)';
+    // Obere Ecken folgen dem Radius des Headers, damit kein Schatten-
+    // Dreieck in den abgerundeten Ecken stehen bleibt.
+    return 'inset(0 0 -100vh 0 round var(--header-shadow-clip-radius, 0px) var(--header-shadow-clip-radius, 0px) 0 0)';
 }
 
 function palette_css_vars(array $settings, bool $dark, bool $important = false, ?string $palette = null): string

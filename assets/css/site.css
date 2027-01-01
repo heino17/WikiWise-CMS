@@ -31,7 +31,7 @@ body.ww-page-fade { animation: ww-page-fade-in var(--ww-page-fade, 500ms) ease-o
    auf breiten Fenstern links und rechts Abstand. --site-width kommt aus den
    Layouts (Standard 1500px); auf schmalen Fenstern faellt der Rahmen weg. */
 .site-shell { width: 100%; max-width: var(--site-width, 1500px); margin: 0 auto; display: flex; flex-direction: column; flex: 1 0 auto; min-width: 0; border: 1px solid var(--border-color, #e0d8c8); border-radius: 12px; }
-.site-shell > .site-header { border-top-left-radius: 11px; border-top-right-radius: 11px; }
+.site-shell > .site-header { border-top-left-radius: 11px; border-top-right-radius: 11px; --header-shadow-clip-radius: 11px; }
 .site-shell > .site-footer { border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; }
 a { color: var(--link-color, var(--accent-color, #b8860b)); }
 a:hover,
@@ -1397,6 +1397,7 @@ body.no-sidebar .site-footer { margin-left: 0; }
   .site-shell { border: none; border-radius: 0; }
   .site-shell > .site-header,
   .site-shell > .site-footer { border-radius: 0; }
+  .site-shell > .site-header { --header-shadow-clip-radius: 0px; }
   .site-sidebar { left: 0;
     width: min(var(--sidebar-width, 250px), 86vw);
     max-width: 86vw;
@@ -1672,6 +1673,7 @@ body.no-sidebar .site-footer { margin-left: 0; }
   .site-shell { max-width: none; border: none; border-radius: 0; }
   .site-shell > .site-header,
   .site-shell > .site-footer { border-radius: 0; }
+  .site-shell > .site-header { --header-shadow-clip-radius: 0px; }
 }
 
 /* Kontaktformular: eigene Seite mit Formular unter dem Einleitungstext.

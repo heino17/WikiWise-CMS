@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.1] – 2027-01-01
+
+### Fixed
+
+- **No shadow “horns” at rounded header corners with “Bottom only”** — the `--header-shadow-clip` value now uses `round` with the header's top corner radius (`--header-shadow-clip-radius`, 11 px on `.site-shell > .site-header`, 0 on mobile/print) instead of a square clip rectangle, so the shadow slivers in the rounded top corners disappear while the bottom shadow stays intact (`app/helpers.php`, `assets/css/site.css`, `themes/default/admin/settings.php`).
+
 ## [1.109.0] – 2027-01-01
 
 ### Added
