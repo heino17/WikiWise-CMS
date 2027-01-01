@@ -16,13 +16,6 @@ th, td { border: 1px solid var(--border-color, #e0d8c8); padding: .4rem .6rem; }
 th { background: var(--table-header-bg, var(--bg-hover, #f0ebe0)); }
 img, video { max-width: 100%; height: auto; }
 iframe, audio { max-width: 100%; }
-/* Audio-Player auch im Editor zentriert zeigen (wie im Frontend).
-   TinyMCE wickelt den Player in eine .mce-preview-object-Huelle (inline-block,
-   nur so breit wie der Player) - auto-Raender wirken erst, wenn die Huelle
-   selbst als Block die volle Breite hat und den Player zentriert. */
-audio { display: block; margin-left: auto; margin-right: auto; }
-.mce-preview-object.mce-object-audio { display: block; width: auto; max-width: 100%; text-align: center; }
-.mce-preview-object.mce-object-audio audio { margin-left: auto; margin-right: auto; }
 
 /* Bildergalerie im Editor.
    Ohne diese Regeln steht jedes Bild in seiner Originalgroesse untereinander –

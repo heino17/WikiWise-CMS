@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.17] – 2027-01-01
+
+### Fixed
+
+- **Editor alignment no longer lost on save** — the server-side HTML sanitizer (`app/sanitize.php`) now allows the CSS `display` property (restricted to harmless layout values such as `block`, `inline-block`, `flex`, etc.). TinyMCE centers images/media via `display:block; margin-left:auto; margin-right:auto;`; because `display` was stripped, the saved image lost its block layout and the auto margins stopped working, so it snapped back to the left after saving. Inline alignment styles are now preserved.
+- **Removed forced audio centering** — dropped the hard CSS centering of `<audio>` players in page content and in the TinyMCE editor preview (`assets/css/site.css`, `assets/css/editor.css`) so audio follows the alignment chosen in the editor instead of being centered by the theme.
+
 ## [1.105.16] – 2027-01-01
 
 ### Fixed

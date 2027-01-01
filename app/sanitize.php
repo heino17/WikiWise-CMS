@@ -408,7 +408,7 @@ function sanitize_page_style(string $style): string
         'background-color', 'border', 'border-bottom', 'border-collapse',
         'border-color', 'border-left', 'border-radius', 'border-right',
         'border-style', 'border-top', 'border-width', 'box-sizing', 'caption-side',
-        'clear', 'color', 'direction', 'float', 'font-family', 'font-size',
+        'clear', 'color', 'direction', 'display', 'float', 'font-family', 'font-size',
         'font-style', 'font-weight', 'height', 'letter-spacing', 'line-height',
         'list-style-type', 'margin', 'margin-bottom', 'margin-left', 'margin-right',
         'margin-top', 'max-width', 'min-width', 'overflow-wrap', 'padding',
@@ -436,6 +436,21 @@ function sanitize_page_style(string $style): string
         $decoded = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         if (preg_match('/expression|javascript|vbscript|data:|@import|behavior|-moz-binding|url\s*\(/i', $decoded)) {
             continue;
+        }
+        // display nur mit harmlosen Layout-Werten erlauben (TinyMCE braucht
+        // z. B. "block" fuer zentrierte Bilder via margin:auto).
+        if ($property === 'display') {
+            $display = strtolower(trim($value));
+            $safeDisplay = [
+                'block', 'inline', 'inline-block', 'none', 'list-item',
+                'table', 'inline-table', 'table-row', 'table-cell',
+                'table-caption', 'table-row-group', 'table-header-group',
+                'table-footer-group', 'flex', 'inline-flex',
+            ];
+            if (!in_array($display, $safeDisplay, true)) {
+                continue;
+            }
+            $value = $display;
         }
         $declarations[] = $property . ': ' . $value;
     }
