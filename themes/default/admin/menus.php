@@ -6,13 +6,9 @@ $positions = [
     'sidebar' => t('menu_sidebar'),
     'footer' => t('menu_footer'),
 ];
+// Nur die in den Einstellungen aktivierten Sprachen anbieten - nicht
+// zusaetzlich alle Sprachen vorhandener Seiten (z. B. Demo-Inhalte).
 $treeLangs = available_langs();
-foreach ($pages as $p) {
-    $pLang = (string)($p['lang'] ?? '');
-    if ($pLang !== '' && !in_array($pLang, $treeLangs, true)) {
-        $treeLangs[] = $pLang;
-    }
-}
 ?>
 <h1><?= e(t('menus')) ?></h1>
 <p class="hint"><?= e(t('menus_hint')) ?></p>

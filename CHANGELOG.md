@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.18] – 2027-01-01
+
+### Changed
+
+- **Menu language filter lists only enabled languages** — the language dropdown in `/admin/menus` (`themes/default/admin/menus.php`) now uses `available_langs()` directly instead of adding every language found on existing pages. Pages in deactivated languages remain visible under “All” but can no longer be selected as a separate filter option.
+
 ## [1.105.17] – 2027-01-01
 
 ### Fixed
