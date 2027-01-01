@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.3] – 2027-01-01
+
+### Changed
+
+- **Header shadow card moved into the header font group** — the shadow card now sits in the `header-font` group as a third card beside the font and size/letter-spacing cards (three cards side by side on desktop, previously a full-width card between header background and header menu background); the full-width grid rule was removed (`themes/default/admin/settings.php`, `assets/css/admin.css`).
+
 ## [1.109.2] – 2027-01-01
 
 ### Fixed

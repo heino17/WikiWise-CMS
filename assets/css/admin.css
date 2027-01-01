@@ -3696,10 +3696,7 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     color: var(--text-muted, #8b7355);
     font-variant-numeric: tabular-nums;
 }
-/* Header-Schatten: eigene Karte in der Header-Gruppe, volle Breite. */
-.custom-colors fieldset .custom-shadow-item {
-    grid-column: 1 / -1;
-}
+/* Header-Schatten: eigene Karte in der Header-Schrift-Gruppe. */
 .custom-colors fieldset .custom-shadow-hint {
     margin: 0;
     font-size: .72rem;

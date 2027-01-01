@@ -419,54 +419,6 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                             <h4 class="custom-color-group-title"><?= e($groupMeta['label']) ?></h4>
                             <div class="custom-color-grid">
                                 <?php foreach ($groupMeta['keys'] as $key): ?>
-                                    <?php if ($key === 'header_nav_bg'): ?>
-                                    <?php
-                                    $shadowColor = strtolower(trim((string)($settings[$group]['header_shadow_color'] ?? '')));
-                                    if (!preg_match('/^#[0-9a-f]{6}$/', $shadowColor)) { $shadowColor = '#000000'; }
-                                    $shadowBlur = max(0, min(80, (int)($settings[$group]['header_shadow_blur'] ?? 16)));
-                                    $shadowSpread = max(-40, min(80, (int)($settings[$group]['header_shadow_spread'] ?? 0)));
-                                    $shadowOpacity = max(0, min(100, (int)($settings[$group]['header_shadow_opacity'] ?? 0)));
-                                    $shadowInset = !empty($settings[$group]['header_shadow_inset']);
-                                    $shadowBottom = !$shadowInset && !empty($settings[$group]['header_shadow_bottom']);
-                                    $shadowActive = $shadowOpacity > 0;
-                                    ?>
-                                    <div class="custom-color-item custom-shadow-item<?= $shadowActive ? ' is-override' : ' is-inherited' ?>" data-shadow-item data-shadow-mode="<?= e($group) ?>">
-                                        <div class="custom-color-header">
-                                            <span class="custom-color-name"><?= e(t('custom_header_shadow')) ?></span>
-                                            <button type="button" class="custom-color-reset" data-shadow-reset="<?= e($group) ?>" title="<?= e(t('custom_color_reset_one')) ?>" aria-label="<?= e(t('custom_color_reset_one') . ' – ' . t('custom_header_shadow')) ?>"<?= $shadowActive ? '' : ' hidden' ?>>↺</button>
-                                        </div>
-                                        <p class="custom-shadow-hint"><?= e(t('custom_header_shadow_hint')) ?></p>
-                                        <div class="custom-color-controls">
-                                            <input type="color" id="cs_<?= e($group) ?>_color" name="<?= e($group) ?>[header_shadow_color]" value="<?= e($shadowColor) ?>" data-shadow-color-group="<?= e($group) ?>">
-                                            <input type="text" class="custom-color-hex" value="<?= e($shadowColor) ?>" placeholder="#rrggbb" maxlength="7" spellcheck="false" autocomplete="off" aria-label="<?= e(t('custom_header_shadow') . ' – ' . t('custom_shadow_color')) ?>" data-shadow-hex-group="<?= e($group) ?>">
-                                        </div>
-                                        <div class="custom-shadow-row">
-                                            <label for="cs_<?= e($group) ?>_blur"><?= e(t('custom_shadow_blur')) ?></label>
-                                            <input type="range" id="cs_<?= e($group) ?>_blur" name="<?= e($group) ?>[header_shadow_blur]" min="0" max="80" step="1" value="<?= $shadowBlur ?>" data-shadow-range-group="<?= e($group) ?>" data-shadow-range-key="header_shadow_blur">
-                                            <output data-shadow-output="<?= e($group) ?>:header_shadow_blur"><?= $shadowBlur ?> px</output>
-                                        </div>
-                                        <div class="custom-shadow-row">
-                                            <label for="cs_<?= e($group) ?>_spread"><?= e(t('custom_shadow_spread')) ?></label>
-                                            <input type="range" id="cs_<?= e($group) ?>_spread" name="<?= e($group) ?>[header_shadow_spread]" min="-40" max="80" step="1" value="<?= $shadowSpread ?>" data-shadow-range-group="<?= e($group) ?>" data-shadow-range-key="header_shadow_spread">
-                                            <output data-shadow-output="<?= e($group) ?>:header_shadow_spread"><?= $shadowSpread ?> px</output>
-                                        </div>
-                                        <div class="custom-shadow-row">
-                                            <label for="cs_<?= e($group) ?>_opacity"><?= e(t('custom_shadow_opacity')) ?></label>
-                                            <input type="range" id="cs_<?= e($group) ?>_opacity" name="<?= e($group) ?>[header_shadow_opacity]" min="0" max="100" step="1" value="<?= $shadowOpacity ?>" data-shadow-range-group="<?= e($group) ?>" data-shadow-range-key="header_shadow_opacity">
-                                            <output data-shadow-output="<?= e($group) ?>:header_shadow_opacity"><?= $shadowOpacity ?> %</output>
-                                        </div>
-                                        <div class="custom-shadow-flags">
-                                            <label class="custom-shadow-inset">
-                                                <input type="checkbox" name="<?= e($group) ?>[header_shadow_inset]" value="1" <?= $shadowInset ? 'checked' : '' ?> data-shadow-inset-group="<?= e($group) ?>">
-                                                <span><?= e(t('custom_shadow_inset')) ?></span>
-                                            </label>
-                                            <label class="custom-shadow-inset">
-                                                <input type="checkbox" name="<?= e($group) ?>[header_shadow_bottom]" value="1" <?= $shadowBottom ? 'checked' : '' ?> <?= $shadowInset ? 'disabled' : '' ?> data-shadow-bottom-group="<?= e($group) ?>">
-                                                <span><?= e(t('custom_shadow_bottom')) ?></span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <?php endif; ?>
                                     <?php if (!isset($allColorKeys[$key])) continue; ?>
                                     <?php $name = $allColorKeys[$key]; ?>
                                     <?php $value = custom_color_value($settings, $group, $key); ?>
@@ -549,6 +501,52 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
                                 <div class="custom-color-controls">
                                     <input type="range" min="-5" max="30" step="1" id="hls_<?= e($group) ?>" name="<?= e($group) ?>[header_letter_spacing]" value="<?= max(-5, min(30, (int)($settings[$group]['header_letter_spacing'] ?? 0))) ?>" data-header-letter-spacing-group="<?= e($group) ?>">
                                     <output for="hls_<?= e($group) ?>" data-header-letter-spacing-output><?= rtrim(rtrim(number_format(max(-5, min(30, (int)($settings[$group]['header_letter_spacing'] ?? 0))) / 100, 2, '.', ''), '0'), '.') ?>em</output>
+                                </div>
+                            </div>
+                            <?php
+                            $shadowColor = strtolower(trim((string)($settings[$group]['header_shadow_color'] ?? '')));
+                            if (!preg_match('/^#[0-9a-f]{6}$/', $shadowColor)) { $shadowColor = '#000000'; }
+                            $shadowBlur = max(0, min(80, (int)($settings[$group]['header_shadow_blur'] ?? 16)));
+                            $shadowSpread = max(-40, min(80, (int)($settings[$group]['header_shadow_spread'] ?? 0)));
+                            $shadowOpacity = max(0, min(100, (int)($settings[$group]['header_shadow_opacity'] ?? 0)));
+                            $shadowInset = !empty($settings[$group]['header_shadow_inset']);
+                            $shadowBottom = !$shadowInset && !empty($settings[$group]['header_shadow_bottom']);
+                            $shadowActive = $shadowOpacity > 0;
+                            ?>
+                            <div class="custom-color-item custom-shadow-item<?= $shadowActive ? ' is-override' : ' is-inherited' ?>" data-shadow-item data-shadow-mode="<?= e($group) ?>">
+                                <div class="custom-color-header">
+                                    <span class="custom-color-name"><?= e(t('custom_header_shadow')) ?></span>
+                                    <button type="button" class="custom-color-reset" data-shadow-reset="<?= e($group) ?>" title="<?= e(t('custom_color_reset_one')) ?>" aria-label="<?= e(t('custom_color_reset_one') . ' – ' . t('custom_header_shadow')) ?>"<?= $shadowActive ? '' : ' hidden' ?>>↺</button>
+                                </div>
+                                <p class="custom-shadow-hint"><?= e(t('custom_header_shadow_hint')) ?></p>
+                                <div class="custom-color-controls">
+                                    <input type="color" id="cs_<?= e($group) ?>_color" name="<?= e($group) ?>[header_shadow_color]" value="<?= e($shadowColor) ?>" data-shadow-color-group="<?= e($group) ?>">
+                                    <input type="text" class="custom-color-hex" value="<?= e($shadowColor) ?>" placeholder="#rrggbb" maxlength="7" spellcheck="false" autocomplete="off" aria-label="<?= e(t('custom_header_shadow') . ' – ' . t('custom_shadow_color')) ?>" data-shadow-hex-group="<?= e($group) ?>">
+                                </div>
+                                <div class="custom-shadow-row">
+                                    <label for="cs_<?= e($group) ?>_blur"><?= e(t('custom_shadow_blur')) ?></label>
+                                    <input type="range" id="cs_<?= e($group) ?>_blur" name="<?= e($group) ?>[header_shadow_blur]" min="0" max="80" step="1" value="<?= $shadowBlur ?>" data-shadow-range-group="<?= e($group) ?>" data-shadow-range-key="header_shadow_blur">
+                                    <output data-shadow-output="<?= e($group) ?>:header_shadow_blur"><?= $shadowBlur ?> px</output>
+                                </div>
+                                <div class="custom-shadow-row">
+                                    <label for="cs_<?= e($group) ?>_spread"><?= e(t('custom_shadow_spread')) ?></label>
+                                    <input type="range" id="cs_<?= e($group) ?>_spread" name="<?= e($group) ?>[header_shadow_spread]" min="-40" max="80" step="1" value="<?= $shadowSpread ?>" data-shadow-range-group="<?= e($group) ?>" data-shadow-range-key="header_shadow_spread">
+                                    <output data-shadow-output="<?= e($group) ?>:header_shadow_spread"><?= $shadowSpread ?> px</output>
+                                </div>
+                                <div class="custom-shadow-row">
+                                    <label for="cs_<?= e($group) ?>_opacity"><?= e(t('custom_shadow_opacity')) ?></label>
+                                    <input type="range" id="cs_<?= e($group) ?>_opacity" name="<?= e($group) ?>[header_shadow_opacity]" min="0" max="100" step="1" value="<?= $shadowOpacity ?>" data-shadow-range-group="<?= e($group) ?>" data-shadow-range-key="header_shadow_opacity">
+                                    <output data-shadow-output="<?= e($group) ?>:header_shadow_opacity"><?= $shadowOpacity ?> %</output>
+                                </div>
+                                <div class="custom-shadow-flags">
+                                    <label class="custom-shadow-inset">
+                                        <input type="checkbox" name="<?= e($group) ?>[header_shadow_inset]" value="1" <?= $shadowInset ? 'checked' : '' ?> data-shadow-inset-group="<?= e($group) ?>">
+                                        <span><?= e(t('custom_shadow_inset')) ?></span>
+                                    </label>
+                                    <label class="custom-shadow-inset">
+                                        <input type="checkbox" name="<?= e($group) ?>[header_shadow_bottom]" value="1" <?= $shadowBottom ? 'checked' : '' ?> <?= $shadowInset ? 'disabled' : '' ?> data-shadow-bottom-group="<?= e($group) ?>">
+                                        <span><?= e(t('custom_shadow_bottom')) ?></span>
+                                    </label>
                                 </div>
                             </div>
                         </div>
