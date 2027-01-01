@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.105.19] – 2027-01-01
+
+### Changed
+
+- **Page title and menu label are now separate** — `page_display_title()` (`app/search.php`) returns the real page title from the “Seite” column of `/admin/menus` (`pages[].title`) instead of the menu label. All seven bundled themes (including breadcrumbs, child cards and pagers) now show that page title in headings, while navigation menus, footer links, search results and the river keep using the “Beschriftung” label from `menus.json` / `pages[].menu_label`.
+- **tagebuch heading follows the global title switch** — removed the forced display of the page heading in the tagebuch theme; `show_title` and the global “Show page title” setting now work the same as in every other theme (an explicit per-page `show_title = hide` still wins).
+
 ## [1.105.18] – 2027-01-01
 
 ### Changed

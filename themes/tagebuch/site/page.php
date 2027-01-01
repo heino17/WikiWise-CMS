@@ -1,9 +1,7 @@
 <?php
 $titleMode = (string)($page['show_title'] ?? 'default');
-// Tagebuch zeigt den Seitentitel (Menue-Beschriftung) immer im Inhalt:
-// Der globale Schalter "Seitentitel anzeigen" gilt hier nicht, ein
-// explizites Ausblenden pro Seite (show_title = hide) geht weiterhin vor.
-$showPageTitle = $titleMode !== 'hide';
+$showPageTitle = $titleMode === 'show'
+    || ($titleMode !== 'hide' && (!isset($settings['show_page_title']) || !empty($settings['show_page_title'])));
 
 $allPages = read_pages();
 $currentSlug = (string)($page['slug'] ?? '');
@@ -76,10 +74,7 @@ foreach ($orderedItems as $idx => $item) {
         break;
     }
 }
-// Pager zeigt die Menue-Beschriftung aus /admin/menus statt des
-// Seitentitels, wie in Menues/Fluss/Suche: gespeicherte Labels aus
-// menus.json (rekursiv, header -> footer -> sidebar, erster Eintrag
-// gewinnt), sonst pages[].menu_label, erst dann der Titel.
+// Pager zeigt den Seitentitel aus der Spalte „Seite“ der Menueverwaltung.
 $tagebuchPagerTitle = static fn(array $pagerPage): string => page_display_title($pagerPage, (string)($pagerPage['slug'] ?? ''));
 ?>
 <article class="page tagebuch-page">

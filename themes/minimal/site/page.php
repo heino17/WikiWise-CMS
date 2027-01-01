@@ -85,10 +85,7 @@ foreach ($siblingsM as $mIdx => $mItem) {
         break;
     }
 }
-// Pager zeigt die Menue-Beschriftung aus /admin/menus statt des
-// Seitentitels, wie in Menues/Fluss/Suche/Tagebuch: gespeicherte
-// Labels aus menus.json (rekursiv, header -> footer -> sidebar,
-// erster Eintrag gewinnt), sonst pages[].menu_label, erst Titel.
+// Pager zeigt den Seitentitel aus der Spalte „Seite“ der Menueverwaltung.
 $minimalPagerTitle = static fn(array $pagerPage): string => page_display_title($pagerPage, (string)($pagerPage['slug'] ?? ''));
 ?>
 <article class="page minimal-page">
