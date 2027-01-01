@@ -59,6 +59,9 @@ if ($parentSlug !== '' && isset($allPages[$parentSlug]) && page_is_published($al
 
     <div class="editorial-ornament editorial-ornament-bottom" aria-hidden="true">✦</div>
 
+    <?php [$pagerPrev, $pagerNext] = page_pager_neighbors(read_pages(), $page); ?>
+    <?= render_page_pager($pagerPrev, $pagerNext) ?>
+
     <?php if (is_logged_in() && empty($revisionPreview)): ?>
         <p class="edit-link"><a href="<?= e(url('admin/pages/edit?slug=' . urlencode($page['slug']))) ?>"><?= e(t('edit')) ?></a></p>
     <?php endif; ?>

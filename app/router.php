@@ -1690,6 +1690,10 @@ function handle_admin_page_save(): void
     if (!in_array($showTitle, ['default', 'show', 'hide'], true)) {
         $showTitle = 'default';
     }
+    $showPager = trim((string)($_POST['show_pager'] ?? ($existingPage['show_pager'] ?? 'default')));
+    if (!in_array($showPager, ['default', 'show', 'hide'], true)) {
+        $showPager = 'default';
+    }
     $pages[$slug] = [
         'title' => $title,
         'slug' => $slug,
@@ -1699,6 +1703,7 @@ function handle_admin_page_save(): void
         'tags' => $tags,
         'status' => $status,
         'show_title' => $showTitle,
+        'show_pager' => $showPager,
         'show_in_header' => $showHeader,
         'show_in_sidebar' => $showSidebar,
         'show_in_footer' => $showFooter,
@@ -2563,6 +2568,12 @@ function handle_admin_themebuilder(): void
         $name = trim((string)($_POST['name'] ?? ''));
         $ok = themebuilder_activate($name, $err);
         flash($ok ? 'success' : 'error', $ok ? sprintf(t('themebuilder_activated'), $name) : (string)$err);
+    } elseif ($action === 'pager') {
+        // Globaler Pager-Schalter aus der Theme-Werkstatt.
+        $settings = read_settings();
+        $settings['pager_enabled'] = isset($_POST['pager_enabled']);
+        $ok = write_json('settings.json', $settings);
+        flash($ok ? 'success' : 'error', $ok ? t('settings_saved') : 'Einstellungen nicht speicherbar.');
     } else {
         flash('error', 'Unbekannte Aktion.');
     }

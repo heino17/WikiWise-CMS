@@ -394,6 +394,15 @@ $serpCounts = sprintf($serpCountTemplate, $serpLen($serpTitle), $serpLen($serpOw
             </select>
         </label>
 
+        <?php $pageShowPager = (string)($page['show_pager'] ?? 'default'); ?>
+        <label><?= e(t('pager_visibility')) ?>
+            <select name="show_pager">
+                <option value="default" <?= $pageShowPager === 'default' ? 'selected' : '' ?>><?= e(t('pager_default')) ?></option>
+                <option value="show" <?= $pageShowPager === 'show' ? 'selected' : '' ?>><?= e(t('pager_show')) ?></option>
+                <option value="hide" <?= $pageShowPager === 'hide' ? 'selected' : '' ?>><?= e(t('pager_hide')) ?></option>
+            </select>
+        </label>
+
         <?php foreach ($formLangs as $l): ?>
             <?php if ($l === $curPageLang) continue; ?>
             <?php $translationListId = 'translation-' . preg_replace('/[^a-z0-9_-]/i', '-', $l) . '-slugs'; ?>

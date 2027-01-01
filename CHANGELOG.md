@@ -7,6 +7,15 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.106.0] – 2027-01-01
+
+### Added
+
+- **Previous/next page navigation in all themes** — a shared pager (`page_pager_neighbors()` and `render_page_pager()` in `app/helpers.php`, styled via `.ww-pager` in `assets/css/site.css`) now appears at the end of pages in all seven bundled themes. It links to siblings of the same language and parent, ordered by `order` and slug; tagebuch additionally limits the sequence to pages with the same page theme. The pager shows the page title from the “Seite” column.
+- **Per-page pagination switch** — `/admin/pages/new` and `/admin/pages/edit` have a three-way “Pagination” select (`show_pager = default|show|hide`) next to the page title visibility. `hide` removes the page from the sibling sequence entirely, so neighboring pages skip over it rather than linking to it. `show` forces the pager on even when the global switch is off.
+- **Global pagination switch in the theme workshop** — `/admin/settings#themebuilder` has a “Show previous/next page” toggle (`pager_enabled`, on by default) right between the theme cards and the copy fieldset. It saves immediately via `/admin/theme-builder` with `action=pager`; new translations were added to all eight language files.
+
+
 ## [1.105.19] – 2027-01-01
 
 ### Changed

@@ -233,6 +233,8 @@ function read_settings(): array
         'site_offline' => false,
         'sticky_header' => false,
         'show_page_title' => true,
+        // Vorherige/Naechste-Seite-Navigation in allen Themes (Standard an).
+        'pager_enabled' => true,
         // „Nach oben“-Knopf im Frontend (erscheint nach dem Scrollen).
         'to_top_enabled' => true,
         // Lose Bilder (ausserhalb einer Galerie) in der grossen Ansicht oeffnen.

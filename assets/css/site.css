@@ -1266,6 +1266,54 @@ body.no-sidebar .site-footer { margin-left: 0; }
 .page-content video { max-width: 100%; height: auto; }
 .page-content iframe,
 .page-content audio { max-width: 100%; }
+/* Vorherige / Naechste Seite (Pagination) in allen Themes.
+   Die Seitenfolge wird zentral in app/helpers.php gebaut (page_pager_neighbors). */
+.ww-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--border-color, #e0d8c8) 80%, transparent);
+}
+.ww-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--border-color, #e0d8c8);
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  background: color-mix(in srgb, var(--bg-primary, #f7f2e9) 45%, transparent);
+  transition: border-color .2s ease, background .2s ease;
+}
+.ww-pager-link:hover,
+.ww-pager-link:focus-visible {
+  border-color: var(--accent-color, #b8860b);
+  background: var(--bg-hover, #f0ebe0);
+  color: inherit;
+}
+.ww-pager-next {
+  text-align: right;
+  align-items: flex-end;
+  grid-column: 2;
+}
+.ww-pager-label {
+  font-size: .75rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--text-muted, #8b7355);
+}
+.ww-pager-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-color, #b8860b);
+}
+@media (max-width: 720px) {
+  .ww-pager { grid-template-columns: 1fr; }
+  .ww-pager-next { grid-column: auto; text-align: left; align-items: flex-start; }
+}
 .edit-link { font-size: .9rem; margin-top: 1rem; }
 .lang-switch { margin-bottom: 1rem; }
 .lang-switch a, .lang-switch span { margin-right: .5rem; padding: .2rem .5rem; border: 1px solid var(--border-color, #e0d8c8); border-radius: 4px; text-decoration: none; color: var(--text-secondary, #6b5744); }

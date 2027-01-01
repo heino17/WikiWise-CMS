@@ -134,7 +134,7 @@ function demo_settings_keys(): array
         'bg_light', 'bg_light_opacity', 'bg_dark', 'bg_dark_opacity',
         'header_bg_light', 'header_bg_light_opacity', 'header_bg_dark', 'header_bg_dark_opacity',
         'header_nav_sidebar',
-        'texture_header', 'texture_dots', 'sticky_header', 'show_page_title',
+        'texture_header', 'texture_dots', 'sticky_header', 'show_page_title', 'pager_enabled',
         'sidebar_enabled', 'sidebar_auto_open', 'sidebar_width', 'page_width', 'site_width', 'lightbox_loose_images', 'page_fade_ms', 'page_fade_delay_ms',
     ];
 }

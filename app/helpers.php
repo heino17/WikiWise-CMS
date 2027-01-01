@@ -838,7 +838,98 @@ function normalize_page(array $p): array
     $p['menu_label'] = (string)($p['title'] ?? '');
     $showTitle = (string)($p['show_title'] ?? 'default');
     $p['show_title'] = in_array($showTitle, ['default', 'show', 'hide'], true) ? $showTitle : 'default';
+    $showPager = (string)($p['show_pager'] ?? 'default');
+    $p['show_pager'] = in_array($showPager, ['default', 'show', 'hide'], true) ? $showPager : 'default';
     return $p;
+}
+
+/**
+ * Vorherige / naechste Seite fuer die Pagination in allen Themes.
+ *
+ * Die Geschwisterliste besteht aus veroeffentlichten, sichtbaren Seiten
+ * gleicher Sprache und gleicher Elternseite, sortiert nach order und slug.
+ * Seiten mit show_pager = hide werden aus der Kette ausgenommen, sodass
+ * auch die Nachbarseiten ueber sie hinwegspringen. Der globale Schalter
+ * pager_enabled (Einstellungen → Theme-Werkstatt) schaltet die Pagination
+ * ab, kann aber pro Seite mit show_pager = show uebersteuert werden.
+ *
+ * $sameTheme = true schraenkt wie im Tagebuch-Theme auf dasselbe Seitenthema ein.
+ *
+ * Rueckgabe: [prevPage|null, nextPage|null]
+ */
+function page_pager_neighbors(array $allPages, array $page, bool $sameTheme = false): array
+{
+    $mode = (string)($page['show_pager'] ?? 'default');
+    if ($mode === 'hide') {
+        return [null, null];
+    }
+    $settings = function_exists('read_settings') ? read_settings() : [];
+    $globalOn = !isset($settings['pager_enabled']) || !empty($settings['pager_enabled']);
+    if (!$globalOn && $mode !== 'show') {
+        return [null, null];
+    }
+
+    $currentSlug = (string)($page['slug'] ?? '');
+    $parent = (string)($page['parent'] ?? '');
+    $lang = (string)($page['lang'] ?? 'de');
+    $theme = $sameTheme && function_exists('page_theme_for_page') ? page_theme_for_page($page) : '';
+
+    $items = [];
+    foreach ($allPages as $slug => $row) {
+        if (!is_array($row) || (string)($row['show_pager'] ?? 'default') === 'hide') {
+            continue;
+        }
+        if (!page_is_publicly_visible($row, $allPages)) {
+            continue;
+        }
+        if ((string)($row['lang'] ?? 'de') !== $lang || (string)($row['parent'] ?? '') !== $parent) {
+            continue;
+        }
+        if ($theme !== '' && function_exists('page_theme_for_page') && page_theme_for_page($row) !== $theme) {
+            continue;
+        }
+        $row['slug'] = (string)$slug;
+        $items[(string)$slug] = $row;
+    }
+    usort($items, static function (array $a, array $b): int {
+        $order = ((int)($a['order'] ?? 0)) <=> ((int)($b['order'] ?? 0));
+        return $order !== 0 ? $order : strcmp((string)($a['slug'] ?? ''), (string)($b['slug'] ?? ''));
+    });
+    $ordered = array_values($items);
+    foreach ($ordered as $idx => $item) {
+        if ((string)($item['slug'] ?? '') !== $currentSlug) {
+            continue;
+        }
+        return [
+            $idx > 0 ? $ordered[$idx - 1] : null,
+            $idx + 1 < count($ordered) ? $ordered[$idx + 1] : null,
+        ];
+    }
+    return [null, null];
+}
+
+/** Gemeinsame Pagination fuer alle Themes (Navigation Vorherige / Naechste Seite). */
+function render_page_pager(?array $prev, ?array $next): string
+{
+    if ($prev === null && $next === null) {
+        return '';
+    }
+    $html = '<nav class="ww-pager" aria-label="Pagination">';
+    foreach ([['prev', $prev, 'prev_page', '← '], ['next', $next, 'next_page', ' →']] as [$side, $item, $labelKey, $arrow]) {
+        if ($item === null) {
+            continue;
+        }
+        $slug = (string)($item['slug'] ?? '');
+        if ($slug === '') {
+            continue;
+        }
+        $label = $side === 'prev' ? $arrow . e(t($labelKey)) : e(t($labelKey)) . $arrow;
+        $html .= '<a class="ww-pager-link ww-pager-' . $side . '" href="' . e(url($slug)) . '">'
+            . '<span class="ww-pager-label">' . $label . '</span>'
+            . '<span class="ww-pager-title">' . e(page_display_title($item, $slug)) . '</span>'
+            . '</a>';
+    }
+    return $html . '</nav>';
 }
 
 function menu_pages(string $area, ?string $lang = null): array

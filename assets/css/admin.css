@@ -3743,6 +3743,8 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
 .tb-edit-btn { margin: 0; }
 .settings-themebuilder-box { max-width: none; width: 100%; box-sizing: border-box; }
 .settings-themebuilder-box > legend { white-space: nowrap; }
+.tb-pager-box { margin: 0 0 1rem; }
+.tb-pager-box .tb-inline { align-items: center; }
 #tb-edit { scroll-margin-top: 1rem; }
 .tb-missing-hint { color: var(--text-primary, #3d2f1f); font-weight: 600; }
 /* Theme-Werkstatt-Editor: Textarea ueber einer Highlight-Ebene (gleiche Masse). */

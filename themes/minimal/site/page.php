@@ -48,45 +48,9 @@ foreach ($allPages as $cSlug => $cPage) {
 }
 usort($childCards, static fn(array $a, array $b): int => $a['order'] <=> $b['order']);
 
-// Vorherige / Naechste Seite: nur Geschwister (gleiche Elternseite,
-// gleiche Sprache, veroeffentlicht), sortiert nach Reihenfolge.
-// Im Root (ohne Elternseite) ist das die einfache Kette durch alle
-// Root-Eintraege; ein Theme-Filter greift hier bewusst nicht, damit
-// alle Root-Seiten durchklickbar sind.
-$currentParentM = trim((string)($page['parent'] ?? ''));
-$siblingsM = [];
-foreach ($allPages as $mSlug => $mRow) {
-    if (!page_is_published($mRow)) {
-        continue;
-    }
-    if ((string)($mRow['lang'] ?? $currentLang) !== $currentLang) {
-        continue;
-    }
-    if (trim((string)($mRow['parent'] ?? '')) !== $currentParentM) {
-        continue;
-    }
-    $mRow['slug'] = (string)$mSlug;
-    $siblingsM[$mSlug] = $mRow;
-}
-usort($siblingsM, static function (array $a, array $b): int {
-    $order = ((int)($a['order'] ?? 0)) <=> ((int)($b['order'] ?? 0));
-    return $order !== 0 ? $order : strcmp((string)($a['slug'] ?? ''), (string)($b['slug'] ?? ''));
-});
-$prevPageM = null;
-$nextPageM = null;
-foreach ($siblingsM as $mIdx => $mItem) {
-    if ((string)($mItem['slug'] ?? '') === $currentSlug) {
-        if ($mIdx > 0) {
-            $prevPageM = $siblingsM[$mIdx - 1];
-        }
-        if ($mIdx + 1 < count($siblingsM)) {
-            $nextPageM = $siblingsM[$mIdx + 1];
-        }
-        break;
-    }
-}
-// Pager zeigt den Seitentitel aus der Spalte „Seite“ der Menueverwaltung.
-$minimalPagerTitle = static fn(array $pagerPage): string => page_display_title($pagerPage, (string)($pagerPage['slug'] ?? ''));
+// Vorherige / Naechste Seite ueber die gemeinsame Pagination in app/helpers.php
+// (Geschwister gleicher Sprache/Elternseite, ohne Theme-Filter im Root).
+[$prevPageM, $nextPageM] = page_pager_neighbors($allPages, $page);
 ?>
 <article class="page minimal-page">
     <?= translation_fallback_banner($page ?? null, !empty($previewMode)) ?>
@@ -138,22 +102,7 @@ $minimalPagerTitle = static fn(array $pagerPage): string => page_display_title($
         </section>
     <?php endif; ?>
 
-    <?php if ($prevPageM !== null || $nextPageM !== null): ?>
-        <nav class="minimal-pager" aria-label="Pagination">
-            <?php if ($prevPageM !== null): ?>
-                <a class="minimal-pager-link minimal-pager-prev" href="<?= e(url((string)$prevPageM['slug'])) ?>">
-                    <span class="minimal-pager-label">← <?= e(t('prev_page')) ?></span>
-                    <span class="minimal-pager-title"><?= e($minimalPagerTitle($prevPageM)) ?></span>
-                </a>
-            <?php endif; ?>
-            <?php if ($nextPageM !== null): ?>
-                <a class="minimal-pager-link minimal-pager-next" href="<?= e(url((string)$nextPageM['slug'])) ?>">
-                    <span class="minimal-pager-label"><?= e(t('next_page')) ?> →</span>
-                    <span class="minimal-pager-title"><?= e($minimalPagerTitle($nextPageM)) ?></span>
-                </a>
-            <?php endif; ?>
-        </nav>
-    <?php endif; ?>
+    <?= render_page_pager($prevPageM, $nextPageM) ?>
 
     <?php if (is_logged_in() && empty($revisionPreview)): ?>
         <p class="edit-link"><a href="<?= e(url('admin/pages/edit?slug=' . urlencode($page['slug']))) ?>"><?= e(t('edit')) ?></a></p>

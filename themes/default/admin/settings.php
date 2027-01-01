@@ -1015,6 +1015,22 @@ foreach (['light' => 'custom_light', 'dark' => 'custom_dark'] as $mode => $group
             </ul>
         <?php endif; ?>
 
+        <fieldset class="settings-extras-box settings-themebuilder-box tb-pager-box">
+            <legend><?= e(t('pager_global')) ?></legend>
+            <form method="post" action="<?= e(url('admin/theme-builder')) ?>" class="tb-inline">
+                <?= csrf_field() ?><input type="hidden" name="action" value="pager">
+                <label class="switch-label settings-toggle-row">
+                    <span class="settings-toggle-text">
+                        <span class="settings-toggle-name"><?= e(t('pager_enabled')) ?></span>
+                        <span class="hint"><?= e(t('pager_global_hint')) ?></span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="pager_enabled" value="1" onchange="this.form.submit()"<?= !isset($settings['pager_enabled']) || !empty($settings['pager_enabled']) ? ' checked' : '' ?>>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+            </form>
+        </fieldset>
 
         <fieldset class="settings-extras-box settings-themebuilder-box">
             <legend><?= e(t('themebuilder_copy_legend')) ?></legend>
