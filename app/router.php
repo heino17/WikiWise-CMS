@@ -2787,6 +2787,8 @@ function handle_admin_settings_save(): void
             $out['header_shadow_opacity'] = $shadowOpacity;
             if (!empty($posted['header_shadow_inset'])) {
                 $out['header_shadow_inset'] = '1';
+            } elseif (!empty($posted['header_shadow_bottom'])) {
+                $out['header_shadow_bottom'] = '1';
             }
         }
         $settings[$group] = $out;

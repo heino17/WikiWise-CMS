@@ -1249,6 +1249,7 @@ return [
     'custom_shadow_spread' => '확산',
     'custom_shadow_opacity' => '불투명도',
     'custom_shadow_inset' => '안쪽',
+    'custom_shadow_bottom' => '아래만',
     'custom_color_header_text' => '헤더 텍스트',
     'custom_color_header_link' => '헤더 메뉴(링크)',
     'custom_color_header_link_hover' => '헤더 메뉴(호버)',

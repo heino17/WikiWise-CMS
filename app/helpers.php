@@ -1912,6 +1912,23 @@ function custom_header_shadow_css(array $settings, string $group): string
     return ($inset ? 'inset ' : '') . '0 0 ' . $blur . 'px ' . $spread . 'px ' . custom_color_with_alpha($color, $opacity);
 }
 
+/**
+ * Clip-Pfad fuer den Header-Schatten, wenn er nur unten sichtbar sein soll.
+ * Oben, links und rechts wird am Header-Rand abgeschnitten; nach unten bleibt
+ * reichlich Raum, damit Menue-Dropdowns nicht beschnitten werden.
+ */
+function custom_header_shadow_clip(array $settings, string $group): string
+{
+    $opacity = max(0, min(100, (int)($settings[$group]['header_shadow_opacity'] ?? 0)));
+    if ($opacity <= 0 || !empty($settings[$group]['header_shadow_inset'])) {
+        return '';
+    }
+    if (empty($settings[$group]['header_shadow_bottom'])) {
+        return '';
+    }
+    return 'inset(0 0 -100vh 0)';
+}
+
 function palette_css_vars(array $settings, bool $dark, bool $important = false, ?string $palette = null): string
 {
     // Die aktive Welt kann per Cookie/Session von der gespeicherten abweichen.
@@ -1978,6 +1995,10 @@ function palette_css_vars(array $settings, bool $dark, bool $important = false, 
         $headerShadow = custom_header_shadow_css($settings, $group);
         if ($headerShadow !== '') {
             $parts[] = '--header-shadow: ' . $headerShadow . $suffix;
+        }
+        $headerShadowClip = custom_header_shadow_clip($settings, $group);
+        if ($headerShadowClip !== '') {
+            $parts[] = '--header-shadow-clip: ' . $headerShadowClip . $suffix;
         }
     }
     return implode('; ', $parts);

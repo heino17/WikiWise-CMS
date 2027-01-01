@@ -3729,6 +3729,11 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     color: var(--text-muted, #8b7355);
     font-variant-numeric: tabular-nums;
 }
+.custom-colors fieldset .custom-shadow-flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 1rem;
+}
 .custom-colors fieldset .custom-shadow-inset {
     display: inline-flex;
     align-items: center;
@@ -3737,6 +3742,10 @@ button:hover, .btn:hover { background: var(--accent-hover, #9a7209); }
     font-size: .76rem;
     color: var(--text-secondary, #6b5744);
     cursor: pointer;
+}
+.custom-colors fieldset .custom-shadow-inset input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+    opacity: .45;
 }
 .custom-colors fieldset .custom-shadow-inset input[type="checkbox"] {
     width: 1rem;

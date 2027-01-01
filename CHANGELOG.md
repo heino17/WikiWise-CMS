@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.0] – 2027-01-01
+
+### Added
+
+- **“Bottom only” option for the header shadow** — a new checkbox next to “Inset” in the header shadow card clips the shadow to the bottom edge via `clip-path: inset(0 0 -100vh 0)`. Stored per mode as `header_shadow_bottom`, emitted by `palette_css_vars()` as `--header-shadow-clip` only when opacity > 0, inset is off and the option is checked; `.site-header` applies `clip-path: var(--header-shadow-clip, none)` (`app/helpers.php`, `app/router.php`, `assets/css/site.css`). The checkbox is disabled and cleared while Inset is active; live preview, reset (`↺`) and export/import include it; one new label in all eight language files.
+
 ## [1.108.0] – 2027-01-01
 
 ### Added

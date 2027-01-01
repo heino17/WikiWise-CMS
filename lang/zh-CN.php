@@ -1249,6 +1249,7 @@ return [
     'custom_shadow_spread' => '扩散',
     'custom_shadow_opacity' => '不透明度',
     'custom_shadow_inset' => '内侧',
+    'custom_shadow_bottom' => '仅底部',
     'custom_color_header_text' => '页眉文字',
     'custom_color_header_link' => '页眉菜单（链接）',
     'custom_color_header_link_hover' => '页眉菜单（悬停）',

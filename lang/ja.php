@@ -1249,6 +1249,7 @@ return [
     'custom_shadow_spread' => '広がり',
     'custom_shadow_opacity' => '不透明度',
     'custom_shadow_inset' => '内側',
+    'custom_shadow_bottom' => '下のみ',
     'custom_color_header_text' => 'ヘッダー文字',
     'custom_color_header_link' => 'ヘッダーメニュー（リンク）',
     'custom_color_header_link_hover' => 'ヘッダーメニュー（ホバー）',
