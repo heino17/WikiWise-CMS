@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.107.1] – 2027-01-01
+
+### Changed
+
+- **Finer sidebar menu indentation** — sidebar menus and the admin page tree now indent 8 px base plus 11 px per level instead of 18 px per level, so deeply nested entries keep more room in the narrow sidebar (`assets/css/site.css`, `assets/css/tree.css`).
+- **Header toolbar links use the accent colours** — links in the header toolbar take `--accent-color` / `--accent-hover` instead of the header link colours.
+
 ## [1.107.0] – 2027-01-01
 
 ### Added

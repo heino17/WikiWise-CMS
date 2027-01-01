@@ -125,7 +125,10 @@ body.sidebar-drawer-open { overflow: hidden; }
 @media print { .sidebar-toggle { display: none !important; } }
 .site-sidebar .menu-list { list-style: none; margin: 0; padding: 0; }
 .site-sidebar .menu-item:not(.tree-row) { margin: 0; padding: 0; background: transparent; }
-.site-sidebar .menu-row { display: flex; align-items: center; gap: .25rem; padding: .35rem .5rem .35rem calc(12px + (var(--ebene, 0) * 18px)); border-radius: 6px; cursor: pointer; transition: background .2s; margin-bottom: 2px; }
+/* Einrueckung je Menue-Ebene: bewusst fein (8 px Grundmass, 11 px je
+   Ebene), damit auch tiefe Baeume in der schmalen Seitenleiste lesbar
+   bleiben. Die Ebene kommt als --ebene aus render_menu_tree(). */
+.site-sidebar .menu-row { display: flex; align-items: center; gap: .25rem; padding: .35rem .5rem .35rem calc(8px + (var(--ebene, 0) * 11px)); border-radius: 6px; cursor: pointer; transition: background .2s; margin-bottom: 2px; }
 .site-sidebar .menu-children { width: 100%; }
 .site-sidebar .menu-row:hover { background: var(--bg-hover, #f1f3f5); }
 .site-sidebar .menu-item.active > .menu-row,

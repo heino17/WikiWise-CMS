@@ -7,7 +7,9 @@
     align-items: center;
     gap: .35rem;
     min-width: 0;
-    padding: .35rem .5rem .35rem calc(.5rem + (var(--ebene, 0) * 18px));
+    /* Dieselbe feine Staffelung wie in der Frontend-Seitenleiste
+       (site.css): 8 px Grundmass, 11 px je Ebene. */
+    padding: .35rem .5rem .35rem calc(8px + (var(--ebene, 0) * 11px));
     border: 1px solid transparent;
     border-radius: 6px;
     color: var(--text-primary, #3d2f1f);
