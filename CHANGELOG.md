@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.4] – 2027-01-01
+
+### Changed
+
+- **Wider shadow sliders with tighter spacing** — the header shadow sliders now use `auto minmax(0, 1fr) auto` columns with smaller gaps, so each slider gets more width and sits closer to its label and value output (`assets/css/admin.css`).
+
 ## [1.109.3] – 2027-01-01
 
 ### Changed
