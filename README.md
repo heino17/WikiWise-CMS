@@ -42,6 +42,7 @@ Server ist ein Dateikopiervorgang.
 - 🐦‍🔥 **Favicon:** Mitgelieferter Phönix als `favicon.ico` (16/32/48/64 px) samt Apple-Touch-Icon, zentral in allen sieben Site-Themes und im Admin eingebunden.
 - 🔎 **Volltextsuche:** Eingebaute Suche im Frontend (`/suche` bzw. `/search`), optional direkt im Header; beim Sprachwechsel bleibt der Suchbegriff erhalten. Treffer-Überschriften folgen der Menü-Beschriftung der Seite, und auf der Zielseite sind die Suchbegriffe im Artikeltext farbig markiert (erster Treffer wird angesprungen).
 - 📜 **Fluss-Ansicht & Nach-oben-Knopf:** Alle veröffentlichten Seiten einer Sprache hintereinander mit Menü-Beschriftung als Überschrift (filterbar nach Schlagwort, druckbar) und optionaler Nach-oben-Knopf mit Lesefortschrittsring.
+- ↔️ **Seiten-Pagination:** Vorherige/Nächste-Navigation zwischen Geschwistern in **allen** Themes (und auf Kontaktseiten), global in der Theme-Werkstatt schaltbar und pro Seite auf „Immer anzeigen“ oder „Ausblenden“ (nimmt die Seite aus der Seitenfolge) einstellbar; der Pager zeigt den Seitentitel.
 - 🌍 **Mehrsprachigkeit & Sprach-Fallback:** Übersetzungsverweise, Sprachumschalter, zentrale **Übersetzungs-Übersicht** (`/admin/translations`) und optionaler Sprach-Fallback mit Hinweis-Balken.
 - ✉️ **Kontaktformular:** Echte Seite je Sprache (`/kontakt`, `/contact`) mit Pflichtfeldern, Honeypot und Datenschutz-Einwilligung.
 - ♿ **Barrierefreiheit & Cookie-Hinweis:** Sprunglink „Zum Inhalt springen“, Tastatur-Navigation im Seitenbaum, `prefers-reduced-motion` und Cookie-Banner mit notwendigen und optionalen Kategorien.
@@ -139,13 +140,15 @@ verwendet – ein Theme muss also nur die Dateien mitbringen, die es wirklich ä
 
 | Theme | Charakter |
 |---|---|
-| `default` | Klassisches Layout mit Artikel, Tags, Sidebar und Cookie-Banner |
+| `default` | Klassisches Layout mit Artikel, Tags, Sidebar, Cookie-Banner und Vorherige/Nächste-Navigation |
 | `minimal` | Breadcrumb, Karten-Grid der direkten Unterseiten und Vorherige/Nächste-Navigation zwischen Geschwistern |
-| `editorial` | Magazin-Look mit Lesezeit (bewusst ohne Vorherige/Nächste-Navigation) |
-| `docs` | Dokumentation mit automatischem Inhaltsverzeichnis und Scroll-Spy |
-| `handbuch` | Ruhiger Handbuch-Look: Kopfzeile mit Lesezeit und Stand, Inhaltsverzeichnis mit Scroll-Spy |
-| `portfolio` | Bilder zuerst: großes Kopfbild, Galerie und Unterseiten-Karten mit Vorschaubild |
+| `editorial` | Magazin-Look mit Lesezeit und Vorherige/Nächste-Navigation |
+| `docs` | Dokumentation mit automatischem Inhaltsverzeichnis, Scroll-Spy und Vorherige/Nächste-Navigation |
+| `handbuch` | Ruhiger Handbuch-Look: Kopfzeile mit Lesezeit und Stand, Inhaltsverzeichnis mit Scroll-Spy und Vorherige/Nächste-Navigation |
+| `portfolio` | Bilder zuerst: großes Kopfbild, Galerie, Unterseiten-Karten mit Vorschaubild und Vorherige/Nächste-Navigation |
 | `tagebuch` | Tagebuch-Look: Serif-Lesekarte, Datum und Lesezeit in der Kopfzeile, Weiterreisen zwischen Geschwistern gleichen Themes |
+
+Die Vorherige/Nächste-Navigation (Pagination) ist in allen sieben Themes sowie auf Kontaktseiten verfügbar: Der globale Schalter „Vorherige/Nächste Seite anzeigen“ steht in der **Theme-Werkstatt** (`Einstellungen → Theme-Werkstatt`, direkt unter den Theme-Karten), pro Seite überschreibt das Feld „Pagination“ neben „Theme für diese Seite“ im Seitenformular die Einstellung.
 
 Die Auswahl erfolgt in der **Theme-Werkstatt** (Einstellungen). Eine Demo startet im `default`-Theme; das gewünschte Theme stellt man danach dort um.
 Nach Bedarf können einzelne Seiten gezielt auf ein bestimmtes Theme eingestellt werden.

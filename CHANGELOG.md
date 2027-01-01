@@ -7,6 +7,10 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+### Documentation
+
+- **Pagination documented in all four READMEs** — `README.md`, `README.en.md`, `README_features.md` and `README_features.en.md` now cover the global `pager_enabled` switch in the Theme Workshop, the per-page `show_pager` select, and pager availability in all seven themes and on contact pages. Outdated theme-table claims (pager only in `minimal`/`tagebuch`, “no pager” in `editorial`, pager showing the menu label) were corrected.
+
 ## [1.106.1] – 2027-01-01
 
 ### Changed

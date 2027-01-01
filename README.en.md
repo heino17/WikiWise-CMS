@@ -40,6 +40,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 - 🐦‍🔥 **Favicon:** Bundled phoenix as `favicon.ico` (16/32/48/64 px) plus an Apple Touch icon, centrally included in all seven site themes and in the admin.
 - 🔎 **Full-text search:** built-in search in the front end (`/suche` or `/search`), optionally right in the header; the search term is kept when switching languages. Result headings follow the page's menu label, and on the target page the search terms are highlighted in the article text (first match is scrolled into view).
 - 📜 **River view & back-to-top button:** all published pages of a language one after another with the menu label as heading (filterable by tag, printable) and an optional back-to-top button with a reading progress ring.
+- ↔️ **Page pagination:** previous/next navigation between siblings in **all** themes (and on contact pages), switchable globally in the Theme Workshop and per page to “Always show” or “Hide” (which removes the page from the sequence); the pager shows the page title.
 - 🌍 **Multilingual support & language fallback:** translation links, language switcher, central **translation overview** (`/admin/translations`) and an optional language fallback with a notice bar.
 - ✉️ **Contact form:** a real page per language (`/kontakt`, `/contact`) with required fields, honeypot and privacy consent.
 - ♿ **Accessibility & cookie notice:** “Skip to content” link, keyboard navigation in the page tree, `prefers-reduced-motion` and cookie banner with necessary and optional categories.
@@ -137,13 +138,15 @@ automatically – so a theme only needs to provide the files it actually changes
 
 | Theme | Character |
 |---|---|
-| `default` | Classic layout with article, tags, sidebar and cookie banner |
+| `default` | Classic layout with article, tags, sidebar, cookie banner and previous/next navigation |
 | `minimal` | Breadcrumb, card grid of direct child pages and previous/next navigation between siblings |
-| `editorial` | Magazine look with reading time (deliberately without previous/next navigation) |
-| `docs` | Documentation with automatic table of contents and scroll spy |
-| `handbuch` | Calm handbook look: header line with reading time and updated date, table of contents with scroll spy |
-| `portfolio` | Images first: large cover image, gallery and child-page cards with thumbnails |
+| `editorial` | Magazine look with reading time and previous/next navigation |
+| `docs` | Documentation with automatic table of contents, scroll spy and previous/next navigation |
+| `handbuch` | Calm handbook look: header line with reading time and updated date, table of contents with scroll spy and previous/next navigation |
+| `portfolio` | Images first: large cover image, gallery, child-page cards with thumbnails and previous/next navigation |
 | `tagebuch` | Diary look: serif reading card, date and reading time in the header line, journeying onward between siblings of the same theme |
+
+Previous/next navigation (pagination) is available in all seven themes as well as on contact pages: the global “Show previous/next page” switch sits in the **Theme Workshop** (`Settings → Theme Workshop`, right below the theme cards), and the per-page “Pagination” field next to “Theme for this page” in the page form overrides it.
 
 Choose the theme in the **Theme Workshop** (Settings). A demo starts in the `default` theme; switch to the desired theme there afterwards.
 Individual pages can also be set to a specific theme if needed.
