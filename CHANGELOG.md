@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.13] – 2027-01-02
+
+### Changed
+
+- **Tools panel toggle uses accent colours** — the `.nav-right-toggle` button now has an accent border, primary-coloured icon, and when the panel is open an accent icon on the hover background; in light mode an additional dark border (`--text-primary`) makes it stand out more clearly (`assets/css/site.css`).
+
 ## [1.109.12] – 2027-01-02
 
 ### Changed

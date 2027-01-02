@@ -1181,10 +1181,10 @@ html.nav-right-collapsed .nav-right { display: none; }
   width: 30px;
   height: 30px;
   padding: 0;
-  border: 1px solid var(--border-color, #e0d8c8);
+  border: 1px solid var(--accent-color, #b8860b);
   border-radius: 6px;
   background: transparent;
-  color: var(--text-muted, #8b7355);
+  color: var(--text-primary, #6b5744);
   cursor: pointer;
   flex-shrink: 0;
   transition: background .15s ease, color .15s ease, border-color .15s ease;
@@ -1218,7 +1218,13 @@ html.nav-right-collapsed .nav-right { display: none; }
   background: currentColor;
 }
 html:not(.nav-right-collapsed) .nav-right-toggle {
-  color: var(--text-secondary, #6b5744);
+  color: var(--accent-color, #b8860b);
+  background: var(--bg-hover, #f0ebe0);
+}
+/* Im Hellmodus einen dunklen Rahmen verwenden; im Dunkelmodus bleibt der
+   Akzent-Rahmen des Schalters erhalten. */
+body:not(.dark-mode) .nav-right-toggle {
+  border-color: var(--text-primary, #1c1c1e);
 }
 .site-nav .admin-link,
 .nav-right-wrap .admin-link { color: var(--accent-color, #b8860b); font-weight: 500; text-decoration: none; white-space: nowrap; }
