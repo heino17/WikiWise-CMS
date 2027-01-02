@@ -11,7 +11,7 @@ Server ist ein Dateikopiervorgang.
 > [`README_features.en.md`](README_features.en.md).
 > 🛡️ Das Sicherheitsmodell des CMS (inklusive der TinyMCE-Härtung) beschreibt [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.109.7 · **Stand:** Januar 2027 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.109.8 · **Stand:** Januar 2027 · Änderungen: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 🖼️ Screenshots
 

@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.8] – 2027-01-02
+
+### Fixed
+
+- **Header dropdown no longer closes while moving the mouse down into it** — top-level dropdowns start 6 px lower and slide up over 0.15 s, so slow downward mouse movement left the hover area during the animation. An invisible 12 px bridge above the top-level `.menu-children` keeps the pointer inside the hover chain; below 1180 px the tools panel offset is now `top: calc(100% + .8rem)` (`assets/css/site.css`).
+
 ## [1.109.7] – 2027-01-02
 
 ### Changed
