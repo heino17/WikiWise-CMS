@@ -7,7 +7,7 @@ define('APP_DIR', ROOT . '/app');
 
 // Zentrale Versionsnummer (SemVer). Bei funktionalen Änderungen hochzählen –
 // siehe AGENTS.md → „Versionierung“. Anzeige: Admin-Sidebar unten.
-define('WIKIWISE_VERSION', '1.109.13');
+define('WIKIWISE_VERSION', '1.109.14');
 
 /**
  * Zeitzone übernehmen.

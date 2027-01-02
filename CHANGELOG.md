@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.14] – 2027-01-02
+
+### Changed
+
+- **Mid-tone tools toggle border in light mode** — the light-mode border is now mixed from `--text-primary` and white (`color-mix(... 50%, #fff)`), so the switch stays visible on both light and darker headers (`assets/css/site.css`).
+
 ## [1.109.13] – 2027-01-02
 
 ### Changed

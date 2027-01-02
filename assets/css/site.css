@@ -1221,10 +1221,11 @@ html:not(.nav-right-collapsed) .nav-right-toggle {
   color: var(--accent-color, #b8860b);
   background: var(--bg-hover, #f0ebe0);
 }
-/* Im Hellmodus einen dunklen Rahmen verwenden; im Dunkelmodus bleibt der
+/* Im Hellmodus einen mittleren Rahmen verwenden, der sowohl auf hellem
+   als auch auf dunklerem Header sichtbar bleibt; im Dunkelmodus bleibt der
    Akzent-Rahmen des Schalters erhalten. */
 body:not(.dark-mode) .nav-right-toggle {
-  border-color: var(--text-primary, #1c1c1e);
+  border-color: color-mix(in srgb, var(--text-primary, #1c1c1e) 50%, #fff);
 }
 .site-nav .admin-link,
 .nav-right-wrap .admin-link { color: var(--accent-color, #b8860b); font-weight: 500; text-decoration: none; white-space: nowrap; }
