@@ -45,8 +45,9 @@ body.hat-hintergrund.custom-palette.has-header-nav-sidebar .site-sidebar { backg
     }
     body.custom-palette.has-header-nav-sidebar .site-sidebar,
     body.hat-hintergrund.custom-palette.has-header-nav-sidebar .site-sidebar {
-        /* Test: 45 % Deckkraft gilt jetzt auch fuer eine gesetzte Header-Menue-Farbe. */
-        background-color: color-mix(in srgb, var(--header-nav-bg, var(--bg-secondary, #fff)) 45%, transparent);
+        /* Zentrale Stelle fuer die Deckkraft der Sidebar-Flaeche auf Phones:
+           100 % = deckend; bei Bedarf hier z. B. 45 % eintragen. */
+        background-color: color-mix(in srgb, var(--header-nav-bg, var(--bg-secondary, #fff)) 100%, transparent);
     }
 }
 

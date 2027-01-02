@@ -365,9 +365,12 @@ body.theme-portfolio .portfolio-footer-links a:hover {
   /* Schmale Fenster: Die Sidebar liegt hier ueber dem Inhalt und braucht
      eine deckende Flaeche statt transparentem Hintergrund. */
   body.theme-portfolio .site-sidebar,
-  body.theme-portfolio.hat-hintergrund .site-sidebar,
-  body.theme-portfolio.hat-hintergrund.custom-palette.has-header-nav-sidebar .site-sidebar {
+  body.theme-portfolio.hat-hintergrund .site-sidebar {
     background-color: var(--bg-secondary, #fff);
+  }
+  body.theme-portfolio.custom-palette.has-header-nav-sidebar .site-sidebar,
+  body.theme-portfolio.hat-hintergrund.custom-palette.has-header-nav-sidebar .site-sidebar {
+    background-color: var(--header-nav-bg, var(--bg-secondary, #fff));
   }
 }
 @media (max-width: 720px) {

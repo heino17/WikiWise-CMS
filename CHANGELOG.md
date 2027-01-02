@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.12] – 2027-01-02
+
+### Changed
+
+- **Sidebar phone opacity set to 100 % at the central spot** — the mobile custom-palette rule in `background.css` now uses 100 % so it is easy to find and adjust later.
+- **Portfolio sidebar below 900 px uses the header menu background** — the opaque portfolio sidebar rule now takes `--header-nav-bg` when set (custom palette with header menu in sidebar) and falls back to the secondary background, matching the other themes (`themes/portfolio/style.css`).
+
 ## [1.109.11] – 2027-01-02
 
 ### Changed
