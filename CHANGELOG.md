@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.11] – 2027-01-02
+
+### Changed
+
+- **Mobile custom-palette sidebar now actually 45 % opaque** — the `var(--header-nav-bg, color-mix(...))` fallback never applied the 45 % when a header menu background was set. The rule now mixes the header menu background with transparency (`color-mix(in srgb, var(--header-nav-bg, ...) 45%, transparent)`), so the background image shows through the drawer (`assets/css/background.css`). Easy to revert if it does not look right.
+
 ## [1.109.10] – 2027-01-02
 
 ### Fixed
