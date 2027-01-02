@@ -7,6 +7,13 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.9] – 2027-01-02
+
+### Changed
+
+- **Less transparent background sidebar** — the shared background stylesheet now gives the sidebar 96 % opacity and drops the backdrop blur (no longer milky), leaving the custom-palette phone rule unchanged (`assets/css/background.css`).
+- **Portfolio sidebar opaque below 900 px** — in the portfolio theme the sidebar is no longer transparent on narrow windows; it uses the secondary background colour so text stays readable when the sidebar overlays the content (`themes/portfolio/style.css`).
+
 ## [1.109.8] – 2027-01-02
 
 ### Fixed

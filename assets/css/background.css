@@ -39,9 +39,9 @@ body.hat-hintergrund.custom-palette.has-header-nav-sidebar .site-sidebar { backg
     body .site-sidebar,
     body.hat-hintergrund .site-sidebar {
         /* background-color: var(--bg-secondary, #fff); */
-        background-color: color-mix(in srgb, var(--bg-secondary, #fff) 45%, transparent);
-        -webkit-backdrop-filter: blur(10px) saturate(1.05);
-        backdrop-filter: blur(10px) saturate(1.05);
+        background-color: color-mix(in srgb, var(--bg-secondary, #fff) 96%, transparent);
+        /*-webkit-backdrop-filter: blur(10px) saturate(1.05);
+        backdrop-filter: blur(10px) saturate(1.05);*/
     }
     body.custom-palette.has-header-nav-sidebar .site-sidebar,
     body.hat-hintergrund.custom-palette.has-header-nav-sidebar .site-sidebar {

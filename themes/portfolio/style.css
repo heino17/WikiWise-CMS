@@ -362,6 +362,13 @@ body.theme-portfolio .portfolio-footer-links a:hover {
   body.theme-portfolio .site-footer {
     margin-left: 0;
   }
+  /* Schmale Fenster: Die Sidebar liegt hier ueber dem Inhalt und braucht
+     eine deckende Flaeche statt transparentem Hintergrund. */
+  body.theme-portfolio .site-sidebar,
+  body.theme-portfolio.hat-hintergrund .site-sidebar,
+  body.theme-portfolio.hat-hintergrund.custom-palette.has-header-nav-sidebar .site-sidebar {
+    background-color: var(--bg-secondary, #fff);
+  }
 }
 @media (max-width: 720px) {
   .portfolio-hero { padding: 2rem 1.25rem 1.5rem; }
