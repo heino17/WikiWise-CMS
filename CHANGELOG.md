@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.16] – 2027-01-02
+
+### Fixed
+
+- **Docs sidebar opaque below 900 px** — the docs theme sidebar is no longer transparent on narrow windows; it uses `--bg-secondary` when the header menu colours are not applied to the sidebar, and `--header-nav-bg` when that option is enabled (`themes/docs/style.css`).
+
 ## [1.109.15] – 2027-01-02
 
 ### Changed

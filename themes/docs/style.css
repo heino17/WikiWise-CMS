@@ -248,6 +248,16 @@ body.theme-docs .docs-page .page-content th {
   body.theme-docs .site-footer {
     margin-left: 0;
   }
+  /* Schmale Fenster: Die Sidebar liegt hier ueber dem Inhalt und braucht
+     eine deckende Flaeche statt transparentem Hintergrund. */
+  body.theme-docs .site-sidebar,
+  body.theme-docs.hat-hintergrund .site-sidebar {
+    background-color: var(--bg-secondary, #fff);
+  }
+  body.theme-docs.custom-palette.has-header-nav-sidebar .site-sidebar,
+  body.theme-docs.hat-hintergrund.custom-palette.has-header-nav-sidebar .site-sidebar {
+    background-color: var(--header-nav-bg, var(--bg-secondary, #fff));
+  }
   body.theme-docs .site-content {
     padding: 1rem;
   }
