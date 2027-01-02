@@ -191,4 +191,14 @@ body.theme-tagebuch .tagebuch-page .page-content figcaption {
   body.theme-tagebuch .site-footer {
     margin-left: 0;
   }
+  /* Schmale Fenster: Die Sidebar liegt hier ueber dem Inhalt und braucht
+     eine deckende Flaeche statt transparentem Hintergrund. */
+  body.theme-tagebuch .site-sidebar,
+  body.theme-tagebuch.hat-hintergrund .site-sidebar {
+    background-color: var(--bg-secondary, #fff);
+  }
+  body.theme-tagebuch.custom-palette.has-header-nav-sidebar .site-sidebar,
+  body.theme-tagebuch.hat-hintergrund.custom-palette.has-header-nav-sidebar .site-sidebar {
+    background-color: var(--header-nav-bg, var(--bg-secondary, #fff));
+  }
 }

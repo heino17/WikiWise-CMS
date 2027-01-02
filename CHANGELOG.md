@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.18] – 2027-01-02
+
+### Fixed
+
+- **Tagebuch and editorial sidebars opaque below 900 px** — both themes now give the sidebar a solid `--bg-secondary` background on narrow windows (or `--header-nav-bg` when header menu colours are applied to the sidebar), so content such as TinyMCE images no longer shows through the translucent sidebar (`themes/tagebuch/style.css`, `themes/editorial/style.css`).
+
 ## [1.109.17] – 2027-01-02
 
 ### Fixed

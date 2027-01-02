@@ -233,6 +233,16 @@ body.theme-editorial .editorial-page .page-content hr {
   body.theme-editorial .site-layout { padding: 1rem; }
   body.theme-editorial .site-content,
   body.theme-editorial .site-footer { margin-right: 0; }
+  /* Schmale Fenster: Die Sidebar liegt hier ueber dem Inhalt und braucht
+     eine deckende Flaeche statt transparentem Hintergrund. */
+  body.theme-editorial .site-sidebar,
+  body.theme-editorial.hat-hintergrund .site-sidebar {
+    background-color: var(--bg-secondary, #fff);
+  }
+  body.theme-editorial.custom-palette.has-header-nav-sidebar .site-sidebar,
+  body.theme-editorial.hat-hintergrund.custom-palette.has-header-nav-sidebar .site-sidebar {
+    background-color: var(--header-nav-bg, var(--bg-secondary, #fff));
+  }
 }
 @media (max-width: 720px) {
   body.theme-editorial .site-header .container { padding: 1rem 1rem .75rem; }
