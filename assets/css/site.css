@@ -1227,6 +1227,14 @@ html:not(.nav-right-collapsed) .nav-right-toggle {
 body:not(.dark-mode) .nav-right-toggle {
   border-color: color-mix(in srgb, var(--text-primary, #1c1c1e) 50%, #fff);
 }
+/* Zugeklappt im Hellmodus: helle Punkte mit feinem dunklem Saum, damit sie
+   auf hellem Grund und auf dunklem Hintergrundbild sichtbar bleiben. */
+html.nav-right-collapsed body:not(.dark-mode) .nav-right-toggle {
+  color: #fff;
+}
+html.nav-right-collapsed body:not(.dark-mode) .nav-right-toggle-icon {
+  filter: drop-shadow(0 0 .6px rgba(0, 0, 0, .7)) drop-shadow(0 0 1px rgba(0, 0, 0, .35));
+}
 .site-nav .admin-link,
 .nav-right-wrap .admin-link { color: var(--accent-color, #b8860b); font-weight: 500; text-decoration: none; white-space: nowrap; }
 .nav-right-wrap .admin-link:hover,

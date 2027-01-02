@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.15] – 2027-01-02
+
+### Changed
+
+- **Bright collapsed toggle dots in light mode** — when the tools panel is collapsed in light mode, the three dots are now white with a subtle dark drop-shadow outline so they remain visible on both light headers and darker background images (`assets/css/site.css`).
+
 ## [1.109.14] – 2027-01-02
 
 ### Changed
