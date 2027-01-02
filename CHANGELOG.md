@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.17] – 2027-01-02
+
+### Fixed
+
+- **Handbuch sidebar opaque below 900 px** — the handbuch theme sidebar is no longer transparent on narrow windows; it uses `--bg-secondary` when header menu colours are not applied to the sidebar, and `--header-nav-bg` when that option is enabled (`themes/handbuch/style.css`).
+
 ## [1.109.16] – 2027-01-02
 
 ### Fixed

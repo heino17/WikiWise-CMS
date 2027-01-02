@@ -9,7 +9,7 @@ is therefore a complete backup, and moving to another server is just a file copy
 > [`README.md`](README.md) / [`README_features.md`](README_features.md).
 > 🛡️ The CMS security model (including the TinyMCE hardening) is described in [`SECURITY.md`](SECURITY.md).
 
-**Version:** 1.109.16 · **Updated:** January 2027 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Version:** 1.109.17 · **Updated:** January 2027 · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 🖼️ Screenshots
 
