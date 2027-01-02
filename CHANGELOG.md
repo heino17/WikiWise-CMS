@@ -109,7 +109,9 @@ in [`README_features.md`](README_features.md).
 
 ### Fixed
 
-- **Corner radius now actually reaches the bottom-only shadow clip** — the previous fix put `--header-shadow-clip-radius` on `.site-shell > .site-header`, but the inline `--header-shadow-clip` is declared on `body`, so its `var()` was resolved against `body` (falling back to `0px`) before inheriting to the header. The radius variable now lives on `body` (11 px desktop, 0 on mobile/print), so the rounded clip really matches the header corners and the shadow “horns” are gone in Firefox and Chromium (`assets/css/site.css`). – 2027-01-01
+- **Corner radius now actually reaches the bottom-only shadow clip** — the previous fix put `--header-shadow-clip-radius` on `.site-shell > .site-header`, but the inline `--header-shadow-clip` is declared on `body`, so its `var()` was resolved against `body` (falling back to `0px`) before inheriting to the header. The radius variable now lives on `body` (11 px desktop, 0 on mobile/print), so the rounded clip really matches the header corners and the shadow “horns” are gone in Firefox and Chromium (`assets/css/site.css`).
+
+## [1.109.1] – 2027-01-01
 
 ### Fixed
 
