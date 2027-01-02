@@ -7,6 +7,12 @@ in [`README_features.md`](README_features.md).
 
 ## [Unreleased]
 
+## [1.109.10] – 2027-01-02
+
+### Fixed
+
+- **Header background image no longer spills into the content on phones** — below 720 px the header was set to `position: static`, so the absolutely positioned `::after` layer holding the header background image lost its containing block and stretched across the whole page. The mobile header is now `position: relative` while still scrolling with the page, keeping the image inside the header (`assets/css/site.css`).
+
 ## [1.109.9] – 2027-01-02
 
 ### Changed
